@@ -1,3 +1,18 @@
 {
-  "liveServer.settings.port": 5501
+  "liveServer.settings.port": 5501,
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/locations/**": true,
+    "**/purge-output/**": true,
+    "**/android/build/**": true,
+    "**/android/.gradle/**": true,
+    "**/ios/Pods/**": true,
+    "**/*.bak*": true
+  },
+  "search.exclude": {
+    "**/locations/**": true,
+    "**/purge-output/**": true,
+    "**/node_modules/**": true,
+    "**/android/build/**": true
+  }
 }

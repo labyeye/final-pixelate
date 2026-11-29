@@ -1,0 +1,4 @@
+{
+  "watch": ["index.html", "404.html", "css", "js", "assets", "products", "services", "pages", "blog", "industries", "industry", "legal", "tools", "states"],
+  "ignore": ["locations", "purge-output", "node_modules", ".claude"]
+}
