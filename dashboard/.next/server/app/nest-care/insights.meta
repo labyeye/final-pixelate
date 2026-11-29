@@ -1,0 +1,17 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/nest-care/layout,_N_T_/(crm)/nest-care/insights/layout,_N_T_/(crm)/nest-care/insights/page,_N_T_/nest-care/insights"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGNybSk/nest-care/insights/__PAGE__",
+    "/!KGNybSk/nest-care/insights",
+    "/!KGNybSk/nest-care",
+    "/!KGNybSk",
+    "/_index",
+    "/_head"
+  ]
+}

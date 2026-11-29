@@ -1,0 +1,17 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/nest-leads/layout,_N_T_/(crm)/nest-leads/insights/layout,_N_T_/(crm)/nest-leads/insights/page,_N_T_/nest-leads/insights"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGNybSk/nest-leads/insights/__PAGE__",
+    "/!KGNybSk/nest-leads/insights",
+    "/!KGNybSk/nest-leads",
+    "/!KGNybSk",
+    "/_index",
+    "/_head"
+  ]
+}

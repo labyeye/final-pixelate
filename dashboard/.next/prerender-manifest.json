@@ -827,6 +827,31 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/nest-care/insights": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/nest-care/insights",
+      "dataRoute": "/nest-care/insights.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/nest-care/metrics": {
       "experimentalBypassFor": [
         {
@@ -867,6 +892,31 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/nest-gym/accounts",
       "dataRoute": "/nest-gym/accounts.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/nest-gym/insights": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/nest-gym/insights",
+      "dataRoute": "/nest-gym/insights.rsc",
       "prefetchDataRoute": null,
       "allowHeader": [
         "host",
@@ -992,6 +1042,31 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/nest-hr/credit-bills",
       "dataRoute": "/nest-hr/credit-bills.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/nest-hr/insights": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/nest-hr/insights",
+      "dataRoute": "/nest-hr/insights.rsc",
       "prefetchDataRoute": null,
       "allowHeader": [
         "host",
@@ -1142,6 +1217,31 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/nest-leads/accounts",
       "dataRoute": "/nest-leads/accounts.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/nest-leads/insights": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/nest-leads/insights",
+      "dataRoute": "/nest-leads/insights.rsc",
       "prefetchDataRoute": null,
       "allowHeader": [
         "host",
@@ -1317,6 +1417,31 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/nest-play/coupons",
       "dataRoute": "/nest-play/coupons.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/nest-play/insights": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/nest-play/insights",
+      "dataRoute": "/nest-play/insights.rsc",
       "prefetchDataRoute": null,
       "allowHeader": [
         "host",

@@ -1192,6 +1192,12 @@
       "namedRegex": "^/nest\\-care/accounts(?:/)?$"
     },
     {
+      "page": "/nest-care/insights",
+      "regex": "^/nest\\-care/insights(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-care/insights(?:/)?$"
+    },
+    {
       "page": "/nest-care/metrics",
       "regex": "^/nest\\-care/metrics(?:/)?$",
       "routeKeys": {},
@@ -1202,6 +1208,12 @@
       "regex": "^/nest\\-gym/accounts(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/nest\\-gym/accounts(?:/)?$"
+    },
+    {
+      "page": "/nest-gym/insights",
+      "regex": "^/nest\\-gym/insights(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-gym/insights(?:/)?$"
     },
     {
       "page": "/nest-gym/invoices",
@@ -1232,6 +1244,12 @@
       "regex": "^/nest\\-hr/credit\\-bills(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/nest\\-hr/credit\\-bills(?:/)?$"
+    },
+    {
+      "page": "/nest-hr/insights",
+      "regex": "^/nest\\-hr/insights(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-hr/insights(?:/)?$"
     },
     {
       "page": "/nest-hr/invoices",
@@ -1268,6 +1286,12 @@
       "regex": "^/nest\\-leads/accounts(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/nest\\-leads/accounts(?:/)?$"
+    },
+    {
+      "page": "/nest-leads/insights",
+      "regex": "^/nest\\-leads/insights(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-leads/insights(?:/)?$"
     },
     {
       "page": "/nest-leads/invoices",
@@ -1310,6 +1334,12 @@
       "regex": "^/nest\\-play/coupons(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/nest\\-play/coupons(?:/)?$"
+    },
+    {
+      "page": "/nest-play/insights",
+      "regex": "^/nest\\-play/insights(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-play/insights(?:/)?$"
     },
     {
       "page": "/nest-play/invoices",
