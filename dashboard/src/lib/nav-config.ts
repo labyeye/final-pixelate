@@ -78,10 +78,10 @@ export const navGroups = [
     title: "Nest HR",
     items: [
       {
-        href: "/nest-hr/subscriptions",
-        label: "Subscriptions",
+        href: "/nest-hr/insights",
+        label: "Insights",
         adminOnly: true,
-        icon: Building2,
+        icon: BarChartIcon,
       },
       {
         href: "/nest-hr/accounts",
@@ -125,10 +125,10 @@ export const navGroups = [
     title: "Nest Leads",
     items: [
       {
-        href: "/nest-leads/subscriptions",
-        label: "Subscriptions",
+        href: "/nest-leads/insights",
+        label: "Insights",
         adminOnly: true,
-        icon: Building2,
+        icon: BarChartIcon,
       },
       {
         href: "/nest-leads/accounts",
@@ -165,6 +165,7 @@ export const navGroups = [
   {
     title: "Nest Gym",
     items: [
+      { href: "/nest-gym/insights", label: "Insights", adminOnly: true, icon: BarChartIcon },
       {
         href: "/nest-gym/accounts",
         label: "Subscriptions & Accounts",
@@ -194,6 +195,7 @@ export const navGroups = [
   {
     title: "Nest Academy",
     items: [
+      { href: "/nest-play/insights", label: "Insights", adminOnly: true, icon: BarChartIcon },
       {
         href: "/nest-play/accounts",
         label: "Subscriptions & Accounts",
@@ -223,6 +225,7 @@ export const navGroups = [
   {
     title: "Nest Doc",
     items: [
+      { href: "/nest-care/insights", label: "Insights", adminOnly: true, icon: BarChartIcon },
       {
         href: "/nest-care/accounts",
         label: "Subscriptions & Accounts",
