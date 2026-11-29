@@ -83,6 +83,7 @@ export function AccountsAdmin({ product, title }: { product: string; title: stri
     }
   }, [call, search]);
   useEffect(() => { const t = setTimeout(load, 250); return () => clearTimeout(t); }, [load]);
+  const hasFeatures = accounts.some((a) => Array.isArray(a.features));
 
   return (
     <div className="p-6 md:p-8 space-y-6">
@@ -110,7 +111,7 @@ export function AccountsAdmin({ product, title }: { product: string; title: stri
         <Table>
           <TableHeader>
             <TableRow>
-              {["Account", "Status", "Plan", "Valid till", "Usage", "Terms", "Last login", ""].map((h) => <TableHead key={h} className="font-black text-xs uppercase tracking-widest">{h}</TableHead>)}
+              {["Account", "Status", "Plan", "Valid till", "Usage", ...(hasFeatures ? ["Features"] : []), "Terms", "Last login", ""].map((h) => <TableHead key={h} className="font-black text-xs uppercase tracking-widest">{h}</TableHead>)}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -121,12 +122,13 @@ export function AccountsAdmin({ product, title }: { product: string; title: stri
                 <TableCell className="font-bold">{a.plan ?? "—"}</TableCell>
                 <TableCell>{fmtDate(a.validTill)}</TableCell>
                 <TableCell className="text-sm">{a.usage}</TableCell>
+                {hasFeatures && <TableCell><div className="flex flex-wrap gap-1">{a.features?.length ? a.features.map((x: string) => <Badge key={x} className="font-bold bg-blue-100 text-blue-700 border-blue-300">{x.toUpperCase()}</Badge>) : <span className="text-xs text-muted-foreground">—</span>}</div></TableCell>}
                 <TableCell>{termsBadge(a.terms, a.termsCount)}</TableCell>
                 <TableCell className="text-xs text-muted-foreground">{fmtDate(a.lastLogin)}</TableCell>
                 <TableCell><Button size="sm" variant="outline" className="border-2 border-black font-bold" onClick={() => setManageId(a.id)}><Settings2 className="w-4 h-4 mr-1" /> Manage</Button></TableCell>
               </TableRow>
             ))}
-            {!loading && accounts.length === 0 && <TableRow><TableCell colSpan={8} className="text-center py-10 text-muted-foreground font-semibold">No accounts found</TableCell></TableRow>}
+            {!loading && accounts.length === 0 && <TableRow><TableCell colSpan={9} className="text-center py-10 text-muted-foreground font-semibold">No accounts found</TableCell></TableRow>}
             {loading && accounts.length === 0 && <TableRow><TableCell colSpan={8} className="text-center py-10">Loading…</TableCell></TableRow>}
           </TableBody>
         </Table>
