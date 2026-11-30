@@ -1,0 +1,2533 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-T64KPYDX6P"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-T64KPYDX6P");
+    </script>
+    <meta charset="utf-8" />
+    <title>
+      Attendance &amp; Payroll Software India: Biometric, GPS | NestHR
+    </title>
+    <meta
+      name="description"
+      content="NestHR attendance and payroll software for India: biometric, GPS and face attendance, leave, salary processing, PF, ESI and TDS in one HRMS. Book a free demo."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="keywords"
+      content="NestHR, Nest HR, NestHR software, NestHR attendance, NestHR payroll, NestHR Pixelate Nest, attendance payroll software India, HRMS software India"
+    />
+    <link
+      rel="canonical"
+      href="https://www.pixelatenest.com/products/attendance-payroll-software.html"
+    />
+    <meta
+      property="og:title"
+      content="Attendance & Payroll Software India | NestHR HRMS"
+    />
+    <meta
+      property="og:description"
+      content="NestHR by Pixelate Nest automates attendance tracking and payroll processing. Manage employees, leaves, salaries, and compliance in one place."
+    />
+    <meta
+      property="og:image"
+      content="https://www.pixelatenest.com/assets/images/logos/Logo_Color_Name_Large.webp"
+    />
+    <meta
+      property="og:url"
+      content="https://www.pixelatenest.com/products/attendance-payroll-software.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Attendance & Payroll Software India | NestHR HRMS"
+    />
+    <meta
+      name="twitter:description"
+      content="NestHR by Pixelate Nest: automated attendance and payroll software for efficient HR and workforce management."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.pixelatenest.com/assets/images/logos/Logo_Color_Name_Large.webp"
+    />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/products.css" />
+
+    <link
+      rel="preload"
+      href="../assets/images/products/attendance-details/attendance-person.webp"
+      as="image"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript
+      ><link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap"
+        rel="stylesheet"
+    /></noscript>
+    <link
+      rel="stylesheet"
+      href="../assets/fonts/all.min.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.pixelatenest.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Products",
+            "item": "https://www.pixelatenest.com/products.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Attendance & Payroll Software India | NestHR HRMS",
+            "item": "https://www.pixelatenest.com/products/attendance-payroll-software.html"
+          }
+        ]
+      }
+    </script>
+    <script id="pixelate-seo-schema" type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "LocalBusiness",
+            "name": "Pixelate Nest (Kalahanu Tech Studios LLP)",
+            "url": "https://www.pixelatenest.com",
+            "telephone": "+91-84069-12345",
+            "email": "support@pixelatenest.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Kala Bhawan, Akharaghat Road",
+              "addressLocality": "Muzaffarpur",
+              "addressRegion": "Bihar",
+              "postalCode": "842001",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Pixelate Nest Website Content",
+            "creator": {
+              "@type": "Organization",
+              "name": "Pixelate Nest (Kalahanu Tech Studios LLP)"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "Pixelate Nest (Kalahanu Tech Studios LLP)"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "NestHR",
+        "alternateName": "Nest HR",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "description": "NestHR by Pixelate Nest is a cloud-based attendance and payroll software that automates employee tracking, leave management, salary processing, and statutory compliance for Indian businesses.",
+        "url": "https://www.pixelatenest.com/products/attendance-payroll-software.html",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Pixelate Nest (Kalahanu Tech Studios LLP)",
+          "url": "https://www.pixelatenest.com"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is NestHR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NestHR is a cloud-based attendance and payroll software developed by Pixelate Nest. It automates employee attendance tracking, salary processing, leave management, and statutory compliance (PF, ESI, TDS) for startups, SMEs, and enterprises across India."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who makes NestHR?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NestHR is a product of Pixelate Nest, a technology company based in Muzaffarpur, Bihar, India, operating under Kalahanu Tech Studios LLP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does NestHR software do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NestHR handles attendance tracking (biometric, GPS, mobile), automated payroll processing, leave management, employee self-service, compliance reports (PF, ESI, TDS), department management, and WhatsApp notifications — all from one platform."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is NestHR available on mobile?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, NestHR has a mobile app for both Android and iOS, allowing employees to mark attendance, apply for leave, and view payslips from their phones."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is NestHR different from other HR software?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NestHR is built specifically for Indian businesses with built-in PF, ESI, and TDS compliance, WhatsApp OTP login, WhatsApp payslip delivery, biometric sync, and multi-branch support — all at an affordable price for SMEs."
+            }
+          }
+        ]
+      }
+    </script>
+    <!-- Meta Pixel Code -->
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      fbq("consent", "revoke");
+      fbq("init", "1920093578545260");
+      fbq("track", "PageView");
+    </script>
+    <noscript
+      ><img
+        alt=""
+        class="s-cb4589"
+        height="1"
+        width="1"
+        src="https://www.facebook.com/tr?id=1920093578545260&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+  </head>
+
+  <body class="prd-attendance-payroll-software">
+    <div id="announcement-bar" class="announcement-bar">
+      <div class="announcement-content" id="announcement-content"></div>
+    </div>
+
+    <div class="page-wrapper">
+      <div class="main-hero">
+        <section class="nav-wrap">
+          <div class="nav-bar-wrap">
+            <div
+              data-animation="default"
+              data-collapse="medium"
+              data-duration="400"
+              data-easing="ease"
+              data-easing2="ease"
+              role="banner"
+              class="navbar w-nav"
+            >
+              <div class="navbar-wrapper">
+                <div class="navbar-left">
+                  <a
+                    href="https://www.pixelatenest.com/"
+                    class="navbar-brand w-nav-brand"
+                  >
+                    <img
+                      loading="lazy"
+                      src="https://www.pixelatenest.com/assets/images/logos/Logo_Color_Name_Large.webp"
+                      alt="Pixelate Nest logo"
+                      class="logo-desktop"
+                      width="200"
+                      height="50"
+                    />
+                    <img
+                      loading="lazy"
+                      src="https://www.pixelatenest.com/assets/images/logos/Logo_Color.webp"
+                      alt="Pixelate Nest logo"
+                      class="logo-mobile"
+                      width="60"
+                      height="60"
+                    />
+                  </a>
+                </div>
+                <div class="navbar-center">
+                  <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
+                    <div class="mobile-menu-header">
+                      <button
+                        type="button"
+                        class="mobile-menu-close"
+                        aria-label="Close menu"
+                      >
+                        <svg
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            d="M18 6L6 18"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                          <path
+                            d="M6 6L18 18"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </button>
+                    </div>
+                    <ul role="list" class="nav-menu w-list-unstyled">
+                      <li class="nav-item">
+                        <a
+                          href="https://www.pixelatenest.com/"
+                          class="nav-link w-inline-block"
+                          ><span class="nav-link-text">Home</span></a
+                        >
+                      </li>
+                      <li class="nav-item">
+                        <a
+                          href="https://www.pixelatenest.com/pages/about.html"
+                          class="nav-link w-inline-block"
+                        >
+                          <span class="nav-link-text">About</span>
+                        </a>
+                      </li>
+                      <li class="nav-item">
+                        <a
+                          href="https://www.pixelatenest.com/pages/pricing.html"
+                          class="nav-link w-inline-block"
+                          ><span class="nav-link-text">Pricing</span></a
+                        >
+                      </li>
+                      <li class="nav-item has-dropdown services-mega-nav">
+                        <a
+                          href="https://www.pixelatenest.com/services/index.html"
+                          class="nav-link dropdown-toggle w-inline-block"
+                        >
+                          <span class="nav-link-text">Services</span>
+                          <i
+                            class="fas fa-chevron-down dropdown-arrow"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
+                        <div class="services-mega-dropdown">
+                          <div class="services-mega-cards">
+                            <a
+                              href="https://www.pixelatenest.com/services/web-development.html"
+                              class="services-mega-card"
+                            >
+                              <img
+                                src="../assets/images/services/nav/website-development.webp"
+                                alt="Website development services"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="services-card-title"
+                                  >Web Development</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/services/app-development.html"
+                              class="services-mega-card"
+                            >
+                              <img
+                                src="../assets/images/services/nav/app-development.webp"
+                                alt="Mobile app development services"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="services-card-title"
+                                  >App Development</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/services/software-development.html"
+                              class="services-mega-card"
+                            >
+                              <img
+                                src="../assets/images/services/nav/software-development.webp"
+                                alt="Custom software development services"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="services-card-title"
+                                  >Software Development</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/services/digital-marketing.html"
+                              class="services-mega-card"
+                            >
+                              <img
+                                src="../assets/images/services/nav/digital-marketing.webp"
+                                alt="Digital marketing and SEO services"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="services-card-title"
+                                  >Digital Marketing</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/services/video-editing.html"
+                              class="services-mega-card"
+                            >
+                              <img
+                                src="../assets/images/services/nav/video-editing.webp"
+                                alt="Video editing and content creation services"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="services-card-title"
+                                  >Content Creation</span
+                                >
+                              </div>
+                            </a>
+                          </div>
+                        </div>
+                      </li>
+                      <li class="nav-item has-dropdown products-mega-nav">
+                        <a
+                          href="https://www.pixelatenest.com/pages/product.html"
+                          class="nav-link dropdown-toggle w-inline-block"
+                        >
+                          <span class="nav-link-text">Products</span>
+                          <i
+                            class="fas fa-chevron-down dropdown-arrow"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
+                        <div class="products-mega-dropdown">
+                          <div class="products-mega-cards">
+                            <a
+                              href="https://www.pixelatenest.com/products/school-management-system.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/school-manage.webp"
+                                alt="School Management System"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >School Management</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/counter-billing-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/counter-billing.webp"
+                                alt="Counter Billing Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >Counter Billing</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/fmcg-retail-and-wholesale-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/fmcg-manage.webp"
+                                alt="FMCG Retail and Wholesale Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >FMCG Retail</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/library-management-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/library-manage.webp"
+                                alt="Library Management Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >Library Management</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/transport-management-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/transport-manage.webp"
+                                alt="Transport Management Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >Transport Management</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/lead-generation-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/lead-manage.webp"
+                                alt="Lead Generation Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >Lead Generation</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/hotel-management-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/hotel-manage.webp"
+                                alt="Hotel Management Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >Hotel Management</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/gst-billing-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/gst-bill-manage.webp"
+                                alt="GST Billing Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >GST Billing</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/attendance-payroll-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/attendance-payroll.webp"
+                                alt="Attendance & Payroll Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >Attendance &amp; Payroll</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/academy-management-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/sports-manage.webp"
+                                alt="Academy Management Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >Academy Management</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/gym-management-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/gym-manage.webp"
+                                alt="Gym Management Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >Gym Management</span
+                                >
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/products/clinic-management-software.html"
+                              class="products-mega-card"
+                            >
+                              <img
+                                src="../assets/images/products/nav/clinic-manage.webp"
+                                alt="Clinic Management Software"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="products-mega-card-title"
+                                  >Clinic Management</span
+                                >
+                              </div>
+                            </a>
+                          </div>
+                        </div>
+                      </li>
+                      <li class="nav-item">
+                        <a
+                          href="https://www.pixelatenest.com/blog/"
+                          class="nav-link w-inline-block"
+                          ><span class="nav-link-text">Blogs</span></a
+                        >
+                      </li>
+                      <li class="nav-item">
+                        <a
+                          href="https://www.pixelatenest.com/pages/careers.html"
+                          class="nav-link w-inline-block"
+                        >
+                          <div class="nav-link-text">Careers</div>
+                        </a>
+                      </li>
+                      <li class="nav-item">
+                        <a
+                          href="https://www.pixelatenest.com/pages/technologies.html"
+                          class="nav-link w-inline-block"
+                        >
+                          <div class="nav-link-text">Technologies</div>
+                        </a>
+                      </li>
+                      <li class="nav-item">
+                        <a
+                          href="https://www.pixelatenest.com/pages/contact.html"
+                          class="nav-link w-inline-block"
+                        >
+                          <div class="nav-link-text">Contact</div>
+                        </a>
+                      </li>
+                    </ul>
+                  </nav>
+                </div>
+                <div class="navbar-right">
+                  <div
+                    class="menu-button w-nav-button"
+                    aria-label="menu"
+                    role="button"
+                    tabindex="0"
+                    aria-controls="w-nav-overlay-0"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                  >
+                    <div
+                      data-is-ix2-target="1"
+                      class="hamburger-menu"
+                      data-w-id="87959840-dee1-9d4c-adfe-a49c217b8a08"
+                      data-animation-type="lottie"
+                      data-loop="0"
+                      data-direction="1"
+                      data-autoplay="0"
+                      data-renderer="svg"
+                      data-default-duration="0"
+                      data-duration="2.3333333333333335"
+                      data-ix2-initial-state="0"
+                    >
+                      <svg
+                        class="hamburger-icon"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M3 12H21"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M3 6H21"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <path
+                          d="M3 18H21"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-hero-v1 nh-hero-split">
+          <div class="nh-hs-inner">
+            <!-- LEFT: Text -->
+            <div class="nh-hs-left slide-left">
+              <span class="nh-hs-tag">NestHR – Attendance Management</span>
+              <h1>
+                NestHR: Smart Attendance<br />
+                &amp; Payroll Software
+              </h1>
+              <p>
+                NestHR by Pixelate Nest streamlines employee attendance tracking
+                with real-time attendance management, GPS-based check-ins, face
+                recognition attendance, shift scheduling, leave management, and
+                workforce monitoring.
+              </p>
+              <a
+                href="https://www.pixelatenest.com/pages/contact.html"
+                class="nh-hs-cta"
+                >Explore Now</a
+              >
+            </div>
+
+            <!-- RIGHT: Person + floating cards -->
+            <div class="nh-hs-right slide-right">
+              <!-- Person image (cards & circle already inside the image) -->
+              <img
+                src="../assets/images/products/attendance-details/attendance-person.webp"
+                alt="NestHR Employee"
+                class="nh-hs-person"
+                loading="eager"
+                fetchpriority="high"
+                width="720"
+                height="680"
+              />
+            </div>
+          </div>
+          <div class="hero-stats-row">
+            <div class="hero-stat-item" data-stat-index="0">
+              <div class="stat-number-wrap">
+                <span class="stat-number" data-target="3">3</span>
+                <span class="stat-suffix">+</span>
+              </div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="hero-stat-item" data-stat-index="1">
+              <div class="stat-number-wrap">
+                <span class="stat-number" data-target="50">50</span>
+                <span class="stat-suffix">+</span>
+              </div>
+              <div class="stat-label">Projects Delivered</div>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="hero-stat-item" data-stat-index="2">
+              <div class="stat-number-wrap">
+                <span class="stat-number" data-target="100">100</span>
+                <span class="stat-suffix">%</span>
+              </div>
+              <div class="stat-label">Client Satisfaction</div>
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="hero-stat-item" data-stat-index="3">
+              <div class="stat-number-wrap">
+                <span class="stat-number" data-target="10">10</span>
+                <span class="stat-suffix">+</span>
+              </div>
+              <div class="stat-label">Global Clients</div>
+            </div>
+          </div>
+
+          <div class="hero-brands-section">
+            <div class="brands-carousel-wrapper">
+              <div class="brands-carousel">
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/1.webp"
+                    alt="Ok Motors"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/2.webp"
+                    alt="Abeer Motion Picture"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/3.webp"
+                    alt="Flaunt By Nishi"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/4.webp"
+                    alt="Skylyf Machinery"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/5.webp"
+                    alt="Thryv"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/6.webp"
+                    alt="Alfa Motor World"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/7.webp"
+                    alt="Bike Builders"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/8.webp"
+                    alt="Surat Glass Beads"
+                    class="brand-logo-img"
+                  />
+                </div>
+
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/1.webp"
+                    alt="Ok Motors"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/2.webp"
+                    alt="Abeer Motion Picture"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/3.webp"
+                    alt="Flaunt By Nishi"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/4.webp"
+                    alt="Skylyf Machinery"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/5.webp"
+                    alt="Thryv"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/6.webp"
+                    alt="Alfa Motor World"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/7.webp"
+                    alt="Bike Builders"
+                    class="brand-logo-img"
+                  />
+                </div>
+                <div class="brand-logo-slide">
+                  <img
+                    loading="lazy"
+                    src="https://pixelatenest.com/assets/images/brands/8.webp"
+                    alt="Surat Glass Beads"
+                    class="brand-logo-img"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========== REDESIGNED PRODUCT SECTIONS ========== -->
+
+      <!-- SECTION: Attendance Methods -->
+      <section class="nh-methods-section">
+        <div class="nh-container">
+          <h2 class="nh-section-title slide-up">
+            Biometric, GPS, selfie and web attendance<br /><span
+              class="nh-accent"
+              >Use any mix across your locations</span
+            >
+          </h2>
+          <p class="nh-section-sub">
+            Set up online attendance tracking for your employees. NestHR
+            captures attendance through multiple devices and methods — across
+            all your locations.
+          </p>
+          <div class="nh-methods-grid">
+            <div
+              class="nh-method-card slide-up s-0950e0"
+              onclick="
+                nhDashOpen(
+                  '../assets/images/products/attendance-details/home.webp',
+                  'Live Dashboard',
+                )
+              "
+            >
+              <div class="nh-method-card-img-wrap">
+                <img
+                  src="../assets/images/products/attendance-details/home.webp"
+                  alt="NestHR Dashboard"
+                  loading="lazy"
+                  width="400"
+                  height="260"
+                />
+                <div class="nh-method-card-zoom">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                </div>
+              </div>
+              <div class="nh-method-card-body">
+                <p>Live Dashboard</p>
+                <span
+                  >Real-time overview of attendance, payroll and team
+                  activity.</span
+                >
+              </div>
+            </div>
+            <div
+              class="nh-method-card slide-up s-0672bc"
+              onclick="
+                nhDashOpen(
+                  '../assets/images/products/attendance-details/attendance.webp',
+                  'Attendance Tracking',
+                )
+              "
+            >
+              <div class="nh-method-card-img-wrap">
+                <img
+                  src="../assets/images/products/attendance-details/attendance.webp"
+                  alt="NestHR: Attendance Tracking screen"
+                  loading="lazy"
+                  width="400"
+                  height="260"
+                />
+                <div class="nh-method-card-zoom">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                </div>
+              </div>
+              <div class="nh-method-card-body">
+                <p>Attendance Tracking</p>
+                <span
+                  >Monitor who's present, absent, or late across all
+                  locations.</span
+                >
+              </div>
+            </div>
+            <div
+              class="nh-method-card slide-up s-8fd3bb"
+              onclick="
+                nhDashOpen(
+                  '../assets/images/products/attendance-details/employee.webp',
+                  'Employee Management',
+                )
+              "
+            >
+              <div class="nh-method-card-img-wrap">
+                <img
+                  src="../assets/images/products/attendance-details/employee.webp"
+                  alt="NestHR: Employee Management screen"
+                  loading="lazy"
+                  width="400"
+                  height="260"
+                />
+                <div class="nh-method-card-zoom">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                </div>
+              </div>
+              <div class="nh-method-card-body">
+                <p>Employee Management</p>
+                <span>Store and manage all employee records in one place.</span>
+              </div>
+            </div>
+            <div
+              class="nh-method-card slide-up s-ca6514"
+              onclick="
+                nhDashOpen(
+                  '../assets/images/products/attendance-details/payroll.webp',
+                  'Payroll Service',
+                )
+              "
+            >
+              <div class="nh-method-card-img-wrap">
+                <img
+                  src="../assets/images/products/attendance-details/payroll.webp"
+                  alt="NestHR: Payroll Service screen"
+                  loading="lazy"
+                  width="400"
+                  height="260"
+                />
+                <div class="nh-method-card-zoom">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                </div>
+              </div>
+              <div class="nh-method-card-body">
+                <p>Payroll Service</p>
+                <span
+                  >Automate payroll processing, generate reports, and ensure
+                  compliance.</span
+                >
+              </div>
+            </div>
+            <div
+              class="nh-method-card slide-up s-08423d"
+              onclick="
+                nhDashOpen(
+                  '../assets/images/products/attendance-details/departments.webp',
+                  'Department View',
+                )
+              "
+            >
+              <div class="nh-method-card-img-wrap">
+                <img
+                  src="../assets/images/products/attendance-details/departments.webp"
+                  alt="NestHR: Department View screen"
+                  loading="lazy"
+                  width="400"
+                  height="260"
+                />
+                <div class="nh-method-card-zoom">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                </div>
+              </div>
+              <div class="nh-method-card-body">
+                <p>Department View</p>
+                <span
+                  >Organise teams by department with dedicated views and
+                  filters.</span
+                >
+              </div>
+            </div>
+            <div
+              class="nh-method-card slide-up s-af73e7"
+              onclick="
+                nhDashOpen(
+                  '../assets/images/products/attendance-details/employee-self.webp',
+                  'Employee Self Service',
+                )
+              "
+            >
+              <div class="nh-method-card-img-wrap">
+                <img
+                  src="../assets/images/products/attendance-details/employee-self.webp"
+                  alt="NestHR: Employee Self Service screen"
+                  loading="lazy"
+                  width="400"
+                  height="260"
+                />
+                <div class="nh-method-card-zoom">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                  </svg>
+                </div>
+              </div>
+              <div class="nh-method-card-body">
+                <p>Employee Self Service</p>
+                <span>Access payslips, leaves, and profiles on their own.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard preview modal -->
+          <div
+            class="nh-dash-modal-backdrop"
+            id="nhDashBackdrop"
+            onclick="nhDashClose(event)"
+          >
+            <div class="nh-dash-modal">
+              <button
+                class="nh-dash-modal-close"
+                onclick="nhDashClose(null, true)"
+                aria-label="Close"
+              >
+                &times;
+              </button>
+              <img id="nhDashModalImg" src="" alt="" />
+            </div>
+          </div>
+          <script>
+            function nhDashOpen(src, alt) {
+              var img = document.getElementById("nhDashModalImg");
+              img.src = src;
+              img.alt = alt;
+              document.getElementById("nhDashBackdrop").classList.add("active");
+              document.body.style.overflow = "hidden";
+            }
+            function nhDashClose(e, force) {
+              if (
+                force ||
+                (e && e.target === document.getElementById("nhDashBackdrop"))
+              ) {
+                document
+                  .getElementById("nhDashBackdrop")
+                  .classList.remove("active");
+                document.body.style.overflow = "";
+              }
+            }
+            document.addEventListener("keydown", function (e) {
+              if (e.key === "Escape") nhDashClose(null, true);
+            });
+          </script>
+        </div>
+      </section>
+
+      <!-- SECTION: Client Testimonials Carousel -->
+
+      <!-- ===== FEATURE SECTIONS ===== -->
+
+      <div class="nsf-section">
+        <div class="nsf-row">
+          <div class="nsf-img-box slide-left">
+            <img
+              src="../assets/images/products/attendance-details/web/whatsapp.webp"
+              alt="NestHR: WhatsApp Notifications screen"
+              loading="lazy"
+              width="640"
+              height="480"
+            />
+          </div>
+          <div class="nsf-content slide-right">
+            <h2>
+              WhatsApp notifications<span
+                >HR updates, right where your team already is</span
+              >
+            </h2>
+            <p>
+              No app downloads, no email chains. NestHR sends real-time HR
+              alerts directly on WhatsApp — so employees and managers stay
+              informed the moment something happens.
+            </p>
+            <ul class="nsf-bullets">
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Instant payslip delivery on WhatsApp every pay cycle
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>Leave
+                approval and rejection alerts in real time
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Attendance punch reminders sent automatically
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Salary credit confirmation directly to employees
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="nsf-section">
+        <div class="nsf-row">
+          <div class="nsf-content slide-right">
+            <h2>
+              Automatic attendance processing<span
+                >Daily attendance, compiled for you</span
+              >
+            </h2>
+            <p>
+              Manual tracking and enforcement of attendance policies is a
+              nightmare. NestHR automatically tracks and compiles attendance so
+              your HR team can focus on what matters.
+            </p>
+            <ul class="nsf-bullets">
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>View
+                real-time attendance information
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Automatic scheduled auto-download of swipes
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>Daily
+                scheduled attendance processing
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>Get
+                notifications and alerts for specific events
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>Auto
+                shift detection
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Integrated with leave management
+              </li>
+            </ul>
+          </div>
+          <div class="nsf-img-box slide-left">
+            <img
+              src="../assets/images/products/attendance-details/web/attendance.webp"
+              alt="NestHR: Automatic Attendance Processing screen"
+              loading="lazy"
+              width="640"
+              height="480"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="nsf-section">
+        <div class="nsf-row">
+          <div class="nsf-img-box slide-left">
+            <img
+              src="../assets/images/products/attendance-details/web/employee-self.webp"
+              alt="NestHR: Employee Self Service screen"
+              loading="lazy"
+              width="640"
+              height="480"
+            />
+          </div>
+          <div class="nsf-content slide-right">
+            <h2>
+              Employee Self Service<span
+                >Attendance, leave and overtime in the employee app</span
+              >
+            </h2>
+            <p>
+              Deploy an online attendance management system for the benefit of
+              your employees. Empower employees with detailed attendance and
+              overtime information through the NestHR portal or mobile app.
+            </p>
+            <ul class="nsf-bullets">
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Attendance marking
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Complete attendance information
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Attendance regularisation
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="nsf-section">
+        <div class="nsf-row">
+          <div class="nsf-content slide-right">
+            <h2>
+              Payroll Processing<span
+                >From attendance data to payslips in minutes</span
+              >
+            </h2>
+            <p>
+              Running payroll manually takes days and leaves room for errors.
+              NestHR automates the entire payroll cycle — from attendance data
+              to payslips — in minutes, not days.
+            </p>
+            <ul class="nsf-bullets">
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >1-click salary processing for the whole team
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>Auto
+                PF, ESI, and TDS deduction calculation
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>Email
+                payslips directly to employees
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Overtime and bonus management
+              </li>
+            </ul>
+          </div>
+          <div class="nsf-img-box slide-left">
+            <img
+              src="../assets/images/products/attendance-details/web/payroll.webp"
+              alt="NestHR: Payroll Processing screen"
+              loading="lazy"
+              width="640"
+              height="480"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="nsf-section">
+        <div class="nsf-row">
+          <div class="nsf-img-box slide-left">
+            <img
+              src="../assets/images/products/attendance-details/web/leave-manage.webp"
+              alt="NestHR: Leave Management screen"
+              loading="lazy"
+              width="640"
+              height="480"
+            />
+          </div>
+          <div class="nsf-content slide-right">
+            <h2>
+              Leave Management<span>Accounting for absences, made simple</span>
+            </h2>
+            <p>
+              Make leave tracking transparent and stress-free. NestHR
+              streamlines every leave request, approval, and balance update
+              automatically.
+            </p>
+            <ul class="nsf-bullets">
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Custom leave policy per category
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>Apply
+                for leave from mobile or web
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Manager approval in one click
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span
+                >Automatic leave register export
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="nsf-section">
+        <div class="nsf-row">
+          <div class="nsf-content slide-right">
+            <h2>
+              Two-way secure login<span
+                >OTP on WhatsApp or Email — your choice</span
+              >
+            </h2>
+            <p>
+              NestHR makes login effortless and secure. Employees can sign in
+              with a one-time password delivered instantly to their WhatsApp or
+              email — no passwords to remember, no friction.
+            </p>
+            <ul class="nsf-bullets">
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>OTP
+                delivered on WhatsApp in under 5 seconds
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>Email
+                OTP as an alternative login method
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>No
+                passwords — zero risk of credential leaks
+              </li>
+              <li>
+                <span class="nsf-check"><i class="fas fa-check"></i></span>Works
+                on mobile and web without any app install
+              </li>
+            </ul>
+          </div>
+          <div class="nsf-img-box slide-left">
+            <img
+              src="../assets/images/products/attendance-details/reports.webp"
+              alt="OTP Login via WhatsApp and Email"
+              loading="lazy"
+              width="640"
+              height="480"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: Key Features -->
+      <section class="nh-features-section">
+        <div class="nh-container">
+          <h2 class="nh-section-title slide-up">
+            Biometric attendance, payroll &amp; leave
+            <span class="nh-accent">features for Indian businesses</span>
+          </h2>
+          <p class="nh-section-sub slide-up s-0672bc">
+            NestHR is packed with 9+ powerful modules built to eliminate manual
+            HR work, reduce errors, and give your team more time to focus on
+            what matters. Need only attendance? See our
+            <a href="attendance-management-software.html"
+              >attendance management software</a
+            >.
+          </p>
+          <div class="nh-features-grid">
+            <div class="nh-feat-card slide-up s-0950e0">
+              <div class="nh-feat-icon"><i class="fas fa-fingerprint"></i></div>
+              <h3>Biometric &amp; GPS Attendance Tracking System</h3>
+              <p>
+                Biometric, mobile, and GPS-based attendance capture with
+                real-time dashboards. Know who is present, late, or absent at a
+                glance — across all locations.
+              </p>
+            </div>
+            <div class="nh-feat-card slide-up s-141f0a">
+              <div class="nh-feat-icon">
+                <i class="fas fa-money-check-alt"></i>
+              </div>
+              <h3>Online Payroll Software with PF, ESI &amp; TDS</h3>
+              <p>
+                Process salaries for your entire team in one click.
+                Auto-calculates PF, ESI, TDS, HRA, and overtime. Payslips are
+                emailed directly to employees.
+              </p>
+            </div>
+            <div class="nh-feat-card slide-up s-05c3fa">
+              <div class="nh-feat-icon">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <h3>Leave Management System</h3>
+              <p>
+                Employees apply online, managers approve in-app, and the system
+                auto-adjusts payroll — no WhatsApp, no spreadsheets, no
+                paperwork.
+              </p>
+            </div>
+            <div class="nh-feat-card slide-up s-a3b28c">
+              <div class="nh-feat-icon"><i class="fas fa-users"></i></div>
+              <h3>Employee Records Management</h3>
+              <p>
+                Maintain a centralised digital employee directory with
+                documents, roles, salary history, and department info — securely
+                stored and always accessible.
+              </p>
+            </div>
+            <div class="nh-feat-card slide-up s-bd5555">
+              <div class="nh-feat-icon"><i class="fas fa-chart-bar"></i></div>
+              <h3>Employee Performance Monitoring</h3>
+              <p>
+                Track productivity, set goals, and generate performance reports
+                for individuals and teams. Build a data-driven culture of
+                accountability.
+              </p>
+            </div>
+            <div class="nh-feat-card slide-up s-08423d">
+              <div class="nh-feat-icon">
+                <i class="fas fa-file-invoice"></i>
+              </div>
+              <h3>PF, ESI &amp; Form 16 Compliance Reports</h3>
+              <p>
+                Generate PF challans, ESI challans, Form 16, salary registers,
+                and TDS reports in seconds. Stay audit-ready and legally
+                compliant at all times.
+              </p>
+            </div>
+            <div class="nh-feat-card slide-up s-141f0a">
+              <div class="nh-feat-icon"><i class="fas fa-user-plus"></i></div>
+              <h3>Recruitment &amp; Onboarding Module</h3>
+              <p>
+                Manage job postings, track applicants, and onboard new hires —
+                all within NestHR. Cut your hiring time and reduce HR overhead
+                significantly.
+              </p>
+            </div>
+            <div class="nh-feat-card slide-up s-05c3fa">
+              <div class="nh-feat-icon"><i class="fas fa-sitemap"></i></div>
+              <h3>Department Management</h3>
+              <p>
+                Create departments, assign roles, manage reporting hierarchies,
+                and get department-wise attendance and payroll breakdowns in one
+                place.
+              </p>
+            </div>
+            <div class="nh-feat-card slide-up s-a3b28c">
+              <div class="nh-feat-icon"><i class="fas fa-chart-pie"></i></div>
+              <h3>HR Reports &amp; Analytics</h3>
+              <p>
+                Get deep insights through visual dashboards and downloadable
+                reports — attendance trends, payroll summaries, leave patterns,
+                and more.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: Mobile App -->
+      <section class="nh-mobile-app-section">
+        <div class="nh-container s-dfc275">
+          <p class="s-02c9af">
+            Stay connected with NestHR wherever you go with our mobile app for
+            android and iOS
+          </p>
+          <div class="s-a76ea5">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.nesthr"
+              target="_blank"
+              rel="noopener"
+              aria-label="Get it on Google Play"
+            >
+              <img
+                class="s-49a259"
+                src="../assets/images/platform/googleplay.webp"
+                alt="Get it on Google Play"
+              />
+            </a>
+            <a href="#" aria-label="Download on the App Store">
+              <img
+                class="s-49a259"
+                src="../assets/images/platform/app store.webp"
+                alt="Download on the App Store"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="nh-container">
+        <!-- 8. Pricing -->
+        <section class="pn-prod-section">
+          <div class="pn-prod-content">
+            <h2>Attendance &amp; Payroll Software Pricing</h2>
+            <p>
+              Flat yearly plans, all features included. Use the calculator to
+              see your price.
+            </p>
+            <div class="nh-calc">
+              <label
+                >Number of employees: <b id="nhcN">25</b>
+                <input
+                  id="nhcR"
+                  type="range"
+                  min="1"
+                  max="60"
+                  value="25"
+                  aria-label="Number of employees"
+                />
+              </label>
+              <label class="nh-calc-chk"
+                ><input id="nhcG" type="checkbox" /> Add geo-fencing &amp; live
+                GPS tracking</label
+              >
+              <div class="nh-calc-out">
+                <span id="nhcP">&#8377;7,500</span
+                ><small id="nhcS"> /year + GST</small>
+              </div>
+              <a
+                class="nh-price-btn"
+                id="nhcB"
+                href="https://www.pixelatenest.com/pages/contact.html"
+                >Get Started</a
+              >
+            </div>
+            <style>
+              .nh-calc {
+                max-width: 560px;
+                margin: 24px auto;
+                padding: 20px 24px;
+                border-radius: 14px;
+                background: #f4f7ff;
+                box-shadow: 0 4px 18px rgba(31, 74, 168, 0.12);
+                display: grid;
+                gap: 14px;
+                text-align: center;
+              }
+              .nh-calc input[type="range"] {
+                width: 100%;
+              }
+              .nh-calc-chk {
+                font-size: 15px;
+              }
+              .nh-calc-out span {
+                font-size: 36px;
+                font-weight: 700;
+                color: #1f4aa8;
+              }
+              .nh-calc-out small {
+                color: #555;
+              }
+            </style>
+            <script>
+              (function () {
+                var r = document.getElementById("nhcR"),
+                  g = document.getElementById("nhcG"),
+                  n = document.getElementById("nhcN"),
+                  p = document.getElementById("nhcP"),
+                  s = document.getElementById("nhcS");
+                function u() {
+                  var c = +r.value,
+                    geo = g.checked;
+                  n.textContent = c > 50 ? "50+" : c;
+                  if (c > 50) {
+                    p.textContent = "Custom quote";
+                    s.textContent = "";
+                    return;
+                  }
+                  var v = c <= 25 ? (geo ? 13000 : 7500) : geo ? 24000 : 13500,
+                    gst = Math.round(v * 1.18);
+                  p.textContent = "\u20B9" + v.toLocaleString("en-IN");
+                  s.textContent =
+                    " /year + GST (\u20B9" +
+                    gst.toLocaleString("en-IN") +
+                    " incl. GST)";
+                }
+                r.oninput = g.onchange = u;
+                u();
+              })();
+            </script>
+
+            <div class="nh-price-grid">
+              <div class="nh-price-card">
+                <div class="nh-price-plan">Up to 25 employees · Standard</div>
+                <div class="nh-price-amt">
+                  ₹7,500<small> /year + GST</small>
+                </div>
+                <ul>
+                  <li>Employee records with document vault</li>
+                  <li>
+                    Biometric &amp; app attendance with face recognition and
+                    correction requests
+                  </li>
+                  <li>Shifts, holidays &amp; leave policies with approvals</li>
+                  <li>
+                    Payroll with salary heads, payslips, loans &amp; advances
+                  </li>
+                  <li>
+                    Offer letters, performance reviews &amp; exit management
+                  </li>
+                  <li>Reports &amp; analytics</li>
+                  <li>Web dashboard + employee mobile app</li>
+                  <li>WhatsApp &amp; push notifications</li>
+                  <li>Role-based access, 2FA &amp; full audit trail</li>
+                  <li>Free demo before you buy</li>
+                  <li>Phone &amp; email support</li>
+                </ul>
+                <a
+                  class="nh-price-btn"
+                  href="https://www.pixelatenest.com/pages/contact.html"
+                  >Get Started</a
+                >
+              </div>
+              <div class="nh-price-card hl">
+                <div class="nh-price-plan">
+                  Up to 25 employees · Geo Tracking
+                </div>
+                <div class="nh-price-amt">
+                  ₹13,000<small> /year + GST</small>
+                </div>
+                <ul>
+                  <li>Everything in Standard, plus:</li>
+                  <li>Geo-fencing for attendance</li>
+                  <li>Live GPS tracking of field staff</li>
+                  <li>Route history &amp; breadcrumb trail</li>
+                </ul>
+                <a
+                  class="nh-price-btn"
+                  href="https://www.pixelatenest.com/pages/contact.html"
+                  >Get Started</a
+                >
+              </div>
+              <div class="nh-price-card">
+                <div class="nh-price-plan">Up to 50 employees · Standard</div>
+                <div class="nh-price-amt">
+                  ₹13,500<small> /year + GST</small>
+                </div>
+                <ul>
+                  <li>Employee records with document vault</li>
+                  <li>
+                    Biometric &amp; app attendance with face recognition and
+                    correction requests
+                  </li>
+                  <li>Shifts, holidays &amp; leave policies with approvals</li>
+                  <li>
+                    Payroll with salary heads, payslips, loans &amp; advances
+                  </li>
+                  <li>
+                    Offer letters, performance reviews &amp; exit management
+                  </li>
+                  <li>Reports &amp; analytics</li>
+                  <li>Web dashboard + employee mobile app</li>
+                  <li>WhatsApp &amp; push notifications</li>
+                  <li>Role-based access, 2FA &amp; full audit trail</li>
+                  <li>Free demo before you buy</li>
+                  <li>Phone &amp; email support</li>
+                </ul>
+                <a
+                  class="nh-price-btn"
+                  href="https://www.pixelatenest.com/pages/contact.html"
+                  >Get Started</a
+                >
+              </div>
+              <div class="nh-price-card">
+                <div class="nh-price-plan">
+                  Up to 50 employees · Geo Tracking
+                </div>
+                <div class="nh-price-amt">
+                  ₹24,000<small> /year + GST</small>
+                </div>
+                <ul>
+                  <li>Everything in Standard, plus:</li>
+                  <li>Geo-fencing for attendance</li>
+                  <li>Live GPS tracking of field staff</li>
+                  <li>Route history &amp; breadcrumb trail</li>
+                </ul>
+                <a
+                  class="nh-price-btn"
+                  href="https://www.pixelatenest.com/pages/contact.html"
+                  >Get Started</a
+                >
+              </div>
+              <div class="nh-price-card">
+                <div class="nh-price-plan">More than 50 employees</div>
+                <div class="nh-price-amt">Custom quote</div>
+                <ul>
+                  <li>All Standard &amp; Geo Tracking features</li>
+                  <li>Pricing tailored to your team size</li>
+                  <li>Dedicated onboarding</li>
+                </ul>
+                <a
+                  class="nh-price-btn"
+                  href="https://www.pixelatenest.com/pages/contact.html"
+                  >Contact Sales</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SECTION: Industries We Serve -->
+      <section class="nh-industries-section">
+        <div class="nh-container">
+          <h2 class="nh-section-title slide-up">
+            Attendance software for
+            <span class="nh-accent">every industry in India</span>
+          </h2>
+          <p class="nh-section-sub slide-up s-0672bc">
+            NestHR adapts to the unique workforce needs of 10+ industries — from
+            fast-growing startups to large enterprises with multi-branch
+            operations.
+          </p>
+          <div class="nh-industries-grid">
+            <div class="nh-industry-item slide-up s-0950e0">
+              <i class="fas fa-laptop-code"></i><span>IT &amp; Tech</span>
+            </div>
+            <div class="nh-industry-item slide-up s-e1565c">
+              <i class="fas fa-industry"></i><span>Manufacturing</span>
+            </div>
+            <div class="nh-industry-item slide-up s-f1af13">
+              <i class="fas fa-store"></i><span>Retail &amp; FMCG</span>
+            </div>
+            <div class="nh-industry-item slide-up s-7c7c6f">
+              <i class="fas fa-graduation-cap"></i><span>Education</span>
+            </div>
+            <div class="nh-industry-item slide-up s-654eef">
+              <i class="fas fa-heartbeat"></i><span>Healthcare</span>
+            </div>
+            <div class="nh-industry-item slide-up s-e1565c">
+              <i class="fas fa-concierge-bell"></i><span>Hospitality</span>
+            </div>
+            <div class="nh-industry-item slide-up s-f1af13">
+              <i class="fas fa-truck"></i><span>Logistics</span>
+            </div>
+            <div class="nh-industry-item slide-up s-7c7c6f">
+              <i class="fas fa-hard-hat"></i><span>Construction</span>
+            </div>
+            <div class="nh-industry-item slide-up s-654eef">
+              <i class="fas fa-seedling"></i><span>Startups</span>
+            </div>
+            <div class="nh-industry-item slide-up s-f988d6">
+              <i class="fas fa-building"></i><span>Corporates</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- nesthr-why:start -->
+      <section class="nhw" id="why-nesthr" aria-labelledby="nhw-h2">
+        <div class="nhw-in">
+          <span class="nhw-tag">WHY NESTHR</span>
+          <h2 id="nhw-h2">
+            Why NestHR? Because managing your team should not take all week
+          </h2>
+          <p class="lead">
+            NestHR is one simple app that records who came to work, handles
+            leave, and calculates salary. You enter things once, and everything
+            else follows.
+          </p>
+          <p class="where">
+            Made for Indian businesses: shops, schools, factories, clinics,
+            offices and agencies.
+          </p>
+
+          <div
+            class="nhw-flow"
+            aria-label="How NestHR connects attendance, leave and salary"
+          >
+            <div class="nhw-step">
+              <div class="nhw-ic" aria-hidden="true">
+                <i class="fas nhi-user-check"></i>
+              </div>
+              <b>Attendance</b><span>Who came, when, and where</span>
+            </div>
+            <div class="nhw-arrow" aria-hidden="true">
+              <i class="fas nhi-arrow-right"></i>
+            </div>
+            <div class="nhw-step">
+              <div class="nhw-ic" aria-hidden="true">
+                <i class="fas nhi-umbrella-beach"></i>
+              </div>
+              <b>Leave</b><span>Requests, approvals, balance</span>
+            </div>
+            <div class="nhw-arrow" aria-hidden="true">
+              <i class="fas nhi-arrow-right"></i>
+            </div>
+            <div class="nhw-step">
+              <div class="nhw-ic" aria-hidden="true">
+                <i class="fas nhi-rupee-sign"></i>
+              </div>
+              <b>Salary and payslip</b><span>Worked out for you</span>
+            </div>
+          </div>
+          <p class="nhw-note">
+            Attendance feeds leave and payroll, so nothing is typed twice.
+          </p>
+
+          <div class="nhw-blk nhw-faq">
+            <h3>Quick answers</h3>
+            <details>
+              <summary>What is NestHR in one line?</summary>
+              <p>
+                It is attendance, leave and payroll software that works
+                together, so you stop doing the same work in registers, Excel
+                and WhatsApp.
+              </p>
+            </details>
+            <details>
+              <summary>Do I need to buy special machines?</summary>
+              <p>
+                No. Employees can mark attendance on their phones with GPS or
+                face recognition. If you already have biometric devices, NestHR
+                can sync with them.
+              </p>
+            </details>
+            <details>
+              <summary>Does it work for more than one branch?</summary>
+              <p>
+                Yes. NestHR supports multiple branches and departments from one
+                account.
+              </p>
+            </details>
+            <details>
+              <summary>Is it only for big companies?</summary>
+              <p>
+                No. It is made for growing businesses too. Pricing depends on
+                the size of your team.
+              </p>
+            </details>
+            <details>
+              <summary>How do I start?</summary>
+              <p>
+                Tell us a little about your team. We show you NestHR and help
+                you get started.
+              </p>
+            </details>
+          </div>
+
+          <div class="nhw-cta">
+            <a href="https://www.pixelatenest.com/pages/contact.html"
+              >See NestHR in action</a
+            >
+          </div>
+        </div>
+        <script>
+          (function () {
+            var r = document.getElementById("why-nesthr");
+            if (!r || !("IntersectionObserver" in window)) return;
+            var q = r.querySelectorAll(
+              ".nhw-tag,.nhw h2,.nhw .lead,.nhw .where,.nhw-step,.nhw-arrow,.nhw-note,.nhw h3,.nhw-blk>p,.nhw-card,.nhw-ba,.nhw-ba-row,.nhw-faq details,.nhw-cta",
+            );
+            r.classList.add("nhw-js");
+            var io = new IntersectionObserver(
+              function (es) {
+                es.forEach(function (e) {
+                  if (e.isIntersecting) {
+                    e.target.classList.add("in");
+                    io.unobserve(e.target);
+                  }
+                });
+              },
+              { threshold: 0.12 },
+            );
+            q.forEach(function (el, i) {
+              el.classList.add("nhw-rv");
+              el.style.setProperty("--d", (i % 4) * 0.08 + "s");
+              io.observe(el);
+            });
+          })();
+        </script>
+      </section>
+      <!-- nesthr-why:end -->
+
+      <!-- SECTION: CTA Banner -->
+      <section class="nh-cta-banner">
+        <div class="nh-container">
+          <h2 class="slide-up">
+            Discuss business needs, find out pricing or get a demo.<br />We
+            would love to talk.
+          </h2>
+          <a
+            href="https://www.pixelatenest.com/pages/contact.html"
+            class="nh-cta-btn"
+            >Book a Demo &rarr;</a
+          >
+        </div>
+      </section>
+
+      <!-- ========== END PRODUCT SECTIONS ========== -->
+
+      <script>
+        // Slide-in on scroll
+        (function () {
+          var obs = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in-view");
+                  obs.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.12 },
+          );
+          document
+            .querySelectorAll(".slide-up, .slide-left, .slide-right")
+            .forEach(function (el) {
+              obs.observe(el);
+            });
+        })();
+      </script>
+
+      <script>
+        // NestHR Stats Counter
+        (function () {
+          var nums = document.querySelectorAll(".nh-stat-num[data-target]");
+          if (!nums.length) return;
+          var observed = false;
+          var obs = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                if (!e.isIntersecting || observed) return;
+                observed = true;
+                nums.forEach(function (el) {
+                  var target = parseInt(el.dataset.target, 10);
+                  var current = 0;
+                  var step = Math.max(1, target / 60);
+                  var timer = setInterval(function () {
+                    current = Math.min(current + step, target);
+                    el.textContent = Math.floor(current);
+                    if (current >= target) clearInterval(timer);
+                  }, 25);
+                });
+              });
+            },
+            { threshold: 0.4 },
+          );
+          var statsSection = document.querySelector(".nh-stats-section");
+          if (statsSection) obs.observe(statsSection);
+        })();
+      </script>
+
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-wrap">
+            <div class="footer-top">
+              <div class="footer-top-left">
+                <div class="footer-logo-details">
+                  <div class="footer-logo-wrap">
+                    <a
+                      href="https://www.pixelatenest.com/"
+                      class="footer-logo w-inline-block"
+                    >
+                      <img
+                        src="https://www.pixelatenest.com/assets/images/logos/Logo_Color_Name_Large.webp"
+                        loading="lazy"
+                        alt="Pixelate Nest logo"
+                        class="fit-cover"
+                      />
+                    </a>
+                  </div>
+                  <p class="p-text-03">
+                    AI-first creative technology partner for web, app, and video
+                    that delivers measurable growth.
+                  </p>
+                  <div class="s-3ae1f6">
+                    <p class="p-text-03 s-d51702">
+                      <strong>Contact Us</strong>
+                    </p>
+                    <p class="p-text-03 text-white-60 s-980cd4">
+                      <i class="fas fa-envelope s-d10994"></i
+                      >support@pixelatenest.com
+                    </p>
+                    <p class="p-text-03 text-white-60 s-980cd4">
+                      <i class="fas fa-phone s-d10994"></i>+91 +91-84069-12345
+                    </p>
+                    <p class="p-text-03 text-white-60">
+                      <i class="fas fa-map-marker-alt s-d10994"></i>Muzaffarpur,
+                      Bihar, India &mdash; Serving clients across India &amp;
+                      globally
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="footer-right-link-wrap">
+                <div class="footer-link-wrap">
+                  <div class="p-text-01">Company</div>
+                  <div class="footer-link-list">
+                    <a
+                      href="https://www.pixelatenest.com/pages/about.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">About Us</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/pages/careers.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Careers</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/pages/contact.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Contact Us</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/blog/"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Blog</div>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="footer-link-wrap">
+                  <div class="p-text-01">Services</div>
+                  <div class="footer-link-list">
+                    <a
+                      href="https://www.pixelatenest.com/services/video-editing.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Video Editing</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/services/web-development.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Web Development</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/services/app-development.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">App Development</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/services/software-development.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Software Development</div>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="footer-link-wrap">
+                  <div class="p-text-01">Industries We Serve</div>
+                  <div class="footer-link-list">
+                    <a
+                      href="https://www.pixelatenest.com/industries/ecommerce.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">
+                        Ecommerce &amp; Multivendor
+                      </div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/industries/real-estate.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">
+                        Real Estate &amp; Construction
+                      </div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/industries/travel.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">
+                        Travel &amp; Hospitality
+                      </div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/industries/education.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Education</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/industries/logistics.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">
+                        Transportation &amp; Logistics
+                      </div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/industries/manufacturing.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Manufacturing</div>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="footer-link-wrap">
+                  <div class="p-text-01">Resources</div>
+                  <div class="footer-link-list">
+                    <a
+                      href="https://www.pixelatenest.com/pages/pricing.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Pricing</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/pages/locations.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Locations</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/pages/technologies.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Technologies</div>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="footer-link-wrap">
+                  <div class="p-text-01">Legal</div>
+                  <div class="footer-link-list">
+                    <a
+                      href="https://www.pixelatenest.com/legal/privacy-policy.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Privacy Policy</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/legal/terms-of-service.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Terms of Service</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/legal/refund-policy.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Refund Policy</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/legal/cookie-policy.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Cookie Policy</div>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="footer-link-wrap">
+                  <div class="p-text-01">Follow Us</div>
+                  <div class="footer-link-list">
+                    <a
+                      href="https://www.linkedin.com/company/pixelate-nest/?viewAsMember=true"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text s-e49c31">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i
+                        ><span>LinkedIn</span>
+                      </div>
+                    </a>
+                    <a
+                      href="https://www.instagram.com/pixelate.nest/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text s-e49c31">
+                        <i class="fab fa-instagram" aria-hidden="true"></i
+                        ><span>Instagram</span>
+                      </div>
+                    </a>
+                    <a
+                      href="https://www.facebook.com/profile.php?id=61587634310440"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text s-e49c31">
+                        <i class="fab fa-facebook-f" aria-hidden="true"></i
+                        ><span>Facebook</span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-bottom">
+              <div class="vertical-divider"></div>
+              <div class="footer-bottom-wrap">
+                <div class="p-text-03 text-white-60">
+                  &copy; 2026 Kalahanu Tech Studios LLP. All Rights Reserved. |
+                  Crafted with
+                  <i class="fas fa-heart s-f9226b"></i> in India
+                </div>
+                <div class="p-text-03 text-white-60">
+                  <strong>Payments Accepted:</strong>
+                  <div class="s-ee726e">
+                    <span class="s-2a6163"
+                      ><i class="fas fa-money-bill-wave"></i> Cash</span
+                    >
+                    <span class="s-2a6163"
+                      ><i class="fas fa-university"></i> Bank</span
+                    >
+                    <span class="s-2a6163"
+                      ><i class="fas fa-mobile-alt"></i> UPI</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script src="../js/product-main.js" defer></script>
+
+    <div
+      id="landing-contact-modal"
+      class="landing-contact-modal"
+      aria-hidden="true"
+    >
+      <div class="landing-contact-backdrop" data-close-modal="true"></div>
+      <div
+        class="landing-contact-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="landing-contact-title"
+      >
+        <button
+          type="button"
+          class="landing-contact-close"
+          id="landing-contact-close"
+          aria-label="Close contact form"
+        >
+          &times;
+        </button>
+        <h3 id="landing-contact-title">Let's Discuss Your Project</h3>
+        <p class="landing-contact-subtitle">
+          Quick details share kar dijiye, team aapse jaldi connect karegi.
+        </p>
+        <form id="landing-contact-form" class="landing-contact-form" novalidate>
+          <div class="landing-contact-grid">
+            <label class="lc-sr-only" for="lc-name">Your Name</label>
+            <input
+              id="lc-name"
+              type="text"
+              name="name"
+              placeholder="Your Name"
+              required
+            />
+            <label class="lc-sr-only" for="lc-email">Email Address</label>
+            <input
+              id="lc-email"
+              type="email"
+              name="Email-Address"
+              placeholder="Email Address"
+              required
+            />
+            <label class="lc-sr-only" for="lc-phone">Phone Number</label>
+            <input
+              id="lc-phone"
+              type="tel"
+              name="Phone"
+              placeholder="Phone Number"
+              required
+            />
+            <label class="lc-sr-only" for="lc-subject">Subject</label>
+            <input
+              id="lc-subject"
+              type="text"
+              name="Enter-your-subject"
+              placeholder="Subject"
+              required
+            />
+            <label class="lc-sr-only" for="lc-field">Project Type</label>
+            <select id="lc-field" name="field" required>
+              <option value="" disabled selected>Select Project Type</option>
+              <option value="Website Development">Website Development</option>
+              <option value="App Development">App Development</option>
+              <option value="Software Development">Software Development</option>
+              <option value="Video Editing">Video Editing</option>
+              <option value="Digital Marketing">Digital Marketing</option>
+              <option value="Other">Other</option>
+            </select>
+            <label class="lc-sr-only" for="lc-budget">Budget</label>
+            <select id="lc-budget" name="budget">
+              <option value="" disabled selected>Select Budget</option>
+              <option value="Below 25k">Below 25k</option>
+              <option value="25k - 50k">25k - 50k</option>
+              <option value="50k - 1L">50k - 1L</option>
+              <option value="1L+">1L+</option>
+            </select>
+          </div>
+          <label class="lc-sr-only" for="lc-message">Message</label>
+          <textarea
+            id="lc-message"
+            name="Message"
+            rows="4"
+            placeholder="Tell us about your requirement"
+            required
+          ></textarea>
+          <input type="hidden" name="selected-plan" value="" />
+          <div class="landing-contact-actions">
+            <input type="submit" value="Submit" />
+          </div>
+          <p
+            class="landing-contact-success"
+            id="landing-contact-success"
+            hidden
+          >
+            Thanks! Your enquiry has been submitted successfully.
+          </p>
+          <p class="landing-contact-error" id="landing-contact-error" hidden>
+            Something went wrong. Please try again.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var modal = document.getElementById("landing-contact-modal");
+        var closeBtn = document.getElementById("landing-contact-close");
+        var form = document.getElementById("landing-contact-form");
+        var successEl = document.getElementById("landing-contact-success");
+        var errorEl = document.getElementById("landing-contact-error");
+        if (!modal || !closeBtn || !form) return;
+        function openModal() {
+          modal.classList.add("is-open");
+          modal.setAttribute("aria-hidden", "false");
+          document.body.classList.add("modal-open");
+        }
+        function closeModal() {
+          modal.classList.remove("is-open");
+          modal.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("modal-open");
+        }
+        var MODAL_KEY = "pn_discuss_last_shown";
+        var ONE_HOUR = 60 * 60 * 1000;
+        var lastShown = parseInt(localStorage.getItem(MODAL_KEY) || "0", 10);
+        if (Date.now() - lastShown >= ONE_HOUR) {
+          setTimeout(function () {
+            openModal();
+            localStorage.setItem(MODAL_KEY, String(Date.now()));
+          }, 700);
+        }
+        closeBtn.addEventListener("click", closeModal);
+        modal.addEventListener("click", function (e) {
+          if (e.target && e.target.getAttribute("data-close-modal") === "true")
+            closeModal();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && modal.classList.contains("is-open"))
+            closeModal();
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (successEl) successEl.hidden = true;
+          if (errorEl) errorEl.hidden = true;
+          var submitButton = form.querySelector('input[type="submit"]');
+          if (!submitButton) return;
+          submitButton.value = "Sending...";
+          submitButton.disabled = true;
+          var formData = new FormData(form);
+          var data = {
+            name: formData.get("name"),
+            email: formData.get("Email-Address"),
+            phone: formData.get("Phone"),
+            subject: formData.get("Enter-your-subject"),
+            projectType: formData.get("field"),
+            message: formData.get("Message"),
+            selectedPlan: formData.get("selected-plan"),
+            budget: formData.get("budget"),
+          };
+          var API_BASE = "https://backend.pixelatenest.com" || "";
+          fetch((API_BASE || "") + "/api/enquiries", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          })
+            .then(function (r) {
+              if (!r.ok) throw new Error("Failed");
+              return r.json();
+            })
+            .then(function () {
+              fetch((API_BASE || "") + "/api/send-email", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify(data),
+              }).catch(function () {});
+              form.reset();
+              if (successEl) successEl.hidden = false;
+              setTimeout(closeModal, 1100);
+            })
+            .catch(function () {
+              if (errorEl) errorEl.hidden = false;
+            })
+            .finally(function () {
+              submitButton.value = "Submit";
+              submitButton.disabled = false;
+            });
+        });
+      })();
+    </script>
+    <script src="/js/activity-tracker.js" defer></script>
+    <script src="https://www.pixelatenest.com/js/slide-in.js" defer></script>
+  </body>
+</html>
