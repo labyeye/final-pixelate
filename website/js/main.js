@@ -411,7 +411,11 @@ function gtag() {
       v?.addEventListener("mouseleave", () => {
         b(a);
       }),
-      g?.addEventListener("submit", async (t) => {
+      // review-modal.js owns the form on pages with footer stars; avoid a double POST
+      (document.getElementById("footer-review-stars")
+        ? null
+        : g
+      )?.addEventListener("submit", async (t) => {
         if ((t.preventDefault(), 0 === a))
           return void L("Please select a rating", "error");
         const n = document.getElementById("submitReview"),

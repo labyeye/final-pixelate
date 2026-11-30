@@ -3,32 +3,39 @@
 
   // Pages that only carry the footer stars (no modal markup) get the modal injected,
   // and every page gets black text in the form fields (global.css makes them white).
+  // #reviewModal prefix + !important: beats the older .review-modal rules in global.css
   const CSS = `
-.review-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:99999;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
-.review-modal.active{display:flex}
-.review-modal-content{background:#fff;border-radius:12px;padding:32px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;position:relative;box-shadow:0 20px 60px rgba(0,0,0,.3);color:#111}
-.review-modal .modal-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:28px;cursor:pointer;color:#999;width:32px;height:32px;line-height:1}
-.review-modal .modal-title{margin:0 0 8px;font-size:28px;font-weight:600;color:#111}
-.review-modal .modal-subtitle{margin:0 0 24px;color:#666;font-size:14px}
-.review-modal .review-form{display:flex;flex-direction:column;gap:16px}
-.review-modal .form-row{display:flex;gap:16px}
-.review-modal .form-row .form-group{flex:1;min-width:0}
-.review-modal .form-group{display:flex;flex-direction:column;gap:6px}
-.review-modal .form-group label{font-weight:500;font-size:14px;color:#333}
-.review-modal .form-group input,.review-modal .form-group select,.review-modal .form-group textarea{padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;font-family:inherit;color:#111 !important;background:#fff !important;width:100%}
-.review-modal .form-group input::placeholder,.review-modal .form-group textarea::placeholder{color:#888}
-.review-modal .form-group input:focus,.review-modal .form-group select:focus,.review-modal .form-group textarea:focus{outline:none;border-color:#0f4ea8;box-shadow:0 0 0 3px rgba(15,78,168,.1)}
-.review-modal .form-group textarea{resize:vertical;min-height:100px}
-.review-modal .modal-stars{display:flex;gap:6px}
-.review-modal .modal-star{cursor:pointer;transition:transform .15s}
-.review-modal .form-actions{display:flex;gap:12px;justify-content:flex-end}
-.review-modal .btn-primary,.review-modal .btn-secondary{padding:12px 24px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent}
-.review-modal .btn-primary{background:#0f4ea8;color:#fff}
-.review-modal .btn-secondary{background:#fff;color:#333;border-color:#ddd}
-.review-modal .form-message{display:none;padding:10px 12px;border-radius:6px;font-size:14px}
-.review-modal .form-message.success{background:#dcfce7;color:#166534}
-.review-modal .form-message.error{background:#fee2e2;color:#991b1b}
-@media (max-width:640px){.review-modal .form-row{flex-direction:column}.review-modal-content{padding:20px}}`;
+#reviewModal{display:none !important;position:fixed !important;inset:0 !important;background:rgba(10,20,40,.55) !important;z-index:2147482000 !important;align-items:center !important;justify-content:center !important;padding:16px !important;box-sizing:border-box;overflow:auto}
+#reviewModal.active{display:flex !important}
+#reviewModal *{box-sizing:border-box}
+#reviewModal .review-modal-content{background:#fff !important;color:#111 !important;border-radius:16px;padding:32px !important;max-width:640px;width:100%;max-height:calc(100vh - 32px) !important;overflow-y:auto !important;position:relative;box-shadow:0 24px 64px rgba(0,0,0,.25);margin:auto}
+#reviewModal .modal-close{position:absolute;top:14px;right:14px;background:#f3f4f6;border:none;border-radius:50%;font-size:22px;cursor:pointer;color:#555;width:36px;height:36px;line-height:36px;padding:0;text-align:center}
+#reviewModal .modal-title{margin:0 40px 6px 0 !important;font-size:26px !important;font-weight:700;color:#f47a20 !important;line-height:1.2}
+#reviewModal .modal-subtitle{margin:0 0 24px !important;color:#666 !important;font-size:15px}
+#reviewModal .review-form{display:flex;flex-direction:column;gap:18px}
+#reviewModal .form-row{display:flex;gap:16px}
+#reviewModal .form-row .form-group{flex:1;min-width:0}
+#reviewModal .form-group{display:flex;flex-direction:column;gap:8px;margin:0 !important}
+#reviewModal .form-group label{font-weight:500;font-size:14px;color:#222 !important}
+#reviewModal input,#reviewModal select,#reviewModal textarea{padding:12px 14px !important;border:1px solid #d6dbe3 !important;border-radius:8px !important;font-size:15px !important;font-family:inherit;color:#111 !important;background:#fff !important;width:100% !important;height:auto !important;margin:0 !important}
+#reviewModal input::placeholder,#reviewModal textarea::placeholder{color:#9aa1ad}
+#reviewModal input:focus,#reviewModal select:focus,#reviewModal textarea:focus{outline:none;border-color:#0f4ea8 !important;box-shadow:0 0 0 3px rgba(15,78,168,.12)}
+#reviewModal textarea{resize:vertical;min-height:110px}
+#reviewModal .modal-stars{display:flex;gap:8px}
+#reviewModal .modal-star{cursor:pointer;transition:transform .15s}
+#reviewModal .modal-star:hover{transform:scale(1.1)}
+#reviewModal .form-actions{display:flex;gap:12px;justify-content:flex-end;margin:4px 0 0 !important}
+#reviewModal .btn-primary,#reviewModal .btn-secondary{flex:0 0 auto;width:auto !important;padding:12px 26px !important;border-radius:8px !important;font-size:15px !important;font-weight:600;cursor:pointer;border:1px solid transparent;line-height:1.2 !important;height:auto !important}
+#reviewModal .btn-primary{background:#0f4ea8 !important;color:#fff !important}
+#reviewModal .btn-primary:disabled{opacity:.6;cursor:wait}
+#reviewModal .btn-secondary{background:#fff !important;color:#333 !important;border-color:#d6dbe3 !important}
+#reviewModal .form-message{display:none;padding:10px 12px;border-radius:8px;font-size:14px}
+#reviewModal .form-message.error{display:block;background:#fee2e2;color:#991b1b}
+#reviewModal .pn-thanks{text-align:center;padding:24px 8px 8px}
+#reviewModal .pn-thanks-icon{width:64px;height:64px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:34px;line-height:64px;margin:0 auto 16px}
+#reviewModal .pn-thanks h3{margin:0 0 8px;font-size:24px;color:#111}
+#reviewModal .pn-thanks p{margin:0 0 24px;color:#555;font-size:15px}
+@media (max-width:640px){#reviewModal .form-row{flex-direction:column}#reviewModal .review-modal-content{padding:22px !important}#reviewModal .form-actions .btn-primary,#reviewModal .form-actions .btn-secondary{flex:1}}`;
 
   const STAR =
     '<path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
@@ -53,7 +60,25 @@
     '<div class="form-group"><label for="reviewEmail">Email Address *</label><input type="email" id="reviewEmail" name="email" required placeholder="john@example.com" /></div></div>' +
     '<div class="form-row"><div class="form-group"><label for="reviewBrand">Your Brand/Company *</label><input type="text" id="reviewBrand" name="brand" required placeholder="Company Name" /></div>' +
     '<div class="form-group"><label for="reviewWorkDone">What Service Did We Provide? *</label><select id="reviewWorkDone" name="workDone" required><option value="">Select a service...</option>' +
-    '<option>Video Editing</option><option>Web Development</option><option>App Development</option><option>Software Development</option><option>Digital Marketing</option><option value="UI/UX Design">UI/UX Design</option><option>Other</option></select></div></div>' +
+    '<option>Video Editing</option><option>Web Development</option><option>App Development</option><option>Software Development</option><option>Digital Marketing</option><option value="UI/UX Design">UI/UX Design</option><option>Hosting &amp; Maintenance</option>' +
+    '<optgroup label="Products">' +
+    [
+      "School Management System",
+      "Counter Billing Software",
+      "FMCG Retail and Wholesale Software",
+      "Library Management Software",
+      "Transport Management Software",
+      "Lead Generation Software",
+      "Hotel Management Software",
+      "GST Billing Software",
+      "Attendance &amp; Payroll Software",
+      "Academy Management Software",
+      "Gym Management Software",
+      "Clinic Management Software",
+    ]
+      .map((p) => "<option>" + p + "</option>")
+      .join("") +
+    "</optgroup><option>Other</option></select></div></div>" +
     '<div class="form-group"><label>Your Rating *</label><div class="modal-stars" id="modalStars">' +
     stars +
     '</div><input type="hidden" id="reviewRating" name="rating" /></div>' +
@@ -146,7 +171,30 @@
       }
     }
 
+    function showThanks() {
+      const box = reviewModal.querySelector(".review-modal-content");
+      box
+        .querySelectorAll(":scope > :not(.modal-close)")
+        .forEach((el) => (el.style.display = "none"));
+      const t = document.createElement("div");
+      t.className = "pn-thanks";
+      t.innerHTML =
+        '<div class="pn-thanks-icon">&#10003;</div><h3>Thank you for your feedback!</h3>' +
+        "<p>Your review will appear on our website once our team approves it.</p>" +
+        '<button type="button" class="btn-primary">Close</button>';
+      t.querySelector("button").addEventListener("click", closeModal);
+      box.appendChild(t);
+    }
+
     function closeModal() {
+      const t = reviewModal && reviewModal.querySelector(".pn-thanks");
+      if (t) {
+        t.remove();
+        reviewModal
+          .querySelectorAll(".review-modal-content > :not(.modal-close)")
+          .forEach((el) => (el.style.display = ""));
+        if (formMessage) formMessage.className = "form-message";
+      }
       if (reviewModal) {
         reviewModal.classList.remove("active");
         reviewModal.setAttribute("aria-hidden", "true");
@@ -237,6 +285,10 @@
           timestamp: new Date().toISOString(),
         };
 
+        const submitBtn = document.getElementById("submitReview");
+        if (submitBtn)
+          ((submitBtn.disabled = true),
+            (submitBtn.textContent = "Submitting..."));
         try {
           const API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
@@ -250,14 +302,10 @@
           });
 
           if (response.ok) {
-            showMessage(
-              "Thank you for your review! We appreciate your feedback.",
-              "success",
-            );
             reviewForm.reset();
             selectedRating = 0;
             updateModalStarDisplay();
-            setTimeout(closeModal, 2000);
+            showThanks();
           } else {
             showMessage("Error submitting review. Please try again.", "error");
           }
@@ -266,6 +314,10 @@
             "Could not reach the server. Please check your connection and try again.",
             "error",
           );
+        } finally {
+          if (submitBtn)
+            ((submitBtn.disabled = false),
+              (submitBtn.textContent = "Submit Review"));
         }
       });
     }
@@ -274,7 +326,7 @@
       if (formMessage) {
         formMessage.textContent = message;
         formMessage.className = "form-message " + type;
-        formMessage.style.display = "block";
+        formMessage.style.display = "";
       }
     }
   }
