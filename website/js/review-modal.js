@@ -94,8 +94,11 @@
       st.textContent = CSS;
       document.head.appendChild(st);
     }
-    if (!document.getElementById("reviewModal")) {
+    const existing = document.getElementById("reviewModal");
+    if (!existing) {
       document.body.insertAdjacentHTML("beforeend", HTML);
+    } else if (existing.parentNode !== document.body) {
+      document.body.appendChild(existing); // static markup inside a section gets trapped under the navbar
     }
   }
 
@@ -135,8 +138,9 @@
       });
 
       footerStars.addEventListener("mouseleave", () => {
-        updateFooterStarDisplay(0);
+        updateFooterStarDisplay(5);
       });
+      updateFooterStarDisplay(5);
     }
 
     if (modalStars.length) {

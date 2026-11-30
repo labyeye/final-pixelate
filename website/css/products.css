@@ -2824,3 +2824,9 @@ body.modal-open {
     animation: none;
   }
 }
+
+/* sports hero image: center against the text instead of sitting on the bottom */
+.nh-hs-right:has(.nh-hs-person[src*="sports-person"]) {
+  align-self: center;
+  margin-bottom: 48px;
+}

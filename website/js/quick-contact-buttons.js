@@ -9,7 +9,7 @@
       .quick-contact-stack {
         position: fixed;
         right: 18px;
-        bottom: 90px;
+        bottom: 24px;
         display: flex;
         flex-direction: column;
         gap: 8px;
@@ -59,7 +59,7 @@
       @media (max-width: 480px) {
         .quick-contact-stack {
           right: 12px;
-          bottom: 76px;
+          bottom: 16px;
           gap: 6px;
         }
 
