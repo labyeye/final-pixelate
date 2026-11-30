@@ -1,11 +1,12 @@
 # 3D Hub Image Prompts
 
 Copy one prompt, attach the logo, generate in ChatGPT (16:9), and save the PNG in the `Pixelate Nest` folder with the given name.
-If the logo comes out changed, reply: *"Keep the logo exactly identical to the attached file."*
+If the logo comes out changed, reply: _"Keep the logo exactly identical to the attached file."_
 Attendance (NestHR) is already done.
 
 ## 1. Leads (lead generation + lead management)
-Attach: **NestLeads_large.png**  ·  Save as: **hub-leads.png**
+
+Attach: **NestLeads_large.png** · Save as: **hub-leads.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -30,7 +31,8 @@ No other text, no other logos, no people.
 ```
 
 ## 2. Academy
-Attach: **NestAcademy logo**  ·  Save as: **hub-academy.png**
+
+Attach: **NestAcademy logo** · Save as: **hub-academy.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -55,7 +57,8 @@ No other text, no other logos, no people.
 ```
 
 ## 3. Clinic (NestDoc)
-Attach: **NestDoc logo**  ·  Save as: **hub-clinic.png**
+
+Attach: **NestDoc logo** · Save as: **hub-clinic.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -80,7 +83,8 @@ No other text, no other logos, no people.
 ```
 
 ## 4. Counter billing
-Attach: **your logo**  ·  Save as: **hub-counter.png**
+
+Attach: **your logo** · Save as: **hub-counter.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -105,7 +109,8 @@ No other text, no other logos, no people.
 ```
 
 ## 5. FMCG retail & wholesale
-Attach: **your logo**  ·  Save as: **hub-fmcg.png**
+
+Attach: **your logo** · Save as: **hub-fmcg.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -130,7 +135,8 @@ No other text, no other logos, no people.
 ```
 
 ## 6. GST billing
-Attach: **your logo**  ·  Save as: **hub-gst.png**
+
+Attach: **your logo** · Save as: **hub-gst.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -155,7 +161,8 @@ No other text, no other logos, no people.
 ```
 
 ## 7. Gym (NestGym)
-Attach: **NestGym logo**  ·  Save as: **hub-gym.png**
+
+Attach: **NestGym logo** · Save as: **hub-gym.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -180,7 +187,8 @@ No other text, no other logos, no people.
 ```
 
 ## 8. Hotel
-Attach: **your logo**  ·  Save as: **hub-hotel.png**
+
+Attach: **your logo** · Save as: **hub-hotel.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -205,7 +213,8 @@ No other text, no other logos, no people.
 ```
 
 ## 9. Library
-Attach: **your logo**  ·  Save as: **hub-library.png**
+
+Attach: **your logo** · Save as: **hub-library.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -230,7 +239,8 @@ No other text, no other logos, no people.
 ```
 
 ## 10. School
-Attach: **your logo**  ·  Save as: **hub-school.png**
+
+Attach: **your logo** · Save as: **hub-school.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -255,7 +265,8 @@ No other text, no other logos, no people.
 ```
 
 ## 11. Transport
-Attach: **your logo**  ·  Save as: **hub-transport.png**
+
+Attach: **your logo** · Save as: **hub-transport.png**
 
 ```
 Use the attached logo exactly as it is — do not redraw, change, or misspell it.
@@ -280,9 +291,12 @@ No other text, no other logos, no people.
 ```
 
 ---
+
 Applying an image to the site (from `final-pixelate/website/`):
+
 ```
 python tools/hub-remove-bg.py "<png>" assets/images/hub/hub-<product>.webp
 python tools/apply-hub.py <product>
 ```
+
 `<product>`: leads academy clinic counter fmcg gst gym hotel library school transport

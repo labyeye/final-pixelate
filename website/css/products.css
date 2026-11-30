@@ -2731,16 +2731,96 @@ body.modal-open {
 }
 
 /* ===== 3D glass hub (replaces .nh-methods-grid; applied by tools/apply-hub.py) ===== */
-.nh-hub{display:grid;grid-template-columns:220px 1fr 220px;align-items:stretch;gap:8px;max-width:1280px;margin:40px auto 0}
-.nh-hub-col{display:flex;flex-direction:column;justify-content:space-around;gap:14px}
-.nh-hub-img{width:100%;height:auto;display:block;animation:nhFloat 6s ease-in-out infinite;filter:drop-shadow(0 30px 40px rgba(4,75,171,.12))}
-@keyframes nhFloat{50%{transform:translateY(-10px)}}
-.nh-hub-node{text-align:left;cursor:pointer;background:rgba(255,255,255,.8);backdrop-filter:blur(10px);border:1px solid rgba(4,75,171,.15);border-radius:16px;padding:14px 16px;box-shadow:0 12px 30px rgba(4,75,171,.10),inset 0 1px 0 #fff;transition:transform .25s,box-shadow .25s,border-color .25s}
-.nh-hub-node:hover{transform:translateY(-4px);border-color:#044bab;box-shadow:0 18px 36px rgba(4,75,171,.2)}
-.nh-hub-node p{margin:0;font-weight:600;font-size:15px;color:#111}
-.nh-hub-node p i{color:#044bab;margin-right:6px}
-.nh-hub-node span{display:block;font-size:12.5px;color:#555;margin-top:4px;line-height:1.4}
-.nh-hub-col.r .nh-hub-node{text-align:right}
-.nh-hub-col.r .nh-hub-node p i{margin:0 0 0 6px}
-@media (max-width:900px){.nh-hub{grid-template-columns:1fr 1fr}.nh-hub-mid{grid-column:1/-1;order:-1}.nh-hub-col.r .nh-hub-node{text-align:left}}
-@media (prefers-reduced-motion:reduce){.nh-hub-img{animation:none}}
+.nh-hub {
+  display: grid;
+  grid-template-columns: 220px 1fr 220px;
+  align-items: stretch;
+  gap: 24px;
+  max-width: 1120px;
+  margin: 40px auto 0;
+}
+.nh-hub-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 14px;
+}
+.nh-hub-mid {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nh-hub-img {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+  animation: nhFloat 6s ease-in-out infinite;
+  filter: drop-shadow(0 30px 40px rgba(4, 75, 171, 0.12));
+}
+@keyframes nhFloat {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.nh-hub-node {
+  text-align: left;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(4, 75, 171, 0.15);
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow:
+    0 12px 30px rgba(4, 75, 171, 0.1),
+    inset 0 1px 0 #fff;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+.nh-hub-node:hover {
+  transform: translateY(-4px);
+  border-color: #044bab;
+  box-shadow: 0 18px 36px rgba(4, 75, 171, 0.2);
+}
+.nh-hub-node p {
+  margin: 0;
+  font-weight: 600;
+  font-size: 15px;
+  color: #111;
+}
+.nh-hub-node p i {
+  color: #044bab;
+  margin-right: 6px;
+}
+.nh-hub-node span {
+  display: block;
+  font-size: 12.5px;
+  color: #555;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+.nh-hub-col.r .nh-hub-node {
+  text-align: right;
+}
+.nh-hub-col.r .nh-hub-node p i {
+  margin: 0 0 0 6px;
+}
+@media (max-width: 900px) {
+  .nh-hub {
+    grid-template-columns: 1fr 1fr;
+  }
+  .nh-hub-mid {
+    grid-column: 1/-1;
+    order: -1;
+  }
+  .nh-hub-col.r .nh-hub-node {
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nh-hub-img {
+    animation: none;
+  }
+}

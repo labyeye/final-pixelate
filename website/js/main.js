@@ -191,10 +191,24 @@ function gtag() {
       a = 0;
     async function s() {
       try {
-        const t = await fetch(`${e}?approved=true&limit=50`);
+        // data-review-filter="A|B" on the section shows only reviews whose workDone matches
+        const f = (
+          document.querySelector("[data-review-filter]")?.dataset
+            .reviewFilter || ""
+        )
+          .toLowerCase()
+          .split("|")
+          .filter(Boolean);
+        const t = await fetch(
+          `${e}?approved=true&limit=${f.length ? 500 : 50}`,
+        );
         if (!t.ok) throw new Error("Failed to fetch testimonials");
         const n = await t.json();
-        ((o = n.filter((e) => !0 === e.approved)),
+        ((o = n.filter(
+          (e) =>
+            !0 === e.approved &&
+            (!f.length || f.includes(String(e.workDone || "").toLowerCase())),
+        )),
           0 === o.length
             ? (function () {
                 const e = document.getElementById("testimonialsTrack");
