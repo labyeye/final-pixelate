@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, FileSignature, Loader2, Plus } from "lucide-react";
+import { Download, FileSignature, Loader2, Pencil, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -45,6 +45,7 @@ export default function AgreementsPage() {
   const [form, setForm] = useState(emptyForm());
   const [busy, setBusy] = useState(false);
   const [customRole, setCustomRole] = useState(false);
+  const [editing, setEditing] = useState<any>(null);
   const set = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
   const load = async () => {
@@ -69,6 +70,21 @@ export default function AgreementsPage() {
     URL.revokeObjectURL(url);
   };
 
+  const startEdit = (a: any) => {
+    const f: any = emptyForm();
+    for (const k of Object.keys(f)) f[k] = a[k] ?? "";
+    setForm(f);
+    setCustomRole(!ROLES.includes(a.role));
+    setEditing(a);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const cancelEdit = () => {
+    setEditing(null);
+    setForm(emptyForm());
+    setCustomRole(false);
+  };
+
   const create = async () => {
     if (!form.name.trim() || !form.role.trim()) {
       toast({ title: "Name and role are required", variant: "destructive" });
@@ -76,15 +92,16 @@ export default function AgreementsPage() {
     }
     setBusy(true);
     try {
-      const res = await apiFetch("/api/agreements", {
-        method: "POST",
+      const res = await apiFetch(editing ? `/api/agreements/${editing._id}` : "/api/agreements", {
+        method: editing ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed");
-      toast({ title: `Created ${data.agreementNo}` });
+      toast({ title: `${editing ? "Updated" : "Created"} ${data.agreementNo}` });
       await download(data);
+      setEditing(null);
       setForm(emptyForm());
       setCustomRole(false);
       load();
@@ -161,11 +178,13 @@ export default function AgreementsPage() {
           <Textarea rows={6} value={form.responsibilities} onChange={(e) => set("responsibilities", e.target.value)} />
         </div>
 
-        <div className="md:col-span-3">
+        <div className="flex flex-wrap items-center gap-2 md:col-span-3">
+          {editing && <span className="text-sm font-medium">Editing {editing.agreementNo}</span>}
           <Button onClick={create} disabled={busy}>
-            {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Plus className="mr-2 h-4 w-4" />}
-            Generate Work + NDA PDF
+            {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : editing ? <Pencil className="mr-2 h-4 w-4" /> : <Plus className="mr-2 h-4 w-4" />}
+            {editing ? "Save changes + PDF" : "Generate Work + NDA PDF"}
           </Button>
+          {editing && <Button variant="outline" onClick={cancelEdit} disabled={busy}>Cancel</Button>}
         </div>
       </div>
 
@@ -187,7 +206,10 @@ export default function AgreementsPage() {
                 <TableCell>{a.name}</TableCell>
                 <TableCell>{a.role}</TableCell>
                 <TableCell>{fmtDMY(a.date)}</TableCell>
-                <TableCell className="text-right">
+                <TableCell className="space-x-2 text-right">
+                  <Button size="sm" variant="outline" onClick={() => startEdit(a)}>
+                    <Pencil className="mr-1 h-4 w-4" /> Edit
+                  </Button>
                   <Button size="sm" variant="outline" onClick={() => download(a)}>
                     <Download className="mr-1 h-4 w-4" /> Download
                   </Button>

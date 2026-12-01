@@ -32,6 +32,14 @@
   },
   "dynamicRoutes": [
     {
+      "page": "/api/agreements/[id]",
+      "regex": "^/api/agreements/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/agreements/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/agreements/[id]/pdf",
       "regex": "^/api/agreements/([^/]+?)/pdf(?:/)?$",
       "routeKeys": {
