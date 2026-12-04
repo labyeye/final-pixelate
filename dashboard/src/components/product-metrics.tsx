@@ -38,6 +38,12 @@ export function ProductMetrics({ product, title }: { product: string; title: str
   const [platform, setPlatform] = useState<"web" | "app">("web");
   const [range, setRange] = useState("24h");
   const [liveMin, setLiveMin] = useState("10");
+  // Nest HR has one custom window (any number of minutes / hours / days) instead of the two preset rows.
+  const single = product === "hrms";
+  const [amount, setAmount] = useState("24");
+  const [unit, setUnit] = useState("60"); // minutes per unit
+  const windowMin = Math.max(1, Math.round((Number(amount) || 1) * Number(unit)));
+  const windowLabel = single ? `${amount || 1} ${unit === "1" ? "min" : unit === "60" ? "hours" : "days"}` : range;
   const [filters, setFilters] = useState<Record<string, string>>({});
   const [data, setData] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +51,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
 
   const load = useCallback(async () => {
     try {
-      const qs = new URLSearchParams({ product, platform, range, liveMin, ...filters });
+      const qs = new URLSearchParams({ product, platform, ...(single ? { window: String(windowMin) } : { range, liveMin }), ...filters });
       const res = await apiFetch(`/api/product-metrics?${qs}`);
       const j = await res.json();
       if (!res.ok || !j.success) throw new Error(j.error ?? "Failed to load");
@@ -57,7 +63,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
     } finally {
       setLoading(false);
     }
-  }, [product, platform, range, liveMin, filters]);
+  }, [product, platform, range, liveMin, filters, single, windowMin]);
 
   useEffect(() => {
     setLoading(true);
@@ -90,11 +96,23 @@ export function ProductMetrics({ product, title }: { product: string; title: str
           <button onClick={() => setPlatform("web")} className={`px-4 py-2 text-sm font-black uppercase flex items-center gap-1 ${platform === "web" ? "bg-[#024BAB] text-white" : "bg-white"}`}><Monitor className="w-4 h-4" /> Web</button>
           <button onClick={() => setPlatform("app")} className={`px-4 py-2 text-sm font-black uppercase flex items-center gap-1 ${platform === "app" ? "bg-[#FA731C] text-white" : "bg-white"}`}><Smartphone className="w-4 h-4" /> App</button>
         </div>
+        {single ? (
+          <div className="flex items-center border-2 border-black bg-white text-sm font-black">
+            <span className="px-3 uppercase">Last</span>
+            <input type="number" min={1} value={amount} onChange={(e) => setAmount(e.target.value)} aria-label="Window size" className="w-20 h-9 border-x-2 border-black px-2" />
+            <select value={unit} onChange={(e) => setUnit(e.target.value)} aria-label="Window unit" className="h-9 px-2 bg-white">
+              <option value="1">minutes</option>
+              <option value="60">hours</option>
+              <option value="1440">days</option>
+            </select>
+          </div>
+        ) : (
         <div className="flex border-2 border-black">
           {RANGES.map((r) => (
             <button key={r} onClick={() => setRange(r)} className={`px-4 py-2 text-sm font-black uppercase ${range === r ? "bg-black text-white" : "bg-white"}`}>{r}</button>
           ))}
         </div>
+        )}
         {Object.entries(filters).map(([k, v]) => (
           <button key={k} onClick={() => clearFilter(k)} className="border-2 border-black bg-yellow-200 px-3 py-2 text-xs font-black flex items-center gap-1" title="Remove filter">
             {DIM_LABELS[k] ?? k}: {v} <X className="w-3 h-3" />
@@ -114,16 +132,46 @@ export function ProductMetrics({ product, title }: { product: string; title: str
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-2xl font-black tracking-tighter flex items-center gap-2"><span className="inline-block w-3 h-3 rounded-full bg-green-500" /> RIGHT NOW · {n(data.live.total)} {data.live.total === 1 ? "person" : "people"} online</h2>
-            <div className="flex items-center gap-2 text-xs font-black">
+            {!single && <div className="flex items-center gap-2 text-xs font-black">
               active in last
               <div className="flex border-2 border-black">
                 {["5", "10", "15", "30", "60"].map((m) => (
                   <button key={m} onClick={() => setLiveMin(m)} className={`px-3 py-1 ${liveMin === m ? "bg-black text-white" : "bg-white"}`}>{m}m</button>
                 ))}
               </div>
-            </div>
+            </div>}
           </div>
           <p className="text-xs text-muted-foreground font-bold -mt-4">A person counts as online while their last screen view is inside this window. Idle on one screen longer than that and they drop off.</p>
+
+          {data.activity && (
+            <Card className="border-2 border-black">
+              <CardHeader>
+                <CardTitle className="font-black text-lg">Attendance activity by company (last {windowLabel}) · {data.activity.filter((c: any) => c.marked > 0).length} of {data.activity.length} active</CardTitle>
+                <p className="text-xs text-muted-foreground font-bold">Active = at least one employee checked in or out in this window. Employees = everyone except super admins. Covers web and app together.</p>
+              </CardHeader>
+              <CardContent className="overflow-auto max-h-[32rem]">
+                <Table>
+                  <TableHeader><TableRow>
+                    {["Company", "Super admin", "Marked attendance", "Last marked", "Admin last login", "Usage"].map((h) => (
+                      <TableHead key={h} className="font-black text-xs uppercase whitespace-nowrap">{h}</TableHead>
+                    ))}
+                  </TableRow></TableHeader>
+                  <TableBody>
+                    {data.activity.map((c: any) => (
+                      <TableRow key={c.id} className="text-xs">
+                        <TableCell className="font-black">{c.company}</TableCell>
+                        <TableCell>{c.superAdmin ?? "—"}<span className="block text-muted-foreground">{c.email}</span></TableCell>
+                        <TableCell className="font-black">{c.marked} of {c.employees}</TableCell>
+                        <TableCell>{c.lastMarked ? new Date(c.lastMarked).toLocaleString("en-IN") : "—"}</TableCell>
+                        <TableCell>{c.adminLastLogin ? new Date(c.adminLastLogin).toLocaleString("en-IN") : "—"}</TableCell>
+                        <TableCell className={`font-black ${c.marked ? "text-green-700" : "text-red-600"}`}>{c.marked ? "ACTIVE" : "NOT USED"}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+          )}
 
           <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
             {data.live.byScreen.length === 0 && <p className="text-sm text-muted-foreground">Nobody online in this window.</p>}
@@ -179,7 +227,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
           </div>
 
           <Card className="border-2 border-black">
-            <CardHeader><CardTitle className="font-black text-lg">Page views per {range === "7d" || range === "30d" ? "day" : "hour"} (last {range})</CardTitle></CardHeader>
+            <CardHeader><CardTitle className="font-black text-lg">Page views per {(single ? windowMin > 2880 : range === "7d" || range === "30d") ? "day" : "hour"} (last {windowLabel})</CardTitle></CardHeader>
             <CardContent>
               {hourly.length === 0 ? <p className="text-sm text-muted-foreground">No activity yet.</p> : (
                 <div className="flex items-end gap-1 h-32">
@@ -196,7 +244,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
 
           <div className="grid lg:grid-cols-2 gap-6">
             <Card className="border-2 border-black">
-              <CardHeader><CardTitle className="font-black text-lg">Top pages / screens ({range})</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="font-black text-lg">Top pages / screens ({windowLabel})</CardTitle></CardHeader>
               <CardContent>
                 <Table>
                   <TableHeader><TableRow>
@@ -230,7 +278,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
           </div>
 
           <div>
-            <h2 className="text-2xl font-black tracking-tighter">WHO &amp; WHERE · {n(data.totalEvents)} events in {range}</h2>
+            <h2 className="text-2xl font-black tracking-tighter">WHO &amp; WHERE · {n(data.totalEvents)} events in {windowLabel}</h2>
             <p className="text-xs text-muted-foreground font-bold">Click any value to filter. Filters stack, so you can combine country + browser + company + page. Location comes from the visitor&apos;s IP (city level, approximate).</p>
           </div>
           <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">

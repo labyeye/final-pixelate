@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const qs = new URLSearchParams({ platform });
-    for (const k of ["range", "liveMin", "type", "country", "region", "city", "isp", "browser", "os", "device", "ip", "tenantId", "userId", "role", "version", "path"]) {
+    for (const k of ["range", "window", "liveMin", "type", "country", "region", "city", "isp", "browser", "os", "device", "ip", "tenantId", "userId", "role", "version", "path"]) {
       const v = searchParams.get(k);
       if (v) qs.set(k, v);
     }
