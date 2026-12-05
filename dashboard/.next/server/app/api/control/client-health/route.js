@@ -1,0 +1,11 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/control/client-health/route.js")
+R.c("server/chunks/[root-of-the-server]__84b49fd3._.js")
+R.c("server/chunks/_69059c6b._.js")
+R.c("server/chunks/_95d69cb4._.js")
+R.c("server/chunks/node_modules_nodemailer_lib_39d13c62._.js")
+R.c("server/chunks/[root-of-the-server]__6dccc211._.js")
+R.c("server/chunks/node_modules_next_0700e68e._.js")
+R.c("server/chunks/node_modules_semver_fa4af7f7._.js")
+R.c("server/chunks/_next-internal_server_app_api_control_client-health_route_actions_9721ae1d.js")
+R.m(412133)
+module.exports=R.m(412133).exports

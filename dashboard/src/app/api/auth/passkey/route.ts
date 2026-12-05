@@ -74,7 +74,13 @@ export async function POST(request: NextRequest) {
       const u: any = await col.findOne({ "passkeys.id": b.response?.id });
       const pk = u?.passkeys?.find((p: any) => p.id === b.response.id);
       if (!pk) return bad("This passkey is not registered", 401);
-      if (u.loginLockUntil && new Date(u.loginLockUntil) > new Date()) return bad("Account locked. Unlock it with an emailed code first.", 423);
+      if (u.loginLockUntil && new Date(u.loginLockUntil) > new Date()) {
+        const lockedUntil = new Date(u.loginLockUntil);
+        return NextResponse.json(
+          { error: "Account locked. Unlock it with an emailed code first.", locked: true, lockedUntil: lockedUntil.toISOString() },
+          { status: 423 },
+        );
+      }
       const v = await verifyAuthenticationResponse({
         response: b.response, expectedChallenge: expected, expectedOrigin: origin, expectedRPID: rpID,
         credential: { id: pk.id, publicKey: Buffer.from(pk.publicKey, "base64url"), counter: pk.counter, transports: pk.transports },

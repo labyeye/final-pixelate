@@ -75,16 +75,6 @@ export async function POST(request: Request) {
     const res = await col.insertOne(toInsert);
     const created = { ...toInsert, _id: res.insertedId };
 
-    try {
-      await svc.createInvoice({
-        projectId: String(res.insertedId),
-        title: body.title,
-        amount: body.amount,
-        createdAt: new Date(),
-      });
-    } catch (e) {
-      console.error("Failed to create linked invoice", e);
-    }
 
     try {
       const db = await getDb();

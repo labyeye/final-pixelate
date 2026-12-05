@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import bcryptjs from "bcryptjs";
 import { requireAuth } from "@/lib/require-auth";
+import { revokeTrustedDevices } from "@/lib/trusted-device";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -22,11 +23,17 @@ export async function POST(request: NextRequest, context: RouteContext) {
     if (!id) {
       return NextResponse.json({ error: "Invalid user id" }, { status: 400 });
     }
+    const decoded = auth.decoded as any;
+    const isAdmin = String(decoded.role).toLowerCase() === "admin";
+    const isSelf = String(decoded.id) === String(id);
+    if (!isAdmin && String(decoded.id) !== String(id)) {
+      return NextResponse.json({ error: "forbidden" }, { status: 403 });
+    }
 
     const body = await request.json();
     const { currentPassword, newPassword } = body;
 
-    if (!currentPassword || !newPassword) {
+    if (!newPassword || (!isAdmin || isSelf) && !currentPassword) {
       return NextResponse.json(
         { error: "Current password and new password are required" },
         { status: 400 },
@@ -52,19 +59,22 @@ export async function POST(request: NextRequest, context: RouteContext) {
       );
     }
 
-    const isPasswordValid = await bcryptjs.compare(
-      currentPassword,
-      user.password,
-    );
-    if (!isPasswordValid) {
-      return NextResponse.json(
-        { error: "Current password is incorrect" },
-        { status: 401 },
+    if (!isAdmin || isSelf) {
+      const isPasswordValid = await bcryptjs.compare(
+        currentPassword,
+        user.password,
       );
+      if (!isPasswordValid) {
+        return NextResponse.json(
+          { error: "Current password is incorrect" },
+          { status: 401 },
+        );
+      }
     }
 
     const hashedPassword = await bcryptjs.hash(newPassword, 10);
 
+    await revokeTrustedDevices(String(id));
     const updated = await svc.updateById("users", id, {
       password: hashedPassword,
     });

@@ -56,7 +56,7 @@ export function TaskCreationModal({
     if (open) {
       Promise.all([
         apiFetch("/api/projects").then((res) => res.json()),
-        apiFetch("/api/users").then((res) => res.json()),
+        apiFetch("/api/users/directory").then((res) => res.json()),
         apiFetch("/api/clients").then((res) => res.json()),
       ])
         .then(([projectsData, usersData, clientsData]) => {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { ObjectId } from "mongodb";
-import { requireAuth } from "@/lib/require-auth";
+import { requireRole } from "@/lib/require-auth";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -15,7 +15,7 @@ async function getRouteId(context: RouteContext) {
 }
 
 export async function GET(request: Request, context: RouteContext) {
-  const auth = requireAuth(request);
+  const auth = requireRole(request, ["admin"]);
   if (auth.error) return auth.error;
   try {
     const id = await getRouteId(context);
@@ -25,7 +25,8 @@ export async function GET(request: Request, context: RouteContext) {
     const item = await svc.findById("users", id);
     if (!item)
       return NextResponse.json({ error: "Not found" }, { status: 404 });
-    return NextResponse.json(item);
+    const { password, totpSecret, backupCodes, unlockOtp, ...safe } = item;
+    return NextResponse.json(safe);
   } catch (e: any) {
     return NextResponse.json(
       { error: e.message || String(e) },
@@ -35,7 +36,7 @@ export async function GET(request: Request, context: RouteContext) {
 }
 
 export async function PUT(request: Request, context: RouteContext) {
-  const auth = requireAuth(request);
+  const auth = requireRole(request, ["admin"]);
   if (auth.error) return auth.error;
   try {
     const id = await getRouteId(context);
@@ -43,8 +44,20 @@ export async function PUT(request: Request, context: RouteContext) {
       return NextResponse.json({ error: "Invalid user id" }, { status: 400 });
     }
     const body = await request.json();
-    const updated = await svc.updateById("users", id, body);
-    return NextResponse.json(updated);
+    const {
+      password,
+      totpSecret,
+      backupCodes,
+      unlockOtp,
+      loginFailed,
+      loginLockUntil,
+      _id,
+      ...allowed
+    } = body;
+    const updated = await svc.updateById("users", id, allowed);
+    if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    const { password: _password, totpSecret: _totp, backupCodes: _codes, unlockOtp: _otp, ...safe } = updated;
+    return NextResponse.json(safe);
   } catch (e: any) {
     return NextResponse.json(
       { error: e.message || String(e) },
@@ -54,7 +67,7 @@ export async function PUT(request: Request, context: RouteContext) {
 }
 
 export async function DELETE(request: Request, context: RouteContext) {
-  const auth = requireAuth(request);
+  const auth = requireRole(request, ["admin"]);
   if (auth.error) return auth.error;
   try {
     const id = await getRouteId(context);

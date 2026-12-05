@@ -154,7 +154,13 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$bcryptjs$2f$
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$jsonwebtoken$2f$index$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/jsonwebtoken/index.js [app-route] (ecmascript)");
 ;
 ;
-const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-change-me";
+function getJwtSecret() {
+    const secret = process.env.JWT_SECRET?.trim();
+    if (!secret) {
+        throw new Error("JWT_SECRET is not configured");
+    }
+    return secret;
+}
 function hashPassword(password) {
     return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$bcryptjs$2f$index$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].hashSync(password, 10);
 }
@@ -165,14 +171,14 @@ async function verifyPasswordAsync(password, hash) {
     return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$bcryptjs$2f$index$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].compare(password, hash);
 }
 function signToken(payload, opts = {}) {
-    return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$jsonwebtoken$2f$index$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].sign(payload, JWT_SECRET, {
+    return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$jsonwebtoken$2f$index$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].sign(payload, getJwtSecret(), {
         expiresIn: "7d",
         ...opts
     });
 }
 function verifyToken(token) {
     try {
-        return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$jsonwebtoken$2f$index$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].verify(token, JWT_SECRET);
+        return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$jsonwebtoken$2f$index$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["default"].verify(token, getJwtSecret());
     } catch (e) {
         return null;
     }
@@ -695,7 +701,7 @@ async function renumberInvoices(_financialYear) {
     };
     const settingsCol = await getCollection("agencySettings");
     const settings = await settingsCol.findOne({});
-    const prefix = settings?.invoicePrefix ?? "KHT/";
+    const prefix = settings?.invoicePrefix ?? "PN/";
     const startNum = settings?.invoiceStartNumber ?? 1;
     let counter = startNum;
     for (const inv of invoices){
@@ -710,43 +716,78 @@ async function renumberInvoices(_financialYear) {
         });
         counter++;
     }
+    await (await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$mongodb$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["getDb"])()).collection("counters").updateOne({
+        _id: "invoice"
+    }, {
+        $set: {
+            seq: counter - 1
+        }
+    }, {
+        upsert: true
+    });
     return {
         updated: counter - 1
     };
 }
 async function createInvoice(invoice) {
     const col = await getCollection("invoices");
-    try {
-        const settingsCol = await getCollection("agencySettings");
-        const settings = await settingsCol.findOne({});
-        const prefix = settings?.invoicePrefix ?? "KHT/";
-        const startNum = settings?.invoiceStartNumber ?? 1;
-        const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        const regex = new RegExp(`^${escapedPrefix}(\\d+)$`);
-        const docs = await col.find({
-            invoiceNo: {
-                $regex: `^${escapedPrefix}`
-            }
-        }).project({
-            invoiceNo: 1
-        }).toArray();
-        let maxNum = startNum - 1;
-        for (const d of docs){
-            const s = String(d.invoiceNo || "");
-            const m = s.match(regex);
-            if (m) {
-                const n = parseInt(m[1], 10);
-                if (!isNaN(n) && n > maxNum) maxNum = n;
-            }
+    const settingsCol = await getCollection("agencySettings");
+    const settings = await settingsCol.findOne({});
+    const prefix = settings?.invoicePrefix ?? "PN/";
+    const startNum = settings?.invoiceStartNumber ?? 1;
+    const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const regex = new RegExp(`^${escapedPrefix}(\\d+)$`);
+    const docs = await col.find({
+        invoiceNo: {
+            $regex: `^${escapedPrefix}`
         }
-        const nextNum = maxNum + 1;
+    }).project({
+        invoiceNo: 1
+    }).toArray();
+    let maxNum = startNum - 1;
+    for (const d of docs){
+        const match = String(d.invoiceNo || "").match(regex);
+        if (match) maxNum = Math.max(maxNum, Number.parseInt(match[1], 10) || maxNum);
+    }
+    const db = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$mongodb$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["getDb"])();
+    const counters = db.collection("counters");
+    await counters.findOneAndUpdate({
+        _id: "invoice"
+    }, {
+        $setOnInsert: {
+            seq: maxNum
+        }
+    }, {
+        upsert: true,
+        returnDocument: "after"
+    });
+    await counters.updateOne({
+        _id: "invoice"
+    }, {
+        $max: {
+            seq: maxNum
+        }
+    });
+    const counter = await counters.findOneAndUpdate({
+        _id: "invoice"
+    }, {
+        $inc: {
+            seq: 1
+        }
+    }, {
+        returnDocument: "after"
+    });
+    const nextNum = Number(counter?.seq ?? maxNum + 1);
+    try {
         const padded = String(nextNum).padStart(4, "0");
         const invoiceNo = `${prefix}${padded}`;
-        const id = `KHT-${padded}`;
+        const id = `PN-${padded}`;
         const res = await col.insertOne({
             ...invoice,
             id,
             invoiceNo,
+            paidAmount: Number(invoice.paidAmount || 0),
+            balance: Math.max(0, Number(invoice.amount || 0) - Number(invoice.paidAmount || 0)),
             createdAt: new Date()
         });
         const created = {
@@ -763,15 +804,21 @@ async function createInvoice(invoice) {
             await adjustInventoryQuantities(items, "decrement");
         }
         return created;
-    } catch (e) {
-        const res = await col.insertOne({
-            ...invoice,
-            createdAt: new Date()
+    } catch (error) {
+        if (invoice.sourceBookingId && Number(error?.code) === 11000) {
+            const existing = await col.findOne({
+                sourceBookingId: String(invoice.sourceBookingId)
+            });
+            if (existing) return existing;
+        }
+        await counters.updateOne({
+            _id: "invoice"
+        }, {
+            $inc: {
+                seq: -1
+            }
         });
-        return {
-            ...invoice,
-            _id: res.insertedId
-        };
+        throw error;
     }
 }
 async function getQuotations() {
@@ -905,6 +952,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$code$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__default__as__Code$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/code.js [app-route] (ecmascript) <export default as Code>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$image$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__default__as__Image$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/image.js [app-route] (ecmascript) <export default as Image>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$play$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__default__as__PlayCircle$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/circle-play.js [app-route] (ecmascript) <export default as PlayCircle>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$calendar$2d$days$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__default__as__CalendarDays$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/calendar-days.js [app-route] (ecmascript) <export default as CalendarDays>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$settings$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__default__as__Settings$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/settings.js [app-route] (ecmascript) <export default as Settings>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mail$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__default__as__Mail$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/mail.js [app-route] (ecmascript) <export default as Mail>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$credit$2d$card$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__default__as__CreditCard$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/credit-card.js [app-route] (ecmascript) <export default as CreditCard>");
@@ -1221,6 +1269,12 @@ const navGroups = [
                 label: "Projects",
                 adminOnly: false,
                 icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$briefcase$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__default__as__Briefcase$3e$__["Briefcase"]
+            },
+            {
+                href: "/bookings",
+                label: "Shoot Bookings",
+                adminOnly: true,
+                icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$calendar$2d$days$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__$3c$export__default__as__CalendarDays$3e$__["CalendarDays"]
             },
             {
                 href: "/portal",
@@ -1730,7 +1784,11 @@ function verifyTotp(secret, code) {
 }
 const otpauthUrl = (secret, email)=>`otpauth://totp/${encodeURIComponent("Pixelate Nest CRM:" + email)}?secret=${secret}&issuer=${encodeURIComponent("Pixelate Nest CRM")}`;
 // ---- secrets at rest (AES-256-GCM, key derived from JWT_SECRET) ----------------------------------------
-const KEY = ()=>__TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].createHash("sha256").update("totp:" + (process.env.JWT_SECRET || "dev-secret-change-me")).digest();
+const KEY = ()=>{
+    const secret = process.env.JWT_SECRET?.trim();
+    if (!secret) throw new Error("JWT_SECRET is not configured");
+    return __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].createHash("sha256").update("totp:" + secret).digest();
+};
 function seal(text) {
     const iv = __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].randomBytes(12);
     const c = __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].createCipheriv("aes-256-gcm", KEY(), iv);
@@ -1897,7 +1955,7 @@ async function issueLogin(u, req, method) {
             unlockOtp: ""
         }
     });
-    await audit("login", u.email, method === "passkey" ? "User logged in (passkey)" : method === "2fa" ? "User logged in (2FA)" : "User logged in", {
+    await audit("login", u.email, method === "passkey" ? "User logged in (passkey)" : method === "2fa" ? "User logged in (2FA)" : method === "trusted-device" ? "User logged in (trusted device)" : "User logged in", {
         ip,
         ua,
         userId: u._id,
@@ -1928,7 +1986,9 @@ async function issueLogin(u, req, method) {
 
 __turbopack_context__.s([
     "requireAuth",
-    ()=>requireAuth
+    ()=>requireAuth,
+    "requireRole",
+    ()=>requireRole
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/server.js [app-route] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$auth$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/auth.ts [app-route] (ecmascript)");
@@ -1954,6 +2014,22 @@ function requireAuth(request) {
         decoded: decoded,
         error: null
     };
+}
+function requireRole(request, allowedRoles) {
+    const auth = requireAuth(request);
+    if (auth.error) return auth;
+    const decoded = auth.decoded;
+    if (!decoded?.role || !allowedRoles.includes(String(decoded.role).toLowerCase())) {
+        return {
+            decoded: null,
+            error: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json({
+                error: "forbidden"
+            }, {
+                status: 403
+            })
+        };
+    }
+    return auth;
 }
 }),
 "[project]/src/app/api/settings/client-sidebar/route.ts [app-route] (ecmascript)", ((__turbopack_context__) => {

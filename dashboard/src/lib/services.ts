@@ -404,7 +404,7 @@ export async function renumberInvoices(_financialYear?: string) {
 
   const settingsCol = await getCollection("agencySettings");
   const settings = await settingsCol.findOne({});
-  const prefix = settings?.invoicePrefix ?? "KHT/";
+  const prefix = settings?.invoicePrefix ?? "PN/";
   const startNum = settings?.invoiceStartNumber ?? 1;
 
   let counter = startNum;
@@ -414,41 +414,54 @@ export async function renumberInvoices(_financialYear?: string) {
     await col.updateOne({ _id: inv._id }, { $set: { invoiceNo } });
     counter++;
   }
+  await (await getDb()).collection("counters").updateOne(
+    { _id: "invoice" } as any,
+    { $set: { seq: counter - 1 } },
+    { upsert: true },
+  );
   return { updated: counter - 1 };
 }
 
 export async function createInvoice(invoice: any) {
   const col = await getCollection("invoices");
 
-  try {
-    const settingsCol = await getCollection("agencySettings");
-    const settings = await settingsCol.findOne({});
-    const prefix = settings?.invoicePrefix ?? "KHT/";
-    const startNum = settings?.invoiceStartNumber ?? 1;
+  const settingsCol = await getCollection("agencySettings");
+  const settings = await settingsCol.findOne({});
+  const prefix = settings?.invoicePrefix ?? "PN/";
+  const startNum = settings?.invoiceStartNumber ?? 1;
+  const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const regex = new RegExp(`^${escapedPrefix}(\\d+)$`);
+  const docs = await col.find({ invoiceNo: { $regex: `^${escapedPrefix}` } }).project({ invoiceNo: 1 }).toArray();
+  let maxNum = startNum - 1;
+  for (const d of docs) {
+    const match = String(d.invoiceNo || "").match(regex);
+    if (match) maxNum = Math.max(maxNum, Number.parseInt(match[1], 10) || maxNum);
+  }
 
-    const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const regex = new RegExp(`^${escapedPrefix}(\\d+)$`);
-    const docs = await col
-      .find({ invoiceNo: { $regex: `^${escapedPrefix}` } })
-      .project({ invoiceNo: 1 })
-      .toArray();
-    let maxNum = startNum - 1;
-    for (const d of docs) {
-      const s = String(d.invoiceNo || "");
-      const m = s.match(regex);
-      if (m) {
-        const n = parseInt(m[1], 10);
-        if (!isNaN(n) && n > maxNum) maxNum = n;
-      }
-    }
-    const nextNum = maxNum + 1;
+  const db = await getDb();
+  const counters = db.collection<{ _id: string; seq: number }>("counters");
+  await counters.findOneAndUpdate(
+    { _id: "invoice" },
+    { $setOnInsert: { seq: maxNum } },
+    { upsert: true, returnDocument: "after" },
+  );
+  await counters.updateOne({ _id: "invoice" }, { $max: { seq: maxNum } });
+  const counter = await counters.findOneAndUpdate(
+    { _id: "invoice" },
+    { $inc: { seq: 1 } },
+    { returnDocument: "after" },
+  );
+  const nextNum = Number((counter as any)?.seq ?? maxNum + 1);
+  try {
     const padded = String(nextNum).padStart(4, "0");
     const invoiceNo = `${prefix}${padded}`;
-    const id = `KHT-${padded}`;
+    const id = `PN-${padded}`;
     const res = await col.insertOne({
       ...invoice,
       id,
       invoiceNo,
+      paidAmount: Number(invoice.paidAmount || 0),
+      balance: Math.max(0, Number(invoice.amount || 0) - Number(invoice.paidAmount || 0)),
       createdAt: new Date(),
     });
     const created = {
@@ -469,9 +482,18 @@ export async function createInvoice(invoice: any) {
       await adjustInventoryQuantities(items, "decrement");
     }
     return created;
-  } catch (e) {
-    const res = await col.insertOne({ ...invoice, createdAt: new Date() });
-    return { ...invoice, _id: res.insertedId };
+  } catch (error) {
+    if (
+      invoice.sourceBookingId &&
+      Number((error as any)?.code) === 11000
+    ) {
+      const existing = await col.findOne({
+        sourceBookingId: String(invoice.sourceBookingId),
+      });
+      if (existing) return existing as any;
+    }
+    await counters.updateOne({ _id: "invoice" }, { $inc: { seq: -1 } });
+    throw error;
   }
 }
 

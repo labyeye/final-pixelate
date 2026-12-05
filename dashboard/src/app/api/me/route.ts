@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
-import { verifyToken, verifyPassword, hashPassword } from "@/lib/auth";
+import { verifyPassword } from "@/lib/auth";
+import { requireAuth } from "@/lib/require-auth";
+import { revokeTrustedDevices } from "@/lib/trusted-device";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -13,15 +15,10 @@ export async function OPTIONS() {
 }
 
 export async function GET(request: Request) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
-    const auth = request.headers.get("authorization") || "";
-    const token = auth.replace("Bearer ", "");
-    const decoded: any = token ? verifyToken(token) : null;
-    if (!decoded)
-      return NextResponse.json(
-        { error: "unauthorized" },
-        { status: 401, headers: CORS },
-      );
+    const decoded = auth.decoded as any;
     const user = await svc.findById("users", decoded.id);
     if (!user)
       return NextResponse.json(
@@ -29,8 +26,8 @@ export async function GET(request: Request) {
         { status: 404, headers: CORS },
       );
 
-    delete user.password;
-    return NextResponse.json(user, { headers: CORS });
+    const { password, totpSecret, backupCodes, unlockOtp, loginFailed, loginLockUntil, ...safe } = user;
+    return NextResponse.json(safe, { headers: CORS });
   } catch (e: any) {
     return NextResponse.json(
       { error: e.message || String(e) },
@@ -40,28 +37,23 @@ export async function GET(request: Request) {
 }
 
 export async function PATCH(request: Request) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
-    const auth = request.headers.get("authorization") || "";
-    const token = auth.replace("Bearer ", "");
-    const decoded: any = token ? verifyToken(token) : null;
-    if (!decoded)
-      return NextResponse.json(
-        { error: "unauthorized" },
-        { status: 401, headers: CORS },
-      );
+    const decoded = auth.decoded as any;
     const body = await request.json();
-
-    if (body.role) delete body.role;
-
-    if (body.password) delete body.password;
-    const updated = await svc.updateById("users", decoded.id, body);
+    const allowed = ["name", "phone", "avatar", "avatarUrl", "profilePicture"];
+    const updates = Object.fromEntries(
+      allowed.filter((key) => body[key] !== undefined).map((key) => [key, body[key]]),
+    );
+    const updated = await svc.updateById("users", decoded.id, updates);
     if (!updated)
       return NextResponse.json(
         { error: "not found" },
         { status: 404, headers: CORS },
       );
-    if (updated.password) delete updated.password;
-    return NextResponse.json(updated, { headers: CORS });
+    const { password, totpSecret, backupCodes, unlockOtp, loginFailed, loginLockUntil, ...safe } = updated;
+    return NextResponse.json(safe, { headers: CORS });
   } catch (e: any) {
     return NextResponse.json(
       { error: e.message || String(e) },
@@ -71,28 +63,35 @@ export async function PATCH(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
-    const auth = request.headers.get("authorization") || "";
-    const token = auth.replace("Bearer ", "");
-    const decoded: any = token ? verifyToken(token) : null;
-    if (!decoded)
-      return NextResponse.json(
-        { error: "unauthorized" },
-        { status: 401, headers: CORS },
-      );
+    const decoded = auth.decoded as any;
     const body = await request.json();
     if (body.action !== "change-password")
       return NextResponse.json(
         { error: "invalid action" },
         { status: 400, headers: CORS },
       );
-    const { newPassword } = body;
-    if (!newPassword)
+    const { currentPassword, newPassword } = body;
+    if (!currentPassword || !newPassword)
       return NextResponse.json(
         { error: "missing fields" },
         { status: 400, headers: CORS },
       );
-
+    if (newPassword.length < 8)
+      return NextResponse.json(
+        { error: "New password must be at least 8 characters" },
+        { status: 400, headers: CORS },
+      );
+    const user = await svc.findById("users", decoded.id);
+    if (!user?.password || !(await verifyPassword(currentPassword, user.password))) {
+      return NextResponse.json(
+        { error: "current password is incorrect" },
+        { status: 401, headers: CORS },
+      );
+    }
+    await revokeTrustedDevices(String(decoded.id));
     await svc.updateById("users", decoded.id, { password: newPassword });
     return NextResponse.json({ success: true }, { headers: CORS });
   } catch (e: any) {

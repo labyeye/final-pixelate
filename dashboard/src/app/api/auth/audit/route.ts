@@ -3,7 +3,7 @@ import { requireAuth } from "@/lib/require-auth";
 import { getDb } from "@/lib/mongodb";
 
 // Admin-only sign-in audit: logins, failures, locks, resets, 2FA/passkey changes.
-const TYPES = ["login", "login_failed", "account_locked", "account_unlocked", "password_reset", "session_revoked", "2fa_enabled", "2fa_disabled", "passkey_added", "passkey_removed"];
+const TYPES = ["login", "login_failed", "account_locked", "account_unlocked", "password_reset", "session_revoked", "2fa_enabled", "2fa_disabled", "passkey_added", "passkey_removed", "trusted_device_added"];
 export async function GET(request: NextRequest) {
   const a = requireAuth(request);
   if (a.error) return a.error;

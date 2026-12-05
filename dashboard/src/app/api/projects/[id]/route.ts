@@ -75,38 +75,6 @@ export async function PUT(
       ...body,
       updatedAt: new Date(),
     });
-    try {
-      const col = await svc.getCollection("invoices");
-      await col.updateMany(
-        { projectId: String(id) },
-        {
-          $set: {
-            title: body.title,
-            amount: body.amount,
-            updatedAt: new Date(),
-          },
-        },
-      );
-
-      if (
-        body.status === "COMPLETED" ||
-        (updated && updated.status === "COMPLETED")
-      ) {
-        const existing = await col.findOne({ projectId: String(id) });
-        if (!existing) {
-          await col.insertOne({
-            projectId: String(id),
-            title: body.title ?? updated?.title ?? "",
-            amount: body.amount ?? updated?.amount ?? 0,
-            clientId: body.clientId ?? updated?.clientId ?? null,
-            createdAt: new Date(),
-          });
-        }
-      }
-    } catch (e) {
-      console.error("Failed to update/create linked invoices", e);
-    }
-
     if (updated && (updated.clientId || updated.client)) {
       try {
         const db = await getDb();

@@ -92,12 +92,14 @@ export default function InventoryModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) throw new Error("Save failed");
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(result.error || "Save failed");
       setOpen(false);
       form.reset();
       if (onSaved) onSaved();
     } catch (e) {
       console.error(e);
+      alert(e instanceof Error ? e.message : "Failed to save inventory item");
     }
   };
 

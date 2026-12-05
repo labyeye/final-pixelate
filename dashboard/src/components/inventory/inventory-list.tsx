@@ -190,15 +190,20 @@ export default function InventoryList() {
                         if (!window.confirm("Delete this inventory item?"))
                           return;
                         try {
-                          const res = await fetch(
+                          const res = await apiFetch(
                             `/api/inventory/${it._id ?? it.id}`,
                             { method: "DELETE" },
                           );
-                          if (!res.ok) throw new Error("Delete failed");
+                          const result = await res.json().catch(() => ({}));
+                          if (!res.ok) {
+                            throw new Error(result.error || "Delete failed");
+                          }
                           await load();
                         } catch (e) {
                           console.error(e);
-                          alert("Failed to delete item");
+                          alert(
+                            e instanceof Error ? e.message : "Failed to delete item",
+                          );
                         }
                       }}
                     >

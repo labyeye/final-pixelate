@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { requireAuth } from "@/lib/require-auth";
+import { requireRole } from "@/lib/require-auth";
+import { writeAuditLog } from "@/lib/audit";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -24,14 +26,26 @@ export async function GET(request: Request, { params }: RouteContext) {
 }
 
 export async function PUT(request: Request, { params }: RouteContext) {
-  const auth = requireAuth(request);
+  const auth = requireRole(request, ["admin", "finance"]);
   if (auth.error) return auth.error;
   try {
     const { id } = await params;
     const body = await request.json();
+    const before = await svc.findById("invoices", id);
+    delete body.invoiceNo;
+    delete body._id;
+    delete body.id;
     const updated = await svc.updateById("invoices", id, {
       ...body,
       updatedAt: new Date(),
+    });
+    await writeAuditLog({
+      actorId: String((auth.decoded as any).id),
+      action: "update",
+      entityType: "invoice",
+      entityId: id,
+      before,
+      after: updated,
     });
     return NextResponse.json(updated);
   } catch (e: any) {
@@ -43,7 +57,7 @@ export async function PUT(request: Request, { params }: RouteContext) {
 }
 
 export async function DELETE(request: Request, { params }: RouteContext) {
-  const auth = requireAuth(request);
+  const auth = requireRole(request, ["admin", "finance"]);
   if (auth.error) return auth.error;
   try {
     const { id } = await params;

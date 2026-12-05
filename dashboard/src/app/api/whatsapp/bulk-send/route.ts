@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import getDb from "@/lib/mongodb";
+import { requireRole } from "@/lib/require-auth";
 
 interface BulkMessageRequest {
   contacts: Array<{
@@ -134,6 +135,8 @@ function formatPhoneNumber(phone: string): string {
 }
 
 export async function POST(request: NextRequest) {
+  const auth = requireRole(request, ["admin", "staff", "marketing"]);
+  if (auth.error) return auth.error;
   try {
     const body: BulkMessageRequest = await request.json();
     const { contacts, template_name = "bni_outreach", services } = body;

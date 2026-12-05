@@ -4,6 +4,7 @@ import { clearLoginRateLimit } from "@/lib/login-rate-limiter";
 import {
   usersCol, newOtp, hashOtp, sendOtpMail, passwordProblem, verifyTotp, unseal, revokeSessions, audit, clientInfo,
 } from "@/lib/security";
+import { revokeTrustedDevices } from "@/lib/trusted-device";
 
 // Forgot password, two ways (like NestHR):
 //   POST { email }                                   -> emails a 6-digit code (same reply if the account does not exist)
@@ -52,6 +53,7 @@ export async function POST(request: Request) {
     }
     if (!ok) return bad("Wrong code");
 
+    await revokeTrustedDevices(String(u._id));
     await col.updateOne({ _id: u._id }, { $set: { password: hashPassword(password), loginFailed: 0, passwordChangedAt: new Date() }, $unset: { loginLockUntil: "", unlockOtp: "" } });
     clearLoginRateLimit(email);
     await revokeSessions(u._id);

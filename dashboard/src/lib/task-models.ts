@@ -41,6 +41,7 @@ export interface Task {
   tags?: string[];
 
   createdBy?: string;
+  requesterId?: string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
 }

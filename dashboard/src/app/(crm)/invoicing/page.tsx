@@ -74,7 +74,13 @@ const calculateInvoiceTotals = (invoice: any) => {
     0,
   );
   const discount = Number(invoice?.discount ?? 0);
-  const tax = (Math.max(0, subtotal - discount) * 18) / 100;
+  const taxable = Math.max(0, subtotal - discount);
+  const tax =
+    invoice?.tax != null
+      ? Number(invoice.tax)
+      : invoice?.applyGst === false
+        ? 0
+        : (taxable * Number(invoice?.gstPercent ?? 18)) / 100;
   const total = subtotal - discount + tax;
   const paidAmount = Number(invoice?.paidAmount ?? invoice?.paid ?? 0);
 

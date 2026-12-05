@@ -119,10 +119,8 @@ export default function ProfilePage() {
     try {
       const formData = new FormData();
       formData.append("file", profilePictureFile);
-      formData.append("userId", String(user?.id || user?._id));
-      formData.append("fileName", `profile-${user?.id || user?._id}`);
 
-      const uploadRes = await apiFetch("/api/upload", {
+      const uploadRes = await apiFetch("/api/upload/avatar", {
         method: "POST",
         body: formData,
       });
@@ -134,8 +132,8 @@ export default function ProfilePage() {
       const uploadData = await uploadRes.json();
       const imageUrl = uploadData.url || uploadData.path || uploadData.filename;
 
-      const updateRes = await apiFetch(`/api/users/${user?.id || user?._id}`, {
-        method: "PUT",
+      const updateRes = await apiFetch("/api/me", {
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           profilePicture: imageUrl,

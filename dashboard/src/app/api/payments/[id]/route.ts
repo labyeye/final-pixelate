@@ -2,12 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import { getCollection } from "@/lib/services";
 import { ObjectId } from "mongodb";
 import { requireAuth } from "@/lib/require-auth";
+import { requireRole } from "@/lib/require-auth";
 
 export async function DELETE(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const auth = requireAuth(req);
+  const auth = requireRole(req, ["admin", "finance"]);
   if (auth.error) return auth.error;
   try {
     const { searchParams } = new URL(req.url);
@@ -92,7 +93,7 @@ export async function PATCH(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const auth = requireAuth(req);
+  const auth = requireRole(req, ["admin", "finance"]);
   if (auth.error) return auth.error;
   try {
     const { invoiceId, index, amount, date, mode, remarks } = await req.json();
@@ -140,6 +141,12 @@ export async function PATCH(
     );
 
     const totalAmount = Number(invoice.amount || 0);
+    if (newPaidAmount > totalAmount) {
+      return NextResponse.json(
+        { error: "Payment history exceeds invoice balance", balance: Math.max(0, totalAmount) },
+        { status: 400 },
+      );
+    }
     let newStatus = "PENDING";
     if (newPaidAmount >= totalAmount) {
       newStatus = "PAID";

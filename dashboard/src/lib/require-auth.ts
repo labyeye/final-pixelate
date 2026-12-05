@@ -23,3 +23,20 @@ export function requireAuth(request: Request): AuthSuccess | AuthFailure {
     error: null,
   };
 }
+
+export function requireRole(
+  request: Request,
+  allowedRoles: string[],
+): AuthSuccess | AuthFailure {
+  const auth = requireAuth(request);
+  if (auth.error) return auth;
+
+  const decoded = auth.decoded as any;
+  if (!decoded?.role || !allowedRoles.includes(String(decoded.role).toLowerCase())) {
+    return {
+      decoded: null,
+      error: NextResponse.json({ error: "forbidden" }, { status: 403 }),
+    };
+  }
+  return auth;
+}

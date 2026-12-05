@@ -41,7 +41,11 @@ export const otpauthUrl = (secret: string, email: string) =>
   `otpauth://totp/${encodeURIComponent("Pixelate Nest CRM:" + email)}?secret=${secret}&issuer=${encodeURIComponent("Pixelate Nest CRM")}`;
 
 // ---- secrets at rest (AES-256-GCM, key derived from JWT_SECRET) ----------------------------------------
-const KEY = () => crypto.createHash("sha256").update("totp:" + (process.env.JWT_SECRET || "dev-secret-change-me")).digest();
+const KEY = () => {
+  const secret = process.env.JWT_SECRET?.trim();
+  if (!secret) throw new Error("JWT_SECRET is not configured");
+  return crypto.createHash("sha256").update("totp:" + secret).digest();
+};
 export function seal(text: string) {
   const iv = crypto.randomBytes(12);
   const c = crypto.createCipheriv("aes-256-gcm", KEY(), iv);
@@ -133,13 +137,13 @@ export async function revokeSessions(userId: any, opts: { exceptSid?: string; si
 }
 
 // Creates the session row, signs the JWT and returns the login response body (password and passkey logins share this).
-export async function issueLogin(u: any, req: Request, method: "password" | "2fa" | "passkey") {
+export async function issueLogin(u: any, req: Request, method: "password" | "2fa" | "passkey" | "trusted-device") {
   const sid = crypto.randomUUID();
   const { ip, ua } = clientInfo(req);
   const db = await getDb();
   await db.collection("auth_sessions").insertOne({ sid, userId: String(u._id), email: u.email, ip, ua, method, createdAt: new Date(), exp: new Date(Date.now() + 7 * 864e5) });
   await db.collection("users").updateOne({ _id: u._id }, { $set: { loginFailed: 0 }, $unset: { loginLockUntil: "", unlockOtp: "" } });
-  await audit("login", u.email, method === "passkey" ? "User logged in (passkey)" : method === "2fa" ? "User logged in (2FA)" : "User logged in", { ip, ua, userId: u._id, adminName: u.name });
+  await audit("login", u.email, method === "passkey" ? "User logged in (passkey)" : method === "2fa" ? "User logged in (2FA)" : method === "trusted-device" ? "User logged in (trusted device)" : "User logged in", { ip, ua, userId: u._id, adminName: u.name });
   const token = signToken({ id: u._id, email: u.email, role: u.role, clientId: u.clientId, sid });
   return { token, user: { id: u._id, email: u.email, name: u.name, role: u.role, allowedPages: u.allowedPages, clientId: u.clientId } };
 }

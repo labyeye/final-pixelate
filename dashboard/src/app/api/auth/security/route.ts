@@ -3,6 +3,7 @@ import QRCode from "qrcode";
 import { requireAuth } from "@/lib/require-auth";
 import { verifyPasswordAsync } from "@/lib/auth";
 import { audit, clientInfo, usersCol, findUserById, newSecret, otpauthUrl, verifyTotp, seal, unseal, newBackupCodes } from "@/lib/security";
+import { revokeTrustedDevices } from "@/lib/trusted-device";
 
 // Account security for the signed-in user (TOTP 2FA + backup codes).
 //   GET                                   -> { totpEnabled, backupCodesLeft }
@@ -58,6 +59,7 @@ export async function POST(request: NextRequest) {
     }
     if (b.action === "disable") {
       if (!u.password || !(await verifyPasswordAsync(String(b.password || ""), u.password))) return bad("Password is wrong");
+      await revokeTrustedDevices(String(u._id));
       await col.updateOne({ _id: u._id }, { $unset: { totpEnabled: "", totpSecret: "", backupCodes: "", totpPending: "" } });
       await audit("2fa_disabled", u.email, "Two-factor authentication turned off", clientInfo(request));
       return NextResponse.json({ ok: true });

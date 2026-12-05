@@ -5,7 +5,11 @@ import { makeCertificate } from "./welcome-certificate";
 // Welcome flow for CRM-created accounts: Gmail envelope mail -> public animated postcard page + WhatsApp template.
 // The card link carries the login details AES-GCM encrypted (stateless, 7-day expiry). Mail clients can't run
 // animation/JS, so the mail shows a static envelope and the animation lives on the /welcome/[token] page.
-const KEY = () => crypto.createHash("sha256").update(process.env.WELCOME_SECRET || process.env.JWT_SECRET || "dev-secret-change-me").digest();
+const KEY = () => {
+  const secret = process.env.WELCOME_SECRET?.trim() || process.env.JWT_SECRET?.trim();
+  if (!secret) throw new Error("WELCOME_SECRET or JWT_SECRET is not configured");
+  return crypto.createHash("sha256").update(secret).digest();
+};
 
 // Brand colours (sampled from the Pixelate Nest logo).
 export const BRAND = { blue: "#0048A8", navy: "#0A2A5E", orange: "#F87018", ink: "#1a2233" };

@@ -38,39 +38,33 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         const storedUserId = sessionStorage.getItem("userId");
         const token = localStorage.getItem("auth_token");
 
-        if (!storedUserId || !token) {
+        if (!token) {
           setUser(null);
           return;
         }
 
-        const res = await apiFetch("/api/users", {
+        const res = await apiFetch("/api/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) {
+          sessionStorage.removeItem("userId");
           setUser(null);
           return;
         }
-        const allUsers = (await res.json()) as User[];
+        const currentUser = (await res.json()) as User;
         if (!mounted) return;
-        if (Array.isArray(allUsers)) {
-          const foundUser = allUsers.find(
-            (u) =>
-              (u.id ?? (u._id as any)) ===
-              (isNaN(Number(storedUserId))
-                ? storedUserId
-                : Number(storedUserId)),
-          );
-          if (foundUser) {
-            setUser(foundUser);
-          } else {
-            sessionStorage.removeItem("userId");
-            setUser(null);
-          }
-        } else {
+        const currentUserId = currentUser.id ?? currentUser._id;
+        if (
+          !currentUserId ||
+          (storedUserId && String(currentUserId) !== storedUserId)
+        ) {
+          sessionStorage.removeItem("userId");
           setUser(null);
+          return;
         }
+        setUser(currentUser);
       } catch (e) {
-        console.error("Could not access users or session storage.", e);
+        console.error("Could not load the current user.", e);
         setUser(null);
       } finally {
         if (mounted) setLoading(false);
@@ -105,18 +99,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       try {
         const token = localStorage.getItem("auth_token");
         if (!token) return;
-        const res = await apiFetch("/api/users", {
+        const res = await apiFetch("/api/me", {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) return;
-        const allUsers = (await res.json()) as User[];
-        if (!Array.isArray(allUsers)) return;
-        const normalized = allUsers.find((u) => {
-          const candidate = u.id ?? (u._id as any);
-          return String(candidate) === String(userId);
-        });
-        if (normalized) setUser(normalized);
-      } catch (e) {}
+        const currentUser = (await res.json()) as User;
+        const currentUserId = currentUser.id ?? currentUser._id;
+        if (currentUserId && String(currentUserId) === String(userId)) {
+          setUser(currentUser);
+        }
+      } catch (e) {
+        console.error("Could not load the signed-in user after login.", e);
+      }
     })();
     return true;
   };

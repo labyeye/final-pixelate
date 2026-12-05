@@ -1,0 +1,1091 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import {
+  AlertCircle,
+  CalendarDays,
+  Clock3,
+  Plus,
+  RefreshCw,
+  Users,
+  Video,
+  Wrench,
+} from "lucide-react";
+import { apiFetch } from "@/lib/api-fetch";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { StatCard } from "@/components/ui/stat-card";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { useToast } from "@/hooks/use-toast";
+
+type BookingOption = {
+  id: string;
+  name?: string;
+  title?: string;
+  clientId?: string;
+  jobRole?: string;
+  itemName?: string;
+  category?: string;
+  quantityAvailable?: number;
+  unit?: string;
+  price?: number;
+};
+
+type BookingOptions = {
+  clients: BookingOption[];
+  projects: BookingOption[];
+  teamMembers: BookingOption[];
+  inventory: BookingOption[];
+  services: BookingOption[];
+};
+
+type ScheduleDraft = {
+  date: string;
+  startTime: string;
+  endTime: string;
+  venueName: string;
+  venueAddress: string;
+  teamMemberIds: string[];
+  inventoryItems: Array<{ inventoryId: string; quantity: number }>;
+};
+
+type BookingItemDraft = {
+  name: string;
+  description: string;
+  quantity: string;
+  rate: string;
+};
+
+type BookingDraft = {
+  clientId: string;
+  projectId: string;
+  title: string;
+  dueDate: string;
+  schedule: ScheduleDraft[];
+  items: BookingItemDraft[];
+  discount: string;
+  applyGst: boolean;
+  gstRate: string;
+  notes: string;
+};
+
+type Booking = {
+  _id: string;
+  bookingNo: string;
+  clientName: string;
+  projectTitle?: string;
+  title: string;
+  schedule: Array<
+    Omit<ScheduleDraft, "inventoryItems"> & {
+      inventoryItems: Array<{
+        inventoryId: string;
+        quantity: number;
+        itemName: string;
+      }>;
+        teamMembers: Array<{ memberId: string; name: string; jobRole: string }>;
+    }
+  >;
+  items: Array<{ amount: number }>;
+  totalAmount: number;
+  status: string;
+  invoiceNo?: string;
+  invoiceStatus?: string;
+  invoiceError?: string;
+  createdAt: string;
+};
+
+const today = () => {
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+};
+
+const createScheduleDraft = (): ScheduleDraft => ({
+  date: today(),
+  startTime: "",
+  endTime: "",
+  venueName: "",
+  venueAddress: "",
+  teamMemberIds: [],
+  inventoryItems: [],
+});
+
+const createBookingDraft = (): BookingDraft => ({
+  clientId: "",
+  projectId: "",
+  title: "",
+  dueDate: "",
+  schedule: [createScheduleDraft()],
+  items: [{ name: "Social media shoot", description: "", quantity: "1", rate: "" }],
+  discount: "0",
+  applyGst: false,
+  gstRate: "18",
+  notes: "",
+});
+
+const formatCurrency = (amount: number) =>
+  `₹${Number(amount || 0).toLocaleString("en-IN", {
+    maximumFractionDigits: 2,
+  })}`;
+
+const formatDate = (value: string) => {
+  if (!value) return "Date not set";
+  const [year, month, day] = value.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+};
+
+const fieldClass =
+  "h-10 w-full rounded-md border border-black/20 bg-white px-3 text-sm outline-none transition focus:border-[#024BAB] focus:ring-2 focus:ring-[#024BAB]/20";
+
+export default function BookingsPage() {
+  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [options, setOptions] = useState<BookingOptions>({
+    clients: [],
+    projects: [],
+    teamMembers: [],
+    inventory: [],
+    services: [],
+  });
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [form, setForm] = useState<BookingDraft>(createBookingDraft);
+  const [saving, setSaving] = useState(false);
+  const [busyBookingId, setBusyBookingId] = useState("");
+  const { toast } = useToast();
+
+  const loadData = async () => {
+    setLoadError("");
+    try {
+      const [bookingResponse, optionsResponse] = await Promise.all([
+        apiFetch("/api/bookings", { cache: "no-store" }),
+        apiFetch("/api/bookings/options", { cache: "no-store" }),
+      ]);
+      if (!bookingResponse.ok || !optionsResponse.ok) {
+        throw new Error("Could not load bookings or booking options.");
+      }
+      const [bookingData, optionsData] = await Promise.all([
+        bookingResponse.json(),
+        optionsResponse.json(),
+      ]);
+      setBookings(Array.isArray(bookingData) ? bookingData : []);
+      setOptions({
+        clients: Array.isArray(optionsData.clients) ? optionsData.clients : [],
+        projects: Array.isArray(optionsData.projects) ? optionsData.projects : [],
+        teamMembers: Array.isArray(optionsData.teamMembers)
+          ? optionsData.teamMembers
+          : [],
+        inventory: Array.isArray(optionsData.inventory)
+          ? optionsData.inventory
+          : [],
+        services: Array.isArray(optionsData.services) ? optionsData.services : [],
+      });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Could not load bookings.";
+      setLoadError(message);
+      console.error("Failed to load shoot bookings:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    void loadData();
+  }, []);
+
+  const selectedProjects = useMemo(
+    () => options.projects.filter((project) => project.clientId === form.clientId),
+    [form.clientId, options.projects],
+  );
+  const subtotal = useMemo(
+    () =>
+      form.items.reduce(
+        (sum, item) =>
+          sum + Number(item.quantity || 0) * Number(item.rate || 0),
+        0,
+      ),
+    [form.items],
+  );
+  const discount = Math.max(0, Number(form.discount || 0));
+  const taxable = Math.max(0, subtotal - discount);
+  const tax = form.applyGst
+    ? (taxable * Math.max(0, Number(form.gstRate || 0))) / 100
+    : 0;
+  const total = taxable + tax;
+  const upcomingCount = bookings.filter(
+    (booking) =>
+      booking.status !== "cancelled" &&
+      (booking.schedule || []).some((slot) => slot.date >= today()),
+  ).length;
+  const pendingInvoices = bookings.filter(
+    (booking) => booking.invoiceStatus === "failed",
+  ).length;
+
+  const updateSchedule = (index: number, patch: Partial<ScheduleDraft>) => {
+    setForm((current) => ({
+      ...current,
+      schedule: current.schedule.map((slot, slotIndex) =>
+        slotIndex === index ? { ...slot, ...patch } : slot,
+      ),
+    }));
+  };
+
+  const toggleTeamMember = (index: number, memberId: string) => {
+    const slot = form.schedule[index];
+    const selected = slot.teamMemberIds.includes(memberId);
+    updateSchedule(index, {
+      teamMemberIds: selected
+        ? slot.teamMemberIds.filter((id) => id !== memberId)
+        : [...slot.teamMemberIds, memberId],
+    });
+  };
+
+  const toggleInventory = (index: number, inventoryId: string) => {
+    const slot = form.schedule[index];
+    const selected = slot.inventoryItems.some(
+      (item) => item.inventoryId === inventoryId,
+    );
+    updateSchedule(index, {
+      inventoryItems: selected
+        ? slot.inventoryItems.filter((item) => item.inventoryId !== inventoryId)
+        : [...slot.inventoryItems, { inventoryId, quantity: 1 }],
+    });
+  };
+
+  const updateItem = (index: number, patch: Partial<BookingItemDraft>) => {
+    setForm((current) => ({
+      ...current,
+      items: current.items.map((item, itemIndex) =>
+        itemIndex === index ? { ...item, ...patch } : item,
+      ),
+    }));
+  };
+
+  const handleCreate = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (saving) return;
+    if (discount > subtotal) {
+      toast({
+        title: "Check the discount",
+        description: "Discount cannot be greater than the service subtotal.",
+        variant: "destructive",
+      });
+      return;
+    }
+    setSaving(true);
+    try {
+      const response = await apiFetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          clientId: form.clientId,
+          projectId: form.projectId || null,
+          title: form.title,
+          dueDate: form.dueDate,
+          schedule: form.schedule,
+          items: form.items.map((item) => ({
+            ...item,
+            quantity: Number(item.quantity || 0),
+            rate: Number(item.rate || 0),
+          })),
+          discount,
+          gstRate: form.applyGst ? Number(form.gstRate || 0) : 0,
+          notes: form.notes,
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (result.bookingId) {
+          await loadData();
+          setDialogOpen(false);
+          setForm(createBookingDraft());
+          toast({
+            title: "Booking saved; invoice needs retry",
+            description:
+              "The booking is in the list. Use Retry invoice when the invoice service is available.",
+            variant: "destructive",
+          });
+          return;
+        }
+        throw new Error(
+          result.error || "Booking could not be saved.",
+        );
+      }
+      toast({
+        title: "Booking created",
+        description: `Draft invoice ${result.invoiceNo || ""} is ready in Invoicing.`,
+      });
+      setDialogOpen(false);
+      setForm(createBookingDraft());
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Could not create booking",
+        description:
+          error instanceof Error ? error.message : "Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const updateStatus = async (booking: Booking, status: string) => {
+    setBusyBookingId(booking._id);
+    try {
+      const response = await apiFetch(`/api/bookings/${booking._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(result.error || "Booking status could not be updated.");
+      }
+      toast({ title: "Booking updated", description: `Status: ${status.replaceAll("_", " ")}.` });
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Update failed",
+        description:
+          error instanceof Error ? error.message : "Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setBusyBookingId("");
+    }
+  };
+
+  const retryInvoice = async (booking: Booking) => {
+    setBusyBookingId(booking._id);
+    try {
+      const response = await apiFetch(`/api/bookings/${booking._id}/invoice`, {
+        method: "POST",
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(result.error || "Draft invoice could not be generated.");
+      }
+      toast({
+        title: "Draft invoice generated",
+        description: `${result.invoiceNo || result.id || "Invoice"} is ready.`,
+      });
+      await loadData();
+    } catch (error) {
+      toast({
+        title: "Invoice generation failed",
+        description:
+          error instanceof Error ? error.message : "Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setBusyBookingId("");
+    }
+  };
+
+  return (
+    <div className="space-y-7">
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div className="mb-2 flex items-center gap-2 text-sm font-bold text-[#024BAB]">
+            <CalendarDays className="h-4 w-4" />
+            SHOOT & PRODUCTION SCHEDULING
+          </div>
+          <h1 className="text-3xl font-black tracking-tight sm:text-4xl">
+            Bookings
+          </h1>
+          <p className="mt-1 text-muted-foreground">
+            Schedule client shoots, assign your team and reserve reusable gear.
+          </p>
+        </div>
+        <Button
+          onClick={() => {
+            setForm(createBookingDraft());
+            setDialogOpen(true);
+          }}
+          disabled={!options.clients.length}
+          className="font-bold"
+        >
+          <Plus className="mr-2 h-4 w-4" />
+          New booking
+        </Button>
+      </header>
+
+      <div className="grid gap-4 sm:grid-cols-3">
+        <StatCard
+          icon={CalendarDays}
+          label="Total bookings"
+          value={bookings.length}
+          sub="All booking records"
+          iconVariant="primary"
+        />
+        <StatCard
+          icon={Clock3}
+          label="Upcoming"
+          value={upcomingCount}
+          sub="Not cancelled"
+          iconVariant="secondary"
+        />
+        <StatCard
+          icon={AlertCircle}
+          label="Invoice retry needed"
+          value={pendingInvoices}
+          sub="Booking saved; invoice pending"
+          iconVariant="primary"
+        />
+      </div>
+
+      {loadError && (
+        <div className="flex items-center justify-between gap-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          <span>{loadError}</span>
+          <Button variant="outline" size="sm" onClick={() => void loadData()}>
+            <RefreshCw className="mr-2 h-4 w-4" />
+            Retry
+          </Button>
+        </div>
+      )}
+
+      <section className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm">
+        <div className="flex flex-col gap-3 border-b border-black/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-bold">Recent bookings</h2>
+            <p className="text-sm text-muted-foreground">
+              Draft invoices are created automatically and are never sent.
+            </p>
+          </div>
+          <Link
+            href="/invoicing"
+            className="text-sm font-bold text-[#024BAB] hover:underline"
+          >
+            Open invoicing
+          </Link>
+        </div>
+        <div className="overflow-x-auto">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Booking</TableHead>
+                <TableHead>Client / project</TableHead>
+                <TableHead>Shoot schedule</TableHead>
+                <TableHead>Team & gear</TableHead>
+                <TableHead>Amount / invoice</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {loading ? (
+                <TableRow>
+                  <TableCell colSpan={6} className="py-12 text-center text-muted-foreground">
+                    Loading bookings…
+                  </TableCell>
+                </TableRow>
+              ) : bookings.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={6} className="py-14 text-center">
+                    <div className="mx-auto flex max-w-sm flex-col items-center gap-2 text-muted-foreground">
+                      <Video className="h-9 w-9 opacity-40" />
+                      <p className="font-semibold">No bookings yet</p>
+                      <p className="text-sm">Create your first shoot or production booking.</p>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ) : (
+                bookings.map((booking) => {
+                  const schedule = booking.schedule || [];
+                  const members = Array.from(
+                    new Map(
+                      schedule
+                        .flatMap((slot) => slot.teamMembers || [])
+                        .map((member) => [member.memberId, member]),
+                    ).values(),
+                  );
+                  const equipment = Array.from(
+                    new Set(
+                      schedule.flatMap((slot) =>
+                        (slot.inventoryItems || []).map((item) => item.itemName),
+                      ),
+                    ),
+                  );
+                  return (
+                    <TableRow key={booking._id}>
+                      <TableCell className="min-w-40">
+                        <div className="font-bold">{booking.bookingNo}</div>
+                        <div className="max-w-48 truncate text-sm text-muted-foreground">
+                          {booking.title}
+                        </div>
+                      </TableCell>
+                      <TableCell className="min-w-40">
+                        <div className="font-medium">{booking.clientName}</div>
+                        {booking.projectTitle && (
+                          <div className="max-w-48 truncate text-sm text-muted-foreground">
+                            {booking.projectTitle}
+                          </div>
+                        )}
+                      </TableCell>
+                      <TableCell className="min-w-44">
+                        {schedule.slice(0, 2).map((slot, index) => (
+                          <div key={`${slot.date}-${index}`} className="text-sm">
+                            <span className="font-medium">{formatDate(slot.date)}</span>
+                            {slot.startTime && (
+                              <span className="text-muted-foreground">
+                                {" "}· {slot.startTime}–{slot.endTime}
+                              </span>
+                            )}
+                            {slot.venueName && (
+                              <div className="truncate text-xs text-muted-foreground">
+                                {slot.venueName}
+                              </div>
+                            )}
+                          </div>
+                        ))}
+                        {schedule.length > 2 && (
+                          <div className="text-xs text-muted-foreground">
+                            +{schedule.length - 2} more slot(s)
+                          </div>
+                        )}
+                      </TableCell>
+                      <TableCell className="min-w-36">
+                        <div className="flex items-center gap-1.5 text-sm">
+                          <Users className="h-3.5 w-3.5 text-muted-foreground" />
+                          {members.length ? members.map((member) => member.name).join(", ") : "No team assigned"}
+                        </div>
+                        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                          <Wrench className="h-3.5 w-3.5" />
+                          {equipment.length ? equipment.join(", ") : "No gear"}
+                        </div>
+                      </TableCell>
+                      <TableCell className="min-w-36">
+                        <div className="font-bold">{formatCurrency(booking.totalAmount)}</div>
+                        {booking.invoiceStatus === "failed" ? (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="mt-1 h-7 px-2 text-xs"
+                            disabled={busyBookingId === booking._id}
+                            onClick={() => void retryInvoice(booking)}
+                          >
+                            <RefreshCw className="mr-1 h-3 w-3" />
+                            Retry invoice
+                          </Button>
+                        ) : (
+                          <div className="text-xs text-muted-foreground">
+                            {booking.invoiceNo || "Draft invoice"}
+                          </div>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <select
+                          aria-label={`Status for ${booking.bookingNo}`}
+                          value={booking.status}
+                          disabled={
+                            busyBookingId === booking._id ||
+                            booking.status === "cancelled"
+                          }
+                          onChange={(event) =>
+                            void updateStatus(booking, event.target.value)
+                          }
+                          className="h-9 rounded-md border border-black/20 bg-white px-2 text-sm capitalize"
+                        >
+                          <option value="pending">Pending</option>
+                          <option value="confirmed">Confirmed</option>
+                          <option value="in_progress">In progress</option>
+                          <option value="completed">Completed</option>
+                          <option value="cancelled">Cancelled</option>
+                        </select>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
+              )}
+            </TableBody>
+          </Table>
+        </div>
+      </section>
+
+      <Dialog
+        open={dialogOpen}
+        onOpenChange={(open) => {
+          setDialogOpen(open);
+          if (!open && !saving) setForm(createBookingDraft());
+        }}
+      >
+        <DialogContent className="max-h-[92vh] max-w-5xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-black">
+              Create shoot booking
+            </DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleCreate} className="space-y-6">
+            <section className="grid gap-4 rounded-lg border border-black/10 bg-muted/20 p-4 md:grid-cols-2">
+              <label className="space-y-1.5 text-sm font-semibold">
+                Client
+                <select
+                  required
+                  value={form.clientId}
+                  onChange={(event) =>
+                    setForm((current) => ({
+                      ...current,
+                      clientId: event.target.value,
+                      projectId: "",
+                    }))
+                  }
+                  className={fieldClass}
+                >
+                  <option value="">Select a client</option>
+                  {options.clients.map((client) => (
+                    <option key={client.id} value={client.id}>
+                      {client.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="space-y-1.5 text-sm font-semibold">
+                Link project (optional)
+                <select
+                  value={form.projectId}
+                  onChange={(event) =>
+                    setForm((current) => ({ ...current, projectId: event.target.value }))
+                  }
+                  disabled={!form.clientId}
+                  className={fieldClass}
+                >
+                  <option value="">No project selected</option>
+                  {selectedProjects.map((project) => (
+                    <option key={project.id} value={project.id}>
+                      {project.title}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="space-y-1.5 text-sm font-semibold md:col-span-2">
+                Booking / shoot name
+                <Input
+                  required
+                  minLength={2}
+                  maxLength={160}
+                  value={form.title}
+                  onChange={(event) =>
+                    setForm((current) => ({ ...current, title: event.target.value }))
+                  }
+                  placeholder="e.g. Product launch shoot"
+                />
+              </label>
+            </section>
+
+            <section className="space-y-4">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <h3 className="font-bold">Shoot schedule</h3>
+                  <p className="text-sm text-muted-foreground">
+                    Gear is reserved for these dates and time windows.
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    setForm((current) => ({
+                      ...current,
+                      schedule: [...current.schedule, createScheduleDraft()],
+                    }))
+                  }
+                >
+                  <Plus className="mr-1 h-4 w-4" />
+                  Add slot
+                </Button>
+              </div>
+              {form.schedule.map((slot, index) => (
+                <div key={index} className="space-y-4 rounded-lg border border-black/10 p-4">
+                  <div className="flex items-center justify-between">
+                    <h4 className="font-semibold">Slot {index + 1}</h4>
+                    {form.schedule.length > 1 && (
+                      <button
+                        type="button"
+                        className="text-sm font-semibold text-red-600 hover:underline"
+                        onClick={() =>
+                          setForm((current) => ({
+                            ...current,
+                            schedule: current.schedule.filter((_, slotIndex) => slotIndex !== index),
+                          }))
+                        }
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    <label className="space-y-1.5 text-sm font-medium">
+                      Date
+                      <Input
+                        type="date"
+                        required
+                        value={slot.date}
+                        onChange={(event) => updateSchedule(index, { date: event.target.value })}
+                      />
+                    </label>
+                    <label className="space-y-1.5 text-sm font-medium">
+                      Start time
+                      <Input
+                        type="time"
+                        value={slot.startTime}
+                        onChange={(event) =>
+                          updateSchedule(index, { startTime: event.target.value })
+                        }
+                      />
+                    </label>
+                    <label className="space-y-1.5 text-sm font-medium">
+                      End time
+                      <Input
+                        type="time"
+                        value={slot.endTime}
+                        onChange={(event) =>
+                          updateSchedule(index, { endTime: event.target.value })
+                        }
+                      />
+                    </label>
+                    <label className="space-y-1.5 text-sm font-medium">
+                      Shoot / venue name
+                      <Input
+                        value={slot.venueName}
+                        onChange={(event) =>
+                          updateSchedule(index, { venueName: event.target.value })
+                        }
+                        placeholder="Studio, client office…"
+                      />
+                    </label>
+                    <label className="space-y-1.5 text-sm font-medium sm:col-span-2 lg:col-span-4">
+                      Venue address
+                      <Input
+                        value={slot.venueAddress}
+                        onChange={(event) =>
+                          updateSchedule(index, { venueAddress: event.target.value })
+                        }
+                        placeholder="Address or location notes"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="grid gap-4 lg:grid-cols-2">
+                    <div className="space-y-2">
+                      <h5 className="text-sm font-bold">Assign team members</h5>
+                      {options.teamMembers.length ? (
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          {options.teamMembers.map((member) => (
+                            <label
+                              key={member.id}
+                              className="flex cursor-pointer items-center gap-2 rounded-md border border-black/10 p-2 text-sm hover:bg-muted/40"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={slot.teamMemberIds.includes(member.id)}
+                                onChange={() => toggleTeamMember(index, member.id)}
+                                className="h-4 w-4 accent-[#024BAB]"
+                              />
+                              <span className="min-w-0">
+                                <span className="block truncate font-medium">{member.name}</span>
+                                <span className="block truncate text-xs text-muted-foreground">
+                                  {member.jobRole}
+                                </span>
+                              </span>
+                            </label>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">
+                          No team members with a job role are available.
+                        </p>
+                      )}
+                    </div>
+                    <div className="space-y-2">
+                      <h5 className="text-sm font-bold">Reserve equipment</h5>
+                      {options.inventory.length ? (
+                        <div className="max-h-52 space-y-2 overflow-y-auto rounded-md border border-black/10 p-2">
+                          {options.inventory.map((item) => {
+                            const selected = slot.inventoryItems.find(
+                              (selection) => selection.inventoryId === item.id,
+                            );
+                            return (
+                              <div
+                                key={item.id}
+                                className="flex items-center gap-2 border-b border-black/5 pb-2 last:border-0 last:pb-0"
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={!!selected}
+                                  onChange={() => toggleInventory(index, item.id)}
+                                  aria-label={`Reserve ${item.itemName}`}
+                                  className="h-4 w-4 accent-[#024BAB]"
+                                />
+                                <span className="min-w-0 flex-1 truncate text-sm">
+                                  <span className="font-medium">{item.itemName}</span>
+                                  <span className="ml-1 text-xs text-muted-foreground">
+                                    {item.category} · {item.quantityAvailable} {item.unit} available
+                                  </span>
+                                </span>
+                                {selected && (
+                                  <Input
+                                    type="number"
+                                    min={1}
+                                    max={item.quantityAvailable}
+                                    aria-label={`${item.itemName} quantity`}
+                                    value={selected.quantity}
+                                    onChange={(event) =>
+                                      updateSchedule(index, {
+                                        inventoryItems: slot.inventoryItems.map((selection) =>
+                                          selection.inventoryId === item.id
+                                            ? {
+                                                ...selection,
+                                                quantity: Number(event.target.value || 1),
+                                              }
+                                            : selection,
+                                        ),
+                                      })
+                                    }
+                                    className="h-8 w-20"
+                                  />
+                                )}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">
+                          Add available equipment in Inventory first.
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </section>
+
+            <section className="space-y-4 rounded-lg border border-black/10 p-4">
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <h3 className="font-bold">Services & pricing</h3>
+                  <p className="text-sm text-muted-foreground">
+                    A draft invoice is created from these line items.
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    setForm((current) => ({
+                      ...current,
+                      items: [
+                        ...current.items,
+                        { name: "", description: "", quantity: "1", rate: "" },
+                      ],
+                    }))
+                  }
+                >
+                  <Plus className="mr-1 h-4 w-4" />
+                  Add service
+                </Button>
+              </div>
+              <datalist id="booking-service-options">
+                {options.services.map((service) => (
+                  <option key={service.id} value={service.name} />
+                ))}
+              </datalist>
+              {form.items.map((item, index) => (
+                <div key={index} className="grid gap-3 rounded-md bg-muted/20 p-3 sm:grid-cols-12">
+                  <label className="space-y-1 text-sm font-medium sm:col-span-4">
+                    Service
+                    <Input
+                      required
+                      list="booking-service-options"
+                      value={item.name}
+                      onChange={(event) => updateItem(index, { name: event.target.value })}
+                      placeholder="Social media shoot"
+                    />
+                  </label>
+                  <label className="space-y-1 text-sm font-medium sm:col-span-3">
+                    Description
+                    <Input
+                      value={item.description}
+                      onChange={(event) =>
+                        updateItem(index, { description: event.target.value })
+                      }
+                      placeholder="Deliverables / notes"
+                    />
+                  </label>
+                  <label className="space-y-1 text-sm font-medium sm:col-span-2">
+                    Qty
+                    <Input
+                      type="number"
+                      min={0.01}
+                      step="0.01"
+                      required
+                      value={item.quantity}
+                      onChange={(event) =>
+                        updateItem(index, { quantity: event.target.value })
+                      }
+                    />
+                  </label>
+                  <label className="space-y-1 text-sm font-medium sm:col-span-2">
+                    Rate (₹)
+                    <Input
+                      type="number"
+                      min={0}
+                      step="0.01"
+                      required
+                      value={item.rate}
+                      onChange={(event) =>
+                        updateItem(index, { rate: event.target.value })
+                      }
+                    />
+                  </label>
+                  <div className="flex items-end justify-between sm:col-span-1 sm:justify-end">
+                    <span className="pb-2 text-sm font-bold">
+                      {formatCurrency(Number(item.quantity || 0) * Number(item.rate || 0))}
+                    </span>
+                    {form.items.length > 1 && (
+                      <button
+                        type="button"
+                        className="pb-2 pl-2 text-xs font-semibold text-red-600"
+                        onClick={() =>
+                          setForm((current) => ({
+                            ...current,
+                            items: current.items.filter((_, itemIndex) => itemIndex !== index),
+                          }))
+                        }
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ))}
+
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="space-y-3">
+                  <label className="flex items-center gap-2 text-sm font-semibold">
+                    <input
+                      type="checkbox"
+                      checked={form.applyGst}
+                      onChange={(event) =>
+                        setForm((current) => ({ ...current, applyGst: event.target.checked }))
+                      }
+                      className="h-4 w-4 accent-[#024BAB]"
+                    />
+                    Apply GST
+                  </label>
+                  {form.applyGst && (
+                    <label className="block max-w-40 space-y-1.5 text-sm font-medium">
+                      GST rate (%)
+                      <Input
+                        type="number"
+                        min={0}
+                        max={100}
+                        step="0.01"
+                        value={form.gstRate}
+                        onChange={(event) =>
+                          setForm((current) => ({ ...current, gstRate: event.target.value }))
+                        }
+                      />
+                    </label>
+                  )}
+                  <label className="block max-w-48 space-y-1.5 text-sm font-medium">
+                    Discount (₹)
+                    <Input
+                      type="number"
+                      min={0}
+                      step="0.01"
+                      value={form.discount}
+                      onChange={(event) =>
+                        setForm((current) => ({ ...current, discount: event.target.value }))
+                      }
+                    />
+                  </label>
+                  <label className="block max-w-56 space-y-1.5 text-sm font-medium">
+                    Invoice due date (optional)
+                    <Input
+                      type="date"
+                      value={form.dueDate}
+                      onChange={(event) =>
+                        setForm((current) => ({ ...current, dueDate: event.target.value }))
+                      }
+                    />
+                  </label>
+                </div>
+                <div className="space-y-2 rounded-lg bg-[#F4F7FC] p-4 text-sm">
+                  <div className="flex justify-between">
+                    <span>Subtotal</span>
+                    <span>{formatCurrency(subtotal)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Discount</span>
+                    <span>− {formatCurrency(discount)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>GST {form.applyGst ? `(${form.gstRate}%)` : ""}</span>
+                    <span>{formatCurrency(tax)}</span>
+                  </div>
+                  <div className="mt-2 flex justify-between border-t border-black/10 pt-3 text-base font-black">
+                    <span>Total</span>
+                    <span>{formatCurrency(total)}</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <label className="block space-y-1.5 text-sm font-medium">
+              Internal notes
+              <textarea
+                value={form.notes}
+                maxLength={2000}
+                onChange={(event) =>
+                  setForm((current) => ({ ...current, notes: event.target.value }))
+                }
+                rows={3}
+                className="w-full rounded-md border border-black/20 bg-white p-3 text-sm outline-none focus:border-[#024BAB] focus:ring-2 focus:ring-[#024BAB]/20"
+                placeholder="Production notes, equipment handling, special instructions…"
+              />
+            </label>
+
+            <div className="flex flex-col-reverse justify-between gap-3 border-t border-black/10 pt-4 sm:flex-row sm:items-center">
+              <p className="text-xs text-muted-foreground">
+                Saves the booking and a draft invoice. Nothing is emailed or sent on WhatsApp.
+              </p>
+              <div className="flex gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setDialogOpen(false)}
+                  disabled={saving}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={saving}>
+                  {saving ? "Saving…" : "Create booking & draft invoice"}
+                </Button>
+              </div>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

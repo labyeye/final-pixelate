@@ -2,6 +2,7 @@ var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/tasks/ro
 R.c("server/chunks/node_modules_next_a7fcf8a4._.js")
 R.c("server/chunks/node_modules_@opentelemetry_api_build_esm_7e8f41ca._.js")
 R.c("server/chunks/node_modules_nodemailer_f0e2e4c8._.js")
+R.c("server/chunks/node_modules_zod_v3_f358d7b3._.js")
 R.c("server/chunks/node_modules_851ac2f1._.js")
 R.c("server/chunks/[root-of-the-server]__2fe26c41._.js")
 R.c("server/chunks/_next-internal_server_app_api_tasks_route_actions_84c37746.js")

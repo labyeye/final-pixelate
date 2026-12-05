@@ -70,36 +70,31 @@ const AuthProvider = ({ children })=>{
                     try {
                         const storedUserId = sessionStorage.getItem("userId");
                         const token = localStorage.getItem("auth_token");
-                        if (!storedUserId || !token) {
+                        if (!token) {
                             setUser(null);
                             return;
                         }
-                        const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/users", {
+                        const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/me", {
                             headers: {
                                 Authorization: `Bearer ${token}`
                             }
                         });
                         if (!res.ok) {
+                            sessionStorage.removeItem("userId");
                             setUser(null);
                             return;
                         }
-                        const allUsers = await res.json();
+                        const currentUser = await res.json();
                         if (!mounted) return;
-                        if (Array.isArray(allUsers)) {
-                            const foundUser = allUsers.find({
-                                "AuthProvider.useEffect.foundUser": (u)=>(u.id ?? u._id) === (isNaN(Number(storedUserId)) ? storedUserId : Number(storedUserId))
-                            }["AuthProvider.useEffect.foundUser"]);
-                            if (foundUser) {
-                                setUser(foundUser);
-                            } else {
-                                sessionStorage.removeItem("userId");
-                                setUser(null);
-                            }
-                        } else {
+                        const currentUserId = currentUser.id ?? currentUser._id;
+                        if (!currentUserId || storedUserId && String(currentUserId) !== storedUserId) {
+                            sessionStorage.removeItem("userId");
                             setUser(null);
+                            return;
                         }
+                        setUser(currentUser);
                     } catch (e) {
-                        console.error("Could not access users or session storage.", e);
+                        console.error("Could not load the current user.", e);
                         setUser(null);
                     } finally{
                         if (mounted) setLoading(false);
@@ -141,20 +136,20 @@ const AuthProvider = ({ children })=>{
             try {
                 const token = localStorage.getItem("auth_token");
                 if (!token) return;
-                const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/users", {
+                const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/me", {
                     headers: {
                         Authorization: `Bearer ${token}`
                     }
                 });
                 if (!res.ok) return;
-                const allUsers = await res.json();
-                if (!Array.isArray(allUsers)) return;
-                const normalized = allUsers.find((u)=>{
-                    const candidate = u.id ?? u._id;
-                    return String(candidate) === String(userId);
-                });
-                if (normalized) setUser(normalized);
-            } catch (e) {}
+                const currentUser = await res.json();
+                const currentUserId = currentUser.id ?? currentUser._id;
+                if (currentUserId && String(currentUserId) === String(userId)) {
+                    setUser(currentUser);
+                }
+            } catch (e) {
+                console.error("Could not load the signed-in user after login.", e);
+            }
         })();
         return true;
     };
@@ -234,7 +229,7 @@ const AuthProvider = ({ children })=>{
         children: children
     }, void 0, false, {
         fileName: "[project]/src/hooks/use-auth.tsx",
-        lineNumber: 191,
+        lineNumber: 185,
         columnNumber: 5
     }, ("TURBOPACK compile-time value", void 0));
 };
@@ -377,6 +372,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$code$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Code$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/code.js [app-client] (ecmascript) <export default as Code>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Image$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/image.js [app-client] (ecmascript) <export default as Image>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$play$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__PlayCircle$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/circle-play.js [app-client] (ecmascript) <export default as PlayCircle>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$calendar$2d$days$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CalendarDays$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/calendar-days.js [app-client] (ecmascript) <export default as CalendarDays>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$settings$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Settings$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/settings.js [app-client] (ecmascript) <export default as Settings>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mail$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mail$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/mail.js [app-client] (ecmascript) <export default as Mail>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$credit$2d$card$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CreditCard$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/credit-card.js [app-client] (ecmascript) <export default as CreditCard>");
@@ -693,6 +689,12 @@ const navGroups = [
                 label: "Projects",
                 adminOnly: false,
                 icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$briefcase$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Briefcase$3e$__["Briefcase"]
+            },
+            {
+                href: "/bookings",
+                label: "Shoot Bookings",
+                adminOnly: true,
+                icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$calendar$2d$days$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CalendarDays$3e$__["CalendarDays"]
             },
             {
                 href: "/portal",

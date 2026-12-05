@@ -1,13 +1,17 @@
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
-import { requireAuth } from "@/lib/require-auth";
+import { requireRole } from "@/lib/require-auth";
 
 export async function GET(request: Request) {
-  const auth = requireAuth(request);
+  const auth = requireRole(request, ["admin"]);
   if (auth.error) return auth.error;
   try {
     const items = await svc.getUsers();
-    return NextResponse.json(items, {
+    const safeItems = items.map((item: any) => {
+      const { password, totpSecret, backupCodes, unlockOtp, ...safe } = item;
+      return safe;
+    });
+    return NextResponse.json(safeItems, {
       headers: { "Cache-Control": "private, max-age=30, stale-while-revalidate=60" },
     });
   } catch (e: any) {
@@ -19,7 +23,7 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const auth = requireAuth(request);
+  const auth = requireRole(request, ["admin"]);
   if (auth.error) return auth.error;
   try {
     const body = await request.json();

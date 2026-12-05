@@ -1228,7 +1228,7 @@ export default function DashboardPage() {
           fetchDashboardData("/api/invoices"),
           fetchDashboardData("/api/quotations"),
           fetchDashboardData("/api/expenses"),
-          fetchDashboardData("/api/users"),
+          fetchDashboardData("/api/users/directory"),
           fetchDashboardData("/api/tasks"),
           fetchDashboardData("/api/clients"),
         ]);

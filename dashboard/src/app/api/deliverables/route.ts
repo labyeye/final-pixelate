@@ -1,0 +1,45 @@
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import * as svc from "@/lib/services";
+import { requireAuth, requireRole } from "@/lib/require-auth";
+
+const DeliverableSchema = z.object({
+  projectId: z.string().min(1),
+  taskId: z.string().optional(),
+  title: z.string().trim().min(1),
+  version: z.coerce.number().int().positive().default(1),
+  fileUrl: z.string().min(1),
+  status: z.enum(["draft", "internal-review", "client-review", "approved", "revision"]).default("draft"),
+  feedback: z.array(z.unknown()).optional(),
+  revisionNo: z.coerce.number().int().nonnegative().default(0),
+});
+
+export async function GET(request: NextRequest) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
+  const { searchParams } = new URL(request.url);
+  const projectId = searchParams.get("projectId");
+  if (!projectId) return NextResponse.json({ error: "projectId is required" }, { status: 400 });
+  const col = await svc.getCollection("deliverables");
+  return NextResponse.json(await col.find({ projectId }).sort({ createdAt: -1 }).toArray());
+}
+
+export async function POST(request: NextRequest) {
+  const auth = requireRole(request, ["admin", "staff", "project_manager"]);
+  if (auth.error) return auth.error;
+  const parsed = DeliverableSchema.safeParse(await request.json());
+  if (!parsed.success) {
+    return NextResponse.json({ error: "Invalid deliverable", details: parsed.error.flatten() }, { status: 400 });
+  }
+  const now = new Date();
+  const doc = {
+    ...parsed.data,
+    createdBy: String((auth.decoded as any).id),
+    updatedBy: String((auth.decoded as any).id),
+    createdAt: now,
+    updatedAt: now,
+  };
+  const col = await svc.getCollection("deliverables");
+  const result = await col.insertOne(doc);
+  return NextResponse.json({ ...doc, _id: result.insertedId }, { status: 201 });
+}

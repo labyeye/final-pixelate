@@ -132,7 +132,7 @@ export default function SupportPage() {
         .then((r) => r.json())
         .then(setClients)
         .catch(console.error);
-      apiFetch("/api/users")
+      apiFetch("/api/users/directory")
         .then((r) => r.json())
         .then(setUsers)
         .catch(console.error);

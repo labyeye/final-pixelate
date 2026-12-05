@@ -1,9 +1,10 @@
 "use client";
 import { apiFetch } from "@/lib/api-fetch";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { startAuthentication } from "@simplewebauthn/browser";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import {
   Card,
   CardContent,
@@ -24,7 +25,10 @@ function LoginContent() {
   const [loading, setLoading] = useState(false);
   const [code, setCode] = useState("");
   const [needCode, setNeedCode] = useState(false);
+  const [rememberDevice, setRememberDevice] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [lockedUntil, setLockedUntil] = useState<number | null>(null);
+  const [lockSeconds, setLockSeconds] = useState(0);
   const [otp, setOtp] = useState("");
   const [otpSent, setOtpSent] = useState(false);
   const [msg, setMsg] = useState("");
@@ -34,6 +38,29 @@ function LoginContent() {
   const [useTotp, setUseTotp] = useState(false);
   const [fCode, setFCode] = useState("");
   const [fPass, setFPass] = useState("");
+
+  useEffect(() => {
+    if (lockedUntil === null) return;
+    const timer = window.setInterval(() => {
+      const remaining = Math.max(0, Math.ceil((lockedUntil - Date.now()) / 1000));
+      setLockSeconds(remaining);
+      if (remaining === 0) {
+        setLocked(false);
+        setLockedUntil(null);
+        setMsg("The lock period has ended. You can try signing in again.");
+      }
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [lockedUntil]);
+
+  function showLockout(body: any) {
+    setLocked(true);
+    const until = Date.parse(body.lockedUntil);
+    if (Number.isFinite(until)) {
+      setLockedUntil(until);
+      setLockSeconds(Math.max(0, Math.ceil((until - Date.now()) / 1000)));
+    }
+  }
 
   function finish(body: any) {
     const { token, user } = body;
@@ -51,7 +78,10 @@ function LoginContent() {
       if (!o.res.ok) throw new Error(o.body?.error || "Passkeys are not available here");
       const response = await startAuthentication({ optionsJSON: o.body.options });
       const r = await post("/api/auth/passkey", { action: "login", cid: o.body.cid, response });
-      if (!r.res.ok) throw new Error(r.body?.error || "Passkey sign-in failed");
+      if (!r.res.ok) {
+        if (r.body?.locked) showLockout(r.body);
+        throw new Error(r.body?.error || "Passkey sign-in failed");
+      }
       finish(r.body);
     } catch (err: any) {
       setMsg(err?.name === "NotAllowedError" ? "Passkey sign-in was cancelled" : err?.message || "Passkey sign-in failed");
@@ -86,9 +116,9 @@ function LoginContent() {
     setLoading(true);
     setMsg("");
     try {
-      const { res, body } = await post("/api/auth/login", { email, password, ...(needCode ? { code } : {}) });
+      const { res, body } = await post("/api/auth/login", { email, password, rememberDevice, ...(needCode ? { code } : {}) });
       if (body?.twoFactorRequired) { setNeedCode(true); return; }
-      if (body?.locked) setLocked(true);
+      if (body?.locked) showLockout(body);
       if (!res.ok) throw new Error(body?.error || "Login failed");
       finish(body);
     } catch (err: any) {
@@ -106,7 +136,7 @@ function LoginContent() {
   }
   async function verifyUnlock() {
     const { res, body } = await post("/api/auth/unlock", { email, otp });
-    if (res.ok) { setLocked(false); setOtpSent(false); setOtp(""); setMsg("Account unlocked. Sign in again."); }
+    if (res.ok) { setLocked(false); setLockedUntil(null); setLockSeconds(0); setOtpSent(false); setOtp(""); setCode(""); setMsg("Account unlocked. Sign in again."); }
     else setMsg(body?.error || "Wrong code");
   }
 
@@ -159,6 +189,18 @@ function LoginContent() {
                 required
               />
             </div>
+            <div className="flex items-center justify-between gap-3">
+              <label htmlFor="remember-device" className="text-sm font-medium">
+                <span className="block">Remember this device for 30 days</span>
+                <span className="text-xs text-muted-foreground">Skip the authenticator code after successful verification.</span>
+              </label>
+              <Switch
+                id="remember-device"
+                checked={rememberDevice}
+                onCheckedChange={setRememberDevice}
+                disabled={loading || locked}
+              />
+            </div>
             {needCode && (
               <div className="space-y-2">
                 <label className="block text-sm font-medium">Authenticator code (or a backup code)</label>
@@ -172,7 +214,7 @@ function LoginContent() {
           </form>
           {!forgot && (
             <div className="mt-4 flex flex-col gap-2">
-              <Button type="button" variant="outline" className="w-full" onClick={passkeyLogin} disabled={loading}>Sign in with a passkey</Button>
+              <Button type="button" variant="outline" className="w-full" onClick={passkeyLogin} disabled={loading || locked}>Sign in with a passkey</Button>
               <button type="button" className="text-sm font-bold underline" onClick={() => { setForgot(true); setMsg(""); }}>Forgot password?</button>
             </div>
           )}
@@ -197,6 +239,11 @@ function LoginContent() {
           )}
           {locked && (
             <div className="mt-4 space-y-2 border-t-2 border-black pt-4">
+              {lockSeconds > 0 && (
+                <p className="text-sm text-muted-foreground">
+                  You can try again in {Math.floor(lockSeconds / 60)}:{String(lockSeconds % 60).padStart(2, "0")}, or unlock now with an email code.
+                </p>
+              )}
               <p className="text-sm font-bold">Unlock with an emailed code</p>
               {!otpSent ? (
                 <Button type="button" variant="outline" className="w-full" onClick={sendUnlock}>Email me a code</Button>

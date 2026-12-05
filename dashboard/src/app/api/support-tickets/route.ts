@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { ObjectId } from "mongodb";
-import { verifyToken } from "@/lib/auth";
+import { requireAuth, requireRole } from "@/lib/require-auth";
 
 export async function GET(request: NextRequest) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
     const { searchParams } = new URL(request.url);
     const clientId = searchParams.get("clientId");
     const source = searchParams.get("source"); // "hrms" | "nestleads" — the product a ticket came from
 
-    const auth = request.headers.get("authorization") || "";
-    const token = auth.replace("Bearer ", "");
-    const decoded: any = token ? verifyToken(token) : null;
+    const decoded: any = auth.decoded;
 
     const col = await svc.getCollection("supportTickets");
     let filter: Record<string, any> = {};
@@ -40,12 +40,9 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
-    const auth = request.headers.get("authorization") || "";
-    const token = auth.replace("Bearer ", "");
-    if (!verifyToken(token)) {
-      return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-    }
 
     const ticketData = await request.json();
     const col = await svc.getCollection("supportTickets");

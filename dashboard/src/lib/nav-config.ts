@@ -326,6 +326,12 @@ export const navGroups = [
         icon: Briefcase,
       },
       {
+        href: "/bookings",
+        label: "Shoot Bookings",
+        adminOnly: true,
+        icon: CalendarDays,
+      },
+      {
         href: "/portal",
         label: "Client Portal",
         adminOnly: true,

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
+import { requireRole } from "@/lib/require-auth";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -25,6 +26,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = requireRole(request, ["admin", "marketing", "staff"]);
+  if (auth.error) return auth.error;
   try {
     const body = await request.json();
     const col = await svc.getCollection("blogs");

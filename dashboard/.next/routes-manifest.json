@@ -32,6 +32,14 @@
   },
   "dynamicRoutes": [
     {
+      "page": "/api/ad-campaigns/[id]",
+      "regex": "^/api/ad\\-campaigns/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/ad\\-campaigns/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/agreements/[id]",
       "regex": "^/api/agreements/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -62,6 +70,22 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/blogs/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/bookings/[id]",
+      "regex": "^/api/bookings/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/bookings/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/bookings/[id]/invoice",
+      "regex": "^/api/bookings/([^/]+?)/invoice(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/bookings/(?<nxtPid>[^/]+?)/invoice(?:/)?$"
     },
     {
       "page": "/api/brand-guides/[id]",
@@ -102,6 +126,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/clients/(?<nxtPid>[^/]+?)/meta\\-token(?:/)?$"
+    },
+    {
+      "page": "/api/deliverables/[id]",
+      "regex": "^/api/deliverables/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/deliverables/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
       "page": "/api/emi/[id]",
@@ -160,6 +192,30 @@
       "namedRegex": "^/api/invoices/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/invoices/[id]/payment-link",
+      "regex": "^/api/invoices/([^/]+?)/payment\\-link(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/invoices/(?<nxtPid>[^/]+?)/payment\\-link(?:/)?$"
+    },
+    {
+      "page": "/api/leads/[id]",
+      "regex": "^/api/leads/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/leads/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/milestones/[id]",
+      "regex": "^/api/milestones/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/milestones/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/nestleads-offers/[id]",
       "regex": "^/api/nestleads\\-offers/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -182,6 +238,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/onboarding/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/payment-links/[token]",
+      "regex": "^/api/payment\\-links/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/api/payment\\-links/(?<nxtPtoken>[^/]+?)(?:/)?$"
     },
     {
       "page": "/api/payments/[id]",
@@ -255,6 +319,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/services/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/sops/[id]",
+      "regex": "^/api/sops/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/sops/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
       "page": "/api/support/[hrmsTicketId]/status",
@@ -455,10 +527,28 @@
       "namedRegex": "^/api/account\\-deletions(?:/)?$"
     },
     {
+      "page": "/api/activities",
+      "regex": "^/api/activities(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/activities(?:/)?$"
+    },
+    {
+      "page": "/api/ad-campaigns",
+      "regex": "^/api/ad\\-campaigns(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/ad\\-campaigns(?:/)?$"
+    },
+    {
       "page": "/api/agreements",
       "regex": "^/api/agreements(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/agreements(?:/)?$"
+    },
+    {
+      "page": "/api/ai/suggestions",
+      "regex": "^/api/ai/suggestions(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/ai/suggestions(?:/)?$"
     },
     {
       "page": "/api/announcement",
@@ -533,6 +623,18 @@
       "namedRegex": "^/api/blogs(?:/)?$"
     },
     {
+      "page": "/api/bookings",
+      "regex": "^/api/bookings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/bookings(?:/)?$"
+    },
+    {
+      "page": "/api/bookings/options",
+      "regex": "^/api/bookings/options(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/bookings/options(?:/)?$"
+    },
+    {
       "page": "/api/brand-guides",
       "regex": "^/api/brand\\-guides(?:/)?$",
       "routeKeys": {},
@@ -557,6 +659,42 @@
       "namedRegex": "^/api/clients(?:/)?$"
     },
     {
+      "page": "/api/content-items",
+      "regex": "^/api/content\\-items(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/content\\-items(?:/)?$"
+    },
+    {
+      "page": "/api/control/client-health",
+      "regex": "^/api/control/client\\-health(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/control/client\\-health(?:/)?$"
+    },
+    {
+      "page": "/api/control/founder",
+      "regex": "^/api/control/founder(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/control/founder(?:/)?$"
+    },
+    {
+      "page": "/api/control/sla",
+      "regex": "^/api/control/sla(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/control/sla(?:/)?$"
+    },
+    {
+      "page": "/api/control/weekly-summary",
+      "regex": "^/api/control/weekly\\-summary(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/control/weekly\\-summary(?:/)?$"
+    },
+    {
+      "page": "/api/credit-notes",
+      "regex": "^/api/credit\\-notes(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/credit\\-notes(?:/)?$"
+    },
+    {
       "page": "/api/cron/deactivate-expired-subscriptions",
       "regex": "^/api/cron/deactivate\\-expired\\-subscriptions(?:/)?$",
       "routeKeys": {},
@@ -567,6 +705,24 @@
       "regex": "^/api/db\\-manager(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/db\\-manager(?:/)?$"
+    },
+    {
+      "page": "/api/deals",
+      "regex": "^/api/deals(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/deals(?:/)?$"
+    },
+    {
+      "page": "/api/deals/convert",
+      "regex": "^/api/deals/convert(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/deals/convert(?:/)?$"
+    },
+    {
+      "page": "/api/deliverables",
+      "regex": "^/api/deliverables(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/deliverables(?:/)?$"
     },
     {
       "page": "/api/emi",
@@ -593,6 +749,18 @@
       "namedRegex": "^/api/expenses(?:/)?$"
     },
     {
+      "page": "/api/finance/invoice-reminders",
+      "regex": "^/api/finance/invoice\\-reminders(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/finance/invoice\\-reminders(?:/)?$"
+    },
+    {
+      "page": "/api/finance/receivables",
+      "regex": "^/api/finance/receivables(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/finance/receivables(?:/)?$"
+    },
+    {
       "page": "/api/fixed-expenses",
       "regex": "^/api/fixed\\-expenses(?:/)?$",
       "routeKeys": {},
@@ -609,6 +777,12 @@
       "regex": "^/api/generate\\-quotation\\-pdf(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/generate\\-quotation\\-pdf(?:/)?$"
+    },
+    {
+      "page": "/api/goals",
+      "regex": "^/api/goals(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/goals(?:/)?$"
     },
     {
       "page": "/api/hrms/support-tickets",
@@ -641,10 +815,28 @@
       "namedRegex": "^/api/invoices/renumber(?:/)?$"
     },
     {
+      "page": "/api/leads",
+      "regex": "^/api/leads(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/leads(?:/)?$"
+    },
+    {
       "page": "/api/me",
       "regex": "^/api/me(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/me(?:/)?$"
+    },
+    {
+      "page": "/api/milestones",
+      "regex": "^/api/milestones(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/milestones(?:/)?$"
+    },
+    {
+      "page": "/api/my/dashboard",
+      "regex": "^/api/my/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/my/dashboard(?:/)?$"
     },
     {
       "page": "/api/nda-approvals",
@@ -737,6 +929,12 @@
       "namedRegex": "^/api/newsletter(?:/)?$"
     },
     {
+      "page": "/api/notifications",
+      "regex": "^/api/notifications(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/notifications(?:/)?$"
+    },
+    {
       "page": "/api/onboarding",
       "regex": "^/api/onboarding(?:/)?$",
       "routeKeys": {},
@@ -821,6 +1019,18 @@
       "namedRegex": "^/api/reports(?:/)?$"
     },
     {
+      "page": "/api/retainers",
+      "regex": "^/api/retainers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/retainers(?:/)?$"
+    },
+    {
+      "page": "/api/retainers/bill",
+      "regex": "^/api/retainers/bill(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/retainers/bill(?:/)?$"
+    },
+    {
       "page": "/api/reviews",
       "regex": "^/api/reviews(?:/)?$",
       "routeKeys": {},
@@ -899,6 +1109,12 @@
       "namedRegex": "^/api/settings/sidebar(?:/)?$"
     },
     {
+      "page": "/api/sops",
+      "regex": "^/api/sops(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/sops(?:/)?$"
+    },
+    {
       "page": "/api/support-tickets",
       "regex": "^/api/support\\-tickets(?:/)?$",
       "routeKeys": {},
@@ -927,6 +1143,12 @@
       "regex": "^/api/telemetry/report(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/telemetry/report(?:/)?$"
+    },
+    {
+      "page": "/api/time-entries",
+      "regex": "^/api/time\\-entries(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/time\\-entries(?:/)?$"
     },
     {
       "page": "/api/trash",
@@ -975,6 +1197,12 @@
       "regex": "^/api/users(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/users(?:/)?$"
+    },
+    {
+      "page": "/api/users/directory",
+      "regex": "^/api/users/directory(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/users/directory(?:/)?$"
     },
     {
       "page": "/api/whatsapp/bulk-send",
@@ -1053,6 +1281,12 @@
       "regex": "^/blogs(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/blogs(?:/)?$"
+    },
+    {
+      "page": "/bookings",
+      "regex": "^/bookings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/bookings(?:/)?$"
     },
     {
       "page": "/brand-guide",

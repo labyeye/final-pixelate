@@ -1,7 +1,7 @@
 (globalThis.TURBOPACK_CHUNK_LISTS || (globalThis.TURBOPACK_CHUNK_LISTS = [])).push({
     script: typeof document === "object" ? document.currentScript : undefined,
     chunks: [
-  "static/chunks/src_9ec6ea9e._.js",
+  "static/chunks/src_c8479a99._.js",
   "static/chunks/node_modules_brotli_aa4cc70f._.js",
   "static/chunks/node_modules_fontkit_dist_browser-module_mjs_393a1dbe._.js",
   "static/chunks/node_modules_pako_lib_59d1daeb._.js",
@@ -12,7 +12,13 @@
   "static/chunks/node_modules_yoga-layout_dist_b5bffb70._.js",
   "static/chunks/node_modules_@react-pdf_layout_lib_index_035642ed.js",
   "static/chunks/node_modules_@react-pdf_reconciler_lib_6269a689._.js",
-  "static/chunks/node_modules_4ebd0e36._.js"
+  "static/chunks/node_modules_@fortawesome_fontawesome-svg-core_index_mjs_79b8db01._.js",
+  "static/chunks/node_modules_@fortawesome_free-brands-svg-icons_index_mjs_6070a283._.js",
+  "static/chunks/node_modules_lodash_59113350._.js",
+  "static/chunks/node_modules_recharts_es6_abb0862e._.js",
+  "static/chunks/node_modules_@radix-ui_14c8a29c._.js",
+  "static/chunks/node_modules_@react-pdf_2e914fe8._.js",
+  "static/chunks/node_modules_f0bf2866._.js"
 ],
     source: "dynamic"
 });

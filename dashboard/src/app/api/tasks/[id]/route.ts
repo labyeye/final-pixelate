@@ -14,7 +14,10 @@ export async function PUT(
     const body = await req.json();
     const db = await getDb();
 
-    const userId = req.nextUrl.searchParams.get("userId");
+    const decoded = auth.decoded as any;
+    const role = String(decoded.role).toLowerCase();
+    const userId = String(decoded.id);
+    const canManage = ["admin", "staff", "project_manager", "manager"].includes(role);
 
     const task = await db
       .collection("tasks")
@@ -24,7 +27,7 @@ export async function PUT(
       return NextResponse.json({ error: "Task not found" }, { status: 404 });
     }
 
-    if (userId && String(task.assigneeId) !== String(userId)) {
+    if (!canManage && String(task.assigneeId) !== userId) {
       return NextResponse.json(
         { error: "You can only update your own tasks" },
         { status: 403 },

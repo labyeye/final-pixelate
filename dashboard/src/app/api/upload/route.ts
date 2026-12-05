@@ -3,6 +3,7 @@ import { writeFile, mkdir } from "fs/promises";
 import { join } from "path";
 import { existsSync } from "fs";
 import os from "os";
+import { requireRole } from "@/lib/require-auth";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -17,6 +18,8 @@ export async function OPTIONS() {
 }
 
 export async function POST(request: Request) {
+  const auth = requireRole(request, ["admin", "staff"]);
+  if (auth.error) return auth.error;
   try {
     const formData = await request.formData();
     const file = formData.get("file") as File;

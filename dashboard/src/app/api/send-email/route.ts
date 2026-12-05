@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { requireRole } from "@/lib/require-auth";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -12,6 +13,8 @@ export async function OPTIONS() {
 }
 
 export async function POST(request: Request) {
+  const auth = requireRole(request, ["admin", "staff", "sales"]);
+  if (auth.error) return auth.error;
   try {
     const body = await request.json();
     const EMAIL = process.env.EMAIL;

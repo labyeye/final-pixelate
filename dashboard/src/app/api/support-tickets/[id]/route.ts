@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { ObjectId } from "mongodb";
+import { requireAuth } from "@/lib/require-auth";
 
 // A ticket pushed in from HRMS or NestLeads carries hrmsTicketId / nestleadsTicketId — when we
 // change its status or add a reply here, push that back so the tenant sees it in their own app.
@@ -53,6 +54,8 @@ export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
     const { id } = await params;
     const col = await svc.getCollection("supportTickets");
@@ -64,6 +67,11 @@ export async function GET(
 
     if (!ticket) {
       return NextResponse.json({ error: "Ticket not found" }, { status: 404 });
+    }
+    if (String((auth.decoded as any).role).toLowerCase() === "client") {
+      if (String(ticket.clientId) !== String((auth.decoded as any).clientId)) {
+        return NextResponse.json({ error: "forbidden" }, { status: 403 });
+      }
     }
 
     return NextResponse.json(ticket);
@@ -80,6 +88,12 @@ export async function PATCH(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
+  const decoded = auth.decoded as any;
+  if (String(decoded.role).toLowerCase() === "client") {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
   try {
     const { id } = await params;
     const updates = await request.json();
@@ -122,6 +136,11 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
+  if (String((auth.decoded as any).role).toLowerCase() === "client") {
+    return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  }
   try {
     const { id } = await params;
 
