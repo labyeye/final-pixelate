@@ -31,6 +31,8 @@ import AddExpenseDialog, {
   EXPENSE_CATEGORIES,
   PAYMENT_METHODS,
 } from "@/components/expenses/add-expense-dialog";
+import { ImportExpenseDialog } from "@/components/expenses/import-expense-dialog";
+import { expenseVoucherPdf } from "@/lib/expense-import";
 import { FixedExpensesSection } from "@/components/expenses/fixed-expenses-section";
 import { StatCard } from "@/components/ui/stat-card";
 import {
@@ -45,6 +47,7 @@ import {
   CheckCircle2,
   XCircle,
   FileText,
+  FileDown,
   LayoutGrid,
   Repeat,
 } from "lucide-react";
@@ -97,6 +100,32 @@ function billHref(url: string) {
   if (url.startsWith("/uploads/")) return url;
   // Legacy bills saved under the separate website app's /assets/ path.
   return `https://www.pixelatenest.com${url}`;
+}
+
+async function downloadVoucher(e: any) {
+  try {
+    const bytes = await expenseVoucherPdf(e, {
+      category: getCategoryLabel(e.category),
+      payment: getPaymentLabel(e.paymentMethod) || "",
+    });
+    const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Expense-${String(e.date || "").slice(0, 10)}-${String(e.title || "").replace(/[^a-z0-9]+/gi, "-").slice(0, 40)}.pdf`;
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    console.error(err);
+    alert("Could not create the PDF");
+  }
+}
+
+function PdfButton({ expense }: { expense: any }) {
+  return (
+    <Button variant="ghost" size="icon" className="h-8 w-8" title="Download PDF" aria-label="Download PDF" onClick={() => downloadVoucher(expense)}>
+      <FileDown className="h-4 w-4" />
+    </Button>
+  );
 }
 
 function CategoryCell({ category }: { category: string }) {
@@ -253,41 +282,44 @@ export default function ExpensesPage() {
       {}
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-5xl font-black">EXPENSES</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Expenses</h1>
           <p className="text-muted-foreground mt-1">
             Complete business expense management — salary, inventory, office &
             more.
           </p>
         </div>
-        <AddExpenseDialog onCreated={load} />
+        <div className="flex gap-2">
+          <ImportExpenseDialog existing={expenses} onImported={load} />
+          <AddExpenseDialog onCreated={load} />
+        </div>
       </header>
 
       {}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <StatCard
           icon={Wallet}
-          label="TOTAL PAID"
+          label="Total Paid"
           value={`₹${stats.total.toLocaleString()}`}
           sub={`${stats.count} entries`}
           iconVariant="primary"
         />
         <StatCard
           icon={CalendarDays}
-          label="THIS MONTH"
+          label="This Month"
           value={`₹${stats.thisMonthTotal.toLocaleString()}`}
           sub="paid expenses"
           iconVariant="secondary"
         />
         <StatCard
           icon={AlertCircle}
-          label="PENDING"
+          label="Pending"
           value={`₹${stats.pendingTotal.toLocaleString()}`}
           sub="to be paid"
           iconVariant="primary"
         />
         <StatCard
           icon={TrendingUp}
-          label="TOP CATEGORY"
+          label="Top Category"
           value={
             stats.topCategory
               ? getCategoryLabel(stats.topCategory[0])
@@ -307,7 +339,7 @@ export default function ExpensesPage() {
 
       {}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <div className="overflow-x-auto pb-1 -mx-1 px-1">
+        <div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-1 -mx-1 px-1">
           <TabsList className="flex h-auto w-max gap-1.5 bg-transparent p-0">
             <TabsTrigger
               value="all"
@@ -535,6 +567,7 @@ export default function ExpensesPage() {
                                           </Button>
                                         </a>
                                       )}
+                                    <PdfButton expense={e} />
                                     <AddExpenseDialog
                                       onCreated={load}
                                       editData={e}
@@ -628,7 +661,7 @@ export default function ExpensesPage() {
                                   )}
                                 </div>
                                 <div className="flex justify-between items-center px-3 py-2">
-                                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">
+                                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">
                                     Amount
                                   </span>
                                   <span className="font-black text-base">
@@ -636,14 +669,14 @@ export default function ExpensesPage() {
                                   </span>
                                 </div>
                                 <div className="flex justify-between items-center px-3 py-2">
-                                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">
+                                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">
                                     Category
                                   </span>
                                   <CategoryCell category={e.category} />
                                 </div>
                                 {e.vendor && (
                                   <div className="flex justify-between items-center px-3 py-2">
-                                    <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">
+                                    <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">
                                       Vendor
                                     </span>
                                     <span className="text-sm text-right flex-1">
@@ -652,13 +685,13 @@ export default function ExpensesPage() {
                                   </div>
                                 )}
                                 <div className="flex justify-between items-center px-3 py-2">
-                                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">
+                                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">
                                     Status
                                   </span>
                                   <StatusBadge status={e.status || "paid"} />
                                 </div>
                                 <div className="flex justify-between items-center px-3 py-2">
-                                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">
+                                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">
                                     Date
                                   </span>
                                   <span className="text-xs text-muted-foreground">
@@ -699,6 +732,7 @@ export default function ExpensesPage() {
                                     </Button>
                                   </a>
                                 )}
+                                <PdfButton expense={e} />
                                 <AddExpenseDialog
                                   onCreated={load}
                                   editData={e}

@@ -14,12 +14,13 @@ interface StatCardProps {
   onClick?: () => void;
   active?: boolean;
   className?: string;
+  valueClassName?: string;
 }
 
 const VARIANT_HEX = { primary: "#024BAB", secondary: "#FA731C" } as const;
 
-/** Summary card, same look as NestHR: solid icon chip, big animated number, uppercase label. */
-export function StatCard({ icon: Icon, label, value, sub, iconVariant = "primary", color, onClick, active, className }: StatCardProps) {
+/** Summary card, same look as NestHR: solid icon chip, big animated number, title-case label. */
+export function StatCard({ icon: Icon, label, value, sub, iconVariant = "primary", color, onClick, active, className, valueClassName }: StatCardProps) {
   const accent = color ?? VARIANT_HEX[iconVariant];
   const Tag = onClick ? "button" : "div";
   return (
@@ -40,10 +41,10 @@ export function StatCard({ icon: Icon, label, value, sub, iconVariant = "primary
         <Icon className="w-5 h-5 text-white" />
       </div>
       <div className="min-w-0">
-        <p className="text-2xl font-bold text-black leading-tight tabular-nums">
+        <p className={cn("text-2xl font-bold text-black leading-tight tabular-nums", valueClassName)}>
           <AnimatedValue value={value} />
         </p>
-        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider truncate">{label}</p>
+        <p className="text-xs font-bold text-muted-foreground tracking-wide truncate">{label}</p>
         {sub && <p className="text-xs text-muted-foreground truncate">{sub}</p>}
       </div>
     </Tag>

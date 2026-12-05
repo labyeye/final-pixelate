@@ -44,6 +44,7 @@ import {
 } from "@/components/ui/dialog";
 import { Eye, Download, Trash2, FileText, CheckCircle2, Clock, AlertCircle, IndianRupee } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
+import { getStatusPresentation } from "@/lib/status-presentation";
 
 type Invoice = any;
 
@@ -711,8 +712,8 @@ export default function InvoicingPage() {
     <div className="space-y-8 font-headline">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <div>
-          <h1 className="text-3xl font-black tracking-tighter">
-            {isClient ? "MY INVOICES" : "INVOICING"}
+          <h1 className="text-3xl font-bold tracking-tight">
+            {isClient ? "My Invoices" : "Invoicing"}
           </h1>
           <p className="text-muted-foreground text-sm">
             {isClient
@@ -733,10 +734,10 @@ export default function InvoicingPage() {
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
-            { icon: FileText, label: "TOTAL INVOICES", value: invoices.length, sub: `${invoices.length} records`, variant: "primary" as const },
-            { icon: CheckCircle2, label: "PAID", value: invoices.filter((i: any) => i.status === "PAID").length, sub: `₹${invoices.filter((i: any) => i.status === "PAID").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const },
-            { icon: Clock, label: "DUE", value: invoices.filter((i: any) => i.status === "DUE").length, sub: `₹${invoices.filter((i: any) => i.status === "DUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "primary" as const },
-            { icon: AlertCircle, label: "OVERDUE", value: invoices.filter((i: any) => i.status === "OVERDUE").length, sub: `₹${invoices.filter((i: any) => i.status === "OVERDUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const },
+            { icon: FileText, label: "Total Invoices", value: invoices.length, sub: `${invoices.length} records`, variant: "primary" as const },
+            { icon: CheckCircle2, label: "Paid", value: invoices.filter((i: any) => i.status === "PAID").length, sub: `₹${invoices.filter((i: any) => i.status === "PAID").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const },
+            { icon: Clock, label: "Due", value: invoices.filter((i: any) => i.status === "DUE").length, sub: `₹${invoices.filter((i: any) => i.status === "DUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "primary" as const },
+            { icon: AlertCircle, label: "Overdue", value: invoices.filter((i: any) => i.status === "OVERDUE").length, sub: `₹${invoices.filter((i: any) => i.status === "OVERDUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const },
           ].map(({ icon, label, value, sub, variant }) => (
             <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} />
           ))}
@@ -815,7 +816,7 @@ export default function InvoicingPage() {
                         "bg-accent text-accent-foreground",
                     )}
                   >
-                    {invoice.status}
+                    {getStatusPresentation(invoice.status).label}
                   </span>
                 </TableCell>
                 <TableCell className="text-right py-2">
@@ -989,22 +990,22 @@ export default function InvoicingPage() {
                     <div className="font-black text-sm">{invoice.invoiceNo ?? invoice.id ?? invoice._id}</div>
                     <div className="text-xs text-muted-foreground">{invoice.title ?? invoice.projectTitle ?? ""}</div>
                   </div>
-                  <span className={cn("text-xs font-black tracking-widest p-1", invoice.status === "PAID" && "bg-success text-success-foreground", invoice.status === "DUE" && "bg-destructive text-destructive-foreground", invoice.status === "OVERDUE" && "bg-accent text-accent-foreground")}>{invoice.status}</span>
+                  <span className={cn("text-xs font-bold tracking-wide p-1", invoice.status === "PAID" && "bg-success text-success-foreground", invoice.status === "DUE" && "bg-destructive text-destructive-foreground", invoice.status === "OVERDUE" && "bg-accent text-accent-foreground")}>{getStatusPresentation(invoice.status).label}</span>
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Client</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Client</span>
                   <span className="text-sm font-bold text-right flex-1">{clientName}</span>
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Amount</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Amount</span>
                   <span className="font-black text-base">₹{(invoice.amount ?? 0).toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Paid</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Paid</span>
                   <span className="text-sm font-bold text-green-700">₹{(invoice.paidAmount ?? 0).toLocaleString()}</span>
                 </div>
                 {invoice.dueDate && <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Due</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Due</span>
                   <span className="text-sm">{new Date(invoice.dueDate).toLocaleDateString()}</span>
                 </div>}
               </div>

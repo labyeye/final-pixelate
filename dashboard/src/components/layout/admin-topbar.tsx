@@ -49,7 +49,7 @@ export function AdminTopbar() {
           <p className="font-black text-sm leading-tight">
             {greeting}, {user.name}
           </p>
-          <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold">
+          <p className="text-xs text-muted-foreground capitalize tracking-wide font-bold">
             {user.role}
           </p>
         </div>

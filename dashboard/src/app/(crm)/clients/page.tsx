@@ -252,7 +252,7 @@ export default function ClientsPage() {
       {}
       <header className="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-5xl font-black tracking-tighter">CLIENTS</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Clients</h1>
           <p className="text-muted-foreground text-lg">
             {filtered.length} of {clients.length} clients
           </p>
@@ -292,10 +292,10 @@ export default function ClientsPage() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "ACTIVE", value: active, icon: UserCheck, sub: `${clients.length} total`, filter: "active" },
-          { label: "PROSPECT", value: prospect, icon: TrendingUp, sub: "in pipeline", filter: "prospect" },
-          { label: "INACTIVE", value: inactive, icon: Users, sub: "paused", filter: "inactive" },
-          { label: "CHURNED", value: churned, icon: UserX, sub: "lost", filter: "churned" },
+          { label: "Active", value: active, icon: UserCheck, sub: `${clients.length} total`, filter: "active" },
+          { label: "Prospect", value: prospect, icon: TrendingUp, sub: "in pipeline", filter: "prospect" },
+          { label: "Inactive", value: inactive, icon: Users, sub: "paused", filter: "inactive" },
+          { label: "Churned", value: churned, icon: UserX, sub: "lost", filter: "churned" },
         ].map(({ label, value, icon, sub, filter }, i) => (
           <button key={label} onClick={() => setStatusFilter(statusFilter === filter ? "" : filter)} className="text-left">
             <StatCard
@@ -349,7 +349,7 @@ export default function ClientsPage() {
       {showFilters && (
         <div className="border-2 border-black rounded-xl p-4 grid grid-cols-2 sm:grid-cols-3 gap-3 bg-gray-50">
           <div>
-            <label className="text-xs font-bold mb-1 block uppercase tracking-wide">
+            <label className="text-xs font-bold mb-1 block tracking-wide">
               Status
             </label>
             <select
@@ -367,7 +367,7 @@ export default function ClientsPage() {
           </div>
           {allTags.length > 0 && (
             <div>
-              <label className="text-xs font-bold mb-1 block uppercase tracking-wide">
+              <label className="text-xs font-bold mb-1 block tracking-wide">
                 Tag
               </label>
               <select
@@ -553,7 +553,7 @@ export default function ClientsPage() {
                 </div>
                 {(c.email || c.phone) && (
                   <div className="flex justify-between items-start px-3 py-2">
-                    <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Contact</span>
+                    <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Contact</span>
                     <div className="text-right flex-1">
                       {c.email && <div className="text-sm">{c.email}</div>}
                       {c.phone && <div className="text-xs text-muted-foreground">{c.phone}</div>}
@@ -562,13 +562,13 @@ export default function ClientsPage() {
                 )}
                 {(c.city || c.state) && (
                   <div className="flex justify-between items-center px-3 py-2">
-                    <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Location</span>
+                    <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Location</span>
                     <span className="text-sm text-right flex-1">{[c.city, c.state].filter(Boolean).join(", ")}</span>
                   </div>
                 )}
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Status</span>
-                  <span className={`text-xs font-bold px-2 py-1 rounded-full border ${statusColor}`}>{c.status || "active"}</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Status</span>
+                  <span className={`text-xs font-bold px-2 py-1 rounded-full border capitalize ${statusColor}`}>{c.status || "active"}</span>
                 </div>
                 {(c.tags || []).length > 0 && (
                   <div className="px-3 py-2">

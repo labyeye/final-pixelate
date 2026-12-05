@@ -30,6 +30,7 @@ interface AboutTeamMember {
   _id?: string;
   name: string;
   designation: string;
+  department?: string;
   phone: string;
   imageUrl: string;
   socialLinks: {
@@ -89,6 +90,7 @@ export default function AboutUsTeamPage() {
   const emptyMember: AboutTeamMember = {
     name: "",
     designation: "",
+    department: "",
     phone: "",
     imageUrl: "",
     socialLinks: {
@@ -257,6 +259,24 @@ export default function AboutUsTeamPage() {
                       required
                     />
                   </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="department">Department (heading on the website)</Label>
+                  <Input
+                    id="department"
+                    list="department-options"
+                    value={formData.department || ""}
+                    onChange={(e) =>
+                      setFormData({ ...formData, department: e.target.value })
+                    }
+                    placeholder="e.g. Development, Design, Marketing"
+                  />
+                  <datalist id="department-options">
+                    {[...new Set(members.map((m) => m.department).filter(Boolean))].map((d) => (
+                      <option key={d} value={d} />
+                    ))}
+                  </datalist>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
@@ -456,6 +476,7 @@ export default function AboutUsTeamPage() {
                       <TableHead>Image</TableHead>
                       <TableHead>Name</TableHead>
                       <TableHead>Designation</TableHead>
+                      <TableHead>Department</TableHead>
                       <TableHead>Phone</TableHead>
                       <TableHead>Social Links</TableHead>
                       <TableHead className="text-right">Actions</TableHead>
@@ -463,7 +484,7 @@ export default function AboutUsTeamPage() {
                   </TableHeader>
                   <TableBody>
                     {members.length === 0 ? (
-                      <TableRow><TableCell colSpan={7} className="text-center py-10 text-muted-foreground">No team members added yet.</TableCell></TableRow>
+                      <TableRow><TableCell colSpan={8} className="text-center py-10 text-muted-foreground">No team members added yet.</TableCell></TableRow>
                     ) : (
                       members.map((member) => (
                         <TableRow key={member._id}>
@@ -471,6 +492,7 @@ export default function AboutUsTeamPage() {
                           <TableCell><TeamAvatar url={member.imageUrl} name={member.name} size="h-10 w-10" /></TableCell>
                           <TableCell className="font-medium">{member.name}</TableCell>
                           <TableCell>{member.designation}</TableCell>
+                          <TableCell>{member.department || "-"}</TableCell>
                           <TableCell>{member.phone || "-"}</TableCell>
                           <TableCell>
                             <div className="flex gap-1">
@@ -503,7 +525,7 @@ export default function AboutUsTeamPage() {
                         <TeamAvatar url={member.imageUrl} name={member.name} size="h-12 w-12" />
                         <div>
                           <div className="font-black text-base">{member.name}</div>
-                          <div className="text-xs text-muted-foreground">{member.designation}</div>
+                          <div className="text-xs text-muted-foreground">{[member.designation, member.department].filter(Boolean).join(" · ")}</div>
                         </div>
                         <span className="ml-auto text-xs font-bold text-gray-400">#{member.order}</span>
                       </div>

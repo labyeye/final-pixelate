@@ -107,7 +107,7 @@ export function MobileHeader() {
               {isClient ? (
                 <>
                   <div className="space-y-1">
-                    <h3 className="px-2 text-xs font-black text-muted-foreground uppercase tracking-widest mb-1">
+                    <h3 className="px-2 text-xs font-black text-muted-foreground tracking-wide mb-1">
                       Dashboard
                     </h3>
                     {visibleClientNavItems.map((item) => (
@@ -124,7 +124,7 @@ export function MobileHeader() {
                   </div>
 
                   <div className="space-y-1">
-                    <h3 className="px-2 text-xs font-black text-muted-foreground uppercase tracking-widest mb-1">
+                    <h3 className="px-2 text-xs font-black text-muted-foreground tracking-wide mb-1">
                       Client Portal
                     </h3>
                     {clientSpecificNavItems.map((item) => (
@@ -150,7 +150,7 @@ export function MobileHeader() {
 
                   return (
                     <div key={group.title} className="space-y-1">
-                      <h3 className="px-2 text-xs font-black text-muted-foreground uppercase tracking-widest mb-1">
+                      <h3 className="px-2 text-xs font-black text-muted-foreground tracking-wide mb-1">
                         {group.title}
                       </h3>
                       {filteredItems.map((item) => (
@@ -189,7 +189,7 @@ export function MobileHeader() {
                   </Avatar>
                   <div className="flex-1 overflow-hidden">
                     <p className="font-bold truncate text-sm">{user.name}</p>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold">
+                    <p className="text-xs text-muted-foreground capitalize tracking-wide font-bold">
                       {user.role}
                     </p>
                   </div>

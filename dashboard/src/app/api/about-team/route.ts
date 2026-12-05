@@ -27,6 +27,7 @@ export async function POST(request: Request) {
     const newMember = {
       name: body.name,
       designation: body.designation,
+      department: String(body.department || "").trim(),
       phone: body.phone || "",
       imageUrl: body.imageUrl || "",
       socialLinks: {
@@ -71,6 +72,7 @@ export async function PUT(request: Request) {
     const updateFields = {
       name: updateData.name,
       designation: updateData.designation,
+      department: String(updateData.department || "").trim(),
       phone: updateData.phone || "",
       imageUrl: updateData.imageUrl || "",
       socialLinks: {

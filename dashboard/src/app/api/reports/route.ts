@@ -545,6 +545,7 @@ async function getTaskReport(startDate: Date, endDate: Date) {
       status: t.status,
       priority: t.priority,
       assignee: t.assigneeName,
+      dueDate: t.dueDate || null,
       createdAt: t.createdAt,
     })),
   });

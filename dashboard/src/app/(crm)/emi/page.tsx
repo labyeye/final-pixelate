@@ -463,7 +463,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
             {totalAmount > 0 && (
               <div className="rounded-lg border-2 border-primary/20 bg-primary/5 p-4 grid grid-cols-3 gap-3 text-center">
                 <div>
-                  <p className="text-xs text-muted-foreground font-semibold uppercase">
+                  <p className="text-xs text-muted-foreground font-semibold">
                     Loan Amount
                   </p>
                   <p className="text-lg font-black text-primary">
@@ -474,7 +474,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-semibold uppercase">
+                  <p className="text-xs text-muted-foreground font-semibold">
                     Monthly EMI
                   </p>
                   <p className="text-lg font-black text-primary">
@@ -482,7 +482,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground font-semibold uppercase">
+                  <p className="text-xs text-muted-foreground font-semibold">
                     Total Payable
                   </p>
                   <p className="text-lg font-black text-primary">
@@ -687,7 +687,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
         {}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <div className="bg-muted rounded-lg p-3 text-center">
-            <p className="text-xs text-muted-foreground font-semibold uppercase">
+            <p className="text-xs text-muted-foreground font-semibold">
               Total Price
             </p>
             <p className="text-lg font-black">
@@ -695,7 +695,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
             </p>
           </div>
           <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-center">
-            <p className="text-xs text-muted-foreground font-semibold uppercase">
+            <p className="text-xs text-muted-foreground font-semibold">
               Monthly EMI
             </p>
             <p className="text-lg font-black text-primary">
@@ -703,7 +703,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
             </p>
           </div>
           <div className="bg-success/5 border border-success/20 rounded-lg p-3 text-center">
-            <p className="text-xs text-muted-foreground font-semibold uppercase">
+            <p className="text-xs text-muted-foreground font-semibold">
               Paid So Far
             </p>
             <p className="text-lg font-black text-success">
@@ -711,7 +711,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
             </p>
           </div>
           <div className="bg-secondary/5 border border-secondary/20 rounded-lg p-3 text-center">
-            <p className="text-xs text-muted-foreground font-semibold uppercase">
+            <p className="text-xs text-muted-foreground font-semibold">
               Remaining
             </p>
             <p className="text-lg font-black text-secondary">
@@ -752,7 +752,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
         {}
         {expanded && (
           <div className="border-t border-border pt-4">
-            <p className="text-sm font-black mb-3 uppercase tracking-wide text-muted-foreground">
+            <p className="text-sm font-black mb-3 tracking-wide text-muted-foreground">
               EMI Schedule
             </p>
             <div className="overflow-x-auto">
@@ -902,7 +902,7 @@ export default function EmiPage() {
       {}
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-5xl font-black">EMI TRACKER</h1>
+          <h1 className="text-3xl font-bold tracking-tight">EMI Tracker</h1>
           <p className="text-muted-foreground mt-1">
             Track all your purchase EMIs — devices, equipment, vehicles & more.
           </p>
@@ -916,7 +916,7 @@ export default function EmiPage() {
           <CardContent className="pt-4 pb-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">
+                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
                   Monthly Burden
                 </p>
                 <p className="text-2xl font-black mt-1">
@@ -937,7 +937,7 @@ export default function EmiPage() {
           <CardContent className="pt-4 pb-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">
+                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
                   Total Outstanding
                 </p>
                 <p className="text-2xl font-black mt-1">
@@ -958,7 +958,7 @@ export default function EmiPage() {
           <CardContent className="pt-4 pb-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">
+                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
                   Total Paid So Far
                 </p>
                 <p className="text-2xl font-black mt-1">
@@ -979,7 +979,7 @@ export default function EmiPage() {
           <CardContent className="pt-4 pb-4">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wide">
+                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
                   Total Plans
                 </p>
                 <p className="text-2xl font-black mt-1">{stats.total}</p>

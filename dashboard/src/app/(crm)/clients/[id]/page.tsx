@@ -4,7 +4,10 @@ import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import type { Client } from "@/lib/data";
-import { clientStatusColors } from "@/lib/constants";
+import { formatCurrencyWeb } from "@/lib/currency";
+import { formatDate } from "@/lib/format-date";
+import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
+import { getStatusPresentation } from "@/lib/status-presentation";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -33,15 +36,6 @@ import {
   Download,
 } from "lucide-react";
 import Link from "next/link";
-
-function formatDate(date?: Date | string | null) {
-  if (!date) return "—";
-  return new Date(date).toLocaleDateString("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  });
-}
 
 function getToken() {
   return typeof window !== "undefined"
@@ -171,14 +165,24 @@ export default function ClientDetailPage() {
     }
   }
 
-  const totalInvoiced = invoices.reduce(
-    (sum, inv) => sum + (Number(inv.amount) || 0),
+  const activeInvoices = invoices.filter(
+    (invoice) =>
+      !["CANCELLED", "CANCELED"].includes(
+        String(invoice.status).toUpperCase(),
+      ),
+  );
+  const totalInvoiced = activeInvoices.reduce(
+    (sum, invoice) => sum + getInvoicePaymentSummary(invoice).total,
     0,
   );
-  const totalPaid = invoices
-    .filter((inv) => inv.status === "paid")
-    .reduce((sum, inv) => sum + (Number(inv.amount) || 0), 0);
-  const outstanding = totalInvoiced - totalPaid;
+  const totalPaid = invoices.reduce(
+    (sum, invoice) => sum + getInvoicePaymentSummary(invoice).paid,
+    0,
+  );
+  const outstanding = activeInvoices.reduce(
+    (sum, invoice) => sum + getInvoicePaymentSummary(invoice).due,
+    0,
+  );
 
   if (loading) {
     return (
@@ -200,9 +204,7 @@ export default function ClientDetailPage() {
     );
   }
 
-  const statusColor =
-    clientStatusColors[client.status || "active"] ||
-    "bg-green-100 text-green-700";
+  const statusPresentation = getStatusPresentation(client.status);
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto font-headline">
@@ -219,14 +221,14 @@ export default function ClientDetailPage() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-4xl font-black tracking-tighter">
+            <h1 className="text-3xl tracking-tight">
               {client.name}
             </h1>
             <div className="flex items-center gap-2 mt-1 flex-wrap">
               <span
-                className={`text-xs font-bold px-2 py-1 rounded-full border ${statusColor}`}
+                className={`text-xs px-2 py-1 rounded-full border ${statusPresentation.className}`}
               >
-                {client.status || "active"}
+                {statusPresentation.label}
               </span>
               {client.hasGst && (
                 <span className="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
@@ -297,17 +299,17 @@ export default function ClientDetailPage() {
         {[
           {
             label: "Total Invoiced",
-            value: `₹${totalInvoiced.toLocaleString("en-IN")}`,
+            value: formatCurrencyWeb(totalInvoiced, "summary"),
             color: "bg-blue-50 border-blue-300",
           },
           {
             label: "Total Paid",
-            value: `₹${totalPaid.toLocaleString("en-IN")}`,
+            value: formatCurrencyWeb(totalPaid, "summary"),
             color: "bg-green-50 border-green-300",
           },
           {
             label: "Outstanding",
-            value: `₹${outstanding.toLocaleString("en-IN")}`,
+            value: formatCurrencyWeb(outstanding, "summary"),
             color:
               outstanding > 0
                 ? "bg-red-50 border-red-300"
@@ -323,7 +325,7 @@ export default function ClientDetailPage() {
             key={c.label}
             className={`border-2 border-black rounded-xl p-3 ${c.color}`}
           >
-            <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+            <p className="text-xs font-bold tracking-wide text-muted-foreground">
               {c.label}
             </p>
             <p className="text-2xl font-black mt-1">{c.value}</p>
@@ -337,7 +339,7 @@ export default function ClientDetailPage() {
           {}
           <Card className="border-2 border-black">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-bold uppercase tracking-wide">
+              <CardTitle className="text-sm font-bold tracking-wide">
                 Contact Info
               </CardTitle>
             </CardHeader>
@@ -437,7 +439,7 @@ export default function ClientDetailPage() {
           {}
           <Card className="border-2 border-black">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-bold uppercase tracking-wide">
+              <CardTitle className="text-sm font-bold tracking-wide">
                 CRM Info
               </CardTitle>
             </CardHeader>
@@ -500,9 +502,9 @@ export default function ClientDetailPage() {
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Status</span>
                     <span
-                      className={`text-xs font-bold px-2 py-0.5 rounded-full border ${clientStatusColors[client.status || "active"] || ""}`}
+                      className={`text-xs px-2 py-0.5 rounded-full border ${statusPresentation.className}`}
                     >
-                      {client.status || "active"}
+                      {statusPresentation.label}
                     </span>
                   </div>
                   {client.industry && (
@@ -538,7 +540,7 @@ export default function ClientDetailPage() {
           {(client.hasGst || isEditing) && (
             <Card className="border-2 border-black">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm font-bold uppercase tracking-wide">
+                <CardTitle className="text-sm font-bold tracking-wide">
                   GST Details
                 </CardTitle>
               </CardHeader>
@@ -676,7 +678,7 @@ export default function ClientDetailPage() {
                       </div>
                       {p.amount && (
                         <span className="font-black text-green-700 text-sm">
-                          ₹{Number(p.amount).toLocaleString("en-IN")}
+                          {formatCurrencyWeb(Number(p.amount), "accounting")}
                         </span>
                       )}
                     </div>
@@ -717,11 +719,21 @@ export default function ClientDetailPage() {
               )}
               {invoices.map((inv) => {
                 const invId = String(inv._id || inv.id || inv.invoiceNo);
-                const statusColors: Record<string, string> = {
-                  paid: "bg-green-100 text-green-700 border-green-300",
-                  pending: "bg-yellow-100 text-yellow-700 border-yellow-300",
-                  overdue: "bg-red-100 text-red-700 border-red-300",
-                };
+                const payment = getInvoicePaymentSummary(inv);
+                const displayStatus =
+                  ["CANCELLED", "CANCELED"].includes(
+                    String(inv.status).toUpperCase(),
+                  )
+                    ? "Cancelled"
+                    : payment.due === 0
+                      ? "Paid"
+                      : payment.paid > 0
+                        ? "Partial"
+                        : inv.status?.toUpperCase() === "OVERDUE"
+                          ? "Overdue"
+                          : "Due";
+                const statusPresentation =
+                  getStatusPresentation(displayStatus);
                 return (
                   <div
                     key={invId}
@@ -741,15 +753,13 @@ export default function ClientDetailPage() {
                     <div className="text-right flex items-center gap-2">
                       <div>
                         <p className="font-black text-base">
-                          ₹{Number(inv.amount || 0).toLocaleString("en-IN")}
+                          {formatCurrencyWeb(payment.total)}
                         </p>
-                        {inv.status && (
-                          <span
-                            className={`text-xs px-2 py-0.5 rounded-full border font-bold ${statusColors[inv.status] || "bg-gray-100"}`}
-                          >
-                            {inv.status}
-                          </span>
-                        )}
+                        <span
+                          className={`text-xs px-2 py-0.5 rounded-full border ${statusPresentation.className}`}
+                        >
+                          {statusPresentation.label}
+                        </span>
                       </div>
                       <Button
                         size="sm"

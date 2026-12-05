@@ -1,0 +1,155 @@
+"use client";
+
+import React from "react";
+import { apiFetch } from "@/lib/api-fetch";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { FileSpreadsheet } from "lucide-react";
+import { readExpenseFile, type ImportedExpense } from "@/lib/expense-import";
+import { EXPENSE_CATEGORIES, PAYMENT_METHODS } from "@/components/expenses/add-expense-dialog";
+
+type Row = ImportedExpense & { pick: boolean; duplicate: boolean };
+const cell = "w-full border border-black/30 rounded-sm px-1.5 py-1 text-xs bg-white";
+
+export function ImportExpenseDialog({ existing, onImported }: { existing: any[]; onImported: () => void }) {
+  const [open, setOpen] = React.useState(false);
+  const [rows, setRows] = React.useState<Row[]>([]);
+  const [message, setMessage] = React.useState("");
+  const [saving, setSaving] = React.useState(false);
+
+  const read = async (file: File) => {
+    setMessage("");
+    try {
+      const found = await readExpenseFile(file);
+      const key = (e: any) => `${String(e.date).slice(0, 10)}|${Number(e.amount)}|${String(e.title).toLowerCase()}`;
+      const seen = new Set(existing.map(key));
+      setRows(found.map((e) => ({ ...e, duplicate: seen.has(key(e)), pick: !seen.has(key(e)) })));
+      if (!found.length) setMessage("No expenses found. The sheet needs a heading row with an Amount / Total column and a Description / Item column.");
+    } catch {
+      setMessage("Could not read this file.");
+    }
+  };
+
+  const patch = (i: number, p: Partial<Row>) => setRows((r) => r.map((x, j) => (j === i ? { ...x, ...p } : x)));
+  const chosen = rows.filter((r) => r.pick);
+
+  const save = async () => {
+    setSaving(true);
+    const left: Row[] = rows.filter((r) => !r.pick);
+    let done = 0;
+    for (const row of chosen) {
+      const { pick, duplicate, ...body } = row;
+      try {
+        if (!body.title || !(body.amount > 0)) throw new Error("incomplete");
+        const res = await apiFetch("/api/expenses", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        if (!res.ok) throw new Error("failed");
+        done++;
+      } catch {
+        left.push(row); // stays on screen so it can be fixed and saved again
+      }
+    }
+    setSaving(false);
+    const failed = chosen.length - done;
+    setRows(failed ? left : []);
+    setMessage(`${done} expense(s) saved.${failed ? ` ${failed} could not be saved: check title and amount.` : ""}`);
+    onImported();
+  };
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(v) => {
+        if (saving) return;
+        setOpen(v);
+        setRows([]);
+        setMessage("");
+      }}
+    >
+      <DialogTrigger asChild>
+        <Button size="lg" variant="outline" className="gap-2 border-2 border-black">
+          <FileSpreadsheet className="h-5 w-5" /> Import Excel
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+        <DialogHeader>
+          <DialogTitle className="text-2xl font-black">Import bill from Excel</DialogTitle>
+        </DialogHeader>
+        <p className="text-sm text-muted-foreground">
+          Upload one bill (items and total) or an expense register (one row per expense, with a Date column). Details are filled
+          automatically; check them before saving.
+        </p>
+        <input
+          type="file"
+          accept=".xlsx,.xls,.csv"
+          onChange={(e) => {
+            const file = e.target.files?.[0];
+            e.target.value = "";
+            if (file) read(file);
+          }}
+        />
+        {message && <p className="text-sm font-semibold">{message}</p>}
+        {rows.length > 0 && (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[900px] text-xs">
+              <thead>
+                <tr className="text-left font-black">
+                  {["", "Date", "What for", "Category", "Paid to", "Ref no.", "Payment", "Status", "Amount"].map((h, i) => (
+                    <th key={i} className="p-1">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r, i) => (
+                  <tr key={i} className="border-t align-top">
+                    <td className="p-1">
+                      <input type="checkbox" checked={r.pick} onChange={(e) => patch(i, { pick: e.target.checked })} />
+                    </td>
+                    <td className="p-1"><input type="date" className={cell} value={r.date} onChange={(e) => patch(i, { date: e.target.value })} /></td>
+                    <td className="p-1 min-w-[200px]">
+                      <input className={cell} value={r.title} onChange={(e) => patch(i, { title: e.target.value })} />
+                      {r.duplicate && <span className="text-amber-700">Already in expenses</span>}
+                      {!!r.items?.length && <span className="text-muted-foreground">{r.items.length} items (shown in the PDF)</span>}
+                    </td>
+                    <td className="p-1">
+                      <select className={cell} value={r.category} onChange={(e) => patch(i, { category: e.target.value })}>
+                        {EXPENSE_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+                      </select>
+                    </td>
+                    <td className="p-1"><input className={cell} value={r.vendor} onChange={(e) => patch(i, { vendor: e.target.value })} /></td>
+                    <td className="p-1"><input className={cell} value={r.reference} onChange={(e) => patch(i, { reference: e.target.value })} /></td>
+                    <td className="p-1">
+                      <select className={cell} value={r.paymentMethod} onChange={(e) => patch(i, { paymentMethod: e.target.value })}>
+                        {PAYMENT_METHODS.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}
+                      </select>
+                    </td>
+                    <td className="p-1">
+                      <select className={cell} value={r.status} onChange={(e) => patch(i, { status: e.target.value })}>
+                        <option value="paid">Paid</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                      </select>
+                    </td>
+                    <td className="p-1 w-28">
+                      <input type="number" min={0} step="0.01" className={cell} value={r.amount} onChange={(e) => patch(i, { amount: Number(e.target.value) })} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {rows.length > 0 && (
+          <DialogFooter>
+            <Button size="lg" disabled={saving || !chosen.length} onClick={save}>
+              {saving ? "Saving..." : `Save ${chosen.length} expense(s)`}
+            </Button>
+          </DialogFooter>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}

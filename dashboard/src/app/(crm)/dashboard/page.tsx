@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { useRef } from "react";
+import NextLink from "next/link";
 import {
   Card,
   CardContent,
@@ -12,7 +13,6 @@ import {
 import type { Project, Quotation } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
-import { Tabs, TabsContent } from "@/components/ui/tabs";
 import {
   Table,
   TableBody,
@@ -21,7 +21,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { TeamMembersSection } from "@/components/dashboard/team-members-section";
 import { TrendsSection } from "@/components/dashboard/trends-section";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -33,20 +32,127 @@ import {
   User,
   Settings,
   CheckCircle2,
-  Clock,
-  Link,
-  Users,
-  FileText,
   TrendingDown,
-  Activity,
   DollarSign,
-  FileCheck,
   Building2,
   CreditCard,
   BarChart3,
 } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { navGroups, defaultStaffAllowed } from "@/lib/nav-config";
+import { PageHeader } from "@/components/layout/page-header";
+import { formatCurrencyWeb } from "@/lib/currency";
+import { formatDate } from "@/lib/format-date";
+import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
+import { getStatusPresentation } from "@/lib/status-presentation";
+
+async function fetchDashboardData(endpoint: string) {
+  const response = await apiFetch(endpoint);
+  const payload = await response.json();
+  if (!response.ok) {
+    const message =
+      payload &&
+      typeof payload === "object" &&
+      "error" in payload &&
+      typeof payload.error === "string"
+        ? payload.error
+        : `${endpoint} request failed (${response.status}).`;
+    throw new Error(message);
+  }
+  return payload;
+}
+
+function DashboardLoadError({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry: () => void;
+}) {
+  return (
+    <Card className="border-2 border-black">
+      <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl">Dashboard data unavailable</h1>
+          <p className="text-sm text-muted-foreground">{message}</p>
+        </div>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="w-fit border-2 border-black bg-white px-3 py-2 text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+        >
+          Retry
+        </button>
+      </CardContent>
+    </Card>
+  );
+}
+
+function AttentionList({
+  title,
+  emptyText,
+  href,
+  items,
+}: {
+  title: string;
+  emptyText: string;
+  href: string;
+  items: Array<{
+    id: string;
+    title: string;
+    detail: string;
+    amount?: string;
+    urgent?: boolean;
+  }>;
+}) {
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="text-sm">{title}</h3>
+        <NextLink className="text-xs underline underline-offset-2" href={href}>
+          View all
+        </NextLink>
+      </div>
+      {items.length > 0 ? (
+        <ul className="space-y-2">
+          {items.map((item) => (
+            <li
+              key={item.id}
+              className="flex items-start justify-between gap-3 border-l-2 border-amber-500 pl-2 text-sm"
+            >
+              <div className="min-w-0">
+                <p className="truncate">{item.title}</p>
+                <p className={item.urgent ? "text-red-700" : "text-muted-foreground"}>
+                  {item.detail}
+                </p>
+              </div>
+              {item.amount && (
+                <span className="shrink-0 tabular-nums">{item.amount}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-muted-foreground">{emptyText}</p>
+      )}
+    </div>
+  );
+}
+
+function formatCount(value: number) {
+  return new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(value);
+}
+
+function formatCountOrDash(value: unknown) {
+  const count = optionalNumber(value);
+  return Number.isFinite(count) ? formatCount(count) : "—";
+}
+
+function optionalNumber(value: unknown) {
+  if (value === null || value === undefined || value === "") return Number.NaN;
+  const number = Number(value);
+  return Number.isFinite(number) ? number : Number.NaN;
+}
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 function AnimatedNumber({
@@ -80,7 +186,7 @@ function AnimatedNumber({
     };
   }, [value, duration]);
   return (
-    <>{currency ? `₹${Number(display || 0).toLocaleString()}` : display}</>
+    <>{currency ? formatCurrencyWeb(display, "summary") : display}</>
   );
 }
 
@@ -91,21 +197,20 @@ const SectionHeader = ({ icon: Icon, title }: { icon: any; title: string }) => (
   </div>
 );
 
-const statusColor: Record<string, string> = {
-  COMPLETED: "bg-green-100 text-green-700 border-green-300",
-  "IN PROGRESS": "bg-blue-100 text-blue-700 border-blue-300",
-  "IN REVIEW": "bg-yellow-100 text-yellow-700 border-yellow-300",
-  BACKLOG: "bg-gray-100 text-gray-600 border-gray-300",
-};
-
-const taskStatusColor: Record<string, string> = {
-  COMPLETED: "bg-green-100 text-green-700 border-green-300",
-  DONE: "bg-green-100 text-green-700 border-green-300",
-  IN_PROGRESS: "bg-blue-100 text-blue-700 border-blue-300",
-  "IN PROGRESS": "bg-blue-100 text-blue-700 border-blue-300",
-  PENDING: "bg-yellow-100 text-yellow-700 border-yellow-300",
-  TODO: "bg-gray-100 text-gray-600 border-gray-300",
-};
+function StatusBadge({
+  status,
+  className,
+}: {
+  status?: string | null;
+  className: string;
+}) {
+  const presentation = getStatusPresentation(status);
+  return (
+    <span className={cn(className, presentation.className)}>
+      {presentation.label}
+    </span>
+  );
+}
 
 // ─── Tab content components ───────────────────────────────────────────────────
 
@@ -137,33 +242,32 @@ function OverviewTab({
     );
   }).length;
 
-  const joinedDate = user?.createdAt
-    ? new Date(user.createdAt).toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      })
-    : "—";
+  const joinedDate = formatDate(user?.createdAt);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {/* Left col */}
       <div className="space-y-4">
         <Card className="border-2 border-black">
-          <SectionHeader icon={User} title="PERSONAL INFORMATION" />
+          <SectionHeader icon={User} title="Personal Information" />
           <CardContent className="p-0">
             {[
-              { label: "FULL NAME", value: user?.name || "—" },
-              { label: "EMAIL", value: user?.email || "—" },
-              { label: "ROLE", value: user?.role?.toUpperCase() || "—" },
-              { label: "JOB ROLE", value: user?.jobRole || "—" },
-              { label: "JOINED", value: joinedDate },
+              { label: "Full Name", value: user?.name || "—" },
+              { label: "Email", value: user?.email || "—" },
+              {
+                label: "Role",
+                value: user?.role
+                  ? user.role.charAt(0).toUpperCase() + user.role.slice(1).toLowerCase()
+                  : "—",
+              },
+              { label: "Job Role", value: user?.jobRole || "—" },
+              { label: "Joined", value: joinedDate },
             ].map(({ label, value }) => (
               <div
                 key={label}
                 className="px-4 py-3 border-b border-gray-100 last:border-0"
               >
-                <p className="text-[10px] font-black text-muted-foreground tracking-widest">
+                <p className="text-xs font-semibold text-muted-foreground tracking-wide">
                   {label}
                 </p>
                 <p className="font-bold text-sm mt-0.5">{value}</p>
@@ -173,26 +277,26 @@ function OverviewTab({
         </Card>
 
         <Card className="border-2 border-black">
-          <SectionHeader icon={TrendingUp} title="TASK SUMMARY" />
+          <SectionHeader icon={TrendingUp} title="Task Summary" />
           <CardContent className="p-0">
             {[
               {
-                label: "TOTAL TASKS",
+                label: "Total Tasks",
                 value: myTasks.length,
                 color: "text-foreground",
               },
               {
-                label: "COMPLETED",
+                label: "Completed",
                 value: taskDone,
                 color: "text-green-600",
               },
               {
-                label: "IN PROGRESS / PENDING",
+                label: "In Progress / Pending",
                 value: taskPending,
                 color: "text-blue-600",
               },
               {
-                label: "OVERDUE",
+                label: "Overdue",
                 value: taskOverdue,
                 color: "text-red-500",
               },
@@ -201,7 +305,7 @@ function OverviewTab({
                 key={label}
                 className="px-4 py-3 border-b border-gray-100 last:border-0 flex justify-between items-center"
               >
-                <p className="text-[10px] font-black text-muted-foreground tracking-widest">
+                <p className="text-xs font-semibold text-muted-foreground tracking-wide">
                   {label}
                 </p>
                 <p className={cn("font-black text-xl", color)}>{value}</p>
@@ -216,20 +320,20 @@ function OverviewTab({
         <div className="grid grid-cols-3 gap-4">
           {[
             {
-              label: "MY PROJECTS",
+              label: "My Projects",
               value: myProjects.length,
               sub: `${projInProgress} in progress`,
               accent: "border-l-blue-500",
             },
             {
-              label: "COMPLETED",
+              label: "Completed",
               value: projCompleted,
               sub: `${myProjects.length - projCompleted} remaining`,
               accent: "border-l-green-500",
             },
             {
-              label: "TOTAL EARNINGS",
-              value: `₹${totalEarnings.toLocaleString()}`,
+              label: "Total Earnings",
+              value: formatCurrencyWeb(totalEarnings, "summary"),
               sub: `across ${earningsByProject.filter((e: any) => e.payout > 0).length} projects`,
               accent: "border-l-[#1a3a8f]",
             },
@@ -239,7 +343,7 @@ function OverviewTab({
               className={cn("border-2 border-black border-l-4", accent)}
             >
               <CardContent className="p-4">
-                <p className="text-[10px] font-black text-muted-foreground tracking-widest mb-2">
+                <p className="text-xs font-semibold text-muted-foreground tracking-wide mb-2">
                   {label}
                 </p>
                 <p className="text-3xl font-black">{value}</p>
@@ -252,7 +356,7 @@ function OverviewTab({
         </div>
 
         <Card className="border-2 border-black">
-          <SectionHeader icon={Briefcase} title="MY ASSIGNED PROJECTS" />
+          <SectionHeader icon={Briefcase} title="My Assigned Projects" />
           <CardContent className="p-0">
             {myProjects.length === 0 ? (
               <p className="text-sm text-muted-foreground p-4">
@@ -262,17 +366,17 @@ function OverviewTab({
               <Table>
                 <TableHeader>
                   <TableRow className="bg-gray-50">
-                    <TableHead className="text-[10px] font-black tracking-widest">
-                      PROJECT
+                    <TableHead className="text-xs font-bold tracking-wide">
+                      Project
                     </TableHead>
-                    <TableHead className="text-[10px] font-black tracking-widest">
-                      CLIENT
+                    <TableHead className="text-xs font-bold tracking-wide">
+                      Client
                     </TableHead>
-                    <TableHead className="text-[10px] font-black tracking-widest">
-                      STATUS
+                    <TableHead className="text-xs font-bold tracking-wide">
+                      Status
                     </TableHead>
-                    <TableHead className="text-[10px] font-black tracking-widest text-right">
-                      PAYOUT
+                    <TableHead className="text-xs font-bold tracking-wide text-right">
+                      Payout
                     </TableHead>
                   </TableRow>
                 </TableHeader>
@@ -286,18 +390,13 @@ function OverviewTab({
                         {p.client}
                       </TableCell>
                       <TableCell>
-                        <span
-                          className={cn(
-                            "text-[10px] font-black px-2 py-0.5 rounded border",
-                            statusColor[p.status] ||
-                              "bg-gray-100 text-gray-600 border-gray-300",
-                          )}
-                        >
-                          {p.status}
-                        </span>
+                        <StatusBadge
+                          status={p.status}
+                          className="text-[10px] font-black px-2 py-0.5 rounded border"
+                        />
                       </TableCell>
                       <TableCell className="text-right font-black">
-                        {p.payout > 0 ? `₹${p.payout.toLocaleString()}` : "—"}
+                        {p.payout > 0 ? formatCurrencyWeb(p.payout) : "—"}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -308,7 +407,7 @@ function OverviewTab({
         </Card>
 
         <Card className="border-2 border-black">
-          <SectionHeader icon={ListTodo} title="RECENT TASKS" />
+          <SectionHeader icon={ListTodo} title="Recent Tasks" />
           <CardContent className="p-0">
             {myTasks.length === 0 ? (
               <p className="text-sm text-muted-foreground p-4">
@@ -318,17 +417,17 @@ function OverviewTab({
               <Table>
                 <TableHeader>
                   <TableRow className="bg-gray-50">
-                    <TableHead className="text-[10px] font-black tracking-widest">
-                      TASK
+                    <TableHead className="text-xs font-bold tracking-wide">
+                      Task
                     </TableHead>
-                    <TableHead className="text-[10px] font-black tracking-widest">
-                      STATUS
+                    <TableHead className="text-xs font-bold tracking-wide">
+                      Status
                     </TableHead>
-                    <TableHead className="text-[10px] font-black tracking-widest">
-                      PRIORITY
+                    <TableHead className="text-xs font-bold tracking-wide">
+                      Priority
                     </TableHead>
-                    <TableHead className="text-[10px] font-black tracking-widest text-right">
-                      DUE DATE
+                    <TableHead className="text-xs font-bold tracking-wide text-right">
+                      Due Date
                     </TableHead>
                   </TableRow>
                 </TableHeader>
@@ -345,20 +444,15 @@ function OverviewTab({
                           {t.title}
                         </TableCell>
                         <TableCell>
-                          <span
-                            className={cn(
-                              "text-[10px] font-black px-2 py-0.5 rounded border",
-                              taskStatusColor[t.status] ||
-                                "bg-gray-100 text-gray-600 border-gray-300",
-                            )}
-                          >
-                            {t.status || "TODO"}
-                          </span>
+                          <StatusBadge
+                            status={t.status || "TODO"}
+                            className="text-xs font-bold px-2 py-0.5 rounded border"
+                          />
                         </TableCell>
                         <TableCell>
                           <span
                             className={cn(
-                              "text-[10px] font-black px-2 py-0.5 rounded border",
+                              "text-xs font-bold px-2 py-0.5 rounded border",
                               t.priority === "HIGH"
                                 ? "bg-red-100 text-red-700 border-red-300"
                                 : t.priority === "MEDIUM"
@@ -366,7 +460,7 @@ function OverviewTab({
                                   : "bg-gray-100 text-gray-600 border-gray-300",
                             )}
                           >
-                            {t.priority || "LOW"}
+                            {getStatusPresentation(t.priority || "Low").label}
                           </span>
                         </TableCell>
                         <TableCell
@@ -375,13 +469,7 @@ function OverviewTab({
                             isOverdue ? "text-red-500" : "",
                           )}
                         >
-                          {t.dueDate
-                            ? new Date(t.dueDate).toLocaleDateString("en-IN", {
-                                day: "2-digit",
-                                month: "short",
-                                year: "numeric",
-                              })
-                            : "—"}
+                          {formatDate(t.dueDate)}
                         </TableCell>
                       </TableRow>
                     );
@@ -408,8 +496,8 @@ function MyProjectsTab({ earningsByProject, myProjects }: any) {
             return (
               <Card key={s} className="border-2 border-black">
                 <CardContent className="p-4">
-                  <p className="text-[10px] font-black text-muted-foreground tracking-widest mb-2">
-                    {s}
+                  <p className="text-xs font-semibold text-muted-foreground tracking-wide mb-2">
+                    {getStatusPresentation(s).label}
                   </p>
                   <p
                     className={cn(
@@ -433,7 +521,7 @@ function MyProjectsTab({ earningsByProject, myProjects }: any) {
       </div>
 
       <Card className="border-2 border-black">
-        <SectionHeader icon={Briefcase} title="ALL MY PROJECTS" />
+        <SectionHeader icon={Briefcase} title="All My Projects" />
         <CardContent className="p-0">
           {myProjects.length === 0 ? (
             <p className="text-sm text-muted-foreground p-6">
@@ -443,20 +531,20 @@ function MyProjectsTab({ earningsByProject, myProjects }: any) {
             <Table>
               <TableHeader>
                 <TableRow className="bg-gray-50">
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    PROJECT
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Project
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    CLIENT
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Client
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    STATUS
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Status
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    DEADLINE
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Deadline
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest text-right">
-                    PAYOUT
+                  <TableHead className="text-xs font-bold tracking-wide text-right">
+                    Payout
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -468,23 +556,16 @@ function MyProjectsTab({ earningsByProject, myProjects }: any) {
                       {p.client}
                     </TableCell>
                     <TableCell>
-                      <span
-                        className={cn(
-                          "text-[10px] font-black px-2 py-0.5 rounded border",
-                          statusColor[p.status] ||
-                            "bg-gray-100 text-gray-600 border-gray-300",
-                        )}
-                      >
-                        {p.status}
-                      </span>
+                      <StatusBadge
+                        status={p.status}
+                        className="text-[10px] font-black px-2 py-0.5 rounded border"
+                      />
                     </TableCell>
                     <TableCell className="text-muted-foreground text-sm">
-                      {p.deadline
-                        ? new Date(p.deadline).toLocaleDateString("en-IN")
-                        : "—"}
+                      {formatDate(p.deadline)}
                     </TableCell>
                     <TableCell className="text-right font-black">
-                      {p.payout > 0 ? `₹${p.payout.toLocaleString()}` : "—"}
+                      {p.payout > 0 ? formatCurrencyWeb(p.payout) : "—"}
                     </TableCell>
                   </TableRow>
                 ))}
@@ -539,16 +620,16 @@ function MyTasksTab({ myTasks }: { myTasks: any[] }) {
       {/* Summary row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {[
-          { label: "TOTAL", value: myTasks.length, color: "text-foreground" },
+          { label: "Total", value: myTasks.length, color: "text-foreground" },
           {
-            label: "COMPLETED",
+            label: "Completed",
             value: myTasks.filter(
               (t) => t.status === "COMPLETED" || t.status === "DONE",
             ).length,
             color: "text-green-600",
           },
           {
-            label: "PENDING",
+            label: "Pending",
             value: myTasks.filter(
               (t) =>
                 t.status === "PENDING" ||
@@ -558,11 +639,11 @@ function MyTasksTab({ myTasks }: { myTasks: any[] }) {
             ).length,
             color: "text-blue-600",
           },
-          { label: "OVERDUE", value: overdue, color: "text-red-500" },
+          { label: "Overdue", value: overdue, color: "text-red-500" },
         ].map(({ label, value, color }) => (
           <Card key={label} className="border-2 border-black">
             <CardContent className="p-4">
-              <p className="text-[10px] font-black text-muted-foreground tracking-widest mb-1">
+              <p className="text-xs font-semibold text-muted-foreground tracking-wide mb-1">
                 {label}
               </p>
               <p className={cn("text-3xl font-black", color)}>{value}</p>
@@ -578,19 +659,19 @@ function MyTasksTab({ myTasks }: { myTasks: any[] }) {
             key={s}
             onClick={() => setFilter(s)}
             className={cn(
-              "text-[10px] font-black px-3 py-1.5 border-2 tracking-widest transition-colors",
+              "text-xs font-bold px-3 py-1.5 border-2 tracking-wide transition-colors",
               filter === s
                 ? "bg-[#1a3a8f] text-white border-[#1a3a8f]"
                 : "border-black text-muted-foreground hover:bg-muted",
             )}
           >
-            {s}
+            {s === "ALL" ? "All" : getStatusPresentation(s).label}
           </button>
         ))}
       </div>
 
       <Card className="border-2 border-black">
-        <SectionHeader icon={ListTodo} title="MY TASKS" />
+        <SectionHeader icon={ListTodo} title="My Tasks" />
         <CardContent className="p-0">
           {filtered.length === 0 ? (
             <p className="text-sm text-muted-foreground p-6">No tasks found.</p>
@@ -598,17 +679,17 @@ function MyTasksTab({ myTasks }: { myTasks: any[] }) {
             <Table>
               <TableHeader>
                 <TableRow className="bg-gray-50">
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    TASK
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Task
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    STATUS
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Status
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    PRIORITY
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Priority
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest text-right">
-                    DUE DATE
+                  <TableHead className="text-xs font-bold tracking-wide text-right">
+                    Due Date
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -623,20 +704,15 @@ function MyTasksTab({ myTasks }: { myTasks: any[] }) {
                     <TableRow key={i}>
                       <TableCell className="font-bold">{t.title}</TableCell>
                       <TableCell>
-                        <span
-                          className={cn(
-                            "text-[10px] font-black px-2 py-0.5 rounded border",
-                            taskStatusColor[t.status] ||
-                              "bg-gray-100 text-gray-600 border-gray-300",
-                          )}
-                        >
-                          {t.status || "TODO"}
-                        </span>
+                        <StatusBadge
+                          status={t.status || "TODO"}
+                          className="text-xs font-bold px-2 py-0.5 rounded border"
+                        />
                       </TableCell>
                       <TableCell>
                         <span
                           className={cn(
-                            "text-[10px] font-black px-2 py-0.5 rounded border",
+                            "text-xs font-bold px-2 py-0.5 rounded border",
                             t.priority === "HIGH"
                               ? "bg-red-100 text-red-700 border-red-300"
                               : t.priority === "MEDIUM"
@@ -644,7 +720,7 @@ function MyTasksTab({ myTasks }: { myTasks: any[] }) {
                                 : "bg-gray-100 text-gray-600 border-gray-300",
                           )}
                         >
-                          {t.priority || "LOW"}
+                          {getStatusPresentation(t.priority || "Low").label}
                         </span>
                       </TableCell>
                       <TableCell
@@ -653,16 +729,10 @@ function MyTasksTab({ myTasks }: { myTasks: any[] }) {
                           isOverdue ? "text-red-500" : "",
                         )}
                       >
-                        {t.dueDate
-                          ? new Date(t.dueDate).toLocaleDateString("en-IN", {
-                              day: "2-digit",
-                              month: "short",
-                              year: "numeric",
-                            })
-                          : "—"}
+                        {formatDate(t.dueDate)}
                         {isOverdue && (
-                          <span className="ml-1 text-[10px] text-red-500 font-black">
-                            OVERDUE
+                          <span className="ml-1 text-xs text-red-500 font-bold">
+                            Overdue
                           </span>
                         )}
                       </TableCell>
@@ -705,20 +775,20 @@ function EarningsTab({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
           {
-            label: "TOTAL EARNINGS",
-            value: `₹${totalEarnings.toLocaleString()}`,
+            label: "Total Earnings",
+            value: formatCurrencyWeb(totalEarnings, "summary"),
             color: "text-[#1a3a8f]",
             accent: "border-l-[#1a3a8f]",
           },
           {
-            label: "PAID",
-            value: `₹${paidTotal.toLocaleString()}`,
+            label: "Paid",
+            value: formatCurrencyWeb(paidTotal, "summary"),
             color: "text-green-600",
             accent: "border-l-green-500",
           },
           {
-            label: "PENDING",
-            value: `₹${pendingTotal.toLocaleString()}`,
+            label: "Pending",
+            value: formatCurrencyWeb(pendingTotal, "summary"),
             color: "text-yellow-600",
             accent: "border-l-yellow-500",
           },
@@ -728,7 +798,7 @@ function EarningsTab({
             className={cn("border-2 border-black border-l-4", accent)}
           >
             <CardContent className="p-5">
-              <p className="text-[10px] font-black text-muted-foreground tracking-widest mb-2">
+              <p className="text-xs font-semibold text-muted-foreground tracking-wide mb-2">
                 {label}
               </p>
               <p className={cn("text-4xl font-black", color)}>{value}</p>
@@ -740,7 +810,7 @@ function EarningsTab({
       <Card className="border-2 border-black">
         <SectionHeader
           icon={IndianRupee}
-          title="EARNINGS BREAKDOWN (FROM EXPENSES)"
+          title="Earnings Breakdown (From Expenses)"
         />
         <CardContent className="p-0">
           {salaryEntries.filter((e) => e.payout > 0).length === 0 ? (
@@ -752,20 +822,20 @@ function EarningsTab({
             <Table>
               <TableHeader>
                 <TableRow className="bg-gray-50">
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    TITLE
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Title
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    LINKED PROJECT
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Linked Project
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    DATE
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Date
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest">
-                    STATUS
+                  <TableHead className="text-xs font-bold tracking-wide">
+                    Status
                   </TableHead>
-                  <TableHead className="text-[10px] font-black tracking-widest text-right">
-                    PAYOUT
+                  <TableHead className="text-xs font-bold tracking-wide text-right">
+                    Payout
                   </TableHead>
                 </TableRow>
               </TableHeader>
@@ -784,24 +854,22 @@ function EarningsTab({
                         {p.linkedProjectTitle || "—"}
                       </TableCell>
                       <TableCell className="text-muted-foreground text-sm">
-                        {p.date
-                          ? new Date(p.date).toLocaleDateString("en-IN")
-                          : "—"}
+                        {formatDate(p.date)}
                       </TableCell>
                       <TableCell>
                         <span
                           className={cn(
-                            "text-[10px] font-black px-2 py-0.5 rounded border",
+                            "text-xs font-bold px-2 py-0.5 rounded border",
                             expenseStatusColor[
                               String(p.status).toUpperCase()
                             ] || "bg-gray-100 text-gray-600 border-gray-300",
                           )}
                         >
-                          {String(p.status).toUpperCase()}
+                          {getStatusPresentation(p.status).label}
                         </span>
                       </TableCell>
                       <TableCell className="text-right font-black text-[#1a3a8f]">
-                        ₹{p.payout.toLocaleString()}
+                        {formatCurrencyWeb(p.payout)}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -848,7 +916,7 @@ function SettingsTab({ user }: { user: any }) {
           <div className="space-y-5">
             {grouped.map((group) => (
               <div key={group.title}>
-                <p className="text-[10px] font-black tracking-widest text-muted-foreground mb-2 uppercase">
+                <p className="text-xs font-semibold tracking-wide text-muted-foreground mb-2">
                   {group.title}
                 </p>
                 <div className="space-y-1">
@@ -878,7 +946,7 @@ function SettingsTab({ user }: { user: any }) {
       </Card>
 
       <Card className="border-2 border-black">
-        <SectionHeader icon={User} title="ACCOUNT SETTINGS" />
+        <SectionHeader icon={User} title="Account Settings" />
         <CardContent className="p-4">
           <p className="text-sm text-muted-foreground mb-3">
             To update your profile picture, name, email or password, visit your
@@ -889,7 +957,7 @@ function SettingsTab({ user }: { user: any }) {
             className="inline-flex items-center gap-2 border-2 border-black bg-[#1a3a8f] text-white px-4 py-2 text-sm font-black hover:bg-[#152d6e] transition-colors"
           >
             <User className="w-4 h-4" />
-            GO TO PROFILE
+            Go to Profile
           </a>
         </CardContent>
       </Card>
@@ -981,20 +1049,14 @@ function StaffDashboard({
     (p) => p.status === "COMPLETED",
   ).length;
 
-  const joinedDate = user?.createdAt
-    ? new Date(user.createdAt).toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      })
-    : "—";
+  const joinedDate = formatDate(user?.createdAt);
 
   const TABS = [
-    { id: "overview", label: "OVERVIEW", icon: User },
-    { id: "projects", label: "MY PROJECTS", icon: Briefcase },
-    { id: "tasks", label: "MY TASKS", icon: ListTodo },
-    { id: "earnings", label: "EARNINGS", icon: IndianRupee },
-    { id: "settings", label: "SETTINGS", icon: Settings },
+    { id: "overview", label: "Overview", icon: User },
+    { id: "projects", label: "My Projects", icon: Briefcase },
+    { id: "tasks", label: "My Tasks", icon: ListTodo },
+    { id: "earnings", label: "Earnings", icon: IndianRupee },
+    { id: "settings", label: "Settings", icon: Settings },
   ];
 
   return (
@@ -1024,16 +1086,18 @@ function StaffDashboard({
 
           <div className="flex-1 text-center sm:text-left">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-              <h1 className="text-3xl font-black tracking-tight text-white uppercase">
+              <h1 className="text-3xl font-black tracking-tight text-white">
                 {user?.name || "Staff Member"}
               </h1>
-              <span className="text-xs font-bold bg-green-400 text-green-900 px-2 py-0.5 uppercase tracking-wider">
+              <span className="text-xs font-bold bg-green-400 text-green-900 px-2 py-0.5 tracking-wide">
                 Active
               </span>
             </div>
-            <p className="text-blue-200 text-sm font-bold mt-1 uppercase tracking-wider">
+            <p className="text-blue-200 text-sm font-bold mt-1 tracking-wide">
               {user?.jobRole || user?.role || "Staff"} ·{" "}
-              {user?.role?.toUpperCase() || "STAFF"}
+              {user?.role
+                ? user.role.charAt(0).toUpperCase() + user.role.slice(1).toLowerCase()
+                : "Staff"}
             </p>
           </div>
 
@@ -1041,19 +1105,19 @@ function StaffDashboard({
             {[
               {
                 icon: IndianRupee,
-                label: "EARNINGS",
-                value: `₹${totalEarnings.toLocaleString()}`,
+                label: "Earnings",
+                value: formatCurrencyWeb(totalEarnings, "summary"),
                 valueClass: "text-white",
               },
               {
                 icon: CalendarDays,
-                label: "JOINED",
+                label: "Joined",
                 value: joinedDate,
                 valueClass: "text-white",
               },
               {
                 icon: Briefcase,
-                label: "PROJECTS",
+                label: "Projects",
                 value: myProjects.length,
                 valueClass: "text-cyan-300",
               },
@@ -1062,7 +1126,7 @@ function StaffDashboard({
                 key={label}
                 className="border-2 border-white/40 bg-white/10 text-white px-4 py-2 text-center min-w-[90px]"
               >
-                <div className="flex items-center justify-center gap-1 text-blue-200 text-[10px] font-black mb-1 tracking-widest">
+                <div className="flex items-center justify-center gap-1 text-blue-200 text-xs font-semibold mb-1 tracking-wide">
                   <Icon className="w-3 h-3" />
                   {label}
                 </div>
@@ -1082,7 +1146,7 @@ function StaffDashboard({
             key={id}
             onClick={() => setActiveTab(id)}
             className={cn(
-              "flex items-center gap-2 px-6 py-3 text-xs font-black tracking-widest border-r-2 border-black whitespace-nowrap transition-colors",
+              "flex items-center gap-2 px-6 py-3 text-xs font-bold tracking-wide border-r-2 border-black whitespace-nowrap transition-colors",
               activeTab === id
                 ? "bg-[#1a3a8f] text-white"
                 : "text-muted-foreground hover:bg-muted",
@@ -1131,7 +1195,6 @@ export default function DashboardPage() {
   const { user } = useAuth();
   const isStaff = user?.role === "staff";
 
-  const [stats, setStats] = useState<any[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
   const [invoices, setInvoices] = useState<any[]>([]);
   const [expenses, setExpenses] = useState<any[]>([]);
@@ -1140,10 +1203,17 @@ export default function DashboardPage() {
   const [teamMembers, setTeamMembers] = useState<any[]>([]);
   const [nesthrStats, setNesthrStats] = useState<any>(null);
   const [tasks, setTasks] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [dashboardError, setDashboardError] = useState<string | null>(null);
+  const [nesthrLoading, setNesthrLoading] = useState(true);
+  const [nesthrError, setNesthrError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let mounted = true;
     async function load() {
+      setLoading(true);
+      setDashboardError(null);
       try {
         const [
           projectsData,
@@ -1153,120 +1223,95 @@ export default function DashboardPage() {
           teamMembersData,
           tasksData,
           clientsList,
-          nesthrRes,
         ] = await Promise.all([
-          apiFetch("/api/projects").then((r) => r.json()),
-          apiFetch("/api/invoices").then((r) => r.json()),
-          apiFetch("/api/quotations").then((r) => r.json()),
-          apiFetch("/api/expenses").then((r) => r.json()),
-          apiFetch("/api/users").then((r) => r.json()),
-          apiFetch("/api/tasks").then((r) => r.json()),
-          apiFetch("/api/clients").then((r) => r.json()),
-          apiFetch("/api/nesthr-stats").then((r) => r.json()).catch(() => null),
+          fetchDashboardData("/api/projects"),
+          fetchDashboardData("/api/invoices"),
+          fetchDashboardData("/api/quotations"),
+          fetchDashboardData("/api/expenses"),
+          fetchDashboardData("/api/users"),
+          fetchDashboardData("/api/tasks"),
+          fetchDashboardData("/api/clients"),
         ]);
         if (!mounted) return;
-        setProjects(Array.isArray(projectsData) ? projectsData : []);
-        setInvoices(Array.isArray(invoicesData) ? invoicesData : []);
-        setExpenses(Array.isArray(expensesData) ? expensesData : []);
-        setQuotations(Array.isArray(quotationsData) ? quotationsData : []);
-        setTeamMembers(Array.isArray(teamMembersData) ? teamMembersData : []);
-        setTasks(Array.isArray(tasksData) ? tasksData : []);
-        if (nesthrRes?.success) setNesthrStats(nesthrRes.data);
-        setClients(clientsList || []);
+        if (
+          ![
+            projectsData,
+            invoicesData,
+            quotationsData,
+            expensesData,
+            teamMembersData,
+            tasksData,
+            clientsList,
+          ].every(Array.isArray)
+        ) {
+          throw new Error("Dashboard data response was not a list.");
+        }
+        setProjects(projectsData);
+        setInvoices(invoicesData);
+        setExpenses(expensesData);
+        setQuotations(quotationsData);
+        setTeamMembers(teamMembersData);
+        setTasks(tasksData);
+        setClients(clientsList);
+      } catch (error) {
+        console.error("Failed to load dashboard data", error);
+        if (mounted) {
+          setDashboardError(
+            error instanceof Error ? error.message : "Failed to load dashboard data.",
+          );
+        }
 
-        const totalRevenue = (invoicesData || []).reduce(
-          (s: any, inv: any) => s + Number(inv.amount || 0),
-          0,
-        );
-        const totalExpense = (expensesData || []).reduce(
-          (s: any, ex: any) => s + Number(ex.amount || 0),
-          0,
-        );
-        const activeProjectsCount = (projectsData || []).filter(
-          (p: any) => p.status === "IN PROGRESS",
-        ).length;
-        const openQuotationsCount = (quotationsData || []).filter(
-          (q: any) => q.status === "PENDING" || q.status === "SENT",
-        ).length;
-        const paidInvoicesCount = (invoicesData || []).filter(
-          (inv: any) => inv.status === "PAID",
-        ).length;
-
-        setStats([
-          {
-            name: "clients",
-            value: (clientsList || []).length,
-            change: "+1.1%",
-            changeType: "positive",
-          },
-          {
-            name: "projects",
-            value: (projectsData || []).length,
-            change: "+2.4%",
-            changeType: "positive",
-          },
-          {
-            name: "revenue",
-            value: totalRevenue,
-            change: "+4.2%",
-            changeType: "positive",
-          },
-          {
-            name: "expense",
-            value: totalExpense,
-            change: "-0.8%",
-            changeType: "negative",
-          },
-          {
-            name: "active projects",
-            value: activeProjectsCount,
-            change: "in progress",
-            changeType: "positive",
-          },
-          {
-            name: "net profit",
-            value: totalRevenue - totalExpense,
-            change: totalRevenue - totalExpense >= 0 ? "surplus" : "deficit",
-            changeType:
-              totalRevenue - totalExpense >= 0 ? "positive" : "negative",
-          },
-          {
-            name: "open quotes",
-            value: openQuotationsCount,
-            change: `${paidInvoicesCount} paid invoices`,
-            changeType: "positive",
-          },
-        ]);
-      } catch (e) {
-        console.error("Failed to load dashboard data", e);
+      } finally {
+        if (mounted) setLoading(false);
       }
     }
-    load();
-    const handler = () => {
-      (async () => {
-        try {
-          const [projectsRes, invoicesRes] = await Promise.all([
-            apiFetch("/api/projects"),
-            apiFetch("/api/invoices"),
-          ]);
-          const [projectsData, invoicesData] = await Promise.all([
-            projectsRes.json(),
-            invoicesRes.json(),
-          ]);
-          if (!mounted) return;
-          setProjects(Array.isArray(projectsData) ? projectsData : []);
-          setInvoices(Array.isArray(invoicesData) ? invoicesData : []);
-        } catch (e) {}
-      })();
-    };
-    window.addEventListener("data:changed", handler as EventListener);
+
+    async function loadNestHrStats() {
+      setNesthrLoading(true);
+      setNesthrError(null);
+      try {
+        const response = await apiFetch("/api/nesthr-stats");
+        const payload = await response.json();
+        if (!response.ok || payload?.success === false) {
+          throw new Error(
+            payload?.error ||
+              payload?.message ||
+              `NestHR request failed (${response.status}).`,
+          );
+        }
+        if (mounted) setNesthrStats(payload?.data ?? payload);
+      } catch (error) {
+        console.error("Failed to load NestHR dashboard data", error);
+        if (mounted) {
+          setNesthrStats(null);
+          setNesthrError(
+            error instanceof Error ? error.message : "Failed to load NestHR data.",
+          );
+        }
+      } finally {
+        if (mounted) setNesthrLoading(false);
+      }
+    }
+
+    void load();
+    void loadNestHrStats();
+    const handler = () => setReloadKey((key) => key + 1);
+    window.addEventListener("data:changed", handler);
     return () => {
       mounted = false;
-      window.removeEventListener("data:changed", handler as EventListener);
+      window.removeEventListener("data:changed", handler);
     };
-  }, []);
+  }, [reloadKey]);
+
+  const retry = () => setReloadKey((key) => key + 1);
 
   if (isStaff) {
+    if (loading) {
+      return <p className="text-sm text-muted-foreground">Loading dashboard…</p>;
+    }
+    if (dashboardError) {
+      return <DashboardLoadError message={dashboardError} onRetry={retry} />;
+    }
     return (
       <StaffDashboard
         user={user}
@@ -1278,123 +1323,381 @@ export default function DashboardPage() {
     );
   }
 
+  if (loading) {
+    return <p className="text-sm text-muted-foreground">Loading dashboard…</p>;
+  }
+  if (dashboardError) {
+    return <DashboardLoadError message={dashboardError} onRetry={retry} />;
+  }
+
+  const paidRevenue = invoices.reduce(
+    (total, invoice) => total + getInvoicePaymentSummary(invoice).paid,
+    0,
+  );
+  const activeInvoices = invoices.filter(
+    (invoice) =>
+      !["CANCELLED", "CANCELED"].includes(
+        String(invoice.status).toUpperCase(),
+      ),
+  );
+  const totalDue = activeInvoices.reduce(
+    (total, invoice) => total + getInvoicePaymentSummary(invoice).due,
+    0,
+  );
+  const totalExpense = expenses.reduce(
+    (total, expense) => total + Number(expense.amount || 0),
+    0,
+  );
+  const netProfit = paidRevenue - totalExpense;
+  const activeProjectsCount = projects.filter(
+    (project) => project.status === "IN PROGRESS",
+  ).length;
+  const openQuotationsCount = quotations.filter((quotation) =>
+    ["PENDING", "SENT"].includes(String(quotation.status).toUpperCase()),
+  ).length;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const getTimestamp = (value: string | Date | undefined) => {
+    if (!value) return Number.POSITIVE_INFINITY;
+    const timestamp = new Date(value).getTime();
+    return Number.isFinite(timestamp) ? timestamp : Number.POSITIVE_INFINITY;
+  };
+  const dueInvoices = activeInvoices
+    .filter((invoice) => getInvoicePaymentSummary(invoice).due > 0)
+    .sort((a, b) => getTimestamp(a.dueDate) - getTimestamp(b.dueDate));
+  const overdueTasks = tasks
+    .filter((task) => {
+      const status = String(task.status || "")
+        .toLowerCase()
+        .replace(/[\s_-]+/g, "");
+      return (
+        !["completed", "done", "cancelled", "canceled", "archived"].includes(status) &&
+        getTimestamp(task.dueDate) < today.getTime()
+      );
+    })
+    .sort((a, b) => getTimestamp(a.dueDate) - getTimestamp(b.dueDate));
+  const expiringSoon = Number(nesthrStats?.subscriptions?.expiringSoon);
+  const hasExpiryData =
+    nesthrStats?.subscriptions?.expiringSoon != null &&
+    Number.isFinite(expiringSoon);
+  const sortedInvoices = [...invoices].sort((a, b) => {
+    const aTimestamp = getTimestamp(a.createdAt);
+    const bTimestamp = getTimestamp(b.createdAt);
+    if (!Number.isFinite(aTimestamp)) return Number.isFinite(bTimestamp) ? 1 : 0;
+    if (!Number.isFinite(bTimestamp)) return -1;
+    return bTimestamp - aTimestamp;
+  });
+
   return (
-    <div className="space-y-8 font-headline">
-      <header>
-        <h1 className="text-5xl font-black tracking-tighter">DASHBOARD</h1>
-        <p className="text-muted-foreground text-lg">
-          Real-time pulse of your agency.
-        </p>
-      </header>
+    <div className="space-y-6">
+      <PageHeader
+        title="Dashboard"
+        description="Financial position and follow-up items."
+        actions={
+          <button
+            type="button"
+            onClick={retry}
+            className="border-2 border-black bg-white px-3 py-2 text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
+          >
+            Refresh
+          </button>
+        }
+      />
 
-      <Tabs defaultValue="overview">
-        <TabsContent value="overview" className="space-y-8 mt-8">
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {(
-              [
-                { name: "clients", icon: Users },
-                { name: "projects", icon: Briefcase },
-                { name: "revenue", icon: IndianRupee },
-                { name: "expense", icon: TrendingDown },
-                { name: "active projects", icon: Activity },
-                { name: "net profit", icon: DollarSign },
-                { name: "open quotes", icon: FileText },
-              ] as { name: string; icon: any }[]
-            ).map((meta, i) => {
-              const stat = stats.find((s) => s.name === meta.name);
-              if (!stat) return null;
-              const isCurrency = ["revenue", "expense", "net profit"].includes(
-                stat.name,
-              );
-              return (
-                <StatCard
-                  key={stat.name}
-                  icon={meta.icon}
-                  label={stat.name.toUpperCase()}
-                  value={
-                    isCurrency
-                      ? `₹${Number(stat.value || 0).toLocaleString()}`
-                      : Number(stat.value || 0)
-                  }
-                  sub={stat.change}
-                  iconVariant={i % 2 === 0 ? "primary" : "secondary"}
-                />
-              );
-            })}
-          </div>
-
-          {nesthrStats && (
-            <div className="space-y-4">
-              <h2 className="text-3xl font-black tracking-tighter">
-                NESTHR — SAAS OVERVIEW
-              </h2>
-              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-                {[
-                  { label: "TOTAL TENANTS", value: nesthrStats.companies?.total ?? 0, sub: `${nesthrStats.companies?.newThisMonth ?? 0} new this month`, icon: Building2 },
-                  { label: "ACTIVE SUBS", value: nesthrStats.subscriptions?.active ?? 0, sub: `${nesthrStats.subscriptions?.expiringSoon ?? 0} expiring in 30d`, icon: CreditCard },
-                  { label: "MRR", value: `₹${(nesthrStats.revenue?.mrr ?? 0).toLocaleString()}`, sub: "monthly recurring", icon: BarChart3 },
-                  { label: "TOTAL REVENUE", value: `₹${(nesthrStats.revenue?.total ?? 0).toLocaleString()}`, sub: `₹${(nesthrStats.revenue?.thisMonth ?? 0).toLocaleString()} this month`, icon: IndianRupee },
-                ].map(({ label, value, sub, icon }, i) => (
-                  <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
-                ))}
-              </div>
+      <section aria-labelledby="needs-attention-title" className="space-y-3">
+        <h2 id="needs-attention-title" className="text-xl tracking-tight">
+          Needs attention
+        </h2>
+        <Card className="border-2 border-black">
+          <CardContent className="grid gap-4 p-4 md:grid-cols-3">
+            <AttentionList
+              title="Invoices due"
+              emptyText="No outstanding invoices."
+              href="/invoicing"
+              items={dueInvoices.slice(0, 3).map((invoice) => {
+                const isOverdue = getTimestamp(invoice.dueDate) < today.getTime();
+                return {
+                  id: String(invoice.id ?? invoice._id ?? invoice.invoiceNumber),
+                  title:
+                    invoice.invoiceNumber ??
+                    invoice.id ??
+                    invoice._id ??
+                    "Invoice",
+                  detail: `${isOverdue ? "Overdue" : "Due"} ${formatDate(invoice.dueDate)}`,
+                  amount: formatCurrencyWeb(
+                    getInvoicePaymentSummary(invoice).due,
+                    "summary",
+                  ),
+                  urgent: isOverdue,
+                };
+              })}
+            />
+            <AttentionList
+              title="Overdue tasks"
+              emptyText="No overdue tasks."
+              href="/tasks"
+              items={overdueTasks.slice(0, 3).map((task) => ({
+                id: String(task.id ?? task._id ?? task.title),
+                title: task.title || "Untitled task",
+                detail: `Due ${formatDate(task.dueDate)}`,
+                urgent: true,
+              }))}
+            />
+            <div className="space-y-2">
+              <h3 className="text-sm">Subscriptions expiring</h3>
+              {nesthrLoading ? (
+                <p className="text-sm text-muted-foreground">Loading…</p>
+              ) : nesthrError ? (
+                <div className="space-y-2">
+                  <p className="text-sm text-red-700">
+                    Expiry data could not be loaded.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={retry}
+                    className="text-sm underline underline-offset-2"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : hasExpiryData ? (
+                expiringSoon > 0 ? (
+                  <div className="flex items-center justify-between gap-2 text-sm">
+                    <span>{formatCount(expiringSoon)} expiring within 30 days</span>
+                    <NextLink
+                      className="shrink-0 underline underline-offset-2"
+                      href="/nest-hr"
+                    >
+                      View
+                    </NextLink>
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-foreground">
+                    None expiring within 30 days.
+                  </p>
+                )
+              ) : (
+                <p className="text-sm text-amber-800">
+                  Expiry count is unavailable.
+                </p>
+              )}
             </div>
-          )}
+          </CardContent>
+        </Card>
+      </section>
 
-          <TrendsSection invoices={invoices} clients={clients} />
-          <TeamMembersSection teamMembers={teamMembers} projects={projects} />
+      <section
+        aria-label="Financial summary"
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
+        <StatCard
+          icon={IndianRupee}
+          label="Revenue"
+          value={formatCurrencyWeb(paidRevenue, "summary")}
+          sub="Payments received"
+          color="#024BAB"
+          className="bg-blue-50"
+        />
+        <StatCard
+          icon={TrendingDown}
+          label="Expense"
+          value={formatCurrencyWeb(totalExpense, "summary")}
+          sub="Recorded expenses"
+          color="#FA731C"
+        />
+        <StatCard
+          icon={DollarSign}
+          label="Net Profit"
+          value={formatCurrencyWeb(netProfit, "summary")}
+          sub="Received revenue less expenses"
+          valueClassName={netProfit < 0 ? "text-red-600" : "text-green-700"}
+        />
+        <StatCard
+          icon={CreditCard}
+          label="Due"
+          value={formatCurrencyWeb(totalDue, "summary")}
+          sub="Outstanding invoice balances"
+          color={totalDue > 0 ? "#DC2626" : "#024BAB"}
+        />
+      </section>
 
-          <div className="grid grid-cols-1 gap-8">
-            <Card className="border-2 border-black">
-              <CardHeader>
-                <CardTitle className="text-2xl font-black tracking-tighter">
-                  Recent Invoices
-                </CardTitle>
-                <CardDescription>
-                  A quick look at the latest billing activity.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Invoice ID</TableHead>
-                      <TableHead>Client</TableHead>
-                      <TableHead>Amount</TableHead>
-                      <TableHead className="text-right">Status</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {invoices.slice(0, 6).map((invoice: any) => (
-                      <TableRow key={invoice.id ?? invoice._id}>
-                        <TableCell className="font-bold">
-                          {invoice.id ?? invoice._id}
-                        </TableCell>
-                        <TableCell>
-                          {invoice.clientName ||
-                            invoice.client ||
-                            clients.find(
-                              (c: any) =>
-                                String(c.id ?? c._id) ===
-                                String(invoice.clientId),
-                            )?.name ||
-                            "-"}
-                        </TableCell>
-                        <TableCell>
-                          ₹{Number(invoice.amount || 0).toLocaleString()}
-                        </TableCell>
-                        <TableCell className="text-right font-bold">
-                          {invoice.status}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </CardContent>
-            </Card>
+      <section
+        aria-label="Business counts"
+        className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+      >
+        {[
+          { label: "Clients", value: clients.length },
+          { label: "Projects", value: projects.length },
+          { label: "Active projects", value: activeProjectsCount },
+          { label: "Open quotes", value: openQuotationsCount },
+        ].map((item) => (
+          <div key={item.label} className="border-2 border-black bg-white p-3">
+            <p className="text-xs tracking-wide text-muted-foreground">
+              {item.label}
+            </p>
+            <p className="mt-1 text-xl tabular-nums">{formatCount(item.value)}</p>
           </div>
-        </TabsContent>
-      </Tabs>
+        ))}
+      </section>
+
+      {nesthrError ? (
+        <Card className="border-2 border-black">
+          <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-lg">NestHR overview unavailable</h2>
+              <p className="text-sm text-muted-foreground">{nesthrError}</p>
+            </div>
+            <button
+              type="button"
+              onClick={retry}
+              className="w-fit border-2 border-black bg-white px-3 py-2 text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+            >
+              Retry
+            </button>
+          </CardContent>
+        </Card>
+      ) : nesthrLoading ? (
+        <p className="text-sm text-muted-foreground">Loading NestHR overview…</p>
+      ) : nesthrStats ? (
+        <section className="space-y-3">
+          <h2 className="text-xl tracking-tight">NestHR overview</h2>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard
+              icon={Building2}
+              label="Total tenants"
+              value={formatCountOrDash(nesthrStats.companies?.total)}
+              sub={`${formatCountOrDash(nesthrStats.companies?.newThisMonth)} new this month`}
+            />
+            <StatCard
+              icon={CreditCard}
+              label="Active subscriptions"
+              value={formatCountOrDash(nesthrStats.subscriptions?.active)}
+              sub={
+                hasExpiryData
+                  ? `${formatCount(expiringSoon)} expiring within 30 days`
+                  : "Expiry count unavailable"
+              }
+            />
+            <StatCard
+              icon={BarChart3}
+              label="MRR"
+              value={formatCurrencyWeb(
+                optionalNumber(nesthrStats.revenue?.mrr),
+                "summary",
+              )}
+              sub="Monthly recurring revenue"
+            />
+            <StatCard
+              icon={IndianRupee}
+              label="Total revenue"
+              value={formatCurrencyWeb(
+                optionalNumber(nesthrStats.revenue?.total),
+                "summary",
+              )}
+              sub={`${formatCurrencyWeb(
+                optionalNumber(nesthrStats.revenue?.thisMonth),
+                "summary",
+              )} this month`}
+            />
+          </div>
+        </section>
+      ) : null}
+
+      <TrendsSection invoices={invoices} clients={clients} />
+
+      <Card className="border-2 border-black">
+        <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-lg">Team</h2>
+            <p className="text-sm text-muted-foreground">
+              {formatCount(teamMembers.length)} team members
+            </p>
+          </div>
+          <NextLink
+            href="/about-us-team"
+            className="w-fit border-2 border-black bg-white px-3 py-2 text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+          >
+            View team
+          </NextLink>
+        </CardContent>
+      </Card>
+
+      <Card className="border-2 border-black">
+        <CardHeader>
+          <CardTitle className="text-xl tracking-tight">Recent invoices</CardTitle>
+          <CardDescription>
+            Newest invoices and their outstanding status.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Invoice ID</TableHead>
+                <TableHead>Client</TableHead>
+                <TableHead className="text-right">Total</TableHead>
+                <TableHead className="text-right">Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {sortedInvoices.slice(0, 6).map((invoice) => {
+                const payment = getInvoicePaymentSummary(invoice);
+                const isCancelled = ["CANCELLED", "CANCELED"].includes(
+                  String(invoice.status).toUpperCase(),
+                );
+                const displayStatus = isCancelled
+                  ? "Cancelled"
+                  : payment.due === 0
+                    ? "Paid"
+                    : payment.paid > 0
+                      ? "Partial"
+                      : getTimestamp(invoice.dueDate) < today.getTime()
+                        ? "Overdue"
+                        : "Due";
+                const status = getStatusPresentation(displayStatus);
+                return (
+                  <TableRow key={invoice.id ?? invoice._id}>
+                    <TableCell>
+                      {invoice.invoiceNumber ?? invoice.id ?? invoice._id}
+                    </TableCell>
+                    <TableCell>
+                      {invoice.clientName ||
+                        invoice.client ||
+                        clients.find(
+                          (client) =>
+                            String(client.id ?? client._id) ===
+                            String(invoice.clientId),
+                        )?.name ||
+                        "—"}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {formatCurrencyWeb(payment.total)}
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <span
+                        className={`inline-flex border px-2 py-0.5 text-xs ${status.className}`}
+                      >
+                        {status.label}
+                      </span>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+              {sortedInvoices.length === 0 && (
+                <TableRow>
+                  <TableCell
+                    colSpan={4}
+                    className="py-8 text-center text-sm text-muted-foreground"
+                  >
+                    No invoices yet. Create an invoice to see billing activity here.
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
     </div>
   );
 }

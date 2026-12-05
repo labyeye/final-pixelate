@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { MoreVertical, Download, FileText, CheckCircle2, Clock, IndianRupee, Loader2, Check, X } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
+import { getStatusPresentation } from "@/lib/status-presentation";
 import { useToast } from "@/hooks/use-toast";
 import { formatCurrency } from "@/lib/currency";
 import { useAuth } from "@/hooks/use-auth";
@@ -361,7 +362,7 @@ export default function QuotationsPage() {
                   <circle cx="24" cy="24" r="24" fill="#25D366"/>
                   <path d="M34.5 13.4C32 10.9 28.7 9.5 25.2 9.5c-7.3 0-13.2 5.9-13.2 13.2 0 2.3.6 4.6 1.8 6.6L12 38.5l9.4-2.5c1.9 1 4 1.6 6.2 1.6h.1c7.3 0 13.2-5.9 13.2-13.2-.1-3.5-1.5-6.8-4.4-9z" fill="white"/>
                 </svg>
-                <span className="font-black text-[15px] uppercase tracking-wide">Sending via WhatsApp</span>
+                <span className="font-bold text-[15px] tracking-wide">Sending via WhatsApp</span>
               </div>
               {(waModal.step === "done" || waModal.step === "error") && (
                 <button onClick={() => setWaModal({ open: false, step: "generating" })} className="text-gray-400 hover:text-black transition-colors">
@@ -386,7 +387,7 @@ export default function QuotationsPage() {
                       {isError && <X size={14} className="text-white" strokeWidth={3} />}
                       {isActive && !isError && <Loader2 size={14} className="text-black animate-spin" />}
                     </div>
-                    <span className={`text-sm font-bold uppercase tracking-wide ${
+                    <span className={`text-sm font-semibold tracking-wide ${
                       isDone ? "text-black" :
                       isError ? "text-red-600" :
                       isActive ? "text-black" : "text-gray-400"
@@ -401,13 +402,13 @@ export default function QuotationsPage() {
                 <div className="w-7 h-7 border-[2px] border-black bg-black flex items-center justify-center">
                   <Check size={14} className="text-white" strokeWidth={3} />
                 </div>
-                <span className="text-sm font-black uppercase tracking-wide text-black">Sent successfully!</span>
+                <span className="text-sm font-bold tracking-wide text-black">Sent successfully!</span>
               </div>
             )}
 
             {waModal.step === "error" && (
               <div className="mt-5 border-t-[2px] border-red-600 pt-4">
-                <p className="text-xs font-bold text-red-600 uppercase tracking-wide mb-1">Error</p>
+                <p className="text-xs font-bold text-red-600 tracking-wide mb-1">Error</p>
                 <p className="text-sm text-red-700">{waModal.error}</p>
               </div>
             )}
@@ -415,7 +416,7 @@ export default function QuotationsPage() {
             {(waModal.step === "done" || waModal.step === "error") && (
               <button
                 onClick={() => setWaModal({ open: false, step: "generating" })}
-                className="mt-5 w-full bg-black text-white text-xs font-black uppercase tracking-widest py-2.5 hover:bg-gray-800 transition-colors"
+                className="mt-5 w-full bg-black text-white text-xs font-bold tracking-wide py-2.5 hover:bg-gray-800 transition-colors"
               >
                 Close
               </button>
@@ -426,7 +427,7 @@ export default function QuotationsPage() {
 
       <header className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-5xl font-black tracking-tighter">QUOTATIONS</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Quotations</h1>
           <p className="text-muted-foreground text-lg">
             {isClient
               ? "View your quotations from us."
@@ -449,10 +450,10 @@ export default function QuotationsPage() {
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
-            { icon: FileText, label: "TOTAL QUOTES", value: quotations.length, sub: `${quotations.length} records` },
-            { icon: CheckCircle2, label: "ACCEPTED", value: quotations.filter((q: any) => q.status === "accepted").length, sub: "approved" },
-            { icon: Clock, label: "PENDING", value: quotations.filter((q: any) => !q.status || q.status === "pending" || q.status === "sent").length, sub: "awaiting response" },
-            { icon: IndianRupee, label: "TOTAL VALUE", value: `₹${quotations.reduce((s: number, q: any) => s + Number(q.total ?? q.amount ?? 0), 0).toLocaleString()}`, sub: "all quotes" },
+            { icon: FileText, label: "Total Quotes", value: quotations.length, sub: `${quotations.length} records` },
+            { icon: CheckCircle2, label: "Accepted", value: quotations.filter((q: any) => q.status === "accepted").length, sub: "approved" },
+            { icon: Clock, label: "Pending", value: quotations.filter((q: any) => !q.status || q.status === "pending" || q.status === "sent").length, sub: "awaiting response" },
+            { icon: IndianRupee, label: "Total Value", value: `₹${quotations.reduce((s: number, q: any) => s + Number(q.total ?? q.amount ?? 0), 0).toLocaleString()}`, sub: "all quotes" },
           ].map(({ icon, label, value, sub }, i) => (
             <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
           ))}
@@ -699,9 +700,9 @@ export default function QuotationsPage() {
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="PENDING">PENDING</SelectItem>
-                              <SelectItem value="APPROVED">APPROVED</SelectItem>
-                              <SelectItem value="REJECTED">REJECTED</SelectItem>
+                              <SelectItem value="PENDING">Pending</SelectItem>
+                              <SelectItem value="APPROVED">Approved</SelectItem>
+                              <SelectItem value="REJECTED">Rejected</SelectItem>
                             </SelectContent>
                           </Select>
                         )}
@@ -826,20 +827,20 @@ export default function QuotationsPage() {
                   <div className="font-semibold text-sm">{(quote as any).title || "Untitled Project"}</div>
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Client</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Client</span>
                   <span className="text-sm font-bold text-right flex-1">{clientName}</span>
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Amount</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Amount</span>
                   <span className="font-black text-base">{formatCurrency(totalAmount)}</span>
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Date</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Date</span>
                   <span className="text-sm">{(quote as any).date ? new Date((quote as any).date).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "N/A"}</span>
                 </div>
                 {quote.services && quote.services.length > 0 && (
                   <div className="px-3 py-2">
-                    <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase block mb-1">Services</span>
+                    <span className="text-xs font-bold tracking-wide text-muted-foreground block mb-1">Services</span>
                     <div className="flex flex-wrap gap-1">
                       {quote.services.slice(0, 3).map((s: any, si: number) => <Badge key={si} variant="secondary" className="text-xs">{s.serviceName || s.name || "Service"}</Badge>)}
                       {quote.services.length > 3 && <Badge variant="outline" className="text-xs">+{quote.services.length - 3} more</Badge>}
@@ -847,16 +848,16 @@ export default function QuotationsPage() {
                   </div>
                 )}
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Status</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Status</span>
                   {isClient ? (
-                    <span className={cn("text-xs font-semibold px-2 py-1 rounded-full", quote.status === "APPROVED" && "bg-green-100 text-green-800", quote.status === "REJECTED" && "bg-red-100 text-red-800", (!quote.status || quote.status === "PENDING") && "bg-yellow-100 text-yellow-800")}>{quote.status || "PENDING"}</span>
+                    <span className={cn("text-xs font-semibold px-2 py-1 rounded-full", quote.status === "APPROVED" && "bg-green-100 text-green-800", quote.status === "REJECTED" && "bg-red-100 text-red-800", (!quote.status || quote.status === "PENDING") && "bg-yellow-100 text-yellow-800")}>{getStatusPresentation(quote.status || "Pending").label}</span>
                   ) : (
                     <Select value={quote.status || "PENDING"} onValueChange={(v) => { setQuotations((prev) => prev.map((q) => { const same = (q as any)._id && (quote as any)._id ? String((q as any)._id) === String((quote as any)._id) : (q as any).id && (quote as any).id ? (q as any).id === (quote as any).id : false; return same ? { ...q, status: v as any } : q; })); persistStatus(quote, v); }}>
                       <SelectTrigger className={cn("h-8 px-2 font-semibold text-xs w-[110px]", quote.status === "APPROVED" && "bg-green-100 text-green-800 border-green-300", quote.status === "REJECTED" && "bg-red-100 text-red-800 border-red-300", (!quote.status || quote.status === "PENDING") && "bg-yellow-100 text-yellow-800 border-yellow-300")}><SelectValue /></SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="PENDING">PENDING</SelectItem>
-                        <SelectItem value="APPROVED">APPROVED</SelectItem>
-                        <SelectItem value="REJECTED">REJECTED</SelectItem>
+                        <SelectItem value="PENDING">Pending</SelectItem>
+                        <SelectItem value="APPROVED">Approved</SelectItem>
+                        <SelectItem value="REJECTED">Rejected</SelectItem>
                       </SelectContent>
                     </Select>
                   )}

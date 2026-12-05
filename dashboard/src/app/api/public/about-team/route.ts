@@ -20,6 +20,7 @@ export async function GET() {
       .project({
         name: 1,
         designation: 1,
+        department: 1,
         imageUrl: 1,
         socialLinks: 1,
         order: 1,

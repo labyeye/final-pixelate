@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { StatCard } from "@/components/ui/stat-card";
+import { getStatusPresentation } from "@/lib/status-presentation";
 import { useToast } from "@/hooks/use-toast";
 import {
   Table,
@@ -126,7 +127,7 @@ export default function ProjectsPage() {
     <div className="space-y-8 font-headline">
       {successMessage && <SuccessModal message={successMessage} />}
       <header>
-        <h1 className="text-5xl font-black tracking-tighter">PROJECTS</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
         <p className="text-muted-foreground text-lg">
           An overview of all active and completed projects.
         </p>
@@ -134,10 +135,10 @@ export default function ProjectsPage() {
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
-          { icon: Briefcase, label: "TOTAL PROJECTS", value: projects.length, sub: `${projects.length} records` },
-          { icon: Activity, label: "IN PROGRESS", value: projects.filter((p: any) => p.status === "IN PROGRESS").length, sub: "active" },
-          { icon: Clock, label: "BACKLOG", value: projects.filter((p: any) => (p.status ?? "BACKLOG") === "BACKLOG").length, sub: "pending" },
-          { icon: CheckCircle2, label: "COMPLETED", value: projects.filter((p: any) => p.status === "COMPLETED").length, sub: "done" },
+          { icon: Briefcase, label: "Total Projects", value: projects.length, sub: `${projects.length} records` },
+          { icon: Activity, label: "In Progress", value: projects.filter((p: any) => p.status === "IN PROGRESS").length, sub: "active" },
+          { icon: Clock, label: "Backlog", value: projects.filter((p: any) => (p.status ?? "BACKLOG") === "BACKLOG").length, sub: "pending" },
+          { icon: CheckCircle2, label: "Completed", value: projects.filter((p: any) => p.status === "COMPLETED").length, sub: "done" },
         ].map(({ icon, label, value, sub }, i) => (
           <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
         ))}
@@ -199,25 +200,25 @@ export default function ProjectsPage() {
           <Table>
             <TableHeader>
               <TableRow className="border-b-2 border-black bg-primary hover:bg-black">
-                <TableHead className="text-white font-black text-xs uppercase tracking-widest py-3">
+                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
                   Project
                 </TableHead>
-                <TableHead className="text-white font-black text-xs uppercase tracking-widest py-3">
+                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
                   Client
                 </TableHead>
-                <TableHead className="text-white font-black text-xs uppercase tracking-widest py-3">
+                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
                   Status
                 </TableHead>
-                <TableHead className="text-white font-black text-xs uppercase tracking-widest py-3">
+                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
                   Progress
                 </TableHead>
-                <TableHead className="text-white font-black text-xs uppercase tracking-widest py-3">
+                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
                   Amount
                 </TableHead>
-                <TableHead className="text-white font-black text-xs uppercase tracking-widest py-3">
+                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
                   Assignees
                 </TableHead>
-                <TableHead className="text-white font-black text-xs uppercase tracking-widest py-3 text-right">
+                <TableHead className="text-white font-bold text-xs tracking-wide py-3 text-right">
                   Actions
                 </TableHead>
               </TableRow>
@@ -265,9 +266,9 @@ export default function ProjectsPage() {
                   {}
                   <TableCell className="py-3">
                     <span
-                      className={`text-xs font-black tracking-widest px-2 py-1 ${statusColor[project.status ?? ""] ?? "bg-gray-100 text-gray-700 border border-gray-300"}`}
+                      className={`text-xs font-semibold tracking-wide px-2 py-1 ${statusColor[project.status ?? ""] ?? "bg-gray-100 text-gray-700 border border-gray-300"}`}
                     >
-                      {project.status ?? "—"}
+                      {project.status ? getStatusPresentation(project.status).label : "—"}
                     </span>
                   </TableCell>
 
@@ -469,27 +470,27 @@ export default function ProjectsPage() {
                   {project.description && <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{project.description}</p>}
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Client</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Client</span>
                   <span className="text-sm text-right flex-1">{getClientName(project.client, project)}</span>
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Status</span>
-                  <span className={`text-xs font-black tracking-widest px-2 py-1 ${statusColor[project.status ?? ""] ?? "bg-gray-100 text-gray-700 border border-gray-300"}`}>{project.status ?? "—"}</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Status</span>
+                  <span className={`text-xs font-semibold tracking-wide px-2 py-1 ${statusColor[project.status ?? ""] ?? "bg-gray-100 text-gray-700 border border-gray-300"}`}>{project.status ? getStatusPresentation(project.status).label : "—"}</span>
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
-                  <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Amount</span>
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Amount</span>
                   <span className="text-sm font-bold text-right flex-1">₹{(project.amount ?? 0).toLocaleString()}</span>
                 </div>
                 <div className="px-3 py-2 space-y-1">
                   <div className="flex justify-between text-xs font-bold">
-                    <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase">Progress</span>
+                    <span className="text-xs font-bold tracking-wide text-muted-foreground">Progress</span>
                     <span>{project.progress ?? 0}%</span>
                   </div>
                   <Progress value={project.progress ?? 0} className="h-2" />
                 </div>
                 {project.assignees && project.assignees.length > 0 && (
                   <div className="px-3 py-2">
-                    <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase block mb-1">Assignees</span>
+                    <span className="text-xs font-bold tracking-wide text-muted-foreground block mb-1">Assignees</span>
                     <div className="flex flex-wrap gap-1">
                       {project.assignees.slice(0, 4).map((a: any, i: number) => (
                         <span key={i} className="text-xs bg-black text-white px-1.5 py-0.5 font-bold">{typeof a === "string" ? a : (a?.name ?? "—")}</span>

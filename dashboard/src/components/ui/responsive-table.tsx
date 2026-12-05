@@ -99,7 +99,7 @@ export function ResponsiveTable<T = any>({
                 return (
                   <div key={ci} className="flex items-start justify-between gap-3 px-3 py-2">
                     {!col.hideLabel && (
-                      <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase whitespace-nowrap pt-0.5 min-w-[80px]">
+                      <span className="text-xs font-black tracking-wide text-muted-foreground whitespace-nowrap pt-0.5 min-w-[80px]">
                         {col.label}
                       </span>
                     )}

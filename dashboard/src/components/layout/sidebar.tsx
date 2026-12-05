@@ -76,7 +76,7 @@ export function Sidebar() {
           />
           <span className="min-w-0 leading-tight">
             <span className="block text-sm font-bold truncate">Kalahanu Tech</span>
-            <span className="block text-[10px] font-bold uppercase tracking-widest text-gray-400">Studios CRM</span>
+            <span className="block text-[10px] font-bold tracking-wide text-gray-400">Studios CRM</span>
           </span>
         </Link>
       </div>
@@ -87,7 +87,7 @@ export function Sidebar() {
         {isClient ? (
           <>
             <div className="space-y-2">
-              <h3 className="px-2 text-xs font-black text-muted-foreground uppercase tracking-widest">
+              <h3 className="px-2 text-xs font-black text-muted-foreground tracking-wide">
                 Dashboard
               </h3>
               <div className="space-y-1">
@@ -110,7 +110,7 @@ export function Sidebar() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="px-2 text-xs font-black text-muted-foreground uppercase tracking-widest">
+              <h3 className="px-2 text-xs font-black text-muted-foreground tracking-wide">
                 Client Portal
               </h3>
               <div className="space-y-1">
@@ -159,7 +159,7 @@ export function Sidebar() {
                 <div key={group.title} className="animate-nav-in" style={{ animationDelay: `${gi * 30}ms` }}>
                   <button
                     onClick={() => toggle(group.title, isOpen)}
-                    className="flex w-full items-center justify-between px-2 h-8 text-[10px] font-bold text-gray-400 uppercase tracking-widest hover:text-black transition-colors"
+                    className="flex w-full items-center justify-between px-2 h-8 text-xs font-bold text-gray-500 tracking-wide hover:text-black transition-colors"
                     aria-expanded={isOpen}
                   >
                     <span className="flex items-center gap-1.5">
@@ -211,7 +211,7 @@ export function Sidebar() {
           </Avatar>
           <div className="flex-1 overflow-hidden">
             <p className="font-bold truncate text-sm">{user.name}</p>
-            <p className="text-xs text-muted-foreground uppercase tracking-wider font-bold truncate">
+            <p className="text-xs text-muted-foreground capitalize tracking-wide font-bold truncate">
               {user.role}
             </p>
           </div>

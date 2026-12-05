@@ -8,19 +8,17 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import {
-  LineChart,
-  Line,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  AreaChart,
-  Area,
   BarChart,
   Bar,
 } from "recharts";
 import { useMemo } from "react";
+import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
+import { formatCurrencyWeb } from "@/lib/currency";
 
 interface TrendsSectionProps {
   invoices: any[];
@@ -52,19 +50,28 @@ export function TrendsSection({ invoices, clients }: TrendsSectionProps) {
       });
     }
 
-    invoices.forEach((inv) => {
-      if (!inv.createdAt) return;
-      const d = new Date(inv.createdAt);
+    const addRevenue = (date: string | Date | undefined, amount: number) => {
+      if (!date) return;
+      const d = new Date(date);
       if (isNaN(d.getTime())) return;
-
-      const monthIndex = months.findIndex(
-        (m) =>
-          m.date.getMonth() === d.getMonth() &&
-          m.date.getFullYear() === d.getFullYear(),
+      const month = months.find(
+        (item) =>
+          item.date.getMonth() === d.getMonth() &&
+          item.date.getFullYear() === d.getFullYear(),
       );
+      if (month) month.revenue += amount;
+    };
 
-      if (monthIndex !== -1) {
-        months[monthIndex].revenue += Number(inv.amount || 0);
+    invoices.forEach((invoice) => {
+      if (
+        Array.isArray(invoice.paymentHistory) &&
+        invoice.paymentHistory.length
+      ) {
+        invoice.paymentHistory.forEach((payment: any) => {
+          addRevenue(payment.date, Number(payment.amount || 0));
+        });
+      } else {
+        addRevenue(invoice.createdAt, getInvoicePaymentSummary(invoice).paid);
       }
     });
 
@@ -87,139 +94,164 @@ export function TrendsSection({ invoices, clients }: TrendsSectionProps) {
     return months;
   }, [invoices, clients]);
 
+  const revenueMonths = chartData.filter((month) => month.revenue > 0).length;
+  const clientMonths = chartData.filter((month) => month.newClients > 0).length;
+  const revenueTotal = chartData.reduce(
+    (total, month) => total + month.revenue,
+    0,
+  );
+  const newClientsTotal = chartData.reduce(
+    (total, month) => total + month.newClients,
+    0,
+  );
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-8">
-      {}
       <Card className="border-2 border-black">
         <CardHeader>
-          <CardTitle className="text-2xl font-black tracking-tighter">
-            INVOICING TREND
+          <CardTitle className="text-xl tracking-tight">
+            Revenue received
           </CardTitle>
           <CardDescription>
-            Revenue generated over the last 6 months
+            Payments received over the last 6 months
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="h-[300px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart
-                data={chartData}
-                margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
-              >
-                <defs>
-                  <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#2563eb" stopOpacity={0.8} />
-                    <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  vertical={false}
-                  opacity={0.3}
-                />
-                <XAxis
-                  dataKey="name"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 12 }}
-                  dy={10}
-                />
-                <YAxis
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 12 }}
-                  tickFormatter={(value) =>
-                    `₹${value >= 1000 ? (value / 1000).toFixed(0) + "k" : value}`
-                  }
-                />
-                <Tooltip
-                  contentStyle={{
-                    backgroundColor: "#fff",
-                    borderRadius: "8px",
-                    border: "2px solid #000",
-                    boxShadow: "4px 4px 0px 0px rgba(0,0,0,1)",
-                  }}
-                  formatter={(value: number) => [
-                    `₹${value.toLocaleString()}`,
-                    "Revenue",
-                  ]}
-                  labelFormatter={(label) =>
-                    chartData.find((i) => i.name === label)?.fullName || label
-                  }
-                />
-                <Area
-                  type="monotone"
-                  dataKey="revenue"
-                  stroke="#2563eb"
-                  strokeWidth={3}
-                  fillOpacity={1}
-                  fill="url(#colorRevenue)"
-                  animationDuration={2000}
-                />
-              </AreaChart>
-            </ResponsiveContainer>
-          </div>
+          {revenueMonths >= 2 ? (
+            <div className="h-[300px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={chartData}
+                  margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+                >
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    opacity={0.3}
+                  />
+                  <XAxis
+                    dataKey="name"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 12 }}
+                    dy={10}
+                  />
+                  <YAxis
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 12 }}
+                    tickFormatter={(value) =>
+                      formatCurrencyWeb(value, "summary")
+                    }
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: "#fff",
+                      borderRadius: "8px",
+                      border: "2px solid #000",
+                      boxShadow: "4px 4px 0px 0px rgba(0,0,0,1)",
+                    }}
+                    formatter={(value: number) => [
+                      formatCurrencyWeb(value),
+                      "Received",
+                    ]}
+                    labelFormatter={(label) =>
+                      chartData.find((i) => i.name === label)?.fullName || label
+                    }
+                  />
+                  <Bar
+                    dataKey="revenue"
+                    fill="#2563eb"
+                    radius={[4, 4, 0, 0]}
+                    barSize={40}
+                    animationDuration={2000}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          ) : (
+            <div className="py-8">
+              <p className="text-2xl tabular-nums">
+                {formatCurrencyWeb(revenueTotal, "summary")}
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {revenueTotal > 0
+                  ? "Payments in fewer than two months; no trend chart shown."
+                  : "No payments recorded in the last six months."}
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
 
-      {}
       <Card className="border-2 border-black">
         <CardHeader>
-          <CardTitle className="text-2xl font-black tracking-tighter">
-            CLIENT TREND
+          <CardTitle className="text-xl tracking-tight">
+            New clients
           </CardTitle>
           <CardDescription>
             New clients acquired over the last 6 months
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="h-[300px] w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={chartData}
-                margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
-              >
-                <CartesianGrid
-                  strokeDasharray="3 3"
-                  vertical={false}
-                  opacity={0.3}
-                />
-                <XAxis
-                  dataKey="name"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 12 }}
-                  dy={10}
-                />
-                <YAxis
-                  allowDecimals={false}
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 12 }}
-                />
-                <Tooltip
-                  cursor={{ fill: "transparent" }}
-                  contentStyle={{
-                    backgroundColor: "#fff",
-                    borderRadius: "8px",
-                    border: "2px solid #000",
-                    boxShadow: "4px 4px 0px 0px rgba(0,0,0,1)",
-                  }}
-                  formatter={(value: number) => [value, "New Clients"]}
-                  labelFormatter={(label) =>
-                    chartData.find((i) => i.name === label)?.fullName || label
-                  }
-                />
-                <Bar
-                  dataKey="newClients"
-                  fill="#FA731B"
-                  radius={[4, 4, 0, 0]}
-                  barSize={40}
-                  animationDuration={2000}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
+          {clientMonths >= 2 ? (
+            <div className="h-[300px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={chartData}
+                  margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+                >
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    opacity={0.3}
+                  />
+                  <XAxis
+                    dataKey="name"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 12 }}
+                    dy={10}
+                  />
+                  <YAxis
+                    allowDecimals={false}
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{ fontSize: 12 }}
+                  />
+                  <Tooltip
+                    cursor={{ fill: "transparent" }}
+                    contentStyle={{
+                      backgroundColor: "#fff",
+                      borderRadius: "8px",
+                      border: "2px solid #000",
+                      boxShadow: "4px 4px 0px 0px rgba(0,0,0,1)",
+                    }}
+                    formatter={(value: number) => [value, "New Clients"]}
+                    labelFormatter={(label) =>
+                      chartData.find((i) => i.name === label)?.fullName || label
+                    }
+                  />
+                  <Bar
+                    dataKey="newClients"
+                    fill="#FA731B"
+                    radius={[4, 4, 0, 0]}
+                    barSize={40}
+                    animationDuration={2000}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          ) : (
+            <div className="py-8">
+              <p className="text-2xl tabular-nums">{newClientsTotal}</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                {newClientsTotal > 0
+                  ? "New clients in fewer than two months; no trend chart shown."
+                  : "No new clients recorded in the last six months."}
+              </p>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>

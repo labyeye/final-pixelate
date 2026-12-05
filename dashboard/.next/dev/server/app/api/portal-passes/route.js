@@ -1,0 +1,10 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/portal-passes/route.js")
+R.c("server/chunks/node_modules_nodemailer_lib_nodemailer_7213d7f1.js")
+R.c("server/chunks/node_modules_next_bf3eb968._.js")
+R.c("server/chunks/node_modules_@opentelemetry_api_build_esm_7e8f41ca._.js")
+R.c("server/chunks/node_modules_nodemailer_f0e2e4c8._.js")
+R.c("server/chunks/node_modules_851ac2f1._.js")
+R.c("server/chunks/[root-of-the-server]__b5039ac5._.js")
+R.c("server/chunks/_next-internal_server_app_api_portal-passes_route_actions_11be9b66.js")
+R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/portal-passes/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/portal-passes/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

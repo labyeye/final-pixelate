@@ -31,7 +31,11 @@ import {
   Tooltip,
   Legend,
 } from "recharts";
-import { cn } from "@/lib/utils";
+import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
+import { formatCurrencyWeb } from "@/lib/currency";
+import { formatDate } from "@/lib/format-date";
+import { getStatusPresentation } from "@/lib/status-presentation";
+import { PageHeader } from "@/components/layout/page-header";
 
 const MONTH_NAMES = [
   "Jan",
@@ -55,12 +59,17 @@ export default function AnalyticsPage() {
   const [team, setTeam] = useState<any[]>([]);
   const [servicesList, setServicesList] = useState<any[]>([]);
   const [expenses, setExpenses] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let mounted = true;
-    (async () => {
+    async function load() {
+      setLoading(true);
+      setLoadError(null);
       try {
-        const [pRes, iRes, cRes, tRes, sRes, eRes] = await Promise.all([
+        const responses = await Promise.all([
           apiFetch("/api/projects"),
           apiFetch("/api/invoices"),
           apiFetch("/api/clients"),
@@ -68,43 +77,73 @@ export default function AnalyticsPage() {
           apiFetch("/api/services"),
           apiFetch("/api/expenses"),
         ]);
-        const [pJson, iJson, cJson, tJson, sJson, eJson] = await Promise.all([
-          pRes.json(),
-          iRes.json(),
-          cRes.json(),
-          tRes.json(),
-          sRes.json(),
-          eRes.json(),
-        ]);
+        const failedResponse = responses.find((response) => !response.ok);
+        if (failedResponse) {
+          const payload = await failedResponse.json();
+          throw new Error(
+            payload?.error ||
+              `Analytics request failed (${failedResponse.status}).`,
+          );
+        }
+        const datasets = await Promise.all(
+          responses.map((response) => response.json()),
+        );
         if (!mounted) return;
-        setProjects(pJson || []);
-        setInvoices(iJson || []);
-        setClients(cJson || []);
-        setTeam(tJson || []);
-        setServicesList(sJson || []);
-        setExpenses(eJson || []);
-      } catch (e) {
-        console.error("Failed to load analytics data", e);
+        if (!datasets.every(Array.isArray)) {
+          throw new Error("Analytics data response was not a list.");
+        }
+        const [pJson, iJson, cJson, tJson, sJson, eJson] = datasets;
+        setProjects(pJson);
+        setInvoices(iJson);
+        setClients(cJson);
+        setTeam(tJson);
+        setServicesList(sJson);
+        setExpenses(eJson);
+      } catch (error) {
+        console.error("Failed to load analytics data", error);
+        if (mounted) {
+          setLoadError(
+            error instanceof Error ? error.message : "Failed to load analytics data.",
+          );
+        }
+      } finally {
+        if (mounted) setLoading(false);
       }
-    })();
+    }
+
+    void load();
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [reloadKey]);
 
   const totalProjects = projects.length;
   const totalInvoices = invoices.length;
-  const totalRevenue = invoices.reduce(
-    (s, inv) => s + Number(inv.amount || 0),
+  const billableInvoices = invoices.filter(
+    (invoice) =>
+      !["CANCELLED", "CANCELED"].includes(
+        String(invoice.status).toUpperCase(),
+      ),
+  );
+  const totalInvoiced = billableInvoices.reduce(
+    (total, invoice) => total + getInvoicePaymentSummary(invoice).total,
     0,
   );
-
-  const collected = invoices.reduce((s, inv) => {
-    const paid =
-      Number(inv.paidAmount ?? (inv.status === "PAID" ? inv.amount : 0)) || 0;
-    return s + paid;
-  }, 0);
-  const pending = Math.max(0, totalRevenue - collected);
+  const collected = invoices.reduce(
+    (total, invoice) => total + getInvoicePaymentSummary(invoice).paid,
+    0,
+  );
+  const pending = invoices
+    .filter(
+      (invoice) =>
+        !["CANCELLED", "CANCELED"].includes(
+          String(invoice.status).toUpperCase(),
+        ),
+    )
+    .reduce(
+      (total, invoice) => total + getInvoicePaymentSummary(invoice).due,
+      0,
+    );
 
   const totalExpenses = expenses.reduce(
     (s, ex) => s + Number(ex.amount || 0),
@@ -148,7 +187,7 @@ export default function AnalyticsPage() {
   }, [projects, team]);
   const monthlyRevenue = useMemo(() => {
     const now = new Date();
-    const months: { month: string; revenue: number; collected: number }[] = [];
+    const months: { month: string; invoiced: number; collected: number }[] = [];
     for (let i = 11; i >= 0; i--) {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
       months.push({
@@ -156,27 +195,46 @@ export default function AnalyticsPage() {
           .getFullYear()
           .toString()
           .slice(-2)}`,
-        revenue: 0,
+        invoiced: 0,
         collected: 0,
       });
     }
-    for (const inv of invoices || []) {
-      const created = inv.createdAt
-        ? new Date(inv.createdAt)
-        : inv.dueDate
-          ? new Date(inv.dueDate)
-          : null;
-      if (!created || Number.isNaN(created.getTime())) continue;
+    const monthIndexFor = (date: Date) => {
       const monthsAgo =
-        (now.getFullYear() - created.getFullYear()) * 12 +
-        (now.getMonth() - created.getMonth());
-      if (monthsAgo >= 0 && monthsAgo < 12) {
-        const idx = 11 - monthsAgo;
-        months[idx].revenue += Number(inv.amount || 0);
-        const paid =
-          Number(inv.paidAmount ?? (inv.status === "PAID" ? inv.amount : 0)) ||
-          0;
-        months[idx].collected += paid;
+        (now.getFullYear() - date.getFullYear()) * 12 +
+        (now.getMonth() - date.getMonth());
+      return monthsAgo >= 0 && monthsAgo < 12 ? 11 - monthsAgo : -1;
+    };
+    for (const inv of invoices || []) {
+      const invoiceDate = inv.createdAt ? new Date(inv.createdAt) : null;
+      const isCancelled = ["CANCELLED", "CANCELED"].includes(
+        String(inv.status).toUpperCase(),
+      );
+      if (
+        !isCancelled &&
+        invoiceDate &&
+        !Number.isNaN(invoiceDate.getTime())
+      ) {
+        const idx = monthIndexFor(invoiceDate);
+        if (idx >= 0) {
+          months[idx].invoiced += getInvoicePaymentSummary(inv).total;
+        }
+      }
+
+      if (Array.isArray(inv.paymentHistory) && inv.paymentHistory.length > 0) {
+        for (const payment of inv.paymentHistory) {
+          const paymentDate = payment.date ? new Date(payment.date) : null;
+          if (!paymentDate || Number.isNaN(paymentDate.getTime())) continue;
+          const idx = monthIndexFor(paymentDate);
+          if (idx >= 0) {
+            months[idx].collected += Number(payment.amount || 0);
+          }
+        }
+      } else if (invoiceDate && !Number.isNaN(invoiceDate.getTime())) {
+        const idx = monthIndexFor(invoiceDate);
+        if (idx >= 0) {
+          months[idx].collected += getInvoicePaymentSummary(inv).paid;
+        }
       }
     }
     return months;
@@ -204,6 +262,24 @@ export default function AnalyticsPage() {
     }
     return months;
   }, [expenses]);
+  const comparableRevenueMonths = monthlyRevenue.filter(
+    (month) => month.invoiced > 0 || month.collected > 0,
+  ).length;
+  const periodInvoiced = monthlyRevenue.reduce(
+    (total, month) => total + month.invoiced,
+    0,
+  );
+  const periodCollected = monthlyRevenue.reduce(
+    (total, month) => total + month.collected,
+    0,
+  );
+  const comparableExpenseMonths = monthlyExpenses.filter(
+    (month) => month.expense > 0,
+  ).length;
+  const expensePeriodTotal = monthlyExpenses.reduce(
+    (total, month) => total + month.expense,
+    0,
+  );
 
   const projectsByStatus = useMemo(() => {
     const acc: Record<string, number> = {};
@@ -218,7 +294,8 @@ export default function AnalyticsPage() {
     const map: Record<string, number> = {};
     for (const inv of invoices || []) {
       const id = inv.clientId ?? inv.client ?? inv.clientName ?? "Unknown";
-      map[id] = (map[id] || 0) + Number(inv.amount || 0);
+      map[id] =
+        (map[id] || 0) + getInvoicePaymentSummary(inv).paid;
     }
     const rows = Object.entries(map).map(([id, amt]) => ({
       id,
@@ -230,13 +307,21 @@ export default function AnalyticsPage() {
   }, [invoices, clients]);
 
   const recentPayments = useMemo(() => {
-    return (invoices || [])
-      .slice()
-      .sort(
-        (a, b) =>
-          new Date(b.createdAt || 0).getTime() -
-          new Date(a.createdAt || 0).getTime(),
+    const latestPaymentTimestamp = (invoice: any) => {
+      const historyDates = (Array.isArray(invoice.paymentHistory)
+        ? invoice.paymentHistory
+        : []
       )
+        .map((payment: any) => new Date(payment.date).getTime())
+        .filter((timestamp: number) => Number.isFinite(timestamp));
+      if (historyDates.length > 0) return Math.max(...historyDates);
+      const createdAt = new Date(invoice.createdAt || 0).getTime();
+      return Number.isFinite(createdAt) ? createdAt : 0;
+    };
+    return (invoices || [])
+      .filter((invoice) => getInvoicePaymentSummary(invoice).paid > 0)
+      .slice()
+      .sort((a, b) => latestPaymentTimestamp(b) - latestPaymentTimestamp(a))
       .slice(0, 8);
   }, [invoices]);
   const earningsByStaff = useMemo(() => {
@@ -324,20 +409,49 @@ export default function AnalyticsPage() {
 
   const animatedTotalProjects = useCountUp(totalProjects, 900);
   const animatedTotalInvoices = useCountUp(totalInvoices, 900);
-  const animatedTotalRevenue = useCountUp(totalRevenue, 1000);
+  const animatedTotalInvoiced = useCountUp(totalInvoiced, 1000);
   const animatedCollected = useCountUp(collected, 1000);
   const animatedPending = useCountUp(pending, 1000);
   const animatedTotalExpenses = useCountUp(totalExpenses, 1000);
 
+  if (loading) {
+    return <p className="text-sm text-muted-foreground">Loading analytics…</p>;
+  }
+  if (loadError) {
+    return (
+      <Card className="border-2 border-black">
+        <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h1 className="text-xl">Analytics data unavailable</h1>
+            <p className="text-sm text-muted-foreground">{loadError}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setReloadKey((key) => key + 1)}
+            className="w-fit border-2 border-black bg-white px-3 py-2 text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+          >
+            Retry
+          </button>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <div className="space-y-8 font-headline">
-      <header>
-        <h1 className="text-5xl font-black tracking-tighter">ANALYTICS</h1>
-        <p className="text-muted-foreground text-lg">
-          Comprehensive analytics for your CRM — projects, invoices, and
-          payments.
-        </p>
-      </header>
+      <PageHeader
+        title="Analytics"
+        description="Projects, invoices, expenses, and payments."
+        actions={
+          <button
+            type="button"
+            onClick={() => setReloadKey((key) => key + 1)}
+            className="border-2 border-black bg-white px-3 py-2 text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+          >
+            Refresh
+          </button>
+        }
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="border-2 border-black">
@@ -361,12 +475,10 @@ export default function AnalyticsPage() {
           </CardHeader>
           <CardContent>
             <div className="text-sm">
-              Developers: ₹
-              {Number(devEditorEarnings.developers || 0).toLocaleString()}
+              Developers: {formatCurrencyWeb(devEditorEarnings.developers, "summary")}
             </div>
             <div className="text-sm">
-              Editors: ₹
-              {Number(devEditorEarnings.editors || 0).toLocaleString()}
+              Editors: {formatCurrencyWeb(devEditorEarnings.editors, "summary")}
             </div>
           </CardContent>
         </Card>
@@ -392,38 +504,38 @@ export default function AnalyticsPage() {
 
         <Card className="border-2 border-black">
           <CardHeader>
-            <CardTitle>Revenue Generated</CardTitle>
-            <CardDescription>Total of all invoices</CardDescription>
+            <CardTitle>Total Invoiced</CardTitle>
+            <CardDescription>Payable value of issued invoices</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="text-4xl font-black">
-              ₹{Number(animatedTotalRevenue || 0).toLocaleString()}
+              {formatCurrencyWeb(animatedTotalInvoiced, "summary")}
             </div>
           </CardContent>
         </Card>
 
         <Card className="border-2 border-black">
           <CardHeader>
-            <CardTitle>Revenue Collected</CardTitle>
+            <CardTitle>Revenue Received</CardTitle>
             <CardDescription>
               Sum of recorded payments (includes partials)
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="text-4xl font-black">
-              ₹{Number(animatedCollected || 0).toLocaleString()}
+              {formatCurrencyWeb(animatedCollected, "summary")}
             </div>
           </CardContent>
         </Card>
 
         <Card className="border-2 border-black">
           <CardHeader>
-            <CardTitle>Revenue Pending</CardTitle>
-            <CardDescription>Remaining amount unpaid</CardDescription>
+            <CardTitle>Due</CardTitle>
+            <CardDescription>Outstanding invoice balances</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="text-4xl font-black">
-              ₹{Number(animatedPending || 0).toLocaleString()}
+              {formatCurrencyWeb(animatedPending, "summary")}
             </div>
           </CardContent>
         </Card>
@@ -434,7 +546,7 @@ export default function AnalyticsPage() {
           </CardHeader>
           <CardContent>
             <div className="text-4xl font-black">
-              ₹{Number(animatedTotalExpenses || 0).toLocaleString()}
+              {formatCurrencyWeb(animatedTotalExpenses, "summary")}
             </div>
           </CardContent>
         </Card>
@@ -446,7 +558,8 @@ export default function AnalyticsPage() {
             <CardDescription>Shows expenses by month</CardDescription>
           </CardHeader>
           <CardContent>
-            <div style={{ height: 320 }}>
+            {comparableExpenseMonths >= 2 ? (
+              <div style={{ height: 320 }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={monthlyExpenses}
@@ -470,9 +583,13 @@ export default function AnalyticsPage() {
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
                   <XAxis dataKey="month" />
-                  <YAxis tickFormatter={(v) => `₹${v / 1000}k`} />
+                  <YAxis
+                    tickFormatter={(value) =>
+                      formatCurrencyWeb(value, "summary")
+                    }
+                  />
                   <Tooltip
-                    formatter={(v: any) => `₹${Number(v).toLocaleString()}`}
+                    formatter={(value: number) => formatCurrencyWeb(value)}
                   />
                   <Bar
                     dataKey="expense"
@@ -482,7 +599,19 @@ export default function AnalyticsPage() {
                   />
                 </BarChart>
               </ResponsiveContainer>
-            </div>
+              </div>
+            ) : (
+              <div className="py-8">
+                <p className="text-2xl tabular-nums">
+                  {formatCurrencyWeb(expensePeriodTotal, "summary")}
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {expensePeriodTotal > 0
+                    ? "Expenses in fewer than two months; no trend chart shown."
+                    : "No expenses recorded in the last 12 months."}
+                </p>
+              </div>
+            )}
           </CardContent>
         </Card>
         <Card className="border-2 border-black">
@@ -511,16 +640,24 @@ export default function AnalyticsPage() {
                     </TableCell>
                     <TableCell>{ex.category || "Uncategorized"}</TableCell>
                     <TableCell className="text-right">
-                      ₹{Number(ex.amount || 0).toLocaleString()}
+                      {formatCurrencyWeb(Number(ex.amount || 0))}
                     </TableCell>
                     <TableCell className="text-right">
-                      {ex.createdAt
-                        ? new Date(ex.createdAt).toLocaleDateString()
-                        : "-"}
+                      {formatDate(ex.createdAt)}
                     </TableCell>
                     <TableCell className="text-sm">{ex.note || "-"}</TableCell>
                   </TableRow>
                 ))}
+                {expenses.length === 0 && (
+                  <TableRow>
+                    <TableCell
+                      colSpan={5}
+                      className="py-6 text-center text-sm text-muted-foreground"
+                    >
+                      No expenses recorded yet. Add an expense to see it here.
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>
@@ -529,15 +666,16 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <Card className="lg:col-span-2 border-2 border-black">
           <CardHeader>
-            <CardTitle className="text-2xl font-black">
-              Monthly Revenue (12 months)
+            <CardTitle className="text-xl tracking-tight">
+              Monthly invoiced and received
             </CardTitle>
             <CardDescription>
-              Shows total invoice amounts by month
+              Invoice totals and received payments by month
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div style={{ height: 320 }}>
+            {comparableRevenueMonths >= 2 ? (
+              <div style={{ height: 320 }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={monthlyRevenue}
@@ -583,23 +721,44 @@ export default function AnalyticsPage() {
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
                   <XAxis dataKey="month" />
-                  <YAxis tickFormatter={(v) => `₹${v / 1000}k`} />
+                  <YAxis
+                    tickFormatter={(value) =>
+                      formatCurrencyWeb(value, "summary")
+                    }
+                  />
                   <Tooltip
-                    formatter={(v: any) => `₹${Number(v).toLocaleString()}`}
+                    formatter={(value: number) => formatCurrencyWeb(value)}
                   />
                   <Bar
                     dataKey="collected"
-                    name="Collected"
+                    name="Received"
                     fill="url(#gradCollected)"
                   />
                   <Bar
-                    dataKey="revenue"
-                    name="Generated"
+                    dataKey="invoiced"
+                    name="Invoiced"
                     fill="url(#gradRevenue)"
                   />
                 </BarChart>
               </ResponsiveContainer>
-            </div>
+              </div>
+            ) : (
+              <div className="py-8">
+                <p className="text-sm text-muted-foreground">
+                  Received in last 12 months:{" "}
+                  {formatCurrencyWeb(periodCollected, "summary")}
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Invoiced in last 12 months:{" "}
+                  {formatCurrencyWeb(periodInvoiced, "summary")}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {periodCollected + periodInvoiced > 0
+                    ? "Activity in fewer than two months; no trend chart shown."
+                    : "No invoice or payment activity recorded in the last 12 months."}
+                </p>
+              </div>
+            )}
           </CardContent>
         </Card>
 
@@ -641,9 +800,9 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <Card className="border-2 border-black">
           <CardHeader>
-            <CardTitle>Top Clients (by invoice amount)</CardTitle>
+            <CardTitle>Top Clients (by payments received)</CardTitle>
             <CardDescription>
-              Clients who generated the most revenue
+              Clients with the most recorded payments
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -651,7 +810,7 @@ export default function AnalyticsPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Client</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
+                  <TableHead className="text-right">Received</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -659,10 +818,20 @@ export default function AnalyticsPage() {
                   <TableRow key={c.id}>
                     <TableCell className="font-bold">{c.name}</TableCell>
                     <TableCell className="text-right">
-                      ₹{Number(c.amt).toLocaleString()}
+                      {formatCurrencyWeb(c.amt)}
                     </TableCell>
                   </TableRow>
                 ))}
+                {topClients.length === 0 && (
+                  <TableRow>
+                    <TableCell
+                      colSpan={2}
+                      className="py-6 text-center text-sm text-muted-foreground"
+                    >
+                      No payments recorded yet. Record a payment to rank clients.
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>
@@ -670,20 +839,36 @@ export default function AnalyticsPage() {
 
         <Card className="border-2 border-black">
           <CardHeader>
-            <CardTitle>Recent Payments</CardTitle>
-            <CardDescription>Latest invoices created / updated</CardDescription>
+            <CardTitle>Recent invoice payments</CardTitle>
+            <CardDescription>
+              Most recently paid invoices and their recorded receipt totals
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Client</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
+                  <TableHead className="text-right">Received</TableHead>
                   <TableHead className="text-right">Status</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {recentPayments.map((inv) => (
+                {recentPayments.map((inv) => {
+                  const payment = getInvoicePaymentSummary(inv);
+                  const displayStatus = ["CANCELLED", "CANCELED"].includes(
+                    String(inv.status).toUpperCase(),
+                  )
+                    ? "Cancelled"
+                    : payment.due === 0
+                      ? "Paid"
+                      : payment.paid > 0
+                        ? "Partial"
+                        : inv.status?.toUpperCase() === "OVERDUE"
+                          ? "Overdue"
+                          : "Due";
+                  const status = getStatusPresentation(displayStatus);
+                  return (
                   <TableRow key={inv._id ?? inv.id}>
                     <TableCell>
                       {inv.clientName ||
@@ -694,22 +879,26 @@ export default function AnalyticsPage() {
                         "-"}
                     </TableCell>
                     <TableCell className="text-right">
-                      ₹{Number(inv.amount || 0).toLocaleString()}
+                      {formatCurrencyWeb(payment.paid)}
                     </TableCell>
-                    <TableCell
-                      className={cn(
-                        "text-right font-bold",
-                        inv.status === "PAID"
-                          ? "text-success"
-                          : inv.status === "OVERDUE"
-                            ? "text-destructive"
-                            : "",
-                      )}
-                    >
-                      {inv.status}
+                    <TableCell className="text-right">
+                      <span className={`border px-2 py-0.5 text-xs ${status.className}`}>
+                        {status.label}
+                      </span>
                     </TableCell>
                   </TableRow>
-                ))}
+                  );
+                })}
+                {recentPayments.length === 0 && (
+                  <TableRow>
+                    <TableCell
+                      colSpan={3}
+                      className="py-6 text-center text-sm text-muted-foreground"
+                    >
+                      No payments recorded yet. Record a payment from an invoice.
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>
@@ -737,7 +926,7 @@ export default function AnalyticsPage() {
                     <TableCell className="font-bold">{m.name}</TableCell>
                     <TableCell>{m.role}</TableCell>
                     <TableCell className="text-right">
-                      ₹{Number(m.total || 0).toLocaleString()}
+                      {formatCurrencyWeb(Number(m.total || 0))}
                     </TableCell>
                     <TableCell>
                       {Object.entries(m.clients || {})
@@ -745,12 +934,22 @@ export default function AnalyticsPage() {
                         .slice(0, 3)
                         .map(([cName, amt]) => (
                           <div key={cName} className="text-sm">
-                            {cName}: ₹{Number(amt).toLocaleString()}
+                            {cName}: {formatCurrencyWeb(Number(amt))}
                           </div>
                         ))}
                     </TableCell>
                   </TableRow>
                 ))}
+                {earningsByStaff.length === 0 && (
+                  <TableRow>
+                    <TableCell
+                      colSpan={4}
+                      className="py-6 text-center text-sm text-muted-foreground"
+                    >
+                      No staff earnings are available yet.
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>
@@ -775,12 +974,7 @@ export default function AnalyticsPage() {
               </TableHeader>
               <TableBody>
                 {invoices.map((inv) => {
-                  const paid =
-                    Number(
-                      inv.paidAmount ??
-                        (inv.status === "PAID" ? inv.amount : 0),
-                    ) || 0;
-                  const due = Math.max(0, Number(inv.amount || 0) - paid);
+                  const payment = getInvoicePaymentSummary(inv);
                   return (
                     <TableRow key={inv._id ?? inv.id}>
                       <TableCell className="font-bold">
@@ -796,17 +990,27 @@ export default function AnalyticsPage() {
                           "-"}
                       </TableCell>
                       <TableCell className="text-right">
-                        ₹{Number(inv.amount || 0).toLocaleString()}
+                        {formatCurrencyWeb(payment.total)}
                       </TableCell>
                       <TableCell className="text-right">
-                        ₹{paid.toLocaleString()}
+                        {formatCurrencyWeb(payment.paid)}
                       </TableCell>
                       <TableCell className="text-right">
-                        ₹{due.toLocaleString()}
+                        {formatCurrencyWeb(payment.due)}
                       </TableCell>
                     </TableRow>
                   );
                 })}
+                {invoices.length === 0 && (
+                  <TableRow>
+                    <TableCell
+                      colSpan={5}
+                      className="py-6 text-center text-sm text-muted-foreground"
+                    >
+                      No invoices issued yet.
+                    </TableCell>
+                  </TableRow>
+                )}
               </TableBody>
             </Table>
           </CardContent>

@@ -1473,51 +1473,40 @@
         </style>
         <div class="history-wrap">
           <div class="history-container">
-            <div class="heading-wrap">
-              <h2
-                style="
-                  margin-bottom: 10px;
-                  font-size: clamp(2rem, 6vw, 5rem);
-                  color: var(--primary-900);
-                  line-height: 1.2;
-                "
-              >
-                Our History
-              </h2>
-              <span
-                style="
-                  display: block;
-                  font-size: clamp(0.8rem, 2.5vw, 1rem);
-                  margin-top: 20px;
-                  color: var(--tertiary-700);
-                  text-align: justify;
-                  max-width: 3000px;
-                  line-height: 1.6;
-                "
-              >
-                Way back in 1980s, the auspicious hands of late Shri Hanuman Mal
-                Bothra laid the foundation stone of the KalaHanu group with
-                organisations diversified into various leading sectors such as
-                FMCG, media, telecom, commodity trading, automobiles and
-                financial services. Since inception, KalaHanu has witnessed
-                growth in phenomenal numbers not only in terms of further
-                diversification, turnover and profitability, but also in
-                garnering the trust and support of ever spawning employees and
-                stakeholders. Today, grossing over more than Rs.1500 crore, the
-                group has established a formidable position through consistent
-                efforts and keen dedication, partnering its success with strong
-                committed teams and stakeholders who are ever fervent and
-                passionately infusing KalaHanu with vitality and energy, the
-                quintessential ingredients for business growth.
-              </span>
+            <div class="history-text">
+              <h2>Our History</h2>
+              <p class="history-lead">
+                Way back in the 1980s, the auspicious hands of late Shri Hanuman
+                Mal Bothra laid the foundation stone of the KalaHanu group.
+              </p>
+              <p>
+                The group diversified into leading sectors such as FMCG, media,
+                telecom, commodity trading, automobiles and financial services.
+                Since inception, KalaHanu has grown phenomenally, not only in
+                diversification, turnover and profitability, but also in earning
+                the trust and support of its employees and stakeholders.
+              </p>
+              <p>
+                Today, grossing over Rs.1500 crore, the group holds a formidable
+                position through consistent effort and dedication, powered by
+                committed teams and stakeholders who infuse KalaHanu with the
+                vitality and energy that business growth needs.
+              </p>
+              <dl class="history-stats">
+                <div><dt>Founded</dt><dd>1980s</dd></div>
+                <div><dt>Turnover</dt><dd>&#8377;1500 Cr+</dd></div>
+                <div><dt>Sectors</dt><dd>6+</dd></div>
+              </dl>
             </div>
-            <div>
+            <figure class="history-figure">
               <img
                 src="../assets/images/about/dadaji.webp"
-                alt="Our History"
+                alt="Late Shri Hanuman Mal Bothra holding a child"
                 class="history-img"
+                loading="lazy"
               />
-            </div>
+              <figcaption>Late Shri Hanuman Mal Bothra, Founder</figcaption>
+            </figure>
           </div>
         </div>
         <div style="position: relative; z-index: 1">
@@ -1557,8 +1546,9 @@
             <div
               style="
                 display: grid;
-                gap: 20px;
+                gap: 40px;
                 margin-top: 30px;
+                padding:200px;
                 grid-template-columns: 1fr 1fr 1fr;
               "
             >
@@ -1624,7 +1614,28 @@
                 return;
               }
               container.innerHTML = "";
-              members.forEach((member) => {
+              const esc = (v) =>
+                String(v || "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+              // one heading per department (designation when no department is set),
+              // in the order of its first member
+              const groups = new Map();
+              members.forEach((m) => {
+                const title = (m.department || m.designation || "Team").trim();
+                const key = title.toLowerCase();
+                if (!groups.has(key)) groups.set(key, { title, list: [] });
+                groups.get(key).list.push(m);
+              });
+              const ordered = [];
+              groups.forEach((g) =>
+                g.list.forEach((m, i) => ordered.push({ ...m, heading: i ? "" : g.title })),
+              );
+              ordered.forEach((member) => {
+                if (member.heading) {
+                  container.insertAdjacentHTML(
+                    "beforeend",
+                    `<h3 class="text-linear" style="grid-column: 1 / -1; text-align: center; margin: 24px 0 0">${esc(member.heading)}</h3>`,
+                  );
+                }
                 const socialLinks = [];
                 const imageUrl =
                   typeof member.imageUrl === "string" &&
@@ -1685,7 +1696,7 @@
                               ? `<img
                             src="${imageUrl}"
                             loading="lazy"
-                            alt="${member.name}"
+                            alt="${esc(member.name)}"
                             class="final-team-image"
                             onerror="this.hidden=true; this.nextElementSibling.hidden=false"
                           />
@@ -1704,15 +1715,15 @@
                       
                       
                       <div class="team-info-card">
-                        <h4 class="info-card-name">${member.name}</h4>
-                        <p class="info-card-role">${member.designation}</p>
+                        <h4 class="info-card-name">${esc(member.name)}</h4>
+                        <p class="info-card-role">${esc(member.designation)}</p>
                         <div class="info-card-socials">
                           ${socialLinks.join("")}
                         </div>
                       </div>
                     </div>
                   `;
-                container.innerHTML += cardHtml;
+                container.insertAdjacentHTML("beforeend", cardHtml);
               });
 
               setTimeout(() => {
