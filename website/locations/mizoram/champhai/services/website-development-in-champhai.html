@@ -1296,6 +1296,80 @@
         </div>
       </section>
 
+      <section class="crm-section">
+        <div class="container">
+          <div style="text-align: center; margin-bottom: 34px">
+            <h2 class="crm-heading">Types of Website Development in Champhai</h2>
+            <p class="crm-subheading">
+              The right kind of website for your goals &mdash; from corporate sites and online stores
+              to education portals, event sites, sports platforms and custom web applications.
+            </p>
+          </div>
+          <div class="ind-grid ind-cols-3" id="webTypesGrid">
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">01</span>
+                <span class="ind-arrow"><i class="fa-solid fa-briefcase"></i></span>
+              </div>
+              <h3 class="ind-title">Corporate &amp; Business Websites</h3>
+              <p class="ind-desc">Professional websites for companies, startups and service businesses, with clear service pages, team and portfolio sections, lead forms and SEO-ready structure that build trust and bring enquiries.</p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">02</span>
+                <span class="ind-arrow"><i class="fa-solid fa-champagne-glasses"></i></span>
+              </div>
+              <h3 class="ind-title">Event &amp; Wedding Websites</h3>
+              <p class="ind-desc">Elegant, mobile-friendly sites for weddings and events with schedules, venue maps, photo galleries, RSVP forms and shareable invitations that guests can use in seconds.</p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">03</span>
+                <span class="ind-arrow"><i class="fa-solid fa-cart-shopping"></i></span>
+              </div>
+              <h3 class="ind-title">Ecommerce &amp; Marketplace Websites</h3>
+              <p class="ind-desc">Online stores and multi-vendor marketplaces with product catalogues, search and filters, secure payments and order tracking that make buying easy and selling scalable.</p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">04</span>
+                <span class="ind-arrow"><i class="fa-solid fa-graduation-cap"></i></span>
+              </div>
+              <h3 class="ind-title">Education &amp; School Portals</h3>
+              <p class="ind-desc">Websites for schools, colleges and coaching institutes with admissions, notices, results, fee payments and student or parent logins in one place.</p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">05</span>
+                <span class="ind-arrow"><i class="fa-solid fa-futbol"></i></span>
+              </div>
+              <h3 class="ind-title">Sports &amp; Club Websites</h3>
+              <p class="ind-desc">Websites for sports academies, clubs and teams with fixtures, member registration, event calendars, coach profiles and online fee collection.</p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">06</span>
+                <span class="ind-arrow"><i class="fa-solid fa-laptop-code"></i></span>
+              </div>
+              <h3 class="ind-title">Custom Web Applications</h3>
+              <p class="ind-desc">Tailor-made web apps, dashboards and portals built around your workflow, with custom logins, integrations and automation when a ready-made website is not enough.</p>
+            </div>
+          </div>
+        </div>
+        <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            var c = document.querySelectorAll("#webTypesGrid .ind-card");
+            if (!("IntersectionObserver" in window)) return c.forEach(function (x) { x.classList.add("is-visible"); });
+            var io = new IntersectionObserver(function (es) {
+              es.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+              });
+            }, { threshold: 0.15 });
+            c.forEach(function (x) { io.observe(x); });
+          });
+        </script>
+      </section>
+
       <section class="crm-section crm-muted-bg">
         <div class="container" style="text-align: center">
           <span class="crm-pill"
