@@ -49,14 +49,14 @@ def num(s):
 
 
 def find_total(text):
-    # last "grand total / amount due / invoice total" figure wins
-    hits = re.findall(
-        r"(?:grand\s*total|total\s*amount|amount\s*(?:due|payable|paid)|invoice\s*total|net\s*payable|total\s*due|\btotal\b)"
-        r"[^\d\n]{0,25}(?:rs\.?|inr|₹|\$|usd)?\s*([\d,]+(?:\.\d{1,2})?)",
-        text,
-        re.I,
-    )
-    vals = [num(h) for h in hits if num(h) > 0]
+    # last amount on the last "total"-type line; tax-invoice rows read "TOTAL: <tax> <total>"
+    vals = []
+    for line in text.splitlines():
+        if re.search(r"grand\s*total|total\s*amount|amount\s*(?:due|payable|paid)|invoice\s*total|net\s*payable|total\s*due|\btotal\b", line, re.I) and not re.search(r"in words", line, re.I):
+            nums = re.findall(r"([\d,]+(?:\.\d{1,2})?)", line)
+            nums = [num(n) for n in nums if num(n) > 0]
+            if nums:
+                vals.append(nums[-1])
     return vals[-1] if vals else 0.0
 
 
@@ -85,7 +85,26 @@ def find_date(text):
 def find_items(text):
     """Lines that end in an amount and start with a name, with an optional qty. Best effort."""
     items = []
-    for line in text.splitlines():
+    lines = text.splitlines()
+    # tax-invoice table: description lines, then "unit disc qty net rate% TYPE tax total"
+    row = re.compile(r"^\W?[\d,]+\.\d{2}\s+-?\W?[\d,]+\.\d{2}\s+(\d+)\s+\W?[\d,]+\.\d{2}\s+\d+%\s+\w+\s+\W?[\d,]+\.\d{2}\s+\W?([\d,]+\.\d{2})\s*$")
+    for k, line in enumerate(lines):
+        m = row.match(line.strip())
+        if not m:
+            continue
+        desc = []
+        for prev in reversed(lines[:k]):
+            desc.insert(0, prev.strip())
+            if re.match(r"^\d+\s+\S", prev.strip()):
+                break
+        name = re.sub(r"^\d+\s+", "", " ".join(desc))
+        name = re.sub(r"HSN:\s*\d+", "", name)
+        name = re.split(r"\s\|\s|,", name)[0].strip()[:80]
+        if name:
+            items.append({"name": name, "qty": int(m[1]), "amount": num(m[2])})
+    if items:
+        return items
+    for line in lines:
         m = re.match(r"^\s*(?:\d+[.)]?\s+)?([A-Za-z][^\d₹]{3,70}?)\s+(?:(\d{1,4})\s+(?:pcs|nos|units?|qty)?\s*)?(?:rs\.?|inr|₹)?\s*([\d,]+\.\d{2})\s*$", line, re.I)
         if m and not re.search(r"total|tax|gst|cgst|sgst|igst|discount|shipping|balance|paid|due", m[1], re.I):
             items.append({"name": m[1].strip(), "qty": int(m[2]) if m[2] else None, "amount": num(m[3])})
@@ -108,6 +127,9 @@ def classify(text):
 
 
 def find_vendor(text):
+    m = re.search(r"sold by\s*:?\s*\n+\s*[*\s]*([^\n*]{3,60})", text, re.I)
+    if m:
+        return m[1].strip(" .,-")
     m = re.search(r"(?:sold by|billed by|from|vendor|seller|supplier)\s*[:\-]?\s*([A-Z][\w &.,'-]{2,50})", text, re.I)
     if m:
         return m[1].strip(" .,-")
@@ -121,19 +143,25 @@ def analyse(path):
         return {"error": "No text in this PDF (scanned image?). Enter it manually."}
     kind, category, title = classify(text)
     inv = re.search(r"(?:invoice|bill|order|receipt)\s*(?:no\.?|number|#|id)?\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-/]{4,})", text, re.I)
-    gst = re.search(r"gstin\s*[:\-]?\s*([0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z])", text, re.I)
-    pay = next((p for p, rx in [("upi", r"upi|gpay|phonepe|paytm"), ("credit_card", r"credit card|visa|mastercard"), ("debit_card", r"debit"), ("cash", r"cash"), ("bank_transfer", r"neft|imps|rtgs|bank transfer")] if re.search(rx, text, re.I)), "other")
+    sold = re.search(r"sold by", text, re.I)
+    gst = re.search(r"([0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z])", text[sold.start():] if sold else text) or re.search(r"([0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z])", text)
+    paytext = re.sub(r"cash memo|cash on delivery|cash/", "", text, flags=re.I)
+    pay = next((p for p, rx in [("upi", r"upi|gpay|phonepe|paytm"), ("credit_card", r"credit card|visa|mastercard"), ("debit_card", r"debit"), ("cash", r"cash"), ("bank_transfer", r"neft|imps|rtgs|bank transfer")] if re.search(rx, paytext, re.I)), "other")
+    items = find_items(text)
+    total = find_total(text) or sum(i["amount"] for i in items)
+    if kind == "inventory" and items:
+        title = items[0]["name"] + (f" +{len(items) - 1} more" if len(items) > 1 else "")
     return {
         "kind": kind,
         "title": title,
         "category": category,
         "vendor": find_vendor(text),
-        "amount": find_total(text),
+        "amount": total,
         "date": find_date(text),
         "reference": inv[1] if inv else "",
-        "gstNumber": gst[1].upper() if gst else "",
+        "gstNumber": gst[1] if gst else "",
         "paymentMethod": pay,
-        "items": find_items(text),
+        "items": items,
     }
 
 
