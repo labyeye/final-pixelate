@@ -760,3 +760,25 @@
 .pd-empty {
   display: none !important;
 }
+
+.pd-section {
+  padding: clamp(60px, 8vw, 108px) clamp(18px, 4vw, 32px);
+}
+
+.pd-section-alt {
+  background: #f5f7fb;
+}
+
+.pd-container {
+  max-width: 1180px;
+}
+
+.pd-section-heading {
+  color: #10233f;
+  letter-spacing: -0.035em;
+}
+
+.pd-section-label {
+  border: 1px solid rgba(4, 75, 171, 0.1);
+  background: #f3f7fd;
+}

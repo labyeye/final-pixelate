@@ -1081,7 +1081,7 @@
             <div class="hero-stats-row">
               <div class="hero-stat-item" data-stat-index="0">
                 <div class="stat-number-wrap">
-                  <span class="stat-number" data-target="3">3</span>
+                  <span class="stat-number" data-target="2">2</span>
                   <span class="stat-suffix">+</span>
                 </div>
                 <div class="stat-label">Years Experience</div>
@@ -1474,37 +1474,68 @@
         <div class="history-wrap">
           <div class="history-container">
             <div class="history-text">
+              <span class="history-eyebrow"
+                >Our journey &middot; since 1980</span
+              >
               <h2>Our History</h2>
               <p class="history-lead">
-                Way back in the 1980s, the auspicious hands of late Shri Hanuman
-                Mal Bothra laid the foundation stone of the KalaHanu group.
+                From the KalaHanu Group's beginnings in 1980 to a new technology
+                venture, our story is one of steady growth and forward thinking.
               </p>
-              <p>
-                The group diversified into leading sectors such as FMCG, media,
-                telecom, commodity trading, automobiles and financial services.
-                Since inception, KalaHanu has grown phenomenally, not only in
-                diversification, turnover and profitability, but also in earning
-                the trust and support of its employees and stakeholders.
+              <ol class="history-timeline" aria-label="Our company milestones">
+                <li class="history-timeline-item">
+                  <span class="history-timeline-year">1980</span>
+                  <div class="history-timeline-content">
+                    <h3>KalaHanu Group takes root</h3>
+                    <p>
+                      Late Shri Hanuman Mal Bothra lays the foundation of the
+                      KalaHanu Group, beginning a journey built on enterprise
+                      and trust.
+                    </p>
+                  </div>
+                </li>
+                <li class="history-timeline-item">
+                  <span class="history-timeline-year">2025</span>
+                  <div class="history-timeline-content">
+                    <h3>A new chapter in technology</h3>
+                    <p>
+                      KalaHanu Tech Studios begins its journey, bringing the
+                      group's entrepreneurial spirit into technology and digital
+                      solutions.
+                    </p>
+                  </div>
+                </li>
+                <li class="history-timeline-item">
+                  <span class="history-timeline-year">2026</span>
+                  <div class="history-timeline-content">
+                    <h3>KalaHanu Tech Studios LLP incorporated</h3>
+                    <p>
+                      The venture is formally incorporated as KalaHanu Tech
+                      Studios LLP, creating a strong foundation for its next
+                      phase of growth.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+              <p class="history-summary">
+                Over the years, the group has diversified into FMCG, media,
+                telecom, commodity trading, automobiles and financial services,
+                earning the trust of its employees and stakeholders.
               </p>
-              <p>
-                Today, grossing over Rs.1500 crore, the group holds a formidable
-                position through consistent effort and dedication, powered by
-                committed teams and stakeholders who infuse KalaHanu with the
-                vitality and energy that business growth needs.
-              </p>
-              <dl class="history-stats">
-                <div><dt>Founded</dt><dd>1980s</dd></div>
-                <div><dt>Turnover</dt><dd>&#8377;1500 Cr+</dd></div>
-                <div><dt>Sectors</dt><dd>6+</dd></div>
-              </dl>
             </div>
             <figure class="history-figure">
-              <img
-                src="../assets/images/about/dadaji.webp"
-                alt="Late Shri Hanuman Mal Bothra holding a child"
-                class="history-img"
-                loading="lazy"
-              />
+              <div class="history-photo-frame">
+                <img
+                  src="../assets/images/about/dadaji.webp"
+                  alt="Late Shri Hanuman Mal Bothra holding a child"
+                  class="history-img"
+                  loading="lazy"
+                />
+                <span class="history-photo-badge">
+                  <span>Legacy</span>
+                  <strong>Since 1980</strong>
+                </span>
+              </div>
               <figcaption>Late Shri Hanuman Mal Bothra, Founder</figcaption>
             </figure>
           </div>
@@ -1529,18 +1560,20 @@
                   color: var(--tertiary-700);
                   text-align: center;
                   line-height: 1.6;
+                  max-width: 1200px;
+                  margin: auto;
                 "
               >
-                In 2026, Pixelate Nest was founded with a clear mission: to help
-                ambitious brands navigate the digital world with confidence. We
-                started by combining our passions for cinematic storytelling and
-                cutting-edge web technology, creating a single, integrated
-                agency where creative ideas can truly take flight.<br />
-                Today, we partner with clients to build everything from
-                high-performance websites to compelling video campaigns. At
-                every step, you get access to a dedicated team with the
-                strategic insights and technical expertise needed to turn your
-                vision into a powerful digital asset.
+                In order to assist aspirational brands in navigating the digital
+                landscape with assurance, Pixelate Nest was established in 2026.
+                We therefore made the decision to unite our love of cinematic
+                storytelling with cutting-edge online technology into a single
+                integrated firm where innovative concepts may truly flourish.
+                These days, we collaborate with clients to create everything
+                from captivating video campaigns to high-performing websites. A
+                committed team with the technical know-how and strategic
+                expertise to transform your vision into a potent digital asset
+                is provided at every stage.
               </span>
             </div>
             <div
@@ -1548,7 +1581,7 @@
                 display: grid;
                 gap: 40px;
                 margin-top: 30px;
-                padding:200px;
+                padding: 200px 200px 0px 200px;
                 grid-template-columns: 1fr 1fr 1fr;
               "
             >
@@ -1595,68 +1628,80 @@
       </section>
       <section style="background: white; padding: 30px 20px 0 20px">
         <script>
-          document.addEventListener("DOMContentLoaded", async function loadTeamMembers() {
-            try {
-              const API_URL =
-                window.location.hostname === "localhost"
-                  ? "https://backend.pixelatenest.com/api/public/about-team"
-                  : "https://backend.pixelatenest.com/api/public/about-team";
+          document.addEventListener(
+            "DOMContentLoaded",
+            async function loadTeamMembers() {
+              try {
+                const API_URL =
+                  window.location.hostname === "localhost"
+                    ? "https://backend.pixelatenest.com/api/public/about-team"
+                    : "https://backend.pixelatenest.com/api/public/about-team";
 
-              const response = await fetch(API_URL);
-              if (!response.ok) throw new Error("Failed to fetch team members");
+                const response = await fetch(API_URL);
+                if (!response.ok)
+                  throw new Error("Failed to fetch team members");
 
-              const members = await response.json();
-              const container = document.getElementById("team-container");
+                const members = await response.json();
+                const container = document.getElementById("team-container");
 
-              if (members.length === 0) {
-                container.innerHTML =
-                  '<div class="text-center" style="grid-column: 1 / -1; padding: 40px 0;"><p class="p-text-02 text-white-70">No team members to display yet.</p></div>';
-                return;
-              }
-              container.innerHTML = "";
-              const esc = (v) =>
-                String(v || "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
-              // one heading per department (designation when no department is set),
-              // in the order of its first member
-              const groups = new Map();
-              members.forEach((m) => {
-                const title = (m.department || m.designation || "Team").trim();
-                const key = title.toLowerCase();
-                if (!groups.has(key)) groups.set(key, { title, list: [] });
-                groups.get(key).list.push(m);
-              });
-              const ordered = [];
-              groups.forEach((g) =>
-                g.list.forEach((m, i) => ordered.push({ ...m, heading: i ? "" : g.title })),
-              );
-              ordered.forEach((member) => {
-                if (member.heading) {
-                  container.insertAdjacentHTML(
-                    "beforeend",
-                    `<h3 class="text-linear" style="grid-column: 1 / -1; text-align: center; margin: 24px 0 0">${esc(member.heading)}</h3>`,
-                  );
+                if (members.length === 0) {
+                  container.innerHTML =
+                    '<div class="text-center" style="flex: 0 0 100%; width: 100%; padding: 40px 0;"><p class="p-text-02 text-white-70">No team members to display yet.</p></div>';
+                  return;
                 }
-                const socialLinks = [];
-                const rawImageUrl =
-                  typeof member.imageUrl === "string"
-                    ? member.imageUrl.trim()
-                    : "";
-                const imageUrl = /^https?:\/\//i.test(rawImageUrl)
-                  ? rawImageUrl
-                  : rawImageUrl.startsWith("/")
-                    ? `https://backend.pixelatenest.com${rawImageUrl}`
-                    : rawImageUrl
-                      ? new URL(
-                          rawImageUrl.replace(/^\.?\//, ""),
-                          "https://www.pixelatenest.com/",
-                        ).href
+                container.innerHTML = "";
+                const esc = (v) =>
+                  String(v || "").replace(
+                    /[&<>"']/g,
+                    (c) => "&#" + c.charCodeAt(0) + ";",
+                  );
+                // one heading per department (designation when no department is set),
+                // in the order of its first member
+                const groups = new Map();
+                members.forEach((m) => {
+                  const title = (
+                    m.department ||
+                    m.designation ||
+                    "Team"
+                  ).trim();
+                  const key = title.toLowerCase();
+                  if (!groups.has(key)) groups.set(key, { title, list: [] });
+                  groups.get(key).list.push(m);
+                });
+                const ordered = [];
+                groups.forEach((g) =>
+                  g.list.forEach((m, i) =>
+                    ordered.push({ ...m, heading: i ? "" : g.title }),
+                  ),
+                );
+                ordered.forEach((member) => {
+                  if (member.heading) {
+                    container.insertAdjacentHTML(
+                      "beforeend",
+                      `<h3 class="text-linear final-team-department-title">${esc(member.heading)}</h3>`,
+                    );
+                  }
+                  const socialLinks = [];
+                  const rawImageUrl =
+                    typeof member.imageUrl === "string"
+                      ? member.imageUrl.trim()
                       : "";
+                  const imageUrl = /^https?:\/\//i.test(rawImageUrl)
+                    ? rawImageUrl
+                    : rawImageUrl.startsWith("/")
+                      ? `https://backend.pixelatenest.com${rawImageUrl}`
+                      : rawImageUrl
+                        ? new URL(
+                            rawImageUrl.replace(/^\.?\//, ""),
+                            "https://www.pixelatenest.com/",
+                          ).href
+                        : "";
 
-                if (
-                  member.socialLinks?.instagram &&
-                  member.socialLinks.instagram.trim()
-                ) {
-                  socialLinks.push(`
+                  if (
+                    member.socialLinks?.instagram &&
+                    member.socialLinks.instagram.trim()
+                  ) {
+                    socialLinks.push(`
                       <a href="${member.socialLinks.instagram}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram" title="Instagram">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
@@ -1665,13 +1710,13 @@
                         </svg>
                       </a>
                     `);
-                }
+                  }
 
-                if (
-                  member.socialLinks?.linkedin &&
-                  member.socialLinks.linkedin.trim()
-                ) {
-                  socialLinks.push(`
+                  if (
+                    member.socialLinks?.linkedin &&
+                    member.socialLinks.linkedin.trim()
+                  ) {
+                    socialLinks.push(`
                       <a href="${member.socialLinks.linkedin}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn" title="LinkedIn">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4V8h4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1680,22 +1725,22 @@
                         </svg>
                       </a>
                     `);
-                }
+                  }
 
-                if (
-                  member.socialLinks?.facebook &&
-                  member.socialLinks.facebook.trim()
-                ) {
-                  socialLinks.push(`
+                  if (
+                    member.socialLinks?.facebook &&
+                    member.socialLinks.facebook.trim()
+                  ) {
+                    socialLinks.push(`
                       <a href="${member.socialLinks.facebook}" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook" title="Facebook">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                           <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                       </a>
                     `);
-                }
+                  }
 
-                const cardHtml = `
+                  const cardHtml = `
                     <div class="final-team-card-wrapper">
                       
                       <a href="#" class="final-team-card">
@@ -1732,28 +1777,30 @@
                       </div>
                     </div>
                   `;
-                container.insertAdjacentHTML("beforeend", cardHtml);
-              });
-
-              setTimeout(() => {
-                const cards = document.querySelectorAll(".final-team-card");
-                cards.forEach((card) => {
-                  card.addEventListener("mouseenter", function () {
-                    this.classList.add("is-hover");
-                  });
-                  card.addEventListener("mouseleave", function () {
-                    this.classList.remove("is-hover");
-                  });
+                  container.insertAdjacentHTML("beforeend", cardHtml);
                 });
-              }, 100);
-            } catch (error) {
-              console.error("Unable to load team members:", error);
-              const container = document.getElementById("team-container");
-              if (container)
-                container.innerHTML =
-                  '<div class="text-center" style="grid-column: 1 / -1; padding: 40px 0;"><p class="p-text-02 text-white-70">Unable to load team members. Please try again later.</p></div>';
-            }
-          }, { once: true });
+
+                setTimeout(() => {
+                  const cards = document.querySelectorAll(".final-team-card");
+                  cards.forEach((card) => {
+                    card.addEventListener("mouseenter", function () {
+                      this.classList.add("is-hover");
+                    });
+                    card.addEventListener("mouseleave", function () {
+                      this.classList.remove("is-hover");
+                    });
+                  });
+                }, 100);
+              } catch (error) {
+                console.error("Unable to load team members:", error);
+                const container = document.getElementById("team-container");
+                if (container)
+                  container.innerHTML =
+                    '<div class="text-center" style="flex: 0 0 100%; width: 100%; padding: 40px 0;"><p class="p-text-02 text-white-70">Unable to load team members. Please try again later.</p></div>';
+              }
+            },
+            { once: true },
+          );
         </script>
         <script
           src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6840859dc0e82803d10f5190"
@@ -1808,7 +1855,10 @@
         </div>
 
         <div class="final-team-container" id="team-container">
-          <div class="text-center" style="grid-column: 1 / -1; padding: 40px 0">
+          <div
+            class="text-center"
+            style="flex: 0 0 100%; width: 100%; padding: 40px 0"
+          >
             <p class="p-text-02 text-white-70">Loading team members...</p>
           </div>
         </div>
