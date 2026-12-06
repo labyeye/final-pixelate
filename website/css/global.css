@@ -1,4 +1,6 @@
-﻿html {
+@import url("./section-titles.css");
+
+html {
   -webkit-text-size-adjust: 100%;
   -ms-text-size-adjust: 100%;
   font-family: "DM Sans", sans-serif;
