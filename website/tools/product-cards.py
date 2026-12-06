@@ -1,7 +1,7 @@
 # (re)builds the products card section on every city page and places it right after "Industries We Serve"
 import re, glob, os
 P = {
- 'attendance-management-software.html': ('NestHR Attendance & Payroll','attendace-payroll'),
+ 'attendance-payroll-software.html': ('NestHR Attendance & Payroll','attendace-payroll'),
  'school-management-software.html': ('School Management Software','school-manage'),
  'sports-management-software.html': ('Sports Academy Software','sports-manage'),
  'transport-management-software.html': ('Transport Management Software','transport-manage'),

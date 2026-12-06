@@ -1,6 +1,6 @@
 """Insert the plain-language "Why NestHR" story (problem -> fix -> steps -> who it helps -> quick answers) into
   products/attendance-payroll-software.html            (the main NestHR product page)
-  locations/<state>/<city>/products/attendance-management-software.html   (NestHR in every city)
+  locations/<state>/<city>/products/attendance-payroll-software.html   (NestHR in every city)
 
 Run from anywhere:  python tools/add-nesthr-why.py
 Idempotent: an existing block between the nesthr-why markers is replaced.

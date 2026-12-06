@@ -175,7 +175,11 @@
   border: 1px solid rgba(4, 75, 171, 0.14);
   border-radius: 22px;
   background:
-    radial-gradient(circle at 18% 50%, rgba(74, 144, 226, 0.14), transparent 34%),
+    radial-gradient(
+      circle at 18% 50%,
+      rgba(74, 144, 226, 0.14),
+      transparent 34%
+    ),
     linear-gradient(120deg, #f3f8ff, #fff 68%);
   box-shadow: 0 16px 42px rgba(4, 75, 171, 0.1);
 }
@@ -235,7 +239,10 @@
   background: #fff;
   color: var(--primary-900, #044bab);
   font-size: 1.25rem;
-  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .home-products-arrow:hover {
@@ -263,7 +270,9 @@
   border: 0;
   border-radius: 999px;
   background: #cbd5e1;
-  transition: width 0.2s ease, background-color 0.2s ease;
+  transition:
+    width 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .home-products-dots button[aria-pressed="true"] {
@@ -355,7 +364,9 @@
   color: #fff;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .home-consultation-button:hover {

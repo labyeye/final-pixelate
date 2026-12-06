@@ -1567,9 +1567,9 @@
               A digital partner built around your business
             </h2>
             <p>
-              From the first conversation through launch and ongoing support,
-              we bring design, development, and growth work together around
-              what your business needs.
+              From the first conversation through launch and ongoing support, we
+              bring design, development, and growth work together around what
+              your business needs.
             </p>
           </div>
           <div class="home-why-grid">
@@ -1642,7 +1642,7 @@
 
                 <div class="svc-carousel-track-wrap">
                   <div class="svc-carousel-track" id="svcCarouselTrack">
-<a
+                    <a
                       class="svc-card active"
                       data-index="0"
                       data-image="./assets/images/services/webdev.webp"
@@ -2152,7 +2152,10 @@
         </div>
       </section>
 
-      <section class="home-products-section" aria-labelledby="home-products-title">
+      <section
+        class="home-products-section"
+        aria-labelledby="home-products-title"
+      >
         <div class="container">
           <div class="home-section-heading">
             <span class="home-section-eyebrow">Our Products</span>
@@ -2186,11 +2189,13 @@
                     loading="lazy"
                   />
                   <div class="home-product-card-content">
-                    <span class="home-product-kicker">People &amp; payroll</span>
+                    <span class="home-product-kicker"
+                      >People &amp; payroll</span
+                    >
                     <h3>NestHR</h3>
                     <p>
-                      Attendance, leave, employee, and payroll management in
-                      one HR platform.
+                      Attendance, leave, employee, and payroll management in one
+                      HR platform.
                     </p>
                     <a
                       class="home-product-link"
@@ -2212,7 +2217,9 @@
                     loading="lazy"
                   />
                   <div class="home-product-card-content">
-                    <span class="home-product-kicker">Sales &amp; pipeline</span>
+                    <span class="home-product-kicker"
+                      >Sales &amp; pipeline</span
+                    >
                     <h3>NestLeads</h3>
                     <p>
                       Capture leads, manage your pipeline, and keep follow-ups
@@ -2499,13 +2506,15 @@
           if (!teamGrid) return;
 
           const escapeHtml = (value) =>
-            String(value || "").replace(/[&<>"']/g, (character) =>
-              `&#${character.charCodeAt(0)};`,
+            String(value || "").replace(
+              /[&<>"']/g,
+              (character) => `&#${character.charCodeAt(0)};`,
             );
           const resolvePhotoUrl = (value) => {
             const url = typeof value === "string" ? value.trim() : "";
             if (/^https?:\/\//i.test(url)) return url;
-            if (url.startsWith("/")) return `https://backend.pixelatenest.com${url}`;
+            if (url.startsWith("/"))
+              return `https://backend.pixelatenest.com${url}`;
             return url
               ? new URL(
                   url.replace(/^\.?\//, ""),
@@ -3021,10 +3030,7 @@
           </div>
         </section>
 
-        <section
-          class="home-blog-section"
-          aria-labelledby="home-blog-title"
-        >
+        <section class="home-blog-section" aria-labelledby="home-blog-title">
           <div class="container">
             <div class="home-section-heading">
               <span class="home-section-eyebrow">From the Blog</span>
@@ -3100,7 +3106,9 @@
               }
 
               var title = document.createElement("h3");
-              title.textContent = post.title ? String(post.title) : "Read our latest article";
+              title.textContent = post.title
+                ? String(post.title)
+                : "Read our latest article";
               content.appendChild(title);
 
               if (post.excerpt) {
@@ -3137,11 +3145,13 @@
                 return response.json();
               })
               .then(function (payload) {
-                var posts = (Array.isArray(payload)
-                  ? payload
-                  : payload && Array.isArray(payload.posts)
-                    ? payload.posts
-                    : []).filter(function (post) {
+                var posts = (
+                  Array.isArray(payload)
+                    ? payload
+                    : payload && Array.isArray(payload.posts)
+                      ? payload.posts
+                      : []
+                ).filter(function (post) {
                   return post && typeof post === "object";
                 });
                 posts.sort(function (a, b) {
@@ -5436,7 +5446,8 @@
         h4.innerText = photo.title || "Untitled";
         overlay.appendChild(h4);
 
-        const location = window.PNPortfolioLocation.formatProjectLocation(photo);
+        const location =
+          window.PNPortfolioLocation.formatProjectLocation(photo);
         if (location) {
           const locationLabel = document.createElement("span");
           locationLabel.className = "portfolio-location";

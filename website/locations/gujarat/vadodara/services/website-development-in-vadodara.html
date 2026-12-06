@@ -691,478 +691,640 @@
             </div>
           </div>
         </section>
-<style>
-.ind-grid.ind-compact{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ind-grid.ind-compact .ind-card:nth-child(n+7){display:none}
-@media(max-width:900px){.ind-grid.ind-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.ind-grid.ind-compact{grid-template-columns:1fr}}
-.pn-tech-grid li:nth-child(n+11){display:none}
-.wd-steps{padding:70px 24px;text-align:center;background:#fff}
-.wd-steps h2,.wd-price h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}
-.wd-steps ol{list-style:none;margin:36px auto 0;padding:0;max-width:1100px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.wd-steps li{padding:24px;border:1px solid rgba(5,75,171,.16);border-radius:16px}
-.wd-steps li b{display:block;color:#f97316;font-size:1.6rem}
-.wd-steps li strong{display:block;margin:6px 0}
-.wd-price{padding:70px 24px;background:#fff7ed;text-align:center}
-.wd-price ul{list-style:none;margin:28px auto;padding:0;max-width:900px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.wd-price li{background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
-.wd-price .amt{display:block;font-size:1.9rem;font-weight:800;color:#f97316}
-.wd-more{max-width:1100px;margin:30px auto;padding:0 24px}.wd-more>summary{cursor:pointer;font-weight:700;font-size:1.1rem}
-.wd-final{padding:80px 24px;text-align:center;background:#fff}
-.wd-final h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 24px}
-@media(max-width:800px){.wd-steps ol,.wd-price ul{grid-template-columns:1fr}}
-</style>
-
-
-      <section class="crm-section">
-        <div class="container">
-          <div style="text-align: center; margin-bottom: 34px">
-            <h2 class="crm-heading">Types of Website Development in Vadodara</h2>
-            <p class="crm-subheading">
-              The right kind of website for your goals &mdash; from corporate sites and online stores
-              to education portals, event sites, sports platforms and custom web applications.
-            </p>
-          </div>
-          <div class="ind-grid ind-cols-3" id="webTypesGrid">
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">01</span>
-                <span class="ind-arrow"><i class="fa-solid fa-briefcase"></i></span>
-              </div>
-              <h3 class="ind-title">Corporate &amp; Business Websites</h3>
-              <p class="ind-desc">Professional websites for companies, startups and service businesses, with clear service pages, team and portfolio sections, lead forms and SEO-ready structure that build trust and bring enquiries.</p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">02</span>
-                <span class="ind-arrow"><i class="fa-solid fa-champagne-glasses"></i></span>
-              </div>
-              <h3 class="ind-title">Event &amp; Wedding Websites</h3>
-              <p class="ind-desc">Elegant, mobile-friendly sites for weddings and events with schedules, venue maps, photo galleries, RSVP forms and shareable invitations that guests can use in seconds.</p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">03</span>
-                <span class="ind-arrow"><i class="fa-solid fa-cart-shopping"></i></span>
-              </div>
-              <h3 class="ind-title">Ecommerce &amp; Marketplace Websites</h3>
-              <p class="ind-desc">Online stores and multi-vendor marketplaces with product catalogues, search and filters, secure payments and order tracking that make buying easy and selling scalable.</p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">04</span>
-                <span class="ind-arrow"><i class="fa-solid fa-graduation-cap"></i></span>
-              </div>
-              <h3 class="ind-title">Education &amp; School Portals</h3>
-              <p class="ind-desc">Websites for schools, colleges and coaching institutes with admissions, notices, results, fee payments and student or parent logins in one place.</p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">05</span>
-                <span class="ind-arrow"><i class="fa-solid fa-futbol"></i></span>
-              </div>
-              <h3 class="ind-title">Sports &amp; Club Websites</h3>
-              <p class="ind-desc">Websites for sports academies, clubs and teams with fixtures, member registration, event calendars, coach profiles and online fee collection.</p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">06</span>
-                <span class="ind-arrow"><i class="fa-solid fa-laptop-code"></i></span>
-              </div>
-              <h3 class="ind-title">Custom Web Applications</h3>
-              <p class="ind-desc">Tailor-made web apps, dashboards and portals built around your workflow, with custom logins, integrations and automation when a ready-made website is not enough.</p>
-            </div>
-          </div>
-        </div>
-        <script>
-          document.addEventListener("DOMContentLoaded", function () {
-            var c = document.querySelectorAll("#webTypesGrid .ind-card");
-            if (!("IntersectionObserver" in window)) return c.forEach(function (x) { x.classList.add("is-visible"); });
-            var io = new IntersectionObserver(function (es) {
-              es.forEach(function (e) {
-                if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
-              });
-            }, { threshold: 0.15 });
-            c.forEach(function (x) { io.observe(x); });
-          });
-        </script>
-      </section>
-<section
-      class="testimonials-section"
-      data-review-filter="Web Development"
-      style="
-        position: relative;
-        width: 100%;
-        background: white;
-        padding: 80px 0px 80px 0px;
-      "
-    >
-      <div class="testimonials-wrap">
-        <div class="heading-wrap testimonials-heading">
-          <h2 class="h2 text-linear" style="font-size: clamp(2rem, 4vw, 5rem)">
-            Testimonials
-          </h2>
-          <p
-            class="p-text-02 text-white-70"
-            style="
-              display: block;
-              font-size: clamp(1rem, 1vw, 1.25rem);
-              margin-top: 20px;
-              color: var(--tertiary-900);
-              max-width: 100%;
-            "
-          >
-            What our clients say about working with us
-          </p>
-        </div>
-
-        <div class="testimonials-carousel-wrap">
-          <button
-            type="button"
-            class="carousel-btn prev-btn"
-            aria-label="Previous testimonial"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M15 18L9 12L15 6"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-
-          <div class="testimonials-carousel">
-            <div class="testimonials-track" id="testimonialsTrack">
-              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
-              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
-              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            class="carousel-btn next-btn"
-            aria-label="Next testimonial"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M9 18L15 12L9 6"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-        <div class="carousel-indicators" id="carouselIndicators"></div>
-      </div>
-    </section>
-<section class="wd-steps"><h2>How We Build Your Website</h2><ol>
-<li><b>01</b><strong>Discovery</strong>We learn your business, customers and goals.</li>
-<li><b>02</b><strong>Design</strong>Wireframes and visuals that match your brand.</li>
-<li><b>03</b><strong>Development</strong>Fast, secure, mobile-first code.</li>
-<li><b>04</b><strong>Launch</strong>Testing, go-live and ongoing support.</li></ol></section>
-
-
-      <section class="portfolio-works pn-webdev-portfolio">
-        <div class="container">
-          <div class="heading-wrap">
-            <h2
-              style="
-                margin-bottom: 30px;
-                font-size: clamp(2rem, 4vw, 5rem);
-                color: var(--primary-900);
-                line-height: 1.2;
-              "
-            >
-              Our Recent Work
-            </h2>
-          </div>
-          <div
-            id="portfolio-grid"
-            class="portfolio-grid"
-            data-service="web-development"
-            data-details-url="../../../../pages/portfolio-details.html"
-            data-placeholder-url="../../../../assets/placeholder.png"
-          ></div>
-        </div>
-      </section>
-
-
-      <section class="wd-info" aria-labelledby="wd-info-title">
         <style>
-          .wd-info {
-            padding: 64px 20px;
-            background: #fff;
+          .ind-grid.ind-compact {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
           }
-          .wd-info__wrap {
-            max-width: 1100px;
-            margin: 0 auto;
-          }
-          .wd-info h2 {
-            color: var(--primary-900, #044bab);
-            font-size: clamp(2rem, 4vw, 3.4rem);
-            font-weight: 400;
-            margin: 0 0 18px;
-            line-height: 1.25;
-          }
-          .wd-info p {
-            color: var(--tertiary-800, #515152);
-            font-size: 1.02rem;
-            line-height: 1.75;
-            margin: 0 0 14px;
-          }
-          .wd-info__block {
-            padding: 36px 0;
-            border-bottom: 1px solid var(--tertiary-400, #f2f2f2);
-          }
-          .wd-info__block:last-child {
-            border-bottom: 0;
-          }
-          .wd-info__list {
-            list-style: none;
-            margin: 16px 0 0;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px;
-          }
-          .wd-info__list li {
-            background: var(--primary-400, #d4e1f0);
-            border-radius: 12px;
-            padding: 16px 18px;
-            color: var(--tertiary-800, #515152);
-            font-size: 0.98rem;
-            line-height: 1.6;
-          }
-          .wd-info__list strong {
-            display: block;
-            color: var(--primary-900, #044bab);
-            margin-bottom: 4px;
-          }
-          .wd-info__ic {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: var(--primary-900, #044bab);
-            color: #fff;
-            font-size: 1.1rem;
-            margin-bottom: 12px;
-          }
-          .wd-info__stats {
-            list-style: none;
-            margin: 20px 0;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-          }
-          .wd-info__stats li {
-            border: 1px solid var(--primary-400, #d4e1f0);
-            border-radius: 12px;
-            padding: 18px;
-            color: var(--tertiary-800, #515152);
-            line-height: 1.6;
-            font-size: 0.98rem;
-          }
-          .wd-info__stats span {
-            display: block;
-            color: var(--secondary-900, #fa731b);
-            font-size: 2.4rem;
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 6px;
-          }
-          .wd-info__cta {
-            display: inline-block;
-            margin-top: 10px;
-            background: var(--secondary-900, #fa731b);
-            color: #fff;
-            padding: 12px 24px;
-            border-radius: 999px;
-            text-decoration: none;
-            font-weight: 600;
-          }
-          .wd-info__split {
-            display: grid;
-            grid-template-columns: minmax(240px, 380px) 1fr;
-            gap: 48px;
-            align-items: center;
-          }
-          .wd-info__split--rev {
-            grid-template-columns: 1fr minmax(240px, 380px);
-          }
-          .wd-info__split--rev .wd-info__fig {
-            order: 2;
-          }
-          .wd-info__fig {
-            margin: 0;
-            padding: 24px 20px 0;
-            height: 480px;
-            box-sizing: border-box;
-            border-radius: 24px;
-            background: linear-gradient(
-              160deg,
-              var(--primary-400, #d4e1f0),
-              #fff 85%
-            );
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-          }
-          .wd-info__fig img {
-            height: 100%;
-            width: auto;
-            max-width: 100%;
-            object-fit: contain;
-            display: block;
-          }
-          .wd-info__split .wd-info__list {
-            grid-template-columns: repeat(2, 1fr);
-          }
-          .wd-info__split .wd-info__list li {
-            display: flex;
-            flex-direction: column;
+          .ind-grid.ind-compact .ind-card:nth-child(n + 7) {
+            display: none;
           }
           @media (max-width: 900px) {
-            .wd-info__split,
-            .wd-info__split--rev {
-              grid-template-columns: 1fr;
-              gap: 24px;
-            }
-            .wd-info__split--rev .wd-info__fig {
-              order: 0;
-            }
-            .wd-info__fig {
-              height: 380px;
+            .ind-grid.ind-compact {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
             }
           }
           @media (max-width: 600px) {
-            .wd-info {
-              padding: 40px 16px;
+            .ind-grid.ind-compact {
+              grid-template-columns: 1fr;
             }
-            .wd-info__block {
-              padding: 26px 0;
-            }
-            .wd-info__split .wd-info__list {
+          }
+          .pn-tech-grid li:nth-child(n + 11) {
+            display: none;
+          }
+          .wd-steps {
+            padding: 70px 24px;
+            text-align: center;
+            background: #fff;
+          }
+          .wd-steps h2,
+          .wd-price h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin: 0 0 10px;
+          }
+          .wd-steps ol {
+            list-style: none;
+            margin: 36px auto 0;
+            padding: 0;
+            max-width: 1100px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+          }
+          .wd-steps li {
+            padding: 24px;
+            border: 1px solid rgba(5, 75, 171, 0.16);
+            border-radius: 16px;
+          }
+          .wd-steps li b {
+            display: block;
+            color: #f97316;
+            font-size: 1.6rem;
+          }
+          .wd-steps li strong {
+            display: block;
+            margin: 6px 0;
+          }
+          .wd-price {
+            padding: 70px 24px;
+            background: #fff7ed;
+            text-align: center;
+          }
+          .wd-price ul {
+            list-style: none;
+            margin: 28px auto;
+            padding: 0;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+          }
+          .wd-price li {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+          }
+          .wd-price .amt {
+            display: block;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #f97316;
+          }
+          .wd-more {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 24px;
+          }
+          .wd-more > summary {
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.1rem;
+          }
+          .wd-final {
+            padding: 80px 24px;
+            text-align: center;
+            background: #fff;
+          }
+          .wd-final h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin: 0 0 24px;
+          }
+          @media (max-width: 800px) {
+            .wd-steps ol,
+            .wd-price ul {
               grid-template-columns: 1fr;
             }
           }
         </style>
-        <div class="wd-info__wrap">
-          <div class="wd-info__block wd-info__split wd-info__split--rev">
-            <figure class="wd-info__fig">
-              <img
-                src="https://www.pixelatenest.com/assets/images/services/webdev/why-pixelatenest.webp"
-                alt="Pixelate Nest team member ready to help with your website design"
-                width="485"
-                height="855"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <div class="wd-info__body">
-              <h2>
-                Why Choose Pixelate Nest as the Best Website Design Company in
-                Vadodara?
+
+        <section class="crm-section">
+          <div class="container">
+            <div style="text-align: center; margin-bottom: 34px">
+              <h2 class="crm-heading">
+                Types of Website Development in Vadodara
               </h2>
-              <p>
-                Our web design team in Vadodara builds websites that fit your
-                business and your market. We do not just make a good-looking
-                page. We plan your website around what your customers search for
-                and what you want them to do: call, fill the form or buy.
-              </p>
-              <p>
-                As a website design and web development company in Vadodara,
-                Gujarat, we handle the whole journey: planning, custom website
-                development, responsive web design, content, SEO setup and
-                launch. Whether you need a simple business website, an
-                e-commerce store, a WordPress site or a complete website
-                redesign, one team takes care of it from start to finish.
-              </p>
-              <ul class="wd-info__list">
-                <li>
-                  <i
-                    class="fa-solid fa-pen-ruler wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>Custom design</strong>No copy-paste templates. Every
-                  site is designed around your brand and your audience.
-                </li>
-                <li>
-                  <i
-                    class="fa-solid fa-mobile-screen wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>Mobile-first and fast</strong>Most visitors come from
-                  phones, so we build for small screens and quick loading first.
-                </li>
-                <li>
-                  <i
-                    class="fa-solid fa-chart-line wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>SEO built in</strong>Clean structure, proper titles
-                  and speed fixes are part of the build, not an add-on.
-                </li>
-                <li>
-                  <i class="fa-solid fa-tags wd-info__ic" aria-hidden="true"></i
-                  ><strong>Clear pricing, clear timeline</strong>You know the
-                  scope, cost and delivery date before we begin.
-                </li>
-                <li>
-                  <i
-                    class="fa-solid fa-headset wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>Support after launch</strong>Hosting, updates and
-                  fixes are handled by the same team that built your site.
-                </li>
-                <li>
-                  <i
-                    class="fa-solid fa-location-dot wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>Local understanding</strong>We work with businesses
-                  in Vadodara and across Gujarat and understand how local
-                  customers search and decide.
-                </li>
-              </ul>
-              <p>
-                Every website we deliver is mobile-friendly, fast and
-                search-engine-friendly, so people in Vadodara can find you on
-                Google and contact you easily. After launch we also look after
-                website maintenance, hosting and security, so your site stays
-                updated and keeps bringing you enquiries.
+              <p class="crm-subheading">
+                The right kind of website for your goals &mdash; from corporate
+                sites and online stores to education portals, event sites,
+                sports platforms and custom web applications.
               </p>
             </div>
+            <div class="ind-grid ind-cols-3" id="webTypesGrid">
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">01</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-briefcase"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Corporate &amp; Business Websites</h3>
+                <p class="ind-desc">
+                  Professional websites for companies, startups and service
+                  businesses, with clear service pages, team and portfolio
+                  sections, lead forms and SEO-ready structure that build trust
+                  and bring enquiries.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">02</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-champagne-glasses"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Event &amp; Wedding Websites</h3>
+                <p class="ind-desc">
+                  Elegant, mobile-friendly sites for weddings and events with
+                  schedules, venue maps, photo galleries, RSVP forms and
+                  shareable invitations that guests can use in seconds.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">03</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-cart-shopping"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Ecommerce &amp; Marketplace Websites</h3>
+                <p class="ind-desc">
+                  Online stores and multi-vendor marketplaces with product
+                  catalogues, search and filters, secure payments and order
+                  tracking that make buying easy and selling scalable.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">04</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-graduation-cap"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Education &amp; School Portals</h3>
+                <p class="ind-desc">
+                  Websites for schools, colleges and coaching institutes with
+                  admissions, notices, results, fee payments and student or
+                  parent logins in one place.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">05</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-futbol"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Sports &amp; Club Websites</h3>
+                <p class="ind-desc">
+                  Websites for sports academies, clubs and teams with fixtures,
+                  member registration, event calendars, coach profiles and
+                  online fee collection.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">06</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-laptop-code"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Custom Web Applications</h3>
+                <p class="ind-desc">
+                  Tailor-made web apps, dashboards and portals built around your
+                  workflow, with custom logins, integrations and automation when
+                  a ready-made website is not enough.
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
-<section class="wd-price" id="pricing"><h2>Website Development Pricing</h2><ul>
-<li>Basic Website<span class="amt">from ₹15,000</span></li>
-<li>E-commerce Store<span class="amt">from ₹35,000</span></li>
-<li>Custom Web App<span class="amt">from ₹50,000</span></li></ul>
-<a href="https://www.pixelatenest.com/pages/contact.html" class="hero-cta-button">Get a Custom Quote <span class="cta-arrow">→</span></a></section>
+          <script>
+            document.addEventListener("DOMContentLoaded", function () {
+              var c = document.querySelectorAll("#webTypesGrid .ind-card");
+              if (!("IntersectionObserver" in window))
+                return c.forEach(function (x) {
+                  x.classList.add("is-visible");
+                });
+              var io = new IntersectionObserver(
+                function (es) {
+                  es.forEach(function (e) {
+                    if (e.isIntersecting) {
+                      e.target.classList.add("is-visible");
+                      io.unobserve(e.target);
+                    }
+                  });
+                },
+                { threshold: 0.15 },
+              );
+              c.forEach(function (x) {
+                io.observe(x);
+              });
+            });
+          </script>
+        </section>
+        <section
+          class="testimonials-section"
+          data-review-filter="Web Development"
+          style="
+            position: relative;
+            width: 100%;
+            background: white;
+            padding: 80px 0px 80px 0px;
+          "
+        >
+          <div class="testimonials-wrap">
+            <div class="heading-wrap testimonials-heading">
+              <h2
+                class="h2 text-linear"
+                style="font-size: clamp(2rem, 4vw, 5rem)"
+              >
+                Testimonials
+              </h2>
+              <p
+                class="p-text-02 text-white-70"
+                style="
+                  display: block;
+                  font-size: clamp(1rem, 1vw, 1.25rem);
+                  margin-top: 20px;
+                  color: var(--tertiary-900);
+                  max-width: 100%;
+                "
+              >
+                What our clients say about working with us
+              </p>
+            </div>
 
+            <div class="testimonials-carousel-wrap">
+              <button
+                type="button"
+                class="carousel-btn prev-btn"
+                aria-label="Previous testimonial"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M15 18L9 12L15 6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <div class="testimonials-carousel">
+                <div class="testimonials-track" id="testimonialsTrack">
+                  <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
+                  <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
+                  <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                class="carousel-btn next-btn"
+                aria-label="Next testimonial"
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M9 18L15 12L9 6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="carousel-indicators" id="carouselIndicators"></div>
+          </div>
+        </section>
+        <section class="wd-steps">
+          <h2>How We Build Your Website</h2>
+          <ol>
+            <li>
+              <b>01</b><strong>Discovery</strong>We learn your business,
+              customers and goals.
+            </li>
+            <li>
+              <b>02</b><strong>Design</strong>Wireframes and visuals that match
+              your brand.
+            </li>
+            <li>
+              <b>03</b><strong>Development</strong>Fast, secure, mobile-first
+              code.
+            </li>
+            <li>
+              <b>04</b><strong>Launch</strong>Testing, go-live and ongoing
+              support.
+            </li>
+          </ol>
+        </section>
+
+        <section class="portfolio-works pn-webdev-portfolio">
+          <div class="container">
+            <div class="heading-wrap">
+              <h2
+                style="
+                  margin-bottom: 30px;
+                  font-size: clamp(2rem, 4vw, 5rem);
+                  color: var(--primary-900);
+                  line-height: 1.2;
+                "
+              >
+                Our Recent Work
+              </h2>
+            </div>
+            <div
+              id="portfolio-grid"
+              class="portfolio-grid"
+              data-service="web-development"
+              data-details-url="../../../../pages/portfolio-details.html"
+              data-placeholder-url="../../../../assets/placeholder.png"
+            ></div>
+          </div>
+        </section>
+
+        <section class="wd-info" aria-labelledby="wd-info-title">
+          <style>
+            .wd-info {
+              padding: 64px 20px;
+              background: #fff;
+            }
+            .wd-info__wrap {
+              max-width: 1100px;
+              margin: 0 auto;
+            }
+            .wd-info h2 {
+              color: var(--primary-900, #044bab);
+              font-size: clamp(2rem, 4vw, 3.4rem);
+              font-weight: 400;
+              margin: 0 0 18px;
+              line-height: 1.25;
+            }
+            .wd-info p {
+              color: var(--tertiary-800, #515152);
+              font-size: 1.02rem;
+              line-height: 1.75;
+              margin: 0 0 14px;
+            }
+            .wd-info__block {
+              padding: 36px 0;
+              border-bottom: 1px solid var(--tertiary-400, #f2f2f2);
+            }
+            .wd-info__block:last-child {
+              border-bottom: 0;
+            }
+            .wd-info__list {
+              list-style: none;
+              margin: 16px 0 0;
+              padding: 0;
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+              gap: 14px;
+            }
+            .wd-info__list li {
+              background: var(--primary-400, #d4e1f0);
+              border-radius: 12px;
+              padding: 16px 18px;
+              color: var(--tertiary-800, #515152);
+              font-size: 0.98rem;
+              line-height: 1.6;
+            }
+            .wd-info__list strong {
+              display: block;
+              color: var(--primary-900, #044bab);
+              margin-bottom: 4px;
+            }
+            .wd-info__ic {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              width: 44px;
+              height: 44px;
+              border-radius: 12px;
+              background: var(--primary-900, #044bab);
+              color: #fff;
+              font-size: 1.1rem;
+              margin-bottom: 12px;
+            }
+            .wd-info__stats {
+              list-style: none;
+              margin: 20px 0;
+              padding: 0;
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+              gap: 14px;
+            }
+            .wd-info__stats li {
+              border: 1px solid var(--primary-400, #d4e1f0);
+              border-radius: 12px;
+              padding: 18px;
+              color: var(--tertiary-800, #515152);
+              line-height: 1.6;
+              font-size: 0.98rem;
+            }
+            .wd-info__stats span {
+              display: block;
+              color: var(--secondary-900, #fa731b);
+              font-size: 2.4rem;
+              font-weight: 700;
+              line-height: 1.1;
+              margin-bottom: 6px;
+            }
+            .wd-info__cta {
+              display: inline-block;
+              margin-top: 10px;
+              background: var(--secondary-900, #fa731b);
+              color: #fff;
+              padding: 12px 24px;
+              border-radius: 999px;
+              text-decoration: none;
+              font-weight: 600;
+            }
+            .wd-info__split {
+              display: grid;
+              grid-template-columns: minmax(240px, 380px) 1fr;
+              gap: 48px;
+              align-items: center;
+            }
+            .wd-info__split--rev {
+              grid-template-columns: 1fr minmax(240px, 380px);
+            }
+            .wd-info__split--rev .wd-info__fig {
+              order: 2;
+            }
+            .wd-info__fig {
+              margin: 0;
+              padding: 24px 20px 0;
+              height: 480px;
+              box-sizing: border-box;
+              border-radius: 24px;
+              background: linear-gradient(
+                160deg,
+                var(--primary-400, #d4e1f0),
+                #fff 85%
+              );
+              display: flex;
+              justify-content: center;
+              align-items: flex-end;
+            }
+            .wd-info__fig img {
+              height: 100%;
+              width: auto;
+              max-width: 100%;
+              object-fit: contain;
+              display: block;
+            }
+            .wd-info__split .wd-info__list {
+              grid-template-columns: repeat(2, 1fr);
+            }
+            .wd-info__split .wd-info__list li {
+              display: flex;
+              flex-direction: column;
+            }
+            @media (max-width: 900px) {
+              .wd-info__split,
+              .wd-info__split--rev {
+                grid-template-columns: 1fr;
+                gap: 24px;
+              }
+              .wd-info__split--rev .wd-info__fig {
+                order: 0;
+              }
+              .wd-info__fig {
+                height: 380px;
+              }
+            }
+            @media (max-width: 600px) {
+              .wd-info {
+                padding: 40px 16px;
+              }
+              .wd-info__block {
+                padding: 26px 0;
+              }
+              .wd-info__split .wd-info__list {
+                grid-template-columns: 1fr;
+              }
+            }
+          </style>
+          <div class="wd-info__wrap">
+            <div class="wd-info__block wd-info__split wd-info__split--rev">
+              <figure class="wd-info__fig">
+                <img
+                  src="https://www.pixelatenest.com/assets/images/services/webdev/why-pixelatenest.webp"
+                  alt="Pixelate Nest team member ready to help with your website design"
+                  width="485"
+                  height="855"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="wd-info__body">
+                <h2>
+                  Why Choose Pixelate Nest as the Best Website Design Company in
+                  Vadodara?
+                </h2>
+                <p>
+                  Our web design team in Vadodara builds websites that fit your
+                  business and your market. We do not just make a good-looking
+                  page. We plan your website around what your customers search
+                  for and what you want them to do: call, fill the form or buy.
+                </p>
+                <p>
+                  As a website design and web development company in Vadodara,
+                  Gujarat, we handle the whole journey: planning, custom website
+                  development, responsive web design, content, SEO setup and
+                  launch. Whether you need a simple business website, an
+                  e-commerce store, a WordPress site or a complete website
+                  redesign, one team takes care of it from start to finish.
+                </p>
+                <ul class="wd-info__list">
+                  <li>
+                    <i
+                      class="fa-solid fa-pen-ruler wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>Custom design</strong>No copy-paste templates.
+                    Every site is designed around your brand and your audience.
+                  </li>
+                  <li>
+                    <i
+                      class="fa-solid fa-mobile-screen wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>Mobile-first and fast</strong>Most visitors come
+                    from phones, so we build for small screens and quick loading
+                    first.
+                  </li>
+                  <li>
+                    <i
+                      class="fa-solid fa-chart-line wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>SEO built in</strong>Clean structure, proper titles
+                    and speed fixes are part of the build, not an add-on.
+                  </li>
+                  <li>
+                    <i
+                      class="fa-solid fa-tags wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>Clear pricing, clear timeline</strong>You know the
+                    scope, cost and delivery date before we begin.
+                  </li>
+                  <li>
+                    <i
+                      class="fa-solid fa-headset wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>Support after launch</strong>Hosting, updates and
+                    fixes are handled by the same team that built your site.
+                  </li>
+                  <li>
+                    <i
+                      class="fa-solid fa-location-dot wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>Local understanding</strong>We work with businesses
+                    in Vadodara and across Gujarat and understand how local
+                    customers search and decide.
+                  </li>
+                </ul>
+                <p>
+                  Every website we deliver is mobile-friendly, fast and
+                  search-engine-friendly, so people in Vadodara can find you on
+                  Google and contact you easily. After launch we also look after
+                  website maintenance, hosting and security, so your site stays
+                  updated and keeps bringing you enquiries.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="wd-price" id="pricing">
+          <h2>Website Development Pricing</h2>
+          <ul>
+            <li>Basic Website<span class="amt">from ₹15,000</span></li>
+            <li>E-commerce Store<span class="amt">from ₹35,000</span></li>
+            <li>Custom Web App<span class="amt">from ₹50,000</span></li>
+          </ul>
+          <a
+            href="https://www.pixelatenest.com/pages/contact.html"
+            class="hero-cta-button"
+            >Get a Custom Quote <span class="cta-arrow">→</span></a
+          >
+        </section>
       </div>
       <section
         class="services-section"
@@ -1768,7 +1930,6 @@
         </div>
       </section>
 
-
       <section class="pn-tech" aria-labelledby="pn-tech-title">
         <h2
           id="pn-tech-title"
@@ -2048,714 +2209,729 @@
           </div>
         </div>
       </section>
-<details class="wd-more"><summary>Read more about website development in Vadodara</summary>
+      <details class="wd-more">
+        <summary>Read more about website development in Vadodara</summary>
 
-      <section class="crm-section crm-muted-bg">
-        <div class="container" style="text-align: center">
-          <span class="crm-pill"
-            ><i class="fa-solid fa-bullseye"></i> Web Development Company in
-            Vadodara</span
-          >
-          <h2 class="crm-heading">
-            Websites Built to Perform, Not Just Look Good
-          </h2>
-          <p class="crm-section-lead" style="margin: 0 auto">
-            Pixelate Nest designs and develops responsive, SEO-optimized
-            websites for businesses in Vadodara. From landing pages to complex
-            web applications, every build is fast, secure, and easy to manage.
-          </p>
-        </div>
-      </section>
-
-      <section class="crm-section">
-        <div class="container">
-          <div style="text-align: center; margin-bottom: 34px">
-            <h2 class="crm-heading">Core Web Development Capabilities</h2>
-            <p class="crm-subheading">
-              A complete web development offering for businesses of every size
-              in Vadodara.
+        <section class="crm-section crm-muted-bg">
+          <div class="container" style="text-align: center">
+            <span class="crm-pill"
+              ><i class="fa-solid fa-bullseye"></i> Web Development Company in
+              Vadodara</span
+            >
+            <h2 class="crm-heading">
+              Websites Built to Perform, Not Just Look Good
+            </h2>
+            <p class="crm-section-lead" style="margin: 0 auto">
+              Pixelate Nest designs and develops responsive, SEO-optimized
+              websites for businesses in Vadodara. From landing pages to complex
+              web applications, every build is fast, secure, and easy to manage.
             </p>
           </div>
-          <div class="ind-grid ind-cols-3">
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">01</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-palette"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">Custom Website Design</h3>
-              <p class="ind-desc">
-                Pixel-perfect, brand-aligned designs crafted for your business
-                goals, not generic templates.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">02</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-mobile-screen-button"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">Responsive Development</h3>
-              <p class="ind-desc">
-                Every site is built mobile-first and tested across devices for a
-                flawless experience.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">03</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-cart-shopping"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">E-commerce Development</h3>
-              <p class="ind-desc">
-                Secure, scalable online stores with payment gateway integration
-                and inventory management.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">04</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-magnifying-glass-chart"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">SEO-Ready Architecture</h3>
-              <p class="ind-desc">
-                Clean code, fast load times, and structured data built in from
-                day one for better rankings.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">05</span>
-                <span class="ind-arrow"><i class="fa-solid fa-clock"></i></span>
-              </div>
-              <h3 class="ind-title">CMS & Admin Panels</h3>
-              <p class="ind-desc">
-                Easy-to-use content management so your team can update pages
-                without touching code.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">06</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-screwdriver-wrench"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">Ongoing Maintenance</h3>
-              <p class="ind-desc">
-                Regular updates, backups, and performance monitoring to keep
-                your site running smoothly.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="crm-section">
-        <div class="container">
-          <div style="text-align: center; margin-bottom: 30px">
-            <h2 class="crm-heading">Business Benefits of Web Development</h2>
-            <p class="crm-subheading">
-              The measurable outcomes business owners care about most.
-            </p>
-          </div>
-          <div class="ind-grid ind-cols-4">
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">01</span>
-                <span class="ind-arrow"><i class="fa-solid fa-clock"></i></span>
-              </div>
-              <h3 class="ind-title">Faster Load Times</h3>
-              <p class="ind-desc">
-                Optimized assets and clean code mean visitors don't bounce
-                before your site loads.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">02</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-magnifying-glass-chart"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">Higher Search Rankings</h3>
-              <p class="ind-desc">
-                SEO-friendly structure helps your business get found on Google
+        <section class="crm-section">
+          <div class="container">
+            <div style="text-align: center; margin-bottom: 34px">
+              <h2 class="crm-heading">Core Web Development Capabilities</h2>
+              <p class="crm-subheading">
+                A complete web development offering for businesses of every size
                 in Vadodara.
               </p>
             </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">03</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-bullseye"></i
-                ></span>
+            <div class="ind-grid ind-cols-3">
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">01</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-palette"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Custom Website Design</h3>
+                <p class="ind-desc">
+                  Pixel-perfect, brand-aligned designs crafted for your business
+                  goals, not generic templates.
+                </p>
               </div>
-              <h3 class="ind-title">More Conversions</h3>
-              <p class="ind-desc">
-                Clear CTAs and intuitive layouts turn visitors into leads and
-                customers.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">04</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-pen-to-square"></i
-                ></span>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">02</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-mobile-screen-button"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Responsive Development</h3>
+                <p class="ind-desc">
+                  Every site is built mobile-first and tested across devices for
+                  a flawless experience.
+                </p>
               </div>
-              <h3 class="ind-title">Easier Content Updates</h3>
-              <p class="ind-desc">
-                Manage pages, blogs, and products yourself without depending on
-                a developer.
-              </p>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">03</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-cart-shopping"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">E-commerce Development</h3>
+                <p class="ind-desc">
+                  Secure, scalable online stores with payment gateway
+                  integration and inventory management.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">04</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-magnifying-glass-chart"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">SEO-Ready Architecture</h3>
+                <p class="ind-desc">
+                  Clean code, fast load times, and structured data built in from
+                  day one for better rankings.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">05</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-clock"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">CMS & Admin Panels</h3>
+                <p class="ind-desc">
+                  Easy-to-use content management so your team can update pages
+                  without touching code.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">06</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-screwdriver-wrench"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Ongoing Maintenance</h3>
+                <p class="ind-desc">
+                  Regular updates, backups, and performance monitoring to keep
+                  your site running smoothly.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
-      </section><div class="wd-info"><div class="wd-info__wrap"><div class="wd-info__block wd-info__split">
-            <figure class="wd-info__fig">
-              <img
-                src="https://www.pixelatenest.com/assets/images/services/webdev/why-website.webp"
-                alt="Pixelate Nest web designer planning a business website"
-                width="617"
-                height="854"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <div class="wd-info__body">
-              <h2 id="wd-info-title">
-                How a Professional Website Will Help Your Business in Vadodara
-              </h2>
-              <p>
-                More customers in Vadodara now search online before they call or
-                visit a shop. Having a website for your business or organization
-                is an essential element of your brand strategy. The website is a
-                gateway that gives huge opportunities for small businesses and
-                startups. It displays what you are trying to sell or offer to
-                customers. It also works as a platform for communicating with
-                business owners and customers. Here are some reasons why a
-                website is important for small businesses and startups.
+        </section>
+
+        <section class="crm-section">
+          <div class="container">
+            <div style="text-align: center; margin-bottom: 30px">
+              <h2 class="crm-heading">Business Benefits of Web Development</h2>
+              <p class="crm-subheading">
+                The measurable outcomes business owners care about most.
               </p>
+            </div>
+            <div class="ind-grid ind-cols-4">
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">01</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-clock"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Faster Load Times</h3>
+                <p class="ind-desc">
+                  Optimized assets and clean code mean visitors don't bounce
+                  before your site loads.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">02</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-magnifying-glass-chart"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Higher Search Rankings</h3>
+                <p class="ind-desc">
+                  SEO-friendly structure helps your business get found on Google
+                  in Vadodara.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">03</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-bullseye"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">More Conversions</h3>
+                <p class="ind-desc">
+                  Clear CTAs and intuitive layouts turn visitors into leads and
+                  customers.
+                </p>
+              </div>
+              <div class="ind-card">
+                <div class="ind-card-top">
+                  <span class="ind-num">04</span>
+                  <span class="ind-arrow"
+                    ><i class="fa-solid fa-pen-to-square"></i
+                  ></span>
+                </div>
+                <h3 class="ind-title">Easier Content Updates</h3>
+                <p class="ind-desc">
+                  Manage pages, blogs, and products yourself without depending
+                  on a developer.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="wd-info">
+          <div class="wd-info__wrap">
+            <div class="wd-info__block wd-info__split">
+              <figure class="wd-info__fig">
+                <img
+                  src="https://www.pixelatenest.com/assets/images/services/webdev/why-website.webp"
+                  alt="Pixelate Nest web designer planning a business website"
+                  width="617"
+                  height="854"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div class="wd-info__body">
+                <h2 id="wd-info-title">
+                  How a Professional Website Will Help Your Business in Vadodara
+                </h2>
+                <p>
+                  More customers in Vadodara now search online before they call
+                  or visit a shop. Having a website for your business or
+                  organization is an essential element of your brand strategy.
+                  The website is a gateway that gives huge opportunities for
+                  small businesses and startups. It displays what you are trying
+                  to sell or offer to customers. It also works as a platform for
+                  communicating with business owners and customers. Here are
+                  some reasons why a website is important for small businesses
+                  and startups.
+                </p>
+                <ul class="wd-info__list">
+                  <li>
+                    <i
+                      class="fa-solid fa-award wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>Build your business reputation</strong>A
+                    professional website makes your business look credible and
+                    trustworthy to new customers.
+                  </li>
+                  <li>
+                    <i
+                      class="fa-solid fa-users wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>Connecting with wide audience</strong>Reach
+                    customers in your city and beyond, any time of day, without
+                    extra shop or office cost.
+                  </li>
+                  <li>
+                    <i
+                      class="fa-solid fa-arrow-trend-up wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>Very helpful in your business growth</strong>More
+                    visibility and enquiries online means more sales and room to
+                    scale your business.
+                  </li>
+                  <li>
+                    <i
+                      class="fa-solid fa-lightbulb wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>Educate your customer about your business</strong
+                    >Explain who you are, how you work and why customers should
+                    choose you, in your own words.
+                  </li>
+                  <li>
+                    <i
+                      class="fa-solid fa-store wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong
+                      >Showcase your products &amp; services at one
+                      place</strong
+                    >Show all your products, services, prices and photos
+                    together so customers decide faster.
+                  </li>
+                  <li>
+                    <i
+                      class="fa-solid fa-phone-volume wd-info__ic"
+                      aria-hidden="true"
+                    ></i
+                    ><strong>Get more leads and enquiries</strong>Contact forms,
+                    call and WhatsApp buttons turn visitors into real customer
+                    enquiries, 24x7.
+                  </li>
+                </ul>
+                <p>
+                  For a small business or startup, a professional business
+                  website is the base of your online presence in Vadodara. It
+                  supports your Google search visibility, social media, ads and
+                  WhatsApp enquiries in one place, and gives every lead a clear
+                  way to contact you.
+                </p>
+              </div>
+            </div>
+            <div class="wd-info__block">
+              <h2>
+                Why Is a Website Designer Needed for Your Vadodara Business?
+              </h2>
               <ul class="wd-info__list">
                 <li>
                   <i
-                    class="fa-solid fa-award wd-info__ic"
+                    class="fa-solid fa-pen-ruler wd-info__ic"
                     aria-hidden="true"
                   ></i
-                  ><strong>Build your business reputation</strong>A professional
-                  website makes your business look credible and trustworthy to
-                  new customers.
+                  ><strong>Polished, professional look</strong>Website designers
+                  ensure that your website looks polished and professional,
+                  reflecting positively on your brand or business.
                 </li>
                 <li>
                   <i
-                    class="fa-solid fa-users wd-info__ic"
+                    class="fa-solid fa-gauge-high wd-info__ic"
                     aria-hidden="true"
                   ></i
-                  ><strong>Connecting with wide audience</strong>Reach customers
-                  in your city and beyond, any time of day, without extra shop
-                  or office cost.
+                  ><strong>Smooth and fast</strong>Website designers ensure
+                  smooth website functioning and fast loading through their
+                  coding expertise.
                 </li>
                 <li>
                   <i
-                    class="fa-solid fa-arrow-trend-up wd-info__ic"
+                    class="fa-solid fa-headset wd-info__ic"
                     aria-hidden="true"
                   ></i
-                  ><strong>Very helpful in your business growth</strong>More
-                  visibility and enquiries online means more sales and room to
-                  scale your business.
+                  ><strong>Ongoing support</strong>Website designers can provide
+                  ongoing support for maintaining and updating your website,
+                  keeping it current and secure.
                 </li>
                 <li>
                   <i
-                    class="fa-solid fa-lightbulb wd-info__ic"
+                    class="fa-solid fa-mobile-screen wd-info__ic"
                     aria-hidden="true"
                   ></i
-                  ><strong>Educate your customer about your business</strong
-                  >Explain who you are, how you work and why customers should
-                  choose you, in your own words.
+                  ><strong>Responsive on every device</strong>Website designers
+                  optimize websites to be responsive across various devices,
+                  such as smartphones, tablets and desktops.
                 </li>
                 <li>
                   <i
-                    class="fa-solid fa-store wd-info__ic"
+                    class="fa-solid fa-magnifying-glass-chart wd-info__ic"
                     aria-hidden="true"
                   ></i
-                  ><strong
-                    >Showcase your products &amp; services at one place</strong
-                  >Show all your products, services, prices and photos together
-                  so customers decide faster.
-                </li>
-                <li>
-                  <i
-                    class="fa-solid fa-phone-volume wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>Get more leads and enquiries</strong>Contact forms,
-                  call and WhatsApp buttons turn visitors into real customer
-                  enquiries, 24x7.
-                </li>
-              </ul>
-              <p>
-                For a small business or startup, a professional business website
-                is the base of your online presence in Vadodara. It supports
-                your Google search visibility, social media, ads and WhatsApp
-                enquiries in one place, and gives every lead a clear way to
-                contact you.
-              </p>
-            </div>
-          </div><div class="wd-info__block">
-            <h2>
-              Why Is a Website Designer Needed for Your Vadodara Business?
-            </h2>
-            <ul class="wd-info__list">
-              <li>
-                <i
-                  class="fa-solid fa-pen-ruler wd-info__ic"
-                  aria-hidden="true"
-                ></i
-                ><strong>Polished, professional look</strong>Website designers
-                ensure that your website looks polished and professional,
-                reflecting positively on your brand or business.
-              </li>
-              <li>
-                <i
-                  class="fa-solid fa-gauge-high wd-info__ic"
-                  aria-hidden="true"
-                ></i
-                ><strong>Smooth and fast</strong>Website designers ensure smooth
-                website functioning and fast loading through their coding
-                expertise.
-              </li>
-              <li>
-                <i
-                  class="fa-solid fa-headset wd-info__ic"
-                  aria-hidden="true"
-                ></i
-                ><strong>Ongoing support</strong>Website designers can provide
-                ongoing support for maintaining and updating your website,
-                keeping it current and secure.
-              </li>
-              <li>
-                <i
-                  class="fa-solid fa-mobile-screen wd-info__ic"
-                  aria-hidden="true"
-                ></i
-                ><strong>Responsive on every device</strong>Website designers
-                optimize websites to be responsive across various devices, such
-                as smartphones, tablets and desktops.
-              </li>
-              <li>
-                <i
-                  class="fa-solid fa-magnifying-glass-chart wd-info__ic"
-                  aria-hidden="true"
-                ></i
-                ><strong>Better search visibility</strong>Website designers
-                enhance search engine visibility with strategic design elements,
-                boosting online discoverability.
-              </li>
-            </ul>
-          </div><div class="wd-info__block">
-            <h2>Top Six Website Features for Businesses in Vadodara</h2>
-            <p>
-              People in Vadodara and everywhere else are becoming more selective
-              about the time they spend online. When people browse a website,
-              they want easy navigation, attractive design, and relevant
-              content. From the survey it shows that:
-            </p>
-            <ul class="wd-info__stats">
-              <li>
-                <span>94%</span>Almost everyone believes easy navigation is the
-                most useful website feature.
-              </li>
-              <li>
-                <span>83%</span>People believe that a website with beautiful and
-                trendy appearance is useful.
-              </li>
-              <li>
-                <span>50%</span>Half of people will permanently leave a website
-                if the content is irrelevant.
-              </li>
-            </ul>
-            <p>
-              <strong>Easy navigation</strong> is the most useful website
-              feature. A site which is easy to navigate allows users to find the
-              content they&rsquo;re looking for much faster.
-            </p>
-            <p>
-              <strong>Trendy web design</strong> elements can attract your
-              target audience to your site. Beautiful and appealing designs
-              enhance website content and establish a good reputation for your
-              brand.
-            </p>
-            <p>
-              <strong>Relevant content:</strong> users often leave web pages in
-              10&ndash;20 seconds, but pages with a clear value proposition can
-              hold people&rsquo;s attention for much longer. Content provides
-              information that can be used to educate search engines about your
-              website.
-            </p>
-            <ul class="wd-info__stats">
-              <li>
-                <span>91%</span>Nearly everyone believes both product
-                descriptions and images are useful when browsing a website.
-              </li>
-              <li>
-                <span>67%</span>More than two-thirds of people think that links
-                to social media accounts are extremely useful.
-              </li>
-              <li>
-                <span>50%</span>Half of people believe company blogs are
-                extremely useful.
-              </li>
-            </ul>
-            <p>
-              <strong>Product descriptions and images</strong> are essential for
-              a successful online business because they help you become more
-              visible online. A product description is used to show a
-              product&rsquo;s value to a potential customer on your website. If
-              done well, it will provide features and benefits of the product
-              which will influence a potential customer to purchase.
-            </p>
-            <p>
-              <strong>Social media links</strong> on your website help you grow
-              your followers. Through social media you can connect with existing
-              and potential customers, offer customer service, perform market
-              research and demonstrate your brand personality by having a more
-              authentic connection to your customers.
-            </p>
-            <p>
-              <strong>A company blog:</strong> the main purpose of your social
-              media platforms is to drive traffic back to your website. Your
-              blog, on the other hand, sits directly on your website. So if you
-              do a great job of keeping it updated, people will access it
-              directly. Not only does this increase the chance that people will
-              buy something from your site but it also increases the amount of
-              time people are staying on your website.
-            </p>
-            <a
-              class="wd-info__cta"
-              href="https://www.pixelatenest.com/pages/contact.html"
-              >Get a Free Website Consultation</a
-            >
-          </div></div></div>
-
-      <!-- value-guide:start -->
-      <style>
-        .vg {
-          padding: 64px 20px;
-          background: #fff;
-        }
-        .vg * {
-          box-sizing: border-box;
-        }
-        .vg-in {
-          max-width: 1100px;
-          margin: 0 auto;
-        }
-        .vg h2 {
-          font-size: clamp(1.6rem, 3vw, 2.4rem);
-          line-height: 1.2;
-          color: var(--primary-900, #054bab);
-          margin: 0 0 16px;
-        }
-        .vg h3 {
-          font-size: 1.15rem;
-          color: var(--primary-900, #054bab);
-          margin: 0 0 12px;
-        }
-        .vg p,
-        .vg li {
-          font-size: 1rem;
-          line-height: 1.7;
-          color: #333;
-        }
-        .vg .lead {
-          font-size: 1.1rem;
-          max-width: 880px;
-          margin: 0 0 32px;
-        }
-        .vg-grid {
-          display: grid;
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 20px;
-        }
-        .vg-card {
-          background: #f7f9fd;
-          border: 1px solid rgba(5, 75, 171, 0.14);
-          border-radius: 14px;
-          padding: 24px;
-        }
-        .vg-card ul {
-          margin: 0;
-          padding-left: 20px;
-        }
-        .vg-card li {
-          margin-bottom: 8px;
-        }
-        .vg-faq details {
-          border: 1px solid rgba(5, 75, 171, 0.14);
-          border-radius: 12px;
-          padding: 14px 18px;
-          margin-bottom: 10px;
-          background: #fff;
-        }
-        .vg-faq summary {
-          cursor: pointer;
-          font-weight: 600;
-          color: var(--primary-900, #054bab);
-        }
-        .vg-faq details p {
-          margin: 10px 0 0;
-        }
-        .vg-links {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-          margin-top: 8px;
-        }
-        .vg-links a {
-          display: inline-block;
-          padding: 8px 14px;
-          border: 1px solid rgba(5, 75, 171, 0.25);
-          border-radius: 999px;
-          font-size: 0.92rem;
-          color: var(--primary-900, #054bab);
-          text-decoration: none;
-        }
-        .vg-links a:hover {
-          background: rgba(5, 75, 171, 0.08);
-        }
-        .vg-sub {
-          margin-top: 32px;
-        }
-        @media (max-width: 720px) {
-          .vg {
-            padding: 44px 16px;
-          }
-          .vg-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-      </style>
-      <section class="vg" id="buyers-guide" aria-labelledby="vg-h2">
-        <div class="vg-in">
-          <h2 id="vg-h2">
-            Website Development in Vadodara: A Practical Guide for Business
-            Owners
-          </h2>
-          <p class="lead">
-            A business website in Vadodara has to do three things: appear when
-            local customers search on Google, load fast on a mobile connection,
-            and make it effortless to call, message or buy. This guide explains
-            what to look for, what drives the cost, and how to avoid the
-            mistakes that make a site look good but bring no enquiries.
-          </p>
-          <div class="vg-grid">
-            <div class="vg-card">
-              <h3>Who needs this in Vadodara?</h3>
-              <ul>
-                <li>
-                  Shops and showrooms in Vadodara that want customers to find
-                  them on Google
-                </li>
-                <li>
-                  Schools, coaching institutes and clinics that need admission
-                  or appointment enquiries
-                </li>
-                <li>
-                  Manufacturers, traders and distributors who want to show
-                  catalogues and win B2B leads
-                </li>
-                <li>
-                  Service businesses and startups that need a credible first
-                  impression
-                </li>
-                <li>Offline sellers who want to start selling online</li>
-              </ul>
-            </div>
-            <div class="vg-card">
-              <h3>What affects the cost?</h3>
-              <p>
-                At Pixelate Nest a basic business website starts from ₹15,000,
-                an e-commerce store from ₹35,000 and a custom web application or
-                portal from ₹50,000. Your quote depends on:
-              </p>
-              <ul>
-                <li>
-                  Number of pages and how much content needs writing or
-                  photography
-                </li>
-                <li>
-                  Features such as online payments, booking, login areas or
-                  multiple languages
-                </li>
-                <li>
-                  Integrations with WhatsApp, a CRM, payment gateways or
-                  accounting software
-                </li>
-                <li>Template-based versus fully custom design</li>
-                <li>
-                  Ongoing needs: hosting, maintenance, SEO and content updates
+                  ><strong>Better search visibility</strong>Website designers
+                  enhance search engine visibility with strategic design
+                  elements, boosting online discoverability.
                 </li>
               </ul>
             </div>
-            <div class="vg-card">
-              <h3>How to choose the right provider</h3>
-              <ul>
+            <div class="wd-info__block">
+              <h2>Top Six Website Features for Businesses in Vadodara</h2>
+              <p>
+                People in Vadodara and everywhere else are becoming more
+                selective about the time they spend online. When people browse a
+                website, they want easy navigation, attractive design, and
+                relevant content. From the survey it shows that:
+              </p>
+              <ul class="wd-info__stats">
                 <li>
-                  Ask to see live websites they built, and open them on your
-                  phone
+                  <span>94%</span>Almost everyone believes easy navigation is
+                  the most useful website feature.
                 </li>
                 <li>
-                  Check that pages load in a few seconds on a normal 4G
-                  connection
+                  <span>83%</span>People believe that a website with beautiful
+                  and trendy appearance is useful.
                 </li>
                 <li>
-                  Make sure basic SEO (titles, headings, speed, schema) is
-                  included, not an add-on
-                </li>
-                <li>
-                  Confirm you own the domain, hosting login and source files
-                </li>
-                <li>
-                  Get the timeline, support period and what 'maintenance' covers
-                  in writing
+                  <span>50%</span>Half of people will permanently leave a
+                  website if the content is irrelevant.
                 </li>
               </ul>
-            </div>
-            <div class="vg-card">
-              <h3>Common mistakes to avoid</h3>
-              <ul>
+              <p>
+                <strong>Easy navigation</strong> is the most useful website
+                feature. A site which is easy to navigate allows users to find
+                the content they&rsquo;re looking for much faster.
+              </p>
+              <p>
+                <strong>Trendy web design</strong> elements can attract your
+                target audience to your site. Beautiful and appealing designs
+                enhance website content and establish a good reputation for your
+                brand.
+              </p>
+              <p>
+                <strong>Relevant content:</strong> users often leave web pages
+                in 10&ndash;20 seconds, but pages with a clear value proposition
+                can hold people&rsquo;s attention for much longer. Content
+                provides information that can be used to educate search engines
+                about your website.
+              </p>
+              <ul class="wd-info__stats">
                 <li>
-                  Choosing a cheap template with no SEO, so the site never
-                  appears on Google
+                  <span>91%</span>Nearly everyone believes both product
+                  descriptions and images are useful when browsing a website.
                 </li>
                 <li>
-                  Hiding the phone number and WhatsApp button below the fold
+                  <span>67%</span>More than two-thirds of people think that
+                  links to social media accounts are extremely useful.
                 </li>
                 <li>
-                  Launching without analytics, so you cannot tell which pages
-                  bring enquiries
+                  <span>50%</span>Half of people believe company blogs are
+                  extremely useful.
                 </li>
               </ul>
-            </div>
-          </div>
-          <p class="vg-sub">
-            Pixelate Nest is based in Muzaffarpur, Bihar, and works with
-            businesses in Vadodara, Gujarat online — calls, WhatsApp and
-            screen-sharing — so you don't need to travel to get a clear plan and
-            quote.
-          </p>
-          <div class="vg-faq vg-sub">
-            <h3>Questions Vadodara customers ask</h3>
-            <details>
-              <summary>
-                How long does it take to build a business website in Vadodara?
-              </summary>
               <p>
-                A simple website usually takes a few weeks; larger stores and
-                portals take longer. The main factors are how quickly content
-                and approvals arrive and how many features you need. We confirm
-                a timeline after the discovery call.
+                <strong>Product descriptions and images</strong> are essential
+                for a successful online business because they help you become
+                more visible online. A product description is used to show a
+                product&rsquo;s value to a potential customer on your website.
+                If done well, it will provide features and benefits of the
+                product which will influence a potential customer to purchase.
               </p>
-            </details>
-            <details>
-              <summary>
-                Will a new website help me get customers from Vadodara on
-                Google?
-              </summary>
               <p>
-                It gives you the foundation: fast pages, clear service and
-                location content, schema and a Google Business Profile link.
-                Rankings also depend on competition and ongoing work, so we
-                track enquiries instead of promising a position.
+                <strong>Social media links</strong> on your website help you
+                grow your followers. Through social media you can connect with
+                existing and potential customers, offer customer service,
+                perform market research and demonstrate your brand personality
+                by having a more authentic connection to your customers.
               </p>
-            </details>
-            <details>
-              <summary>Can I update the website myself later?</summary>
               <p>
-                Yes. We can set up an admin panel or CMS so you can change text,
-                images and prices without a developer.
+                <strong>A company blog:</strong> the main purpose of your social
+                media platforms is to drive traffic back to your website. Your
+                blog, on the other hand, sits directly on your website. So if
+                you do a great job of keeping it updated, people will access it
+                directly. Not only does this increase the chance that people
+                will buy something from your site but it also increases the
+                amount of time people are staying on your website.
               </p>
-            </details>
-          </div>
-          <div class="vg-sub">
-            <h3>Related services and nearby cities</h3>
-            <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/gujarat/vadodara.html"
-                >Website Development Agency in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/app-development-in-vadodara.html"
-                >Mobile App Development in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/software-development-in-vadodara.html"
-                >Software Development in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/digital-marketing-in-vadodara.html"
-                >Digital Marketing &amp; SEO in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/video-editing-in-vadodara.html"
-                >Video Production in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/ui-ux-design-in-vadodara.html"
-                >UI/UX Design &amp; Branding in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/website-hosting-maintenance-in-vadodara.html"
-                >Hosting &amp; Maintenance in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/school-management-software-in-vadodara.html"
-                >School Management Software in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/attendance-management-software-in-vadodara.html"
-                >Attendance &amp; HR Software in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/hotel-management-software-in-vadodara.html"
-                >Hotel Management Software in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/fmcg-retail-software-in-vadodara.html"
-                >FMCG Retail Software in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/library-management-software-in-vadodara.html"
-                >Library Management Software in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/academy-management-software-in-vadodara.html"
-                >Academy Management Software in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/gym-management-software-in-vadodara.html"
-                >Gym Management Software in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/clinic-management-software-in-vadodara.html"
-                >Clinic Management Software in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/transport-management-software-in-vadodara.html"
-                >Transport Management Software in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/lead-management-software-in-vadodara.html"
-                >Lead Management Software in Vadodara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/ahmedabad/services/website-development-in-ahmedabad.html"
-                >Website development in Ahmedabad</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/anand/services/website-development-in-anand.html"
-                >Website development in Anand</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/bharuch/services/website-development-in-bharuch.html"
-                >Website development in Bharuch</a
-              ><a
-                href="https://www.pixelatenest.com/locations/gujarat/bhavnagar/services/website-development-in-bhavnagar.html"
-                >Website development in Bhavnagar</a
+                class="wd-info__cta"
+                href="https://www.pixelatenest.com/pages/contact.html"
+                >Get a Free Website Consultation</a
               >
             </div>
           </div>
         </div>
-      </section></details>
 
+        <!-- value-guide:start -->
+        <style>
+          .vg {
+            padding: 64px 20px;
+            background: #fff;
+          }
+          .vg * {
+            box-sizing: border-box;
+          }
+          .vg-in {
+            max-width: 1100px;
+            margin: 0 auto;
+          }
+          .vg h2 {
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            line-height: 1.2;
+            color: var(--primary-900, #054bab);
+            margin: 0 0 16px;
+          }
+          .vg h3 {
+            font-size: 1.15rem;
+            color: var(--primary-900, #054bab);
+            margin: 0 0 12px;
+          }
+          .vg p,
+          .vg li {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #333;
+          }
+          .vg .lead {
+            font-size: 1.1rem;
+            max-width: 880px;
+            margin: 0 0 32px;
+          }
+          .vg-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+          }
+          .vg-card {
+            background: #f7f9fd;
+            border: 1px solid rgba(5, 75, 171, 0.14);
+            border-radius: 14px;
+            padding: 24px;
+          }
+          .vg-card ul {
+            margin: 0;
+            padding-left: 20px;
+          }
+          .vg-card li {
+            margin-bottom: 8px;
+          }
+          .vg-faq details {
+            border: 1px solid rgba(5, 75, 171, 0.14);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: #fff;
+          }
+          .vg-faq summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-900, #054bab);
+          }
+          .vg-faq details p {
+            margin: 10px 0 0;
+          }
+          .vg-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+          }
+          .vg-links a {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid rgba(5, 75, 171, 0.25);
+            border-radius: 999px;
+            font-size: 0.92rem;
+            color: var(--primary-900, #054bab);
+            text-decoration: none;
+          }
+          .vg-links a:hover {
+            background: rgba(5, 75, 171, 0.08);
+          }
+          .vg-sub {
+            margin-top: 32px;
+          }
+          @media (max-width: 720px) {
+            .vg {
+              padding: 44px 16px;
+            }
+            .vg-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+        </style>
+        <section class="vg" id="buyers-guide" aria-labelledby="vg-h2">
+          <div class="vg-in">
+            <h2 id="vg-h2">
+              Website Development in Vadodara: A Practical Guide for Business
+              Owners
+            </h2>
+            <p class="lead">
+              A business website in Vadodara has to do three things: appear when
+              local customers search on Google, load fast on a mobile
+              connection, and make it effortless to call, message or buy. This
+              guide explains what to look for, what drives the cost, and how to
+              avoid the mistakes that make a site look good but bring no
+              enquiries.
+            </p>
+            <div class="vg-grid">
+              <div class="vg-card">
+                <h3>Who needs this in Vadodara?</h3>
+                <ul>
+                  <li>
+                    Shops and showrooms in Vadodara that want customers to find
+                    them on Google
+                  </li>
+                  <li>
+                    Schools, coaching institutes and clinics that need admission
+                    or appointment enquiries
+                  </li>
+                  <li>
+                    Manufacturers, traders and distributors who want to show
+                    catalogues and win B2B leads
+                  </li>
+                  <li>
+                    Service businesses and startups that need a credible first
+                    impression
+                  </li>
+                  <li>Offline sellers who want to start selling online</li>
+                </ul>
+              </div>
+              <div class="vg-card">
+                <h3>What affects the cost?</h3>
+                <p>
+                  At Pixelate Nest a basic business website starts from ₹15,000,
+                  an e-commerce store from ₹35,000 and a custom web application
+                  or portal from ₹50,000. Your quote depends on:
+                </p>
+                <ul>
+                  <li>
+                    Number of pages and how much content needs writing or
+                    photography
+                  </li>
+                  <li>
+                    Features such as online payments, booking, login areas or
+                    multiple languages
+                  </li>
+                  <li>
+                    Integrations with WhatsApp, a CRM, payment gateways or
+                    accounting software
+                  </li>
+                  <li>Template-based versus fully custom design</li>
+                  <li>
+                    Ongoing needs: hosting, maintenance, SEO and content updates
+                  </li>
+                </ul>
+              </div>
+              <div class="vg-card">
+                <h3>How to choose the right provider</h3>
+                <ul>
+                  <li>
+                    Ask to see live websites they built, and open them on your
+                    phone
+                  </li>
+                  <li>
+                    Check that pages load in a few seconds on a normal 4G
+                    connection
+                  </li>
+                  <li>
+                    Make sure basic SEO (titles, headings, speed, schema) is
+                    included, not an add-on
+                  </li>
+                  <li>
+                    Confirm you own the domain, hosting login and source files
+                  </li>
+                  <li>
+                    Get the timeline, support period and what 'maintenance'
+                    covers in writing
+                  </li>
+                </ul>
+              </div>
+              <div class="vg-card">
+                <h3>Common mistakes to avoid</h3>
+                <ul>
+                  <li>
+                    Choosing a cheap template with no SEO, so the site never
+                    appears on Google
+                  </li>
+                  <li>
+                    Hiding the phone number and WhatsApp button below the fold
+                  </li>
+                  <li>
+                    Launching without analytics, so you cannot tell which pages
+                    bring enquiries
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <p class="vg-sub">
+              Pixelate Nest is based in Muzaffarpur, Bihar, and works with
+              businesses in Vadodara, Gujarat online — calls, WhatsApp and
+              screen-sharing — so you don't need to travel to get a clear plan
+              and quote.
+            </p>
+            <div class="vg-faq vg-sub">
+              <h3>Questions Vadodara customers ask</h3>
+              <details>
+                <summary>
+                  How long does it take to build a business website in Vadodara?
+                </summary>
+                <p>
+                  A simple website usually takes a few weeks; larger stores and
+                  portals take longer. The main factors are how quickly content
+                  and approvals arrive and how many features you need. We
+                  confirm a timeline after the discovery call.
+                </p>
+              </details>
+              <details>
+                <summary>
+                  Will a new website help me get customers from Vadodara on
+                  Google?
+                </summary>
+                <p>
+                  It gives you the foundation: fast pages, clear service and
+                  location content, schema and a Google Business Profile link.
+                  Rankings also depend on competition and ongoing work, so we
+                  track enquiries instead of promising a position.
+                </p>
+              </details>
+              <details>
+                <summary>Can I update the website myself later?</summary>
+                <p>
+                  Yes. We can set up an admin panel or CMS so you can change
+                  text, images and prices without a developer.
+                </p>
+              </details>
+            </div>
+            <div class="vg-sub">
+              <h3>Related services and nearby cities</h3>
+              <div class="vg-links">
+                <a
+                  href="https://www.pixelatenest.com/states/gujarat/vadodara.html"
+                  >Website Development Agency in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/app-development-in-vadodara.html"
+                  >Mobile App Development in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/software-development-in-vadodara.html"
+                  >Software Development in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/digital-marketing-in-vadodara.html"
+                  >Digital Marketing &amp; SEO in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/video-editing-in-vadodara.html"
+                  >Video Production in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/ui-ux-design-in-vadodara.html"
+                  >UI/UX Design &amp; Branding in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/services/website-hosting-maintenance-in-vadodara.html"
+                  >Hosting &amp; Maintenance in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/school-management-software-in-vadodara.html"
+                  >School Management Software in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/attendance-management-software-in-vadodara.html"
+                  >Attendance &amp; HR Software in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/hotel-management-software-in-vadodara.html"
+                  >Hotel Management Software in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/fmcg-retail-software-in-vadodara.html"
+                  >FMCG Retail Software in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/library-management-software-in-vadodara.html"
+                  >Library Management Software in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/academy-management-software-in-vadodara.html"
+                  >Academy Management Software in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/gym-management-software-in-vadodara.html"
+                  >Gym Management Software in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/clinic-management-software-in-vadodara.html"
+                  >Clinic Management Software in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/transport-management-software-in-vadodara.html"
+                  >Transport Management Software in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/vadodara/products/lead-management-software-in-vadodara.html"
+                  >Lead Management Software in Vadodara</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/ahmedabad/services/website-development-in-ahmedabad.html"
+                  >Website development in Ahmedabad</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/anand/services/website-development-in-anand.html"
+                  >Website development in Anand</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/bharuch/services/website-development-in-bharuch.html"
+                  >Website development in Bharuch</a
+                ><a
+                  href="https://www.pixelatenest.com/locations/gujarat/bhavnagar/services/website-development-in-bhavnagar.html"
+                  >Website development in Bhavnagar</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </details>
     </div>
     <section class="crm-section">
       <div class="container">
@@ -2918,7 +3094,6 @@
       </div>
     </section>
 
-
     <!--lc-start--><style>
       .lc {
         background: #f4f7fd;
@@ -3078,8 +3253,14 @@
         </div>
       </div>
     </section>
-<section class="wd-final"><h2>Ready to build your website in Vadodara?</h2>
-<a href="https://www.pixelatenest.com/pages/contact.html" class="hero-cta-button">Book Free Consultation <span class="cta-arrow">→</span></a></section>
+    <section class="wd-final">
+      <h2>Ready to build your website in Vadodara?</h2>
+      <a
+        href="https://www.pixelatenest.com/pages/contact.html"
+        class="hero-cta-button"
+        >Book Free Consultation <span class="cta-arrow">→</span></a
+      >
+    </section>
     <!--lc-end-->
     <footer class="footer">
       <div class="container">

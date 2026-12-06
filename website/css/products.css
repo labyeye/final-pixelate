@@ -2733,7 +2733,6 @@ body.modal-open {
 /* ===== 3D glass hub (replaces .nh-methods-grid; applied by tools/apply-hub.py) ===== */
 .nh-hub {
   display: grid;
-  grid-template-columns: 220px 1fr 220px;
   align-items: stretch;
   gap: 24px;
   max-width: 1120px;
@@ -2752,8 +2751,6 @@ body.modal-open {
 }
 .nh-hub-img {
   width: 100%;
-  max-width: 640px;
-  height: auto;
   display: block;
   animation: nhFloat 6s ease-in-out infinite;
   filter: drop-shadow(0 30px 40px rgba(4, 75, 171, 0.12));

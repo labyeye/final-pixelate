@@ -1,6 +1,6 @@
 import re, glob, os
 P = {
- 'attendance-management-software.html': ('NestHR Attendance & Payroll Software','fa-user-clock','Attendance, leave and payroll software'),
+ 'attendance-payroll-software.html': ('NestHR Attendance & Payroll Software','fa-user-clock','Attendance, leave and payroll software'),
  'school-management-software.html': ('School Management Software','fa-school','Admissions, fees, attendance and parent updates'),
  'sports-management-software.html': ('Sports Academy Management Software','fa-futbol','Students, batches, fees and attendance'),
  'transport-management-software.html': ('Transport Management Software','fa-truck','Trips, vehicles, drivers and billing'),

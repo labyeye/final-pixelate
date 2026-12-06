@@ -17,10 +17,21 @@
       fr.onload = () => {
         const im = new Image();
         im.onload = () => {
-          const S = 240, m = Math.min(im.width, im.height);
+          const S = 240,
+            m = Math.min(im.width, im.height);
           const c = document.createElement("canvas");
           c.width = c.height = S;
-          c.getContext("2d").drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, S, S);
+          c.getContext("2d").drawImage(
+            im,
+            (im.width - m) / 2,
+            (im.height - m) / 2,
+            m,
+            m,
+            0,
+            0,
+            S,
+            S,
+          );
           ok(c.toDataURL("image/jpeg", 0.82));
         };
         im.onerror = () => no(new Error("bad image"));
@@ -31,9 +42,14 @@
   }
   function clearPhoto() {
     photo = "";
-    const f = document.getElementById("reviewPhoto"), p = document.getElementById("pnPhotoPreview"), b = document.getElementById("pnPhotoClear");
+    const f = document.getElementById("reviewPhoto"),
+      p = document.getElementById("pnPhotoPreview"),
+      b = document.getElementById("pnPhotoClear");
     if (f) f.value = "";
-    if (p) { p.hidden = true; p.removeAttribute("src"); }
+    if (p) {
+      p.hidden = true;
+      p.removeAttribute("src");
+    }
     if (b) b.hidden = true;
     const m = document.getElementById("pnPhotoMsg");
     if (m) m.textContent = "";
@@ -51,12 +67,16 @@
       '<button type="button" id="pnPhotoClear" hidden style="flex:none;border:0;background:none;color:#0f4ea8;cursor:pointer;font-size:14px">Remove</button></div>' +
       '<small id="pnPhotoMsg" style="color:#777">Shown next to your testimonial once approved. JPG, PNG or WebP.</small>';
     form.insertBefore(g, form.querySelector(".form-actions"));
-    const input = g.querySelector("#reviewPhoto"), msg = g.querySelector("#pnPhotoMsg");
+    const input = g.querySelector("#reviewPhoto"),
+      msg = g.querySelector("#pnPhotoMsg");
     g.querySelector("#pnPhotoClear").addEventListener("click", clearPhoto);
     input.addEventListener("change", async () => {
       const file = input.files && input.files[0];
       if (!file) return clearPhoto();
-      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 10 * 1024 * 1024) {
+      if (
+        !/^image\/(jpeg|png|webp)$/.test(file.type) ||
+        file.size > 10 * 1024 * 1024
+      ) {
         clearPhoto();
         msg.textContent = "Please choose a JPG, PNG or WebP image under 10 MB.";
         return;
@@ -64,7 +84,8 @@
       try {
         photo = await toDataUrl(file);
         const p = g.querySelector("#pnPhotoPreview");
-        p.src = photo; p.hidden = false;
+        p.src = photo;
+        p.hidden = false;
         g.querySelector("#pnPhotoClear").hidden = false;
         msg.textContent = "";
       } catch (e) {
@@ -77,12 +98,43 @@
 
   // ---------- carousel ----------
 
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const okPhoto = (u) => /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"'<>]+)$/.test(u || "") ? u : "";
-  const initials = (n) => String(n || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-  const hue = (n) => [...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
+  const esc = (s) =>
+    String(s == null ? "" : s).replace(
+      /[&<>"']/g,
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
+    );
+  const okPhoto = (u) =>
+    /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"'<>]+)$/.test(
+      u || "",
+    )
+      ? u
+      : "";
+  const initials = (n) =>
+    String(n || "?")
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join("")
+      .toUpperCase();
+  const hue = (n) =>
+    [...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
 
-  let track, vp, items = [], n = 0, idx = 0, loop = false, timer = null, wired = false;
+  let track,
+    vp,
+    items = [],
+    n = 0,
+    idx = 0,
+    loop = false,
+    timer = null,
+    wired = false;
 
   function cardHtml(r) {
     const src = okPhoto(r.photo);
@@ -129,7 +181,11 @@
     const all = loop ? [...list, ...list, ...list] : list;
     track.innerHTML = all.map(cardHtml).join("");
     idx = loop ? n : 0;
-    [...track.children].forEach((c, i) => c.addEventListener("click", () => { if (i !== idx) go(i); }));
+    [...track.children].forEach((c, i) =>
+      c.addEventListener("click", () => {
+        if (i !== idx) go(i);
+      }),
+    );
     const ind = document.getElementById("carouselIndicators");
     if (ind) ind.innerHTML = "";
     place(false);
@@ -151,10 +207,20 @@
     wrap.classList.add("pn-t-wrap");
     wrap.addEventListener("mouseenter", () => clearInterval(timer));
     wrap.addEventListener("mouseleave", restart);
-    document.querySelector(".prev-btn")?.addEventListener("click", () => n && step(-1));
-    document.querySelector(".next-btn")?.addEventListener("click", () => n && step(1));
+    document
+      .querySelector(".prev-btn")
+      ?.addEventListener("click", () => n && step(-1));
+    document
+      .querySelector(".next-btn")
+      ?.addEventListener("click", () => n && step(1));
     let x0 = null;
-    track.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener(
+      "touchstart",
+      (e) => {
+        x0 = e.touches[0].clientX;
+      },
+      { passive: true },
+    );
     track.addEventListener("touchend", (e) => {
       if (x0 == null || !n) return;
       const dx = e.changedTouches[0].clientX - x0;
@@ -162,12 +228,18 @@
       if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
     });
     let t;
-    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => place(false), 120); });
+    window.addEventListener("resize", () => {
+      clearTimeout(t);
+      t = setTimeout(() => place(false), 120);
+    });
   }
 
   let inflight = null;
   function load() {
-    if (!inflight) inflight = run().finally(() => { inflight = null; });
+    if (!inflight)
+      inflight = run().finally(() => {
+        inflight = null;
+      });
     return inflight;
   }
   async function run() {
@@ -179,24 +251,39 @@
     wire();
     try {
       // data-review-filter="A|B" on the section shows only reviews whose workDone matches
-      const f = (document.querySelector("[data-review-filter]")?.dataset.reviewFilter || "").toLowerCase().split("|").filter(Boolean);
-      const res = await fetch(`${BASE}/api/reviews?approved=true&limit=${f.length ? 500 : 50}`);
+      const f = (
+        document.querySelector("[data-review-filter]")?.dataset.reviewFilter ||
+        ""
+      )
+        .toLowerCase()
+        .split("|")
+        .filter(Boolean);
+      const res = await fetch(
+        `${BASE}/api/reviews?approved=true&limit=${f.length ? 500 : 50}`,
+      );
       if (!res.ok) throw new Error("fetch failed");
       const all = await res.json();
-      const list = all.filter((r) => r.approved === true && (!f.length || f.includes(String(r.workDone || "").toLowerCase())));
+      const list = all.filter(
+        (r) =>
+          r.approved === true &&
+          (!f.length || f.includes(String(r.workDone || "").toLowerCase())),
+      );
       if (!list.length) {
         track.style.transform = "";
-        track.innerHTML = '<p class="pn-t-empty">No reviews yet. Be the first to share your experience!</p>';
+        track.innerHTML =
+          '<p class="pn-t-empty">No reviews yet. Be the first to share your experience!</p>';
         return;
       }
       render(list);
     } catch (e) {
       track.style.transform = "";
-      track.innerHTML = '<p class="pn-t-empty">Unable to load reviews at the moment. Please try again later.</p>';
+      track.innerHTML =
+        '<p class="pn-t-empty">Unable to load reviews at the moment. Please try again later.</p>';
     }
   }
   window.PNTestimonials = { load };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", load);
   else load();
 })();
 

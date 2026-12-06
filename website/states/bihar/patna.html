@@ -1220,7 +1220,7 @@
 
                 <div class="svc-carousel-track-wrap">
                   <div class="svc-carousel-track" id="svcCarouselTrack">
-<a
+                    <a
                       class="svc-card active"
                       data-index="0"
                       data-image="../../assets/images/services/webdev.webp"
@@ -4345,8 +4345,8 @@
                                   aria-hidden="true"
                                 ></i>
                                 <span>Facebook</span>
-                              </div>
-                            </a><a
+                              </div> </a
+                            ><a
                               href="https://www.youtube.com/@nestpixelate"
                               target="_blank"
                               rel="noopener noreferrer"
@@ -4743,7 +4743,8 @@
         h4.innerText = photo.title || "Untitled";
         overlay.appendChild(h4);
 
-        const location = window.PNPortfolioLocation.formatProjectLocation(photo);
+        const location =
+          window.PNPortfolioLocation.formatProjectLocation(photo);
         if (location) {
           const locationLabel = document.createElement("span");
           locationLabel.className = "portfolio-location";

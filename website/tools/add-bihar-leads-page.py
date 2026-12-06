@@ -1,11 +1,11 @@
-"""Builds products/lead-management-software-bihar.html from the main NestLeads page.
+"""Builds products/lead-generation-software.html from the main NestLeads page.
 Target keyword: "lead management software in bihar". Re-runnable."""
 import io, json, os, re, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "products", "lead-generation-software.html")
-OUT = os.path.join(ROOT, "products", "lead-management-software-bihar.html")
-URL = "https://www.pixelatenest.com/products/lead-management-software-bihar.html"
+OUT = os.path.join(ROOT, "products", "lead-generation-software.html")
+URL = "https://www.pixelatenest.com/products/lead-generation-software.html"
 
 T = io.open(SRC, encoding="utf-8-sig", newline="").read()
 nl = "\r\n" if "\r\n" in T else "\n"

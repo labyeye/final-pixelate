@@ -13,7 +13,7 @@
       "Bash(awk 'NR>=602 && NR<=790' \"industries/utilities.html\")",
       "Skill(seo-audit)",
       "Skill(seo-audit:*)",
-      "Bash(grep -n 'href=\"\\\\.\\\\./\\\\|src=\"\\\\.\\\\./' locations/bihar/araria/products/attendance-management-software.html)",
+      "Bash(grep -n 'href=\"\\\\.\\\\./\\\\|src=\"\\\\.\\\\./' locations/bihar/araria/products/attendance-payroll-software.html)",
       "Bash(node scripts/build-sports-page.js)",
       "Bash(node scripts/generate-sports-location-pages.js)",
       "Bash(xargs -n1 basename)",

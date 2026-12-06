@@ -138,8 +138,7 @@
       const img = document.createElement("img");
       img.className = "portfolio-image";
       img.alt = it.title || "Project";
-      img.src =
-        it.thumbnailBase64 || it.thumbnail || it.url || placeholderUrl;
+      img.src = it.thumbnailBase64 || it.thumbnail || it.url || placeholderUrl;
       img.loading = "lazy";
       imgWrap.appendChild(img);
 
@@ -241,7 +240,11 @@
   }
 
   async function loadGallery(grid) {
-    const services = (grid.dataset.services || grid.dataset.service || "web-development")
+    const services = (
+      grid.dataset.services ||
+      grid.dataset.service ||
+      "web-development"
+    )
       .split(",")
       .map((service) => service.trim())
       .filter(Boolean);

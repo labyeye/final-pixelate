@@ -333,7 +333,11 @@ video {
 .history-wrap {
   padding: clamp(56px, 8vw, 112px) 20px;
   background:
-    radial-gradient(ellipse at 12% 0%, rgba(87, 147, 226, 0.1), transparent 32rem),
+    radial-gradient(
+      ellipse at 12% 0%,
+      rgba(87, 147, 226, 0.1),
+      transparent 32rem
+    ),
     linear-gradient(180deg, #f6f9ff 0%, #fff 100%);
 }
 .history-container {
@@ -346,8 +350,6 @@ video {
   margin: 0 auto;
   padding: clamp(28px, 5vw, 64px);
   overflow: hidden;
-
- 
 }
 .history-text,
 .history-figure {
