@@ -33,6 +33,8 @@ export interface WorkGalleryPayload {
   client_name: string;
   year: string;
   location: string;
+  location_city: string;
+  location_state: string;
   short_description: string;
   long_description: string;
   thumbnailBase64: string;
@@ -130,6 +132,7 @@ export interface WorkGalleryPayload {
 
 const emptyPayload = (): WorkGalleryPayload => ({
   title: "", project_type: "", client_name: "", year: "", location: "",
+  location_city: "", location_state: "",
   short_description: "", long_description: "", thumbnailBase64: "",
   live_url: "", status: "draft", seo_meta_title: "", seo_meta_desc: "",
   link: "", tech: "", description: "", rating: 0, showOn: "none", brand: "", note: "",
@@ -389,7 +392,18 @@ interface Props {
 export default function WorkGalleryForm({ mode, initialData, itemId }: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [data, setData] = useState<WorkGalleryPayload>(() => ({ ...emptyPayload(), ...initialData }));
+  const [data, setData] = useState<WorkGalleryPayload>(() => {
+    const payload = { ...emptyPayload(), ...initialData };
+    const [legacyCity = "", legacyState = ""] = String(payload.location || "")
+      .split(",")
+      .map((part) => part.trim());
+
+    return {
+      ...payload,
+      location_city: payload.location_city || legacyCity,
+      location_state: payload.location_state || legacyState,
+    };
+  });
 
   const set = (key: keyof WorkGalleryPayload, val: any) =>
     setData((prev) => ({ ...prev, [key]: val }));
@@ -431,6 +445,11 @@ export default function WorkGalleryForm({ mode, initialData, itemId }: Props) {
     p.link        = p.link || p.live_url || "";
     p.description = p.description || p.short_description || "";
     p.showOn      = p.showOn !== "none" ? p.showOn : (p.project_type || "none");
+    p.location_city = p.location_city.trim();
+    p.location_state = p.location_state.trim();
+    p.location = p.location_city && p.location_state
+      ? `${p.location_city}, ${p.location_state}`
+      : "";
     // strip undefined nested keys
     if (!p.project_type) {
       delete p.web; delete p.app; delete p.software;
@@ -442,6 +461,14 @@ export default function WorkGalleryForm({ mode, initialData, itemId }: Props) {
   const handleSubmit = async (status: "draft" | "published") => {
     if (!data.title.trim()) {
       toast({ title: "Validation", description: "Project title is required.", variant: "destructive" });
+      return;
+    }
+    if (status === "published" && (!data.location_city.trim() || !data.location_state.trim())) {
+      toast({
+        title: "Location required",
+        description: "Add both the project city and state before publishing.",
+        variant: "destructive",
+      });
       return;
     }
     setLoading(true);
@@ -502,15 +529,21 @@ export default function WorkGalleryForm({ mode, initialData, itemId }: Props) {
             </FieldGroup>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 gap-4">
             <FieldGroup label="Client Name" required>
               <Input value={data.client_name} onChange={(e) => set("client_name", e.target.value)} placeholder="e.g. Nishi Sharma" />
             </FieldGroup>
             <FieldGroup label="Year">
               <Input type="number" value={data.year} onChange={(e) => set("year", e.target.value)} placeholder="2024" />
             </FieldGroup>
-            <FieldGroup label="Location / City">
-              <Input value={data.location} onChange={(e) => set("location", e.target.value)} placeholder="e.g. Surat, Gujarat" />
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            <FieldGroup label="Project City" hint="Use the city name used in its website location URL.">
+              <Input value={data.location_city} onChange={(e) => set("location_city", e.target.value)} placeholder="e.g. Surat" />
+            </FieldGroup>
+            <FieldGroup label="Project State / UT" hint="Both city and state are required before publishing.">
+              <Input value={data.location_state} onChange={(e) => set("location_state", e.target.value)} placeholder="e.g. Gujarat" />
             </FieldGroup>
           </div>
 
