@@ -518,6 +518,37 @@ details.faq-item[open] .faq-answer {
   margin: 0 0 28px;
   max-width: 420px;
 }
+.nh-hero-split .nh-hs-left .heading-wrap.hero-v1-heading {
+  text-align: left;
+}
+.nh-hero-split .nh-hs-left .hero-main-title {
+  color: var(--primary-900);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-align: left;
+  animation: none;
+  opacity: 1;
+}
+.nh-hero-split .nh-hs-left .hero-subheadline {
+  text-align: left;
+  animation: none;
+  opacity: 1;
+}
+.nh-hero-split .nh-hs-left .hero-cta-wrap {
+  justify-content: flex-start;
+  animation: none;
+  opacity: 1;
+}
+.nh-hero-split .nh-hs-left .hero-trust-badge {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.nh-hero-split .nh-hs-left .trust-avatars {
+  flex-shrink: 0;
+}
+.nh-hero-split .nh-hs-left .trust-text {
+  white-space: normal;
+}
 .nh-hs-cta {
   display: inline-block;
   background: #fff;
@@ -572,6 +603,15 @@ details.faq-item[open] .faq-answer {
   }
   .nh-hs-left p {
     max-width: 100%;
+  }
+  .nh-hero-split .nh-hs-left .heading-wrap.hero-v1-heading,
+  .nh-hero-split .nh-hs-left .hero-main-title,
+  .nh-hero-split .nh-hs-left .hero-subheadline {
+    text-align: center;
+  }
+  .nh-hero-split .nh-hs-left .hero-cta-wrap,
+  .nh-hero-split .nh-hs-left .hero-trust-badge {
+    justify-content: center;
   }
   .nh-hs-right {
     min-height: 260px;
