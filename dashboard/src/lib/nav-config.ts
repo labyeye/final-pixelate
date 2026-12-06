@@ -41,6 +41,7 @@ export const defaultStaffAllowed = [
   "/account-security",
   "/blogs",
   "/work-gallery",
+  "/brand-logos",
   "/dashboard/bulk-messaging",
   "/dashboard/campaigns",
   "/dashboard/whatsapp-inbox",
@@ -391,6 +392,12 @@ export const navGroups = [
         icon: ImageIcon,
       },
       {
+        href: "/brand-logos",
+        label: "Client Logos",
+        adminOnly: true,
+        icon: ImageIcon,
+      },
+      {
         href: "/photo-galleries",
         label: "Photos",
         adminOnly: true,
@@ -513,6 +520,7 @@ export const clientPortalGroups = [
     items: [
       { href: "/reviews", label: "Reviews", icon: Star },
       { href: "/work-gallery", label: "Work Gallery", icon: ImageIcon },
+      { href: "/brand-logos", label: "Client Logos", icon: ImageIcon },
       { href: "/photo-galleries", label: "Photos", icon: ImageIcon },
       { href: "/reels", label: "Reels", icon: PlayCircle },
       { href: "/blogs", label: "Blogs", icon: FileText },

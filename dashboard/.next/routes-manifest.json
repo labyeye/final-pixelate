@@ -96,6 +96,14 @@
       "namedRegex": "^/api/brand\\-guides/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/brand-logos/[id]",
+      "regex": "^/api/brand\\-logos/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/brand\\-logos/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/campaigns/[id]",
       "regex": "^/api/campaigns/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -661,6 +669,12 @@
       "regex": "^/api/brand\\-guides(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/brand\\-guides(?:/)?$"
+    },
+    {
+      "page": "/api/brand-logos",
+      "regex": "^/api/brand\\-logos(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/brand\\-logos(?:/)?$"
     },
     {
       "page": "/api/campaigns",
@@ -1315,6 +1329,12 @@
       "regex": "^/brand\\-guide(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/brand\\-guide(?:/)?$"
+    },
+    {
+      "page": "/brand-logos",
+      "regex": "^/brand\\-logos(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/brand\\-logos(?:/)?$"
     },
     {
       "page": "/careers",

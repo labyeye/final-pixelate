@@ -5259,3 +5259,29 @@ video {
   padding: 32px 0 0;
   background: transparent;
 }
+
+/* Moving client-logo strip (js/brand-strip.js) */
+.brands-carousel-wrapper.pn-marquee-wrap {
+  overflow: hidden !important;
+}
+.brands-carousel.pn-marquee {
+  width: max-content !important;
+  min-width: 0 !important;
+  justify-content: flex-start !important;
+  animation: scroll-infinite var(--pn-dur, 30s) linear infinite !important;
+  will-change: transform;
+}
+.brands-carousel.pn-marquee:hover {
+  animation-play-state: paused !important;
+}
+.pn-strip-wrap {
+  margin: 40px 0 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brands-carousel.pn-marquee {
+    animation: none !important;
+  }
+  .brands-carousel-wrapper.pn-marquee-wrap {
+    overflow-x: auto !important;
+  }
+}
