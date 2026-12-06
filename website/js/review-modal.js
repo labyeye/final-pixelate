@@ -76,26 +76,6 @@
   window.PNPhoto = { field: photoField, get: () => photo, clear: clearPhoto };
 
   // ---------- carousel ----------
-  const CSS = `
-.pn-t-vp{overflow:hidden !important;padding:84px 0 36px !important}
-.pn-t-track{display:flex !important;align-items:center;gap:30px !important;will-change:transform}
-.pn-t-track.pn-t-snap{transition:none !important}
-.pn-t-card{position:relative;flex:0 0 clamp(250px,24vw,310px);box-sizing:border-box;background:#e3ebff;color:#1b2440;border-radius:20px;padding:50px 22px 24px;box-shadow:0 10px 28px rgba(15,40,100,.10);transition:transform .6s cubic-bezier(.4,0,.2,1),background .4s,color .4s;cursor:pointer;text-align:left;font-style:normal}
-.pn-t-card:nth-child(odd){transform:rotate(-3deg) scale(.94)}
-.pn-t-card:nth-child(even){transform:rotate(3deg) scale(.94)}
-.pn-t-card.on{background:#f87018;color:#fff;transform:rotate(0) scale(1.06);z-index:2;box-shadow:0 18px 40px rgba(248,112,24,.35);cursor:default}
-.pn-t-av{position:absolute;top:-36px;left:22px;width:72px;height:72px;border-radius:14px;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;color:#fff;font:600 24px/1 inherit;background:#6b7a99;transition:left .6s cubic-bezier(.4,0,.2,1),margin .6s}
-.pn-t-card.on .pn-t-av{left:50%;margin-left:-36px}
-.pn-t-name{margin:0;font-size:16px;font-weight:600;line-height:1.3;color:inherit}
-.pn-t-stars{margin:8px 0 0;font-size:17px;letter-spacing:2px;color:#3b4256}
-.pn-t-card.on .pn-t-stars{color:#fff}
-.pn-t-msg{margin:12px 0 0;font-size:14px;line-height:1.6;color:inherit;font-style:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
-.pn-t-card.on .pn-t-msg{-webkit-line-clamp:unset;display:block;overflow:visible}
-.pn-t-svc{margin:12px 0 0;font-size:12px;opacity:.7;color:inherit}
-.pn-t-empty{width:100%;text-align:center;padding:30px 0;color:#667}
-.pn-t-wrap .carousel-btn{background:#fff !important;color:#1b2440 !important;border:1px solid #d6dbe3 !important;box-shadow:0 4px 12px rgba(0,0,0,.08)}
-@media (max-width:640px){.pn-t-card{flex-basis:76vw}.pn-t-track{gap:20px !important}}
-@media (prefers-reduced-motion:reduce){.pn-t-card,.pn-t-av,.pn-t-track{transition:none !important}}`;
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const okPhoto = (u) => /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"'<>]+)$/.test(u || "") ? u : "";
@@ -194,12 +174,6 @@
     track = document.getElementById("testimonialsTrack");
     if (!track) return;
     vp = track.parentElement;
-    if (!document.getElementById("pn-t-style")) {
-      const st = document.createElement("style");
-      st.id = "pn-t-style";
-      st.textContent = CSS;
-      document.head.appendChild(st);
-    }
     vp.classList.add("pn-t-vp");
     track.classList.add("pn-t-track");
     wire();
