@@ -57,10 +57,19 @@ export async function PATCH(request: Request, context: any) {
     if (body.message !== undefined) updateData.message = body.message;
     if (body.rating !== undefined) updateData.rating = body.rating;
     if (body.approved !== undefined) updateData.approved = body.approved;
+    let removePhoto = false;
+    if (body.photo === "") removePhoto = true;
+    else if (body.photo !== undefined) {
+      const ok = typeof body.photo === "string" && body.photo.length <= 150_000 && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(body.photo);
+      if (!ok) {
+        return NextResponse.json({ error: "Photo must be a small JPG, PNG or WebP image" }, { status: 400, headers: CORS_HEADERS });
+      }
+      updateData.photo = body.photo;
+    }
 
     const result = await col.updateOne(
       { _id: new ObjectId(id) },
-      { $set: updateData },
+      removePhoto ? { $set: updateData, $unset: { photo: "" } } : { $set: updateData },
     );
 
     if (result.matchedCount === 0) {

@@ -52,8 +52,10 @@ const hits = new Map<string, number[]>(); // ponytail: per-instance limiter, mov
 export async function POST(request: Request) {
   try {
     const ip = (request.headers.get("x-forwarded-for") || "?").split(",")[0].trim();
+    const token = (request.headers.get("authorization") || "").replace("Bearer ", "");
+    const isStaff = !!token && !!verifyToken(token); // team adding a client's review from the dashboard
     const recent = (hits.get(ip) || []).filter((t) => Date.now() - t < 3600_000);
-    if (recent.length >= 5) {
+    if (!isStaff && recent.length >= 5) {
       return NextResponse.json({ error: "Too many reviews. Try again later." }, { status: 429, headers: CORS_HEADERS });
     }
     const b = await request.json();
@@ -76,10 +78,12 @@ export async function POST(request: Request) {
       }
       doc.photo = b.photo;
     }
-    recent.push(Date.now());
-    hits.set(ip, recent);
+    if (!isStaff) {
+      recent.push(Date.now());
+      hits.set(ip, recent);
+    }
     const col = await svc.getCollection("reviews");
-    const res = await col.insertOne({ ...doc, createdAt: new Date(), approved: false });
+    const res = await col.insertOne({ ...doc, createdAt: new Date(), approved: isStaff && b.approved === true });
     return NextResponse.json({ _id: String(res.insertedId) }, { status: 201, headers: CORS_HEADERS });
   } catch (e: any) {
     return NextResponse.json(

@@ -17,7 +17,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
-import { MoreVertical, Star, Check, X, Edit, Trash2 } from "lucide-react";
+import { MoreVertical, Star, Check, X, Edit, Trash2, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -151,29 +151,77 @@ export default function ReviewsPage() {
     setIsEditDialogOpen(true);
   };
 
+  const handleAdd = () => {
+    setEditingReview({
+      _id: "",
+      name: "",
+      email: "",
+      brand: "",
+      workDone: "Web Development",
+      rating: 5,
+      message: "",
+      approved: true,
+      createdAt: new Date().toISOString(),
+    });
+    setIsEditDialogOpen(true);
+  };
+
+  // square 240px JPEG, same as the website form (keeps the review small)
+  const handlePhoto = async (file?: File) => {
+    if (!file || !editingReview) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 10 * 1024 * 1024) {
+      toast({ title: "Photo", description: "Choose a JPG, PNG or WebP image under 10 MB.", variant: "destructive" });
+      return;
+    }
+    try {
+      const bmp = await createImageBitmap(file);
+      const m = Math.min(bmp.width, bmp.height);
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 240;
+      canvas.getContext("2d")!.drawImage(bmp, (bmp.width - m) / 2, (bmp.height - m) / 2, m, m, 0, 0, 240, 240);
+      setEditingReview({ ...editingReview, photo: canvas.toDataURL("image/jpeg", 0.82) });
+    } catch {
+      toast({ title: "Photo", description: "Could not read that image.", variant: "destructive" });
+    }
+  };
+
   const handleSaveEdit = async () => {
     if (!editingReview) return;
 
     try {
-      const res = await apiFetch(`/api/reviews/${editingReview._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: editingReview.name,
-          email: editingReview.email,
-          brand: editingReview.brand,
-          workDone: editingReview.workDone,
-          rating: editingReview.rating,
-          message: editingReview.message,
-          approved: editingReview.approved,
-        }),
-      });
+      const isNew = !editingReview._id;
+      if (isNew && (!editingReview.name.trim() || !editingReview.message.trim())) {
+        toast({ title: "Missing details", description: "Name and testimonial are required.", variant: "destructive" });
+        return;
+      }
+      const payload = {
+        name: editingReview.name,
+        email: editingReview.email,
+        brand: editingReview.brand,
+        workDone: editingReview.workDone,
+        rating: editingReview.rating,
+        message: editingReview.message,
+        approved: editingReview.approved,
+        photo: editingReview.photo ?? "",
+      };
+      const res = await apiFetch(
+        isNew ? "/api/reviews" : `/api/reviews/${editingReview._id}`,
+        {
+          method: isNew ? "POST" : "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(isNew && !payload.photo ? { ...payload, photo: undefined } : payload),
+        },
+      );
 
       if (!res.ok) throw new Error("Failed to update review");
 
-      setReviews((prev) =>
-        prev.map((r) => (r._id === editingReview._id ? editingReview : r)),
-      );
+      if (isNew) {
+        await loadReviews();
+      } else {
+        setReviews((prev) =>
+          prev.map((r) => (r._id === editingReview._id ? editingReview : r)),
+        );
+      }
 
       setIsEditDialogOpen(false);
       setEditingReview(null);
@@ -267,9 +315,15 @@ export default function ReviewsPage() {
             Manage and moderate customer testimonials
           </p>
         </div>
-        <Button onClick={loadReviews} variant="outline">
-          Refresh
-        </Button>
+        <div className="flex gap-2">
+          <Button onClick={handleAdd}>
+            <Plus className="h-4 w-4 mr-1" />
+            Add Review
+          </Button>
+          <Button onClick={loadReviews} variant="outline">
+            Refresh
+          </Button>
+        </div>
       </div>
 
       <div className="hidden md:block rounded-md border">
@@ -424,10 +478,37 @@ export default function ReviewsPage() {
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Edit Review</DialogTitle>
+            <DialogTitle>{editingReview && !editingReview._id ? "Add Review" : "Edit Review"}</DialogTitle>
           </DialogHeader>
           {editingReview && (
             <div className="space-y-4">
+              <div className="flex items-center gap-4">
+                {editingReview.photo ? (
+                  <img src={editingReview.photo} alt="" className="h-20 w-20 rounded-xl border-2 border-black object-cover" />
+                ) : (
+                  <div className="flex h-20 w-20 items-center justify-center rounded-xl border-2 border-dashed border-gray-400 text-xs text-muted-foreground">
+                    No photo
+                  </div>
+                )}
+                <div className="space-y-2">
+                  <Label htmlFor="edit-photo">Client photo (optional)</Label>
+                  <Input
+                    id="edit-photo"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={(e) => {
+                      handlePhoto(e.target.files?.[0]);
+                      e.target.value = "";
+                    }}
+                  />
+                  {editingReview.photo && (
+                    <Button type="button" variant="outline" size="sm" onClick={() => setEditingReview({ ...editingReview, photo: "" })}>
+                      Remove photo
+                    </Button>
+                  )}
+                </div>
+              </div>
+
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="edit-name">Name</Label>
@@ -500,6 +581,19 @@ export default function ReviewsPage() {
                         Digital Marketing
                       </SelectItem>
                       <SelectItem value="UI/UX Design">UI/UX Design</SelectItem>
+                      <SelectItem value="Hosting & Maintenance">Hosting &amp; Maintenance</SelectItem>
+                      <SelectItem value="School Management System">School Management System</SelectItem>
+                      <SelectItem value="Counter Billing Software">Counter Billing Software</SelectItem>
+                      <SelectItem value="FMCG Retail and Wholesale Software">FMCG Retail and Wholesale Software</SelectItem>
+                      <SelectItem value="Library Management Software">Library Management Software</SelectItem>
+                      <SelectItem value="Transport Management Software">Transport Management Software</SelectItem>
+                      <SelectItem value="Lead Generation Software">Lead Generation Software</SelectItem>
+                      <SelectItem value="Hotel Management Software">Hotel Management Software</SelectItem>
+                      <SelectItem value="GST Billing Software">GST Billing Software</SelectItem>
+                      <SelectItem value="Attendance & Payroll Software">Attendance & Payroll Software</SelectItem>
+                      <SelectItem value="Academy Management Software">Academy Management Software</SelectItem>
+                      <SelectItem value="Gym Management Software">Gym Management Software</SelectItem>
+                      <SelectItem value="Clinic Management Software">Clinic Management Software</SelectItem>
                       <SelectItem value="Other">Other</SelectItem>
                     </SelectContent>
                   </Select>
