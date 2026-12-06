@@ -1771,6 +1771,128 @@
         </div>
       </section>
 
+      <!-- SECTION: Pricing -->
+      <div class="nh-container">
+        <section class="pn-prod-section">
+          <div class="pn-prod-content">
+            <h2>Attendance &amp; Payroll Software Pricing</h2>
+            <p>
+              Simple yearly pricing with all features included. Up to 10
+              employees is free. Use the calculator to see your price.
+            </p>
+            <div class="nh-calc">
+              <label
+                >Number of employees: <b id="nhcN">25</b>
+                <input
+                  id="nhcR"
+                  type="range"
+                  min="1"
+                  max="101"
+                  value="25"
+                  aria-label="Number of employees"
+                />
+              </label>
+              <div class="nh-calc-tiers">
+                <span>1&ndash;10: Free</span
+                ><span>11&ndash;25: &#8377;8,500</span
+                ><span>26&ndash;50: &#8377;15,500</span
+                ><span>51&ndash;100: &#8377;23,000</span>
+              </div>
+              <div class="nh-calc-out">
+                <span id="nhcP">&#8377;8,500</span
+                ><small id="nhcS"> /year + GST</small>
+              </div>
+              <a
+                class="nh-price-btn"
+                id="nhcB"
+                href="https://www.pixelatenest.com/pages/contact.html"
+                >Get Started</a
+              >
+              <p class="nh-calc-note">
+                All features included in every plan. Prices per year, excluding
+                18% GST.
+              </p>
+            </div>
+            <style>
+              .nh-calc {
+                max-width: 560px;
+                margin: 24px auto;
+                padding: 20px 24px;
+                border-radius: 14px;
+                background: #f4f7ff;
+                box-shadow: 0 4px 18px rgba(31, 74, 168, 0.12);
+                display: grid;
+                gap: 14px;
+                text-align: center;
+              }
+              .nh-calc input[type="range"] {
+                width: 100%;
+              }
+              .nh-calc-tiers {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+                justify-content: center;
+                font-size: 13px;
+                color: #333;
+              }
+              .nh-calc-tiers span {
+                background: #fff;
+                border-radius: 20px;
+                padding: 4px 10px;
+              }
+              .nh-calc-out span {
+                font-size: 36px;
+                font-weight: 700;
+                color: #1f4aa8;
+              }
+              .nh-calc-out small {
+                color: #555;
+              }
+              .nh-calc-note {
+                font-size: 13px;
+                color: #666;
+                margin: 0;
+              }
+            </style>
+            <script>
+              (function () {
+                var r = document.getElementById("nhcR"),
+                  n = document.getElementById("nhcN"),
+                  p = document.getElementById("nhcP"),
+                  s = document.getElementById("nhcS"),
+                  b = document.getElementById("nhcB");
+                function u() {
+                  var c = +r.value;
+                  n.textContent = c > 100 ? "100+" : c;
+                  if (c > 100) {
+                    p.textContent = "Custom quote";
+                    s.textContent = "";
+                    b.textContent = "Contact Sales";
+                    return;
+                  }
+                  b.textContent = "Get Started";
+                  if (c <= 10) {
+                    p.textContent = "Free";
+                    s.textContent = " up to 10 employees";
+                    return;
+                  }
+                  var v = c <= 25 ? 8500 : c <= 50 ? 15500 : 23000,
+                    t = Math.round(v * 1.18);
+                  p.textContent = "\\u20B9" + v.toLocaleString("en-IN");
+                  s.textContent =
+                    " /year + GST (\\u20B9" +
+                    t.toLocaleString("en-IN") +
+                    " incl. GST)";
+                }
+                r.oninput = u;
+                u();
+              })();
+            </script>
+          </div>
+        </section>
+      </div>
+
       <!-- SECTION: Stats -->
       <section class="nh-stats-section">
         <div class="nh-container">
