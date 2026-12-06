@@ -2,6 +2,7 @@
 import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import * as svc from "@/lib/services";
+import { requireRole } from "@/lib/require-auth";
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -14,6 +15,8 @@ export async function OPTIONS() {
 }
 
 export async function GET(request: Request, context: any) {
+  const auth = requireRole(request, ["admin", "staff", "marketing"]);
+  if (auth.error) return auth.error;
   try {
     const params = await context.params;
     const id = params?.id;
@@ -38,6 +41,8 @@ export async function GET(request: Request, context: any) {
 }
 
 export async function PATCH(request: Request, context: any) {
+  const auth = requireRole(request, ["admin", "staff", "marketing"]);
+  if (auth.error) return auth.error;
   try {
     const params = await context.params;
     const id = params?.id;
@@ -78,6 +83,8 @@ export async function PATCH(request: Request, context: any) {
 }
 
 export async function DELETE(request: Request, context: any) {
+  const auth = requireRole(request, ["admin", "staff", "marketing"]);
+  if (auth.error) return auth.error;
   try {
     const params = await context.params;
     const id = params?.id;

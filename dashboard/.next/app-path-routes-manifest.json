@@ -104,6 +104,7 @@
   "/api/auth/security/route": "/api/auth/security",
   "/api/auth/sessions/route": "/api/auth/sessions",
   "/api/auth/unlock/route": "/api/auth/unlock",
+  "/api/bills/analyze/route": "/api/bills/analyze",
   "/api/blogs/[id]/route": "/api/blogs/[id]",
   "/api/blogs/route": "/api/blogs",
   "/api/bookings/[id]/invoice/route": "/api/bookings/[id]/invoice",

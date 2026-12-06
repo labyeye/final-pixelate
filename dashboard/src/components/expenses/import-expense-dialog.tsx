@@ -8,7 +8,7 @@ import { FileSpreadsheet } from "lucide-react";
 import { readExpenseFile, type ImportedExpense } from "@/lib/expense-import";
 import { EXPENSE_CATEGORIES, PAYMENT_METHODS } from "@/components/expenses/add-expense-dialog";
 
-type Row = ImportedExpense & { pick: boolean; duplicate: boolean };
+type Row = ImportedExpense & { pick: boolean; duplicate: boolean; kind?: "expense" | "inventory"; gstNumber?: string };
 const cell = "w-full border border-black/30 rounded-sm px-1.5 py-1 text-xs bg-white";
 
 export function ImportExpenseDialog({ existing, onImported }: { existing: any[]; onImported: () => void }) {
@@ -20,7 +20,7 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
   const read = async (file: File) => {
     setMessage("");
     try {
-      const found = await readExpenseFile(file);
+      const found = file.name.toLowerCase().endsWith(".pdf") ? await readPdf(file) : await readExpenseFile(file);
       const key = (e: any) => `${String(e.date).slice(0, 10)}|${Number(e.amount)}|${String(e.title).toLowerCase()}`;
       const seen = new Set(existing.map(key));
       setRows(found.map((e) => ({ ...e, duplicate: seen.has(key(e)), pick: !seen.has(key(e)) })));
@@ -28,6 +28,16 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
     } catch {
       setMessage("Could not read this file.");
     }
+  };
+
+  // PDF bill -> python reader decides what it is (Meta bill = marketing, Amazon goods = inventory ...)
+  const readPdf = async (file: File): Promise<Row[]> => {
+    const fd = new FormData();
+    fd.append("file", file);
+    const res = await apiFetch("/api/bills/analyze", { method: "POST", body: fd });
+    const b = await res.json();
+    if (!res.ok) throw new Error(b.error || "failed");
+    return [{ ...b, status: "paid", note: "Read from PDF bill", pick: true, duplicate: false }];
   };
 
   const patch = (i: number, p: Partial<Row>) => setRows((r) => r.map((x, j) => (j === i ? { ...x, ...p } : x)));
@@ -38,7 +48,7 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
     const left: Row[] = rows.filter((r) => !r.pick);
     let done = 0;
     for (const row of chosen) {
-      const { pick, duplicate, ...body } = row;
+      const { pick, duplicate, kind, gstNumber, ...body } = row;
       try {
         if (!body.title || !(body.amount > 0)) throw new Error("incomplete");
         const res = await apiFetch("/api/expenses", {
@@ -47,6 +57,24 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
           body: JSON.stringify(body),
         });
         if (!res.ok) throw new Error("failed");
+        if (kind === "inventory") {
+          // goods bought: every line item goes to stock too (whole bill as one item if no lines were read)
+          const lines = body.items?.length ? body.items : [{ name: body.title, qty: 1, amount: body.amount }];
+          for (const it of lines) {
+            const qty = it.qty || 1;
+            await apiFetch("/api/inventory", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                itemName: it.name,
+                quantityAvailable: qty,
+                price: it.amount / qty,
+                vendorName: body.vendor,
+                vendorGstNumber: gstNumber || null,
+              }),
+            });
+          }
+        }
         done++;
       } catch {
         left.push(row); // stays on screen so it can be fixed and saved again
@@ -71,20 +99,20 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
     >
       <DialogTrigger asChild>
         <Button size="lg" variant="outline" className="gap-2 border-2 border-black">
-          <FileSpreadsheet className="h-5 w-5" /> Import Excel
+          <FileSpreadsheet className="h-5 w-5" /> Import Bill
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-black">Import bill from Excel</DialogTitle>
+          <DialogTitle className="text-2xl font-black">Import bill (PDF / Excel)</DialogTitle>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">
-          Upload one bill (items and total) or an expense register (one row per expense, with a Date column). Details are filled
+          Upload a PDF bill and it is identified automatically (Meta bill = Marketing, Claude bill = Software, goods from Amazon or any shop = also added to Inventory). Or upload one bill (items and total) or an expense register (one row per expense, with a Date column). Details are filled
           automatically; check them before saving.
         </p>
         <input
           type="file"
-          accept=".xlsx,.xls,.csv"
+          accept=".xlsx,.xls,.csv,.pdf"
           onChange={(e) => {
             const file = e.target.files?.[0];
             e.target.value = "";
@@ -115,9 +143,10 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
                       {!!r.items?.length && <span className="text-muted-foreground">{r.items.length} items (shown in the PDF)</span>}
                     </td>
                     <td className="p-1">
-                      <select className={cell} value={r.category} onChange={(e) => patch(i, { category: e.target.value })}>
+                      <select className={cell} value={r.category} onChange={(e) => patch(i, { category: e.target.value, kind: e.target.value === "inventory" ? "inventory" : "expense" })}>
                         {EXPENSE_CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
                       </select>
+                      {r.kind === "inventory" && <span className="text-emerald-700">Also added to Inventory</span>}
                     </td>
                     <td className="p-1"><input className={cell} value={r.vendor} onChange={(e) => patch(i, { vendor: e.target.value })} /></td>
                     <td className="p-1"><input className={cell} value={r.reference} onChange={(e) => patch(i, { reference: e.target.value })} /></td>

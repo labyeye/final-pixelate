@@ -104,6 +104,7 @@
   "/api/auth/security/route": "app/api/auth/security/route.js",
   "/api/auth/sessions/route": "app/api/auth/sessions/route.js",
   "/api/auth/unlock/route": "app/api/auth/unlock/route.js",
+  "/api/bills/analyze/route": "app/api/bills/analyze/route.js",
   "/api/blogs/[id]/route": "app/api/blogs/[id]/route.js",
   "/api/blogs/route": "app/api/blogs/route.js",
   "/api/bookings/[id]/invoice/route": "app/api/bookings/[id]/invoice/route.js",

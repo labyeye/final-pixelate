@@ -1,0 +1,3 @@
+{
+  "/api/bills/analyze/route": "app/api/bills/analyze/route.js"
+}

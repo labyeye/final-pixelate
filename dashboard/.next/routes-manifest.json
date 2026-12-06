@@ -617,6 +617,12 @@
       "namedRegex": "^/api/auth/unlock(?:/)?$"
     },
     {
+      "page": "/api/bills/analyze",
+      "regex": "^/api/bills/analyze(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/bills/analyze(?:/)?$"
+    },
+    {
       "page": "/api/blogs",
       "regex": "^/api/blogs(?:/)?$",
       "routeKeys": {},

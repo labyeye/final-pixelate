@@ -47,6 +47,7 @@ interface Review {
   workDone: string;
   rating: number;
   message: string;
+  photo?: string;
   approved: boolean;
   createdAt: string;
   updatedAt?: string;
@@ -302,10 +303,15 @@ export default function ReviewsPage() {
               reviews.map((review) => (
                 <TableRow key={review._id}>
                   <TableCell>
-                    <div>
-                      <div className="font-medium">{review.name}</div>
-                      <div className="text-sm text-muted-foreground">
-                        {review.email}
+                    <div className="flex items-center gap-3">
+                      {review.photo && (
+                        <img src={review.photo} alt="" className="h-10 w-10 rounded-md object-cover" />
+                      )}
+                      <div>
+                        <div className="font-medium">{review.name}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {review.email}
+                        </div>
                       </div>
                     </div>
                   </TableCell>
@@ -377,6 +383,9 @@ export default function ReviewsPage() {
           <div key={review._id} className="border-2 border-black bg-white">
             <div className="divide-y divide-gray-100">
               <div className="px-3 py-2">
+                {review.photo && (
+                  <img src={review.photo} alt="" className="mb-2 h-12 w-12 rounded-md object-cover" />
+                )}
                 <div className="font-bold text-base">{review.name}</div>
                 <div className="text-xs text-muted-foreground">{review.email}</div>
               </div>
