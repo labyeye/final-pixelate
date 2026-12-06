@@ -9,7 +9,7 @@ import { requireAuth } from "@/lib/require-auth";
 export const runtime = "nodejs";
 const run = promisify(execFile);
 
-// PDF in, what-is-this JSON out (scripts/bill_reader.py). Python must be on the server (PYTHON_BIN to override).
+// PDF in, what-is-this JSON out (scripts/bill_reader.py). Python must be on the server (PYTHON_BIN to override, e.g. `python` on Windows dev).
 export async function POST(request: NextRequest) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
     const pdf = path.join(dir, "bill.pdf");
     await writeFile(pdf, buf);
     const { stdout } = await run(
-      process.env.PYTHON_BIN || (process.platform === "win32" ? "python" : "python3"),
+      process.env.PYTHON_BIN || "python3",
       [path.join(process.cwd(), "scripts", "bill_reader.py"), pdf],
       { timeout: 30000 },
     );
