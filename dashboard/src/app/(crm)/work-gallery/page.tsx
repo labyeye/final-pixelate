@@ -28,6 +28,8 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
 import { SuccessModal } from "@/components/ui/success-modal";
+import { LocationPicker } from "@/components/work-gallery/location-picker";
+import { formatDate } from "@/lib/format-date";
 
 const formSchema = z.object({
   title: z.string().min(1),
@@ -45,6 +47,8 @@ const formSchema = z.object({
     "none",
   ]),
   brand: z.string().optional(),
+  location_state: z.string().optional(),
+  location_city: z.string().optional(),
   thumbnailBase64: z.string().optional(),
   note: z.string().optional(),
 });
@@ -72,6 +76,8 @@ export default function WorkGalleryPage() {
       rating: 0,
       showOn: "none",
       brand: "",
+      location_state: "",
+      location_city: "",
     },
   });
 
@@ -207,6 +213,8 @@ export default function WorkGalleryPage() {
       rating: Number(it.rating ?? 0),
       showOn: it.showOn || "none",
       brand: it.brand || "",
+      location_state: it.location_state || "",
+      location_city: it.location_city || "",
       thumbnailBase64: it.thumbnailBase64 || "",
       note: it.note || "",
     });
@@ -299,6 +307,14 @@ export default function WorkGalleryPage() {
                 </select>
               </div>
 
+              <LocationPicker
+                state={form.watch("location_state") || ""}
+                city={form.watch("location_city") || ""}
+                onChange={(s, c) => {
+                  form.setValue("location_state", s);
+                  form.setValue("location_city", c);
+                }}
+              />
               {form.watch("showOn") === "software-development" && (
                 <div>
                   <label className="block text-sm font-medium">
@@ -384,6 +400,9 @@ export default function WorkGalleryPage() {
               <TableHead>Tech</TableHead>
               <TableHead className="text-right">Rating</TableHead>
               <TableHead>Show On</TableHead>
+              <TableHead>Location</TableHead>
+              <TableHead>Added On</TableHead>
+              <TableHead>Added By</TableHead>
               <TableHead>Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -396,6 +415,9 @@ export default function WorkGalleryPage() {
                 <TableCell>{it.tech}</TableCell>
                 <TableCell className="text-right">{it.rating ?? "-"}</TableCell>
                 <TableCell>{it.showOn ?? "none"}</TableCell>
+                <TableCell>{it.location_city && it.location_state ? `${it.location_city}, ${it.location_state}` : "-"}</TableCell>
+                <TableCell>{formatDate(it.createdAt)}</TableCell>
+                <TableCell>{it.createdByName || "-"}</TableCell>
                 <TableCell>
                   <div className="flex gap-2">
                     <Button size="sm" onClick={() => window.open(it.link || "#", "_blank")}>Open</Button>
@@ -429,6 +451,10 @@ export default function WorkGalleryPage() {
               <div className="flex justify-between items-center px-3 py-2">
                 <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Show On</span>
                 <span className="text-sm">{it.showOn ?? "none"}</span>
+              </div>
+              <div className="flex justify-between items-center px-3 py-2">
+                <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Added</span>
+                <span className="text-sm text-right">{formatDate(it.createdAt)} · {it.createdByName || "-"}</span>
               </div>
               {it.rating != null && <div className="flex justify-between items-center px-3 py-2">
                 <span className="text-[10px] font-black tracking-widest text-muted-foreground uppercase min-w-[80px]">Rating</span>

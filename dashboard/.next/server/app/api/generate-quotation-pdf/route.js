@@ -1,6 +1,6 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/generate-quotation-pdf/route.js")
 R.c("server/chunks/[root-of-the-server]__b952c1dc._.js")
-R.c("server/chunks/[root-of-the-server]__84b49fd3._.js")
+R.c("server/chunks/[root-of-the-server]__61139523._.js")
 R.c("server/chunks/node_modules_next_dist_esm_build_templates_app-route_e17d9ac9.js")
 R.c("server/chunks/node_modules_next_0700e68e._.js")
 R.c("server/chunks/node_modules_nodemailer_lib_39d13c62._.js")

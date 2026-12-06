@@ -35,6 +35,7 @@ export async function PUT(
   try {
     const { id } = await params;
     const body = await request.json();
+    delete body.createdAt; delete body.createdBy; delete body.createdByName;
     console.debug("[api/work-gallery/[id]] PUT body:", body);
     const updated = await svc.updateById("workGallery", id, {
       ...body,

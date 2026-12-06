@@ -1,5 +1,5 @@
 var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/invoices/[id]/payment-link/route.js")
-R.c("server/chunks/[root-of-the-server]__84b49fd3._.js")
+R.c("server/chunks/[root-of-the-server]__61139523._.js")
 R.c("server/chunks/node_modules_next_0700e68e._.js")
 R.c("server/chunks/_79337e0e._.js")
 R.c("server/chunks/node_modules_nodemailer_lib_39d13c62._.js")

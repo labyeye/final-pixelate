@@ -18,6 +18,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
 import { ArrowLeft, Plus, X, Upload } from "lucide-react";
 import Link from "next/link";
+import { LocationPicker } from "./location-picker";
 
 /* ─── types ─── */
 export interface GalleryImage { url: string; caption: string }
@@ -538,14 +539,7 @@ export default function WorkGalleryForm({ mode, initialData, itemId }: Props) {
             </FieldGroup>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4">
-            <FieldGroup label="Project City" hint="Use the city name used in its website location URL.">
-              <Input value={data.location_city} onChange={(e) => set("location_city", e.target.value)} placeholder="e.g. Surat" />
-            </FieldGroup>
-            <FieldGroup label="Project State / UT" hint="Both city and state are required before publishing.">
-              <Input value={data.location_state} onChange={(e) => set("location_state", e.target.value)} placeholder="e.g. Gujarat" />
-            </FieldGroup>
-          </div>
+          <LocationPicker state={data.location_state} city={data.location_city} onChange={(s, c) => setData((p) => ({ ...p, location_state: s, location_city: c }))} />
 
           <FieldGroup label="Short Description" required hint={`${data.short_description.length}/200 chars`}>
             <Textarea maxLength={200} rows={2} value={data.short_description}

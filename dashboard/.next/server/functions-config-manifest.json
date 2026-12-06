@@ -2,10 +2,10 @@
   "version": 1,
   "functions": {
     "/api/agreements/[id]/pdf": {},
-    "/api/bills/analyze": {},
     "/api/cron/deactivate-expired-subscriptions": {
       "maxDuration": 300
     },
+    "/api/bills/analyze": {},
     "/uploads/expense-bills/[name]": {}
   }
 }

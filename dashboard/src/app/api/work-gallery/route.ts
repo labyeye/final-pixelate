@@ -55,7 +55,19 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const col = await svc.getCollection("workGallery");
-    const res = await col.insertOne({ ...body, createdAt: new Date() });
+    // who added it: optional token (route stays open for existing callers)
+    let createdBy = "", createdByName = "";
+    try {
+      const { verifyToken } = await import("@/lib/auth");
+      const d: any = verifyToken((request.headers.get("authorization") || "").replace("Bearer ", ""));
+      if (d) {
+        const { findUserById } = await import("@/lib/security");
+        const u: any = await findUserById(d.id);
+        createdBy = String(d.id);
+        createdByName = u?.name || u?.email || d.email || "";
+      }
+    } catch {}
+    const res = await col.insertOne({ ...body, createdAt: new Date(), createdBy, createdByName });
     return NextResponse.json(
       { ...body, _id: res.insertedId },
       { status: 201, headers: CORS_HEADERS },

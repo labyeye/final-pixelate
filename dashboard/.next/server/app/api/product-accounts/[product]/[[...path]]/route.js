@@ -1,6 +1,6 @@
 var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/product-accounts/[product]/[[...path]]/route.js")
 R.c("server/chunks/src_lib_9de26f20._.js")
-R.c("server/chunks/[root-of-the-server]__84b49fd3._.js")
+R.c("server/chunks/[root-of-the-server]__61139523._.js")
 R.c("server/chunks/[root-of-the-server]__6dccc211._.js")
 R.c("server/chunks/node_modules_semver_fa4af7f7._.js")
 R.c("server/chunks/node_modules_next_dist_esm_build_templates_app-route_584d1287.js")
