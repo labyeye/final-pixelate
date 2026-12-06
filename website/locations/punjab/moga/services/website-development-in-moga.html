@@ -691,6 +691,479 @@
             </div>
           </div>
         </section>
+<style>
+.ind-grid.ind-compact{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ind-grid.ind-compact .ind-card:nth-child(n+7){display:none}
+@media(max-width:900px){.ind-grid.ind-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ind-grid.ind-compact{grid-template-columns:1fr}}
+.pn-tech-grid li:nth-child(n+11){display:none}
+.wd-steps{padding:70px 24px;text-align:center;background:#fff}
+.wd-steps h2,.wd-price h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}
+.wd-steps ol{list-style:none;margin:36px auto 0;padding:0;max-width:1100px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.wd-steps li{padding:24px;border:1px solid rgba(5,75,171,.16);border-radius:16px}
+.wd-steps li b{display:block;color:#f97316;font-size:1.6rem}
+.wd-steps li strong{display:block;margin:6px 0}
+.wd-price{padding:70px 24px;background:#fff7ed;text-align:center}
+.wd-price ul{list-style:none;margin:28px auto;padding:0;max-width:900px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.wd-price li{background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.wd-price .amt{display:block;font-size:1.9rem;font-weight:800;color:#f97316}
+.wd-more{max-width:1100px;margin:30px auto;padding:0 24px}.wd-more>summary{cursor:pointer;font-weight:700;font-size:1.1rem}
+.wd-final{padding:80px 24px;text-align:center;background:#fff}
+.wd-final h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 24px}
+@media(max-width:800px){.wd-steps ol,.wd-price ul{grid-template-columns:1fr}}
+</style>
+
+
+      <section class="crm-section">
+        <div class="container">
+          <div style="text-align: center; margin-bottom: 34px">
+            <h2 class="crm-heading">Types of Website Development in Moga</h2>
+            <p class="crm-subheading">
+              The right kind of website for your goals &mdash; from corporate sites and online stores
+              to education portals, event sites, sports platforms and custom web applications.
+            </p>
+          </div>
+          <div class="ind-grid ind-cols-3" id="webTypesGrid">
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">01</span>
+                <span class="ind-arrow"><i class="fa-solid fa-briefcase"></i></span>
+              </div>
+              <h3 class="ind-title">Corporate &amp; Business Websites</h3>
+              <p class="ind-desc">Professional websites for companies, startups and service businesses, with clear service pages, team and portfolio sections, lead forms and SEO-ready structure that build trust and bring enquiries.</p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">02</span>
+                <span class="ind-arrow"><i class="fa-solid fa-champagne-glasses"></i></span>
+              </div>
+              <h3 class="ind-title">Event &amp; Wedding Websites</h3>
+              <p class="ind-desc">Elegant, mobile-friendly sites for weddings and events with schedules, venue maps, photo galleries, RSVP forms and shareable invitations that guests can use in seconds.</p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">03</span>
+                <span class="ind-arrow"><i class="fa-solid fa-cart-shopping"></i></span>
+              </div>
+              <h3 class="ind-title">Ecommerce &amp; Marketplace Websites</h3>
+              <p class="ind-desc">Online stores and multi-vendor marketplaces with product catalogues, search and filters, secure payments and order tracking that make buying easy and selling scalable.</p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">04</span>
+                <span class="ind-arrow"><i class="fa-solid fa-graduation-cap"></i></span>
+              </div>
+              <h3 class="ind-title">Education &amp; School Portals</h3>
+              <p class="ind-desc">Websites for schools, colleges and coaching institutes with admissions, notices, results, fee payments and student or parent logins in one place.</p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">05</span>
+                <span class="ind-arrow"><i class="fa-solid fa-futbol"></i></span>
+              </div>
+              <h3 class="ind-title">Sports &amp; Club Websites</h3>
+              <p class="ind-desc">Websites for sports academies, clubs and teams with fixtures, member registration, event calendars, coach profiles and online fee collection.</p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">06</span>
+                <span class="ind-arrow"><i class="fa-solid fa-laptop-code"></i></span>
+              </div>
+              <h3 class="ind-title">Custom Web Applications</h3>
+              <p class="ind-desc">Tailor-made web apps, dashboards and portals built around your workflow, with custom logins, integrations and automation when a ready-made website is not enough.</p>
+            </div>
+          </div>
+        </div>
+        <script>
+          document.addEventListener("DOMContentLoaded", function () {
+            var c = document.querySelectorAll("#webTypesGrid .ind-card");
+            if (!("IntersectionObserver" in window)) return c.forEach(function (x) { x.classList.add("is-visible"); });
+            var io = new IntersectionObserver(function (es) {
+              es.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+              });
+            }, { threshold: 0.15 });
+            c.forEach(function (x) { io.observe(x); });
+          });
+        </script>
+      </section>
+<section
+      class="testimonials-section"
+      data-review-filter="Web Development"
+      style="
+        position: relative;
+        width: 100%;
+        background: white;
+        padding: 80px 0px 80px 0px;
+      "
+    >
+      <div class="testimonials-wrap">
+        <div class="heading-wrap testimonials-heading">
+          <h2 class="h2 text-linear" style="font-size: clamp(2rem, 4vw, 5rem)">
+            Testimonials
+          </h2>
+          <p
+            class="p-text-02 text-white-70"
+            style="
+              display: block;
+              font-size: clamp(1rem, 1vw, 1.25rem);
+              margin-top: 20px;
+              color: var(--tertiary-900);
+              max-width: 100%;
+            "
+          >
+            What our clients say about working with us
+          </p>
+        </div>
+
+        <div class="testimonials-carousel-wrap">
+          <button
+            type="button"
+            class="carousel-btn prev-btn"
+            aria-label="Previous testimonial"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15 18L9 12L15 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <div class="testimonials-carousel">
+            <div class="testimonials-track" id="testimonialsTrack">
+              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
+              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
+              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="carousel-btn next-btn"
+            aria-label="Next testimonial"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M9 18L15 12L9 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="carousel-indicators" id="carouselIndicators"></div>
+      </div>
+    </section>
+<section class="wd-steps"><h2>How We Build Your Website</h2><ol>
+<li><b>01</b><strong>Discovery</strong>We learn your business, customers and goals.</li>
+<li><b>02</b><strong>Design</strong>Wireframes and visuals that match your brand.</li>
+<li><b>03</b><strong>Development</strong>Fast, secure, mobile-first code.</li>
+<li><b>04</b><strong>Launch</strong>Testing, go-live and ongoing support.</li></ol></section>
+
+
+      <section class="portfolio-works pn-webdev-portfolio">
+        <div class="container">
+          <div class="heading-wrap">
+            <h2
+              style="
+                margin-bottom: 30px;
+                font-size: clamp(2rem, 4vw, 5rem);
+                color: var(--primary-900);
+                line-height: 1.2;
+              "
+            >
+              Our Recent Work
+            </h2>
+          </div>
+          <div
+            id="portfolio-grid"
+            class="portfolio-grid"
+            data-service="web-development"
+            data-details-url="../../../../pages/portfolio-details.html"
+            data-placeholder-url="../../../../assets/placeholder.png"
+          ></div>
+        </div>
+      </section>
+
+
+      <section class="wd-info" aria-labelledby="wd-info-title">
+        <style>
+          .wd-info {
+            padding: 64px 20px;
+            background: #fff;
+          }
+          .wd-info__wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+          }
+          .wd-info h2 {
+            color: var(--primary-900, #044bab);
+            font-size: clamp(2rem, 4vw, 3.4rem);
+            font-weight: 400;
+            margin: 0 0 18px;
+            line-height: 1.25;
+          }
+          .wd-info p {
+            color: var(--tertiary-800, #515152);
+            font-size: 1.02rem;
+            line-height: 1.75;
+            margin: 0 0 14px;
+          }
+          .wd-info__block {
+            padding: 36px 0;
+            border-bottom: 1px solid var(--tertiary-400, #f2f2f2);
+          }
+          .wd-info__block:last-child {
+            border-bottom: 0;
+          }
+          .wd-info__list {
+            list-style: none;
+            margin: 16px 0 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+          }
+          .wd-info__list li {
+            background: var(--primary-400, #d4e1f0);
+            border-radius: 12px;
+            padding: 16px 18px;
+            color: var(--tertiary-800, #515152);
+            font-size: 0.98rem;
+            line-height: 1.6;
+          }
+          .wd-info__list strong {
+            display: block;
+            color: var(--primary-900, #044bab);
+            margin-bottom: 4px;
+          }
+          .wd-info__ic {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--primary-900, #044bab);
+            color: #fff;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+          }
+          .wd-info__stats {
+            list-style: none;
+            margin: 20px 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+          }
+          .wd-info__stats li {
+            border: 1px solid var(--primary-400, #d4e1f0);
+            border-radius: 12px;
+            padding: 18px;
+            color: var(--tertiary-800, #515152);
+            line-height: 1.6;
+            font-size: 0.98rem;
+          }
+          .wd-info__stats span {
+            display: block;
+            color: var(--secondary-900, #fa731b);
+            font-size: 2.4rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 6px;
+          }
+          .wd-info__cta {
+            display: inline-block;
+            margin-top: 10px;
+            background: var(--secondary-900, #fa731b);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+          }
+          .wd-info__split {
+            display: grid;
+            grid-template-columns: minmax(240px, 380px) 1fr;
+            gap: 48px;
+            align-items: center;
+          }
+          .wd-info__split--rev {
+            grid-template-columns: 1fr minmax(240px, 380px);
+          }
+          .wd-info__split--rev .wd-info__fig {
+            order: 2;
+          }
+          .wd-info__fig {
+            margin: 0;
+            padding: 24px 20px 0;
+            height: 480px;
+            box-sizing: border-box;
+            border-radius: 24px;
+            background: linear-gradient(
+              160deg,
+              var(--primary-400, #d4e1f0),
+              #fff 85%
+            );
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+          }
+          .wd-info__fig img {
+            height: 100%;
+            width: auto;
+            max-width: 100%;
+            object-fit: contain;
+            display: block;
+          }
+          .wd-info__split .wd-info__list {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .wd-info__split .wd-info__list li {
+            display: flex;
+            flex-direction: column;
+          }
+          @media (max-width: 900px) {
+            .wd-info__split,
+            .wd-info__split--rev {
+              grid-template-columns: 1fr;
+              gap: 24px;
+            }
+            .wd-info__split--rev .wd-info__fig {
+              order: 0;
+            }
+            .wd-info__fig {
+              height: 380px;
+            }
+          }
+          @media (max-width: 600px) {
+            .wd-info {
+              padding: 40px 16px;
+            }
+            .wd-info__block {
+              padding: 26px 0;
+            }
+            .wd-info__split .wd-info__list {
+              grid-template-columns: 1fr;
+            }
+          }
+        </style>
+        <div class="wd-info__wrap">
+          <div class="wd-info__block wd-info__split wd-info__split--rev">
+            <figure class="wd-info__fig">
+              <img
+                src="https://www.pixelatenest.com/assets/images/services/webdev/why-pixelatenest.webp"
+                alt="Pixelate Nest team member ready to help with your website design"
+                width="485"
+                height="855"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+            <div class="wd-info__body">
+              <h2>
+                Why Choose Pixelate Nest as the Best Website Design Company in
+                Moga?
+              </h2>
+              <p>
+                If you need a web development company near you in Moga, Punjab,
+                we work with you from the first idea to launch. We do not just
+                make a good-looking page. We plan your website around what your
+                customers search for and what you want them to do: call, fill
+                the form or buy.
+              </p>
+              <p>
+                As a website design and web development company in Moga, Punjab,
+                we handle the whole journey: planning, custom website
+                development, responsive web design, content, SEO setup and
+                launch. Whether you need a simple business website, an
+                e-commerce store, a WordPress site or a complete website
+                redesign, one team takes care of it from start to finish.
+              </p>
+              <ul class="wd-info__list">
+                <li>
+                  <i
+                    class="fa-solid fa-pen-ruler wd-info__ic"
+                    aria-hidden="true"
+                  ></i
+                  ><strong>Custom design</strong>No copy-paste templates. Every
+                  site is designed around your brand and your audience.
+                </li>
+                <li>
+                  <i
+                    class="fa-solid fa-mobile-screen wd-info__ic"
+                    aria-hidden="true"
+                  ></i
+                  ><strong>Mobile-first and fast</strong>Most visitors come from
+                  phones, so we build for small screens and quick loading first.
+                </li>
+                <li>
+                  <i
+                    class="fa-solid fa-chart-line wd-info__ic"
+                    aria-hidden="true"
+                  ></i
+                  ><strong>SEO built in</strong>Clean structure, proper titles
+                  and speed fixes are part of the build, not an add-on.
+                </li>
+                <li>
+                  <i class="fa-solid fa-tags wd-info__ic" aria-hidden="true"></i
+                  ><strong>Clear pricing, clear timeline</strong>You know the
+                  scope, cost and delivery date before we begin.
+                </li>
+                <li>
+                  <i
+                    class="fa-solid fa-headset wd-info__ic"
+                    aria-hidden="true"
+                  ></i
+                  ><strong>Support after launch</strong>Hosting, updates and
+                  fixes are handled by the same team that built your site.
+                </li>
+                <li>
+                  <i
+                    class="fa-solid fa-location-dot wd-info__ic"
+                    aria-hidden="true"
+                  ></i
+                  ><strong>Local understanding</strong>We work with businesses
+                  in Moga and across Punjab and understand how local customers
+                  search and decide.
+                </li>
+              </ul>
+              <p>
+                Every website we deliver is mobile-friendly, fast and
+                search-engine-friendly, so people in Moga can find you on Google
+                and contact you easily. After launch we also look after website
+                maintenance, hosting and security, so your site stays updated
+                and keeps bringing you enquiries.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+<section class="wd-price" id="pricing"><h2>Website Development Pricing</h2><ul>
+<li>Basic Website<span class="amt">from ₹15,000</span></li>
+<li>E-commerce Store<span class="amt">from ₹35,000</span></li>
+<li>Custom Web App<span class="amt">from ₹50,000</span></li></ul>
+<a href="https://www.pixelatenest.com/pages/contact.html" class="hero-cta-button">Get a Custom Quote <span class="cta-arrow">→</span></a></section>
+
       </div>
       <section
         class="services-section"
@@ -882,7 +1355,7 @@
                 long-term business growth.
               </p>
             </div>
-            <div class="ind-grid" id="indGrid">
+            <div class="ind-grid ind-compact" id="indGrid">
               <a
                 class="ind-card"
                 href="https://www.pixelatenest.com/industries/ecommerce.html"
@@ -1296,370 +1769,6 @@
         </div>
       </section>
 
-      <section class="crm-section">
-        <div class="container">
-          <div style="text-align: center; margin-bottom: 34px">
-            <h2 class="crm-heading">Types of Website Development in Moga</h2>
-            <p class="crm-subheading">
-              The right kind of website for your goals &mdash; from corporate sites and online stores
-              to education portals, event sites, sports platforms and custom web applications.
-            </p>
-          </div>
-          <div class="ind-grid ind-cols-3" id="webTypesGrid">
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">01</span>
-                <span class="ind-arrow"><i class="fa-solid fa-briefcase"></i></span>
-              </div>
-              <h3 class="ind-title">Corporate &amp; Business Websites</h3>
-              <p class="ind-desc">Professional websites for companies, startups and service businesses, with clear service pages, team and portfolio sections, lead forms and SEO-ready structure that build trust and bring enquiries.</p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">02</span>
-                <span class="ind-arrow"><i class="fa-solid fa-champagne-glasses"></i></span>
-              </div>
-              <h3 class="ind-title">Event &amp; Wedding Websites</h3>
-              <p class="ind-desc">Elegant, mobile-friendly sites for weddings and events with schedules, venue maps, photo galleries, RSVP forms and shareable invitations that guests can use in seconds.</p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">03</span>
-                <span class="ind-arrow"><i class="fa-solid fa-cart-shopping"></i></span>
-              </div>
-              <h3 class="ind-title">Ecommerce &amp; Marketplace Websites</h3>
-              <p class="ind-desc">Online stores and multi-vendor marketplaces with product catalogues, search and filters, secure payments and order tracking that make buying easy and selling scalable.</p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">04</span>
-                <span class="ind-arrow"><i class="fa-solid fa-graduation-cap"></i></span>
-              </div>
-              <h3 class="ind-title">Education &amp; School Portals</h3>
-              <p class="ind-desc">Websites for schools, colleges and coaching institutes with admissions, notices, results, fee payments and student or parent logins in one place.</p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">05</span>
-                <span class="ind-arrow"><i class="fa-solid fa-futbol"></i></span>
-              </div>
-              <h3 class="ind-title">Sports &amp; Club Websites</h3>
-              <p class="ind-desc">Websites for sports academies, clubs and teams with fixtures, member registration, event calendars, coach profiles and online fee collection.</p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">06</span>
-                <span class="ind-arrow"><i class="fa-solid fa-laptop-code"></i></span>
-              </div>
-              <h3 class="ind-title">Custom Web Applications</h3>
-              <p class="ind-desc">Tailor-made web apps, dashboards and portals built around your workflow, with custom logins, integrations and automation when a ready-made website is not enough.</p>
-            </div>
-          </div>
-        </div>
-        <script>
-          document.addEventListener("DOMContentLoaded", function () {
-            var c = document.querySelectorAll("#webTypesGrid .ind-card");
-            if (!("IntersectionObserver" in window)) return c.forEach(function (x) { x.classList.add("is-visible"); });
-            var io = new IntersectionObserver(function (es) {
-              es.forEach(function (e) {
-                if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
-              });
-            }, { threshold: 0.15 });
-            c.forEach(function (x) { io.observe(x); });
-          });
-        </script>
-      </section>
-
-      <section class="crm-section crm-muted-bg">
-        <div class="container" style="text-align: center">
-          <span class="crm-pill"
-            ><i class="fa-solid fa-bullseye"></i> Web Development Company in
-            Moga</span
-          >
-          <h2 class="crm-heading">
-            Websites Built to Perform, Not Just Look Good
-          </h2>
-          <p class="crm-section-lead" style="margin: 0 auto">
-            Pixelate Nest designs and develops responsive, SEO-optimized
-            websites for businesses in Moga. From landing pages to complex web
-            applications, every build is fast, secure, and easy to manage.
-          </p>
-        </div>
-      </section>
-
-      <section class="crm-section">
-        <div class="container">
-          <div style="text-align: center; margin-bottom: 34px">
-            <h2 class="crm-heading">Core Web Development Capabilities</h2>
-            <p class="crm-subheading">
-              A complete web development offering for businesses of every size
-              in Moga.
-            </p>
-          </div>
-          <div class="ind-grid ind-cols-3">
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">01</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-palette"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">Custom Website Design</h3>
-              <p class="ind-desc">
-                Pixel-perfect, brand-aligned designs crafted for your business
-                goals, not generic templates.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">02</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-mobile-screen-button"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">Responsive Development</h3>
-              <p class="ind-desc">
-                Every site is built mobile-first and tested across devices for a
-                flawless experience.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">03</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-cart-shopping"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">E-commerce Development</h3>
-              <p class="ind-desc">
-                Secure, scalable online stores with payment gateway integration
-                and inventory management.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">04</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-magnifying-glass-chart"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">SEO-Ready Architecture</h3>
-              <p class="ind-desc">
-                Clean code, fast load times, and structured data built in from
-                day one for better rankings.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">05</span>
-                <span class="ind-arrow"><i class="fa-solid fa-clock"></i></span>
-              </div>
-              <h3 class="ind-title">CMS & Admin Panels</h3>
-              <p class="ind-desc">
-                Easy-to-use content management so your team can update pages
-                without touching code.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">06</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-screwdriver-wrench"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">Ongoing Maintenance</h3>
-              <p class="ind-desc">
-                Regular updates, backups, and performance monitoring to keep
-                your site running smoothly.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="pn-section" id="pn-section">
-        <div class="pn-container">
-          <div class="pn-header">
-            <span class="pn-eyebrow">OUR PROCESS</span>
-            <h2 class="pn-headline">How We Build Your Website</h2>
-            <p class="pn-subtext">
-              A clear, structured process from first call to final delivery.
-            </p>
-          </div>
-          <div class="pn-snake" id="pn-snake">
-            <svg id="pn-svg" class="pn-svg" aria-hidden="true">
-              <path
-                id="pn-path-bg"
-                fill="none"
-                stroke="#e5e7eb"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                id="pn-path-fg"
-                fill="none"
-                stroke="#f97316"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <div class="pn-row pn-ltr">
-              <div class="pn-step" data-index="0">
-                <div class="pn-num">01</div>
-                <div class="pn-circle">
-                  <i class="fa-solid fa-lightbulb"></i>
-                </div>
-                <h3 class="pn-label">Discovery &amp; Strategy</h3>
-                <p class="pn-desc">
-                  We study your business, audience, and goals to map out the
-                  right structure and features.
-                </p>
-              </div>
-              <div class="pn-step" data-index="1">
-                <div class="pn-num">02</div>
-                <div class="pn-circle">
-                  <i class="fa-solid fa-pen-ruler"></i>
-                </div>
-                <h3 class="pn-label">UI / UX Design</h3>
-                <p class="pn-desc">
-                  Wireframes and visual designs that balance brand identity with
-                  usability.
-                </p>
-              </div>
-              <div class="pn-step" data-index="2">
-                <div class="pn-num">03</div>
-                <div class="pn-circle"><i class="fa-solid fa-code"></i></div>
-                <h3 class="pn-label">Development</h3>
-                <p class="pn-desc">
-                  Clean, scalable code built on modern frameworks for speed and
-                  reliability.
-                </p>
-              </div>
-            </div>
-
-            <div class="pn-row pn-rtl">
-              <div class="pn-step" data-index="3">
-                <div class="pn-num">04</div>
-                <div class="pn-circle">
-                  <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <h3 class="pn-label">Testing &amp; QA</h3>
-                <p class="pn-desc">
-                  Cross-browser and cross-device testing to catch issues before
-                  launch.
-                </p>
-              </div>
-              <div class="pn-step" data-index="4">
-                <div class="pn-num">05</div>
-                <div class="pn-circle"><i class="fa-solid fa-rocket"></i></div>
-                <h3 class="pn-label">Launch</h3>
-                <p class="pn-desc">
-                  Smooth go-live with DNS setup, deployment, and monitoring from
-                  day one.
-                </p>
-              </div>
-              <div class="pn-step" data-index="5">
-                <div class="pn-num">06</div>
-                <div class="pn-circle"><i class="fa-solid fa-headset"></i></div>
-                <h3 class="pn-label">Support &amp; Maintenance</h3>
-                <p class="pn-desc">
-                  Ongoing updates, backups, and dedicated support so you can
-                  focus on growth.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="portfolio-works pn-webdev-portfolio">
-        <div class="container">
-          <div class="heading-wrap">
-            <h2
-              style="
-                margin-bottom: 30px;
-                font-size: clamp(2rem, 4vw, 5rem);
-                color: var(--primary-900);
-                line-height: 1.2;
-              "
-            >
-              Portfolio We Did in Moga
-            </h2>
-          </div>
-          <div
-            id="portfolio-grid"
-            class="portfolio-grid"
-            data-service="web-development"
-            data-details-url="../../../../pages/portfolio-details.html"
-            data-placeholder-url="../../../../assets/placeholder.png"
-          ></div>
-        </div>
-      </section>
-
-      <section class="crm-section">
-        <div class="container">
-          <div style="text-align: center; margin-bottom: 30px">
-            <h2 class="crm-heading">Business Benefits of Web Development</h2>
-            <p class="crm-subheading">
-              The measurable outcomes business owners care about most.
-            </p>
-          </div>
-          <div class="ind-grid ind-cols-4">
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">01</span>
-                <span class="ind-arrow"><i class="fa-solid fa-clock"></i></span>
-              </div>
-              <h3 class="ind-title">Faster Load Times</h3>
-              <p class="ind-desc">
-                Optimized assets and clean code mean visitors don't bounce
-                before your site loads.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">02</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-magnifying-glass-chart"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">Higher Search Rankings</h3>
-              <p class="ind-desc">
-                SEO-friendly structure helps your business get found on Google
-                in Moga.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">03</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-bullseye"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">More Conversions</h3>
-              <p class="ind-desc">
-                Clear CTAs and intuitive layouts turn visitors into leads and
-                customers.
-              </p>
-            </div>
-            <div class="ind-card">
-              <div class="ind-card-top">
-                <span class="ind-num">04</span>
-                <span class="ind-arrow"
-                  ><i class="fa-solid fa-pen-to-square"></i
-                ></span>
-              </div>
-              <h3 class="ind-title">Easier Content Updates</h3>
-              <p class="ind-desc">
-                Manage pages, blogs, and products yourself without depending on
-                a developer.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section class="pn-tech" aria-labelledby="pn-tech-title">
         <h2
@@ -1879,199 +1988,238 @@
         </ul>
       </section>
 
-      <section class="crm-section crm-muted-bg">
+      <!-- value-guide:end -->
+      <section id="faq" class="crm-section">
         <div class="container">
-          <div class="crm-cta-panel">
-            <h2>
-              Get Started with Web Development in <span data-city>Moga</span>
-            </h2>
-            <p>
-              Partner with Pixelate Nest for web development that's built around
-              your business goals, not generic templates.
+          <div style="text-align: center; margin-bottom: 24px">
+            <h2 class="crm-heading">Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary class="p-text-02">
+                How long does a website project take in Moga?
+              </summary>
+              <p class="p-text-03">
+                Most business websites take 3-5 weeks from kickoff to launch,
+                depending on scope. E-commerce and custom web apps take longer.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="p-text-02">
+                Do you build e-commerce websites?
+              </summary>
+              <p class="p-text-03">
+                Yes. We build secure online stores with payment gateways,
+                inventory tracking, and order management tailored to your
+                business.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="p-text-02">
+                Will my website work well on mobile?
+              </summary>
+              <p class="p-text-03">
+                Absolutely. Every site we build is mobile-first and tested
+                across phones, tablets, and desktops before launch.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="p-text-02">
+                Do you provide website maintenance after launch?
+              </summary>
+              <p class="p-text-03">
+                Yes, we offer ongoing maintenance plans covering updates,
+                backups, security patches, and performance monitoring.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="p-text-02">
+                Can you redesign my existing website?
+              </summary>
+              <p class="p-text-03">
+                Yes. We audit your current site and rebuild it with better
+                design, performance, and SEO without losing your existing
+                content.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+<details class="wd-more"><summary>Read more about website development in Moga</summary>
+
+      <section class="crm-section crm-muted-bg">
+        <div class="container" style="text-align: center">
+          <span class="crm-pill"
+            ><i class="fa-solid fa-bullseye"></i> Web Development Company in
+            Moga</span
+          >
+          <h2 class="crm-heading">
+            Websites Built to Perform, Not Just Look Good
+          </h2>
+          <p class="crm-section-lead" style="margin: 0 auto">
+            Pixelate Nest designs and develops responsive, SEO-optimized
+            websites for businesses in Moga. From landing pages to complex web
+            applications, every build is fast, secure, and easy to manage.
+          </p>
+        </div>
+      </section>
+
+      <section class="crm-section">
+        <div class="container">
+          <div style="text-align: center; margin-bottom: 34px">
+            <h2 class="crm-heading">Core Web Development Capabilities</h2>
+            <p class="crm-subheading">
+              A complete web development offering for businesses of every size
+              in Moga.
             </p>
-            <div class="crm-cta-row">
-              <a
-                href="https://www.pixelatenest.com/pages/contact.html"
-                class="hero-cta-button"
-              >
-                Book Consultation <span class="cta-arrow">→</span>
-              </a>
-              <a
-                href="https://www.pixelatenest.com/pages/contact.html"
-                class="hero-cta-button crm-secondary"
-              >
-                Contact Now <span class="cta-arrow">→</span>
-              </a>
+          </div>
+          <div class="ind-grid ind-cols-3">
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">01</span>
+                <span class="ind-arrow"
+                  ><i class="fa-solid fa-palette"></i
+                ></span>
+              </div>
+              <h3 class="ind-title">Custom Website Design</h3>
+              <p class="ind-desc">
+                Pixel-perfect, brand-aligned designs crafted for your business
+                goals, not generic templates.
+              </p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">02</span>
+                <span class="ind-arrow"
+                  ><i class="fa-solid fa-mobile-screen-button"></i
+                ></span>
+              </div>
+              <h3 class="ind-title">Responsive Development</h3>
+              <p class="ind-desc">
+                Every site is built mobile-first and tested across devices for a
+                flawless experience.
+              </p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">03</span>
+                <span class="ind-arrow"
+                  ><i class="fa-solid fa-cart-shopping"></i
+                ></span>
+              </div>
+              <h3 class="ind-title">E-commerce Development</h3>
+              <p class="ind-desc">
+                Secure, scalable online stores with payment gateway integration
+                and inventory management.
+              </p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">04</span>
+                <span class="ind-arrow"
+                  ><i class="fa-solid fa-magnifying-glass-chart"></i
+                ></span>
+              </div>
+              <h3 class="ind-title">SEO-Ready Architecture</h3>
+              <p class="ind-desc">
+                Clean code, fast load times, and structured data built in from
+                day one for better rankings.
+              </p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">05</span>
+                <span class="ind-arrow"><i class="fa-solid fa-clock"></i></span>
+              </div>
+              <h3 class="ind-title">CMS & Admin Panels</h3>
+              <p class="ind-desc">
+                Easy-to-use content management so your team can update pages
+                without touching code.
+              </p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">06</span>
+                <span class="ind-arrow"
+                  ><i class="fa-solid fa-screwdriver-wrench"></i
+                ></span>
+              </div>
+              <h3 class="ind-title">Ongoing Maintenance</h3>
+              <p class="ind-desc">
+                Regular updates, backups, and performance monitoring to keep
+                your site running smoothly.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="wd-info" aria-labelledby="wd-info-title">
-        <style>
-          .wd-info {
-            padding: 64px 20px;
-            background: #fff;
-          }
-          .wd-info__wrap {
-            max-width: 1100px;
-            margin: 0 auto;
-          }
-          .wd-info h2 {
-            color: var(--primary-900, #044bab);
-            font-size: clamp(2rem, 4vw, 3.4rem);
-            font-weight: 400;
-            margin: 0 0 18px;
-            line-height: 1.25;
-          }
-          .wd-info p {
-            color: var(--tertiary-800, #515152);
-            font-size: 1.02rem;
-            line-height: 1.75;
-            margin: 0 0 14px;
-          }
-          .wd-info__block {
-            padding: 36px 0;
-            border-bottom: 1px solid var(--tertiary-400, #f2f2f2);
-          }
-          .wd-info__block:last-child {
-            border-bottom: 0;
-          }
-          .wd-info__list {
-            list-style: none;
-            margin: 16px 0 0;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px;
-          }
-          .wd-info__list li {
-            background: var(--primary-400, #d4e1f0);
-            border-radius: 12px;
-            padding: 16px 18px;
-            color: var(--tertiary-800, #515152);
-            font-size: 0.98rem;
-            line-height: 1.6;
-          }
-          .wd-info__list strong {
-            display: block;
-            color: var(--primary-900, #044bab);
-            margin-bottom: 4px;
-          }
-          .wd-info__ic {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            background: var(--primary-900, #044bab);
-            color: #fff;
-            font-size: 1.1rem;
-            margin-bottom: 12px;
-          }
-          .wd-info__stats {
-            list-style: none;
-            margin: 20px 0;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-          }
-          .wd-info__stats li {
-            border: 1px solid var(--primary-400, #d4e1f0);
-            border-radius: 12px;
-            padding: 18px;
-            color: var(--tertiary-800, #515152);
-            line-height: 1.6;
-            font-size: 0.98rem;
-          }
-          .wd-info__stats span {
-            display: block;
-            color: var(--secondary-900, #fa731b);
-            font-size: 2.4rem;
-            font-weight: 700;
-            line-height: 1.1;
-            margin-bottom: 6px;
-          }
-          .wd-info__cta {
-            display: inline-block;
-            margin-top: 10px;
-            background: var(--secondary-900, #fa731b);
-            color: #fff;
-            padding: 12px 24px;
-            border-radius: 999px;
-            text-decoration: none;
-            font-weight: 600;
-          }
-          .wd-info__split {
-            display: grid;
-            grid-template-columns: minmax(240px, 380px) 1fr;
-            gap: 48px;
-            align-items: center;
-          }
-          .wd-info__split--rev {
-            grid-template-columns: 1fr minmax(240px, 380px);
-          }
-          .wd-info__split--rev .wd-info__fig {
-            order: 2;
-          }
-          .wd-info__fig {
-            margin: 0;
-            padding: 24px 20px 0;
-            height: 480px;
-            box-sizing: border-box;
-            border-radius: 24px;
-            background: linear-gradient(
-              160deg,
-              var(--primary-400, #d4e1f0),
-              #fff 85%
-            );
-            display: flex;
-            justify-content: center;
-            align-items: flex-end;
-          }
-          .wd-info__fig img {
-            height: 100%;
-            width: auto;
-            max-width: 100%;
-            object-fit: contain;
-            display: block;
-          }
-          .wd-info__split .wd-info__list {
-            grid-template-columns: repeat(2, 1fr);
-          }
-          .wd-info__split .wd-info__list li {
-            display: flex;
-            flex-direction: column;
-          }
-          @media (max-width: 900px) {
-            .wd-info__split,
-            .wd-info__split--rev {
-              grid-template-columns: 1fr;
-              gap: 24px;
-            }
-            .wd-info__split--rev .wd-info__fig {
-              order: 0;
-            }
-            .wd-info__fig {
-              height: 380px;
-            }
-          }
-          @media (max-width: 600px) {
-            .wd-info {
-              padding: 40px 16px;
-            }
-            .wd-info__block {
-              padding: 26px 0;
-            }
-            .wd-info__split .wd-info__list {
-              grid-template-columns: 1fr;
-            }
-          }
-        </style>
-        <div class="wd-info__wrap">
-          <div class="wd-info__block wd-info__split">
+      <section class="crm-section">
+        <div class="container">
+          <div style="text-align: center; margin-bottom: 30px">
+            <h2 class="crm-heading">Business Benefits of Web Development</h2>
+            <p class="crm-subheading">
+              The measurable outcomes business owners care about most.
+            </p>
+          </div>
+          <div class="ind-grid ind-cols-4">
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">01</span>
+                <span class="ind-arrow"><i class="fa-solid fa-clock"></i></span>
+              </div>
+              <h3 class="ind-title">Faster Load Times</h3>
+              <p class="ind-desc">
+                Optimized assets and clean code mean visitors don't bounce
+                before your site loads.
+              </p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">02</span>
+                <span class="ind-arrow"
+                  ><i class="fa-solid fa-magnifying-glass-chart"></i
+                ></span>
+              </div>
+              <h3 class="ind-title">Higher Search Rankings</h3>
+              <p class="ind-desc">
+                SEO-friendly structure helps your business get found on Google
+                in Moga.
+              </p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">03</span>
+                <span class="ind-arrow"
+                  ><i class="fa-solid fa-bullseye"></i
+                ></span>
+              </div>
+              <h3 class="ind-title">More Conversions</h3>
+              <p class="ind-desc">
+                Clear CTAs and intuitive layouts turn visitors into leads and
+                customers.
+              </p>
+            </div>
+            <div class="ind-card">
+              <div class="ind-card-top">
+                <span class="ind-num">04</span>
+                <span class="ind-arrow"
+                  ><i class="fa-solid fa-pen-to-square"></i
+                ></span>
+              </div>
+              <h3 class="ind-title">Easier Content Updates</h3>
+              <p class="ind-desc">
+                Manage pages, blogs, and products yourself without depending on
+                a developer.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section><div class="wd-info"><div class="wd-info__wrap"><div class="wd-info__block wd-info__split">
             <figure class="wd-info__fig">
               <img
                 src="https://www.pixelatenest.com/assets/images/services/webdev/why-website.webp"
@@ -2162,96 +2310,7 @@
                 contact you.
               </p>
             </div>
-          </div>
-          <div class="wd-info__block wd-info__split wd-info__split--rev">
-            <figure class="wd-info__fig">
-              <img
-                src="https://www.pixelatenest.com/assets/images/services/webdev/why-pixelatenest.webp"
-                alt="Pixelate Nest team member ready to help with your website design"
-                width="485"
-                height="855"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
-            <div class="wd-info__body">
-              <h2>
-                Why Choose Pixelate Nest as the Best Website Design Company in
-                Moga?
-              </h2>
-              <p>
-                If you need a web development company near you in Moga, Punjab,
-                we work with you from the first idea to launch. We do not just
-                make a good-looking page. We plan your website around what your
-                customers search for and what you want them to do: call, fill
-                the form or buy.
-              </p>
-              <p>
-                As a website design and web development company in Moga, Punjab,
-                we handle the whole journey: planning, custom website
-                development, responsive web design, content, SEO setup and
-                launch. Whether you need a simple business website, an
-                e-commerce store, a WordPress site or a complete website
-                redesign, one team takes care of it from start to finish.
-              </p>
-              <ul class="wd-info__list">
-                <li>
-                  <i
-                    class="fa-solid fa-pen-ruler wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>Custom design</strong>No copy-paste templates. Every
-                  site is designed around your brand and your audience.
-                </li>
-                <li>
-                  <i
-                    class="fa-solid fa-mobile-screen wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>Mobile-first and fast</strong>Most visitors come from
-                  phones, so we build for small screens and quick loading first.
-                </li>
-                <li>
-                  <i
-                    class="fa-solid fa-chart-line wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>SEO built in</strong>Clean structure, proper titles
-                  and speed fixes are part of the build, not an add-on.
-                </li>
-                <li>
-                  <i class="fa-solid fa-tags wd-info__ic" aria-hidden="true"></i
-                  ><strong>Clear pricing, clear timeline</strong>You know the
-                  scope, cost and delivery date before we begin.
-                </li>
-                <li>
-                  <i
-                    class="fa-solid fa-headset wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>Support after launch</strong>Hosting, updates and
-                  fixes are handled by the same team that built your site.
-                </li>
-                <li>
-                  <i
-                    class="fa-solid fa-location-dot wd-info__ic"
-                    aria-hidden="true"
-                  ></i
-                  ><strong>Local understanding</strong>We work with businesses
-                  in Moga and across Punjab and understand how local customers
-                  search and decide.
-                </li>
-              </ul>
-              <p>
-                Every website we deliver is mobile-friendly, fast and
-                search-engine-friendly, so people in Moga can find you on Google
-                and contact you easily. After launch we also look after website
-                maintenance, hosting and security, so your site stays updated
-                and keeps bringing you enquiries.
-              </p>
-            </div>
-          </div>
-          <div class="wd-info__block">
+          </div><div class="wd-info__block">
             <h2>Why Is a Website Designer Needed for Your Moga Business?</h2>
             <ul class="wd-info__list">
               <li>
@@ -2300,8 +2359,7 @@
                 boosting online discoverability.
               </li>
             </ul>
-          </div>
-          <div class="wd-info__block">
+          </div><div class="wd-info__block">
             <h2>Top Six Website Features for Businesses in Moga</h2>
             <p>
               People in Moga and everywhere else are becoming more selective
@@ -2384,9 +2442,7 @@
               href="https://www.pixelatenest.com/pages/contact.html"
               >Get a Free Website Consultation</a
             >
-          </div>
-        </div>
-      </section>
+          </div></div></div>
 
       <!-- value-guide:start -->
       <style>
@@ -2694,68 +2750,8 @@
             </div>
           </div>
         </div>
-      </section>
-      <!-- value-guide:end -->
-      <section id="faq" class="crm-section">
-        <div class="container">
-          <div style="text-align: center; margin-bottom: 24px">
-            <h2 class="crm-heading">Frequently Asked Questions</h2>
-          </div>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary class="p-text-02">
-                How long does a website project take in Moga?
-              </summary>
-              <p class="p-text-03">
-                Most business websites take 3-5 weeks from kickoff to launch,
-                depending on scope. E-commerce and custom web apps take longer.
-              </p>
-            </details>
+      </section></details>
 
-            <details class="faq-item">
-              <summary class="p-text-02">
-                Do you build e-commerce websites?
-              </summary>
-              <p class="p-text-03">
-                Yes. We build secure online stores with payment gateways,
-                inventory tracking, and order management tailored to your
-                business.
-              </p>
-            </details>
-
-            <details class="faq-item">
-              <summary class="p-text-02">
-                Will my website work well on mobile?
-              </summary>
-              <p class="p-text-03">
-                Absolutely. Every site we build is mobile-first and tested
-                across phones, tablets, and desktops before launch.
-              </p>
-            </details>
-
-            <details class="faq-item">
-              <summary class="p-text-02">
-                Do you provide website maintenance after launch?
-              </summary>
-              <p class="p-text-03">
-                Yes, we offer ongoing maintenance plans covering updates,
-                backups, security patches, and performance monitoring.
-              </p>
-            </details>
-
-            <details class="faq-item">
-              <summary class="p-text-02">
-                Can you redesign my existing website?
-              </summary>
-              <p class="p-text-03">
-                Yes. We audit your current site and rebuild it with better
-                design, performance, and SEO without losing your existing
-                content.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
     </div>
     <section class="crm-section">
       <div class="container">
@@ -2918,6 +2914,7 @@
       </div>
     </section>
 
+
     <!--lc-start--><style>
       .lc {
         background: #f4f7fd;
@@ -3077,6 +3074,8 @@
         </div>
       </div>
     </section>
+<section class="wd-final"><h2>Ready to build your website in Moga?</h2>
+<a href="https://www.pixelatenest.com/pages/contact.html" class="hero-cta-button">Book Free Consultation <span class="cta-arrow">→</span></a></section>
     <!--lc-end-->
     <footer class="footer">
       <div class="container">

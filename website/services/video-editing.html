@@ -2024,7 +2024,7 @@
       <div class="s-5e74a7" id="cinematic-section"></div>
       <div class="s-3b07db">
         <div class="s-a79cdc">
-          <h2 class="faq-headline s-83aaf8">Digital Marketing</h2>
+          <h2 class="faq-headline s-83aaf8">Video Editing Projects</h2>
           <div class="portfolio-slider-wrap">
             <div id="portfolio-grid" class="portfolio-grid">
               <div class="pn-loader"><i></i>Loading our work…</div>
@@ -2047,7 +2047,7 @@
         async function fetchAndRender(grid) {
           try {
             const res = await fetch(
-              "https://backend.pixelatenest.com/api/photos",
+              "https://backend.pixelatenest.com/api/work-gallery",
             );
 
             if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2062,6 +2062,16 @@
 
         function renderGallery(items, grid) {
           grid.innerHTML = "";
+          const filtered = window.PNPortfolioLocation.filterItems(
+            items,
+            ["video-editing"],
+            null,
+            true,
+          );
+          if (filtered.length === 0) {
+            window.PNPortfolioLocation.renderEmptyState(grid);
+            return;
+          }
 
           // Create columns based on screen size (increased for more images)
           const colCount =
@@ -2089,7 +2099,7 @@
             columns.push(col);
           }
 
-          items.forEach((photo, index) => {
+          filtered.forEach((photo, index) => {
             const colIndex = index % colCount;
             const card = createPortfolioCard(photo);
             columns[colIndex].appendChild(card);
@@ -2113,7 +2123,7 @@
 
           const img = document.createElement("img");
           img.className = "portfolio-image";
-          img.alt = photo.title || "Photography";
+          img.alt = photo.title || "Video editing project";
           img.src =
             photo.thumbnailBase64 ||
             photo.thumbnail ||
@@ -2129,10 +2139,22 @@
           h4.className = "portfolio-title";
           h4.innerText = photo.title || "Untitled";
 
+          const location =
+            window.PNPortfolioLocation.formatProjectLocation(photo);
+          if (location) {
+            const locationLabel = document.createElement("span");
+            locationLabel.className = "portfolio-location";
+            locationLabel.textContent = `Location: ${location}`;
+            overlay.appendChild(locationLabel);
+          }
+
           const desc = document.createElement("p");
           desc.className = "portfolio-desc";
           desc.innerText =
-            photo.description || photo.category || "Professional Photography";
+            photo.description ||
+            photo.summary ||
+            photo.excerpt ||
+            "Video editing project";
 
           overlay.appendChild(h4);
           overlay.appendChild(desc);

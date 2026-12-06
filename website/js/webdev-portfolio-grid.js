@@ -1,17 +1,130 @@
 (function () {
+  function normalizeLocation(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function getProjectLocation(item) {
+    const city = String(item?.location_city || item?.city || "").trim();
+    const state = String(item?.location_state || item?.state || "").trim();
+    if (city && state) return { city, state };
+
+    const legacyLocation = String(item?.location || "")
+      .split(",")
+      .map((part) => part.trim());
+    if (legacyLocation[0] && legacyLocation[1]) {
+      return { city: legacyLocation[0], state: legacyLocation[1] };
+    }
+
+    return null;
+  }
+
+  function getPageLocation() {
+    const segments = window.location.pathname
+      .split("/")
+      .filter(Boolean)
+      .map((part) => {
+        try {
+          return decodeURIComponent(part);
+        } catch {
+          return part;
+        }
+      });
+
+    if (segments[0] === "locations" && segments.length >= 3) {
+      return { state: segments[1], city: segments[2] };
+    }
+
+    if (segments[0] === "states" && segments.length >= 3) {
+      const page = segments[2].replace(/\.html$/i, "");
+      return {
+        state: segments[1],
+        city: page === "web-development" ? "" : page,
+      };
+    }
+
+    return null;
+  }
+
+  function filterItems(items, services, pageLocation, includeAllLocations) {
+    const serviceSet = new Set(Array.isArray(services) ? services : [services]);
+    return (Array.isArray(items) ? items : []).filter((item) => {
+      if (!serviceSet.has(item?.showOn)) return false;
+      if (includeAllLocations) return true;
+      const projectLocation = getProjectLocation(item);
+      if (!projectLocation) return false;
+      if (!pageLocation?.state) return false;
+
+      return (
+        normalizeLocation(projectLocation.state) ===
+          normalizeLocation(pageLocation.state) &&
+        (!pageLocation.city ||
+          normalizeLocation(projectLocation.city) ===
+            normalizeLocation(pageLocation.city))
+      );
+    });
+  }
+
+  function formatProjectLocation(item) {
+    const projectLocation = getProjectLocation(item);
+    return projectLocation
+      ? `${projectLocation.city}, ${projectLocation.state}`
+      : "";
+  }
+
+  function renderEmptyState(grid) {
+    grid.innerHTML = "";
+    grid.style.display = "block";
+
+    const emptyState = document.createElement("div");
+    emptyState.className = "portfolio-empty-state";
+    emptyState.setAttribute("role", "status");
+
+    const heading = document.createElement("h3");
+    heading.textContent = "No projects done here yet.";
+
+    const description = document.createElement("p");
+    description.textContent =
+      "Be the first to get your work done. Tell us about your project.";
+
+    const link = document.createElement("a");
+    link.href = "/pages/contact.html";
+    link.textContent = "Start your project";
+
+    emptyState.append(heading, description, link);
+    grid.appendChild(emptyState);
+  }
+
+  window.PNPortfolioLocation = {
+    filterItems,
+    formatProjectLocation,
+    getPageLocation,
+    getProjectLocation,
+    renderEmptyState,
+  };
+
   function truncateText(t, n) {
     if (!t) return "";
     return t.length > n ? t.slice(0, n).trim() + "…" : t;
   }
 
-  function renderGallery(items, grid, service, detailsUrl, placeholderUrl) {
+  function renderGallery(items, grid, services, detailsUrl, placeholderUrl) {
     grid.innerHTML = "";
 
-    const filtered = (items || []).filter((i) => i.showOn === service);
+    const filtered = filterItems(
+      items,
+      services,
+      getPageLocation(),
+      grid.dataset.locationScope === "all",
+    );
 
     if (filtered.length === 0) {
-      grid.innerHTML =
-        '<p class="p-text-01 text-white-60">No projects to show right now. Check back later.</p>';
+      renderEmptyState(grid);
       return;
     }
 
@@ -36,6 +149,15 @@
       const h4 = document.createElement("h4");
       h4.className = "portfolio-title";
       h4.innerText = it.title || "Untitled";
+      overlay.appendChild(h4);
+
+      const location = formatProjectLocation(it);
+      if (location) {
+        const locationLabel = document.createElement("span");
+        locationLabel.className = "portfolio-location";
+        locationLabel.textContent = `Location: ${location}`;
+        overlay.appendChild(locationLabel);
+      }
 
       const desc = document.createElement("p");
       desc.className = "portfolio-desc";
@@ -73,7 +195,6 @@
         stars.appendChild(sp);
       }
 
-      overlay.appendChild(h4);
       overlay.appendChild(stars);
       overlay.appendChild(tagsDiv);
       overlay.appendChild(desc);
@@ -120,7 +241,10 @@
   }
 
   async function loadGallery(grid) {
-    const service = grid.dataset.service || "web-development";
+    const services = (grid.dataset.services || grid.dataset.service || "web-development")
+      .split(",")
+      .map((service) => service.trim())
+      .filter(Boolean);
     const detailsUrl =
       grid.dataset.detailsUrl || "/pages/portfolio-details.html";
     const placeholderUrl =
@@ -156,7 +280,7 @@
       if (!res.ok) throw new Error("Failed to fetch gallery");
 
       const items = await res.json();
-      renderGallery(items, grid, service, detailsUrl, placeholderUrl);
+      renderGallery(items, grid, services, detailsUrl, placeholderUrl);
     } catch (e) {
       grid.innerHTML =
         '<p class="p-text-01 text-white-60">Failed to load projects. Please try again later.</p>';
@@ -182,9 +306,11 @@
     io.observe(grid);
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
-  } else {
-    init();
+  if (!document.currentScript?.hasAttribute("data-helper-only")) {
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init);
+    } else {
+      init();
+    }
   }
 })();

@@ -4628,6 +4628,7 @@
     <script src="../../js/main.js" defer></script>
     <script src="../../js/review-modal.js" defer></script>
     <script src="../../js/quick-contact-buttons.js" defer></script>
+    <script src="../../js/webdev-portfolio-grid.js" data-helper-only></script>
     <script>
       async function loadHomePortfolio() {
         const grid = document.getElementById("home-portfolio-grid");
@@ -4645,12 +4646,15 @@
           if (!res.ok) throw new Error("Failed to fetch gallery");
 
           let items = await res.json();
-          items = items.filter(
-            (i) =>
-              i.showOn === "web-development" ||
-              i.showOn === "app-development" ||
-              i.showOn === "software-development",
+          items = window.PNPortfolioLocation.filterItems(
+            items,
+            ["web-development", "app-development", "software-development"],
+            window.PNPortfolioLocation.getPageLocation(),
           );
+          if (items.length === 0) {
+            window.PNPortfolioLocation.renderEmptyState(grid);
+            return;
+          }
           items = items.sort(() => Math.random() - 0.5);
 
           grid.innerHTML = "";
@@ -4742,6 +4746,14 @@
         h4.className = "portfolio-title";
         h4.innerText = photo.title || "Untitled";
         overlay.appendChild(h4);
+
+        const location = window.PNPortfolioLocation.formatProjectLocation(photo);
+        if (location) {
+          const locationLabel = document.createElement("span");
+          locationLabel.className = "portfolio-location";
+          locationLabel.textContent = `Location: ${location}`;
+          overlay.appendChild(locationLabel);
+        }
 
         // View project button
         const btn = document.createElement("a");

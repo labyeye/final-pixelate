@@ -1511,6 +1511,7 @@
         </button>
       </div>
 
+      <script src="../js/webdev-portfolio-grid.js" data-helper-only></script>
       <script>
         const CACHE_KEY = "appdev_gallery_cache";
         const CACHE_DURATION = 5 * 60 * 1000;
@@ -1595,13 +1596,15 @@
         function renderGallery(items, grid) {
           grid.innerHTML = "";
 
-          const filtered = (items || []).filter(
-            (i) => i.showOn === "app-development",
+          const filtered = window.PNPortfolioLocation.filterItems(
+            items,
+            ["app-development"],
+            null,
+            true,
           );
 
           if (filtered.length === 0) {
-            grid.innerHTML =
-              '<p class="p-text-01 text-white-60">No projects to show right now. Check back later.</p>';
+            window.PNPortfolioLocation.renderEmptyState(grid);
             return;
           }
 
@@ -1660,6 +1663,16 @@
             }
 
             overlay.appendChild(h4);
+
+            const location =
+              window.PNPortfolioLocation.formatProjectLocation(it);
+            if (location) {
+              const locationLabel = document.createElement("span");
+              locationLabel.className = "portfolio-location";
+              locationLabel.textContent = `Location: ${location}`;
+              overlay.appendChild(locationLabel);
+            }
+
             overlay.appendChild(stars);
             overlay.appendChild(tagsDiv);
             overlay.appendChild(desc);

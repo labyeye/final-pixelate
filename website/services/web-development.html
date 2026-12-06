@@ -1023,6 +1023,378 @@
         </section>
       </section>
     </div>
+<style>
+/* compact industries: 2 rows */
+.ind-grid.ind-compact{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.ind-grid.ind-compact .ind-card:nth-child(n+13){display:none}
+.ind-grid.ind-compact .ind-desc{display:none}
+.ind-grid.ind-compact .ind-card{min-height:0;padding:18px}
+@media(max-width:900px){.ind-grid.ind-compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.ind-grid.ind-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pn-section {
+  padding: 100px 0;
+  background: #fff;
+}
+.pn-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.pn-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+.pn-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f97316;
+  margin-bottom: 14px;
+}
+.pn-headline {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: #111;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+.pn-subtext {
+  font-size: 16px;
+  color: #6b7280;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+.pn-snake {
+  position: relative;
+}
+.pn-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.pn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.pn-row + .pn-row {
+  margin-top: 80px;
+}
+.pn-rtl {
+  flex-direction: row-reverse;
+}
+.pn-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 30%;
+  position: relative;
+}
+.pn-num {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #d1d5db;
+  margin-bottom: 12px;
+  transition: color 0.5s ease;
+}
+.pn-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2.5px solid #e5e7eb;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #d1d5db;
+  position: relative;
+  z-index: 2;
+  transition:
+    border-color 0.5s ease,
+    color 0.5s ease,
+    box-shadow 0.5s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pn-step.active .pn-num {
+  color: #f97316;
+}
+.pn-step.active .pn-circle {
+  border-color: #f97316;
+  color: #f97316;
+  box-shadow: 0 0 0 8px rgba(249, 115, 22, 0.1);
+  transform: scale(1.1);
+}
+.pn-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #374151;
+  margin: 16px 0 0;
+  line-height: 1.3;
+  transition: color 0.5s ease;
+}
+.pn-step.active .pn-label {
+  color: #111;
+}
+.pn-desc {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 8px 0 0;
+  line-height: 1.65;
+  max-width: 220px;
+}
+@media (max-width: 768px) {
+  .pn-row,
+  .pn-rtl {
+    flex-direction: column !important;
+    align-items: center;
+    gap: 48px;
+  }
+  .pn-row + .pn-row {
+    margin-top: 48px;
+  }
+  .pn-step {
+    width: 100%;
+    max-width: 260px;
+  }
+  .pn-svg {
+    display: none;
+  }
+}
+
+.wd-price{padding:80px 24px;background:#fff7ed;text-align:center}
+.wd-price h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}
+.wd-price .amt{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;color:#f97316}
+.wd-price p{max-width:620px;margin:10px auto 24px}
+</style>
+    <section
+      class="offerings-section webdev-types-section"
+      aria-labelledby="offerings-headline"
+    >
+      <div class="offerings-container">
+        <h2
+          id="offerings-headline"
+          style="
+            margin-bottom: 30px;
+            font-size: clamp(2rem, 4vw, 5rem);
+            color: var(--primary-900);
+            line-height: 1.2;
+          "
+        >
+          Types of Website Development
+        </h2>
+        <p class="offerings-sub">
+          We build the right kind of website for your goals—from corporate
+          websites and online stores to education portals, event sites, sports
+          platforms and custom web applications.
+        </p>
+        <div class="ind-grid" id="indGrid">
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/professional.png"
+              alt="Corporate and business website icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">01</span>
+              <span class="ind-arrow"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="ind-title">Corporate & Business Websites</h3>
+            <p class="ind-desc">
+              Professional websites for companies, startups and service
+              businesses, with clear service pages, team and portfolio sections,
+              lead forms and SEO-ready structure that build trust and bring
+              enquiries.
+            </p>
+          </a>
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/event-manage.png"
+              alt="Event and wedding website icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">02</span>
+              <span class="ind-arrow"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+            </div>
+            <h3 class="ind-title">Event & Wedding Websites</h3>
+            <p class="ind-desc">
+              Elegant, mobile-friendly sites for weddings and events with
+              schedules, venue maps, photo galleries, RSVP forms and shareable
+              invitations that guests can use in seconds.
+            </p>
+          </a>
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/ecommerce.png"
+              alt="Ecommerce and marketplace website icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">03</span>
+              <span class="ind-arrow"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+            </div>
+            <h3 class="ind-title">Ecommerce & Marketplace Websites</h3>
+            <p class="ind-desc">
+              Online stores and multi-vendor marketplaces with product
+              catalogues, search and filters, secure payments and order tracking
+              that make buying easy and selling scalable.
+            </p>
+          </a>
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/schools.png"
+              alt="Education and school portal icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">04</span>
+              <span class="ind-arrow"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+            </div>
+            <h3 class="ind-title">Education & School Portals</h3>
+            <p class="ind-desc">
+              Websites for schools, colleges and coaching institutes with
+              admissions, notices, results, fee payments and student or parent
+              logins in one place.
+            </p>
+          </a>
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/sports-clubs.png"
+              alt="Sports and club website icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">05</span>
+              <span class="ind-arrow"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+            </div>
+            <h3 class="ind-title">Sports & Club Websites</h3>
+            <p class="ind-desc">
+              Websites for sports academies, clubs and teams with fixtures,
+              member registration, event calendars, coach profiles and online
+              fee collection.
+            </p>
+          </a>
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/custom.png"
+              alt="Custom web application icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">06</span>
+              <span class="ind-arrow"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+            </div>
+            <h3 class="ind-title">Custom Web Applications</h3>
+            <p class="ind-desc">
+              Tailor-made web apps, dashboards and portals built around your
+              workflow, with custom logins, integrations and automation when a
+              ready-made website is not enough.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
     <section class="services-section s-973b87">
       <script>
         document.addEventListener("DOMContentLoaded", function () {
@@ -1068,7 +1440,7 @@
               features that support your day-to-day work.
             </p>
           </div>
-          <div class="ind-grid" id="indGrid">
+          <div class="ind-grid ind-compact" id="indGrid">
             <a
               class="ind-card"
               href="https://www.pixelatenest.com/industries/ecommerce.html"
@@ -1491,226 +1863,6 @@
         </div>
       </div>
     </section>
-    <section
-      class="offerings-section webdev-types-section"
-      aria-labelledby="offerings-headline"
-    >
-      <div class="offerings-container">
-        <h2
-          id="offerings-headline"
-          style="
-            margin-bottom: 30px;
-            font-size: clamp(2rem, 4vw, 5rem);
-            color: var(--primary-900);
-            line-height: 1.2;
-          "
-        >
-          Types of Website Development
-        </h2>
-        <p class="offerings-sub">
-          We build the right kind of website for your goals—from corporate
-          websites and online stores to education portals, event sites, sports
-          platforms and custom web applications.
-        </p>
-        <div class="ind-grid" id="indGrid">
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/professional.png"
-              alt="Corporate and business website icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">01</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" />
-                </svg>
-              </span>
-            </div>
-            <h3 class="ind-title">Corporate & Business Websites</h3>
-            <p class="ind-desc">
-              Professional websites for companies, startups and service
-              businesses, with clear service pages, team and portfolio sections,
-              lead forms and SEO-ready structure that build trust and bring
-              enquiries.
-            </p>
-          </a>
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/event-manage.png"
-              alt="Event and wedding website icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">02</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" /></svg
-              ></span>
-            </div>
-            <h3 class="ind-title">Event & Wedding Websites</h3>
-            <p class="ind-desc">
-              Elegant, mobile-friendly sites for weddings and events with
-              schedules, venue maps, photo galleries, RSVP forms and shareable
-              invitations that guests can use in seconds.
-            </p>
-          </a>
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/ecommerce.png"
-              alt="Ecommerce and marketplace website icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">03</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" /></svg
-              ></span>
-            </div>
-            <h3 class="ind-title">Ecommerce & Marketplace Websites</h3>
-            <p class="ind-desc">
-              Online stores and multi-vendor marketplaces with product
-              catalogues, search and filters, secure payments and order tracking
-              that make buying easy and selling scalable.
-            </p>
-          </a>
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/schools.png"
-              alt="Education and school portal icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">04</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" /></svg
-              ></span>
-            </div>
-            <h3 class="ind-title">Education & School Portals</h3>
-            <p class="ind-desc">
-              Websites for schools, colleges and coaching institutes with
-              admissions, notices, results, fee payments and student or parent
-              logins in one place.
-            </p>
-          </a>
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/sports-clubs.png"
-              alt="Sports and club website icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">05</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" /></svg
-              ></span>
-            </div>
-            <h3 class="ind-title">Sports & Club Websites</h3>
-            <p class="ind-desc">
-              Websites for sports academies, clubs and teams with fixtures,
-              member registration, event calendars, coach profiles and online
-              fee collection.
-            </p>
-          </a>
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/custom.png"
-              alt="Custom web application icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">06</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" /></svg
-              ></span>
-            </div>
-            <h3 class="ind-title">Custom Web Applications</h3>
-            <p class="ind-desc">
-              Tailor-made web apps, dashboards and portals built around your
-              workflow, with custom logins, integrations and automation when a
-              ready-made website is not enough.
-            </p>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <section class="pn-tech">
       <h2
         style="
@@ -1927,7 +2079,6 @@
         </li>
       </ul>
     </section>
-
     <section
       class="hero portfolio-showcase-section"
       aria-labelledby="portfolio-showcase-title"
@@ -1950,6 +2101,7 @@
         </p>
       </div>
       <div id="portfolio-grid" class="portfolio-grid"></div>
+      <script src="../js/webdev-portfolio-grid.js" data-helper-only></script>
 
       <script>
         async function loadGallery() {
@@ -2001,13 +2153,15 @@
         function renderGallery(items, grid) {
           grid.innerHTML = "";
 
-          const filtered = (items || []).filter(
-            (i) => i.showOn === "web-development",
+          const filtered = window.PNPortfolioLocation.filterItems(
+            items,
+            ["web-development"],
+            null,
+            true,
           );
 
           if (filtered.length === 0) {
-            grid.innerHTML =
-              '<p class="p-text-01 text-white-60">No projects to show right now. Check back later.</p>';
+            window.PNPortfolioLocation.renderEmptyState(grid);
             return;
           }
 
@@ -2074,6 +2228,14 @@
             }
 
             overlay.appendChild(h4);
+
+            const location = window.PNPortfolioLocation.formatProjectLocation(it);
+            if (location) {
+              const locationLabel = document.createElement("span");
+              locationLabel.className = "portfolio-location";
+              locationLabel.textContent = `Location: ${location}`;
+              overlay.appendChild(locationLabel);
+            }
 
             overlay.appendChild(stars);
             overlay.appendChild(tagsDiv);
@@ -2208,6 +2370,290 @@
       </script>
       <script src="../js/main.js" defer></script>
     </section>
+      <section class="pn-section" id="pn-section">
+        <div class="pn-container">
+          <div class="pn-header">
+            <span class="pn-eyebrow">OUR PROCESS</span>
+            <h2
+              style="
+                margin-bottom: 30px;
+                font-size: clamp(2rem, 4vw, 5rem);
+                color: var(--primary-900);
+                line-height: 1.2;
+              "
+            >
+              How We Build Your Vision
+            </h2>
+            <p class="pn-subtext">
+              From the first conversation to post-launch support — a clear,
+              collaborative journey.
+            </p>
+          </div>
+
+          <div class="pn-snake" id="pn-snake">
+            <svg id="pn-svg" class="pn-svg" aria-hidden="true">
+              <path
+                id="pn-path-bg"
+                fill="none"
+                stroke="#e5e7eb"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                id="pn-path-fg"
+                fill="none"
+                stroke="#f97316"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <div class="pn-row pn-ltr">
+              <div class="pn-step" data-index="0">
+                <div class="pn-num">01</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="pn-label">Discovery &amp; Requirements</h3>
+                <p class="pn-desc">
+                  We deep-dive into your goals, audience, and technical needs to
+                  build a rock-solid project brief.
+                </p>
+              </div>
+              <div class="pn-step" data-index="1">
+                <div class="pn-num">02</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-pen-ruler"></i>
+                </div>
+                <h3 class="pn-label">UI / UX Design</h3>
+                <p class="pn-desc">
+                  Wireframes, prototypes, and pixel-perfect designs aligned with
+                  your brand identity.
+                </p>
+              </div>
+              <div class="pn-step" data-index="2">
+                <div class="pn-num">03</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-code"></i>
+                </div>
+                <h3 class="pn-label">Development Sprint</h3>
+                <p class="pn-desc">
+                  Agile sprints with weekly demos — clean code, scalable
+                  architecture, zero shortcuts.
+                </p>
+              </div>
+            </div>
+
+            <div class="pn-row pn-rtl">
+              <div class="pn-step" data-index="3">
+                <div class="pn-num">04</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="pn-label">QA &amp; Testing</h3>
+                <p class="pn-desc">
+                  Rigorous cross-device testing, performance benchmarking, and
+                  bug-free delivery.
+                </p>
+              </div>
+              <div class="pn-step" data-index="4">
+                <div class="pn-num">05</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-rocket"></i>
+                </div>
+                <h3 class="pn-label">Launch &amp; Deployment</h3>
+                <p class="pn-desc">
+                  Smooth go-live with CI/CD pipelines, DNS setup, and real-time
+                  monitoring from day one.
+                </p>
+              </div>
+              <div class="pn-step" data-index="5">
+                <div class="pn-num">06</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-headset"></i>
+                </div>
+                <h3 class="pn-label">Support &amp; Maintenance</h3>
+                <p class="pn-desc">
+                  Ongoing updates, security patches, and dedicated support so
+                  you can focus on growth.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <script>
+      (function () {
+        function initSnake() {
+          var section = document.getElementById("pn-section");
+          var snake = document.getElementById("pn-snake");
+          if (!snake || !section) return;
+
+          var svg = document.getElementById("pn-svg");
+          var pathBg = document.getElementById("pn-path-bg");
+          var pathFg = document.getElementById("pn-path-fg");
+          var circles = Array.from(document.querySelectorAll(".pn-circle"));
+          var steps = Array.from(document.querySelectorAll(".pn-step"));
+
+          var totalLen = 0;
+          var thresholds = [];
+          var progress = 0; // 0 &rarr; 1
+          var accDelta = 0; // accumulated wheel delta
+          var TOTAL_DELTA = 1200; // wheel px needed to complete animation
+          var touchPrevY = 0;
+
+          /* ── Build the SVG path ── */
+          function buildPath() {
+            var svgRect = svg.getBoundingClientRect();
+            var pts = circles.map(function (c) {
+              var r = c.getBoundingClientRect();
+              return {
+                x: r.left + r.width / 2 - svgRect.left,
+                y: r.top + r.height / 2 - svgRect.top,
+                r: r.width / 2,
+              };
+            });
+
+            var p0 = pts[0],
+              p2 = pts[2],
+              p3 = pts[3],
+              p5 = pts[5];
+            var dy = p3.y - p2.y;
+
+            var d = [
+              "M " + p0.x + "," + p0.y,
+              "L " + p2.x + "," + p2.y,
+              "a " + dy / 2 + "," + dy / 2 + " 0 0,1 0," + dy,
+              "L " + p5.x + "," + p5.y,
+            ].join(" ");
+
+            pathBg.setAttribute("d", d);
+            pathFg.setAttribute("d", d);
+
+            totalLen = pathFg.getTotalLength();
+            pathFg.style.strokeDasharray = totalLen;
+            pathFg.style.strokeDashoffset = totalLen - totalLen * progress;
+
+            // Find path-length threshold for each circle (binary search on 400 samples)
+            thresholds = pts.map(function (p) {
+              var best = 0,
+                bestDist = Infinity;
+              for (var i = 0; i <= 400; i++) {
+                var t = (i / 400) * totalLen;
+                var pt = pathFg.getPointAtLength(t);
+                var d2 = Math.hypot(pt.x - p.x, pt.y - p.y);
+                if (d2 < bestDist) {
+                  bestDist = d2;
+                  best = t;
+                }
+              }
+              return best;
+            });
+          }
+
+          /* ── Apply progress 0-1 to path + step activation ── */
+          function setProgress(p) {
+            progress = Math.max(0, Math.min(1, p));
+            accDelta = progress * TOTAL_DELTA;
+            var drawn = totalLen * progress;
+            pathFg.style.strokeDashoffset = totalLen - drawn;
+            thresholds.forEach(function (t, i) {
+              steps[i].classList.toggle("active", drawn >= t - 1);
+            });
+          }
+
+          /* ── Should wheel/touch be captured? ── */
+          function inLockZone(goingDown) {
+            var rect = section.getBoundingClientRect();
+            var wh = window.innerHeight;
+
+            // Section must be visible at all
+            if (rect.top > wh || rect.bottom < 0) return false;
+
+            // Going down: lock once section top is near/past viewport top
+            if (goingDown) {
+              if (progress > 0 && progress < 1) return true; // mid-animation always lock
+              if (progress >= 1) return false; // done &rarr; scroll through
+              return rect.top <= 60; // section top at viewport top &rarr; start
+            }
+
+            // Going up: lock if animation has started (so they can rewind)
+            return progress > 0 && rect.top <= wh;
+          }
+
+          /* ── Wheel (desktop) ── */
+          window.addEventListener(
+            "wheel",
+            function (e) {
+              var goingDown = e.deltaY >= 0;
+              if (!inLockZone(goingDown)) return;
+
+              e.preventDefault();
+
+              // Normalize: deltaMode 1 = lines (~40px each), mode 2 = pages
+              var raw = e.deltaY;
+              if (e.deltaMode === 1) raw *= 40;
+              if (e.deltaMode === 2) raw *= window.innerHeight;
+
+              accDelta = Math.max(0, Math.min(TOTAL_DELTA, accDelta + raw));
+              setProgress(accDelta / TOTAL_DELTA);
+            },
+            { passive: false },
+          );
+
+          /* ── Touch (mobile) ── */
+          window.addEventListener(
+            "touchstart",
+            function (e) {
+              touchPrevY = e.touches[0].clientY;
+            },
+            { passive: true },
+          );
+
+          window.addEventListener(
+            "touchmove",
+            function (e) {
+              var dy = touchPrevY - e.touches[0].clientY;
+              touchPrevY = e.touches[0].clientY;
+              var goingDown = dy >= 0;
+
+              if (!inLockZone(goingDown)) return;
+
+              e.preventDefault();
+              accDelta = Math.max(
+                0,
+                Math.min(TOTAL_DELTA, accDelta + dy * 2.5),
+              );
+              setProgress(accDelta / TOTAL_DELTA);
+            },
+            { passive: false },
+          );
+
+          /* ── Init ── */
+          function init() {
+            buildPath();
+            // Pre-check if already scrolled past section (e.g. page refresh at bottom)
+            var rect = section.getBoundingClientRect();
+            if (rect.bottom < 0) setProgress(1);
+          }
+
+          if (document.readyState === "complete") {
+            init();
+          } else {
+            window.addEventListener("load", init);
+          }
+
+          window.addEventListener("resize", function () {
+            buildPath();
+          });
+        }
+
+        initSnake();
+      })();
+    </script>
     <section class="wd-info" aria-labelledby="wd-info-title">
       <div class="wd-info__wrap">
         <div class="wd-info__block wd-info__split">
@@ -2507,6 +2953,97 @@
         </div>
       </div>
     </section>
+    <section
+      class="testimonials-section"
+      data-review-filter="Web Development"
+      style="
+        position: relative;
+        width: 100%;
+        background: white;
+        padding: 80px 0px 80px 0px;
+      "
+    >
+      <div class="testimonials-wrap">
+        <div class="heading-wrap testimonials-heading">
+          <h2 class="h2 text-linear" style="font-size: clamp(2rem, 4vw, 5rem)">
+            Testimonials
+          </h2>
+          <p
+            class="p-text-02 text-white-70"
+            style="
+              display: block;
+              font-size: clamp(1rem, 1vw, 1.25rem);
+              margin-top: 20px;
+              color: var(--tertiary-900);
+              max-width: 100%;
+            "
+          >
+            What our clients say about working with us
+          </p>
+        </div>
+
+        <div class="testimonials-carousel-wrap">
+          <button
+            type="button"
+            class="carousel-btn prev-btn"
+            aria-label="Previous testimonial"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15 18L9 12L15 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+
+          <div class="testimonials-carousel">
+            <div class="testimonials-track" id="testimonialsTrack">
+              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
+              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
+              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="carousel-btn next-btn"
+            aria-label="Next testimonial"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M9 18L15 12L9 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="carousel-indicators" id="carouselIndicators"></div>
+      </div>
+    </section>
+<section class="wd-price" aria-labelledby="wd-price-title">
+  <h2 id="wd-price-title">Website Pricing</h2>
+  <div>Starting from <span class="amt">â‚¹9,999</span></div>
+  <p>Final cost depends on pages, features and integrations. Get a free, no-obligation quote within 24 hours.</p>
+  <a href="https://www.pixelatenest.com/pages/contact.html" class="button-02 w-inline-block">Get Exact Quote <i class="fas fa-arrow-right"></i></a>
+</section>
     <div class="pricing-faq-wrap">
       <section class="faq-section" aria-labelledby="webdev-faq-headline">
         <div class="faq-container">
@@ -2752,7 +3289,6 @@
         </div>
       </section>
     </div>
-
     <div class="s-1d4f60">
       <h3 class="text-linear s-9ab9be">Need Something Custom?</h3>
       <p class="p-text-01 text-white-60 s-5e00bf">
@@ -2765,92 +3301,6 @@
         >Request Custom Quote <i class="fas fa-arrow-right s-610601"></i
       ></a>
     </div>
-
-    <section
-      class="testimonials-section"
-      data-review-filter="Web Development"
-      style="
-        position: relative;
-        width: 100%;
-        background: white;
-        padding: 80px 0px 80px 0px;
-      "
-    >
-      <div class="testimonials-wrap">
-        <div class="heading-wrap testimonials-heading">
-          <h2 class="h2 text-linear" style="font-size: clamp(2rem, 4vw, 5rem)">
-            Testimonials
-          </h2>
-          <p
-            class="p-text-02 text-white-70"
-            style="
-              display: block;
-              font-size: clamp(1rem, 1vw, 1.25rem);
-              margin-top: 20px;
-              color: var(--tertiary-900);
-              max-width: 100%;
-            "
-          >
-            What our clients say about working with us
-          </p>
-        </div>
-
-        <div class="testimonials-carousel-wrap">
-          <button
-            type="button"
-            class="carousel-btn prev-btn"
-            aria-label="Previous testimonial"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M15 18L9 12L15 6"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-
-          <div class="testimonials-carousel">
-            <div class="testimonials-track" id="testimonialsTrack">
-              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
-              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
-              <div class="pn-t-card pn-t-ghost" aria-hidden="true"></div>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            class="carousel-btn next-btn"
-            aria-label="Next testimonial"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M9 18L15 12L9 6"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-          </button>
-        </div>
-        <div class="carousel-indicators" id="carouselIndicators"></div>
-      </div>
-    </section>
     <footer class="footer">
       <div class="container">
         <div class="footer-wrap">
