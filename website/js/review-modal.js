@@ -1,3 +1,231 @@
+// Testimonial cards carousel (tilted cards, focused card centred) + optional reviewer photo.
+// Loaded on every page via review-modal.js. main.js / testimonials.js hand rendering to PNTestimonials.load().
+(function () {
+  "use strict";
+  const BASE =
+    window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
+      ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
+      : "https://backend.pixelatenest.com";
+
+  // ---------- optional photo in the review form ----------
+  let photo = "";
+  // data: URLs only: the site CSP (img-src 'self' data: https:) blocks blob: images
+  function toDataUrl(file) {
+    return new Promise((ok, no) => {
+      const fr = new FileReader();
+      fr.onerror = () => no(new Error("read failed"));
+      fr.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          const S = 240, m = Math.min(im.width, im.height);
+          const c = document.createElement("canvas");
+          c.width = c.height = S;
+          c.getContext("2d").drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, S, S);
+          ok(c.toDataURL("image/jpeg", 0.82));
+        };
+        im.onerror = () => no(new Error("bad image"));
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  function clearPhoto() {
+    photo = "";
+    const f = document.getElementById("reviewPhoto"), p = document.getElementById("pnPhotoPreview"), b = document.getElementById("pnPhotoClear");
+    if (f) f.value = "";
+    if (p) { p.hidden = true; p.removeAttribute("src"); }
+    if (b) b.hidden = true;
+    const m = document.getElementById("pnPhotoMsg");
+    if (m) m.textContent = "";
+  }
+  function photoField() {
+    const form = document.getElementById("reviewForm");
+    if (!form || document.getElementById("reviewPhoto")) return;
+    const g = document.createElement("div");
+    g.className = "form-group";
+    g.innerHTML =
+      '<label for="reviewPhoto">Your photo <span style="font-weight:400;color:#888">(optional)</span></label>' +
+      '<div style="display:flex;align-items:center;gap:12px">' +
+      '<img id="pnPhotoPreview" alt="" hidden style="width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none">' +
+      '<input type="file" id="reviewPhoto" accept="image/jpeg,image/png,image/webp">' +
+      '<button type="button" id="pnPhotoClear" hidden style="flex:none;border:0;background:none;color:#0f4ea8;cursor:pointer;font-size:14px">Remove</button></div>' +
+      '<small id="pnPhotoMsg" style="color:#777">Shown next to your testimonial once approved. JPG, PNG or WebP.</small>';
+    form.insertBefore(g, form.querySelector(".form-actions"));
+    const input = g.querySelector("#reviewPhoto"), msg = g.querySelector("#pnPhotoMsg");
+    g.querySelector("#pnPhotoClear").addEventListener("click", clearPhoto);
+    input.addEventListener("change", async () => {
+      const file = input.files && input.files[0];
+      if (!file) return clearPhoto();
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 10 * 1024 * 1024) {
+        clearPhoto();
+        msg.textContent = "Please choose a JPG, PNG or WebP image under 10 MB.";
+        return;
+      }
+      try {
+        photo = await toDataUrl(file);
+        const p = g.querySelector("#pnPhotoPreview");
+        p.src = photo; p.hidden = false;
+        g.querySelector("#pnPhotoClear").hidden = false;
+        msg.textContent = "";
+      } catch (e) {
+        clearPhoto();
+        msg.textContent = "Could not read that image. Try another one.";
+      }
+    });
+  }
+  window.PNPhoto = { field: photoField, get: () => photo, clear: clearPhoto };
+
+  // ---------- carousel ----------
+  const CSS = `
+.pn-t-vp{overflow:hidden !important;padding:84px 0 36px !important}
+.pn-t-track{display:flex !important;align-items:center;gap:30px !important;will-change:transform}
+.pn-t-track.pn-t-snap{transition:none !important}
+.pn-t-card{position:relative;flex:0 0 clamp(250px,24vw,310px);box-sizing:border-box;background:#e3ebff;color:#1b2440;border-radius:20px;padding:50px 22px 24px;box-shadow:0 10px 28px rgba(15,40,100,.10);transition:transform .6s cubic-bezier(.4,0,.2,1),background .4s,color .4s;cursor:pointer;text-align:left;font-style:normal}
+.pn-t-card:nth-child(odd){transform:rotate(-3deg) scale(.94)}
+.pn-t-card:nth-child(even){transform:rotate(3deg) scale(.94)}
+.pn-t-card.on{background:#f87018;color:#fff;transform:rotate(0) scale(1.06);z-index:2;box-shadow:0 18px 40px rgba(248,112,24,.35);cursor:default}
+.pn-t-av{position:absolute;top:-36px;left:22px;width:72px;height:72px;border-radius:14px;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;color:#fff;font:600 24px/1 inherit;background:#6b7a99;transition:left .6s cubic-bezier(.4,0,.2,1),margin .6s}
+.pn-t-card.on .pn-t-av{left:50%;margin-left:-36px}
+.pn-t-name{margin:0;font-size:16px;font-weight:600;line-height:1.3;color:inherit}
+.pn-t-stars{margin:8px 0 0;font-size:17px;letter-spacing:2px;color:#3b4256}
+.pn-t-card.on .pn-t-stars{color:#fff}
+.pn-t-msg{margin:12px 0 0;font-size:14px;line-height:1.6;color:inherit;font-style:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.pn-t-card.on .pn-t-msg{-webkit-line-clamp:unset;display:block;overflow:visible}
+.pn-t-svc{margin:12px 0 0;font-size:12px;opacity:.7;color:inherit}
+.pn-t-empty{width:100%;text-align:center;padding:30px 0;color:#667}
+.pn-t-wrap .carousel-btn{background:#fff !important;color:#1b2440 !important;border:1px solid #d6dbe3 !important;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+@media (max-width:640px){.pn-t-card{flex-basis:76vw}.pn-t-track{gap:20px !important}}
+@media (prefers-reduced-motion:reduce){.pn-t-card,.pn-t-av,.pn-t-track{transition:none !important}}`;
+
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const okPhoto = (u) => /^(data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+|https:\/\/[^\s"'<>]+)$/.test(u || "") ? u : "";
+  const initials = (n) => String(n || "?").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+  const hue = (n) => [...String(n)].reduce((a, c) => a + c.charCodeAt(0), 0) % 360;
+
+  let track, vp, items = [], n = 0, idx = 0, loop = false, timer = null, wired = false;
+
+  function cardHtml(r) {
+    const src = okPhoto(r.photo);
+    const av = src
+      ? `<img class="pn-t-av" src="${esc(src)}" alt="${esc(r.name)}" loading="lazy">`
+      : `<div class="pn-t-av" style="background:hsl(${hue(r.name)} 45% 42%)">${esc(initials(r.name))}</div>`;
+    const rating = Math.max(1, Math.min(5, Number(r.rating) || 5));
+    return (
+      `<article class="pn-t-card">${av}` +
+      `<h4 class="pn-t-name">${esc(r.name)}${r.brand ? ", " + esc(r.brand) : ""}</h4>` +
+      `<div class="pn-t-stars" aria-label="${rating} out of 5">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</div>` +
+      `<p class="pn-t-msg">${esc(r.message)}</p>` +
+      (r.workDone ? `<p class="pn-t-svc">${esc(r.workDone)}</p>` : "") +
+      "</article>"
+    );
+  }
+
+  function place(animate) {
+    if (!track || !track.children.length) return;
+    const cards = track.children;
+    [...cards].forEach((c, i) => c.classList.toggle("on", i === idx));
+    track.classList.toggle("pn-t-snap", !animate);
+    const c = cards[idx];
+    track.style.transform = `translateX(${vp.clientWidth / 2 - (c.offsetLeft + c.offsetWidth / 2)}px)`;
+  }
+  function go(to) {
+    idx = to;
+    place(true);
+    restart();
+  }
+  function step(d) {
+    const len = track.children.length;
+    go(loop ? idx + d : (idx + d + len) % len);
+  }
+  function restart() {
+    clearInterval(timer);
+    if (n > 1) timer = setInterval(() => step(1), 5000);
+  }
+
+  function render(list) {
+    items = list;
+    n = list.length;
+    loop = n >= 3;
+    const all = loop ? [...list, ...list, ...list] : list;
+    track.innerHTML = all.map(cardHtml).join("");
+    idx = loop ? n : 0;
+    [...track.children].forEach((c, i) => c.addEventListener("click", () => { if (i !== idx) go(i); }));
+    const ind = document.getElementById("carouselIndicators");
+    if (ind) ind.innerHTML = "";
+    place(false);
+    requestAnimationFrame(() => place(false));
+    restart();
+  }
+
+  function wire() {
+    if (wired) return;
+    wired = true;
+    track.addEventListener("transitionend", (e) => {
+      if (!loop || e.target !== track) return;
+      if (idx >= 2 * n || idx < n) {
+        idx = idx >= 2 * n ? idx - n : idx + n;
+        place(false);
+      }
+    });
+    const wrap = document.querySelector(".testimonials-carousel-wrap") || vp;
+    wrap.classList.add("pn-t-wrap");
+    wrap.addEventListener("mouseenter", () => clearInterval(timer));
+    wrap.addEventListener("mouseleave", restart);
+    document.querySelector(".prev-btn")?.addEventListener("click", () => n && step(-1));
+    document.querySelector(".next-btn")?.addEventListener("click", () => n && step(1));
+    let x0 = null;
+    track.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener("touchend", (e) => {
+      if (x0 == null || !n) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    });
+    let t;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => place(false), 120); });
+  }
+
+  let inflight = null;
+  function load() {
+    if (!inflight) inflight = run().finally(() => { inflight = null; });
+    return inflight;
+  }
+  async function run() {
+    track = document.getElementById("testimonialsTrack");
+    if (!track) return;
+    vp = track.parentElement;
+    if (!document.getElementById("pn-t-style")) {
+      const st = document.createElement("style");
+      st.id = "pn-t-style";
+      st.textContent = CSS;
+      document.head.appendChild(st);
+    }
+    vp.classList.add("pn-t-vp");
+    track.classList.add("pn-t-track");
+    wire();
+    try {
+      // data-review-filter="A|B" on the section shows only reviews whose workDone matches
+      const f = (document.querySelector("[data-review-filter]")?.dataset.reviewFilter || "").toLowerCase().split("|").filter(Boolean);
+      const res = await fetch(`${BASE}/api/reviews?approved=true&limit=${f.length ? 500 : 50}`);
+      if (!res.ok) throw new Error("fetch failed");
+      const all = await res.json();
+      const list = all.filter((r) => r.approved === true && (!f.length || f.includes(String(r.workDone || "").toLowerCase())));
+      if (!list.length) {
+        track.style.transform = "";
+        track.innerHTML = '<p class="pn-t-empty">No reviews yet. Be the first to share your experience!</p>';
+        return;
+      }
+      render(list);
+    } catch (e) {
+      track.style.transform = "";
+      track.innerHTML = '<p class="pn-t-empty">Unable to load reviews at the moment. Please try again later.</p>';
+    }
+  }
+  window.PNTestimonials = { load };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load);
+  else load();
+})();
+
 (function () {
   "use strict";
 
@@ -104,6 +332,7 @@
 
   function boot() {
     ensureModal();
+    if (window.PNPhoto) window.PNPhoto.field();
 
     const reviewModal = document.getElementById("reviewModal");
     const closeModalBtn = document.getElementById("closeModal");
@@ -286,6 +515,7 @@
           workDone: document.getElementById("reviewWorkDone").value,
           rating: selectedRating,
           message: document.getElementById("reviewMessage").value,
+          photo: (window.PNPhoto && window.PNPhoto.get()) || undefined,
           timestamp: new Date().toISOString(),
         };
 
@@ -307,6 +537,7 @@
 
           if (response.ok) {
             reviewForm.reset();
+            if (window.PNPhoto) window.PNPhoto.clear();
             selectedRating = 0;
             updateModalStarDisplay();
             showThanks();

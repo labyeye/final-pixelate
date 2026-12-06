@@ -190,6 +190,9 @@ function gtag() {
       o = [],
       a = 0;
     async function s() {
+      // cards + carousel live in review-modal.js (PNTestimonials); this file only keeps its modal wiring
+      if (document.readyState !== "complete") await new Promise((r) => addEventListener("load", r, { once: true }));
+      if (window.PNTestimonials) return window.PNTestimonials.load();
       try {
         // data-review-filter="A|B" on the section shows only reviews whose workDone matches
         const f = (

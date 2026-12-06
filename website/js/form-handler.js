@@ -44,14 +44,6 @@ async function handleFormSubmit(e) {
       ).ok
     )
       throw new Error("Failed to save enquiry");
-    try {
-      await fetch((e || "") + "/api/send-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify(o),
-      });
-    } catch (e) {}
     ((document.querySelector(".form-success-message").style.display = "block"),
       t.reset());
     if (typeof fbq === "function") {
@@ -190,15 +182,6 @@ window.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify(data),
       });
       if (!res.ok) throw new Error("Failed");
-
-      try {
-        await fetch(API_BASE + "/api/send-email", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-          body: JSON.stringify(data),
-        });
-      } catch (_) {}
 
       contactForm.reset();
       if (successEl) successEl.style.display = "block";
