@@ -2396,6 +2396,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../src/app/uploads/expense-bills/[name]/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/uploads/expense-bills/[name]">> = Specific
+  const handler = {} as typeof import("../../src/app/uploads/expense-bills/[name]/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 
 
 

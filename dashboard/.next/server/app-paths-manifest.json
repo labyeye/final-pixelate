@@ -261,5 +261,6 @@
   "/api/work-gallery/route": "app/api/work-gallery/route.js",
   "/login/page": "app/login/page.js",
   "/page": "app/page.js",
+  "/uploads/expense-bills/[name]/route": "app/uploads/expense-bills/[name]/route.js",
   "/welcome/[token]/page": "app/welcome/[token]/page.js"
 }

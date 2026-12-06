@@ -449,6 +449,14 @@
       "namedRegex": "^/quotations/(?<nxtPid>[^/]+?)/view(?:/)?$"
     },
     {
+      "page": "/uploads/expense-bills/[name]",
+      "regex": "^/uploads/expense\\-bills/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPname": "nxtPname"
+      },
+      "namedRegex": "^/uploads/expense\\-bills/(?<nxtPname>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/welcome/[token]",
       "regex": "^/welcome/([^/]+?)(?:/)?$",
       "routeKeys": {

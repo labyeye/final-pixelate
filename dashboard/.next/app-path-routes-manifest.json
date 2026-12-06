@@ -261,5 +261,6 @@
   "/api/work-gallery/route": "/api/work-gallery",
   "/login/page": "/login",
   "/page": "/",
+  "/uploads/expense-bills/[name]/route": "/uploads/expense-bills/[name]",
   "/welcome/[token]/page": "/welcome/[token]"
 }
