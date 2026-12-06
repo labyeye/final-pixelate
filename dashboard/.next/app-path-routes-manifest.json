@@ -197,6 +197,7 @@
   "/api/projects/[id]/route": "/api/projects/[id]",
   "/api/projects/route": "/api/projects",
   "/api/public/about-team/route": "/api/public/about-team",
+  "/api/public/team-images/[id]/route": "/api/public/team-images/[id]",
   "/api/quotations/[id]/route": "/api/quotations/[id]",
   "/api/quotations/route": "/api/quotations",
   "/api/reels/[id]/route": "/api/reels/[id]",

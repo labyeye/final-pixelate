@@ -45,17 +45,28 @@ interface AboutTeamMember {
 // public website (e.g. "./assets/images/about/x.webp").
 function resolveImageUrl(url: string) {
   if (!url) return "";
-  if (/^https?:\/\//.test(url) || url.startsWith("/uploads/")) return url;
+  if (/^https?:\/\//i.test(url) || url.startsWith("/")) return url;
   return `https://www.pixelatenest.com/${url.replace(/^\.?\//, "")}`;
 }
 
-function TeamAvatar({ url, name, size }: { url: string; name: string; size: string }) {
+function TeamAvatar({
+  url,
+  name,
+  size,
+  shape = "circle",
+}: {
+  url: string;
+  name: string;
+  size: string;
+  shape?: "circle" | "square";
+}) {
   const [failed, setFailed] = useState(false);
   useEffect(() => setFailed(false), [url]);
   const src = resolveImageUrl(url);
+  const shapeClass = shape === "circle" ? "rounded-full" : "rounded-md";
   if (!src || failed) {
     return (
-      <div className={`${size} rounded-full bg-muted text-muted-foreground flex items-center justify-center text-xs font-semibold shrink-0`}>
+      <div className={`${size} ${shapeClass} bg-muted text-muted-foreground flex items-center justify-center text-xs font-semibold shrink-0`}>
         {name?.trim().slice(0, 2).toUpperCase() || "?"}
       </div>
     );
@@ -65,10 +76,58 @@ function TeamAvatar({ url, name, size }: { url: string; name: string; size: stri
       src={src}
       alt={name}
       loading="lazy"
-      className={`${size} rounded-full object-cover border shrink-0`}
+      className={`${size} ${shapeClass} object-cover border shrink-0`}
       onError={() => setFailed(true)}
     />
   );
+}
+
+function cropTeamPhoto(
+  source: string,
+  zoom: number,
+  positionX: number,
+  positionY: number,
+): Promise<Blob> {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    image.onload = () => {
+      const size = 800;
+      const scale =
+        Math.max(size / image.naturalWidth, size / image.naturalHeight) * zoom;
+      const width = image.naturalWidth * scale;
+      const height = image.naturalHeight * scale;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+
+      const context = canvas.getContext("2d");
+      if (!context) {
+        reject(new Error("Could not prepare the photo for cropping"));
+        return;
+      }
+
+      context.drawImage(
+        image,
+        -(width - size) * (positionX / 100),
+        -(height - size) * (positionY / 100),
+        width,
+        height,
+      );
+      canvas.toBlob(
+        (blob) => {
+          if (!blob) {
+            reject(new Error("Could not crop the selected photo"));
+            return;
+          }
+          resolve(blob);
+        },
+        "image/webp",
+        0.9,
+      );
+    };
+    image.onerror = () => reject(new Error("Could not read the selected photo"));
+    image.src = source;
+  });
 }
 
 export default function AboutUsTeamPage() {
@@ -76,6 +135,14 @@ export default function AboutUsTeamPage() {
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [uploading, setUploading] = useState(false);
+  const [cropSource, setCropSource] = useState<string | null>(null);
+  const [cropImageSize, setCropImageSize] = useState<{
+    width: number;
+    height: number;
+  } | null>(null);
+  const [cropZoom, setCropZoom] = useState(1);
+  const [cropX, setCropX] = useState(50);
+  const [cropY, setCropY] = useState(50);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingMember, setEditingMember] = useState<AboutTeamMember | null>(
     null,
@@ -102,6 +169,24 @@ export default function AboutUsTeamPage() {
   };
 
   const [formData, setFormData] = useState<AboutTeamMember>(emptyMember);
+  const cropPreviewSize = 224;
+  const cropPreviewScale = cropImageSize
+    ? Math.max(
+        cropPreviewSize / cropImageSize.width,
+        cropPreviewSize / cropImageSize.height,
+      ) * cropZoom
+    : 1;
+  const cropPreviewWidth = cropImageSize
+    ? cropImageSize.width * cropPreviewScale
+    : cropPreviewSize;
+  const cropPreviewHeight = cropImageSize
+    ? cropImageSize.height * cropPreviewScale
+    : cropPreviewSize;
+
+  useEffect(() => {
+    if (!cropSource) return;
+    return () => URL.revokeObjectURL(cropSource);
+  }, [cropSource]);
 
   useEffect(() => {
     fetchMembers();
@@ -206,6 +291,39 @@ export default function AboutUsTeamPage() {
     setDialogOpen(false);
     setFormData(emptyMember);
     setEditingMember(null);
+    setCropSource(null);
+    setCropImageSize(null);
+  };
+
+  const handleCropAndUpload = async () => {
+    if (!cropSource) return;
+
+    try {
+      setUploading(true);
+      const croppedPhoto = await cropTeamPhoto(cropSource, cropZoom, cropX, cropY);
+      const uploadFormData = new FormData();
+      uploadFormData.append("file", croppedPhoto, "team-photo.webp");
+      const response = await apiFetch("/api/upload/team-image", {
+        method: "POST",
+        body: uploadFormData,
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok || typeof data?.url !== "string") {
+        throw new Error(data?.error || "Failed to upload team photo");
+      }
+
+      setFormData((previous) => ({ ...previous, imageUrl: data.url }));
+      setCropSource(null);
+      toast({ title: "Success", description: "Photo cropped and uploaded" });
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to crop or upload photo",
+        variant: "destructive",
+      });
+    } finally {
+      setUploading(false);
+    }
   };
 
   return (
@@ -214,12 +332,24 @@ export default function AboutUsTeamPage() {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle>About Us - Team Management</CardTitle>
-          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+          <Dialog
+            open={dialogOpen}
+            onOpenChange={(open) => {
+              if (!open && uploading) return;
+              setDialogOpen(open);
+              if (!open) {
+                setCropSource(null);
+                setCropImageSize(null);
+              }
+            }}
+          >
             <DialogTrigger asChild>
               <Button
                 onClick={() => {
                   setFormData(emptyMember);
                   setEditingMember(null);
+                  setCropSource(null);
+                  setCropImageSize(null);
                 }}
               >
                 <Plus className="mr-2 h-4 w-4" />
@@ -335,53 +465,118 @@ export default function AboutUsTeamPage() {
                     type="file"
                     accept="image/*"
                     className="hidden"
-                    onChange={async (e) => {
+                    onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) {
-                        try {
-                          setUploading(true);
-                          // Server converts to WebP; send the original for best quality.
-                          const formDataUpload = new FormData();
-                          formDataUpload.append("file", file);
-                          const res = await apiFetch("/api/upload/team-image", {
-                            method: "POST",
-                            body: formDataUpload,
-                          });
-
-                          if (!res.ok) {
-                            const errorData = await res.json();
-                            throw new Error(errorData.error || "Upload failed");
-                          }
-
-                          const data = await res.json();
-                          setFormData((prev) => ({ ...prev, imageUrl: data.url }));
-
-                          toast({
-                            title: "Success",
-                            description: "Image uploaded successfully",
-                          });
-                        } catch (error: any) {
-                          toast({
-                            title: "Error",
-                            description:
-                              error.message || "Failed to upload image",
-                            variant: "destructive",
-                          });
-                        } finally {
-                          setUploading(false);
-
-                          e.target.value = "";
-                        }
+                        setCropZoom(1);
+                        setCropX(50);
+                        setCropY(50);
+                        setCropImageSize(null);
+                        setCropSource(URL.createObjectURL(file));
                       }
+                      e.target.value = "";
                     }}
                   />
+                  {cropSource && (
+                    <div className="mt-4 space-y-4 rounded-lg border p-4">
+                      <div className="flex flex-col gap-5 sm:flex-row">
+                        <div className="shrink-0">
+                          <p className="mb-2 text-sm font-medium">Square crop preview</p>
+                          <div className="relative h-56 w-56 overflow-hidden rounded-md border bg-muted">
+                            <img
+                              src={cropSource}
+                              alt="Selected team photo crop preview"
+                              className="absolute max-w-none"
+                              onLoad={(event) =>
+                                setCropImageSize({
+                                  width: event.currentTarget.naturalWidth,
+                                  height: event.currentTarget.naturalHeight,
+                                })
+                              }
+                              style={{
+                                width: `${cropPreviewWidth}px`,
+                                height: `${cropPreviewHeight}px`,
+                                left: `${-(cropPreviewWidth - cropPreviewSize) * (cropX / 100)}px`,
+                                top: `${-(cropPreviewHeight - cropPreviewSize) * (cropY / 100)}px`,
+                              }}
+                            />
+                          </div>
+                        </div>
+                        <div className="flex-1 space-y-4">
+                          <div className="space-y-1">
+                            <Label htmlFor="crop-zoom">Zoom: {cropZoom.toFixed(1)}x</Label>
+                            <input
+                              id="crop-zoom"
+                              type="range"
+                              min="1"
+                              max="3"
+                              step="0.1"
+                              value={cropZoom}
+                              onChange={(e) => setCropZoom(Number(e.target.value))}
+                              className="w-full"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label htmlFor="crop-x">Horizontal position</Label>
+                            <input
+                              id="crop-x"
+                              type="range"
+                              min="0"
+                              max="100"
+                              value={cropX}
+                              onChange={(e) => setCropX(Number(e.target.value))}
+                              className="w-full"
+                            />
+                          </div>
+                          <div className="space-y-1">
+                            <Label htmlFor="crop-y">Vertical position</Label>
+                            <input
+                              id="crop-y"
+                              type="range"
+                              min="0"
+                              max="100"
+                              value={cropY}
+                              onChange={(e) => setCropY(Number(e.target.value))}
+                              className="w-full"
+                            />
+                          </div>
+                          <div className="flex gap-2">
+                            <Button
+                              type="button"
+                              variant="outline"
+                              disabled={uploading}
+                              onClick={() => {
+                                setCropSource(null);
+                                setCropImageSize(null);
+                              }}
+                            >
+                              Cancel
+                            </Button>
+                            <Button
+                              type="button"
+                              disabled={uploading}
+                              onClick={handleCropAndUpload}
+                            >
+                              {uploading ? "Uploading..." : "Crop & Upload"}
+                            </Button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   {formData.imageUrl && (
                     <div className="mt-2">
-                      <TeamAvatar url={formData.imageUrl} name={formData.name} size="h-24 w-24" />
+                      <p className="mb-2 text-sm font-medium">Uploaded photo preview</p>
+                      <TeamAvatar
+                        url={formData.imageUrl}
+                        name={formData.name}
+                        size="h-56 w-56"
+                        shape="square"
+                      />
                     </div>
                   )}
                   <p className="text-sm text-muted-foreground">
-                    Upload an image (max 15MB) — it is converted to WebP automatically
+                    Choose a photo, adjust the square crop, then upload (max 15MB).
                   </p>
                 </div>
 

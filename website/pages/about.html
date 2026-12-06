@@ -1637,11 +1637,20 @@
                   );
                 }
                 const socialLinks = [];
-                const imageUrl =
-                  typeof member.imageUrl === "string" &&
-                  /^https:\/\//i.test(member.imageUrl)
-                    ? member.imageUrl
+                const rawImageUrl =
+                  typeof member.imageUrl === "string"
+                    ? member.imageUrl.trim()
                     : "";
+                const imageUrl = /^https?:\/\//i.test(rawImageUrl)
+                  ? rawImageUrl
+                  : rawImageUrl.startsWith("/")
+                    ? `https://backend.pixelatenest.com${rawImageUrl}`
+                    : rawImageUrl
+                      ? new URL(
+                          rawImageUrl.replace(/^\.?\//, ""),
+                          "https://www.pixelatenest.com/",
+                        ).href
+                      : "";
 
                 if (
                   member.socialLinks?.instagram &&
@@ -1694,7 +1703,7 @@
                           ${
                             imageUrl
                               ? `<img
-                            src="${imageUrl}"
+                            src="${esc(imageUrl)}"
                             loading="lazy"
                             alt="${esc(member.name)}"
                             class="final-team-image"

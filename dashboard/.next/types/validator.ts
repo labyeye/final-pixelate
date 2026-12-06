@@ -1838,6 +1838,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../src/app/api/public/team-images/[id]/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/public/team-images/[id]">> = Specific
+  const handler = {} as typeof import("../../src/app/api/public/team-images/[id]/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../src/app/api/quotations/[id]/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/quotations/[id]">> = Specific

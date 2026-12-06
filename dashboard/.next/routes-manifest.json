@@ -289,6 +289,14 @@
       "namedRegex": "^/api/projects/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/public/team-images/[id]",
+      "regex": "^/api/public/team\\-images/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/public/team\\-images/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/quotations/[id]",
       "regex": "^/api/quotations/([^/]+?)(?:/)?$",
       "routeKeys": {

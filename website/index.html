@@ -2164,47 +2164,101 @@
               attendance, payroll, and lead management.
             </p>
           </div>
-          <div class="home-products-grid">
-            <article class="home-product-card">
-              <img
-                src="./assets/images/products/nav/attendance-payroll.webp"
-                alt="NestHR attendance and payroll software"
-                loading="lazy"
-              />
-              <div class="home-product-card-content">
-                <h3>NestHR</h3>
-                <p>
-                  Attendance, leave, employee, and payroll management in one
-                  HR platform.
-                </p>
-                <a
-                  class="home-product-link"
-                  href="./products/attendance-payroll-software.html"
+          <div
+            class="home-products-carousel"
+            id="home-products-carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured Pixelate Nest products"
+          >
+            <div class="home-products-viewport">
+              <div class="home-products-track" id="home-products-track">
+                <article
+                  class="home-product-card"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label="1 of 2: NestHR"
                 >
-                  Explore NestHR <span aria-hidden="true">&rarr;</span>
-                </a>
-              </div>
-            </article>
-            <article class="home-product-card">
-              <img
-                src="./assets/images/products/nav/lead-manage.webp"
-                alt="NestLeads lead management software"
-                loading="lazy"
-              />
-              <div class="home-product-card-content">
-                <h3>NestLeads</h3>
-                <p>
-                  Capture leads, manage your pipeline, and keep follow-ups and
-                  activities organized.
-                </p>
-                <a
-                  class="home-product-link"
-                  href="./products/lead-generation-software.html"
+                  <img
+                    src="./assets/images/products/nav/attendance-payroll.webp"
+                    alt="NestHR attendance and payroll software"
+                    loading="lazy"
+                  />
+                  <div class="home-product-card-content">
+                    <span class="home-product-kicker">People &amp; payroll</span>
+                    <h3>NestHR</h3>
+                    <p>
+                      Attendance, leave, employee, and payroll management in
+                      one HR platform.
+                    </p>
+                    <a
+                      class="home-product-link"
+                      href="./products/attendance-payroll-software.html"
+                    >
+                      Explore NestHR <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                </article>
+                <article
+                  class="home-product-card"
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label="2 of 2: NestLeads"
                 >
-                  Explore NestLeads <span aria-hidden="true">&rarr;</span>
-                </a>
+                  <img
+                    src="./assets/images/products/nav/lead-manage.webp"
+                    alt="NestLeads lead management software"
+                    loading="lazy"
+                  />
+                  <div class="home-product-card-content">
+                    <span class="home-product-kicker">Sales &amp; pipeline</span>
+                    <h3>NestLeads</h3>
+                    <p>
+                      Capture leads, manage your pipeline, and keep follow-ups
+                      and activities organized.
+                    </p>
+                    <a
+                      class="home-product-link"
+                      href="./products/lead-generation-software.html"
+                    >
+                      Explore NestLeads <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </div>
+                </article>
               </div>
-            </article>
+            </div>
+            <div class="home-products-controls">
+              <button
+                class="home-products-arrow"
+                type="button"
+                data-products-prev
+                aria-label="Previous product"
+              >
+                <span aria-hidden="true">&larr;</span>
+              </button>
+              <div class="home-products-dots" aria-label="Choose a product">
+                <button
+                  type="button"
+                  data-product-slide="0"
+                  aria-label="Show NestHR"
+                  aria-pressed="true"
+                ></button>
+                <button
+                  type="button"
+                  data-product-slide="1"
+                  aria-label="Show NestLeads"
+                  aria-pressed="false"
+                ></button>
+              </div>
+              <button
+                class="home-products-arrow"
+                type="button"
+                data-products-next
+                aria-label="Next product"
+              >
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -2333,7 +2387,7 @@
               and growth.
             </p>
           </div>
-          <div class="home-team-grid">
+          <div class="home-team-grid" id="home-team-grid">
             <article class="home-team-card">
               <h3>Leadership Office</h3>
               <p>
@@ -2361,6 +2415,125 @@
           </a>
         </div>
       </section>
+      <script>
+        (() => {
+          const carousel = document.getElementById("home-products-carousel");
+          const track = document.getElementById("home-products-track");
+          if (carousel && track) {
+            const slides = Array.from(track.children);
+            const dots = Array.from(
+              carousel.querySelectorAll("[data-product-slide]"),
+            );
+            const previous = carousel.querySelector("[data-products-prev]");
+            const next = carousel.querySelector("[data-products-next]");
+            const reducedMotion = window.matchMedia(
+              "(prefers-reduced-motion: reduce)",
+            );
+            let activeIndex = 0;
+            let timer;
+
+            const showSlide = (index) => {
+              activeIndex = (index + slides.length) % slides.length;
+              track.style.transform = `translateX(-${activeIndex * 100}%)`;
+              slides.forEach((slide, slideIndex) => {
+                slide.setAttribute(
+                  "aria-hidden",
+                  String(slideIndex !== activeIndex),
+                );
+              });
+              dots.forEach((dot, dotIndex) => {
+                dot.setAttribute(
+                  "aria-pressed",
+                  String(dotIndex === activeIndex),
+                );
+              });
+            };
+            const stopAutoplay = () => {
+              window.clearInterval(timer);
+              timer = undefined;
+            };
+            const startAutoplay = () => {
+              stopAutoplay();
+              if (!reducedMotion.matches && !document.hidden) {
+                timer = window.setInterval(
+                  () => showSlide(activeIndex + 1),
+                  5000,
+                );
+              }
+            };
+
+            previous?.addEventListener("click", () => {
+              showSlide(activeIndex - 1);
+              startAutoplay();
+            });
+            next?.addEventListener("click", () => {
+              showSlide(activeIndex + 1);
+              startAutoplay();
+            });
+            dots.forEach((dot, index) => {
+              dot.addEventListener("click", () => {
+                showSlide(index);
+                startAutoplay();
+              });
+            });
+            carousel.addEventListener("mouseenter", stopAutoplay);
+            carousel.addEventListener("mouseleave", startAutoplay);
+            carousel.addEventListener("focusin", stopAutoplay);
+            carousel.addEventListener("focusout", (event) => {
+              if (!carousel.contains(event.relatedTarget)) startAutoplay();
+            });
+            document.addEventListener("visibilitychange", startAutoplay);
+            reducedMotion.addEventListener?.("change", startAutoplay);
+            showSlide(0);
+            startAutoplay();
+          }
+
+          const teamGrid = document.getElementById("home-team-grid");
+          if (!teamGrid) return;
+
+          const escapeHtml = (value) =>
+            String(value || "").replace(/[&<>"']/g, (character) =>
+              `&#${character.charCodeAt(0)};`,
+            );
+          const resolvePhotoUrl = (value) => {
+            const url = typeof value === "string" ? value.trim() : "";
+            if (/^https?:\/\//i.test(url)) return url;
+            if (url.startsWith("/")) return `https://backend.pixelatenest.com${url}`;
+            return url
+              ? new URL(
+                  url.replace(/^\.?\//, ""),
+                  "https://www.pixelatenest.com/",
+                ).href
+              : "";
+          };
+
+          fetch("https://backend.pixelatenest.com/api/public/about-team")
+            .then((response) => {
+              if (!response.ok) throw new Error("Team request failed");
+              return response.json();
+            })
+            .then((members) => {
+              if (!Array.isArray(members) || !members.length) return;
+              teamGrid.innerHTML = members
+                .slice(0, 3)
+                .map((member) => {
+                  const name = escapeHtml(member.name || "Team Member");
+                  const imageUrl = resolvePhotoUrl(member.imageUrl);
+                  const photo = imageUrl
+                    ? `<img src="${escapeHtml(imageUrl)}" alt="${name}" loading="lazy">`
+                    : `<div class="home-team-placeholder" aria-hidden="true">${name.charAt(0)}</div>`;
+                  const role = escapeHtml(
+                    member.designation || member.department || "Team Member",
+                  );
+                  return `<article class="home-team-card home-team-member-card">${photo}<div class="home-team-member-content"><h3>${name}</h3><p>${role}</p></div></article>`;
+                })
+                .join("");
+            })
+            .catch((error) =>
+              console.error("Unable to load homepage team:", error),
+            );
+        })();
+      </script>
 
       <section
         class="testimonials-section"
