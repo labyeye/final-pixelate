@@ -4,9 +4,12 @@ kind = "inventory" when physical goods were bought (Amazon, any shop), else "exp
 Rules, not an LLM: vendor names first (Meta, Claude, Amazon...), then words in the bill.
 Needs a text PDF (pypdf). Scanned/image PDFs return an error, no OCR.
 """
+import base64
 import json
+import os
 import re
 import sys
+import urllib.request
 from datetime import datetime
 
 from pypdf import PdfReader
@@ -38,7 +41,7 @@ OTHER = [
 
 
 def read_text(path):
-    return "\n".join((p.extract_text() or "") for p in PdfReader(path).pages)
+    return "\n".join((p.extract_text() or "") for p in PdfReader(path).pages).replace("\x00", "-")
 
 
 def num(s):
@@ -130,6 +133,11 @@ def find_vendor(text):
     m = re.search(r"sold by\s*:?\s*\n+\s*[*\s]*([^\n*]{3,60})", text, re.I)
     if m:
         return m[1].strip(" .,-")
+    head = re.split(r"bill(?:ed)? to|billing address|ship(?:ped)? to", text, flags=re.I)[0]
+    for l in head.splitlines():
+        l = l.strip()
+        if re.search(r"\b(pbc|inc\.?|llc|llp|ltd\.?|limited|pvt\.?|private|corp\w*|gmbh|platforms|technologies|solutions)\b", l, re.I) and not re.search(r"\d.*\bdue\b|invoice", l, re.I):
+            return l.strip(" .,-")[:60]
     m = re.search(r"(?:sold by|billed by|from|vendor|seller|supplier)\s*[:\-]?\s*([A-Z][\w &.,'-]{2,50})", text, re.I)
     if m:
         return m[1].strip(" .,-")
@@ -142,26 +150,79 @@ def analyse(path):
     if len(text.strip()) < 20:
         return {"error": "No text in this PDF (scanned image?). Enter it manually."}
     kind, category, title = classify(text)
-    inv = re.search(r"(?:invoice|bill|order|receipt)\s*(?:no\.?|number|#|id)?\s*[:#\-]?\s*([A-Z0-9][A-Z0-9\-/]{4,})", text, re.I)
+    vendor = find_vendor(text)
+    inv = re.search(r"(?:invoice|bill|order|receipt)\s*(?:no\.?|number|#|id)?\s*[:#\-]?\s*((?=[A-Z0-9\-/]*\d)[A-Z0-9][A-Z0-9\-/]{3,})", text, re.I)
     sold = re.search(r"sold by", text, re.I)
     gst = re.search(r"([0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z])", text[sold.start():] if sold else text) or re.search(r"([0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][0-9A-Z]Z[0-9A-Z])", text)
     paytext = re.sub(r"cash memo|cash on delivery|cash/", "", text, flags=re.I)
     pay = next((p for p, rx in [("upi", r"upi|gpay|phonepe|paytm"), ("credit_card", r"credit card|visa|mastercard"), ("debit_card", r"debit"), ("cash", r"cash"), ("bank_transfer", r"neft|imps|rtgs|bank transfer")] if re.search(rx, paytext, re.I)), "other")
     items = find_items(text)
     total = find_total(text) or sum(i["amount"] for i in items)
+    note = ""
+    if re.search(r"\bUSD\b|\$\s?\d", text):  # dollar bill (Claude, Meta ads...): store INR
+        rate = float(os.environ.get("USD_INR", "88"))
+        note = f"Billed USD {total:.2f}, converted at {rate:g} INR/USD (check the rate). "
+        total = round(total * rate, 2)
+        items = []  # line amounts are in USD; the total is enough
     if kind == "inventory" and items:
         title = items[0]["name"] + (f" +{len(items) - 1} more" if len(items) > 1 else "")
     return {
         "kind": kind,
         "title": title,
         "category": category,
-        "vendor": find_vendor(text),
+        "vendor": vendor,
         "amount": total,
         "date": find_date(text),
         "reference": inv[1] if inv else "",
         "gstNumber": gst[1] if gst else "",
         "paymentMethod": pay,
         "items": items,
+        "note": note + f"{title} from {vendor}" + (f", invoice {inv[1]}" if inv else ""),
+    }
+
+
+CATS = {"salary", "inventory", "office", "software", "marketing", "utilities", "travel", "equipment", "freelancer", "legal", "food", "miscellaneous"}
+PROMPT = ("This is a payment screenshot (UPI / bank / card). Return JSON only: "
+          '{"payee": who was paid, "purpose": why / the remark or note shown, "amount": number in INR, '
+          '"date": "YYYY-MM-DD" or "", "reference": UTR / transaction id or "", '
+          '"paymentMethod": one of upi|credit_card|debit_card|bank_transfer|cash|other, '
+          '"category": one of salary|inventory|office|software|marketing|utilities|travel|equipment|freelancer|legal|food|miscellaneous}')
+
+
+def analyse_image(path):
+    key = os.environ.get("GOOGLE_GENAI_API_KEY") or os.environ.get("GEMINI_API_KEY")
+    if not key:
+        return {"error": "Screenshot reading needs GOOGLE_GENAI_API_KEY on the server."}
+    mime = {"png": "image/png", "webp": "image/webp"}.get(path.rsplit(".", 1)[-1].lower(), "image/jpeg")
+    with open(path, "rb") as fh:
+        data = base64.b64encode(fh.read()).decode()
+    body = {
+        "contents": [{"parts": [{"text": PROMPT}, {"inline_data": {"mime_type": mime, "data": data}}]}],
+        "generationConfig": {"responseMimeType": "application/json"},
+    }
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{os.environ.get('GEMINI_MODEL', 'gemini-2.5-flash')}:generateContent",
+        json.dumps(body).encode(),
+        {"Content-Type": "application/json", "x-goog-api-key": key},
+    )
+    r = json.load(urllib.request.urlopen(req, timeout=40))
+    d = json.loads(r["candidates"][0]["content"]["parts"][0]["text"])
+    if isinstance(d, list):
+        d = d[0]
+    payee, why = str(d.get("payee") or "").strip(), str(d.get("purpose") or "").strip()
+    cat = d.get("category") if d.get("category") in CATS else classify(f"{payee} {why}")[1]
+    return {
+        "kind": "inventory" if cat == "inventory" else "expense",
+        "title": why or f"Payment to {payee}",
+        "category": cat,
+        "vendor": payee,
+        "amount": num(str(d.get("amount") or 0)),
+        "date": d.get("date") or datetime.now().strftime("%Y-%m-%d"),
+        "reference": str(d.get("reference") or ""),
+        "gstNumber": "",
+        "paymentMethod": d.get("paymentMethod") or "other",
+        "items": [],
+        "note": f"Paid to {payee}" + (f" for {why}" if why else "") + " (from payment screenshot)",
     }
 
 
@@ -179,6 +240,7 @@ if __name__ == "__main__":
         demo()
     else:
         try:
-            print(json.dumps(analyse(sys.argv[1])))
+            f = sys.argv[1]
+            print(json.dumps(analyse(f) if f.lower().endswith(".pdf") else analyse_image(f)))
         except Exception as e:  # unreadable/encrypted pdf
             print(json.dumps({"error": f"Could not read PDF: {e}"}))

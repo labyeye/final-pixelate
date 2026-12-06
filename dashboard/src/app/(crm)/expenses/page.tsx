@@ -550,13 +550,12 @@ export default function ExpensesPage() {
                                 </TableCell>
                                 <TableCell>
                                   <div className="flex items-center justify-center gap-1">
-                                    {e.category === "inventory" &&
-                                      e.billUrl && (
+                                    {e.billUrl && (
                                         <a
                                           href={billHref(e.billUrl)}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          title="View Inventory Bill PDF"
+                                          title="Download invoice PDF"
                                         >
                                           <Button
                                             variant="ghost"
@@ -717,7 +716,7 @@ export default function ExpensesPage() {
                                 </div>
                               </div>
                               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-1">
-                                {e.category === "inventory" && e.billUrl && (
+                                {e.billUrl && (
                                   <a
                                     href={billHref(e.billUrl)}
                                     target="_blank"

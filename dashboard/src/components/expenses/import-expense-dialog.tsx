@@ -17,16 +17,27 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
   const [message, setMessage] = React.useState("");
   const [saving, setSaving] = React.useState(false);
 
-  const read = async (file: File) => {
+  const read = async (files: File[]) => {
     setMessage("");
+    const found: Row[] = [];
+    const failed: string[] = [];
+    for (const file of files) {
+      const n = file.name.toLowerCase();
+      try {
+        found.push(...((/\.(pdf|png|jpe?g|webp)$/.test(n) ? await readPdf(file) : await readExpenseFile(file)) as Row[]));
+      } catch (e: any) {
+        failed.push(`${file.name}: ${e?.message || "could not read"}`);
+      }
+    }
     try {
-      const found = file.name.toLowerCase().endsWith(".pdf") ? await readPdf(file) : await readExpenseFile(file);
       const key = (e: any) => `${String(e.date).slice(0, 10)}|${Number(e.amount)}|${String(e.title).toLowerCase()}`;
       const seen = new Set(existing.map(key));
       setRows(found.map((e) => ({ ...e, duplicate: seen.has(key(e)), pick: !seen.has(key(e)) })));
-      if (!found.length) setMessage("No expenses found. The sheet needs a heading row with an Amount / Total column and a Description / Item column.");
+      setMessage(
+        [!found.length && "No expenses found.", ...failed].filter(Boolean).join(" | "),
+      );
     } catch {
-      setMessage("Could not read this file.");
+      setMessage("Could not read these files.");
     }
   };
 
@@ -37,7 +48,15 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
     const res = await apiFetch("/api/bills/analyze", { method: "POST", body: fd });
     const b = await res.json();
     if (!res.ok) throw new Error(b.error || "failed");
-    return [{ ...b, status: "paid", note: "Read from PDF bill", pick: true, duplicate: false }];
+    // keep the original PDF so the invoice can be downloaded from the expense later
+    let billUrl: string | undefined;
+    if (file.type === "application/pdf") {
+      const up = new FormData();
+      up.append("file", file);
+      const r2 = await apiFetch("/api/upload-expense-bill", { method: "POST", body: up });
+      if (r2.ok) billUrl = (await r2.json()).url;
+    }
+    return [{ ...b, billUrl, status: "paid", pick: true, duplicate: false }];
   };
 
   const patch = (i: number, p: Partial<Row>) => setRows((r) => r.map((x, j) => (j === i ? { ...x, ...p } : x)));
@@ -107,25 +126,26 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
           <DialogTitle className="text-2xl font-black">Import bill (PDF / Excel)</DialogTitle>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">
-          Upload a PDF bill and it is identified automatically (Meta bill = Marketing, Claude bill = Software, goods from Amazon or any shop = also added to Inventory). Or upload one bill (items and total) or an expense register (one row per expense, with a Date column). Details are filled
+          Select any number of PDF bills or payment screenshots at once; each is identified automatically (a screenshot shows who was paid and why in Notes) (Meta bill = Marketing, Claude bill = Software, goods from Amazon or any shop = also added to Inventory). Or upload one bill (items and total) or an expense register (one row per expense, with a Date column). Details are filled
           automatically; check them before saving.
         </p>
         <input
           type="file"
-          accept=".xlsx,.xls,.csv,.pdf"
+          accept=".xlsx,.xls,.csv,.pdf,image/png,image/jpeg,image/webp"
+          multiple
           onChange={(e) => {
-            const file = e.target.files?.[0];
+            const files = Array.from(e.target.files || []);
             e.target.value = "";
-            if (file) read(file);
+            if (files.length) read(files);
           }}
         />
         {message && <p className="text-sm font-semibold">{message}</p>}
         {rows.length > 0 && (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-xs">
+            <table className="w-full min-w-[1100px] text-xs">
               <thead>
                 <tr className="text-left font-black">
-                  {["", "Date", "What for", "Category", "Paid to", "Ref no.", "Payment", "Status", "Amount"].map((h, i) => (
+                  {["", "Date", "What for", "Category", "Paid to", "Ref no.", "Payment", "Status", "Amount", "Notes"].map((h, i) => (
                     <th key={i} className="p-1">{h}</th>
                   ))}
                 </tr>
@@ -165,6 +185,7 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
                     <td className="p-1 w-28">
                       <input type="number" min={0} step="0.01" className={cell} value={r.amount} onChange={(e) => patch(i, { amount: Number(e.target.value) })} />
                     </td>
+                    <td className="p-1 min-w-[220px]"><textarea rows={2} className={cell} value={r.note || ""} onChange={(e) => patch(i, { note: e.target.value })} /></td>
                   </tr>
                 ))}
               </tbody>
