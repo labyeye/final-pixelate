@@ -1,6 +1,101 @@
 {
   "redirects": [
     {
+      "source": "/products.html",
+      "destination": "/pages/product.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/kirana-store-billing-software.html",
+      "destination": "/products/fmcg-retail-and-wholesale-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/araria/products/lead-management-software-in-araria.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/aurangabad/products/lead-management-software-in-aurangabad.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/banka/products/lead-management-software-in-banka.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/bettiah/products/lead-management-software-in-bettiah.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/bhabua/products/lead-management-software-in-bhabua.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/gopalganj/products/lead-management-software-in-gopalganj.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/jamui/products/lead-management-software-in-jamui.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/khagaria/products/lead-management-software-in-khagaria.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/kishanganj/products/lead-management-software-in-kishanganj.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/lakhisarai/products/lead-management-software-in-lakhisarai.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/madhepura/products/lead-management-software-in-madhepura.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/madhubani/products/lead-management-software-in-madhubani.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/nawada/products/lead-management-software-in-nawada.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/saharsa/products/lead-management-software-in-saharsa.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/sheikhpura/products/lead-management-software-in-sheikhpura.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/sheohar/products/lead-management-software-in-sheohar.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/supaul/products/lead-management-software-in-supaul.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
       "source": "/locations/:state/:city/products/kirana-store-billing-software.html",
       "destination": "/locations/:state/:city/products/fmcg-retail-software-in-:city.html",
       "permanent": true
