@@ -28,7 +28,8 @@
       ["hosting-maintenance", "hosting-maintenance"],
     ];
     for (var i = 0; i < map.length; i++) {
-      if (f.indexOf(map[i][0]) === 0 || f.indexOf(map[i][0]) > -1) return map[i][1];
+      if (f.indexOf(map[i][0]) === 0 || f.indexOf(map[i][0]) > -1)
+        return map[i][1];
     }
     return "general";
   }
@@ -38,7 +39,10 @@
     var t = setTimeout(function () {
       if (ctl) ctl.abort();
     }, 5000);
-    return fetch(API + "?category=" + encodeURIComponent(cat), ctl ? { signal: ctl.signal } : {})
+    return fetch(
+      API + "?category=" + encodeURIComponent(cat),
+      ctl ? { signal: ctl.signal } : {},
+    )
       .then(function (r) {
         clearTimeout(t);
         if (!r.ok) throw new Error("bad");
@@ -85,13 +89,17 @@
     });
     track.classList.add("pn-marquee");
     track.style.setProperty("--pn-dur", Math.max(20, set.length * 4) + "s");
-    if (track.parentElement) track.parentElement.classList.add("pn-marquee-wrap");
+    if (track.parentElement)
+      track.parentElement.classList.add("pn-marquee-wrap");
   }
 
   function init() {
-    var tracks = [].slice.call(document.querySelectorAll(".hero-brands-section .brands-carousel"));
+    var tracks = [].slice.call(
+      document.querySelectorAll(".hero-brands-section .brands-carousel"),
+    );
     var strips = [].slice.call(document.querySelectorAll(".nh-brand-strip"));
-    if (!tracks.length && !strips.length) return;
+    var bubbles = document.querySelector(".nh-proof-bubbles");
+    if (!tracks.length && !strips.length && !bubbles) return;
 
     // strips become the same marquee markup
     strips.forEach(function (s) {
@@ -115,6 +123,14 @@
         return [];
       })
       .then(function (api) {
+        if (bubbles && api.length) {
+          bubbles.textContent = "";
+          api.forEach(function (l) {
+            var li = document.createElement("li");
+            li.appendChild(slide(l).firstChild);
+            bubbles.appendChild(li);
+          });
+        }
         tracks.forEach(function (t) {
           var logos = api.length ? api : t.__fallback || existing(t);
           if (!logos.length) return;
@@ -123,6 +139,7 @@
       });
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

@@ -318,9 +318,9 @@ def update_support_files(all_cities):
     x = open(p, encoding="utf-8", newline="").read()
     parts = []
     for state, cities in all_cities:
-        parts.append(f'<h2 style="grid-column: 1/-1; margin: 24px 0 0; color: var(--primary-900); font-size: 1.5rem">{esc(nice(state))}</h2>')
+        parts.append(f'<h2>{esc(nice(state))}</h2>')
         for c in cities:
-            parts.append(f'<a href="../states/{state}/{c}.html" class="city-card" style="padding: 18px"><h3 class="city-title">{esc(nice(c))}</h3>'
+            parts.append(f'<a href="../states/{state}/{c}.html" class="city-card">' + (f'<img src="../assets/images/cities/{state}--{c}.webp" alt="{esc(nice(c))}" width="480" height="640" loading="lazy" decoding="async">' if os.path.exists(os.path.join(ROOT, f"assets/images/cities/{state}--{c}.webp")) else "") + f'<h3 class="city-title">{esc(nice(c))}</h3>'
                          f'<div class="city-state">{esc(nice(state))}</div></a>')
     grid = ('<div id="cities-container" class="cities-grid">\n          <!-- city-links:start -->\n          '
             + "\n          ".join(parts)

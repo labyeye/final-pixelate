@@ -27,6 +27,8 @@ BLOCK = START + """
 """ + END
 for k, v in {"@KEY@": KEY, "@VIEW@": VIEW, "@SITE@": SITE, "@SUB@": M["sub"], "@NAME@": M["name"], "@BLURB@": M["blurb"], "@PDF@": M["pdf"]}.items():
     BLOCK = BLOCK.replace(k, v)
+HERO = (f'<!-- hr-hero-manual --><a href="{SITE}/assets/docs/user-manual/{M["pdf"]}" class="nh-hs-cta" '
+        'style="margin-left:12px;background:#024BAB;color:#fff" download>Download User Manual</a>')
 files = [f for g in M["pages"] for f in glob.glob(os.path.join(ROOT, g))]
 pat = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 n = skipped = 0
@@ -42,5 +44,7 @@ for f in files:
         s = s.replace(FALLBACK, BLOCK + chr(10) + FALLBACK, 1)
     else:
         skipped += 1; print("no anchor:", f); continue
+    if KEY == "hr" and "<!-- hr-hero-manual -->" not in s:  # second hero button beside Contact Sales
+        s = re.sub(r'class="nh-hs-cta"\s*>Contact Sales</a\s*>', lambda m: m[0] + HERO, s, count=1)
     open(f, "w", encoding="utf-8", newline="").write(s.replace("\n", nl)); n += 1
 print("updated", n, "skipped", skipped)

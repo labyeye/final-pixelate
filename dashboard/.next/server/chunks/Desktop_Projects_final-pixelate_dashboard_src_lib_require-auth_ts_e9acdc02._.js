@@ -1,3 +1,0 @@
-module.exports=[285142,e=>{"use strict";var r=e.i(881837),o=e.i(830565),t=e.i(26866);function n(e){let n=(e.headers.get("authorization")||"").replace("Bearer ",""),d=n?(0,o.verifyToken)(n):null;return!d||(0,t.isRevoked)(d.sid)?{decoded:null,error:r.NextResponse.json({error:"unauthorized"},{status:401})}:{decoded:d,error:null}}function d(e,o){let t=n(e);if(t.error)return t;let d=t.decoded;return d?.role&&o.includes(String(d.role).toLowerCase())?t:{decoded:null,error:r.NextResponse.json({error:"forbidden"},{status:403})}}e.s(["requireAuth",()=>n,"requireRole",()=>d])}];
-
-//# sourceMappingURL=Desktop_Projects_final-pixelate_dashboard_src_lib_require-auth_ts_e9acdc02._.js.map

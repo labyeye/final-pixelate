@@ -1023,474 +1023,216 @@
         </section>
       </section>
     </div>
-    <style>
-      /* compact industries: 2 rows */
-      .ind-grid.ind-compact {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 14px;
-      }
-      .ind-grid.ind-compact .ind-card:nth-child(n + 13) {
-        display: none;
-      }
-      .ind-grid.ind-compact .ind-desc {
-        display: none;
-      }
-      .ind-grid.ind-compact .ind-card {
-        min-height: 0;
-        padding: 18px;
-      }
-      @media (max-width: 900px) {
-        .ind-grid.ind-compact {
-          grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-      }
-      @media (max-width: 520px) {
-        .ind-grid.ind-compact {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-      .pn-section {
-        padding: 100px 0;
-        background: #fff;
-      }
-      .pn-container {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 0 24px;
-      }
-      .pn-header {
-        text-align: center;
-        margin-bottom: 72px;
-      }
-      .pn-eyebrow {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.15em;
-        text-transform: uppercase;
-        color: #f97316;
-        margin-bottom: 14px;
-      }
-      .pn-headline {
-        font-size: clamp(2rem, 4vw, 3.2rem);
-        font-weight: 900;
-        color: #111;
-        line-height: 1.2;
-        margin: 0 0 16px;
-      }
-      .pn-subtext {
-        font-size: 16px;
-        color: #6b7280;
-        max-width: 520px;
-        margin: 0 auto;
-        line-height: 1.7;
-      }
-      .pn-snake {
-        position: relative;
-      }
-      .pn-svg {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        overflow: visible;
-      }
-      .pn-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-start;
-      }
-      .pn-row + .pn-row {
-        margin-top: 80px;
-      }
-      .pn-rtl {
-        flex-direction: row-reverse;
-      }
-      .pn-step {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        width: 30%;
-        position: relative;
-      }
-      .pn-num {
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-        color: #d1d5db;
-        margin-bottom: 12px;
-        transition: color 0.5s ease;
-      }
-      .pn-circle {
-        width: 84px;
-        height: 84px;
-        border-radius: 50%;
-        border: 2.5px solid #e5e7eb;
-        background: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 28px;
-        color: #d1d5db;
-        position: relative;
-        z-index: 2;
-        transition:
-          border-color 0.5s ease,
-          color 0.5s ease,
-          box-shadow 0.5s ease,
-          transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-      }
-      .pn-step.active .pn-num {
-        color: #f97316;
-      }
-      .pn-step.active .pn-circle {
-        border-color: #f97316;
-        color: #f97316;
-        box-shadow: 0 0 0 8px rgba(249, 115, 22, 0.1);
-        transform: scale(1.1);
-      }
-      .pn-label {
-        font-size: 15px;
-        font-weight: 700;
-        color: #374151;
-        margin: 16px 0 0;
-        line-height: 1.3;
-        transition: color 0.5s ease;
-      }
-      .pn-step.active .pn-label {
-        color: #111;
-      }
-      .pn-desc {
-        font-size: 13px;
-        color: #9ca3af;
-        margin: 8px 0 0;
-        line-height: 1.65;
-        max-width: 220px;
-      }
-      @media (max-width: 768px) {
-        .pn-row,
-        .pn-rtl {
-          flex-direction: column !important;
-          align-items: center;
-          gap: 48px;
-        }
-        .pn-row + .pn-row {
-          margin-top: 48px;
-        }
-        .pn-step {
-          width: 100%;
-          max-width: 260px;
-        }
-        .pn-svg {
-          display: none;
-        }
-      }
+<style>
+/* compact industries: 2 rows */
+.ind-grid.ind-compact{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.ind-grid.ind-compact .ind-card:nth-child(n+13){display:none}
+.ind-grid.ind-compact .ind-desc{display:none}
+.ind-grid.ind-compact .ind-card{min-height:0;padding:18px}
+@media(max-width:900px){.ind-grid.ind-compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.ind-grid.ind-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pn-section {
+  padding: 100px 0;
+  background: #fff;
+}
+.pn-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.pn-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+.pn-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f97316;
+  margin-bottom: 14px;
+}
+.pn-headline {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: #111;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+.pn-subtext {
+  font-size: 16px;
+  color: #6b7280;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+.pn-snake {
+  position: relative;
+}
+.pn-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.pn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.pn-row + .pn-row {
+  margin-top: 80px;
+}
+.pn-rtl {
+  flex-direction: row-reverse;
+}
+.pn-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 30%;
+  position: relative;
+}
+.pn-num {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #d1d5db;
+  margin-bottom: 12px;
+  transition: color 0.5s ease;
+}
+.pn-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2.5px solid #e5e7eb;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #d1d5db;
+  position: relative;
+  z-index: 2;
+  transition:
+    border-color 0.5s ease,
+    color 0.5s ease,
+    box-shadow 0.5s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pn-step.active .pn-num {
+  color: #f97316;
+}
+.pn-step.active .pn-circle {
+  border-color: #f97316;
+  color: #f97316;
+  box-shadow: 0 0 0 8px rgba(249, 115, 22, 0.1);
+  transform: scale(1.1);
+}
+.pn-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #374151;
+  margin: 16px 0 0;
+  line-height: 1.3;
+  transition: color 0.5s ease;
+}
+.pn-step.active .pn-label {
+  color: #111;
+}
+.pn-desc {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 8px 0 0;
+  line-height: 1.65;
+  max-width: 220px;
+}
+@media (max-width: 768px) {
+  .pn-row,
+  .pn-rtl {
+    flex-direction: column !important;
+    align-items: center;
+    gap: 48px;
+  }
+  .pn-row + .pn-row {
+    margin-top: 48px;
+  }
+  .pn-step {
+    width: 100%;
+    max-width: 260px;
+  }
+  .pn-svg {
+    display: none;
+  }
+}
 
-      .wd-price {
-        padding: 80px 24px;
-        background: #fff7ed;
-        text-align: center;
-      }
-      .wd-price h2 {
-        font-size: clamp(2rem, 4vw, 3rem);
-        margin: 0 0 10px;
-      }
-      .wd-price .amt {
-        font-size: clamp(2.4rem, 5vw, 4rem);
-        font-weight: 800;
-        color: #f97316;
-      }
-      .wd-price p {
-        max-width: 620px;
-        margin: 10px auto 24px;
-      }
-    </style>
-    <section
-      class="offerings-section webdev-types-section"
-      aria-labelledby="offerings-headline"
-    >
-      <div class="offerings-container">
-        <h2
-          id="offerings-headline"
-          style="
-            margin-bottom: 30px;
-            font-size: clamp(2rem, 4vw, 5rem);
-            color: var(--primary-900);
-            line-height: 1.2;
-          "
-        >
-          Types of Website Development
-        </h2>
-        <p class="offerings-sub">
-          We build the right kind of website for your goals—from corporate
-          websites and online stores to education portals, event sites, sports
-          platforms and custom web applications.
-        </p>
-        <div class="ind-grid" id="indGrid">
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/professional.png"
-              alt="Corporate and business website icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">01</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" />
-                </svg>
-              </span>
-            </div>
-            <h3 class="ind-title">Corporate & Business Websites</h3>
-            <p class="ind-desc">
-              Professional websites for companies, startups and service
-              businesses, with clear service pages, team and portfolio sections,
-              lead forms and SEO-ready structure that build trust and bring
-              enquiries.
-            </p>
-          </a>
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/event-manage.png"
-              alt="Event and wedding website icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">02</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" /></svg
-              ></span>
-            </div>
-            <h3 class="ind-title">Event & Wedding Websites</h3>
-            <p class="ind-desc">
-              Elegant, mobile-friendly sites for weddings and events with
-              schedules, venue maps, photo galleries, RSVP forms and shareable
-              invitations that guests can use in seconds.
-            </p>
-          </a>
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/ecommerce.png"
-              alt="Ecommerce and marketplace website icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">03</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" /></svg
-              ></span>
-            </div>
-            <h3 class="ind-title">Ecommerce & Marketplace Websites</h3>
-            <p class="ind-desc">
-              Online stores and multi-vendor marketplaces with product
-              catalogues, search and filters, secure payments and order tracking
-              that make buying easy and selling scalable.
-            </p>
-          </a>
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/schools.png"
-              alt="Education and school portal icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">04</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" /></svg
-              ></span>
-            </div>
-            <h3 class="ind-title">Education & School Portals</h3>
-            <p class="ind-desc">
-              Websites for schools, colleges and coaching institutes with
-              admissions, notices, results, fee payments and student or parent
-              logins in one place.
-            </p>
-          </a>
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/sports-clubs.png"
-              alt="Sports and club website icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">05</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" /></svg
-              ></span>
-            </div>
-            <h3 class="ind-title">Sports & Club Websites</h3>
-            <p class="ind-desc">
-              Websites for sports academies, clubs and teams with fixtures,
-              member registration, event calendars, coach profiles and online
-              fee collection.
-            </p>
-          </a>
-          <a class="ind-card">
-            <img
-              class="ind-icon"
-              src="https://www.pixelatenest.com/assets/images/webdev-types/custom.png"
-              alt="Custom web application icon"
-              loading="lazy"
-            />
-            <div class="ind-card-top">
-              <span class="ind-num">06</span>
-              <span class="ind-arrow"
-                ><svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M7 17 17 7M8 7h9v9" /></svg
-              ></span>
-            </div>
-            <h3 class="ind-title">Custom Web Applications</h3>
-            <p class="ind-desc">
-              Tailor-made web apps, dashboards and portals built around your
-              workflow, with custom logins, integrations and automation when a
-              ready-made website is not enough.
-            </p>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section class="services-section s-973b87">
-      <script>
-        document.addEventListener("DOMContentLoaded", function () {
-          var cards = document.querySelectorAll("#indGrid .ind-card");
-          if (!("IntersectionObserver" in window))
-            return cards.forEach(function (c) {
-              c.classList.add("is-visible");
-            });
-          var io = new IntersectionObserver(
-            function (es) {
-              es.forEach(function (e) {
-                if (e.isIntersecting) {
-                  e.target.classList.add("is-visible");
-                  io.unobserve(e.target);
-                }
-              });
-            },
-            { threshold: 0.15 },
-          );
-          cards.forEach(function (c) {
-            io.observe(c);
-          });
-        });
-      </script>
-      <div class="s-2e5dc4"></div>
-      <div class="s-4dad77">
-        <div class="services-wrap">
-          <div class="heading-wrap">
-            <h2
-              style="
-                margin-bottom: 10px;
-                font-size: clamp(2rem, 4vw, 5rem);
-                color: var(--primary-900);
-                line-height: 1.2;
-              "
-            >
-              Industries We Serve
-            </h2>
-            <p class="s-561dcb">
-              We design and develop websites for businesses across these
-              industries. Each website is shaped around how your customers
-              discover, compare, book, buy and contact you, with practical
-              features that support your day-to-day work.
-            </p>
-          </div>
-          <div class="ind-grid ind-compact" id="indGrid">
-            <a
-              class="ind-card"
-              href="https://www.pixelatenest.com/industries/ecommerce.html"
-            >
-              <img
-                class="ind-icon"
-                src="https://www.pixelatenest.com/assets/images/industries/ecommerce.webp"
-                alt="Shopping cart icon for ecommerce businesses"
-                loading="lazy"
-              />
-              <div class="ind-card-top">
-                <span class="ind-num">01</span>
-                <span class="ind-arrow"
-                  ><svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
+.wd-price{padding:80px 24px;background:#fff7ed;text-align:center}
+.wd-price h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}
+.wd-price .amt{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;color:#f97316}
+.wd-price p{max-width:620px;margin:10px auto 24px}
+</style>
+  transition:
+    border-color 0.5s ease,
+    color 0.5s ease,
+    box-shadow 0.5s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pn-step.active .pn-num {
+  color: #f97316;
+}
+.pn-step.active .pn-circle {
+  border-color: #f97316;
+  color: #f97316;
+  box-shadow: 0 0 0 8px rgba(249, 115, 22, 0.1);
+  transform: scale(1.1);
+}
+.pn-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #374151;
+  margin: 16px 0 0;
+  line-height: 1.3;
+  transition: color 0.5s ease;
+}
+.pn-step.active .pn-label {
+  color: #111;
+}
+.pn-desc {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 8px 0 0;
+  line-height: 1.65;
+  max-width: 220px;
+}
+@media (max-width: 768px) {
+  .pn-row,
+  .pn-rtl {
+    flex-direction: column !important;
+    align-items: center;
+    gap: 48px;
+  }
+  .pn-row + .pn-row {
+    margin-top: 48px;
+  }
+  .pn-step {
+    width: 100%;
+    max-width: 260px;
+  }
+  .pn-svg {
+    display: none;
+  }
+}
+
+.wd-price{padding:80px 24px;background:#fff7ed;text-align:center}
+.wd-price h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}
+.wd-price .amt{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;color:#f97316}
+.wd-price p{max-width:620px;margin:10px auto 24px}
+</style>
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2.2"
@@ -1653,7 +1395,474 @@
               class="ind-card"
               href="https://www.pixelatenest.com/industries/travel.html"
             >
-              <img
+<style>
+/* compact industries: 2 rows */
+.ind-grid.ind-compact{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.ind-grid.ind-compact .ind-card:nth-child(n+13){display:none}
+.ind-grid.ind-compact .ind-desc{display:none}
+.ind-grid.ind-compact .ind-card{min-height:0;padding:18px}
+@media(max-width:900px){.ind-grid.ind-compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.ind-grid.ind-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pn-section {
+  padding: 100px 0;
+  background: #fff;
+}
+.pn-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.pn-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+.pn-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f97316;
+  margin-bottom: 14px;
+}
+.pn-headline {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: #111;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+.pn-subtext {
+  font-size: 16px;
+  color: #6b7280;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+.pn-snake {
+  position: relative;
+}
+.pn-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.pn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.pn-row + .pn-row {
+  margin-top: 80px;
+}
+.pn-rtl {
+  flex-direction: row-reverse;
+}
+.pn-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 30%;
+  position: relative;
+}
+.pn-num {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #d1d5db;
+  margin-bottom: 12px;
+  transition: color 0.5s ease;
+}
+.pn-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2.5px solid #e5e7eb;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #d1d5db;
+  position: relative;
+  z-index: 2;
+  transition:
+    border-color 0.5s ease,
+    color 0.5s ease,
+    box-shadow 0.5s ease,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pn-step.active .pn-num {
+  color: #f97316;
+}
+.pn-step.active .pn-circle {
+  border-color: #f97316;
+  color: #f97316;
+  box-shadow: 0 0 0 8px rgba(249, 115, 22, 0.1);
+  transform: scale(1.1);
+}
+.pn-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #374151;
+  margin: 16px 0 0;
+  line-height: 1.3;
+  transition: color 0.5s ease;
+}
+.pn-step.active .pn-label {
+  color: #111;
+}
+.pn-desc {
+  font-size: 13px;
+  color: #9ca3af;
+  margin: 8px 0 0;
+  line-height: 1.65;
+  max-width: 220px;
+}
+@media (max-width: 768px) {
+  .pn-row,
+  .pn-rtl {
+    flex-direction: column !important;
+    align-items: center;
+    gap: 48px;
+  }
+  .pn-row + .pn-row {
+    margin-top: 48px;
+  }
+  .pn-step {
+    width: 100%;
+    max-width: 260px;
+  }
+  .pn-svg {
+    display: none;
+  }
+}
+
+.wd-price{padding:80px 24px;background:#fff7ed;text-align:center}
+.wd-price h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}
+.wd-price .amt{font-size:clamp(2.4rem,5vw,4rem);font-weight:800;color:#f97316}
+.wd-price p{max-width:620px;margin:10px auto 24px}
+</style>
+        letter-spacing: 0.1em;
+        color: #d1d5db;
+        margin-bottom: 12px;
+        transition: color 0.5s ease;
+      }
+      .pn-circle {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        border: 2.5px solid #e5e7eb;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 28px;
+        color: #d1d5db;
+        position: relative;
+        z-index: 2;
+        transition:
+          border-color 0.5s ease,
+          color 0.5s ease,
+          box-shadow 0.5s ease,
+          transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .pn-step.active .pn-num {
+        color: #f97316;
+      }
+      .pn-step.active .pn-circle {
+        border-color: #f97316;
+        color: #f97316;
+        box-shadow: 0 0 0 8px rgba(249, 115, 22, 0.1);
+        transform: scale(1.1);
+      }
+      .pn-label {
+        font-size: 15px;
+        font-weight: 700;
+        color: #374151;
+        margin: 16px 0 0;
+        line-height: 1.3;
+        transition: color 0.5s ease;
+      }
+      .pn-step.active .pn-label {
+        color: #111;
+      }
+      .pn-desc {
+        font-size: 13px;
+        color: #9ca3af;
+        margin: 8px 0 0;
+        line-height: 1.65;
+        max-width: 220px;
+      }
+      @media (max-width: 768px) {
+        .pn-row,
+        .pn-rtl {
+          flex-direction: column !important;
+          align-items: center;
+          gap: 48px;
+        }
+        .pn-row + .pn-row {
+          margin-top: 48px;
+        }
+        .pn-step {
+          width: 100%;
+          max-width: 260px;
+        }
+        .pn-svg {
+          display: none;
+        }
+      }
+
+      .wd-price {
+        padding: 80px 24px;
+        background: #fff7ed;
+        text-align: center;
+      }
+      .wd-price h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin: 0 0 10px;
+      }
+      .wd-price .amt {
+        font-size: clamp(2.4rem, 5vw, 4rem);
+        font-weight: 800;
+        color: #f97316;
+      }
+      .wd-price p {
+        max-width: 620px;
+        margin: 10px auto 24px;
+      }
+    </style>
+    <section
+      class="offerings-section webdev-types-section"
+      aria-labelledby="offerings-headline"
+    >
+      <div class="offerings-container">
+        <h2
+          id="offerings-headline"
+          style="
+            margin-bottom: 30px;
+            font-size: clamp(2rem, 4vw, 5rem);
+            color: var(--primary-900);
+            line-height: 1.2;
+          "
+        >
+          Types of Website Development
+        </h2>
+        <p class="offerings-sub">
+          We build the right kind of website for your goals—from corporate
+          websites and online stores to education portals, event sites, sports
+          platforms and custom web applications.
+        </p>
+        <div class="ind-grid ind-compact" id="indGrid">
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/professional.png"
+              alt="Corporate and business website icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">01</span>
+              <span class="ind-arrow"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="ind-title">Corporate & Business Websites</h3>
+            <p class="ind-desc">
+              Professional websites for companies, startups and service
+              businesses, with clear service pages, team and portfolio sections,
+              lead forms and SEO-ready structure that build trust and bring
+              enquiries.
+            </p>
+          </a>
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/event-manage.png"
+              alt="Event and wedding website icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">02</span>
+              <span class="ind-arrow"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+            </div>
+            <h3 class="ind-title">Event & Wedding Websites</h3>
+            <p class="ind-desc">
+              Elegant, mobile-friendly sites for weddings and events with
+              schedules, venue maps, photo galleries, RSVP forms and shareable
+              invitations that guests can use in seconds.
+            </p>
+          </a>
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/ecommerce.png"
+              alt="Ecommerce and marketplace website icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">03</span>
+              <span class="ind-arrow"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+            </div>
+            <h3 class="ind-title">Ecommerce & Marketplace Websites</h3>
+            <p class="ind-desc">
+              Online stores and multi-vendor marketplaces with product
+              catalogues, search and filters, secure payments and order tracking
+              that make buying easy and selling scalable.
+            </p>
+          </a>
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/schools.png"
+              alt="Education and school portal icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">04</span>
+              <span class="ind-arrow"
+<style>
+/* compact industries: 2 rows */
+.ind-grid.ind-compact{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.ind-grid.ind-compact .ind-card:nth-child(n+13){display:none}
+.ind-grid.ind-compact .ind-desc{display:none}
+.ind-grid.ind-compact .ind-card{min-height:0;padding:18px}
+@media(max-width:900px){.ind-grid.ind-compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.ind-grid.ind-compact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pn-section {
+  padding: 100px 0;
+  background: #fff;
+}
+.pn-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.pn-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+.pn-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f97316;
+  margin-bottom: 14px;
+}
+.pn-headline {
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  color: #111;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+.pn-subtext {
+  font-size: 16px;
+  color: #6b7280;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+.pn-snake {
+  position: relative;
+}
+.pn-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.pn-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.pn-row + .pn-row {
+  margin-top: 80px;
+}
+.pn-rtl {
+  flex-direction: row-reverse;
+}
+.pn-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 30%;
+  position: relative;
+}
+.pn-num {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #d1d5db;
+  margin-bottom: 12px;
+  transition: color 0.5s ease;
+}
+.pn-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2.5px solid #e5e7eb;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: #d1d5db;
+  position: relative;
+  z-index: 2;
                 class="ind-icon"
                 src="https://www.pixelatenest.com/assets/images/industries/travel.webp"
                 alt="Luggage and aeroplane icon for travel and tourism"
@@ -1710,7 +1919,253 @@
                     aria-hidden="true"
                   >
                     <path d="M7 17 17 7M8 7h9v9" /></svg
-                ></span>
+    <style>
+      /* compact industries: 2 rows */
+      .ind-grid.ind-compact {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .ind-grid.ind-compact .ind-card:nth-child(n + 13) {
+        display: none;
+      }
+      .ind-grid.ind-compact .ind-desc {
+        display: none;
+      }
+      .ind-grid.ind-compact .ind-card {
+        min-height: 0;
+        padding: 18px;
+      }
+      @media (max-width: 900px) {
+        .ind-grid.ind-compact {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 520px) {
+        .ind-grid.ind-compact {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .pn-section {
+        padding: 100px 0;
+        background: #fff;
+      }
+      .pn-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .pn-header {
+        text-align: center;
+        margin-bottom: 72px;
+      }
+      .pn-eyebrow {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #f97316;
+        margin-bottom: 14px;
+      }
+      .pn-headline {
+        font-size: clamp(2rem, 4vw, 3.2rem);
+        font-weight: 900;
+        color: #111;
+        line-height: 1.2;
+        margin: 0 0 16px;
+      }
+      .pn-subtext {
+        font-size: 16px;
+        color: #6b7280;
+        max-width: 520px;
+        margin: 0 auto;
+        line-height: 1.7;
+      }
+      .pn-snake {
+        position: relative;
+      }
+      .pn-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: visible;
+      }
+      .pn-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .pn-row + .pn-row {
+        margin-top: 80px;
+      }
+      .pn-rtl {
+        flex-direction: row-reverse;
+      }
+      .pn-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 30%;
+        position: relative;
+      }
+      .pn-num {
+        font-size: 11px;
+        font-weight: 800;
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+            </div>
+            <h3 class="ind-title">Education & School Portals</h3>
+            <p class="ind-desc">
+              Websites for schools, colleges and coaching institutes with
+              admissions, notices, results, fee payments and student or parent
+              logins in one place.
+            </p>
+          </a>
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/sports-clubs.png"
+              alt="Sports and club website icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">05</span>
+              <span class="ind-arrow"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+            </div>
+            <h3 class="ind-title">Sports & Club Websites</h3>
+            <p class="ind-desc">
+              Websites for sports academies, clubs and teams with fixtures,
+              member registration, event calendars, coach profiles and online
+              fee collection.
+            </p>
+          </a>
+          <a class="ind-card">
+            <img
+              class="ind-icon"
+              src="https://www.pixelatenest.com/assets/images/webdev-types/custom.png"
+              alt="Custom web application icon"
+              loading="lazy"
+            />
+            <div class="ind-card-top">
+              <span class="ind-num">06</span>
+              <span class="ind-arrow"
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" /></svg
+              ></span>
+            </div>
+            <h3 class="ind-title">Custom Web Applications</h3>
+            <p class="ind-desc">
+              Tailor-made web apps, dashboards and portals built around your
+              workflow, with custom logins, integrations and automation when a
+              ready-made website is not enough.
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+    <section class="services-section s-973b87">
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          var cards = document.querySelectorAll("#indGrid .ind-card");
+          if (!("IntersectionObserver" in window))
+            return cards.forEach(function (c) {
+              c.classList.add("is-visible");
+            });
+          var io = new IntersectionObserver(
+            function (es) {
+              es.forEach(function (e) {
+                if (e.isIntersecting) {
+                  e.target.classList.add("is-visible");
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.15 },
+          );
+          cards.forEach(function (c) {
+            io.observe(c);
+          });
+        });
+      </script>
+      <div class="s-2e5dc4"></div>
+      <div class="s-4dad77">
+        <div class="services-wrap">
+          <div class="heading-wrap">
+            <h2
+              style="
+                margin-bottom: 10px;
+                font-size: clamp(2rem, 4vw, 5rem);
+                color: var(--primary-900);
+                line-height: 1.2;
+              "
+            >
+              Industries We Serve
+            </h2>
+            <p class="s-561dcb">
+              We design and develop websites for businesses across these
+              industries. Each website is shaped around how your customers
+              discover, compare, book, buy and contact you, with practical
+              features that support your day-to-day work.
+            </p>
+          </div>
+          <div class="ind-grid ind-compact" id="indGrid">
+            <a
+              class="ind-card"
+              href="https://www.pixelatenest.com/industries/ecommerce.html"
+            >
+              <img
+                class="ind-icon"
+                src="https://www.pixelatenest.com/assets/images/industries/ecommerce.webp"
+                alt="Shopping cart icon for ecommerce businesses"
+                loading="lazy"
+              />
+              <div class="ind-card-top">
+                <span class="ind-num">01</span>
+                <span class="ind-arrow"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
               </div>
               <h3 class="ind-title">Healthcare &amp; Clinics</h3>
               <p class="ind-desc">
@@ -1775,7 +2230,6 @@
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2.2"
-                    stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
                   >
@@ -1905,6 +2359,120 @@
         "
       >
         Our Technologies
+      <section class="pn-section" id="pn-section">
+        <div class="pn-container">
+          <div class="pn-header">
+            <span class="pn-eyebrow">OUR PROCESS</span>
+            <h2
+              style="
+                margin-bottom: 30px;
+                font-size: clamp(2rem, 4vw, 5rem);
+                color: var(--primary-900);
+                line-height: 1.2;
+              "
+            >
+              How We Build Your Vision
+            </h2>
+            <p class="pn-subtext">
+              From the first conversation to post-launch support — a clear,
+              collaborative journey.
+            </p>
+          </div>
+
+          <div class="pn-snake" id="pn-snake">
+            <svg id="pn-svg" class="pn-svg" aria-hidden="true">
+              <path
+                id="pn-path-bg"
+                fill="none"
+                stroke="#e5e7eb"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                id="pn-path-fg"
+                fill="none"
+                stroke="#f97316"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <div class="pn-row pn-ltr">
+              <div class="pn-step" data-index="0">
+                <div class="pn-num">01</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="pn-label">Discovery &amp; Requirements</h3>
+                <p class="pn-desc">
+                  We deep-dive into your goals, audience, and technical needs to
+                  build a rock-solid project brief.
+                </p>
+              </div>
+              <div class="pn-step" data-index="1">
+                <div class="pn-num">02</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-pen-ruler"></i>
+                </div>
+                <h3 class="pn-label">UI / UX Design</h3>
+                <p class="pn-desc">
+                  Wireframes, prototypes, and pixel-perfect designs aligned with
+                  your brand identity.
+                </p>
+              </div>
+              <div class="pn-step" data-index="2">
+                <div class="pn-num">03</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-code"></i>
+                </div>
+                <h3 class="pn-label">Development Sprint</h3>
+                <p class="pn-desc">
+                  Agile sprints with weekly demos — clean code, scalable
+                  architecture, zero shortcuts.
+                </p>
+              </div>
+            </div>
+
+            <div class="pn-row pn-rtl">
+              <div class="pn-step" data-index="3">
+                <div class="pn-num">04</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="pn-label">QA &amp; Testing</h3>
+                <p class="pn-desc">
+                  Rigorous cross-device testing, performance benchmarking, and
+                  bug-free delivery.
+                </p>
+              </div>
+              <div class="pn-step" data-index="4">
+                <div class="pn-num">05</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-rocket"></i>
+                </div>
+                <h3 class="pn-label">Launch &amp; Deployment</h3>
+                <p class="pn-desc">
+                  Smooth go-live with CI/CD pipelines, DNS setup, and real-time
+                  monitoring from day one.
+                </p>
+              </div>
+              <div class="pn-step" data-index="5">
+                <div class="pn-num">06</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-headset"></i>
+                </div>
+                <h3 class="pn-label">Support &amp; Maintenance</h3>
+                <p class="pn-desc">
+                  Ongoing updates, security patches, and dedicated support so
+                  you can focus on growth.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       </h2>
       <p>
         We use modern, secure and well-maintained technologies so your product
@@ -1927,7 +2495,6 @@
             width="52"
             height="52"
             loading="lazy"
-          /><span>Spring Boot</span>
         </li>
         <li>
           <img
@@ -2057,6 +2624,120 @@
         </li>
         <li>
           <img
+      <section class="pn-section" id="pn-section">
+        <div class="pn-container">
+          <div class="pn-header">
+            <span class="pn-eyebrow">OUR PROCESS</span>
+            <h2
+              style="
+                margin-bottom: 30px;
+                font-size: clamp(2rem, 4vw, 5rem);
+                color: var(--primary-900);
+                line-height: 1.2;
+              "
+            >
+              How We Build Your Vision
+            </h2>
+            <p class="pn-subtext">
+              From the first conversation to post-launch support — a clear,
+              collaborative journey.
+            </p>
+          </div>
+
+          <div class="pn-snake" id="pn-snake">
+            <svg id="pn-svg" class="pn-svg" aria-hidden="true">
+              <path
+                id="pn-path-bg"
+                fill="none"
+                stroke="#e5e7eb"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                id="pn-path-fg"
+                fill="none"
+                stroke="#f97316"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <div class="pn-row pn-ltr">
+              <div class="pn-step" data-index="0">
+                <div class="pn-num">01</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="pn-label">Discovery &amp; Requirements</h3>
+                <p class="pn-desc">
+                  We deep-dive into your goals, audience, and technical needs to
+                  build a rock-solid project brief.
+                </p>
+              </div>
+              <div class="pn-step" data-index="1">
+                <div class="pn-num">02</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-pen-ruler"></i>
+                </div>
+                <h3 class="pn-label">UI / UX Design</h3>
+                <p class="pn-desc">
+                  Wireframes, prototypes, and pixel-perfect designs aligned with
+                  your brand identity.
+                </p>
+              </div>
+              <div class="pn-step" data-index="2">
+                <div class="pn-num">03</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-code"></i>
+                </div>
+                <h3 class="pn-label">Development Sprint</h3>
+                <p class="pn-desc">
+                  Agile sprints with weekly demos — clean code, scalable
+                  architecture, zero shortcuts.
+                </p>
+              </div>
+            </div>
+
+            <div class="pn-row pn-rtl">
+              <div class="pn-step" data-index="3">
+                <div class="pn-num">04</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="pn-label">QA &amp; Testing</h3>
+                <p class="pn-desc">
+                  Rigorous cross-device testing, performance benchmarking, and
+                  bug-free delivery.
+                </p>
+              </div>
+              <div class="pn-step" data-index="4">
+                <div class="pn-num">05</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-rocket"></i>
+                </div>
+                <h3 class="pn-label">Launch &amp; Deployment</h3>
+                <p class="pn-desc">
+                  Smooth go-live with CI/CD pipelines, DNS setup, and real-time
+                  monitoring from day one.
+                </p>
+              </div>
+              <div class="pn-step" data-index="5">
+                <div class="pn-num">06</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-headset"></i>
+                </div>
+                <h3 class="pn-label">Support &amp; Maintenance</h3>
+                <p class="pn-desc">
+                  Ongoing updates, security patches, and dedicated support so
+                  you can focus on growth.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
             src="../assets/images/tech/mongodb.svg"
             alt="MongoDB logo"
             width="52"
@@ -2091,6 +2772,97 @@
             loading="lazy"
           /><span>Firebase</span>
         </li>
+            tagsDiv.className = "portfolio-tags";
+            (typeof it.tech === "string" ? it.tech : "")
+              .split(",")
+              .map((t) => t.trim())
+              .filter(Boolean)
+              .slice(0, 5)
+            </div>
+            <div class="pn-step" data-index="5">
+              <div class="pn-num">06</div>
+              <div class="pn-circle">
+                <i class="fa-solid fa-headset"></i>
+              </div>
+            </p>
+          </div>
+        </div>
+
+        <div class="wd-info__block wd-info__split wd-info__split--rev">
+          <figure class="wd-info__fig">
+            <img
+              src="../assets/images/services/webdev/why-pixelatenest.webp"
+              alt="Pixelate Nest team member ready to help with your website design"
+              width="485"
+              height="855"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="wd-info__body">
+            <h2>Why Choose Pixelate Nest as Your Website Design Company?</h2>
+            <p>
+              We do not just make a good-looking page. We plan your website
+              around what your customers search for and what you want them to
+              do: call, fill the form or buy.
+            </p>
+            <p>
+              As a website design and web development company, we handle the
+              whole journey: planning, custom website development, responsive
+              web design, content, SEO setup and launch. Whether you need a
+              simple business website, an e-commerce store, a WordPress site or
+              a complete website redesign, one team takes care of it from start
+              to finish.
+            </p>
+            <ul class="wd-info__list">
+              <li>
+                <i
+                  class="fa-solid fa-pen-ruler wd-info__ic"
+                  aria-hidden="true"
+                ></i
+                ><strong>Custom design</strong>No copy-paste templates. Every
+                site is designed around your brand and your audience.
+              </li>
+              <li>
+                <i
+                  class="fa-solid fa-mobile-screen wd-info__ic"
+                  aria-hidden="true"
+                ></i
+                ><strong>Mobile-first and fast</strong>Most visitors come from
+                phones, so we build for small screens and quick loading first.
+              </li>
+              <li>
+                <i
+                  class="fa-solid fa-chart-line wd-info__ic"
+                  aria-hidden="true"
+                ></i
+                ><strong>SEO built in</strong>Clean structure, proper titles and
+                speed fixes are part of the build, not an add-on.
+              </li>
+              <li>
+                <i class="fa-solid fa-tags wd-info__ic" aria-hidden="true"></i
+                ><strong>Clear pricing, clear timeline</strong>You know the
+                scope, cost and delivery date before we begin.
+              </li>
+              <li>
+                <i
+                  class="fa-solid fa-headset wd-info__ic"
+                  aria-hidden="true"
+                ></i
+                ><strong>Support after launch</strong>Hosting, updates and fixes
+                are handled by the same team that built your site.
+              </li>
+              <li>
+                <i
+                  class="fa-solid fa-location-dot wd-info__ic"
+                  aria-hidden="true"
+                ></i
+<section class="wd-price" aria-labelledby="wd-price-title">
+  <h2 id="wd-price-title">Website Pricing</h2>
+  <div>Starting from <span class="amt">₹9,999</span></div>
+  <p>Final cost depends on pages, features and integrations. Get a free, no-obligation quote within 24 hours.</p>
+  <a href="https://www.pixelatenest.com/pages/contact.html" class="button-02 w-inline-block">Get Exact Quote <i class="fas fa-arrow-right"></i></a>
+</section>
         <li>
           <img
             src="../assets/images/tech/flutter.svg"
@@ -2208,6 +2980,120 @@
             const img = document.createElement("img");
             img.className = "portfolio-image";
             img.alt = it.title || "Project";
+      <section class="pn-section" id="pn-section">
+        <div class="pn-container">
+          <div class="pn-header">
+            <span class="pn-eyebrow">OUR PROCESS</span>
+            <h2
+              style="
+                margin-bottom: 30px;
+                font-size: clamp(2rem, 4vw, 5rem);
+                color: var(--primary-900);
+                line-height: 1.2;
+              "
+            >
+              How We Build Your Vision
+            </h2>
+            <p class="pn-subtext">
+              From the first conversation to post-launch support — a clear,
+              collaborative journey.
+            </p>
+          </div>
+
+          <div class="pn-snake" id="pn-snake">
+            <svg id="pn-svg" class="pn-svg" aria-hidden="true">
+              <path
+                id="pn-path-bg"
+                fill="none"
+                stroke="#e5e7eb"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                id="pn-path-fg"
+                fill="none"
+                stroke="#f97316"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <div class="pn-row pn-ltr">
+              <div class="pn-step" data-index="0">
+                <div class="pn-num">01</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="pn-label">Discovery &amp; Requirements</h3>
+                <p class="pn-desc">
+                  We deep-dive into your goals, audience, and technical needs to
+                  build a rock-solid project brief.
+                </p>
+              </div>
+              <div class="pn-step" data-index="1">
+                <div class="pn-num">02</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-pen-ruler"></i>
+                </div>
+                <h3 class="pn-label">UI / UX Design</h3>
+                <p class="pn-desc">
+                  Wireframes, prototypes, and pixel-perfect designs aligned with
+                  your brand identity.
+                </p>
+              </div>
+              <div class="pn-step" data-index="2">
+                <div class="pn-num">03</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-code"></i>
+                </div>
+                <h3 class="pn-label">Development Sprint</h3>
+                <p class="pn-desc">
+                  Agile sprints with weekly demos — clean code, scalable
+                  architecture, zero shortcuts.
+                </p>
+              </div>
+            </div>
+
+            <div class="pn-row pn-rtl">
+              <div class="pn-step" data-index="3">
+                <div class="pn-num">04</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <h3 class="pn-label">QA &amp; Testing</h3>
+                <p class="pn-desc">
+                  Rigorous cross-device testing, performance benchmarking, and
+                  bug-free delivery.
+                </p>
+              </div>
+              <div class="pn-step" data-index="4">
+                <div class="pn-num">05</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-rocket"></i>
+                </div>
+                <h3 class="pn-label">Launch &amp; Deployment</h3>
+                <p class="pn-desc">
+                  Smooth go-live with CI/CD pipelines, DNS setup, and real-time
+                  monitoring from day one.
+                </p>
+              </div>
+              <div class="pn-step" data-index="5">
+                <div class="pn-num">06</div>
+                <div class="pn-circle">
+                  <i class="fa-solid fa-headset"></i>
+                </div>
+                <h3 class="pn-label">Support &amp; Maintenance</h3>
+                <p class="pn-desc">
+                  Ongoing updates, security patches, and dedicated support so
+                  you can focus on growth.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
             img.src = it.thumbnailBase64 || "/assets/placeholder.png";
             img.loading = "lazy";
             imgWrap.appendChild(img);
@@ -2222,7 +3108,6 @@
             const desc = document.createElement("p");
             desc.className = "portfolio-desc";
             const fullDesc = (
-              it.description ||
               it.summary ||
               it.excerpt ||
               ""
@@ -2235,13 +3120,18 @@
             desc.innerText = truncateText(fullDesc, MAX_DESC);
             if (fullDesc && fullDesc.length > MAX_DESC) desc.title = fullDesc;
 
-            const tagsDiv = document.createElement("div");
-            tagsDiv.className = "portfolio-tags";
-            (typeof it.tech === "string" ? it.tech : "")
-              .split(",")
-              .map((t) => t.trim())
-              .filter(Boolean)
-              .slice(0, 5)
+                ><strong>Local understanding</strong>We work with businesses
+                across India and understand how local customers search and
+                decide.
+              </li>
+            </ul>
+            <p>
+<section class="wd-price" aria-labelledby="wd-price-title">
+  <h2 id="wd-price-title">Website Pricing</h2>
+  <div>Starting from <span class="amt">₹9,999</span></div>
+  <p>Final cost depends on pages, features and integrations. Get a free, no-obligation quote within 24 hours.</p>
+  <a href="https://www.pixelatenest.com/pages/contact.html" class="button-02 w-inline-block">Get Exact Quote <i class="fas fa-arrow-right"></i></a>
+</section>
               .forEach((t) => {
                 const s = document.createElement("span");
                 s.className = "tag";
@@ -2487,7 +3377,6 @@
               </div>
               <h3 class="pn-label">QA &amp; Testing</h3>
               <p class="pn-desc">
-                Rigorous cross-device testing, performance benchmarking, and
                 bug-free delivery.
               </p>
             </div>
@@ -2500,13 +3389,18 @@
               <p class="pn-desc">
                 Smooth go-live with CI/CD pipelines, DNS setup, and real-time
                 monitoring from day one.
-              </p>
-            </div>
-            <div class="pn-step" data-index="5">
-              <div class="pn-num">06</div>
-              <div class="pn-circle">
-                <i class="fa-solid fa-headset"></i>
-              </div>
+              Every website we deliver is mobile-friendly, fast and
+              search-engine-friendly, so people can find you on Google and
+              contact you easily. After launch we also look after website
+              maintenance, hosting and security, so your site stays updated and
+              keeps bringing you enquiries.
+            </p>
+<section class="wd-price" aria-labelledby="wd-price-title">
+  <h2 id="wd-price-title">Website Pricing</h2>
+  <div>Starting from <span class="amt">₹9,999</span></div>
+  <p>Final cost depends on pages, features and integrations. Get a free, no-obligation quote within 24 hours.</p>
+  <a href="https://www.pixelatenest.com/pages/contact.html" class="button-02 w-inline-block">Get Exact Quote <i class="fas fa-arrow-right"></i></a>
+</section>
               <h3 class="pn-label">Support &amp; Maintenance</h3>
               <p class="pn-desc">
                 Ongoing updates, security patches, and dedicated support so you
@@ -2752,7 +3646,6 @@
                 customers decide faster.
               </li>
               <li>
-                <i
                   class="fa-solid fa-phone-volume wd-info__ic"
                   aria-hidden="true"
                 ></i
@@ -2765,92 +3658,6 @@
               For a small business or startup, a professional business website
               is the base of your online presence. It supports your Google
               search visibility, social media, ads and WhatsApp enquiries in one
-              place, and gives every lead a clear way to contact you.
-            </p>
-          </div>
-        </div>
-
-        <div class="wd-info__block wd-info__split wd-info__split--rev">
-          <figure class="wd-info__fig">
-            <img
-              src="../assets/images/services/webdev/why-pixelatenest.webp"
-              alt="Pixelate Nest team member ready to help with your website design"
-              width="485"
-              height="855"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <div class="wd-info__body">
-            <h2>Why Choose Pixelate Nest as Your Website Design Company?</h2>
-            <p>
-              We do not just make a good-looking page. We plan your website
-              around what your customers search for and what you want them to
-              do: call, fill the form or buy.
-            </p>
-            <p>
-              As a website design and web development company, we handle the
-              whole journey: planning, custom website development, responsive
-              web design, content, SEO setup and launch. Whether you need a
-              simple business website, an e-commerce store, a WordPress site or
-              a complete website redesign, one team takes care of it from start
-              to finish.
-            </p>
-            <ul class="wd-info__list">
-              <li>
-                <i
-                  class="fa-solid fa-pen-ruler wd-info__ic"
-                  aria-hidden="true"
-                ></i
-                ><strong>Custom design</strong>No copy-paste templates. Every
-                site is designed around your brand and your audience.
-              </li>
-              <li>
-                <i
-                  class="fa-solid fa-mobile-screen wd-info__ic"
-                  aria-hidden="true"
-                ></i
-                ><strong>Mobile-first and fast</strong>Most visitors come from
-                phones, so we build for small screens and quick loading first.
-              </li>
-              <li>
-                <i
-                  class="fa-solid fa-chart-line wd-info__ic"
-                  aria-hidden="true"
-                ></i
-                ><strong>SEO built in</strong>Clean structure, proper titles and
-                speed fixes are part of the build, not an add-on.
-              </li>
-              <li>
-                <i class="fa-solid fa-tags wd-info__ic" aria-hidden="true"></i
-                ><strong>Clear pricing, clear timeline</strong>You know the
-                scope, cost and delivery date before we begin.
-              </li>
-              <li>
-                <i
-                  class="fa-solid fa-headset wd-info__ic"
-                  aria-hidden="true"
-                ></i
-                ><strong>Support after launch</strong>Hosting, updates and fixes
-                are handled by the same team that built your site.
-              </li>
-              <li>
-                <i
-                  class="fa-solid fa-location-dot wd-info__ic"
-                  aria-hidden="true"
-                ></i
-                ><strong>Local understanding</strong>We work with businesses
-                across India and understand how local customers search and
-                decide.
-              </li>
-            </ul>
-            <p>
-              Every website we deliver is mobile-friendly, fast and
-              search-engine-friendly, so people can find you on Google and
-              contact you easily. After launch we also look after website
-              maintenance, hosting and security, so your site stays updated and
-              keeps bringing you enquiries.
-            </p>
           </div>
         </div>
 
