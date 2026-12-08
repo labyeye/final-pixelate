@@ -2032,6 +2032,7 @@
           </div>
         </div>
       </div>
+      <script src="../js/webdev-portfolio-grid.js" data-helper-only></script>
       <script>
         async function loadGallery() {
           const grid = document.getElementById("portfolio-grid");
@@ -2040,7 +2041,7 @@
             await fetchAndRender(grid);
           } catch (e) {
             grid.innerHTML =
-              '<p class="p-text-01 text-white-60">Loading gallery...</p>';
+              '<p class="p-text-01">Could not load projects. Please refresh the page.</p>';
           }
         }
 
@@ -2819,7 +2820,10 @@
             const allItems = await res.json();
 
             const reels = allItems.filter(
-              (r) => !r.category || r.category === "reel",
+              (r) =>
+                !r.category ||
+                r.category === "reel" ||
+                r.category === "digital-marketing",
             );
             const cinematics = allItems.filter(
               (r) => r.category === "cinematic",
@@ -2850,6 +2854,8 @@
                   const card = document.createElement("div");
                   card.className = "reel-card";
                   card.innerHTML = `<img src="${e.thumbnailBase64 || e.thumbnail}" alt="Video Thumbnail" />`;
+                  card.dataset.link = /^https?:\/\//.test(e.link || "") ? e.link : "";
+                  card.style.cursor = "pointer";
                   wrapper.appendChild(card);
                 });
 
@@ -2872,7 +2878,7 @@
                     const abs = Math.abs(pos);
                     card.style.setProperty("--abs", abs);
                     card.style.setProperty("--offset", pos);
-                    const maxPos = Math.floor(total / 2);
+                    const maxPos = Math.max(1, Math.floor(total / 2));
                     const angleDeg = (pos / maxPos) * (SPREAD_DEG / 2);
                     const angleRad = (angleDeg * Math.PI) / 180;
                     const pivotY = RADIUS;
@@ -2897,6 +2903,8 @@
                 }
                 cards.forEach((card, i) => {
                   card.addEventListener("click", () => {
+                    if (i === current && card.dataset.link)
+                      window.open(card.dataset.link, "_blank", "noopener");
                     stopAutoplay();
                     current = i;
                     updateSlider();

@@ -2862,7 +2862,10 @@
             const allItems = await res.json();
 
             const reels = allItems.filter(
-              (r) => !r.category || r.category === "reel",
+              (r) =>
+                !r.category ||
+                r.category === "reel" ||
+                r.category === "digital-marketing",
             );
             const cinematics = allItems.filter(
               (r) => r.category === "cinematic",
@@ -2893,6 +2896,8 @@
                   const card = document.createElement("div");
                   card.className = "reel-card";
                   card.innerHTML = `<img src="${e.thumbnailBase64 || e.thumbnail}" alt="Video Thumbnail" />`;
+                  card.dataset.link = /^https?:\/\//.test(e.link || "") ? e.link : "";
+                  card.style.cursor = "pointer";
                   wrapper.appendChild(card);
                 });
 
@@ -2915,7 +2920,7 @@
                     const abs = Math.abs(pos);
                     card.style.setProperty("--abs", abs);
                     card.style.setProperty("--offset", pos);
-                    const maxPos = Math.floor(total / 2);
+                    const maxPos = Math.max(1, Math.floor(total / 2));
                     const angleDeg = (pos / maxPos) * (SPREAD_DEG / 2);
                     const angleRad = (angleDeg * Math.PI) / 180;
                     const pivotY = RADIUS;
@@ -2940,6 +2945,8 @@
                 }
                 cards.forEach((card, i) => {
                   card.addEventListener("click", () => {
+                    if (i === current && card.dataset.link)
+                      window.open(card.dataset.link, "_blank", "noopener");
                     stopAutoplay();
                     current = i;
                     updateSlider();

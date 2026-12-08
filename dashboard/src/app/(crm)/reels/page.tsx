@@ -797,7 +797,7 @@ export default function ReelsPage() {
           <h2 className="text-xl font-black flex items-center gap-2">
             <Film className="h-5 w-5" /> Cinematic Videos
           </h2>
-          <div className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
             {cinematicItems.map((it) => (
               <div
                 key={String(it._id ?? it.id)}
@@ -829,7 +829,7 @@ export default function ReelsPage() {
                 </div>
 
                 {/* cards grid — rectangle 16:9 */}
-                <div className="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {(it.cinematicEntries || []).map(
                     (entry: CinematicEntry, idx: number) => (
                       <div

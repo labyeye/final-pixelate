@@ -6458,7 +6458,7 @@ body.svc-web-development .portfolio-showcase-subtitle {
 
 body.svc-web-development .portfolio-showcase-section .portfolio-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   justify-content: center;
   align-items: stretch;
   width: 100%;
