@@ -1,5 +1,5 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/newsletter/route.js")
-R.c("server/chunks/[root-of-the-server]__297d7d35._.js")
+R.c("server/chunks/[root-of-the-server]__5d0a7ced._.js")
 R.c("server/chunks/_69059c6b._.js")
 R.c("server/chunks/_addb7efc._.js")
 R.c("server/chunks/node_modules_nodemailer_lib_39d13c62._.js")

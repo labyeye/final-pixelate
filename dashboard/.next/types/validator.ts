@@ -506,6 +506,69 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../src/app/(crm)/nest-hr/whatsapp/announcements/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/nest-hr/whatsapp/announcements">> = Specific
+  const handler = {} as typeof import("../../src/app/(crm)/nest-hr/whatsapp/announcements/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(crm)/nest-hr/whatsapp/campaigns/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/nest-hr/whatsapp/campaigns">> = Specific
+  const handler = {} as typeof import("../../src/app/(crm)/nest-hr/whatsapp/campaigns/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(crm)/nest-hr/whatsapp/custom/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/nest-hr/whatsapp/custom">> = Specific
+  const handler = {} as typeof import("../../src/app/(crm)/nest-hr/whatsapp/custom/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(crm)/nest-hr/whatsapp/engagement/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/nest-hr/whatsapp/engagement">> = Specific
+  const handler = {} as typeof import("../../src/app/(crm)/nest-hr/whatsapp/engagement/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(crm)/nest-hr/whatsapp/inbox/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/nest-hr/whatsapp/inbox">> = Specific
+  const handler = {} as typeof import("../../src/app/(crm)/nest-hr/whatsapp/inbox/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(crm)/nest-hr/whatsapp/lifecycle/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/nest-hr/whatsapp/lifecycle">> = Specific
+  const handler = {} as typeof import("../../src/app/(crm)/nest-hr/whatsapp/lifecycle/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/(crm)/nest-hr/whatsapp/single/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/nest-hr/whatsapp/single">> = Specific
+  const handler = {} as typeof import("../../src/app/(crm)/nest-hr/whatsapp/single/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../src/app/(crm)/nest-leads/accounts/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/nest-leads/accounts">> = Specific
@@ -1550,6 +1613,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../src/app/api/nest-hr-wa/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/nest-hr-wa">> = Specific
+  const handler = {} as typeof import("../../src/app/api/nest-hr-wa/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../src/app/api/nestgym-invoices/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/nestgym-invoices">> = Specific
@@ -1878,6 +1950,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/quotations/[id]">> = Specific
   const handler = {} as typeof import("../../src/app/api/quotations/[id]/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../src/app/api/quotations/[id]/welcome/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/quotations/[id]/welcome">> = Specific
+  const handler = {} as typeof import("../../src/app/api/quotations/[id]/welcome/route.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check

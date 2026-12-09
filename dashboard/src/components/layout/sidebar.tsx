@@ -16,6 +16,7 @@ import {
 } from "@/lib/nav-config";
 import { useEffect, useState } from "react";
 import { ChevronDown, LifeBuoy, Search } from "lucide-react";
+import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { Button } from "../ui/button";
 
 const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar-1");
@@ -171,21 +172,45 @@ export function Sidebar() {
                   <div className={cn("grid transition-[grid-template-rows] duration-200 ease-out", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                     <div className="overflow-hidden">
                       <div className="space-y-0.5 pt-1 pb-2">
-                        {filteredItems.map((item) => (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            className={cn(
-                              "group flex items-center gap-3 px-3 h-9 text-[13px] font-semibold transition-all duration-150 ease-out border-2 active:scale-[0.98]",
-                              pathname === item.href || pathname.startsWith(item.href + "/")
-                                ? "bg-[#024BAB] border-black text-white"
-                                : "border-transparent text-black hover:bg-[#024BAB]/10 hover:border-black hover:translate-x-0.5",
-                            )}
-                          >
-                            <item.icon className="w-[18px] h-[18px] shrink-0 transition-transform duration-150 group-hover:scale-110" />
-                            <span className="truncate">{item.label}</span>
-                          </Link>
-                        ))}
+                        {(() => {
+                          const row = (item: (typeof filteredItems)[number], nested = false) => (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              className={cn(
+                                "group flex items-center gap-3 h-9 text-[13px] font-semibold transition-all duration-150 ease-out border-2 active:scale-[0.98]",
+                                nested ? "pl-7 pr-3" : "px-3",
+                                pathname === item.href || pathname.startsWith(item.href + "/")
+                                  ? "bg-[#024BAB] border-black text-white"
+                                  : "border-transparent text-black hover:bg-[#024BAB]/10 hover:border-black hover:translate-x-0.5",
+                              )}
+                            >
+                              <item.icon className="w-[18px] h-[18px] shrink-0 transition-transform duration-150 group-hover:scale-110" />
+                              <span className="truncate">{item.label}</span>
+                            </Link>
+                          );
+                          const subs = [...new Set(filteredItems.map((i: any) => i.sub).filter(Boolean))] as string[];
+                          return (
+                            <>
+                              {filteredItems.filter((i: any) => !i.sub).map((i) => row(i))}
+                              {subs.map((sn) => {
+                                const key = `${group.title}/${sn}`;
+                                const subItems = filteredItems.filter((i: any) => i.sub === sn);
+                                const subActive = subItems.some((i) => pathname.startsWith(i.href));
+                                const subOpen = term ? true : open[key] ?? subActive;
+                                return (
+                                  <div key={key}>
+                                    <button onClick={() => toggle(key, subOpen)} aria-expanded={subOpen} className="flex w-full items-center justify-between px-3 h-9 text-[13px] font-bold border-2 border-transparent hover:border-black">
+                                      <span className="flex items-center gap-3"><WhatsAppIcon className="w-[18px] h-[18px]" />{sn}</span>
+                                      <ChevronDown className={cn("w-3.5 h-3.5 transition-transform", subOpen ? "rotate-0" : "-rotate-90")} />
+                                    </button>
+                                    {subOpen && <div className="space-y-0.5">{subItems.map((i) => row(i, true))}</div>}
+                                  </div>
+                                );
+                              })}
+                            </>
+                          );
+                        })()}
                       </div>
                     </div>
                   </div>

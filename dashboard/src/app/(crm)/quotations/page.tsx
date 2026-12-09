@@ -111,6 +111,14 @@ export default function QuotationsPage() {
     };
   }, [isClient, myClientId]);
 
+  const sendLogin = async (quote: any) => {
+    const id = quote.id || quote._id;
+    if (!window.confirm("Email the client their portal login? This resets their portal password.")) return;
+    const res = await apiFetch(`/api/quotations/${id}/welcome`, { method: "POST" });
+    const j = await res.json().catch(() => ({}));
+    toast({ title: res.ok ? "Login mail sent" : "Not sent", description: j.result || j.error });
+  };
+
   const persistStatus = async (quote: Quotation, newStatus: string) => {
     const token = localStorage.getItem("auth_token") || "";
     try {
@@ -138,7 +146,7 @@ export default function QuotationsPage() {
             : q,
         ),
       );
-      toast({ title: "Updated", description: "Quotation status saved." });
+      toast({ title: "Updated", description: (updated as any).welcome ? `Quotation approved. Welcome mail: ${(updated as any).welcome}` : "Quotation status saved." });
     } catch (err: any) {
       console.error("Failed to persist status", err);
       toast({
@@ -866,6 +874,7 @@ export default function QuotationsPage() {
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2 flex-wrap">
                 <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => router.push(`/quotations/${qid}/view`)}>View</Button>
                 {!isClient && quote.status === "APPROVED" && <Button size="sm" className="bg-[#F36F21] hover:bg-[#d85e1a] h-8 text-xs" onClick={() => createProjectFromQuote(quote)}>Create Project</Button>}
+                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => sendLogin(quote)}>Send Login</Button>}
                 {!isClient && <Button size="sm" variant="ghost" className="h-8 text-xs text-red-600 hover:text-red-700 ml-auto" onClick={() => { if (qid && window.confirm("Delete this quotation?")) deleteQuotation(String(qid)); }}>Delete</Button>}
               </div>
             </div>

@@ -126,8 +126,8 @@ async function sendWhatsApp(phone: string, product: string, name: string, cardUr
   if (!r.ok) throw new Error(((await r.json().catch(() => null)) as any)?.error?.message ?? `WhatsApp ${r.status}`);
 }
 
-export async function sendWelcome(a: { productId: string; product: string; name: string; company?: string; email: string; phone: string; password: string; validTill?: string }) {
-  const links = APP_LINKS[a.productId] ?? {};
+export async function sendWelcome(a: { productId: string; product: string; name: string; company?: string; email: string; phone: string; password: string; validTill?: string; web?: string }) {
+  const links = { ...(APP_LINKS[a.productId] ?? {}), ...(a.web ? { web: a.web } : {}) };
   const token = sealWelcome({ product: a.product, name: a.name, company: a.company, phone: a.phone, email: a.email, password: a.password, web: links.web, play: links.play, validTill: a.validTill });
   const cardUrl = `${appBase()}/welcome/${token}`;
   const run = (f: () => Promise<void>) => f().then(() => "sent", (e: Error) => `failed: ${e.message}`);
@@ -141,7 +141,7 @@ export async function sendWelcome(a: { productId: string; product: string; name:
   }
   const [email, whatsapp] = await Promise.all([
     run(() => sendMail(a.email, a.product, a.name, a.company, cardUrl, cert, file)),
-    run(() => sendWhatsApp(a.phone, a.product, a.name, cardUrl, cert, file)),
+    a.phone?.replace(/\D/g, "") ? run(() => sendWhatsApp(a.phone, a.product, a.name, cardUrl, cert, file)) : Promise.resolve("skipped: no phone"),
   ]);
   return { email, whatsapp };
 }

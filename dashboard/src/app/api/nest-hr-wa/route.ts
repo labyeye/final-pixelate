@@ -1,0 +1,388 @@
+import { NextRequest, NextResponse } from "next/server";
+import nodemailer from "nodemailer";
+import getDb from "@/lib/mongodb";
+import { requireAuth } from "@/lib/require-auth";
+import { productConfig, backendRoot } from "@/lib/product-config";
+
+// Nest HR WhatsApp CRM: campaigns + inbox, scoped to Nest HR accounts only.
+// Reuses the shared `whatsapp_messages` collection (webhook already fills it); our sends are tagged product:"hrms".
+// ponytail: inbox groups the last 2000 messages in memory; move to an aggregation if volume grows.
+
+const MSGS = "whatsapp_messages";
+const CAMPAIGNS = "nesthr_wa_campaigns";
+const MAX_RECIPIENTS = 250;
+const l10 = (p: string) =>
+  String(p ?? "")
+    .replace(/\D/g, "")
+    .slice(-10);
+const full = (p: string) => {
+  const d = String(p ?? "").replace(/\D/g, "");
+  return d.length === 10 ? `91${d}` : d;
+};
+const OPT_OUT = /^(stop|unsubscribe|cancel|opt out|optout|quit|end)$/i;
+
+async function graph(payload: object) {
+  const { META_ACCESS_TOKEN: token, WHATSAPP_PHONE_NUMBER_ID: id } =
+    process.env;
+  if (!token || !id) throw new Error("WhatsApp credentials not configured");
+  const res = await fetch(
+    `https://graph.facebook.com/${process.env.WHATSAPP_API_VERSION ?? "v21.0"}/${id}/messages`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ messaging_product: "whatsapp", ...payload }),
+    },
+  );
+  const j: any = await res.json().catch(() => ({}));
+  if (!res.ok)
+    throw new Error(j?.error?.message ?? `WhatsApp error ${res.status}`);
+  return j.messages?.[0]?.id as string;
+}
+
+async function hrAccounts(): Promise<any[]> {
+  const p = productConfig("hrms");
+  if (!p?.url || !p.secret) return [];
+  const res = await fetch(`${backendRoot(p.url)}/api/crm/accounts`, {
+    headers: { "x-api-key": p.secret },
+    cache: "no-store",
+  });
+  const j: any = await res.json().catch(() => ({}));
+  return j.accounts ?? [];
+}
+
+const fill = (t: string, v: Record<string, string>) =>
+  String(t ?? "").replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+
+export async function GET(req: NextRequest) {
+  const auth = requireAuth(req);
+  if (auth.error) return auth.error;
+  const q = new URL(req.url).searchParams;
+  const view = q.get("view");
+  const db = await getDb();
+
+  if (view === "campaigns") {
+    const list = await db
+      .collection(CAMPAIGNS)
+      .find()
+      .sort({ createdAt: -1 })
+      .limit(50)
+      .toArray();
+    const out = [];
+    for (const c of list) {
+      const id = String(c._id);
+      const by: Record<string, number> = {};
+      for (const g of await db
+        .collection(MSGS)
+        .aggregate([
+          { $match: { campaignId: id } },
+          { $group: { _id: "$status", n: { $sum: 1 } } },
+        ])
+        .toArray())
+        by[g._id] = g.n;
+      const replied = (
+        await db
+          .collection(MSGS)
+          .distinct("phone", {
+            messageType: "received",
+            timestamp: { $gte: c.createdAt },
+            phone: { $in: (c.phones ?? []).map(full) },
+          })
+      ).length;
+      out.push({
+        id,
+        name: c.name,
+        kind: c.kind,
+        template: c.templateName,
+        text: c.text,
+        createdAt: c.createdAt,
+        total: c.total,
+        skipped: c.skipped,
+        failed: c.failed + (by.failed ?? 0),
+        delivered: (by.delivered ?? 0) + (by.read ?? 0),
+        read: by.read ?? 0,
+        replied,
+      });
+    }
+    return NextResponse.json({ campaigns: out });
+  }
+
+  const accounts = await hrAccounts();
+  const known = new Map(
+    accounts.filter((a) => a.phone).map((a) => [l10(a.phone), a]),
+  );
+
+  if (view === "inbox") {
+    const msgs = await db
+      .collection(MSGS)
+      .find({})
+      .sort({ timestamp: -1 })
+      .limit(2000)
+      .toArray();
+    const convo = new Map<string, any>();
+    for (const m of msgs) {
+      const k = l10(m.phone);
+      if (!known.has(k) && m.product !== "hrms") continue;
+      let c = convo.get(k);
+      if (!c) {
+        const a = known.get(k);
+        c = {
+          phone: full(m.phone),
+          name: a?.name ?? m.contactName ?? m.phone,
+          accountStatus: a?.status,
+          plan: a?.plan,
+          lastMessage: m.message,
+          lastType: m.messageType,
+          lastTimestamp: m.timestamp,
+          unread: 0,
+        };
+        convo.set(k, c);
+      }
+      if (m.messageType === "received" && !m.seenAt) c.unread++;
+    }
+    return NextResponse.json({ conversations: [...convo.values()] });
+  }
+
+  if (view === "thread") {
+    const k = l10(q.get("phone") ?? "");
+    if (k.length < 10)
+      return NextResponse.json({ error: "phone required" }, { status: 400 });
+    const messages = await db
+      .collection(MSGS)
+      .find({ phone: { $regex: `${k}$` } })
+      .sort({ timestamp: 1 })
+      .limit(300)
+      .toArray();
+    const lastIn = [...messages]
+      .reverse()
+      .find((m) => m.messageType === "received");
+    return NextResponse.json({
+      messages,
+      windowOpen:
+        !!lastIn &&
+        Date.now() - new Date(lastIn.timestamp).getTime() < 24 * 3600 * 1000,
+    });
+  }
+
+  return NextResponse.json({ error: "unknown view" }, { status: 400 });
+}
+
+export async function POST(req: NextRequest) {
+  const auth = requireAuth(req);
+  if (auth.error) return auth.error;
+  const b = await req.json().catch(() => ({}));
+  const db = await getDb();
+
+  if (b.action === "seen") {
+    await db
+      .collection(MSGS)
+      .updateMany(
+        {
+          phone: { $regex: `${l10(b.phone)}$` },
+          messageType: "received",
+          seenAt: { $exists: false },
+        },
+        { $set: { seenAt: new Date() } },
+      );
+    return NextResponse.json({ success: true });
+  }
+
+  if (b.action === "reply") {
+    const text = String(b.text ?? "").trim();
+    if (!text || l10(b.phone).length < 10)
+      return NextResponse.json(
+        { error: "phone and text required" },
+        { status: 400 },
+      );
+    try {
+      const messageId = await graph({
+        to: full(b.phone),
+        type: "text",
+        text: { body: text },
+      });
+      const now = new Date();
+      await db
+        .collection(MSGS)
+        .insertOne({
+          phone: full(b.phone),
+          contactName: b.name,
+          messageType: "sent",
+          message: text,
+          status: "sent",
+          messageId,
+          product: "hrms",
+          timestamp: now,
+          createdAt: now,
+          updatedAt: now,
+        } as any);
+      return NextResponse.json({ success: true });
+    } catch (e: any) {
+      return NextResponse.json(
+        {
+          error: /24|window|re-engage/i.test(e.message)
+            ? "24-hour window closed: customer must reply first, or send an approved template."
+            : e.message,
+        },
+        { status: 422 },
+      );
+    }
+  }
+
+  if (b.action === "campaign") {
+    const {
+      name,
+      kind,
+      templateName,
+      language = "en",
+      params = [],
+      text = "",
+      recipients = [],
+    } = b;
+    if (!name || !Array.isArray(recipients) || !recipients.length)
+      return NextResponse.json(
+        { error: "name and recipients required" },
+        { status: 400 },
+      );
+    if (recipients.length > MAX_RECIPIENTS)
+      return NextResponse.json(
+        { error: `Max ${MAX_RECIPIENTS} recipients per campaign` },
+        { status: 400 },
+      );
+    if (kind === "template" ? !templateName : !String(text).trim())
+      return NextResponse.json({ error: "message is empty" }, { status: 400 });
+
+    const optedOut = new Set(
+      (
+        await db
+          .collection(MSGS)
+          .find({ messageType: "received", message: { $regex: OPT_OUT } })
+          .project({ phone: 1 })
+          .toArray()
+      ).map((m) => l10(m.phone)),
+    );
+    const now = new Date();
+    const ins = await db
+      .collection(CAMPAIGNS)
+      .insertOne({
+        name,
+        kind,
+        templateName: templateName ?? null,
+        text: kind === "text" ? text : null,
+        createdAt: now,
+        createdBy: (auth.decoded as any)?.email ?? null,
+        total: 0,
+        skipped: 0,
+        failed: 0,
+        phones: [],
+      } as any);
+    const campaignId = String(ins.insertedId);
+    let sent = 0,
+      failed = 0,
+      skipped = 0;
+    const errors: string[] = [],
+      phones: string[] = [];
+
+    for (const r of recipients) {
+      const to = full(r.phone);
+      if (!/^\d{11,15}$/.test(to) || optedOut.has(l10(to))) {
+        skipped++;
+        continue;
+      }
+      const vars: Record<string, string> = {
+        name: r.name ?? "",
+        company: r.name ?? "",
+        plan: r.plan ?? "",
+        validTill: r.validTill ?? "",
+        status: r.status ?? "",
+        email: r.email ?? "",
+      };
+      try {
+        const body =
+          kind === "template"
+            ? {
+                type: "template",
+                template: {
+                  name: templateName,
+                  language: { code: language },
+                  components: params.length
+                    ? [
+                        {
+                          type: "body",
+                          parameters: params.map((p: string) => ({
+                            type: "text",
+                            text: fill(p, vars) || "-",
+                          })),
+                        },
+                      ]
+                    : [],
+                },
+              }
+            : { type: "text", text: { body: fill(text, vars) } };
+        const messageId = await graph({ to, ...body });
+        sent++;
+        phones.push(to);
+        await db
+          .collection(MSGS)
+          .insertOne({
+            phone: to,
+            contactName: r.name,
+            messageType: "sent",
+            message:
+              kind === "template"
+                ? `Template: ${templateName}`
+                : fill(text, vars),
+            templateName: templateName ?? null,
+            status: "sent",
+            messageId,
+            campaignId,
+            product: "hrms",
+            timestamp: new Date(),
+            createdAt: new Date(),
+            updatedAt: new Date(),
+          } as any);
+      } catch (e: any) {
+        failed++;
+        if (errors.length < 5) errors.push(`${r.name ?? to}: ${e.message}`);
+      }
+      await new Promise((ok) => setTimeout(ok, 250));
+    }
+    await db
+      .collection(CAMPAIGNS)
+      .updateOne(
+        { _id: ins.insertedId },
+        { $set: { total: sent, failed, skipped, phones } },
+      );
+    return NextResponse.json({ success: true, sent, failed, skipped, errors });
+  }
+
+  if (b.action === "email") {
+    const { name, subject, body = "", recipients = [] } = b;
+    const { EMAIL, APP_PASSWORD } = process.env;
+    if (!EMAIL || !APP_PASSWORD) return NextResponse.json({ error: "EMAIL / APP_PASSWORD not configured" }, { status: 500 });
+    if (!name || !String(subject ?? "").trim() || !String(body).trim() || !recipients.length) return NextResponse.json({ error: "name, subject, body and recipients required" }, { status: 400 });
+    if (recipients.length > MAX_RECIPIENTS) return NextResponse.json({ error: `Max ${MAX_RECIPIENTS} recipients per campaign` }, { status: 400 });
+    const esc = (t: string) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" } as any)[c]);
+    const mail = nodemailer.createTransport({ service: "gmail", auth: { user: EMAIL, pass: APP_PASSWORD } });
+    let sent = 0, failed = 0, skipped = 0;
+    const errors: string[] = [];
+    for (const r of recipients) {
+      if (!/^\S+@\S+\.\S+$/.test(String(r.email ?? ""))) { skipped++; continue; }
+      const vars: Record<string, string> = { name: r.name ?? "", company: r.name ?? "", plan: r.plan ?? "", validTill: r.validTill ?? "", status: r.status ?? "", email: r.email };
+      const html = `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto"><div style="background:#024BAB;color:#fff;padding:16px 20px;font-weight:bold">Nest HR</div><div style="padding:20px;font-size:15px;line-height:1.6;color:#222">${esc(fill(body, vars)).replace(/\n/g, "<br>")}</div><div style="padding:12px 20px;font-size:12px;color:#888">Pixelate Nest · Reply to this email if you no longer wish to receive updates.</div></div>`;
+      try {
+        await mail.sendMail({ from: `Pixelate Nest <${EMAIL}>`, to: r.email, subject: fill(subject, vars), html });
+        sent++;
+      } catch (e: any) {
+        failed++; if (errors.length < 5) errors.push(`${r.email}: ${e.message}`);
+      }
+      await new Promise((ok) => setTimeout(ok, 300));
+    }
+    // ponytail: Gmail caps ~500 mails/day; switch to a transactional provider (SES/Resend) for bigger volume.
+    await db.collection(CAMPAIGNS).insertOne({ name, kind: "email", channel: "email", templateName: null, text: subject, createdAt: new Date(), createdBy: (auth.decoded as any)?.email ?? null, total: sent, skipped, failed, phones: [] } as any);
+    return NextResponse.json({ success: true, sent, failed, skipped, errors });
+  }
+
+  return NextResponse.json({ error: "unknown action" }, { status: 400 });
+}

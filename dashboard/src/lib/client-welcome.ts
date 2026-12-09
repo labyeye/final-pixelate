@@ -1,0 +1,42 @@
+import { randomInt } from "crypto";
+import * as svc from "@/lib/services";
+import { sendWelcome } from "@/lib/welcome";
+
+// When a quotation is approved: make sure the client has a portal login, then send the SAME welcome package the
+// product accounts get (lib/welcome.ts): envelope email + Certificate of Welcome PDF + sealed card page + WhatsApp.
+// Existing login + no reset -> card says "use your existing password" (their password is never touched).
+const AL = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+const genPassword = () => Array.from({ length: 10 }, () => AL[randomInt(AL.length)]).join("");
+
+export async function sendClientWelcome(quote: any, opts: { reset?: boolean } = {}): Promise<string> {
+  const client: any = quote?.clientId ? await svc.findById("clients", String(quote.clientId)) : null;
+  if (!client) return "skipped: quotation has no client";
+  const to = String(client.loginEmail || client.email || "").trim();
+  if (!/^\S+@\S+\.\S+$/.test(to)) return "skipped: client has no email";
+  const cid = String(client._id ?? client.id);
+
+  let password = "(use your existing password)";
+  const existing: any = client.userId ? await svc.findById("users", String(client.userId)) : null;
+  if (!existing) {
+    if (await svc.getUserByEmail(to)) return "skipped: this email already belongs to another login";
+    password = genPassword();
+    const u = await svc.createUser({ name: client.name, email: to, password, role: "client", clientId: cid });
+    await svc.updateById("clients", cid, { userId: String(u._id), loginEmail: to });
+  } else if (opts.reset) {
+    password = genPassword();
+    await svc.updateById("users", String(existing._id), { password });
+  }
+
+  const base = (process.env.NEXT_PUBLIC_APP_URL || "").replace(/\/$/, "");
+  const r = await sendWelcome({
+    productId: "portal",
+    product: "Client Portal",
+    name: client.name || "there",
+    company: client.businessName || undefined,
+    email: existing?.email || to,
+    phone: String(client.phone || client.whatsapp || ""),
+    password,
+    web: `${base}/login`,
+  });
+  return `email ${r.email}, whatsapp ${r.whatsapp}`;
+}

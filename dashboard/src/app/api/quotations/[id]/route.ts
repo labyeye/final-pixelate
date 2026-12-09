@@ -3,6 +3,7 @@ import * as svc from "@/lib/services";
 import { verifyToken } from "@/lib/auth";
 import { getDb } from "@/lib/mongodb";
 import { createQuotationJourneyEvent } from "@/lib/journey-helpers";
+import { sendClientWelcome } from "@/lib/client-welcome";
 
 export async function GET(
   request: NextRequest,
@@ -64,6 +65,19 @@ export async function PUT(
           journeyErr,
         );
       }
+    }
+
+    // Approved -> create the client's portal login (if missing) and email the welcome, once per quotation.
+    if (updated && newStatus === "APPROVED" && prevStatus !== "APPROVED" && !(updated as any).welcomeSentAt) {
+      let welcome = "";
+      try {
+        welcome = await sendClientWelcome(updated);
+        if (welcome.includes("email sent")) await svc.updateById("quotations", id, { welcomeSentAt: new Date() });
+      } catch (e: any) {
+        console.error("Client welcome failed:", e);
+        welcome = `failed: ${e.message}`;
+      }
+      return NextResponse.json({ ...updated, welcome });
     }
 
     return NextResponse.json(updated);

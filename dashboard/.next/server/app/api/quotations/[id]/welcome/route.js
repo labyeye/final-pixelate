@@ -1,0 +1,13 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/quotations/[id]/welcome/route.js")
+R.c("server/chunks/[root-of-the-server]__84b49fd3._.js")
+R.c("server/chunks/_fea96ce6._.js")
+R.c("server/chunks/[root-of-the-server]__6dccc211._.js")
+R.c("server/chunks/node_modules_semver_fa4af7f7._.js")
+R.c("server/chunks/node_modules_@pdf-lib_standard-fonts_es_6d416a5e._.js")
+R.c("server/chunks/node_modules_9baa6849._.js")
+R.c("server/chunks/node_modules_nodemailer_lib_39d13c62._.js")
+R.c("server/chunks/_69059c6b._.js")
+R.c("server/chunks/node_modules_next_0700e68e._.js")
+R.c("server/chunks/_next-internal_server_app_api_quotations_[id]_welcome_route_actions_21c7f911.js")
+R.m(834646)
+module.exports=R.m(834646).exports

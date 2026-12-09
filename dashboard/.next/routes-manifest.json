@@ -313,6 +313,14 @@
       "namedRegex": "^/api/quotations/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/quotations/[id]/welcome",
+      "regex": "^/api/quotations/([^/]+?)/welcome(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/quotations/(?<nxtPid>[^/]+?)/welcome(?:/)?$"
+    },
+    {
       "page": "/api/reels/[id]",
       "regex": "^/api/reels/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -879,6 +887,12 @@
       "regex": "^/api/nda\\-approvals(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/nda\\-approvals(?:/)?$"
+    },
+    {
+      "page": "/api/nest-hr-wa",
+      "regex": "^/api/nest\\-hr\\-wa(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/nest\\-hr\\-wa(?:/)?$"
     },
     {
       "page": "/api/nestgym/support-tickets",
@@ -1575,6 +1589,48 @@
       "regex": "^/nest\\-hr/support(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/nest\\-hr/support(?:/)?$"
+    },
+    {
+      "page": "/nest-hr/whatsapp/announcements",
+      "regex": "^/nest\\-hr/whatsapp/announcements(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-hr/whatsapp/announcements(?:/)?$"
+    },
+    {
+      "page": "/nest-hr/whatsapp/campaigns",
+      "regex": "^/nest\\-hr/whatsapp/campaigns(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-hr/whatsapp/campaigns(?:/)?$"
+    },
+    {
+      "page": "/nest-hr/whatsapp/custom",
+      "regex": "^/nest\\-hr/whatsapp/custom(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-hr/whatsapp/custom(?:/)?$"
+    },
+    {
+      "page": "/nest-hr/whatsapp/engagement",
+      "regex": "^/nest\\-hr/whatsapp/engagement(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-hr/whatsapp/engagement(?:/)?$"
+    },
+    {
+      "page": "/nest-hr/whatsapp/inbox",
+      "regex": "^/nest\\-hr/whatsapp/inbox(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-hr/whatsapp/inbox(?:/)?$"
+    },
+    {
+      "page": "/nest-hr/whatsapp/lifecycle",
+      "regex": "^/nest\\-hr/whatsapp/lifecycle(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-hr/whatsapp/lifecycle(?:/)?$"
+    },
+    {
+      "page": "/nest-hr/whatsapp/single",
+      "regex": "^/nest\\-hr/whatsapp/single(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-hr/whatsapp/single(?:/)?$"
     },
     {
       "page": "/nest-leads/accounts",

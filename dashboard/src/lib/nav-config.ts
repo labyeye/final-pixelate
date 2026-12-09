@@ -1,3 +1,4 @@
+import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import {
   Settings2,
   LayoutDashboard,
@@ -107,6 +108,55 @@ export const navGroups = [
         label: "WhatsApp Credit Bills",
         adminOnly: true,
         icon: Receipt,
+      },
+      {
+        href: "/nest-hr/whatsapp/lifecycle",
+        label: "Lifecycle & Renewals",
+        adminOnly: true,
+        icon: WhatsAppIcon,
+        sub: "WhatsApp Campaign",
+      },
+      {
+        href: "/nest-hr/whatsapp/engagement",
+        label: "Engagement & Retention",
+        adminOnly: true,
+        icon: WhatsAppIcon,
+        sub: "WhatsApp Campaign",
+      },
+      {
+        href: "/nest-hr/whatsapp/announcements",
+        label: "Announcements & Offers",
+        adminOnly: true,
+        icon: WhatsAppIcon,
+        sub: "WhatsApp Campaign",
+      },
+      {
+        href: "/nest-hr/whatsapp/custom",
+        label: "Custom Audience",
+        adminOnly: true,
+        icon: WhatsAppIcon,
+        sub: "WhatsApp Campaign",
+      },
+      {
+        href: "/nest-hr/whatsapp/single",
+        label: "Single Message",
+        adminOnly: true,
+        icon: WhatsAppIcon,
+        sub: "WhatsApp Campaign",
+      },
+      {
+        href: "/nest-hr/whatsapp/inbox",
+        label: "Inbox",
+        adminOnly: true,
+        icon: WhatsAppIcon,
+        sub: "WhatsApp Campaign",
+      },
+      {
+        href: "/nest-hr/whatsapp/campaigns",
+        label: "Campaign History",
+        adminOnly: true,
+        icon: WhatsAppIcon,
+        sub: "WhatsApp Campaign",
       },
       {
         href: "/nest-hr/offers",

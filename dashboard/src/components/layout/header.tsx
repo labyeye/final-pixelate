@@ -153,16 +153,20 @@ export function MobileHeader() {
                       <h3 className="px-2 text-xs font-black text-muted-foreground tracking-wide mb-1">
                         {group.title}
                       </h3>
-                      {filteredItems.map((item) => (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          onClick={close}
-                          className={linkClass(item.href)}
-                        >
-                          <item.icon className="w-4 h-4 shrink-0" />
-                          {item.label}
-                        </Link>
+                      {filteredItems.map((item: any, i: number) => (
+                        <div key={item.href}>
+                          {item.sub && item.sub !== (filteredItems[i - 1] as any)?.sub && (
+                            <h4 className="px-2 pt-2 text-[11px] font-black text-muted-foreground uppercase tracking-wide">{item.sub}</h4>
+                          )}
+                          <Link
+                            href={item.href}
+                            onClick={close}
+                            className={linkClass(item.href)}
+                          >
+                            <item.icon className="w-4 h-4 shrink-0" />
+                            {item.label}
+                          </Link>
+                        </div>
                       ))}
                     </div>
                   );
