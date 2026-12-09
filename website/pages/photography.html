@@ -1060,7 +1060,7 @@
     </section>
 
     <section class="hero">
-      <div id="portfolio-grid" class="portfolio-grid"></div>
+      <div id="portfolio-grid" class="portfolio-grid"><script src="../js/pn-loader.js"></script><script>document.getElementById("portfolio-grid").innerHTML=pnLoader();</script></div>
 
       <script>
         async function loadGallery() {
@@ -1070,7 +1070,7 @@
             await fetchAndRender(grid);
           } catch (e) {
             grid.innerHTML =
-              '<p class="p-text-01 text-white-60">Loading gallery...</p>';
+              '<p class="p-text-01 text-white-60">Failed to load gallery. Please try again later.</p>';
           }
         }
 

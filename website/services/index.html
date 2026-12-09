@@ -1039,8 +1039,7 @@
       </section>
 
       <div class="loading active" id="loading-state">
-        <div class="spinner"></div>
-        <p>Loading service details...</p>
+        <script src="../js/pn-loader.js"></script><script>document.getElementById("loading-state").innerHTML=pnLoader();</script>
       </div>
 
       <div class="error-state" id="error-state">
