@@ -34,6 +34,7 @@ async function graph(payload: object) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({ messaging_product: "whatsapp", ...payload }),
+      signal: AbortSignal.timeout(15000),
     },
   );
   const j: any = await res.json().catch(() => ({}));
@@ -284,6 +285,9 @@ export async function POST(req: NextRequest) {
     const errors: string[] = [],
       phones: string[] = [];
 
+    // Answer at once; the loop keeps running on this (long-lived) server and updates the campaign row as it goes,
+    // so slow sends / proxy timeouts never leave the page hanging.
+    const run = async () => {
     for (const r of recipients) {
       const to = full(r.phone);
       if (!/^\d{11,15}$/.test(to) || optedOut.has(l10(to))) {
@@ -346,15 +350,13 @@ export async function POST(req: NextRequest) {
         failed++;
         if (errors.length < 5) errors.push(`${r.name ?? to}: ${e.message}`);
       }
+      await db.collection(CAMPAIGNS).updateOne({ _id: ins.insertedId }, { $set: { total: sent, failed, skipped, phones, errors } });
       await new Promise((ok) => setTimeout(ok, 250));
     }
-    await db
-      .collection(CAMPAIGNS)
-      .updateOne(
-        { _id: ins.insertedId },
-        { $set: { total: sent, failed, skipped, phones } },
-      );
-    return NextResponse.json({ success: true, sent, failed, skipped, errors });
+    await db.collection(CAMPAIGNS).updateOne({ _id: ins.insertedId }, { $set: { total: sent, failed, skipped, phones, errors, done: true } });
+    };
+    run().catch((e) => console.error("[nest-hr-wa] campaign failed:", e));
+    return NextResponse.json({ success: true, started: true, queued: recipients.length });
   }
 
   if (b.action === "email") {

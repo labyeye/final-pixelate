@@ -93,23 +93,32 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
   function usePlaybook(p: Playbook) { setPb(p); setF(p.filters); setPicked(new Set()); setName(p.title); setText(p.suggest); setSubject(p.title); setMailBody(p.suggest); }
 
   async function send() {
+    if (wa && recipients.length > 1 && kind === "template" && (params as string[]).some((p) => p && !/\{\w+\}/.test(p))) {
+      if (!confirm(`WARNING: a template field has fixed text with no {name}/{plan} placeholder. All ${recipients.length} customers will get the SAME text. Send anyway?`)) return;
+    }
     if (!confirm(`Send${wa ? ` WhatsApp to ${recipients.length}` : ""}${wa && em ? " and" : ""}${em ? ` Email to ${mailTo.length}` : ""}?`)) return;
     setBusy(true); setResult("");
+    try {
     const cname = single ? `Single: ${picked.size ? filtered.find((a) => picked.has(a.id))?.name : ""}` : name;
     const rec = (list: any[]) => list.map((a) => ({ name: a.name, phone: a.phone, email: a.email, plan: a.plan, status: a.status, validTill: fmt(a.validTill) }));
     const out: string[] = [];
     if (wa) {
       const res = await jpost({ action: "campaign", name: cname, kind, templateName: tpl?.name, language: tpl?.language || "en", params, text, recipients: rec(recipients) });
       const j = await res.json().catch(() => ({}));
-      out.push(res.ok ? `WhatsApp: sent ${j.sent}, failed ${j.failed}, skipped ${j.skipped}. ${(j.errors ?? []).join(" | ")}` : `WhatsApp: ${j.error ?? "failed"}`);
+      out.push(res.ok ? `WhatsApp: started for ${j.queued} customers. Sending continues in the background, watch Campaign History for sent / failed counts.` : `WhatsApp: ${j.error ?? "failed"}`);
     }
     if (em) {
       const res = await jpost({ action: "email", name: cname, subject, body: mailBody, recipients: rec(mailTo) });
       const j = await res.json().catch(() => ({}));
       out.push(res.ok ? `Email: sent ${j.sent}, failed ${j.failed}, skipped ${j.skipped}. ${(j.errors ?? []).join(" | ")}` : `Email: ${j.error ?? "failed"}`);
     }
-    setBusy(false); setResult(out.join("  ·  "));
+    setResult(out.join("  ·  "));
     onSent?.();
+    } catch (e: any) {
+      setResult(`Could not reach the server (${e?.message ?? "network error"}). Check Campaign History before retrying so you do not send twice.`);
+    } finally {
+      setBusy(false);
+    }
   }
 
   const num = (k: keyof Filters, ph: string) => <Input className="border-2 border-black w-full sm:w-44" type="number" min={0} placeholder={ph} value={(f[k] as string) ?? ""} onChange={(e) => set(k, e.target.value)} />;
@@ -199,7 +208,22 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
                 <option value="">Choose template…</option>{templates.map((t) => <option key={t._id} value={t.name}>{t.name}</option>)}
               </select>
               {tpl && <p className="text-sm whitespace-pre-wrap bg-green-50 border border-green-300 p-3">{tpl.body.replace(/\{\{(\d+)\}\}/g, (_: string, n: string) => preview(params[Number(n) - 1] ?? "") || `{{${n}}}`)}</p>}
-              {params.map((p, i) => <Input key={i} className="border-2 border-black" placeholder={`{{${i + 1}}} e.g. {name}`} value={p} onChange={(e) => setParams((ps) => ps.map((x, j) => (j === i ? e.target.value : x)))} />)}
+              {params.map((p, i) => {
+                const opts: [string, string][] = [["{name}", "Company name"], ["{plan}", "Plan"], ["{validTill}", "Valid till date"], ["{status}", "Account status"], ["{email}", "Email"]];
+                const set = (v: string) => setParams((ps) => ps.map((x, j) => (j === i ? v : x)));
+                const custom = p !== "" && !opts.some(([v]) => v === p) || p === " ";
+                return (
+                  <div key={i} className="space-y-1">
+                    <label className="text-xs font-bold">{`{{${i + 1}}} → what to send`}</label>
+                    <select className="w-full border-2 border-black p-2 text-sm bg-white" value={custom ? "__c" : p} onChange={(e) => set(e.target.value === "__c" ? " " : e.target.value)}>
+                      <option value="">Select…</option>
+                      {opts.map(([v, l]) => <option key={v} value={v}>{l} (each customer's own)</option>)}
+                      <option value="__c">Custom text (same for everyone)</option>
+                    </select>
+                    {custom && <Input className="border-2 border-black" placeholder="Type fixed text" value={p === " " ? "" : p} onChange={(e) => set(e.target.value || " ")} />}
+                  </div>
+                );
+              })}
             </>
           ) : (
             <>
