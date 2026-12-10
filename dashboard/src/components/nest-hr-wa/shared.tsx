@@ -103,7 +103,7 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
     const rec = (list: any[]) => list.map((a) => ({ name: a.name, phone: a.phone, email: a.email, plan: a.plan, status: a.status, validTill: fmt(a.validTill) }));
     const out: string[] = [];
     if (wa) {
-      const res = await jpost({ action: "campaign", name: cname, kind, templateName: tpl?.name, language: tpl?.language || "en", params, text, recipients: rec(recipients) });
+      const res = await jpost({ action: "campaign", name: cname, kind, templateName: tpl?.name, templateBody: tpl?.body, language: tpl?.language || "en", params, text, recipients: rec(recipients) });
       const j = await res.json().catch(() => ({}));
       out.push(res.ok ? `WhatsApp: started for ${j.queued} customers. Sending continues in the background, watch Campaign History for sent / failed counts.` : `WhatsApp: ${j.error ?? "failed"}`);
     }

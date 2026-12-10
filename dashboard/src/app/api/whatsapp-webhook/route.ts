@@ -24,7 +24,24 @@ interface WAInboundMessage {
   timestamp: string;
   type: string;
   text?: { body: string };
+  button?: { text?: string };
+  interactive?: { button_reply?: { title?: string }; list_reply?: { title?: string } };
+  image?: { caption?: string };
+  document?: { caption?: string; filename?: string };
+  video?: { caption?: string };
 }
+
+const inboundText = (m: WAInboundMessage): string =>
+  m.text?.body ??
+  m.button?.text ??
+  m.interactive?.button_reply?.title ??
+  m.interactive?.list_reply?.title ??
+  ((m.type === "image" ? `📷 Photo${m.image?.caption ? `: ${m.image.caption}` : ""}` : "") ||
+    (m.type === "document" ? `📄 ${m.document?.filename ?? "Document"}` : "") ||
+    (m.type === "video" ? "🎥 Video" : "") ||
+    (m.type === "audio" ? "🎤 Voice message" : "") ||
+    (m.type === "sticker" ? "Sticker" : "") ||
+    `(${m.type} message)`);
 
 interface WAContact {
   profile: { name: string };
@@ -292,7 +309,7 @@ async function handleInboundMessage(
       phone: msg.from,
       contactName: senderName,
       messageType: "received" as const,
-      message: msg.text?.body ?? "(non-text message)",
+      message: inboundText(msg),
       status: "received",
       messageId: msg.id,
       timestamp: new Date(Number(msg.timestamp) * 1000),

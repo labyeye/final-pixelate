@@ -236,6 +236,7 @@ export async function POST(req: NextRequest) {
       name,
       kind,
       templateName,
+      templateBody = "",
       language = "en",
       params = [],
       text = "",
@@ -335,7 +336,9 @@ export async function POST(req: NextRequest) {
             messageType: "sent",
             message:
               kind === "template"
-                ? `Template: ${templateName}`
+                ? templateBody
+                  ? templateBody.replace(/\{\{(\d+)\}\}/g, (_: string, n: string) => fill(params[Number(n) - 1] ?? "", vars))
+                  : `Template: ${templateName}`
                 : fill(text, vars),
             templateName: templateName ?? null,
             status: "sent",
