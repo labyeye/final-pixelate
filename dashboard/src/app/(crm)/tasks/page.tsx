@@ -1,360 +1,287 @@
 "use client";
 
 import { apiFetch } from "@/lib/api-fetch";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
-import { Task, TaskStatus } from "@/lib/task-models";
+import { Task } from "@/lib/task-models";
 import {
-  Plus,
-  MoreHorizontal,
-  Search,
-  Filter,
-  ArrowUpDown,
-  Calendar,
-  ListTodo,
-  CheckCircle2,
-  Activity,
-  Clock,
+  Search, Calendar as CalendarIcon, ListTodo, CheckCircle2, Activity, AlertTriangle,
+  Columns3, Table2, CalendarDays, BarChart3, Paperclip, Bell,
 } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { TaskCreationModal } from "@/components/dashboard/task-creation-modal";
 import { TaskDetailModal } from "@/components/dashboard/task-detail-modal";
+import { TasksCalendar } from "@/components/tasks/tasks-calendar";
+import { TasksInsights } from "@/components/tasks/tasks-insights";
+import { PRIORITIES, STATUSES, isOverdue, priorityOf, statusOf, taskId } from "@/components/tasks/task-meta";
 import { useAuth } from "@/hooks/use-auth";
+import { cn } from "@/lib/utils";
+
+type View = "board" | "list" | "calendar" | "insights";
+const VIEWS: { id: View; label: string; icon: typeof Columns3 }[] = [
+  { id: "board", label: "Board", icon: Columns3 },
+  { id: "list", label: "List", icon: Table2 },
+  { id: "calendar", label: "Calendar", icon: CalendarDays },
+  { id: "insights", label: "Insights", icon: BarChart3 },
+];
 
 export default function TasksPage() {
   const { user } = useAuth();
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [userId, setUserId] = useState<string | null>(null);
-  const [selectedTask, setSelectedTask] = useState<Task | null>(null);
+  const [search, setSearch] = useState("");
+  const [priority, setPriority] = useState("all");
+  const [status, setStatus] = useState("all");
+  const [view, setView] = useState<View>("board");
+  const [selected, setSelected] = useState<Task | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createDue, setCreateDue] = useState<Date | undefined>();
+  const [error, setError] = useState("");
 
-  const fetchTasks = async (currentUserId: string | null) => {
+  const userId = user && user.role !== "admin" ? String(user.id ?? (user as any)._id ?? "") : null;
+
+  const load = async () => {
     try {
-      const url = currentUserId
-        ? `/api/tasks?userId=${encodeURIComponent(currentUserId)}`
-        : "/api/tasks";
-      const res = await apiFetch(url);
-      if (res.ok) {
-        const data = await res.json();
-        setTasks(data);
-      }
+      const res = await apiFetch(userId ? `/api/tasks?userId=${encodeURIComponent(userId)}` : "/api/tasks");
+      if (res.ok) setTasks(await res.json());
     } catch (e) {
       console.error("Failed to fetch tasks", e);
-    } finally {
-      setLoading(false);
     }
+  };
+
+  // Remember the last view; ?open=<id> opens a task, ?new=1[&due=yyyy-mm-dd] opens the create form.
+  useEffect(() => {
+    const v = localStorage.getItem("tasks-view") as View | null;
+    if (v && VIEWS.some((x) => x.id === v)) setView(v);
+  }, []);
+  const changeView = (v: View) => {
+    setView(v);
+    localStorage.setItem("tasks-view", v);
   };
 
   useEffect(() => {
     if (!user) return;
-    const isAdmin = user.role === "admin";
-    const storedUserId = isAdmin
-      ? null
-      : String(user.id ?? (user as any)._id ?? "") || null;
-    setUserId(storedUserId);
-    fetchTasks(storedUserId);
-
-    const handler = () => {
-      fetchTasks(storedUserId);
-    };
-    window.addEventListener("task:created", handler);
-    return () => window.removeEventListener("task:created", handler);
+    load();
+    window.addEventListener("task:created", load);
+    return () => window.removeEventListener("task:created", load);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user]);
 
-  const filteredTasks = tasks.filter((t) =>
-    t.title.toLowerCase().includes(searchQuery.toLowerCase()),
-  );
+  useEffect(() => {
+    if (!tasks.length && !new URLSearchParams(location.search).get("new")) return;
+    const q = new URLSearchParams(location.search);
+    const open = q.get("open");
+    if (open) {
+      const t = tasks.find((x) => taskId(x) === open);
+      if (t) {
+        setSelected(t);
+        setDetailOpen(true);
+        history.replaceState(null, "", "/tasks");
+      }
+    }
+    if (q.get("new")) {
+      const due = q.get("due");
+      setCreateDue(due ? new Date(`${due}T09:00:00`) : undefined);
+      setCreateOpen(true);
+      history.replaceState(null, "", "/tasks");
+    }
+  }, [tasks]);
 
-  const getTasksByStatus = (status: TaskStatus) =>
-    filteredTasks.filter((t) => t.status === status);
+  const live = tasks.filter((t) => t.status !== "archived");
+  const shown = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return live.filter(
+      (t) =>
+        (!q || [t.title, t.projectTitle, t.assigneeName, ...(t.tags || [])].some((x) => x?.toLowerCase().includes(q))) &&
+        (priority === "all" || (t.priority || "medium") === priority) &&
+        (status === "all" || t.status === status),
+    );
+  }, [live, search, priority, status]);
 
-  const openTask = (task: Task) => {
-    setSelectedTask(task);
+  const open = (t: Task) => {
+    setSelected(t);
     setDetailOpen(true);
   };
+  const actor = user ? { id: String(user.id ?? (user as any)._id ?? ""), name: user.name ?? "", role: user.role ?? "staff" } : null;
 
-  const handleTaskUpdated = (updated: Task) => {
-    setTasks((prev) =>
-      prev.map((t) => (t.id === (updated.id ?? (updated as any)._id) ? { ...t, ...updated } : t)),
-    );
-    setSelectedTask(updated);
+  // Optimistic: move the card now, roll back if the server refuses.
+  const reschedule = async (t: Task, day: Date) => {
+    const prev = tasks;
+    const due = t.dueDate ? new Date(t.dueDate) : new Date(day);
+    const next = new Date(day);
+    next.setHours(due.getHours() || 9, due.getMinutes(), 0, 0);
+    setTasks((p) => p.map((x) => (taskId(x) === taskId(t) ? { ...x, dueDate: next.toISOString() } : x)));
+    const res = await apiFetch(`/api/tasks/${taskId(t)}`, {
+      method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ dueDate: next.toISOString() }),
+    });
+    if (!res.ok) {
+      setTasks(prev);
+      setError("You can only reschedule your own tasks.");
+      setTimeout(() => setError(""), 3000);
+    }
   };
 
-  const actor = user
-    ? {
-        id: String(user.id ?? (user as any)._id ?? ""),
-        name: user.name ?? "",
-        role: user.role ?? "staff",
-      }
-    : null;
+  const count = (s: string) => live.filter((t) => t.status === s).length;
 
   return (
-    <div className="h-[calc(100vh-2rem)] flex flex-col font-sans text-foreground">
-      {}
-      <div className="flex flex-col gap-4 mb-6">
-        <div className="flex items-center gap-3 group">
-          <div className="p-2 rounded hover:bg-muted/50 transition-colors cursor-pointer">
-            <span className="text-4xl">☑️</span>
+    <div className="flex flex-col gap-5 font-sans text-foreground">
+      <div className="flex items-center gap-3">
+        <span className="text-4xl">☑️</span>
+        <h1 className="text-4xl font-black tracking-tight">Tasks</h1>
+      </div>
+
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <StatCard icon={ListTodo} label="TOTAL TASKS" value={live.length} sub={`${shown.length} matching`} iconVariant="primary" />
+        <StatCard icon={Activity} label="IN PROGRESS" value={count("in-progress")} sub="active" iconVariant="primary" />
+        <StatCard icon={CheckCircle2} label="COMPLETED" value={count("completed")} sub={`${count("done")} awaiting review`} color="#16A34A" />
+        <StatCard icon={AlertTriangle} label="OVERDUE" value={live.filter(isOverdue).length} sub="need attention" color="#DC2626" />
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="relative w-56">
+            <Search className="absolute left-2 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input placeholder="Search tasks..." value={search} onChange={(e) => setSearch(e.target.value)} className="h-9 border-2 border-black pl-8" />
           </div>
-          <h1 className="text-4xl font-black tracking-tight text-foreground cursor-text">
-            Tasks
-          </h1>
+          <Select value={status} onValueChange={setStatus}>
+            <SelectTrigger className="h-9 w-[150px] border-2 border-black font-bold"><SelectValue placeholder="Status" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All statuses</SelectItem>
+              {STATUSES.map((s) => <SelectItem key={s.id} value={s.id}>{s.label}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={priority} onValueChange={setPriority}>
+            <SelectTrigger className="h-9 w-[140px] border-2 border-black font-bold"><SelectValue placeholder="Priority" /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All priorities</SelectItem>
+              {PRIORITIES.map((p) => <SelectItem key={p.id} value={p.id}>{p.label}</SelectItem>)}
+            </SelectContent>
+          </Select>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <StatCard icon={ListTodo} label="TOTAL TASKS" value={tasks.length} sub={`${filteredTasks.length} matching`} iconVariant="primary" />
-          <StatCard icon={CheckCircle2} label="DONE" value={getTasksByStatus("done").length} sub="completed" iconVariant="secondary" />
-          <StatCard icon={Activity} label="IN PROGRESS" value={getTasksByStatus("in-progress").length} sub="active" iconVariant="primary" />
-          <StatCard icon={Clock} label="NOT STARTED" value={getTasksByStatus("not-started").length} sub="pending" iconVariant="secondary" />
-        </div>
-
-        {}
-        <div className="flex items-center justify-between border-b pb-4">
-          <div className="flex items-center gap-2">
-            <div className="relative w-64">
-              <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-                placeholder="Search tasks..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-8 h-8 bg-transparent border-none shadow-none focus-visible:ring-0 placeholder:text-muted-foreground/50"
-              />
-            </div>
-            <div className="h-4 w-[1px] bg-border mx-2" />
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-8 gap-2 text-muted-foreground hover:text-foreground"
-            >
-              <Filter className="w-4 h-4" />
-              Filter
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-8 gap-2 text-muted-foreground hover:text-foreground"
-            >
-              <ArrowUpDown className="w-4 h-4" />
-              Sort
-            </Button>
+        <div className="flex items-center gap-3">
+          <div className="flex border-2 border-black bg-card shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+            {VIEWS.map((v) => (
+              <button
+                key={v.id}
+                onClick={() => changeView(v.id)}
+                className={cn("flex items-center gap-1.5 px-3 py-1.5 text-xs font-black uppercase transition-colors", view === v.id ? "bg-[#024BAB] text-white" : "hover:bg-muted")}
+              >
+                <v.icon className="h-3.5 w-3.5" /><span className="hidden sm:inline">{v.label}</span>
+              </button>
+            ))}
           </div>
-          <div className="flex items-center gap-2">
-            {}
-            <div className="w-auto">
-              <TaskCreationModal actor={actor} />
-            </div>
-            <Button variant="ghost" size="icon" className="h-8 w-8">
-              <MoreHorizontal className="w-4 h-4" />
-            </Button>
-          </div>
+          <TaskCreationModal actor={actor} open={createOpen} onOpenChange={(v) => { setCreateOpen(v); if (!v) setCreateDue(undefined); }} defaultDue={createDue} />
         </div>
       </div>
 
-      {}
-      <div className="flex-1 overflow-x-auto overflow-y-hidden">
-        <div className="flex h-full gap-8 min-w-[800px]">
-          {}
-          <TaskColumn
-            title="Not Started"
-            count={getTasksByStatus("not-started").length}
-            color="bg-muted-foreground/20"
-            tasks={getTasksByStatus("not-started")}
-            onOpenTask={openTask}
-          />
+      {error && <p className="border-2 border-red-600 bg-red-50 px-3 py-2 text-sm font-bold text-red-700">{error}</p>}
 
-          {}
-          <TaskColumn
-            title="In Progress"
-            count={getTasksByStatus("in-progress").length}
-            color="bg-blue-500/20"
-            textColor="text-blue-600"
-            tasks={getTasksByStatus("in-progress")}
-            onOpenTask={openTask}
-          />
-
-          {}
-          <TaskColumn
-            title="Done (Review)"
-            count={getTasksByStatus("done").length}
-            color="bg-amber-500/20"
-            textColor="text-amber-600"
-            tasks={getTasksByStatus("done")}
-            onOpenTask={openTask}
-          />
-
-          {}
-          <TaskColumn
-            title="Issues"
-            count={getTasksByStatus("issues").length}
-            color="bg-red-500/20"
-            textColor="text-red-600"
-            tasks={getTasksByStatus("issues")}
-            onOpenTask={openTask}
-          />
-
-          {}
-          <TaskColumn
-            title="Completed"
-            count={getTasksByStatus("completed").length}
-            color="bg-green-500/20"
-            textColor="text-green-600"
-            tasks={getTasksByStatus("completed")}
-            onOpenTask={openTask}
-          />
-
-          {}
-          <div className="w-[300px] opacity-0 hover:opacity-50 transition-opacity flex items-start pt-2">
-            <Button variant="ghost" className="gap-2">
-              <Plus className="w-4 h-4" /> Add Group
-            </Button>
+      {view === "board" && (
+        <div className="overflow-x-auto pb-2">
+          <div className="flex min-w-[900px] gap-4">
+            {STATUSES.map((s) => {
+              const col = shown.filter((t) => t.status === s.id);
+              return (
+                <div key={s.id} className="nb-rise flex w-[280px] shrink-0 flex-col">
+                  <div className="mb-2 flex items-center gap-2 px-1">
+                    <span className={cn("border border-black px-2 py-0.5 text-xs font-black uppercase", s.chip)}>{s.label}</span>
+                    <span className="text-xs font-bold text-muted-foreground">{col.length}</span>
+                  </div>
+                  <div className="flex flex-col gap-2">
+                    {col.map((t) => <TaskCard key={taskId(t)} task={t} onOpen={open} />)}
+                    {col.length === 0 && <div className="border-2 border-dashed border-black/30 p-4 text-center text-xs text-muted-foreground">No tasks</div>}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
-      </div>
+      )}
+
+      {view === "list" && (
+        <div className="nb-rise overflow-x-auto border-2 border-black bg-card shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <table className="w-full min-w-[720px] text-sm">
+            <thead className="border-b-2 border-black bg-muted/60 text-left text-[11px] font-black uppercase">
+              <tr>{["Task", "Status", "Priority", "Assignee", "Project", "Due"].map((h) => <th key={h} className="px-3 py-2">{h}</th>)}</tr>
+            </thead>
+            <tbody>
+              {shown.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-muted-foreground">No tasks match.</td></tr>}
+              {shown.map((t) => (
+                <tr key={taskId(t)} onClick={() => open(t)} className="cursor-pointer border-b border-black/10 transition-colors hover:bg-muted/50">
+                  <td className="px-3 py-2 font-bold">
+                    {t.title}
+                    {(t.references?.length ?? 0) > 0 && <Paperclip className="ml-1 inline h-3 w-3 text-muted-foreground" />}
+                    {(t.alerts?.length ?? 0) > 0 && <Bell className="ml-1 inline h-3 w-3 text-muted-foreground" />}
+                  </td>
+                  <td className="px-3 py-2"><span className={cn("px-1.5 py-0.5 text-[10px] font-black uppercase", statusOf(t.status).chip)}>{statusOf(t.status).label}</span></td>
+                  <td className="px-3 py-2"><span className={cn("border px-1.5 py-0.5 text-[10px] font-bold", priorityOf(t.priority).chip)}>{priorityOf(t.priority).label}</span></td>
+                  <td className="px-3 py-2">{t.assigneeName || "-"}</td>
+                  <td className="px-3 py-2">{t.projectTitle || "-"}</td>
+                  <td className={cn("px-3 py-2 font-bold", isOverdue(t) && "text-red-600")}>{t.dueDate ? format(new Date(t.dueDate), "d MMM yyyy") : "-"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {view === "calendar" && (
+        <TasksCalendar
+          tasks={shown}
+          onOpen={open}
+          onCreate={(d) => { setCreateDue(d); setCreateOpen(true); }}
+          onReschedule={reschedule}
+        />
+      )}
+
+      {view === "insights" && <TasksInsights tasks={live} onOpen={open} />}
 
       <TaskDetailModal
-        task={selectedTask}
+        task={selected}
         open={detailOpen}
         onOpenChange={setDetailOpen}
         actor={actor}
-        onUpdated={handleTaskUpdated}
+        onUpdated={(u) => {
+          setTasks((p) => p.map((t) => (taskId(t) === taskId(u) ? { ...t, ...u } : t)));
+          setSelected(u);
+        }}
       />
     </div>
   );
 }
 
-function TaskColumn({
-  title,
-  count,
-  color,
-  textColor = "text-muted-foreground",
-  tasks,
-  onOpenTask,
-}: {
-  title: string;
-  count: number;
-  color: string;
-  textColor?: string;
-  tasks: Task[];
-  onOpenTask: (task: Task) => void;
-}) {
+function TaskCard({ task, onOpen }: { task: Task; onOpen: (t: Task) => void }) {
+  const overdue = isOverdue(task);
   return (
-    <div className="w-[300px] flex flex-col h-full">
-      {}
-      <div className="flex items-center gap-2 mb-3 px-1">
-        <span
-          className={`px-2 py-0.5 rounded text-xs font-bold ${color} ${textColor}`}
-        >
-          {title}
-        </span>
-        <span className="text-muted-foreground text-xs font-medium">
-          {count}
-        </span>
-        <div className="ml-auto flex gap-1 opacity-0 hover:opacity-100 group-hover:opacity-100 transition-opacity">
-          <Button variant="ghost" size="icon" className="h-6 w-6">
-            <Plus className="w-3 h-3" />
-          </Button>
-          <Button variant="ghost" size="icon" className="h-6 w-6">
-            <MoreHorizontal className="w-3 h-3" />
-          </Button>
-        </div>
-      </div>
-
-      {}
-      <div className="flex-1 flex flex-col gap-2 pb-4 overflow-y-auto">
-        {tasks.map((task) => (
-          <TaskCard key={task.id} task={task} onOpenTask={onOpenTask} />
-        ))}
-
-        <Button
-          variant="ghost"
-          className="justify-start text-muted-foreground hover:text-foreground h-9 px-2"
-        >
-          <Plus className="w-4 h-4 mr-2" /> New
-        </Button>
-      </div>
-    </div>
-  );
-}
-
-function TaskCard({
-  task,
-  onOpenTask,
-}: {
-  task: Task;
-  onOpenTask: (task: Task) => void;
-}) {
-  return (
-    <div
-      onClick={() => onOpenTask(task)}
-      className="bg-card hover:bg-accent/10 border border-transparent hover:border-border transition-all rounded-md shadow-sm p-3 group cursor-pointer flex flex-col gap-2 relative"
-    >
-      {}
-      <span className="font-medium text-sm text-foreground/90">
-        {task.title}
-      </span>
-
-      {}
-      <div className="flex flex-wrap gap-2 mt-1">
-        {task.projectTitle && (
-          <span className="px-1.5 py-0.5 rounded-sm bg-blue-100 text-blue-700 text-[10px] font-medium border border-blue-200 truncate max-w-[100px]">
-            {task.projectTitle}
-          </span>
-        )}
-
-        {task.tags?.map((tag) => (
-          <span
-            key={tag}
-            className="px-1.5 py-0.5 rounded-sm bg-purple-100 text-purple-700 text-[10px] font-medium border border-purple-200"
-          >
-            {tag}
-          </span>
-        ))}
-
-        {task.priority === "high" && (
-          <span className="px-1.5 py-0.5 rounded-sm bg-red-100 text-red-700 text-[10px] font-medium border border-red-200">
-            High
-          </span>
-        )}
-      </div>
-
-      {(task.assigneeName || task.dueDate) && (
-        <div className="flex items-center justify-between mt-1 pt-2 border-t border-border/40">
-          <div className="flex items-center gap-2">
-            {task.assigneeName && (
-              <div
-                className="flex items-center gap-1.5"
-                title={task.assigneeName}
-              >
-                <Avatar className="h-4 w-4">
-                  <AvatarImage src={task.assigneeAvatar} />
-                  <AvatarFallback className="text-[8px] bg-orange-200 text-orange-800">
-                    {task.assigneeName[0]}
-                  </AvatarFallback>
-                </Avatar>
-              </div>
-            )}
-            {task.dueDate && (
-              <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
-                <Calendar className="w-3 h-3" />
-                <span>{format(new Date(task.dueDate), "MMM d")}</span>
-              </div>
-            )}
-          </div>
-        </div>
+    <button
+      onClick={() => onOpen(task)}
+      className={cn(
+        "nb-rise flex flex-col gap-2 border-2 border-black bg-card p-3 text-left shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_0px_rgba(0,0,0,1)]",
+        overdue && "border-red-600",
       )}
-
-      {}
-      <div className="mt-2">
-        <span className="inline-block h-7 leading-7 px-2 text-xs font-bold border rounded-md capitalize text-muted-foreground">
-          {task.status.replace("-", " ")}
+    >
+      <span className="text-sm font-bold">{task.title}</span>
+      <div className="flex flex-wrap gap-1.5">
+        {task.projectTitle && <span className="max-w-[120px] truncate border border-blue-200 bg-blue-100 px-1.5 py-0.5 text-[10px] font-medium text-blue-700">{task.projectTitle}</span>}
+        <span className={cn("border px-1.5 py-0.5 text-[10px] font-bold", priorityOf(task.priority).chip)}>{priorityOf(task.priority).label}</span>
+        {task.tags?.map((tag) => <span key={tag} className="border border-purple-200 bg-purple-100 px-1.5 py-0.5 text-[10px] font-medium text-purple-700">{tag}</span>)}
+      </div>
+      <div className="flex items-center justify-between border-t border-black/10 pt-2 text-[11px] text-muted-foreground">
+        <span className="flex items-center gap-1.5">
+          {task.assigneeName && (
+            <Avatar className="h-4 w-4"><AvatarImage src={task.assigneeAvatar} /><AvatarFallback className="bg-orange-200 text-[8px] text-orange-800">{task.assigneeName[0]}</AvatarFallback></Avatar>
+          )}
+          {task.dueDate && <span className={cn("flex items-center gap-1", overdue && "font-black text-red-600")}><CalendarIcon className="h-3 w-3" />{format(new Date(task.dueDate), "MMM d")}</span>}
+        </span>
+        <span className="flex items-center gap-1.5">
+          {(task.references?.length ?? 0) > 0 && <span className="flex items-center gap-0.5"><Paperclip className="h-3 w-3" />{task.references!.length}</span>}
+          {(task.alerts?.length ?? 0) > 0 && <Bell className="h-3 w-3" />}
         </span>
       </div>
-    </div>
+    </button>
   );
 }

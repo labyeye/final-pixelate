@@ -137,6 +137,7 @@
   "/api/control/weekly-summary/route": "/api/control/weekly-summary",
   "/api/credit-notes/route": "/api/credit-notes",
   "/api/cron/deactivate-expired-subscriptions/route": "/api/cron/deactivate-expired-subscriptions",
+  "/api/cron/task-alerts/route": "/api/cron/task-alerts",
   "/api/db-manager/route": "/api/db-manager",
   "/api/deals/convert/route": "/api/deals/convert",
   "/api/deals/route": "/api/deals",
@@ -237,8 +238,11 @@
   "/api/support-tickets/[id]/route": "/api/support-tickets/[id]",
   "/api/support-tickets/route": "/api/support-tickets",
   "/api/support/[hrmsTicketId]/status/route": "/api/support/[hrmsTicketId]/status",
+  "/api/tasks/[id]/alerts/send/route": "/api/tasks/[id]/alerts/send",
   "/api/tasks/[id]/route": "/api/tasks/[id]",
+  "/api/tasks/library/route": "/api/tasks/library",
   "/api/tasks/route": "/api/tasks",
+  "/api/tasks/upload/route": "/api/tasks/upload",
   "/api/team-members/[id]/route": "/api/team-members/[id]",
   "/api/team-members/route": "/api/team-members",
   "/api/telemetry/report/route": "/api/telemetry/report",
@@ -275,5 +279,6 @@
   "/login/page": "/login",
   "/page": "/",
   "/uploads/expense-bills/[name]/route": "/uploads/expense-bills/[name]",
+  "/uploads/tasks/[name]/route": "/uploads/tasks/[name]",
   "/welcome/[token]/page": "/welcome/[token]"
 }

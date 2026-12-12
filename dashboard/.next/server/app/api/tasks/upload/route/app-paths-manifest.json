@@ -1,0 +1,3 @@
+{
+  "/api/tasks/upload/route": "app/api/tasks/upload/route.js"
+}

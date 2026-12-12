@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import { requireAuth } from "@/lib/require-auth";
+import { fireTaskEvent, sanitizeAlerts } from "@/lib/task-alerts";
+import { sanitizeReferences } from "@/lib/task-references";
 
 export async function PUT(
   req: NextRequest,
@@ -54,6 +56,9 @@ export async function PUT(
     };
     delete updateData._id;
     delete updateData.id;
+    delete updateData.alertLog;
+    if ("alerts" in updateData) updateData.alerts = sanitizeAlerts(updateData.alerts, task.alerts || []);
+    if ("references" in updateData) updateData.references = sanitizeReferences(updateData.references);
 
     const updateOps: any = { $set: updateData };
 
@@ -79,6 +84,17 @@ export async function PUT(
 
     if (!result) {
       return NextResponse.json({ error: "Task not found" }, { status: 404 });
+    }
+
+    if (updateData.status && updateData.status !== task.status) {
+      fireTaskEvent(result._id, "status_changed", { comment: remark || "" });
+      if (updateData.status === "completed") fireTaskEvent(result._id, "completed");
+    }
+    if (updateData.assigneeId && String(updateData.assigneeId) !== String(task.assigneeId ?? "")) {
+      fireTaskEvent(result._id, "assigned");
+    }
+    if (remark && !(updateData.status && updateData.status !== task.status)) {
+      fireTaskEvent(result._id, "comment_added", { comment: remark });
     }
 
     return NextResponse.json({ ...result, id: result._id.toString() });

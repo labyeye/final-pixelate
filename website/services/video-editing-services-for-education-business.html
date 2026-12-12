@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Video Editing Services for Education Business | Pixelate Nest</title>
+    <title>Video Editing Services for Education Business</title>
     <meta
       name="description"
       content="Video Editing services for Education businesses in India by Pixelate Nest. Industry-focused delivery, transparent pricing and ongoing support. Get a free quote."
@@ -2891,7 +2891,7 @@
                 entries.forEach((e) => {
                   const card = document.createElement("div");
                   card.className = "reel-card";
-                  card.innerHTML = `<img src="${e.thumbnailBase64 || e.thumbnail}" alt="Video Thumbnail" />`;
+                  card.innerHTML = `<img loading="lazy" src="${e.thumbnailBase64 || e.thumbnail}" alt="Video Thumbnail" />`;
                   card.dataset.link = /^https?:\/\//.test(e.link || "") ? e.link : "";
                   card.style.cursor = "pointer";
                   wrapper.appendChild(card);
@@ -2988,7 +2988,7 @@
                       <div class="cinematic-card__thumb">
                         ${
                           thumb
-                            ? `<img src="${thumb}" alt="${brand}" />`
+                            ? `<img loading="lazy" src="${thumb}" alt="${brand}" />`
                             : `<div class="cinematic-card__no-thumb"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="m10 8 5 3-5 3V8z"/></svg></div>`
                         }
                         ${embedId ? `<div class="cinematic-card__play"><div class="cinematic-card__play-btn"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M5 3l14 9-14 9V3z"/></svg></div></div>` : ""}

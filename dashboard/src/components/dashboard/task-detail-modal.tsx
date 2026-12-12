@@ -36,6 +36,7 @@ import {
 } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Task, TaskStatus, TaskUpdate } from "@/lib/task-models";
+import { ReferencesEditor, ReferenceCard, AlertRulesEditor } from "@/components/tasks/task-extras";
 
 const STATUS_LABEL: Record<TaskStatus, string> = {
   "not-started": "Not Started",
@@ -122,9 +123,16 @@ export function TaskDetailModal({
   const [projects, setProjects] = useState<any[]>([]);
   const [staffMembers, setStaffMembers] = useState<any[]>([]);
   const [clients, setClients] = useState<any[]>([]);
+  const [refs, setRefs] = useState<NonNullable<Task["references"]>>([]);
+  const [rules, setRules] = useState<NonNullable<Task["alerts"]>>([]);
+  const [extrasOpen, setExtrasOpen] = useState(false);
+  const [savingExtras, setSavingExtras] = useState(false);
 
   useEffect(() => {
     if (task) {
+      setRefs(task.references || []);
+      setRules(task.alerts || []);
+      setExtrasOpen(false);
       setSelectedStatus(task.status);
       setRemark("");
       setCompletedLink(task.completedLink || "");
@@ -207,6 +215,27 @@ export function TaskDetailModal({
       console.error("Failed to update task", e);
     } finally {
       setSaving(false);
+    }
+  };
+
+  const saveExtras = async () => {
+    setSavingExtras(true);
+    try {
+      const id = task.id ?? (task as any)._id;
+      const res = await apiFetch(`/api/tasks/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ references: refs, alerts: rules }),
+      });
+      if (res.ok) {
+        onUpdated(await res.json());
+        setExtrasOpen(false);
+      } else {
+        const err = await res.json().catch(() => ({}));
+        alert(err?.error || "Failed to save");
+      }
+    } finally {
+      setSavingExtras(false);
     }
   };
 
@@ -449,6 +478,48 @@ export function TaskDetailModal({
               {task.description}
             </p>
           )}
+
+          {(task.references?.length ?? 0) > 0 && !extrasOpen && (
+            <div className="grid gap-2 sm:grid-cols-2">
+              {task.references!.map((r) => (
+                <ReferenceCard key={r.id} r={r} />
+              ))}
+            </div>
+          )}
+
+          <div className="space-y-3 border-2 border-black p-3">
+            <button
+              type="button"
+              onClick={() => setExtrasOpen((v) => !v)}
+              className="w-full text-left text-xs font-black uppercase tracking-wider"
+            >
+              {extrasOpen ? "Hide" : "Manage"} references &amp; alerts ({refs.length} files/links, {rules.length} alerts)
+            </button>
+            {extrasOpen && (
+              <div className="space-y-4">
+                <ReferencesEditor value={refs} onChange={setRefs} />
+                <AlertRulesEditor value={rules} onChange={setRules} taskId={String(task.id ?? (task as any)._id)} />
+                {(task.alertLog?.length ?? 0) > 0 && (
+                  <div className="space-y-1">
+                    <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">Alert log</p>
+                    {[...task.alertLog!].reverse().slice(0, 8).map((l, i) => (
+                      <p key={i} className={`text-[11px] font-bold ${l.ok ? "text-green-700" : "text-red-600"}`}>
+                        {format(new Date(l.at), "d MMM h:mm a")} - {l.channel} to {l.to} ({l.trigger}) {l.ok ? "sent" : `failed: ${l.error}`}
+                      </p>
+                    ))}
+                  </div>
+                )}
+                <Button
+                  type="button"
+                  onClick={saveExtras}
+                  disabled={savingExtras}
+                  className="border-2 border-black font-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+                >
+                  {savingExtras ? "Saving..." : "Save references & alerts"}
+                </Button>
+              </div>
+            )}
+          </div>
 
           <div className="grid gap-3 sm:grid-cols-2 text-sm">
             {task.assigneeName && (

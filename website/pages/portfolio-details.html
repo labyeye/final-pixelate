@@ -102,6 +102,9 @@
     <meta name="twitter:image" content="https://www.pixelatenest.com/assets/images/logos/Logo_Color.webp" />
     <meta name="twitter:site" content="@pixelatenest" />
     <meta name="twitter:creator" content="@pixelatenest" />
+    <link rel="shortcut icon" type="image/x-icon" href="/assets/icons/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/images/logos/Logo_Color.webp" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/assets/images/logos/Logo_Color.webp" />
 </head>
 
 <body>
@@ -580,7 +583,7 @@
     <div class="container">
       <div class="details-card">
         <div class="details-media">
-          <img id="pd-image" src="../assets/placeholder.png" alt="Project image" />
+          <img loading="lazy" id="pd-image" src="../assets/placeholder.png" alt="Project image" />
         </div>
         <div class="details-body">
           <span class="pd-project-eyebrow">Portfolio case study</span>
@@ -712,7 +715,7 @@
   <!-- Lightbox -->
   <div class="pd-lightbox" id="pdLightbox" role="dialog" aria-modal="true" aria-label="Image preview">
     <button class="pd-lightbox-close" id="pdLightboxClose" aria-label="Close">&times;</button>
-    <img id="pdLightboxImg" src="" alt="" />
+    <img loading="lazy" id="pdLightboxImg" src="" alt="" />
     <div class="pd-lightbox-caption" id="pdLightboxCaption"></div>
   </div>
 

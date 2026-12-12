@@ -41,6 +41,7 @@ import {
 import { StatCard } from "@/components/ui/stat-card";
 import { navGroups, defaultStaffAllowed } from "@/lib/nav-config";
 import { PageHeader } from "@/components/layout/page-header";
+import { DashboardTasks } from "@/components/tasks/dashboard-calendar";
 import { formatCurrencyWeb } from "@/lib/currency";
 import { formatDate } from "@/lib/format-date";
 import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
@@ -1521,6 +1522,8 @@ export default function DashboardPage() {
           color={totalDue > 0 ? "#DC2626" : "#024BAB"}
         />
       </section>
+
+      <DashboardTasks />
 
       <section
         aria-label="Business counts"

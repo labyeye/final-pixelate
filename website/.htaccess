@@ -9,9 +9,8 @@ RewriteRule ^(.*)$ https://www.pixelatenest.com/$1 [L,R=301]
 
 RewriteRule ^index\.html$ / [R=301,L]
 
-# Strip .html extension (301 redirect)
-RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /(.+)\.html\ HTTP
-RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+# .html is the canonical form (canonical tags + sitemap use it): do NOT strip it.
+# Extensionless URLs still work via the internal rewrite at the end of this block.
 
 # === LEGACY REDIRECTS ===
 RewriteRule ^videoediting$ /services/video-editing [R=301,L]
@@ -174,6 +173,13 @@ Header set X-Frame-Options "SAMEORIGIN"
 Header set X-XSS-Protection "1; mode=block"
 Header set Referrer-Policy "strict-origin-when-cross-origin"
 Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+# Serve /path as /path.html (internal rewrite, no redirect)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
 </IfModule>
 
 ErrorDocument 404 /404.html

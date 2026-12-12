@@ -29,13 +29,34 @@ import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { apiFetch } from "@/lib/api-fetch";
+import { ReferencesEditor, AlertRulesEditor } from "@/components/tasks/task-extras";
+import type { TaskReference } from "@/lib/task-models";
+import type { AlertRule } from "@/lib/task-alerts";
 
 export function TaskCreationModal({
   actor,
+  open: extOpen,
+  onOpenChange,
+  defaultDue,
 }: {
   actor?: { id: string; name: string } | null;
+  /** Optional control from the page (calendar day click, ?new=1). */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  defaultDue?: Date;
 } = {}) {
-  const [open, setOpen] = useState(false);
+  const [innerOpen, setInnerOpen] = useState(false);
+  const open = extOpen ?? innerOpen;
+  const setOpen = (v: boolean) => {
+    setInnerOpen(v);
+    onOpenChange?.(v);
+  };
+  const [references, setReferences] = useState<TaskReference[]>([]);
+  const [alerts, setAlerts] = useState<AlertRule[]>([]);
+
+  useEffect(() => {
+    if (open && defaultDue) setDueDate(defaultDue);
+  }, [open]);
 
   const [title, setTitle] = useState("");
   const [status, setStatus] = useState("not-started");
@@ -99,6 +120,8 @@ export function TaskCreationModal({
         assetLink: assetLink || null,
         createdBy: actor?.id || null,
         tags: [],
+        references,
+        alerts,
       };
 
       const res = await apiFetch("/api/tasks", {
@@ -118,6 +141,8 @@ export function TaskCreationModal({
         setSelectedAssigneeId("none");
         setDueDate(undefined);
         setAssetLink("");
+        setReferences([]);
+        setAlerts([]);
 
         window.dispatchEvent(new Event("task:created"));
       }
@@ -308,6 +333,20 @@ export function TaskCreationModal({
               className="min-h-[140px] border-2 border-black rounded-lg resize-none text-base leading-relaxed"
               placeholder="What needs to be done..."
             />
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+              References (files, photos, videos, links, notes)
+            </label>
+            <ReferencesEditor value={references} onChange={setReferences} />
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-xs font-black uppercase tracking-wider text-muted-foreground">
+              Email &amp; WhatsApp alerts
+            </label>
+            <AlertRulesEditor value={alerts} onChange={setAlerts} />
           </div>
 
           <div className="flex justify-end pt-2">

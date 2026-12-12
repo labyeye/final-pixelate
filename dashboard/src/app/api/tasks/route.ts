@@ -4,6 +4,8 @@ import { ObjectId } from "mongodb";
 import { Task } from "@/lib/task-models";
 import { requireAuth } from "@/lib/require-auth";
 import { z } from "zod";
+import { fireTaskEvent, sanitizeAlerts } from "@/lib/task-alerts";
+import { sanitizeReferences } from "@/lib/task-references";
 
 const TaskSchema = z.object({
   title: z.string().trim().min(1),
@@ -24,6 +26,9 @@ const TaskSchema = z.object({
   billable: z.boolean().optional(),
   tags: z.array(z.string()).optional(),
   assetLink: z.string().nullable().optional(),
+  startDate: z.union([z.string(), z.date()]).nullable().optional(),
+  references: z.array(z.unknown()).optional(),
+  alerts: z.array(z.unknown()).optional(),
 }).passthrough();
 
 export async function GET(req: NextRequest) {
@@ -48,7 +53,18 @@ export async function GET(req: NextRequest) {
       .sort({ createdAt: -1 })
       .toArray();
 
-    const mappedTasks = tasks.map((t) => ({
+    // Optional ?from=&to= (ISO) for calendar loads. dueDate is stored as a string or a Date, so filter here.
+    const from = req.nextUrl.searchParams.get("from");
+    const to = req.nextUrl.searchParams.get("to");
+    const lo = from ? new Date(from).getTime() : -Infinity;
+    const hi = to ? new Date(to).getTime() : Infinity;
+    const inRange = (t: any) => {
+      if (!from && !to) return true;
+      const d = t.dueDate ? new Date(t.dueDate).getTime() : NaN;
+      return d >= lo && d <= hi;
+    };
+
+    const mappedTasks = tasks.filter(inRange).map((t) => ({
       ...t,
       id: t._id.toString(),
     }));
@@ -92,6 +108,10 @@ export async function POST(req: NextRequest) {
       assetLink: body.assetLink ?? undefined,
       updates: [],
       tags: body.tags || [],
+      startDate: body.startDate ?? undefined,
+      checklist: (body.checklist as any) || [],
+      references: sanitizeReferences(body.references),
+      alerts: sanitizeAlerts(body.alerts),
       requesterId: String((auth.decoded as any).id),
       createdBy: String((auth.decoded as any).id),
       createdAt: new Date(),
@@ -99,6 +119,8 @@ export async function POST(req: NextRequest) {
     };
 
     const result = await db.collection("tasks").insertOne(newTask);
+
+    if (newTask.assigneeId) fireTaskEvent(result.insertedId, "assigned");
 
     return NextResponse.json(
       {

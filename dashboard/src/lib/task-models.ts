@@ -40,8 +40,23 @@ export interface Task {
 
   tags?: string[];
 
+  startDate?: string | Date;
+  checklist?: { id?: string; text: string; done: boolean }[];
+  // Anything the task needs to point at: uploads, photos, videos, links, notes.
+  references?: TaskReference[];
+  alerts?: import("./task-alerts").AlertRule[];
+  alertLog?: { at: string | Date; trigger: string; channel: string; to: string; ok: boolean; error?: string }[];
+
   createdBy?: string;
   requesterId?: string;
   createdAt?: Date | string;
   updatedAt?: Date | string;
+}
+
+export interface TaskReference {
+  id: string;
+  kind: "file" | "image" | "video" | "audio" | "link" | "note";
+  title: string;
+  url?: string;
+  text?: string;
 }

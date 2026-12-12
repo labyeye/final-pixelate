@@ -1,11 +1,16 @@
 {
   "version": 1,
   "functions": {
-    "/api/agreements/[id]/pdf": {},
-    "/api/bills/analyze": {},
+    "/api/cron/task-alerts": {
+      "maxDuration": 300
+    },
     "/api/cron/deactivate-expired-subscriptions": {
       "maxDuration": 300
     },
+    "/api/agreements/[id]/pdf": {},
+    "/api/bills/analyze": {},
+    "/api/tasks/upload": {},
+    "/uploads/tasks/[name]": {},
     "/uploads/expense-bills/[name]": {}
   }
 }

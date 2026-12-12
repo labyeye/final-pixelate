@@ -377,6 +377,14 @@
       "namedRegex": "^/api/tasks/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/tasks/[id]/alerts/send",
+      "regex": "^/api/tasks/([^/]+?)/alerts/send(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/tasks/(?<nxtPid>[^/]+?)/alerts/send(?:/)?$"
+    },
+    {
       "page": "/api/team-members/[id]",
       "regex": "^/api/team\\-members/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -479,6 +487,14 @@
         "nxtPname": "nxtPname"
       },
       "namedRegex": "^/uploads/expense\\-bills/(?<nxtPname>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/uploads/tasks/[name]",
+      "regex": "^/uploads/tasks/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPname": "nxtPname"
+      },
+      "namedRegex": "^/uploads/tasks/(?<nxtPname>[^/]+?)(?:/)?$"
     },
     {
       "page": "/welcome/[token]",
@@ -743,6 +759,12 @@
       "regex": "^/api/cron/deactivate\\-expired\\-subscriptions(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/cron/deactivate\\-expired\\-subscriptions(?:/)?$"
+    },
+    {
+      "page": "/api/cron/task-alerts",
+      "regex": "^/api/cron/task\\-alerts(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cron/task\\-alerts(?:/)?$"
     },
     {
       "page": "/api/db-manager",
@@ -1175,6 +1197,18 @@
       "regex": "^/api/tasks(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/tasks(?:/)?$"
+    },
+    {
+      "page": "/api/tasks/library",
+      "regex": "^/api/tasks/library(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/tasks/library(?:/)?$"
+    },
+    {
+      "page": "/api/tasks/upload",
+      "regex": "^/api/tasks/upload(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/tasks/upload(?:/)?$"
     },
     {
       "page": "/api/team-members",

@@ -137,6 +137,7 @@
   "/api/control/weekly-summary/route": "app/api/control/weekly-summary/route.js",
   "/api/credit-notes/route": "app/api/credit-notes/route.js",
   "/api/cron/deactivate-expired-subscriptions/route": "app/api/cron/deactivate-expired-subscriptions/route.js",
+  "/api/cron/task-alerts/route": "app/api/cron/task-alerts/route.js",
   "/api/db-manager/route": "app/api/db-manager/route.js",
   "/api/deals/convert/route": "app/api/deals/convert/route.js",
   "/api/deals/route": "app/api/deals/route.js",
@@ -237,8 +238,11 @@
   "/api/support-tickets/[id]/route": "app/api/support-tickets/[id]/route.js",
   "/api/support-tickets/route": "app/api/support-tickets/route.js",
   "/api/support/[hrmsTicketId]/status/route": "app/api/support/[hrmsTicketId]/status/route.js",
+  "/api/tasks/[id]/alerts/send/route": "app/api/tasks/[id]/alerts/send/route.js",
   "/api/tasks/[id]/route": "app/api/tasks/[id]/route.js",
+  "/api/tasks/library/route": "app/api/tasks/library/route.js",
   "/api/tasks/route": "app/api/tasks/route.js",
+  "/api/tasks/upload/route": "app/api/tasks/upload/route.js",
   "/api/team-members/[id]/route": "app/api/team-members/[id]/route.js",
   "/api/team-members/route": "app/api/team-members/route.js",
   "/api/telemetry/report/route": "app/api/telemetry/report/route.js",
@@ -275,5 +279,6 @@
   "/login/page": "app/login/page.js",
   "/page": "app/page.js",
   "/uploads/expense-bills/[name]/route": "app/uploads/expense-bills/[name]/route.js",
+  "/uploads/tasks/[name]/route": "app/uploads/tasks/[name]/route.js",
   "/welcome/[token]/page": "app/welcome/[token]/page.js"
 }

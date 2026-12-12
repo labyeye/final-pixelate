@@ -1504,7 +1504,7 @@
           <div class="offerings-grid">
             <div class="offer-card">
               <div>
-                <img
+                <img loading="lazy"
                   src="../assets/images/services/software/1.webp"
                   alt="School Management System"
                 />
@@ -1541,7 +1541,7 @@
             </div>
             <div class="offer-card">
               <div>
-                <img
+                <img loading="lazy"
                   src="../assets/images/services/software/2.webp"
                   alt="Business Management Suite"
                 />
@@ -1576,7 +1576,7 @@
             </div>
             <div class="offer-card">
               <div>
-                <img
+                <img loading="lazy"
                   src="../assets/images/services/software/3.webp"
                   alt="Invoice & Billing System"
                 />
@@ -1611,7 +1611,7 @@
             </div>
             <div class="offer-card">
               <div>
-                <img
+                <img loading="lazy"
                   src="../assets/images/services/software/4.webp"
                   alt="Inventory & POS"
                 />
@@ -1646,7 +1646,7 @@
             </div>
             <div class="offer-card">
               <div>
-                <img
+                <img loading="lazy"
                   src="../assets/images/services/software/6.webp"
                   alt="Healthcare Management"
                 />
@@ -1682,7 +1682,7 @@
             </div>
             <div class="offer-card">
               <div>
-                <img
+                <img loading="lazy"
                   src="../assets/images/services/software/5.webp"
                   alt="HR & Payroll System"
                 />
@@ -1716,7 +1716,7 @@
             </div>
             <div class="offer-card">
               <div>
-                <img
+                <img loading="lazy"
                   src="../assets/images/services/software/7.webp"
                   alt="Event Management Services"
                 />
@@ -1753,7 +1753,7 @@
             </div>
             <div class="offer-card">
               <div>
-                <img
+                <img loading="lazy"
                   src="../assets/images/services/software/8.webp"
                   alt="Distribution Management System"
                 />
@@ -2597,7 +2597,7 @@
           }
 
           grid.innerHTML =
-            '<div class="pn-grid-loader"><div class="pn-grid-loader-wrap"><div class="pn-grid-loader-ring"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle class="pn-grid-loader-track" cx="60" cy="60" r="54"/><circle class="pn-grid-loader-arc" cx="60" cy="60" r="54"/></svg><img src="../assets/images/logos/Logo_Color.webp" alt="Loading" class="pn-grid-loader-logo"/></div><span class="pn-loading-text">Loading</span></div></div>';
+            '<div class="pn-grid-loader"><div class="pn-grid-loader-wrap"><div class="pn-grid-loader-ring"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle class="pn-grid-loader-track" cx="60" cy="60" r="54"/><circle class="pn-grid-loader-arc" cx="60" cy="60" r="54"/></svg><img loading="lazy" src="../assets/images/logos/Logo_Color.webp" alt="Loading" class="pn-grid-loader-logo"/></div><span class="pn-loading-text">Loading</span></div></div>';
           await fetchAndRender(grid, false);
         } catch (e) {
           grid.innerHTML =
