@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/require-auth";
-import getDb from "@/lib/mongodb";
+import { logWaSent, renderTemplate } from "@/lib/wa-log";
 
 function sanitisePhone(raw: string): string {
   return raw.replace(/\D/g, "");
@@ -83,23 +83,13 @@ export async function POST(req: NextRequest) {
     const messageId = (data as any)?.messages?.[0]?.id ?? null;
     console.info(`[whatsapp/send-template] Sent "${templateName}" to ${digits}, wamid: ${messageId}`);
 
-    try {
-      const db = await getDb();
-      await db.collection("whatsapp_messages").insertOne({
-        phone: digits,
-        contactName: null,
-        messageType: "sent",
-        message: `WhatsApp message sent via template: ${templateName}`,
-        templateName,
-        status: "sent",
-        messageId,
-        timestamp: new Date(),
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      } as any);
-    } catch (dbError) {
-      console.error("[whatsapp/send-template] Failed to save message to log:", dbError);
-    }
+    const bodyParams = components.find((c: any) => c?.type === "body")?.parameters ?? [];
+    await logWaSent({
+      phone: digits,
+      messageId,
+      templateName,
+      message: await renderTemplate(templateName, bodyParams),
+    });
 
     return NextResponse.json({ success: true, messageId, to: digits });
   } catch (err: any) {

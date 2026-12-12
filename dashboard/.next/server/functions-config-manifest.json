@@ -4,13 +4,13 @@
     "/api/cron/task-alerts": {
       "maxDuration": 300
     },
+    "/api/agreements/[id]/pdf": {},
     "/api/cron/deactivate-expired-subscriptions": {
       "maxDuration": 300
     },
-    "/api/agreements/[id]/pdf": {},
     "/api/bills/analyze": {},
     "/api/tasks/upload": {},
-    "/uploads/tasks/[name]": {},
-    "/uploads/expense-bills/[name]": {}
+    "/uploads/expense-bills/[name]": {},
+    "/uploads/tasks/[name]": {}
   }
 }

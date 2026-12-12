@@ -42,6 +42,7 @@ interface LogEntry {
   invoiceNumber?: string;
   templateName?: string;
   message?: string;
+  attachment?: string;
   sentAt?: string;
   messageId?: string;
   status: string;
@@ -407,7 +408,7 @@ export default function WhatsAppLogPage() {
                 <TableHead className="font-black text-black text-[11px] uppercase tracking-wide">Source</TableHead>
                 <TableHead className="font-black text-black text-[11px] uppercase tracking-wide">Contact</TableHead>
                 <TableHead className="font-black text-black text-[11px] uppercase tracking-wide">Phone</TableHead>
-                <TableHead className="font-black text-black text-[11px] uppercase tracking-wide">Template / Invoice</TableHead>
+                <TableHead className="font-black text-black text-[11px] uppercase tracking-wide">Message</TableHead>
                 <TableHead className="font-black text-black text-[11px] uppercase tracking-wide">Status</TableHead>
                 <TableHead className="font-black text-black text-[11px] uppercase tracking-wide">Ticks</TableHead>
                 <TableHead className="font-black text-black text-[11px] uppercase tracking-wide">Sent At</TableHead>
@@ -486,7 +487,7 @@ export default function WhatsAppLogPage() {
                       </TableCell>
 
                       {/* Template / Invoice */}
-                      <TableCell className="max-w-[160px]">
+                      <TableCell className="max-w-[320px] align-top">
                         {entry.invoiceNumber && (
                           <span className="font-mono font-black text-xs">
                             #{entry.invoiceNumber}
@@ -497,10 +498,20 @@ export default function WhatsAppLogPage() {
                             {entry.templateName}
                           </span>
                         )}
-                        {!entry.invoiceNumber && !entry.templateName && entry.message && (
-                          <span className="text-xs text-neutral-400 truncate block max-w-[140px]" title={entry.message}>
-                            {entry.message.slice(0, 40)}…
+                        {entry.attachment && (
+                          <span className="text-[11px] text-neutral-500 flex items-center gap-1">
+                            <FileText size={10} /> {entry.attachment}
                           </span>
+                        )}
+                        {entry.message && (
+                          <details className="text-xs">
+                            <summary className="cursor-pointer text-neutral-500 truncate max-w-[300px]">
+                              {entry.message.replace(/\s+/g, " ").slice(0, 50)}
+                            </summary>
+                            <p className="mt-1 whitespace-pre-wrap break-words bg-[#dcf8c6] border border-neutral-300 p-2 text-neutral-800 max-w-[320px]">
+                              {entry.message}
+                            </p>
+                          </details>
                         )}
                       </TableCell>
 

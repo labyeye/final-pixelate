@@ -5,6 +5,7 @@
 import nodemailer from "nodemailer";
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/mongodb";
+import { logWaSent, renderTemplate } from "@/lib/wa-log";
 
 export const TRIGGERS = ["assigned", "status_changed", "due_soon", "overdue", "completed", "comment_added", "manual"] as const;
 export type AlertTrigger = (typeof TRIGGERS)[number];
@@ -282,10 +283,14 @@ async function sendWhatsapp(phone: string, text: string, templateName?: string, 
   const res = await fetch(`https://graph.facebook.com/${process.env.WHATSAPP_API_VERSION ?? "v21.0"}/${id}/messages`, {
     method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify(payload),
   });
-  if (!res.ok) {
-    const d: any = await res.json().catch(() => ({}));
-    throw new Error(d?.error?.message || `WhatsApp error ${res.status}`);
-  }
+  const d: any = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(d?.error?.message || `WhatsApp error ${res.status}`);
+  await logWaSent({
+    phone: digits,
+    messageId: d?.messages?.[0]?.id,
+    templateName: templateName ?? null,
+    message: templateName ? await renderTemplate(templateName, vars.map((text) => ({ text: String(text) }))) : text,
+  });
 }
 
 function varsFor(task: any, recipient: Person, people: any, ctx: { comment?: string }) {

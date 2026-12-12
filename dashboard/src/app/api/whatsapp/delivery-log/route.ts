@@ -103,6 +103,7 @@ export async function GET(req: NextRequest) {
       invoiceNumber?: string;
       templateName?: string;
       message?: string;
+      attachment?: string;
       sentAt?: string;
       messageId?: string;
       status: string;
@@ -115,7 +116,9 @@ export async function GET(req: NextRequest) {
       replyAt?: string;
     };
 
-    const invoiceEntries: LogEntry[] = invoices.map((inv) => ({
+    // invoice sends are now also logged (with full text) in whatsapp_messages; don't list them twice
+    const loggedIds = new Set(sentMessages.map((m) => m.messageId).filter(Boolean));
+    const invoiceEntries: LogEntry[] = invoices.filter((inv) => !loggedIds.has(inv.whatsapp_message_id)).map((inv) => ({
       _id: String(inv._id),
       source: "invoice",
       phone: inv.phone,
@@ -143,6 +146,7 @@ export async function GET(req: NextRequest) {
       contactName: m.contactName,
       templateName: m.templateName,
       message: m.message,
+      attachment: m.attachment ?? undefined,
       sentAt: m.timestamp?.toISOString?.() ?? m.timestamp,
       messageId: m.messageId,
       status: m.status ?? "sent",

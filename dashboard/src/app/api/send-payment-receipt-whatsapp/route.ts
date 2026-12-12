@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { logWaSent, renderTemplate } from "@/lib/wa-log";
 
 function sanitisePhone(raw: string): string {
   return raw.replace(/\D/g, "");
@@ -106,6 +107,14 @@ export async function POST(req: NextRequest) {
     }
 
     const messageId = (data as any)?.messages?.[0]?.id ?? null;
+    await logWaSent({
+      phone: digits,
+      messageId,
+      contactName: clientName,
+      templateName: payload.template.name,
+      attachment: filename || `Receipt-${receiptNo}.pdf`,
+      message: await renderTemplate(payload.template.name, payload.template.components[1].parameters),
+    });
     return NextResponse.json({ success: true, messageId });
   } catch (err: any) {
     return NextResponse.json(

@@ -51,7 +51,8 @@ export async function POST(request: NextRequest) {
       await page.setViewport({ width: 794, height: 1122 });
 
       // Use setContent instead of goto — no auth, no redirects
-      await page.setContent(html, { waitUntil: "networkidle0", timeout: 30000 });
+      // puppeteer 25 only accepts load/domcontentloaded here; images are awaited below
+      await page.setContent(html, { waitUntil: "load", timeout: 30000 });
 
       // Wait for images (logo, sign) to load
       await page.evaluate(() =>

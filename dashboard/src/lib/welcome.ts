@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import nodemailer from "nodemailer";
 import { makeCertificate } from "./welcome-certificate";
+import { logWaSent, renderTemplate } from "./wa-log";
 
 // Welcome flow for CRM-created accounts: Gmail envelope mail -> public animated postcard page + WhatsApp template.
 // The card link carries the login details AES-GCM encrypted (stateless, 7-day expiry). Mail clients can't run
@@ -123,7 +124,17 @@ async function sendWhatsApp(phone: string, product: string, name: string, cardUr
       },
     }),
   });
-  if (!r.ok) throw new Error(((await r.json().catch(() => null)) as any)?.error?.message ?? `WhatsApp ${r.status}`);
+  const j: any = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(j?.error?.message ?? `WhatsApp ${r.status}`);
+  const tpl = process.env.WHATSAPP_WELCOME_TEMPLATE || "nest_welcome_v2";
+  await logWaSent({
+    phone: to,
+    messageId: j?.messages?.[0]?.id,
+    contactName: name,
+    templateName: tpl,
+    attachment: file,
+    message: await renderTemplate(tpl, [name, product, cardUrl].map((text) => ({ text }))),
+  });
 }
 
 export async function sendWelcome(a: { productId: string; product: string; name: string; company?: string; email: string; phone: string; password: string; validTill?: string; web?: string }) {

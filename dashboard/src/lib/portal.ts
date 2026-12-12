@@ -1,4 +1,5 @@
 import { createHash, randomInt } from "crypto";
+import { logWaSent, renderTemplate } from "@/lib/wa-log";
 
 export const hashCode = (c: string) =>
   createHash("sha256").update(c.trim().toUpperCase()).digest("hex");
@@ -44,7 +45,8 @@ export async function notifySubmit(title: string, lines: string[]) {
     const { META_ACCESS_TOKEN: tok, WHATSAPP_PHONE_NUMBER_ID: pid, PORTAL_NOTIFY_PHONE: to, PORTAL_WA_TEMPLATE: tpl } = process.env;
     if (tok && pid && to && tpl) {
       // template body = 2 text params: {{1}} project, {{2}} selections summary (no newlines allowed)
-      await fetch(`https://graph.facebook.com/${process.env.WHATSAPP_API_VERSION ?? "v21.0"}/${pid}/messages`, {
+      const params = [{ text: title }, { text: lines.join(" | ") }];
+      const r = await fetch(`https://graph.facebook.com/${process.env.WHATSAPP_API_VERSION ?? "v21.0"}/${pid}/messages`, {
         method: "POST",
         headers: { Authorization: `Bearer ${tok}`, "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -52,6 +54,8 @@ export async function notifySubmit(title: string, lines: string[]) {
           template: { name: tpl, language: { code: process.env.PORTAL_WA_LANG ?? "en" }, components: [{ type: "body", parameters: [{ type: "text", text: title }, { type: "text", text: lines.join(" | ") }] }] },
         }),
       });
+      const j: any = await r.json().catch(() => ({}));
+      if (r.ok) await logWaSent({ phone: to, messageId: j?.messages?.[0]?.id, templateName: tpl, message: await renderTemplate(tpl, params) });
     }
   } catch (e) { console.error("portal whatsapp failed", e); }
 }

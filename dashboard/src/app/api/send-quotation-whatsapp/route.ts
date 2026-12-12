@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/require-auth";
+import { logWaSent } from "@/lib/wa-log";
 
 const WHATSAPP_API_VERSION = process.env.WHATSAPP_API_VERSION || "v21.0";
 const WHATSAPP_PHONE_ID = process.env.WHATSAPP_PHONE_NUMBER_ID;
@@ -123,6 +124,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    await logWaSent({ phone: normalizedPhone, messageId: data?.messages?.[0]?.id, contactName: clientName, message });
     return NextResponse.json({
       success: true,
       messageId: data?.messages?.[0]?.id,

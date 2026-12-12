@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import getDb from "@/lib/mongodb";
+import { logWaSent, renderTemplate } from "@/lib/wa-log";
 
 function sanitisePhone(raw: string): string {
   return raw.replace(/\D/g, "");
@@ -102,6 +103,12 @@ async function sendTextFallback(
     );
     const json = await res.json().catch(() => ({}));
     if (res.ok) {
+      await logWaSent({
+        phone: digits,
+        messageId: (json as any)?.messages?.[0]?.id,
+        contactName: clientName,
+        message: fallbackPayload.text.body,
+      });
       console.info(
         `[WhatsApp] Fallback text sent — to: ${digits}, invNo: ${invNo}`,
       );
@@ -418,6 +425,14 @@ export async function POST(req: NextRequest) {
   console.info(
     "[WhatsApp] IMPORTANT: wamid ≠ delivered. Check webhook for sent/delivered/read/failed events.",
   );
+  await logWaSent({
+    phone: digits,
+    messageId,
+    contactName: clientName,
+    templateName,
+    attachment: safeFilename,
+    message: await renderTemplate(templateName, payload.template.components[1].parameters),
+  });
   if (invoiceId) {
     try {
       await svc.updateById("invoices", invoiceId, {

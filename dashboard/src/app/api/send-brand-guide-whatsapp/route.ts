@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { logWaSent, renderTemplate } from "@/lib/wa-log";
 
 function sanitisePhone(raw: string): string {
   return raw.replace(/\D/g, "");
@@ -121,6 +122,14 @@ export async function POST(req: NextRequest) {
 
   const messageId = (waJson as any)?.messages?.[0]?.id ?? null;
   console.info(`[WhatsApp brand-guide] Sent to ${digits}, wamid: ${messageId}`);
+  await logWaSent({
+    phone: digits,
+    messageId,
+    contactName: clientName,
+    templateName: tmplName,
+    attachment: safeFilename,
+    message: await renderTemplate(tmplName, payload.template.components[1].parameters),
+  });
 
   return NextResponse.json({
     success: true,
