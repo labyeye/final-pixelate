@@ -24,6 +24,7 @@ interface SendInvoiceBody {
 
   clientId?: string;
   invoiceId?: string;
+  quotationId?: string;
   templateName?: string;
   templateLang?: string;
   extraBodyParams?: Array<{ type: string; parameter_name: string; text: string }>;
@@ -147,6 +148,7 @@ export async function POST(req: NextRequest) {
     pdfUrl,
     clientId,
     invoiceId,
+    quotationId,
     templateName: bodyTemplateName,
     templateLang: bodyTemplateLang,
     extraBodyParams,
@@ -431,6 +433,7 @@ export async function POST(req: NextRequest) {
     contactName: clientName,
     templateName,
     attachment: safeFilename,
+    quotationId,
     message: await renderTemplate(templateName, payload.template.components[1].parameters),
   });
   if (invoiceId) {

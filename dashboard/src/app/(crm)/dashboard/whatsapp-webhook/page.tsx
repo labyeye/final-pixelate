@@ -565,7 +565,7 @@ export default function WhatsAppLogPage() {
                               </span>
                             </div>
                             <p
-                              className="text-xs text-neutral-700 truncate max-w-[160px] font-medium"
+                              className="text-xs text-neutral-700 whitespace-pre-wrap break-words max-w-[200px] font-medium"
                               title={entry.replyText}
                             >
                               {entry.replyText}

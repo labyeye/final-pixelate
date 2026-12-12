@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
 import { getCollection } from "@/lib/services";
+import { handleQuotationReply } from "@/lib/quotation-reply";
 
 interface WAStatusError {
   code: number;
@@ -25,6 +26,7 @@ interface WAInboundMessage {
   type: string;
   text?: { body: string };
   button?: { text?: string };
+  context?: { id?: string };
   interactive?: { button_reply?: { title?: string }; list_reply?: { title?: string } };
   image?: { caption?: string };
   document?: { caption?: string; filename?: string };
@@ -323,6 +325,12 @@ async function handleInboundMessage(
     );
   } catch (e) {
     console.error("[WA Webhook] Failed to store incoming message:", e);
+  }
+
+  if (msg.context?.id) {
+    await handleQuotationReply(msg.from, inboundText(msg), msg.context.id).catch((e) =>
+      console.error("[WA Webhook] quotation reply failed:", e),
+    );
   }
 
   const OPT_OUT_KEYWORDS = [

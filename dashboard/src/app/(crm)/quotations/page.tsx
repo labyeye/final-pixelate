@@ -277,6 +277,7 @@ export default function QuotationsPage() {
         body: JSON.stringify({
           phone: normalizedPhone,
           clientName,
+          quotationId: String((quote as any)._id || quote.id),
           invNo: (quote as any).quoteId || quote.id || "QUOTE",
           amount: `Rs.${grandTotal.toLocaleString("en-IN")}`,
           filename,
@@ -459,8 +460,8 @@ export default function QuotationsPage() {
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
             { icon: FileText, label: "Total Quotes", value: quotations.length, sub: `${quotations.length} records` },
-            { icon: CheckCircle2, label: "Accepted", value: quotations.filter((q: any) => q.status === "accepted").length, sub: "approved" },
-            { icon: Clock, label: "Pending", value: quotations.filter((q: any) => !q.status || q.status === "pending" || q.status === "sent").length, sub: "awaiting response" },
+            { icon: CheckCircle2, label: "Accepted", value: quotations.filter((q: any) => q.status === "APPROVED").length, sub: "approved" },
+            { icon: Clock, label: "Pending", value: quotations.filter((q: any) => !q.status || q.status === "PENDING").length, sub: "awaiting response" },
             { icon: IndianRupee, label: "Total Value", value: `₹${quotations.reduce((s: number, q: any) => s + Number(q.total ?? q.amount ?? 0), 0).toLocaleString()}`, sub: "all quotes" },
           ].map(({ icon, label, value, sub }, i) => (
             <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />

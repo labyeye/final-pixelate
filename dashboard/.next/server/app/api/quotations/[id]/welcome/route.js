@@ -1,5 +1,5 @@
 var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/quotations/[id]/welcome/route.js")
-R.c("server/chunks/[root-of-the-server]__84b49fd3._.js")
+R.c("server/chunks/[root-of-the-server]__9cf797fa._.js")
 R.c("server/chunks/_c26e576f._.js")
 R.c("server/chunks/node_modules_@pdf-lib_standard-fonts_es_6d416a5e._.js")
 R.c("server/chunks/node_modules_semver_fa4af7f7._.js")

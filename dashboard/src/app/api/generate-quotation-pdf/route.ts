@@ -3,6 +3,8 @@ import { requireAuth } from "@/lib/require-auth";
 import { getDb } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import { buildQuotationHtml } from "@/lib/quotation-html";
+import { existsSync, readFileSync } from "fs";
+import { join } from "path";
 
 export async function POST(request: NextRequest) {
   const auth = requireAuth(request);
@@ -38,7 +40,14 @@ export async function POST(request: NextRequest) {
     const settings = await db.collection("settings").findOne({});
 
     const origin = request.nextUrl.origin;
-    const html = buildQuotationHtml(quotation, client, settings, origin);
+    // inline logo/sign from disk: no network fetch, so the render can't time out on them
+    const html = buildQuotationHtml(quotation, client, settings, origin).replace(
+      /src="[^"]*\/assets\/images\/([\w-]+\.png)"/g,
+      (tag, file) => {
+        const p = join(process.cwd(), "public/assets/images", file);
+        return existsSync(p) ? `src="data:image/png;base64,${readFileSync(p).toString("base64")}"` : tag;
+      },
+    );
 
     const puppeteer = await import("puppeteer");
     const browser = await puppeteer.default.launch({

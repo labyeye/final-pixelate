@@ -29,6 +29,7 @@ export async function logWaSent(m: {
   contactName?: string | null;
   templateName?: string | null;
   attachment?: string | null;
+  quotationId?: string | null;
 }) {
   try {
     const db = await getDb();
@@ -40,6 +41,7 @@ export async function logWaSent(m: {
       templateName: m.templateName ?? null,
       attachment: m.attachment ?? null,
       updatedAt: now,
+      ...(m.quotationId && { quotationId: m.quotationId }),
     };
     const onInsert = { messageType: "sent", status: "sent", timestamp: now, createdAt: now };
     if (m.messageId) {
