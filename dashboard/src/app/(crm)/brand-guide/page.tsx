@@ -31,7 +31,6 @@ import {
 import {
   BookOpen,
   Mail,
-  MessageCircle,
   Plus,
   Upload,
   Trash2,
@@ -49,6 +48,7 @@ import {
   Circle,
   Sparkles,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 
 interface BrandGuide {
   _id?: string;
@@ -468,27 +468,41 @@ export default function BrandGuidePage() {
     }
     setSendingEmail(id);
     try {
-      // Fetch PDF from server and convert to base64 for email attachment
-      const pdfRes = await fetch(guide.pdfUrl);
-      if (!pdfRes.ok) throw new Error("Could not read the stored PDF file");
-      const pdfBlob = await pdfRes.blob();
-      const pdfBase64 = await new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve((reader.result as string).split(",")[1]);
-        reader.readAsDataURL(pdfBlob);
-      });
-      const res = await apiFetch("/api/send-brand-guide-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const isInternalFile =
+        guide.pdfUrl.startsWith("/api/brand-guides/file/") ||
+        guide.pdfUrl.startsWith("/uploads/brand-guides/");
+      let payload: Record<string, any>;
+      if (isInternalFile) {
+        payload = {
+          to: email,
+          clientName: guide.clientName,
+          brandName: guide.brandName,
+          pdfUrl: guide.pdfUrl,
+          fileName: `Brand-Guide-${guide.brandName}.pdf`,
+        };
+      } else {
+        const pdfRes = await fetch(guide.pdfUrl);
+        if (!pdfRes.ok) throw new Error("Could not read the stored PDF file");
+        const pdfBlob = await pdfRes.blob();
+        const pdfBase64 = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve((reader.result as string).split(",")[1]);
+          reader.readAsDataURL(pdfBlob);
+        });
+        payload = {
           to: email,
           clientName: guide.clientName,
           brandName: guide.brandName,
           pdfBase64,
           fileName: `Brand-Guide-${guide.brandName}.pdf`,
-        }),
+        };
+      }
+      const res = await apiFetch("/api/send-brand-guide-email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
-      const data = await res.json();
+      const data = await safeJson(res);
       if (!res.ok) throw new Error(data.error || "Failed to send");
       toast({ title: "Email sent!", description: `Brand guide sent to ${email}` });
     } catch (err: any) {
@@ -514,35 +528,54 @@ export default function BrandGuidePage() {
     setSendingWa(id);
     setWaStep(1);
     try {
-      // Step 1: Fetch PDF and upload to WhatsApp media
-      const pdfRes = await fetch(guide.pdfUrl);
-      if (!pdfRes.ok) throw new Error("Could not read the stored PDF file");
-      const pdfBlob = await pdfRes.blob();
+      // Step 1: Upload PDF directly from server storage (avoids Cloud Run 32 MB upload limit)
+      const isInternalFile =
+        guide.pdfUrl.startsWith("/api/brand-guides/file/") ||
+        guide.pdfUrl.startsWith("/uploads/brand-guides/");
+      const fileName = `Brand-Guide-${guide.brandName || guide.clientName}.pdf`;
 
-      const waForm = new FormData();
-      waForm.append("file", new File([pdfBlob], `Brand-Guide-${guide.brandName}.pdf`, { type: "application/pdf" }));
-
-      const uploadRes = await apiFetch("/api/upload-whatsapp-media", {
-        method: "POST",
-        body: waForm,
-      });
-      const uploadData = await uploadRes.json();
+      let uploadRes: Response;
+      if (isInternalFile) {
+        uploadRes = await apiFetch("/api/upload-whatsapp-media", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pdfUrl: guide.pdfUrl, filename: fileName }),
+        });
+      } else {
+        const pdfRes = await fetch(guide.pdfUrl);
+        if (!pdfRes.ok) throw new Error("Could not read the stored PDF file");
+        const pdfBlob = await pdfRes.blob();
+        const waForm = new FormData();
+        waForm.append("file", new File([pdfBlob], fileName, { type: "application/pdf" }));
+        uploadRes = await apiFetch("/api/upload-whatsapp-media", {
+          method: "POST",
+          body: waForm,
+        });
+      }
+      const uploadData = await safeJson(uploadRes);
       if (!uploadRes.ok) throw new Error(uploadData.error || "Media upload failed");
       const mediaId = uploadData.mediaId || uploadData.id;
 
       // Step 2: Send WhatsApp message
       setWaStep(2);
+      const rawDigits = String(phone).replace(/\D/g, "");
+      const normalizedPhone = String(phone).trim().startsWith("+")
+        ? rawDigits
+        : rawDigits.length === 10
+          ? "91" + rawDigits
+          : rawDigits;
       const res = await apiFetch("/api/send-brand-guide-whatsapp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone, clientName: guide.clientName, brandName: guide.brandName, mediaId }),
+        body: JSON.stringify({ phone: normalizedPhone, clientName: guide.clientName, brandName: guide.brandName, mediaId }),
       });
-      const data = await res.json();
+      const data = await safeJson(res);
       if (!res.ok) throw new Error(data.error || "Failed to send");
 
       // Step 3: Done
       setWaStep(3);
-      await new Promise((r) => setTimeout(r, 1800));
+      toast({ title: "WhatsApp sent!", description: `Brand guide sent to ${guide.clientName}` });
+      await new Promise((r) => setTimeout(r, 1500));
     } catch (err: any) {
       toast({ title: "WhatsApp failed", description: err.message, variant: "destructive" });
     } finally {
@@ -746,7 +779,7 @@ export default function BrandGuidePage() {
                       {sendingWa === id ? (
                         <Loader2 className="w-3 h-3 mr-1 animate-spin" />
                       ) : (
-                        <MessageCircle className="w-3 h-3 mr-1" />
+                        <WhatsAppIcon className="w-3.5 h-3.5 mr-1" />
                       )}
                       WhatsApp
                     </Button>
@@ -832,7 +865,7 @@ export default function BrandGuidePage() {
         >
           <DialogHeader>
             <DialogTitle className="font-black text-lg flex items-center gap-2">
-              <MessageCircle className="w-5 h-5 text-green-600" />
+              <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
               Sending via WhatsApp
             </DialogTitle>
           </DialogHeader>

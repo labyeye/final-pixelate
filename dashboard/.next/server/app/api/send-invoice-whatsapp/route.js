@@ -1,5 +1,5 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/send-invoice-whatsapp/route.js")
-R.c("server/chunks/[root-of-the-server]__39359076._.js")
+R.c("server/chunks/[root-of-the-server]__19de8861._.js")
 R.c("server/chunks/node_modules_semver_fa4af7f7._.js")
 R.c("server/chunks/node_modules_next_dist_esm_build_templates_app-route_399d7620.js")
 R.c("server/chunks/[root-of-the-server]__6dccc211._.js")

@@ -305,6 +305,14 @@
       "namedRegex": "^/api/projects/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/projects/[id]/flow",
+      "regex": "^/api/projects/([^/]+?)/flow(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/projects/(?<nxtPid>[^/]+?)/flow(?:/)?$"
+    },
+    {
       "page": "/api/public/team-images/[id]",
       "regex": "^/api/public/team\\-images/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -479,6 +487,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/clients/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/projects/[id]",
+      "regex": "^/projects/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/projects/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
       "page": "/quotations/[id]/view",
@@ -1069,6 +1085,12 @@
       "namedRegex": "^/api/product\\-metrics(?:/)?$"
     },
     {
+      "page": "/api/project-logs",
+      "regex": "^/api/project\\-logs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/project\\-logs(?:/)?$"
+    },
+    {
       "page": "/api/projects",
       "regex": "^/api/projects(?:/)?$",
       "routeKeys": {},
@@ -1457,6 +1479,12 @@
       "regex": "^/dashboard/settings(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/dashboard/settings(?:/)?$"
+    },
+    {
+      "page": "/dashboard/whatsapp-inbox",
+      "regex": "^/dashboard/whatsapp\\-inbox(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard/whatsapp\\-inbox(?:/)?$"
     },
     {
       "page": "/dashboard/whatsapp-send",

@@ -6,6 +6,8 @@ import {
   parseJourneyOccurredAt,
 } from "@/lib/journey-helpers";
 import { requireAuth } from "@/lib/require-auth";
+import { logProjectAction, resolveActor } from "@/lib/action-logger";
+import { syncProjectFlow } from "@/lib/project-flow";
 
 export async function GET(
   request: Request,
@@ -71,10 +73,38 @@ export async function PUT(
   try {
     const { id } = await params;
     const body = await request.json();
+    const before = await svc.findById("projects", id);
     const updated = await svc.updateById("projects", id, {
       ...body,
       updatedAt: new Date(),
     });
+    if (updated) {
+      try {
+        const db = await getDb();
+        const actor = await resolveActor(db, auth.decoded);
+        const projectId = String(updated._id ?? updated.id ?? id);
+        const prevStatus = String(before?.status || "").toUpperCase();
+        const nextStatus = String(updated.status || "").toUpperCase();
+        await logProjectAction(db, {
+          projectId,
+          projectTitle: updated.title,
+          clientId: String(updated.clientId ?? updated.client ?? ""),
+          clientName: updated.clientName,
+          action: prevStatus !== nextStatus && body.status ? "status_changed" : "project_updated",
+          mode: "manual",
+          actor,
+          details:
+            prevStatus !== nextStatus && body.status
+              ? `Project status changed from ${prevStatus || "NONE"} to ${nextStatus}`
+              : `Updated project details (${Object.keys(body).filter((k) => k !== "updatedAt").join(", ") || "fields"})`,
+          before: before ? { title: before.title, status: before.status, progress: before.progress, amount: before.amount } : null,
+          after: { title: updated.title, status: updated.status, progress: updated.progress, amount: updated.amount },
+        });
+        await syncProjectFlow(db, updated as Record<string, any>, actor, true);
+      } catch (logErr) {
+        console.error("Failed to log project update:", logErr);
+      }
+    }
     if (updated && (updated.clientId || updated.client)) {
       try {
         const db = await getDb();
@@ -169,8 +199,26 @@ export async function DELETE(
   if (auth.error) return auth.error;
   try {
     const { id } = await params;
+    const before = await svc.findById("projects", id);
     const ok = await svc.softDeleteById("projects", id);
     if (!ok) return NextResponse.json({ error: "Not found" }, { status: 404 });
+    try {
+      const db = await getDb();
+      const actor = await resolveActor(db, auth.decoded);
+      await logProjectAction(db, {
+        projectId: String(before?._id ?? id),
+        projectTitle: before?.title,
+        clientId: String(before?.clientId ?? before?.client ?? ""),
+        clientName: before?.clientName,
+        action: "project_deleted",
+        mode: "manual",
+        actor,
+        details: `Deleted project "${before?.title || id}"`,
+        before: before ? { title: before.title, status: before.status, amount: before.amount } : null,
+      });
+    } catch (logErr) {
+      console.error("Failed to log project delete:", logErr);
+    }
     return NextResponse.json({ success: true });
   } catch (e: any) {
     return NextResponse.json(

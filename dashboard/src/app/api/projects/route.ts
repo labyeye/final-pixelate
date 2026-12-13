@@ -5,6 +5,8 @@ import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/mongodb";
 import { createProjectJourneyEvent } from "@/lib/journey-helpers";
 import { requireAuth } from "@/lib/require-auth";
+import { logProjectAction, resolveActor } from "@/lib/action-logger";
+import { syncProjectFlow } from "@/lib/project-flow";
 
 export async function GET(request: Request) {
   const auth = requireAuth(request);
@@ -79,6 +81,22 @@ export async function POST(request: Request) {
     try {
       const db = await getDb();
       const projectId = String(res.insertedId);
+      const actor = await resolveActor(db, auth.decoded);
+      await logProjectAction(db, {
+        projectId,
+        projectTitle: created.title,
+        clientId: String(created.clientId ?? created.client ?? ""),
+        clientName: created.clientName,
+        action: "project_created",
+        stage: "Intake",
+        stepKey: "project_created",
+        stepLabel: "Project Intake & Brief Recorded",
+        mode: "manual",
+        actor,
+        details: `Created project "${created.title || "Untitled"}"`,
+        after: { status: created.status || "BACKLOG", amount: created.amount ?? 0 },
+      });
+      await syncProjectFlow(db, created as Record<string, any>, actor, true);
       const existing = await db.collection("journey_events").findOne({
         "metadata.projectId": projectId,
         type: "project_update",
@@ -98,7 +116,9 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json(created, { status: 201 });
+    const db = await getDb();
+    const latest = await db.collection("projects").findOne({ _id: res.insertedId });
+    return NextResponse.json(latest || created, { status: 201 });
   } catch (e: any) {
     return NextResponse.json(
       { error: e.message || String(e) },

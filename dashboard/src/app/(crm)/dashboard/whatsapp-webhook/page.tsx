@@ -24,13 +24,13 @@ import {
   CheckCheck,
   Check,
   XCircle,
-  MessageSquare,
   Reply,
   RotateCcw,
   FileText,
   Send,
   Calendar,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 
@@ -227,7 +227,7 @@ export default function WhatsAppLogPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b-2 border-black pb-6">
         <div>
           <h1 className="text-4xl font-black tracking-tight uppercase italic flex items-center gap-3">
-            <MessageSquare className="w-8 h-8" />
+            <WhatsAppIcon className="w-8 h-8 text-[#25D366]" />
             WhatsApp Log
           </h1>
           <p className="text-muted-foreground font-medium mt-1">
@@ -337,7 +337,7 @@ export default function WhatsAppLogPage() {
         {/* Total tile */}
         <div className="p-4 text-left border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] bg-neutral-900 text-white col-span-1">
           <div className="flex items-center gap-2 mb-1">
-            <MessageSquare size={15} className="text-neutral-400" />
+            <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
             <span className="text-[10px] font-black uppercase tracking-widest">
               Total
             </span>
@@ -429,7 +429,7 @@ export default function WhatsAppLogPage() {
               ) : filtered.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={11} className="text-center py-16">
-                    <MessageSquare className="mx-auto mb-2 text-neutral-200" size={32} />
+                    <WhatsAppIcon className="w-8 h-8 mx-auto mb-2 text-[#25D366]/40" />
                     <p className="text-neutral-400 font-bold">
                       No messages found
                       {statusFilter !== "all" ? ` with status "${statusFilter}"` : ""}

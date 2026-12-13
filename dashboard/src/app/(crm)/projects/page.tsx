@@ -1,11 +1,15 @@
 "use client";
 
 import { apiFetch } from "@/lib/api-fetch";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import AddProjectForm from "@/components/projects/add-project-form";
 import { Progress } from "@/components/ui/progress";
 import type { Project } from "@/lib/data";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Dialog,
   DialogContent,
@@ -23,6 +27,9 @@ import {
   Clock,
   CheckCircle2,
   Plus,
+  ListChecks,
+  History,
+  RefreshCw,
 } from "lucide-react";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { StatCard } from "@/components/ui/stat-card";
@@ -38,18 +45,41 @@ import {
 } from "@/components/ui/table";
 
 export default function ProjectsPage() {
+  const router = useRouter();
   const [projects, setProjects] = useState<Project[]>([]);
   const [editing, setEditing] = useState<Project | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [clients, setClients] = useState<any[]>([]);
   const [services, setServices] = useState<any[]>([]);
   const [teamMembers, setTeamMembers] = useState<any[]>([]);
+  const [activeTab, setActiveTab] = useState("projects");
+  const [actionLogs, setActionLogs] = useState<any[]>([]);
+  const [loadingLogs, setLoadingLogs] = useState(false);
+  const [logSearch, setLogSearch] = useState("");
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const showSuccess = (msg: string) => {
     setSuccessMessage(msg);
     setTimeout(() => setSuccessMessage(null), 2000);
   };
   const { toast } = useToast();
+
+  const loadActionLogs = useCallback(async () => {
+    setLoadingLogs(true);
+    try {
+      const res = await apiFetch("/api/project-logs?limit=200");
+      if (!res.ok) throw new Error("Failed to fetch action logs");
+      const data = await res.json();
+      setActionLogs(Array.isArray(data) ? data : []);
+    } catch (err) {
+      console.error("Failed to load backend action logs", err);
+    } finally {
+      setLoadingLogs(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadActionLogs();
+  }, [loadActionLogs]);
 
   useEffect(() => {
     let mounted = true;
@@ -184,17 +214,59 @@ export default function ProjectsPage() {
                 );
                 setEditing(null);
                 showSuccess("Project updated!");
+                loadActionLogs();
+                setFormOpen(false);
               } else {
                 setProjects((prev) => [p, ...prev]);
-                showSuccess("Project added!");
+                showSuccess("Project added! Opening agency flow...");
+                loadActionLogs();
+                setFormOpen(false);
+                const newId = p._id ?? p.id;
+                if (newId) {
+                  router.push(`/projects/${newId}`);
+                }
               }
-              setFormOpen(false);
             }}
           />
         </DialogContent>
       </Dialog>
 
-      {}
+      <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <TabsList className="border-2 border-black bg-white p-1 h-auto">
+            <TabsTrigger value="projects" className="font-bold text-xs px-3 py-1.5 data-[state=active]:bg-black data-[state=active]:text-white">
+              <Briefcase className="h-3.5 w-3.5 mr-1.5" />
+              Projects ({projects.length})
+            </TabsTrigger>
+            <TabsTrigger value="logs" className="font-bold text-xs px-3 py-1.5 data-[state=active]:bg-black data-[state=active]:text-white">
+              <History className="h-3.5 w-3.5 mr-1.5" />
+              Backend Action Logs ({actionLogs.length})
+            </TabsTrigger>
+          </TabsList>
+          {activeTab === "logs" && (
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={logSearch}
+                onChange={(e) => setLogSearch(e.target.value)}
+                placeholder="Filter logs by project, actor, action..."
+                className="h-9 px-3 text-xs border-2 border-black bg-white min-w-[240px]"
+              />
+              <Button
+                size="sm"
+                variant="outline"
+                className="h-9 border-2 border-black font-bold text-xs"
+                onClick={loadActionLogs}
+                disabled={loadingLogs}
+              >
+                <RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${loadingLogs ? "animate-spin" : ""}`} />
+                Refresh
+              </Button>
+            </div>
+          )}
+        </div>
+
+        <TabsContent value="projects" className="space-y-4 mt-0">
       <div className="hidden md:block border-2 border-black overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
@@ -246,9 +318,12 @@ export default function ProjectsPage() {
                         <CheckCircle className="h-4 w-4 text-green-600 shrink-0" />
                       )}
                       <div>
-                        <div className="font-black text-sm">
+                        <Link
+                          href={`/projects/${project._id ?? project.id}`}
+                          className="font-black text-sm hover:underline text-black"
+                        >
                           {project.title}
-                        </div>
+                        </Link>
                         {project.description && (
                           <div className="text-xs text-muted-foreground line-clamp-1 max-w-[220px]">
                             {project.description}
@@ -274,12 +349,22 @@ export default function ProjectsPage() {
 
                   {}
                   <TableCell className="py-3 min-w-[140px]">
-                    <div className="space-y-1">
-                      <div className="flex justify-between text-xs font-bold">
-                        <span>{project.progress ?? 0}%</span>
-                      </div>
-                      <Progress value={project.progress ?? 0} className="h-2" />
-                    </div>
+                    {(() => {
+                      const completedSteps = Object.values(
+                        (project as any).workflowSteps || {},
+                      ).filter((s: any) => s?.completed).length;
+                      return (
+                        <div className="space-y-1">
+                          <div className="flex justify-between text-xs font-bold">
+                            <span>{project.progress ?? 0}%</span>
+                            <span className="text-muted-foreground font-medium">
+                              {completedSteps}/14 steps
+                            </span>
+                          </div>
+                          <Progress value={project.progress ?? 0} className="h-2" />
+                        </div>
+                      );
+                    })()}
                   </TableCell>
 
                   {}
@@ -328,7 +413,18 @@ export default function ProjectsPage() {
                   {}
                   <TableCell className="text-right py-3">
                     <div className="flex items-center justify-end gap-1.5">
-                      {}
+                      <Button
+                        asChild
+                        size="sm"
+                        variant="outline"
+                        className="h-8 px-2.5 border-2 border-black hover:bg-black hover:text-white text-xs font-bold"
+                        title="Open Project Flow & Action Logs"
+                      >
+                        <Link href={`/projects/${project._id ?? project.id}`}>
+                          <ListChecks className="h-3.5 w-3.5 mr-1" />
+                          Flow
+                        </Link>
+                      </Button>
                       <Button
                         size="sm"
                         variant="outline"
@@ -383,6 +479,7 @@ export default function ProjectsPage() {
                                   (p._id ?? p.id) === id ? updated : p,
                                 ),
                               );
+                              loadActionLogs();
                               showSuccess("Project completed!");
                               try {
                                 const invoicesRes =
@@ -425,6 +522,7 @@ export default function ProjectsPage() {
                             setProjects((prev) =>
                               prev.filter((p) => (p._id ?? p.id) !== id),
                             );
+                            loadActionLogs();
                             showSuccess("Project deleted!");
                             toast({
                               title: "Project Deleted",
@@ -465,7 +563,9 @@ export default function ProjectsPage() {
                 <div className="px-3 py-2">
                   <div className="flex items-center gap-2">
                     {project.status === "COMPLETED" && <CheckCircle className="h-4 w-4 text-green-600 shrink-0" />}
-                    <span className="font-black text-sm">{project.title}</span>
+                    <Link href={`/projects/${pid}`} className="font-black text-sm hover:underline">
+                      {project.title}
+                    </Link>
                   </div>
                   {project.description && <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{project.description}</p>}
                 </div>
@@ -500,7 +600,12 @@ export default function ProjectsPage() {
                   </div>
                 )}
               </div>
-              <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2">
+              <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2 flex-wrap">
+                <Button asChild size="sm" variant="outline" className="h-8 px-3 border-2 border-black hover:bg-black hover:text-white text-xs font-bold">
+                  <Link href={`/projects/${pid}`}>
+                    <ListChecks className="h-3 w-3 mr-1" /> Flow
+                  </Link>
+                </Button>
                 <Button size="sm" variant="outline" className="h-8 px-3 border-2 border-black hover:bg-black hover:text-white text-xs font-bold"
                   onClick={async () => {
                     try {
@@ -522,6 +627,7 @@ export default function ProjectsPage() {
                         if (!res.ok) throw new Error("Failed");
                         const updated = await res.json();
                         setProjects((prev) => prev.map((p) => (p._id ?? p.id) === id ? updated : p));
+                        loadActionLogs();
                         showSuccess("Project completed!");
                       } catch (err) { console.error(err); }
                     }}>
@@ -536,6 +642,7 @@ export default function ProjectsPage() {
                       const res = await apiFetch(`/api/projects/${id}`, { method: "DELETE" });
                       if (!res.ok) throw new Error("Delete failed");
                       setProjects((prev) => prev.filter((p) => (p._id ?? p.id) !== id));
+                      loadActionLogs();
                       showSuccess("Project deleted!");
                     } catch (err) { console.error(err); }
                   }}>
@@ -546,6 +653,101 @@ export default function ProjectsPage() {
           );
         })}
       </div>
+        </TabsContent>
+
+        <TabsContent value="logs" className="mt-0">
+          <div className="border-2 border-black bg-white overflow-hidden">
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow className="border-b-2 border-black bg-primary hover:bg-black">
+                    <TableHead className="text-white font-bold text-xs py-3">Time</TableHead>
+                    <TableHead className="text-white font-bold text-xs py-3">Project</TableHead>
+                    <TableHead className="text-white font-bold text-xs py-3">Action</TableHead>
+                    <TableHead className="text-white font-bold text-xs py-3">Mode</TableHead>
+                    <TableHead className="text-white font-bold text-xs py-3">Actor</TableHead>
+                    <TableHead className="text-white font-bold text-xs py-3">Details</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {(() => {
+                    const q = logSearch.trim().toLowerCase();
+                    const filtered = q
+                      ? actionLogs.filter((l) =>
+                          [l.projectTitle, l.clientName, l.action, l.stepLabel, l.actorName, l.details, l.note]
+                            .filter(Boolean)
+                            .some((v) => String(v).toLowerCase().includes(q)),
+                        )
+                      : actionLogs;
+                    if (filtered.length === 0) {
+                      return (
+                        <TableRow>
+                          <TableCell colSpan={6} className="py-12 text-center text-sm text-muted-foreground">
+                            {loadingLogs ? "Loading backend action logs..." : "No backend action logs recorded yet."}
+                          </TableCell>
+                        </TableRow>
+                      );
+                    }
+                    return filtered.map((log) => (
+                      <TableRow key={log._id} className="border-b border-black/10 align-top">
+                        <TableCell className="py-2.5 text-xs whitespace-nowrap text-muted-foreground">
+                          {log.createdAt ? new Date(log.createdAt).toLocaleString() : "—"}
+                        </TableCell>
+                        <TableCell className="py-2.5 text-xs font-bold">
+                          {log.projectId ? (
+                            <Link href={`/projects/${log.projectId}`} className="hover:underline">
+                              {log.projectTitle || log.projectId}
+                            </Link>
+                          ) : (
+                            log.projectTitle || "—"
+                          )}
+                          {log.clientName && (
+                            <div className="text-[11px] font-normal text-muted-foreground">{log.clientName}</div>
+                          )}
+                        </TableCell>
+                        <TableCell className="py-2.5 text-xs">
+                          <Badge variant="outline" className="border-black font-bold text-[11px]">
+                            {log.action}
+                          </Badge>
+                          {log.stage && (
+                            <div className="text-[11px] text-muted-foreground mt-0.5">
+                              {log.stage}{log.stepLabel ? ` • ${log.stepLabel}` : ""}
+                            </div>
+                          )}
+                        </TableCell>
+                        <TableCell className="py-2.5 text-xs">
+                          <Badge
+                            variant="secondary"
+                            className={`text-[11px] font-bold ${
+                              log.mode === "auto"
+                                ? "bg-amber-100 text-amber-900 border border-amber-300"
+                                : "bg-slate-100 text-slate-800 border border-slate-300"
+                            }`}
+                          >
+                            {log.mode || "manual"}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="py-2.5 text-xs">
+                          <div className="font-semibold">{log.actorName || "System"}</div>
+                          {log.actorRole && (
+                            <div className="text-[11px] text-muted-foreground">{log.actorRole}</div>
+                          )}
+                        </TableCell>
+                        <TableCell className="py-2.5 text-xs max-w-[360px]">
+                          <div>{log.details || "—"}</div>
+                          {log.note && (
+                            <div className="text-[11px] text-muted-foreground mt-0.5">Note: {log.note}</div>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    ));
+                  })()}
+                </TableBody>
+              </Table>
+            </div>
+          </div>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

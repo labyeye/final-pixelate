@@ -12,12 +12,12 @@ import {
   User,
   Phone,
   FileText,
-  MessageCircle,
   X,
   Upload,
   CheckCircle,
   Paperclip,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -221,6 +221,7 @@ export default function WhatsAppSendPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           phone: effectivePhone,
+          contactName: selectedClient?.name ?? null,
           templateName: selectedTemplate.name,
           templateLang: selectedTemplate.language || "en",
           components,
@@ -256,8 +257,8 @@ export default function WhatsAppSendPage() {
         {/* Header */}
         <div className="mb-6">
           <div className="flex items-center gap-3 mb-1">
-            <div className="w-9 h-9 rounded-xl bg-green-500 flex items-center justify-center">
-              <MessageCircle className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-xl bg-[#25D366] flex items-center justify-center">
+              <WhatsAppIcon className="w-5 h-5 text-white" />
             </div>
             <h1 className="text-2xl font-bold text-gray-900">Send WhatsApp Message</h1>
           </div>
@@ -372,7 +373,7 @@ export default function WhatsAppSendPage() {
                 </div>
               ) : filteredTemplates.length === 0 ? (
                 <div className="text-center py-10 text-gray-400">
-                  <MessageCircle className="w-8 h-8 mx-auto mb-2 opacity-40" />
+                  <WhatsAppIcon className="w-8 h-8 mx-auto mb-2 opacity-40" />
                   <p className="text-sm">No approved templates found.</p>
                   <p className="text-xs mt-1">
                     Go to WhatsApp Templates to create and get one approved.

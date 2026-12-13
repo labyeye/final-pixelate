@@ -1,5 +1,5 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/parse-brand-guide-pdf/route.js")
-R.c("server/chunks/[root-of-the-server]__d6f88fa7._.js")
+R.c("server/chunks/[root-of-the-server]__5870a412._.js")
 R.c("server/chunks/node_modules_zod_v3_external_d1e61c8a.js")
 R.c("server/chunks/node_modules_semver_fa4af7f7._.js")
 R.c("server/chunks/[root-of-the-server]__7b10301e._.js")

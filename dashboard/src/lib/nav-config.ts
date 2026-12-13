@@ -465,22 +465,28 @@ export const navGroups = [
     title: "WhatsApp Marketing",
     items: [
       {
+        href: "/dashboard/whatsapp-inbox",
+        label: "WhatsApp Inbox",
+        adminOnly: false,
+        icon: WhatsAppIcon,
+      },
+      {
         href: "/dashboard/whatsapp-send",
         label: "Send Message",
         adminOnly: true,
-        icon: Send,
+        icon: WhatsAppIcon,
       },
       {
         href: "/dashboard/whatsapp-webhook",
         label: "Webhook Log",
         adminOnly: false,
-        icon: MessageCircle,
+        icon: WhatsAppIcon,
       },
       {
         href: "/dashboard/whatsapp-templates",
         label: "WhatsApp Templates",
         adminOnly: true,
-        icon: FileText,
+        icon: WhatsAppIcon,
       },
     ],
   },

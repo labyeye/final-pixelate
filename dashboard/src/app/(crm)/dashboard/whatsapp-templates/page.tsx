@@ -33,6 +33,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 
 interface WaButton {
   type: "QUICK_REPLY" | "URL" | "PHONE_NUMBER";
@@ -499,6 +500,7 @@ export default function WhatsAppTemplatesPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b-2 border-black pb-6">
         <div>
           <h1 className="text-4xl font-black tracking-tight uppercase italic flex items-center gap-3">
+            <WhatsAppIcon className="w-8 h-8 text-[#25D366]" />
             WhatsApp Templates
           </h1>
           <p className="text-muted-foreground font-medium mt-1">

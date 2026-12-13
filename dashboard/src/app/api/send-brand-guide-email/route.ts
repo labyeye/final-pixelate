@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { readBrandGuidePdf } from "@/lib/brand-guide-storage";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -24,11 +28,23 @@ export async function POST(request: Request) {
       );
     }
 
-    const { to, clientName, brandName, pdfBase64, fileName } = body;
+    const { to, clientName, brandName, pdfBase64, pdfUrl, fileName } = body;
 
-    if (!to || !pdfBase64) {
+    let attachmentContent: Buffer | string | null = pdfBase64 || null;
+    if (!attachmentContent && pdfUrl) {
+      const stored = await readBrandGuidePdf(String(pdfUrl));
+      if (!stored) {
+        return NextResponse.json(
+          { error: "Stored PDF could not be read from server" },
+          { status: 404, headers: CORS },
+        );
+      }
+      attachmentContent = stored.buffer;
+    }
+
+    if (!to || !attachmentContent) {
       return NextResponse.json(
-        { error: "Missing required fields: to, pdfBase64" },
+        { error: "Missing required fields: to, pdfBase64 or pdfUrl" },
         { status: 400, headers: CORS },
       );
     }
@@ -92,8 +108,8 @@ export async function POST(request: Request) {
       attachments: [
         {
           filename: fileName || `Brand-Guide-${brandName || clientName || "document"}.pdf`,
-          content: pdfBase64,
-          encoding: "base64",
+          content: attachmentContent,
+          ...(typeof attachmentContent === "string" ? { encoding: "base64" } : {}),
           contentType: "application/pdf",
         },
       ],

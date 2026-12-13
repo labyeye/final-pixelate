@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { phone, templateName, templateLang = "en", components = [] } = body;
+  const { phone, contactName, templateName, templateLang = "en", components = [] } = body;
 
   if (!phone || !templateName) {
     return NextResponse.json(
@@ -87,6 +87,7 @@ export async function POST(req: NextRequest) {
     await logWaSent({
       phone: digits,
       messageId,
+      contactName: contactName ?? null,
       templateName,
       message: await renderTemplate(templateName, bodyParams),
     });
