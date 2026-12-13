@@ -1,14 +1,15 @@
 {
   "version": 1,
   "functions": {
-    "/api/agreements/[id]/pdf": {},
-    "/api/bills/analyze": {},
     "/api/cron/task-alerts": {
       "maxDuration": 300
     },
+    "/api/agreements/[id]/pdf": {},
     "/api/cron/deactivate-expired-subscriptions": {
       "maxDuration": 300
     },
+    "/api/bills/analyze": {},
+    "/api/generate-quotation-pdf": {},
     "/api/tasks/upload": {},
     "/uploads/expense-bills/[name]": {},
     "/uploads/tasks/[name]": {}

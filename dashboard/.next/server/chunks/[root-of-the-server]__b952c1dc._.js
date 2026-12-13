@@ -1,3 +1,0 @@
-module.exports=[673507,e=>{"use strict";var r=e.i(89171),o=e.i(79832),t=e.i(879389);function n(e){let n=(e.headers.get("authorization")||"").replace("Bearer ",""),s=n?(0,o.verifyToken)(n):null;return!s||(0,t.isRevoked)(s.sid)?{decoded:null,error:r.NextResponse.json({error:"unauthorized"},{status:401})}:{decoded:s,error:null}}function s(e,o){let t=n(e);if(t.error)return t;let s=t.decoded;return s?.role&&o.includes(String(s.role).toLowerCase())?t:{decoded:null,error:r.NextResponse.json({error:"forbidden"},{status:403})}}e.s(["requireAuth",()=>n,"requireRole",()=>s])},197201,e=>{e.v(r=>Promise.all(["server/chunks/[externals]_puppeteer_a7c57acb._.js"].map(r=>e.l(r))).then(()=>r(127145)))}];
-
-//# sourceMappingURL=%5Broot-of-the-server%5D__b952c1dc._.js.map

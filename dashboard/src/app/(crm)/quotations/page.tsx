@@ -212,7 +212,7 @@ export default function QuotationsPage() {
 
   // Progress modal state
   type WaStep = "generating" | "uploading" | "sending" | "done" | "error";
-  const [waModal, setWaModal] = useState<{ open: boolean; step: WaStep; error?: string }>({ open: false, step: "generating" });
+  const [waModal, setWaModal] = useState<{ open: boolean; step: WaStep; failedStep?: WaStep; error?: string }>({ open: false, step: "generating" });
 
   const generateQuotationPdf = async (quote: Quotation, _clientData: any): Promise<{ blob: Blob; base64: string; filename: string }> => {
     const quotationId = (quote as any)._id || (quote as any).id || quote.id;
@@ -243,15 +243,17 @@ export default function QuotationsPage() {
       return;
     }
 
+    let activeStep: WaStep = "generating";
     setWaModal({ open: true, step: "generating" });
     try {
       const clientName = client?.businessName || client?.name || (quote as any).clientName || "Client";
       const grandTotal = (quote.services || []).reduce((s: number, sv: any) => s + (Number(sv.price || 0) * Number(sv.qty || 1)), 0);
 
-      // Step 1 — generate PDF (native jsPDF, no canvas, tiny file)
+      // Step 1 — generate PDF on server via @react-pdf/renderer
       const { blob, filename } = await generateQuotationPdf(quote, client);
 
       // Step 2 — upload to WhatsApp media
+      activeStep = "uploading";
       setWaModal({ open: true, step: "uploading" });
       const form = new FormData();
       form.append("file", new Blob([blob], { type: "application/pdf" }), filename);
@@ -264,6 +266,7 @@ export default function QuotationsPage() {
       if (!mediaId) throw new Error("No media_id returned from upload");
 
       // Step 3 — send via template
+      activeStep = "sending";
       setWaModal({ open: true, step: "sending" });
       const rawDigits = phone.replace(/\D/g, "");
       const normalizedPhone = phone.trim().startsWith("+")
@@ -293,7 +296,10 @@ export default function QuotationsPage() {
 
       setWaModal({ open: true, step: "done" });
     } catch (e: any) {
-      setWaModal({ open: true, step: "error", error: e.message || "Could not send WhatsApp message." });
+      const msg = e?.message === "Failed to fetch"
+        ? "Could not reach the server (network error or timeout). Please try again."
+        : (e?.message || "Could not send WhatsApp message.");
+      setWaModal({ open: true, step: "error", failedStep: activeStep, error: msg });
     }
   };
 
@@ -356,7 +362,8 @@ export default function QuotationsPage() {
     { key: "sending",    label: "Sending message" },
     { key: "done",       label: "Sent successfully!" },
   ];
-  const waStepIndex = WA_STEPS.findIndex(s => s.key === waModal.step);
+  const activeKey = waModal.step === "error" ? (waModal.failedStep ?? "generating") : waModal.step;
+  const waStepIndex = WA_STEPS.findIndex(s => s.key === activeKey);
 
   return (
     <div className="space-y-8 font-headline">
@@ -382,9 +389,9 @@ export default function QuotationsPage() {
 
             <div className="space-y-3">
               {WA_STEPS.slice(0, 3).map((s, i) => {
-                const isDone = waModal.step === "error" ? false : (waStepIndex > i || waModal.step === "done");
-                const isActive = waModal.step === s.key;
+                const isDone = waStepIndex > i || waModal.step === "done";
                 const isError = waModal.step === "error" && waStepIndex === i;
+                const isActive = waModal.step === s.key;
                 return (
                   <div key={s.key} className="flex items-center gap-3">
                     <div className={`w-7 h-7 border-[2px] flex items-center justify-center flex-shrink-0 ${
