@@ -8,23 +8,122 @@ const CORS = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
 
-const MAX_AI_INLINE_BYTES = 20 * 1024 * 1024;
+const MAX_PDF_BYTES = 50 * 1024 * 1024;
+const INLINE_THRESHOLD_BYTES = 15 * 1024 * 1024;
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 export async function OPTIONS() {
   return new NextResponse(null, { headers: CORS });
 }
 
+function getGeminiApiKey(): string {
+  return (
+    process.env.GEMINI_API_KEY ||
+    process.env.GOOGLE_API_KEY ||
+    process.env.GOOGLE_GENAI_API_KEY ||
+    ""
+  );
+}
+
+async function uploadToGeminiFilesApi(
+  buffer: Buffer,
+  displayName: string,
+  apiKey: string,
+): Promise<{ uri: string; name: string }> {
+  const startRes = await fetch(
+    `https://generativelanguage.googleapis.com/upload/v1beta/files?key=${encodeURIComponent(apiKey)}`,
+    {
+      method: "POST",
+      headers: {
+        "X-Goog-Upload-Protocol": "resumable",
+        "X-Goog-Upload-Command": "start",
+        "X-Goog-Upload-Header-Content-Length": String(buffer.length),
+        "X-Goog-Upload-Header-Content-Type": "application/pdf",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ file: { display_name: displayName } }),
+    },
+  );
+
+  if (!startRes.ok) {
+    const errText = await startRes.text().catch(() => "");
+    throw new Error(`Gemini Files API start failed (${startRes.status}): ${errText.slice(0, 200)}`);
+  }
+
+  const uploadUrl = startRes.headers.get("x-goog-upload-url");
+  if (!uploadUrl) {
+    throw new Error("Gemini Files API did not return an upload URL.");
+  }
+
+  const uploadRes = await fetch(uploadUrl, {
+    method: "POST",
+    headers: {
+      "Content-Length": String(buffer.length),
+      "X-Goog-Upload-Offset": "0",
+      "X-Goog-Upload-Command": "upload, finalize",
+    },
+    body: new Uint8Array(buffer),
+  });
+
+  if (!uploadRes.ok) {
+    const errText = await uploadRes.text().catch(() => "");
+    throw new Error(`Gemini Files API upload failed (${uploadRes.status}): ${errText.slice(0, 200)}`);
+  }
+
+  const uploaded = (await uploadRes.json()) as {
+    file?: { uri?: string; name?: string; state?: string };
+  };
+  let fileInfo = uploaded?.file;
+  if (!fileInfo?.uri || !fileInfo?.name) {
+    throw new Error("Gemini Files API returned incomplete file metadata.");
+  }
+
+  // Wait until file is ACTIVE if Gemini marks it PROCESSING
+  for (let i = 0; i < 15 && fileInfo?.state === "PROCESSING"; i++) {
+    await new Promise((r) => setTimeout(r, 1000));
+    const pollRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/${fileInfo.name}?key=${encodeURIComponent(apiKey)}`,
+    );
+    if (pollRes.ok) {
+      const polled = await pollRes.json();
+      fileInfo = (polled?.file ?? polled) as typeof fileInfo;
+    }
+  }
+
+  if (fileInfo?.state === "FAILED") {
+    throw new Error("Gemini failed to process the uploaded PDF.");
+  }
+
+  return { uri: fileInfo.uri!, name: fileInfo.name! };
+}
+
+async function deleteGeminiFile(fileName: string, apiKey: string): Promise<void> {
+  try {
+    await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/${fileName}?key=${encodeURIComponent(apiKey)}`,
+      { method: "DELETE" },
+    );
+  } catch {
+    // non-fatal cleanup
+  }
+}
+
 export async function POST(req: NextRequest) {
+  let uploadedGeminiFile: { uri: string; name: string } | null = null;
+  const apiKey = getGeminiApiKey();
+
   try {
     const body = await req.json();
     const pdfUrl = typeof body?.pdfUrl === "string" ? body.pdfUrl : "";
-    let pdfBase64 = typeof body?.pdfBase64 === "string" ? body.pdfBase64 : "";
+    const rawBase64 = typeof body?.pdfBase64 === "string" ? body.pdfBase64 : "";
 
-    if (!pdfBase64 && pdfUrl) {
+    let pdfBuffer: Buffer | null = null;
+    let filename = "brand-guide.pdf";
+
+    if (pdfUrl) {
       const stored = await readBrandGuidePdf(pdfUrl);
       if (!stored) {
         return NextResponse.json(
@@ -32,34 +131,38 @@ export async function POST(req: NextRequest) {
           { status: 404, headers: CORS },
         );
       }
-      if (stored.buffer.length > MAX_AI_INLINE_BYTES) {
-        return NextResponse.json(
-          {
-            error:
-              "PDF is over 20 MB — AI auto-fill skipped. Your PDF was uploaded; please fill in the details manually.",
-          },
-          { status: 422, headers: CORS },
-        );
-      }
-      pdfBase64 = stored.buffer.toString("base64");
+      pdfBuffer = stored.buffer;
+      filename = stored.filename;
+    } else if (rawBase64) {
+      pdfBuffer = Buffer.from(rawBase64, "base64");
     }
 
-    if (!pdfBase64) {
+    if (!pdfBuffer || pdfBuffer.length === 0) {
       return NextResponse.json(
         { error: "pdfUrl or pdfBase64 is required" },
         { status: 400, headers: CORS },
       );
     }
 
-    const byteSize = Math.ceil((pdfBase64.length * 3) / 4);
-    if (byteSize > MAX_AI_INLINE_BYTES) {
+    if (pdfBuffer.length > MAX_PDF_BYTES) {
       return NextResponse.json(
-        {
-          error:
-            "PDF is over 20 MB — AI auto-fill skipped. Your PDF was uploaded; please fill in the details manually.",
-        },
-        { status: 422, headers: CORS },
+        { error: "PDF must be under 50 MB." },
+        { status: 413, headers: CORS },
       );
+    }
+
+    let mediaUrl: string;
+    if (pdfBuffer.length <= INLINE_THRESHOLD_BYTES) {
+      mediaUrl = `data:application/pdf;base64,${pdfBuffer.toString("base64")}`;
+    } else {
+      if (!apiKey) {
+        return NextResponse.json(
+          { error: "Gemini API key is not configured for large PDFs." },
+          { status: 500, headers: CORS },
+        );
+      }
+      uploadedGeminiFile = await uploadToGeminiFilesApi(pdfBuffer, filename, apiKey);
+      mediaUrl = uploadedGeminiFile.uri;
     }
 
     const prompt = `You are a brand identity analyst. Carefully read the attached brand guide PDF and extract the following information. Return ONLY a valid JSON object with these exact keys — no markdown, no explanation, just raw JSON:
@@ -89,7 +192,7 @@ Rules:
             {
               media: {
                 contentType: "application/pdf",
-                url: `data:application/pdf;base64,${pdfBase64}`,
+                url: mediaUrl,
               },
             },
             { text: prompt },
@@ -150,5 +253,9 @@ Rules:
       { error: err.message || "Failed to parse PDF" },
       { status: 500, headers: CORS },
     );
+  } finally {
+    if (uploadedGeminiFile && apiKey) {
+      await deleteGeminiFile(uploadedGeminiFile.name, apiKey);
+    }
   }
 }
