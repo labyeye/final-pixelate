@@ -1,5 +1,10 @@
 "use client";
 
+import { ClientAvatar } from "@/components/ui/client-avatar";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ExportMenu, FilterMenu } from "@/components/ui/toolbar-menus";
+import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
 import {
   Table,
@@ -92,6 +97,7 @@ export default function InvoicingPage() {
   const isClient = user?.role === "client";
   const myClientId = (user as any)?.clientId ?? null;
 
+  const [statusFilter, setStatusFilter] = useState("all");
   const [invoices, setInvoices] = useState<Invoice[]>([]);
   const [clients, setClients] = useState<any[]>([]);
   const [services, setServices] = useState<any[]>([]);
@@ -714,6 +720,21 @@ export default function InvoicingPage() {
     }
   };
 
+  const clientCell = (invoice: any) => {
+    const match: any = clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId));
+    const name = invoice.clientName || invoice.client || match?.name || "-";
+    // older invoices carry only the name
+    const logo = (match ?? (clients.find((c) => c.name === name) as any))?.logo;
+    return (
+      <span className="flex items-center gap-2">
+        <ClientAvatar src={logo} name={name} className="mr-0 h-8 w-8 text-xs" />
+        <span>{name}</span>
+      </span>
+    );
+  };
+
+  const shownInvoices = statusFilter === "all" ? invoices : invoices.filter((i) => String(i.status || "") === statusFilter);
+
   return (
     <div className="space-y-8 font-headline">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
@@ -729,10 +750,22 @@ export default function InvoicingPage() {
         </div>
         {!isClient && (
           <div className="flex items-center gap-2">
-            <Button size="sm" onClick={exportCsv}>
-              Export Excel
-            </Button>
+            <FilterMenu count={statusFilter === "all" ? 0 : 1} onClear={() => setStatusFilter("all")}>
+              <div className="space-y-1">
+              <Label>Status</Label>
+              <Select value={statusFilter} onValueChange={setStatusFilter}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All statuses</SelectItem>
+                  {[...new Set(invoices.map((i) => String(i.status || "")).filter(Boolean))].map((x) => <SelectItem key={x} value={x}>{x}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            </FilterMenu>
             <AddInvoiceDialog clients={clients} onCreated={refresh} />
+            <ExportMenu items={[{ label: "Excel (CSV)", onClick: exportCsv }]} />
           </div>
         )}
       </header>
@@ -765,13 +798,14 @@ export default function InvoicingPage() {
               <TableHead className="text-right text-sm font-bold">
                 Status
               </TableHead>
+              <CreatedByHead />
               <TableHead className="text-right text-sm font-bold">
                 Actions
               </TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {invoices.map((invoice) => (
+            {shownInvoices.map((invoice) => (
               <TableRow
                 key={invoice._id ?? invoice.id ?? invoice.invoiceNo}
                 className="border-b-2 border-black last:border-b-0"
@@ -780,12 +814,7 @@ export default function InvoicingPage() {
                   {invoice.invoiceNo ?? invoice.id ?? invoice._id}
                 </TableCell>
                 <TableCell className="text-sm py-2">
-                  {invoice.clientName ||
-                    invoice.client ||
-                    clients.find(
-                      (c) => String(c.id ?? c._id) === String(invoice.clientId),
-                    )?.name ||
-                    "-"}
+                  {clientCell(invoice)}
                 </TableCell>
                 <TableCell className="text-sm py-2 max-w-[220px] truncate" title={invoice.title ?? invoice.projectTitle ?? ""}>
                   {invoice.title ?? invoice.projectTitle ?? "-"}
@@ -825,6 +854,7 @@ export default function InvoicingPage() {
                     {getStatusPresentation(invoice.status).label}
                   </span>
                 </TableCell>
+                      <CreatedByCell row={invoice} />
                 <TableCell className="text-right py-2">
                   <div className="flex items-center justify-end gap-2">
                     {!isClient && (
@@ -985,7 +1015,7 @@ export default function InvoicingPage() {
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
         {invoices.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No invoices found.</div>}
-        {invoices.map((invoice) => {
+        {shownInvoices.map((invoice) => {
           const iid = String(invoice._id ?? invoice.id ?? "");
           const clientName = invoice.clientName || invoice.client || clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))?.name || "-";
           return (
@@ -1000,7 +1030,7 @@ export default function InvoicingPage() {
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
                   <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Client</span>
-                  <span className="text-sm font-bold text-right flex-1">{clientName}</span>
+                  <span className="text-sm font-bold flex-1 flex justify-end">{clientCell(invoice)}</span>
                 </div>
                 <div className="flex justify-between items-center px-3 py-2">
                   <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Amount</span>

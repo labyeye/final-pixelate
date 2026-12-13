@@ -1364,3 +1364,28 @@ main
   font-weight: 400 !important;
 }
 
+
+/* Dialogs still scroll, without showing a scrollbar */
+[role="dialog"],
+[role="dialog"] * {
+  scrollbar-width: none;
+}
+[role="dialog"]::-webkit-scrollbar,
+[role="dialog"] *::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keeps hidden Switch/Select inputs inside an inner scroll box, else they add blank space below the dialog */
+[role="dialog"] .overflow-y-auto:not(.absolute, .fixed, .sticky) {
+  position: relative;
+}
+
+/* One table look everywhere: same as the Clients table */
+.app-table-wrap { border: 2px solid #000; background: #fff; }
+.border-2 .app-table-wrap, .border .app-table-wrap { border: 0; }
+.app-table thead tr { border-bottom: 2px solid #000; background: rgb(2 75 171 / 0.05); }
+.app-table thead th { padding: 0.75rem 1rem; height: auto; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #000; }
+.app-table tbody tr { border-bottom: 1px solid rgb(0 0 0 / 0.1); }
+.app-table tbody tr:nth-child(even) { background: #f8faff; }
+.app-table tbody tr:hover { background: rgb(2 75 171 / 0.05); }
+.app-table tbody td { padding: 0.75rem 1rem; }

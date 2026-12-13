@@ -1,5 +1,7 @@
 "use client";
 
+import { StatCard } from "@/components/ui/stat-card";
+import { FilterMenu } from "@/components/ui/toolbar-menus";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect, useMemo } from "react";
 import {
@@ -495,79 +497,30 @@ export default function WhatsAppTemplatesPage() {
   }, [form.body]);
 
   return (
-    <div className="p-6 space-y-6">
-      {}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b-2 border-black pb-6">
+    <div className="space-y-6 font-headline">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-black tracking-tight uppercase italic flex items-center gap-3">
-            <WhatsAppIcon className="w-8 h-8 text-[#25D366]" />
-            WhatsApp Templates
-          </h1>
-          <p className="text-muted-foreground font-medium mt-1">
-            Manage message templates for campaigns, invoices, receipts & alerts
+          <h1 className="text-3xl font-bold tracking-tight">WhatsApp Templates</h1>
+          <p className="text-muted-foreground text-lg">
+            {filtered.length} of {templates.length} templates
           </p>
         </div>
-        <div className="flex items-center gap-3">
-          <Button
-            variant="outline"
-            className="border-2 border-black font-black h-10 gap-2 hover:bg-neutral-100"
-            onClick={handleSync}
-            disabled={syncing}
-          >
-            {syncing ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <RefreshCw className="w-4 h-4" />
-            )}
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={handleSync} disabled={syncing}>
+            {syncing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
             Sync from Meta
           </Button>
-          <Button
-            className="bg-black hover:bg-neutral-800 text-white font-black h-10 gap-2 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,0.2)]"
-            onClick={openCreate}
-          >
-            <Plus className="w-4 h-4" />
-            New Template
+          <Button onClick={openCreate}>
+            <Plus className="mr-2 h-4 w-4" /> New Template
           </Button>
         </div>
-      </div>
+      </header>
 
-      {}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {[
-          {
-            label: "Total Templates",
-            value: stats.total,
-            color: "bg-black text-white",
-          },
-          {
-            label: "Approved",
-            value: stats.approved,
-            color: "bg-green-600 text-white",
-          },
-          {
-            label: "Local Drafts",
-            value: stats.local,
-            color: "bg-neutral-100 text-neutral-800",
-          },
-          {
-            label: "Rejected",
-            value: stats.rejected,
-            color: "bg-red-50 text-red-700 border-2 border-red-200",
-          },
-        ].map((s) => (
-          <div
-            key={s.label}
-            className={cn(
-              "rounded-lg p-4 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]",
-              s.color,
-            )}
-          >
-            <p className="text-[10px] font-black uppercase tracking-widest opacity-70">
-              {s.label}
-            </p>
-            <p className="text-4xl font-black mt-1">{s.value}</p>
-          </div>
-        ))}
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <StatCard icon={FileText} label="Total Templates" value={stats.total} />
+        <StatCard icon={CheckCircle} label="Approved" value={stats.approved} iconVariant="secondary" />
+        <StatCard icon={Edit} label="Local Drafts" value={stats.local} />
+        <StatCard icon={Info} label="Rejected" value={stats.rejected} iconVariant="secondary" />
       </div>
 
       {}
@@ -581,32 +534,38 @@ export default function WhatsAppTemplatesPage() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <Select value={filterCategory} onValueChange={setFilterCategory}>
-          <SelectTrigger className="w-44 border-2 border-black font-bold h-10 bg-white">
-            <SelectValue placeholder="Category" />
-          </SelectTrigger>
-          <SelectContent className="border-2 border-black font-bold">
-            <SelectItem value="all">All Categories</SelectItem>
-            {CATEGORIES.map((c) => (
-              <SelectItem key={c} value={c}>
-                {CATEGORY_LABELS[c]}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-        <Select value={filterStatus} onValueChange={setFilterStatus}>
-          <SelectTrigger className="w-44 border-2 border-black font-bold h-10 bg-white">
-            <SelectValue placeholder="Status" />
-          </SelectTrigger>
-          <SelectContent className="border-2 border-black font-bold">
-            <SelectItem value="all">All Statuses</SelectItem>
-            {Object.keys(STATUS_CONFIG).map((s) => (
-              <SelectItem key={s} value={s}>
-                {STATUS_CONFIG[s].label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <FilterMenu
+          count={[filterCategory, filterStatus].filter((v) => v !== "all").length}
+          onClear={() => {
+            setFilterCategory("all");
+            setFilterStatus("all");
+          }}
+        >
+            <div className="space-y-1">
+              <Label>Category</Label>
+              <Select value={filterCategory} onValueChange={setFilterCategory}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Categories</SelectItem>
+                  {CATEGORIES.map((x) => <SelectItem key={x} value={x}>{CATEGORY_LABELS[x]}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-1">
+              <Label>Status</Label>
+              <Select value={filterStatus} onValueChange={setFilterStatus}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Statuses</SelectItem>
+                  {Object.keys(STATUS_CONFIG).map((x) => <SelectItem key={x} value={x}>{STATUS_CONFIG[x].label}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+        </FilterMenu>
       </div>
 
       {}
@@ -635,7 +594,7 @@ export default function WhatsAppTemplatesPage() {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5">
           {filtered.map((t) => {
             const sc = STATUS_CONFIG[t.status] ?? STATUS_CONFIG.UNKNOWN;
             const isDel = deletingId === t._id;
@@ -650,7 +609,7 @@ export default function WhatsAppTemplatesPage() {
             return (
               <div
                 key={t._id}
-                className="bg-white border-2 border-black rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex flex-col overflow-hidden hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] transition-shadow"
+                className="flex flex-col overflow-hidden border-2 border-black bg-white"
               >
                 {}
                 <div className="flex items-start justify-between p-4 border-b-2 border-black bg-neutral-50">
@@ -676,7 +635,7 @@ export default function WhatsAppTemplatesPage() {
                       )}
                     </div>
                     <p
-                      className="font-black text-base mt-1.5 truncate"
+                      className="font-bold text-sm mt-1.5 truncate"
                       title={t.name}
                     >
                       {t.name}
@@ -694,7 +653,7 @@ export default function WhatsAppTemplatesPage() {
                 {}
                 <div className="flex-1 p-4">
                   {}
-                  <div className="bg-[#e5ddd5] rounded-lg p-3">
+                  <div className="h-64 overflow-y-auto rounded bg-[#e5ddd5] p-3">
                     {t.headerType === "TEXT" && t.headerText && (
                       <p className="font-black text-xs text-[#1a1a1a] mb-2">
                         {t.headerText}

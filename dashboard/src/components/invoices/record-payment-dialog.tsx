@@ -91,9 +91,9 @@ export function RecordPaymentDialog({
               control={form.control}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Amount (₹)</FormLabel>
+                  <FormLabel required>Amount (₹)</FormLabel>
                   <FormControl>
-                    <Input {...field} type="number" />
+                    <Input placeholder="0" {...field} type="number" />
                   </FormControl>
                 </FormItem>
               )}
@@ -106,7 +106,7 @@ export function RecordPaymentDialog({
                 <FormItem>
                   <FormLabel>Note</FormLabel>
                   <FormControl>
-                    <Input {...field} />
+                    <Input placeholder="Enter note" {...field} />
                   </FormControl>
                 </FormItem>
               )}

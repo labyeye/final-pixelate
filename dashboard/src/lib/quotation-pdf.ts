@@ -1,3 +1,4 @@
+import { priceRows, quotationTotal } from "@/lib/quotation-total";
 import fs from "fs";
 import path from "path";
 import { PDFDocument, PDFFont, PDFImage, PDFPage, rgb } from "pdf-lib";
@@ -158,10 +159,8 @@ export async function generateQuotationPdfBytes(
         "Client must provide necessary content and assets on time",
       ];
 
-  const grandTotal = services.reduce(
-    (s, i) => s + Number(i?.price || 0) * Number(i?.qty || 1),
-    0,
-  );
+  const prices = priceRows(quotation);
+  const grandTotal = quotationTotal(quotation);
 
   // ── Helper to draw standard header on inner pages ──────────────────────────
   const drawHeader = (pg: PDFPage) => {
@@ -557,116 +556,27 @@ export async function generateQuotationPdfBytes(
     y -= 20;
   }
 
+  // Services are listed by name only; money is shown in the Pricing table below.
+  const drawRow = (label: string, amount: string | null, idx: number) => {
+    const lines = wrapText(label, bold, 9.5, CONTENT_W - (amount ? 130 : 20));
+    const rowH = Math.max(26, lines.length * 14 + 12);
+    if (y - rowH < BOTTOM_Y) newInnerPage();
+    page.drawRectangle({ x: MARGIN_X, y: y - rowH, width: CONTENT_W, height: rowH, borderWidth: 0.5, borderColor: BORDER, color: idx % 2 === 0 ? WHITE : ROW_ALT });
+    lines.forEach((line, i) => page.drawText(line, { x: MARGIN_X + 10, y: y - 16 - i * 14, size: 9.5, font: bold, color: INK }));
+    if (amount) page.drawText(amount, { x: MARGIN_X + CONTENT_W - bold.widthOfTextAtSize(amount, 9.5) - 10, y: y - 16, size: 9.5, font: bold, color: INK });
+    y -= rowH;
+  };
+
   if (services.length > 0) {
-    drawSectionHead("Services Breakdown");
-    const cQty = 45;
-    const cPrice = 95;
-    const cTotal = 100;
-    const cSvc = CONTENT_W - cQty - cPrice - cTotal;
+    drawSectionHead("Services");
+    services.forEach((item, idx) => drawRow(item?.serviceName || "Service", null, idx));
+    y -= 20;
+  }
 
-    const drawSvcHeader = () => {
-      ensure(32);
-      page.drawRectangle({
-        x: MARGIN_X,
-        y: y - 28,
-        width: CONTENT_W,
-        height: 28,
-        borderWidth: 1.5,
-        borderColor: INK,
-        color: WHITE,
-      });
-      page.drawText("SERVICE", { x: MARGIN_X + 10, y: y - 18, size: 9, font: bold, color: INK });
-      const qw = bold.widthOfTextAtSize("QTY", 9);
-      page.drawText("QTY", { x: MARGIN_X + cSvc + (cQty - qw) / 2, y: y - 18, size: 9, font: bold, color: INK });
-      const pw = bold.widthOfTextAtSize("PRICE", 9);
-      page.drawText("PRICE", { x: MARGIN_X + cSvc + cQty + cPrice - pw - 8, y: y - 18, size: 9, font: bold, color: INK });
-      const tw = bold.widthOfTextAtSize("TOTAL", 9);
-      page.drawText("TOTAL", { x: MARGIN_X + CONTENT_W - tw - 10, y: y - 18, size: 9, font: bold, color: INK });
-      y -= 28;
-    };
-
-    drawSvcHeader();
-
-    for (let idx = 0; idx < services.length; idx++) {
-      const item = services[idx];
-      const qty = Number(item?.qty || 1);
-      const price = Number(item?.price || 0);
-      const total = price * qty;
-      const nameLines = wrapText(item?.serviceName || "Service", bold, 9.5, cSvc - 16);
-      const rowH = Math.max(26, nameLines.length * 14 + 12);
-      if (y - rowH < BOTTOM_Y) {
-        newInnerPage();
-        drawSvcHeader();
-      }
-      page.drawRectangle({
-        x: MARGIN_X,
-        y: y - rowH,
-        width: CONTENT_W,
-        height: rowH,
-        borderWidth: 0.5,
-        borderColor: BORDER,
-        color: idx % 2 === 0 ? WHITE : ROW_ALT,
-      });
-      let ly = y - 16;
-      for (const nl of nameLines) {
-        page.drawText(nl, { x: MARGIN_X + 10, y: ly, size: 9.5, font: bold, color: INK });
-        ly -= 14;
-      }
-      const qStr = String(qty);
-      const qStrW = font.widthOfTextAtSize(qStr, 9.5);
-      page.drawText(qStr, {
-        x: MARGIN_X + cSvc + (cQty - qStrW) / 2,
-        y: y - 16,
-        size: 9.5,
-        font,
-        color: MUTED,
-      });
-      const pStr = `Rs.${price.toLocaleString("en-IN")}`;
-      const pStrW = font.widthOfTextAtSize(pStr, 9.5);
-      page.drawText(pStr, {
-        x: MARGIN_X + cSvc + cQty + cPrice - pStrW - 8,
-        y: y - 16,
-        size: 9.5,
-        font,
-        color: MUTED,
-      });
-      const tStr = `Rs.${total.toLocaleString("en-IN")}`;
-      const tStrW = bold.widthOfTextAtSize(tStr, 9.5);
-      page.drawText(tStr, {
-        x: MARGIN_X + CONTENT_W - tStrW - 10,
-        y: y - 16,
-        size: 9.5,
-        font: bold,
-        color: INK,
-      });
-      y -= rowH;
-    }
-
-    ensure(34);
-    page.drawLine({
-      start: { x: MARGIN_X, y },
-      end: { x: MARGIN_X + CONTENT_W, y },
-      thickness: 1.5,
-      color: INK,
-    });
-    const gtStr = `Rs.${grandTotal.toLocaleString("en-IN")}`;
-    const gtW = bold.widthOfTextAtSize(gtStr, 13);
-    page.drawText(gtStr, {
-      x: MARGIN_X + CONTENT_W - gtW - 10,
-      y: y - 22,
-      size: 13,
-      font: bold,
-      color: INK,
-    });
-    const lblStr = "GRAND TOTAL";
-    const lblW = bold.widthOfTextAtSize(lblStr, 10);
-    page.drawText(lblStr, {
-      x: MARGIN_X + CONTENT_W - gtW - lblW - 26,
-      y: y - 21,
-      size: 10,
-      font: bold,
-      color: INK,
-    });
+  if (prices.length > 0) {
+    drawSectionHead("Pricing");
+    prices.forEach((row, idx) => drawRow(row.name, `Rs.${row.amount.toLocaleString("en-IN")}`, idx));
+    drawRow("GRAND TOTAL", `Rs.${grandTotal.toLocaleString("en-IN")}`, 0);
   }
 
   // ── Section: Project Timeline ──────────────────────────────────────────────

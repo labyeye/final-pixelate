@@ -1,5 +1,5 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/send-quotation-whatsapp/route.js")
-R.c("server/chunks/_1a0c9db8._.js")
+R.c("server/chunks/_7f095655._.js")
 R.c("server/chunks/node_modules_next_0700e68e._.js")
 R.c("server/chunks/[root-of-the-server]__fbfa9ac1._.js")
 R.c("server/chunks/node_modules_nodemailer_lib_39d13c62._.js")

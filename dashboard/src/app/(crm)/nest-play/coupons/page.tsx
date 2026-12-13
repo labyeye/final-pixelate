@@ -202,7 +202,7 @@ export default function NestAcademyCouponsPage() {
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1">
-            <Label htmlFor="code">Code</Label>
+            <Label htmlFor="code" required>Code</Label>
             <Input
               id="code"
               value={form.code}
@@ -247,8 +247,8 @@ export default function NestAcademyCouponsPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           {form.discountType === "bonus_months" && (
             <div className="space-y-1">
-              <Label htmlFor="bonusMonths">Bonus Months</Label>
-              <Input
+              <Label htmlFor="bonusMonths" required>Bonus Months</Label>
+              <Input placeholder="0"
                 id="bonusMonths"
                 type="number"
                 min={1}
@@ -260,7 +260,7 @@ export default function NestAcademyCouponsPage() {
           )}
           {form.discountType === "flat_rate" && (
             <div className="space-y-1">
-              <Label htmlFor="flatRate">Flat Rate (₹ per student)</Label>
+              <Label htmlFor="flatRate" required>Flat Rate (₹ per student)</Label>
               <Input
                 id="flatRate"
                 type="number"
@@ -277,8 +277,8 @@ export default function NestAcademyCouponsPage() {
           )}
           {form.discountType === "percent_off" && (
             <div className="space-y-1">
-              <Label htmlFor="percentOff">Percent Off</Label>
-              <Input
+              <Label htmlFor="percentOff" required>Percent Off</Label>
+              <Input placeholder="0"
                 id="percentOff"
                 type="number"
                 min={1}
@@ -294,7 +294,7 @@ export default function NestAcademyCouponsPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1">
             <Label htmlFor="maxUses">Max Uses</Label>
-            <Input
+            <Input placeholder="Enter max uses"
               id="maxUses"
               type="number"
               min={1}

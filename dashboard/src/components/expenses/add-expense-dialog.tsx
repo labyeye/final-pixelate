@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoField } from "@/components/ui/photo-field";
 import { apiFetch } from "@/lib/api-fetch";
 import React from "react";
 import {
@@ -100,6 +101,7 @@ const schema = z.object({
 
   staffMemberId: z.string().optional(),
   linkedProjectId: z.string().optional(),
+  photo: z.string().optional(),
 });
 
 type ExpenseFormValues = z.infer<typeof schema>;
@@ -109,6 +111,9 @@ interface AddExpenseDialogProps {
   editData?: any;
   editId?: string;
   trigger?: React.ReactNode;
+  /** Controlled mode: opened from a menu, so no trigger button is drawn. */
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
 const EMPTY_DEFAULTS: ExpenseFormValues = {
@@ -123,6 +128,7 @@ const EMPTY_DEFAULTS: ExpenseFormValues = {
   note: "",
   staffMemberId: "",
   linkedProjectId: "",
+  photo: "",
 };
 
 function buildDefaults(editData?: any): ExpenseFormValues {
@@ -133,6 +139,7 @@ function buildDefaults(editData?: any): ExpenseFormValues {
     amount: editData.amount || 0,
     category: editData.category || "",
     paymentMethod: editData.paymentMethod || "",
+    photo: editData.photo || "",
     status: editData.status || "paid",
     vendor: editData.vendor || "",
     reference: editData.reference || "",
@@ -152,8 +159,12 @@ export function AddExpenseDialog({
   editData,
   editId,
   trigger,
+  open: controlledOpen,
+  onOpenChange,
 }: AddExpenseDialogProps) {
-  const [open, setOpen] = React.useState(false);
+  const [ownOpen, setOwnOpen] = React.useState(false);
+  const open = controlledOpen ?? ownOpen;
+  const setOpen = onOpenChange ?? setOwnOpen;
   const [saving, setSaving] = React.useState(false);
   const [teamMembers, setTeamMembers] = React.useState<any[]>([]);
   const [projects, setProjects] = React.useState<any[]>([]);
@@ -260,6 +271,7 @@ export function AddExpenseDialog({
         reference: values.reference || "",
         date: values.date,
         note: values.note || "",
+        photo: values.photo || "",
         ...(values.category === "inventory" && billUrl ? { billUrl } : {}),
         ...(values.category === "salary"
           ? {
@@ -294,6 +306,7 @@ export function AddExpenseDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
+      {controlledOpen === undefined && (
       <DialogTrigger asChild>
         {trigger || (
           <Button size="lg" className="gap-2">
@@ -302,6 +315,7 @@ export function AddExpenseDialog({
           </Button>
         )}
       </DialogTrigger>
+      )}
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl font-black">
@@ -312,11 +326,24 @@ export function AddExpenseDialog({
           <form onSubmit={form.handleSubmit(handleSave)} className="space-y-4">
             {}
             <FormField
+              name="photo"
+              control={form.control}
+              render={({ field }) => (
+                <PhotoField
+                  title={isInventory ? "Item Photo" : isSalary ? "Salary / Payment Photo" : "Photo"}
+                  max={800}
+                  name={form.watch("title")}
+                  value={field.value}
+                  onChange={field.onChange}
+                />
+              )}
+            />
+            <FormField
               name="title"
               control={form.control}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-bold">Expense Title *</FormLabel>
+                  <FormLabel required className="font-bold">Expense Title *</FormLabel>
                   <FormControl>
                     <Input
                       placeholder="e.g. Monthly Server Cost, John Doe Salary..."
@@ -335,7 +362,7 @@ export function AddExpenseDialog({
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">Amount (₹) *</FormLabel>
+                    <FormLabel required className="font-bold">Amount (₹) *</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
@@ -356,7 +383,7 @@ export function AddExpenseDialog({
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">Date *</FormLabel>
+                    <FormLabel required className="font-bold">Date *</FormLabel>
                     <FormControl>
                       <Input type="date" {...field} />
                     </FormControl>
@@ -373,7 +400,7 @@ export function AddExpenseDialog({
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">Category *</FormLabel>
+                    <FormLabel required className="font-bold">Category *</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
@@ -402,7 +429,7 @@ export function AddExpenseDialog({
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">Status *</FormLabel>
+                    <FormLabel required className="font-bold">Status *</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
@@ -429,7 +456,7 @@ export function AddExpenseDialog({
               control={form.control}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-bold">Payment Method *</FormLabel>
+                  <FormLabel required className="font-bold">Payment Method *</FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>

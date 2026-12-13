@@ -1,3 +1,4 @@
+import { quotationTotal } from "@/lib/quotation-total";
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/require-auth";
 import { logWaSent } from "@/lib/wa-log";
@@ -26,6 +27,7 @@ export async function POST(request: NextRequest) {
         quoteId?: string;
         title?: string;
         services?: Array<{ serviceName: string; price: number; qty: number }>;
+        lineItems?: Array<{ name: string; total: number }>;
         timeline?: Array<{ phase: string; duration: string }>;
         paymentTerms?: string;
         date?: string;
@@ -45,15 +47,12 @@ export async function POST(request: NextRequest) {
         : rawDigits;
 
     // Build grand total
-    const grandTotal = (quotation.services || []).reduce(
-      (sum, s) => sum + s.price * s.qty,
-      0,
-    );
+    const grandTotal = quotationTotal(quotation);
 
     // Build concise services list (max 5)
     const serviceLines = (quotation.services || [])
       .slice(0, 5)
-      .map((s) => `  - ${s.serviceName}: Rs.${(s.price * s.qty).toLocaleString("en-IN")}`)
+      .map((s) => `  - ${s.serviceName}`)
       .join("\n");
 
     // Build timeline summary (max 4 phases)

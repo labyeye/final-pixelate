@@ -313,7 +313,7 @@ function ManageDialog({ id, product, call, onClose, onChanged }: { id: string; p
             <Field label="Custom plan name shown to customer (blank = default)" value={sub.customPlanName} onChange={(v) => setSub({ ...sub, customPlanName: v })} />
             <div className="space-y-1">
               <Label className="font-bold text-xs">Custom features on the customer's billing page (one per line; blank = default list)</Label>
-              <Textarea className="border-2 border-black" rows={5} value={sub.customFeatures ?? ""} onChange={(e) => setSub({ ...sub, customFeatures: e.target.value })} />
+              <Textarea placeholder="Enter custom features on the customer's billing page" className="border-2 border-black" rows={5} value={sub.customFeatures ?? ""} onChange={(e) => setSub({ ...sub, customFeatures: e.target.value })} />
             </div>
             <Button size="sm" disabled={busy} className="border-2 border-black font-bold"
               onClick={() => run("Subscription saved", () => call(`/${id}/subscription`, "PUT", { ...sub, limits: Object.fromEntries(Object.entries(sub.limits ?? {}).map(([k, v]) => [k, Number(v)])) }))}>Save subscription</Button>

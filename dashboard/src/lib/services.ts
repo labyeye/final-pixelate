@@ -19,7 +19,7 @@ export async function getCollection(name: string) {
 
 export async function getClients(projection?: Record<string, 1 | 0>) {
   const col = await getCollection("clients");
-  return col.find({}, { projection }).toArray();
+  return col.find({}, { projection }).collation({ locale: "en", strength: 2 }).sort({ name: 1 }).toArray();
 }
 
 export async function createClient(client: any) {
@@ -30,7 +30,7 @@ export async function createClient(client: any) {
 
 export async function getServices() {
   const col = await getCollection("services");
-  return col.find().toArray();
+  return col.find().collation({ locale: "en", strength: 2 }).sort({ name: 1 }).toArray();
 }
 
 export async function createService(service: any) {
@@ -41,7 +41,7 @@ export async function createService(service: any) {
 
 export async function getInventory() {
   const col = await getCollection("inventory");
-  return col.find().toArray();
+  return col.find().sort({ createdAt: -1, _id: -1 }).toArray();
 }
 
 export async function createInventory(item: any) {
@@ -62,6 +62,9 @@ export async function createInventory(item: any) {
     status: Number(item.quantityAvailable || 0) > 0 ? "Available" : "Booked",
     createdAt: new Date(),
     updatedAt: new Date(),
+    createdBy: item.createdBy || "",
+    createdByName: item.createdByName || "",
+    photo: item.photo || "",
   };
   const res = await col.insertOne(toInsert);
   return { ...toInsert, _id: res.insertedId };
@@ -288,7 +291,7 @@ async function adjustInventoryQuantities(
 
 export async function getTeamMembers() {
   const col = await getCollection("users");
-  return col.find({ jobRole: { $exists: true } }).toArray();
+  return col.find({ jobRole: { $exists: true } }).collation({ locale: "en", strength: 2 }).sort({ name: 1 }).toArray();
 }
 
 export async function createTeamMember(member: any) {
@@ -313,7 +316,7 @@ export async function createTeamMember(member: any) {
 
 export async function getUsers() {
   const col = await getCollection("users");
-  return col.find().toArray();
+  return col.find().collation({ locale: "en", strength: 2 }).sort({ name: 1 }).toArray();
 }
 
 export async function getUserByEmail(email: string) {
@@ -393,7 +396,7 @@ export async function deleteById(collectionName: string, id: string) {
 
 export async function getInvoices() {
   const col = await getCollection("invoices");
-  return col.find().toArray();
+  return col.find().sort({ createdAt: -1, _id: -1 }).toArray();
 }
 
 export async function renumberInvoices(_financialYear?: string) {
@@ -499,7 +502,7 @@ export async function createInvoice(invoice: any) {
 
 export async function getQuotations() {
   const col = await getCollection("quotations");
-  return col.find().toArray();
+  return col.find().sort({ createdAt: -1, _id: -1 }).toArray();
 }
 
 export async function createQuotation(q: any) {

@@ -24,6 +24,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { PhotoField } from "@/components/ui/photo-field";
 import {
   Select,
   SelectContent,
@@ -34,7 +35,6 @@ import {
 import type { TeamMember } from "@/lib/data";
 import { Textarea } from "../ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { compressImage } from "@/lib/compress-image";
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name is required." }),
@@ -101,7 +101,6 @@ export function AddMemberDialog({
 }: AddMemberDialogProps) {
   const { toast } = useToast();
   const [avatar, setAvatar] = React.useState((initialValues as any)?.avatar ?? "");
-  const [uploading, setUploading] = React.useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -116,32 +115,6 @@ export function AddMemberDialog({
     },
   });
 
-  async function handleAvatarUpload(file: File) {
-    setUploading(true);
-    try {
-      const compressed = await compressImage(file);
-      const formData = new FormData();
-      formData.append("file", compressed);
-      const res = await apiFetch("/api/upload/avatar", {
-        method: "POST",
-        body: formData,
-      });
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error || "Upload failed");
-      }
-      const { url } = await res.json();
-      setAvatar(url);
-      toast({ title: "Photo Uploaded", description: "Photo will be saved with this member." });
-    } catch (e: any) {
-      toast({
-        title: "Upload Failed",
-        description: e.message || "Something went wrong",
-        variant: "destructive",
-      });
-    }
-    setUploading(false);
-  }
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     console.debug("AddMemberDialog onSubmit values:", values);
@@ -298,50 +271,16 @@ export function AddMemberDialog({
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-            <div className="space-y-2">
-              <FormLabel>Photo</FormLabel>
-              <div className="flex items-center gap-4">
-                {avatar ? (
-                  <img
-                    src={avatar}
-                    alt="avatar"
-                    className="h-16 w-16 rounded-full object-cover border-2 border-black"
-                  />
-                ) : (
-                  <div className="h-16 w-16 rounded-full bg-gray-200 border-2 border-black" />
-                )}
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={uploading}
-                  onClick={() =>
-                    document.getElementById("add-member-avatar-upload")?.click()
-                  }
-                >
-                  {uploading ? "Uploading..." : "Upload Photo"}
-                </Button>
-                <input
-                  id="add-member-avatar-upload"
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) handleAvatarUpload(file);
-                    e.target.value = "";
-                  }}
-                />
-              </div>
-            </div>
+            <PhotoField value={avatar} onChange={setAvatar} name={form.watch("name")} />
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <FormField
                 control={form.control}
                 name="name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel required>Full Name</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input placeholder="Enter full name" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -352,9 +291,9 @@ export function AddMemberDialog({
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Primary Email</FormLabel>
+                    <FormLabel required>Primary Email</FormLabel>
                     <FormControl>
-                      <Input type="email" {...field} />
+                      <Input placeholder="name@company.com" type="email" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -407,9 +346,9 @@ export function AddMemberDialog({
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Primary Phone</FormLabel>
+                    <FormLabel required>Primary Phone</FormLabel>
                     <FormControl>
-                      <Input type="tel" {...field} />
+                      <Input placeholder="10-digit mobile number" type="tel" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -420,7 +359,7 @@ export function AddMemberDialog({
                 name="role"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Role</FormLabel>
+                    <FormLabel required>Role</FormLabel>
                     <Select
                       value={field.value ?? "Web Developer"}
                       onValueChange={field.onChange}
@@ -455,9 +394,9 @@ export function AddMemberDialog({
                 name="address"
                 render={({ field }) => (
                   <FormItem className="md:col-span-2">
-                    <FormLabel>Address</FormLabel>
+                    <FormLabel required>Address</FormLabel>
                     <FormControl>
-                      <Textarea {...field} />
+                      <Textarea placeholder="Enter address" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -513,7 +452,7 @@ export function AddMemberDialog({
                   <FormItem>
                     <FormLabel>Secondary Email (Optional)</FormLabel>
                     <FormControl>
-                      <Input type="email" {...field} />
+                      <Input placeholder="name@company.com" type="email" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -526,7 +465,7 @@ export function AddMemberDialog({
                   <FormItem>
                     <FormLabel>Secondary Phone (Optional)</FormLabel>
                     <FormControl>
-                      <Input type="tel" {...field} />
+                      <Input placeholder="10-digit mobile number" type="tel" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -593,7 +532,7 @@ export function AddMemberDialog({
                         <FormItem className="md:col-span-1">
                           <FormLabel>Account Holder Name</FormLabel>
                           <FormControl>
-                            <Input {...field} />
+                            <Input placeholder="Enter account holder name" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>

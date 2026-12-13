@@ -1,5 +1,6 @@
 "use client";
 
+import { Combobox } from "@/components/ui/combobox";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import {
@@ -637,25 +638,13 @@ export default function BookingsPage() {
             <section className="grid gap-4 rounded-lg border border-black/10 bg-muted/20 p-4 md:grid-cols-2">
               <label className="space-y-1.5 text-sm font-semibold">
                 Client
-                <select
-                  required
+                <Combobox
+                  options={options.clients.map((c: any) => ({ value: String(c.id), label: c.name, image: c.logo || "" }))}
                   value={form.clientId}
-                  onChange={(event) =>
-                    setForm((current) => ({
-                      ...current,
-                      clientId: event.target.value,
-                      projectId: "",
-                    }))
-                  }
-                  className={fieldClass}
-                >
-                  <option value="">Select a client</option>
-                  {options.clients.map((client) => (
-                    <option key={client.id} value={client.id}>
-                      {client.name}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(clientId) => setForm((current) => ({ ...current, clientId, projectId: "" }))}
+                  placeholder="Select a client"
+                  searchPlaceholder="Search clients..."
+                />
               </label>
               <label className="space-y-1.5 text-sm font-semibold">
                 Link project (optional)

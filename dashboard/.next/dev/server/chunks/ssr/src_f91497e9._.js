@@ -387,10 +387,10 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$
 ;
 ;
 const Table = /*#__PURE__*/ __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["forwardRef"](({ className, ...props }, ref)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "relative w-full overflow-auto",
+        className: "app-table-wrap relative w-full overflow-auto",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("table", {
             ref: ref,
-            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("w-full caption-bottom text-xs", className),
+            className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("app-table w-full caption-bottom text-sm", className),
             ...props
         }, void 0, false, {
             fileName: "[project]/src/components/ui/table.tsx",
@@ -560,7 +560,7 @@ const SelectGroup = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules
 const SelectValue = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$select$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Value"];
 const SelectTrigger = /*#__PURE__*/ __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["forwardRef"](({ className, children, ...props }, ref)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$select$2f$dist$2f$index$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Trigger"], {
         ref: ref,
-        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("flex h-10 w-full items-center justify-between rounded-lg border-2 border-foreground bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1", className),
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("flex h-10 w-full items-center justify-between rounded-none border-2 border-black bg-white px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1", className),
         ...props,
         children: [
             children,
@@ -764,8 +764,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$s
 ;
 ;
 ;
-if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
-;
 function WhatsAppLogo({ size = 16 }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
         width: size,
@@ -781,7 +779,7 @@ function WhatsAppLogo({ size = 16 }) {
                 fill: "#25D366"
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 46,
+                lineNumber: 43,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -789,13 +787,13 @@ function WhatsAppLogo({ size = 16 }) {
                 fill: "white"
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 47,
+                lineNumber: 44,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-        lineNumber: 45,
+        lineNumber: 42,
         columnNumber: 5
     }, this);
 }
@@ -811,7 +809,7 @@ function GmailLogo({ size = 16 }) {
                 fill: "#4285F4"
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 55,
+                lineNumber: 52,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -819,7 +817,7 @@ function GmailLogo({ size = 16 }) {
                 fill: "#34A853"
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 56,
+                lineNumber: 53,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -827,7 +825,7 @@ function GmailLogo({ size = 16 }) {
                 fill: "#FBBC05"
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 57,
+                lineNumber: 54,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -835,7 +833,7 @@ function GmailLogo({ size = 16 }) {
                 fill: "#EA4335"
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 58,
+                lineNumber: 55,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -843,13 +841,13 @@ function GmailLogo({ size = 16 }) {
                 fill: "#C5221F"
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 59,
+                lineNumber: 56,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-        lineNumber: 54,
+        lineNumber: 51,
         columnNumber: 5
     }, this);
 }
@@ -896,6 +894,18 @@ function QuotationsPage() {
         isClient,
         myClientId
     ]);
+    const sendLogin = async (quote)=>{
+        const id = quote.id || quote._id;
+        if (!window.confirm("Email the client their portal login? This resets their portal password.")) return;
+        const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["apiFetch"])(`/api/quotations/${id}/welcome`, {
+            method: "POST"
+        });
+        const j = await res.json().catch(()=>({}));
+        toast({
+            title: res.ok ? "Login mail sent" : "Not sent",
+            description: j.result || j.error
+        });
+    };
     const persistStatus = async (quote, newStatus)=>{
         const token = localStorage.getItem("auth_token") || "";
         try {
@@ -919,7 +929,7 @@ function QuotationsPage() {
             setQuotations((prev)=>prev.map((q)=>q.id && updated.id && q.id === updated.id || q._id && updated._id && String(q._id) === String(updated._id) ? updated : q));
             toast({
                 title: "Updated",
-                description: "Quotation status saved."
+                description: updated.welcome ? `Quotation approved. ${updated.conversion || ""}. Welcome mail: ${updated.welcome}` : "Quotation status saved."
             });
         } catch (err) {
             console.error("Failed to persist status", err);
@@ -961,19 +971,19 @@ function QuotationsPage() {
             });
         }
     };
-    const createProjectFromQuote = (quote)=>{
-        const servicesList = quote.services ?? [];
-        const newProject = {
-            id: new Date().getTime(),
-            title: `New Project for ${quote.clientName}`,
-            client: quote.clientName,
-            progress: 0,
-            description: `Project created from quotation ${quote.id}. Services: ${servicesList.map((s)=>s.name).join(", ")}`
-        };
-        window.__projectsStore.push(newProject);
-        toast({
-            title: "Project Created!",
-            description: `A new project has been created for ${quote.clientName}.`
+    const createProjectFromQuote = async (quote)=>{
+        const id = String(quote._id || quote.id);
+        const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["apiFetch"])(`/api/quotations/${id}/convert`, {
+            method: "POST"
+        });
+        const data = await res.json().catch(()=>({}));
+        toast(res.ok ? {
+            title: "Create Project",
+            description: data.result
+        } : {
+            title: "Could not create project",
+            description: data.error,
+            variant: "destructive"
         });
     };
     const generatePdf = (quote)=>{
@@ -1025,6 +1035,7 @@ function QuotationsPage() {
             });
             return;
         }
+        let activeStep = "generating";
         setWaModal({
             open: true,
             step: "generating"
@@ -1032,9 +1043,10 @@ function QuotationsPage() {
         try {
             const clientName = client?.businessName || client?.name || quote.clientName || "Client";
             const grandTotal = (quote.services || []).reduce((s, sv)=>s + Number(sv.price || 0) * Number(sv.qty || 1), 0);
-            // Step 1 — generate PDF (native jsPDF, no canvas, tiny file)
+            // Step 1 — generate PDF on server via pdf-lib
             const { blob, filename } = await generateQuotationPdf(quote, client);
             // Step 2 — upload to WhatsApp media
+            activeStep = "uploading";
             setWaModal({
                 open: true,
                 step: "uploading"
@@ -1056,6 +1068,7 @@ function QuotationsPage() {
             const { mediaId } = await uploadRes.json();
             if (!mediaId) throw new Error("No media_id returned from upload");
             // Step 3 — send via template
+            activeStep = "sending";
             setWaModal({
                 open: true,
                 step: "sending"
@@ -1070,6 +1083,7 @@ function QuotationsPage() {
                 body: JSON.stringify({
                     phone: normalizedPhone,
                     clientName,
+                    quotationId: String(quote._id || quote.id),
                     invNo: quote.quoteId || quote.id || "QUOTE",
                     amount: `Rs.${grandTotal.toLocaleString("en-IN")}`,
                     filename,
@@ -1091,10 +1105,12 @@ function QuotationsPage() {
                 step: "done"
             });
         } catch (e) {
+            const msg = e?.message === "Failed to fetch" ? "Could not reach the server (network error or timeout). Please try again." : e?.message || "Could not send WhatsApp message.";
             setWaModal({
                 open: true,
                 step: "error",
-                error: e.message || "Could not send WhatsApp message."
+                failedStep: activeStep,
+                error: msg
             });
         }
     };
@@ -1176,7 +1192,8 @@ function QuotationsPage() {
             label: "Sent successfully!"
         }
     ];
-    const waStepIndex = WA_STEPS.findIndex((s)=>s.key === waModal.step);
+    const activeKey = waModal.step === "error" ? waModal.failedStep ?? "generating" : waModal.step;
+    const waStepIndex = WA_STEPS.findIndex((s)=>s.key === activeKey);
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
         className: "space-y-8 font-headline",
         children: [
@@ -1204,7 +1221,7 @@ function QuotationsPage() {
                                                     fill: "#25D366"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 362,
+                                                    lineNumber: 364,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
@@ -1212,13 +1229,13 @@ function QuotationsPage() {
                                                     fill: "white"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 363,
+                                                    lineNumber: 365,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 361,
+                                            lineNumber: 363,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1226,13 +1243,13 @@ function QuotationsPage() {
                                             children: "Sending via WhatsApp"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 365,
+                                            lineNumber: 367,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 360,
+                                    lineNumber: 362,
                                     columnNumber: 15
                                 }, this),
                                 (waModal.step === "done" || waModal.step === "error") && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1245,26 +1262,26 @@ function QuotationsPage() {
                                         size: 18
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                        lineNumber: 369,
+                                        lineNumber: 371,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 368,
+                                    lineNumber: 370,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                            lineNumber: 359,
+                            lineNumber: 361,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "space-y-3",
                             children: WA_STEPS.slice(0, 3).map((s, i)=>{
-                                const isDone = waModal.step === "error" ? false : waStepIndex > i || waModal.step === "done";
-                                const isActive = waModal.step === s.key;
+                                const isDone = waStepIndex > i || waModal.step === "done";
                                 const isError = waModal.step === "error" && waStepIndex === i;
+                                const isActive = waModal.step === s.key;
                                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "flex items-center gap-3",
                                     children: [
@@ -1277,7 +1294,7 @@ function QuotationsPage() {
                                                     strokeWidth: 3
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 386,
+                                                    lineNumber: 388,
                                                     columnNumber: 34
                                                 }, this),
                                                 isError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
@@ -1286,7 +1303,7 @@ function QuotationsPage() {
                                                     strokeWidth: 3
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 387,
+                                                    lineNumber: 389,
                                                     columnNumber: 35
                                                 }, this),
                                                 isActive && !isError && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__["Loader2"], {
@@ -1294,13 +1311,13 @@ function QuotationsPage() {
                                                     className: "text-black animate-spin"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 388,
+                                                    lineNumber: 390,
                                                     columnNumber: 48
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 381,
+                                            lineNumber: 383,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1308,19 +1325,19 @@ function QuotationsPage() {
                                             children: s.label
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 390,
+                                            lineNumber: 392,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, s.key, true, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 380,
+                                    lineNumber: 382,
                                     columnNumber: 19
                                 }, this);
                             })
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                            lineNumber: 374,
+                            lineNumber: 376,
                             columnNumber: 13
                         }, this),
                         waModal.step === "done" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1334,12 +1351,12 @@ function QuotationsPage() {
                                         strokeWidth: 3
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                        lineNumber: 403,
+                                        lineNumber: 405,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 402,
+                                    lineNumber: 404,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1347,13 +1364,13 @@ function QuotationsPage() {
                                     children: "Sent successfully!"
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 405,
+                                    lineNumber: 407,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                            lineNumber: 401,
+                            lineNumber: 403,
                             columnNumber: 15
                         }, this),
                         waModal.step === "error" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1364,7 +1381,7 @@ function QuotationsPage() {
                                     children: "Error"
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 411,
+                                    lineNumber: 413,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1372,13 +1389,13 @@ function QuotationsPage() {
                                     children: waModal.error
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 412,
+                                    lineNumber: 414,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                            lineNumber: 410,
+                            lineNumber: 412,
                             columnNumber: 15
                         }, this),
                         (waModal.step === "done" || waModal.step === "error") && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1390,18 +1407,18 @@ function QuotationsPage() {
                             children: "Close"
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                            lineNumber: 417,
+                            lineNumber: 419,
                             columnNumber: 15
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                    lineNumber: 358,
+                    lineNumber: 360,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 357,
+                lineNumber: 359,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
@@ -1414,7 +1431,7 @@ function QuotationsPage() {
                                 children: "Quotations"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                lineNumber: 430,
+                                lineNumber: 432,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1422,13 +1439,13 @@ function QuotationsPage() {
                                 children: isClient ? "View your quotations from us." : "Create, send, and track client quotations."
                             }, void 0, false, {
                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                lineNumber: 431,
+                                lineNumber: 433,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                        lineNumber: 429,
+                        lineNumber: 431,
                         columnNumber: 9
                     }, this),
                     !isClient && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1440,18 +1457,18 @@ function QuotationsPage() {
                             children: "New Professional Quotation"
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                            lineNumber: 439,
+                            lineNumber: 441,
                             columnNumber: 13
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                        lineNumber: 438,
+                        lineNumber: 440,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 428,
+                lineNumber: 430,
                 columnNumber: 7
             }, this),
             !isClient && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1466,13 +1483,13 @@ function QuotationsPage() {
                     {
                         icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__["CheckCircle2"],
                         label: "Accepted",
-                        value: quotations.filter((q)=>q.status === "accepted").length,
+                        value: quotations.filter((q)=>q.status === "APPROVED").length,
                         sub: "approved"
                     },
                     {
                         icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clock$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Clock$3e$__["Clock"],
                         label: "Pending",
-                        value: quotations.filter((q)=>!q.status || q.status === "pending" || q.status === "sent").length,
+                        value: quotations.filter((q)=>!q.status || q.status === "PENDING").length,
                         sub: "awaiting response"
                     },
                     {
@@ -1489,12 +1506,12 @@ function QuotationsPage() {
                         iconVariant: i % 2 === 0 ? "primary" : "secondary"
                     }, label, false, {
                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                        lineNumber: 458,
+                        lineNumber: 460,
                         columnNumber: 13
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 451,
+                lineNumber: 453,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1512,7 +1529,7 @@ function QuotationsPage() {
                                             children: "Quote ID / Title"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 468,
+                                            lineNumber: 470,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -1520,7 +1537,7 @@ function QuotationsPage() {
                                             children: "Client"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 471,
+                                            lineNumber: 473,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -1528,7 +1545,7 @@ function QuotationsPage() {
                                             children: "Date"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 474,
+                                            lineNumber: 476,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -1536,7 +1553,7 @@ function QuotationsPage() {
                                             children: "Services"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 477,
+                                            lineNumber: 479,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -1544,7 +1561,7 @@ function QuotationsPage() {
                                             children: "Modules"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 480,
+                                            lineNumber: 482,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -1552,7 +1569,7 @@ function QuotationsPage() {
                                             children: "Total Amount"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 483,
+                                            lineNumber: 485,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -1560,7 +1577,7 @@ function QuotationsPage() {
                                             children: "Status"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 486,
+                                            lineNumber: 488,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableHead"], {
@@ -1568,18 +1585,18 @@ function QuotationsPage() {
                                             children: "Actions"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 489,
+                                            lineNumber: 491,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 467,
+                                    lineNumber: 469,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                lineNumber: 466,
+                                lineNumber: 468,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableBody"], {
@@ -1590,12 +1607,12 @@ function QuotationsPage() {
                                         children: "No quotations found. Create your first quotation to get started."
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                        lineNumber: 497,
+                                        lineNumber: 499,
                                         columnNumber: 19
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 496,
+                                    lineNumber: 498,
                                     columnNumber: 17
                                 }, this) : quotations.map((quote, idx)=>{
                                     const servicesTotal = (quote.services || []).reduce((sum, item)=>{
@@ -1618,7 +1635,7 @@ function QuotationsPage() {
                                                         children: quote.quoteId || quote.id || `PN-${String(idx + 1).padStart(5, "0")}`
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                        lineNumber: 544,
+                                                        lineNumber: 546,
                                                         columnNumber: 25
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1626,7 +1643,7 @@ function QuotationsPage() {
                                                         children: quote.title || "Untitled Project"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                        lineNumber: 549,
+                                                        lineNumber: 551,
                                                         columnNumber: 25
                                                     }, this),
                                                     quote.subtitle && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1634,13 +1651,13 @@ function QuotationsPage() {
                                                         children: quote.subtitle
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                        lineNumber: 553,
+                                                        lineNumber: 555,
                                                         columnNumber: 27
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                lineNumber: 543,
+                                                lineNumber: 545,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -1651,7 +1668,7 @@ function QuotationsPage() {
                                                         children: quote.clientId && clientsMap[String(quote.clientId)]?.businessName || quote.clientId && clientsMap[String(quote.clientId)]?.name || quote.clientName || "Client"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                        lineNumber: 560,
+                                                        lineNumber: 562,
                                                         columnNumber: 25
                                                     }, this),
                                                     quote.clientId && clientsMap[String(quote.clientId)]?.email && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1659,13 +1676,13 @@ function QuotationsPage() {
                                                         children: clientsMap[String(quote.clientId)].email
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                        lineNumber: 570,
+                                                        lineNumber: 572,
                                                         columnNumber: 29
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                lineNumber: 559,
+                                                lineNumber: 561,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -1679,12 +1696,12 @@ function QuotationsPage() {
                                                     }) : "N/A"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 577,
+                                                    lineNumber: 579,
                                                     columnNumber: 25
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                lineNumber: 576,
+                                                lineNumber: 578,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -1698,14 +1715,14 @@ function QuotationsPage() {
                                                                 children: s.serviceName || s.name || "Service"
                                                             }, `${String(s._id ?? s.id ?? s.serviceName ?? "service")}-${sidx}`, false, {
                                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                lineNumber: 597,
+                                                                lineNumber: 599,
                                                                 columnNumber: 33
                                                             }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             className: "text-xs text-gray-500",
                                                             children: "No services"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 608,
+                                                            lineNumber: 610,
                                                             columnNumber: 29
                                                         }, this),
                                                         quote.services && quote.services.length > 3 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -1718,18 +1735,18 @@ function QuotationsPage() {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 613,
+                                                            lineNumber: 615,
                                                             columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 592,
+                                                    lineNumber: 594,
                                                     columnNumber: 25
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                lineNumber: 591,
+                                                lineNumber: 593,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -1743,14 +1760,14 @@ function QuotationsPage() {
                                                                 children: m.moduleName || "Module"
                                                             }, `${String(m._id ?? m.id ?? m.moduleName ?? "module")}-${midx}`, false, {
                                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                lineNumber: 627,
+                                                                lineNumber: 629,
                                                                 columnNumber: 33
                                                             }, this)) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                             className: "text-xs text-gray-500",
                                                             children: "No modules"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 638,
+                                                            lineNumber: 640,
                                                             columnNumber: 29
                                                         }, this),
                                                         quote.modules && quote.modules.length > 2 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -1762,18 +1779,18 @@ function QuotationsPage() {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 644,
+                                                            lineNumber: 646,
                                                             columnNumber: 31
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 621,
+                                                    lineNumber: 623,
                                                     columnNumber: 25
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                lineNumber: 620,
+                                                lineNumber: 622,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -1781,7 +1798,7 @@ function QuotationsPage() {
                                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$currency$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatCurrency"])(totalAmount)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                lineNumber: 651,
+                                                lineNumber: 653,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -1791,7 +1808,7 @@ function QuotationsPage() {
                                                     children: quote.status || "PENDING"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 657,
+                                                    lineNumber: 659,
                                                     columnNumber: 27
                                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
                                                     value: quote.status || "PENDING",
@@ -1810,12 +1827,12 @@ function QuotationsPage() {
                                                             className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("h-9 px-3 font-semibold text-xs w-[110px]", quote.status === "APPROVED" && "bg-green-100 text-green-800 border-green-300", quote.status === "REJECTED" && "bg-red-100 text-red-800 border-red-300", (!quote.status || quote.status === "PENDING") && "bg-yellow-100 text-yellow-800 border-yellow-300"),
                                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                lineNumber: 700,
+                                                                lineNumber: 702,
                                                                 columnNumber: 31
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 689,
+                                                            lineNumber: 691,
                                                             columnNumber: 29
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -1825,7 +1842,7 @@ function QuotationsPage() {
                                                                     children: "Pending"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                    lineNumber: 703,
+                                                                    lineNumber: 705,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -1833,7 +1850,7 @@ function QuotationsPage() {
                                                                     children: "Approved"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                    lineNumber: 704,
+                                                                    lineNumber: 706,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -1841,24 +1858,24 @@ function QuotationsPage() {
                                                                     children: "Rejected"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                    lineNumber: 705,
+                                                                    lineNumber: 707,
                                                                     columnNumber: 31
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 702,
+                                                            lineNumber: 704,
                                                             columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 671,
+                                                    lineNumber: 673,
                                                     columnNumber: 27
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                lineNumber: 655,
+                                                lineNumber: 657,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$table$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["TableCell"], {
@@ -1874,7 +1891,7 @@ function QuotationsPage() {
                                                             children: "View"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 713,
+                                                            lineNumber: 715,
                                                             columnNumber: 27
                                                         }, this),
                                                         !isClient && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1888,12 +1905,12 @@ function QuotationsPage() {
                                                                 size: 16
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                lineNumber: 737,
+                                                                lineNumber: 739,
                                                                 columnNumber: 31
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 729,
+                                                            lineNumber: 731,
                                                             columnNumber: 29
                                                         }, this),
                                                         !isClient && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1907,18 +1924,18 @@ function QuotationsPage() {
                                                                 className: "w-3 h-3 border-2 border-blue-500 border-t-transparent rounded-full animate-spin"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                lineNumber: 751,
+                                                                lineNumber: 753,
                                                                 columnNumber: 33
                                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(GmailLogo, {
                                                                 size: 16
                                                             }, void 0, false, {
                                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                lineNumber: 753,
+                                                                lineNumber: 755,
                                                                 columnNumber: 33
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 742,
+                                                            lineNumber: 744,
                                                             columnNumber: 29
                                                         }, this),
                                                         !isClient && quote.status === "APPROVED" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -1928,7 +1945,7 @@ function QuotationsPage() {
                                                             children: "Create Project"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 759,
+                                                            lineNumber: 761,
                                                             columnNumber: 29
                                                         }, this),
                                                         !isClient && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DropdownMenu"], {
@@ -1943,17 +1960,17 @@ function QuotationsPage() {
                                                                             className: "h-4 w-4"
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                            lineNumber: 776,
+                                                                            lineNumber: 778,
                                                                             columnNumber: 35
                                                                         }, this)
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                        lineNumber: 771,
+                                                                        lineNumber: 773,
                                                                         columnNumber: 33
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                    lineNumber: 770,
+                                                                    lineNumber: 772,
                                                                     columnNumber: 31
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dropdown$2d$menu$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["DropdownMenuContent"], {
@@ -1969,57 +1986,57 @@ function QuotationsPage() {
                                                                         children: "Delete"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                        lineNumber: 780,
+                                                                        lineNumber: 782,
                                                                         columnNumber: 33
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                    lineNumber: 779,
+                                                                    lineNumber: 781,
                                                                     columnNumber: 31
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 769,
+                                                            lineNumber: 771,
                                                             columnNumber: 29
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 712,
+                                                    lineNumber: 714,
                                                     columnNumber: 25
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                lineNumber: 711,
+                                                lineNumber: 713,
                                                 columnNumber: 23
                                             }, this)
                                         ]
                                     }, quote._id ?? quote.id ?? idx, true, {
                                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                        lineNumber: 539,
+                                        lineNumber: 541,
                                         columnNumber: 21
                                     }, this);
                                 })
                             }, void 0, false, {
                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                lineNumber: 494,
+                                lineNumber: 496,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                        lineNumber: 465,
+                        lineNumber: 467,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                    lineNumber: 464,
+                    lineNumber: 466,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 463,
+                lineNumber: 465,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2030,7 +2047,7 @@ function QuotationsPage() {
                         children: "No quotations found."
                     }, void 0, false, {
                         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                        lineNumber: 813,
+                        lineNumber: 815,
                         columnNumber: 37
                     }, this),
                     quotations.map((quote, idx)=>{
@@ -2055,7 +2072,7 @@ function QuotationsPage() {
                                                     children: quote.quoteId || quote.id || `PN-${String(idx + 1).padStart(5, "0")}`
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 826,
+                                                    lineNumber: 828,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2063,13 +2080,13 @@ function QuotationsPage() {
                                                     children: quote.title || "Untitled Project"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 827,
+                                                    lineNumber: 829,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 825,
+                                            lineNumber: 827,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2080,7 +2097,7 @@ function QuotationsPage() {
                                                     children: "Client"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 830,
+                                                    lineNumber: 832,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2088,13 +2105,13 @@ function QuotationsPage() {
                                                     children: clientName
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 831,
+                                                    lineNumber: 833,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 829,
+                                            lineNumber: 831,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2105,7 +2122,7 @@ function QuotationsPage() {
                                                     children: "Amount"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 834,
+                                                    lineNumber: 836,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2113,13 +2130,13 @@ function QuotationsPage() {
                                                     children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$currency$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatCurrency"])(totalAmount)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 835,
+                                                    lineNumber: 837,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 833,
+                                            lineNumber: 835,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2130,7 +2147,7 @@ function QuotationsPage() {
                                                     children: "Date"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 838,
+                                                    lineNumber: 840,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2142,13 +2159,13 @@ function QuotationsPage() {
                                                     }) : "N/A"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 839,
+                                                    lineNumber: 841,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 837,
+                                            lineNumber: 839,
                                             columnNumber: 17
                                         }, this),
                                         quote.services && quote.services.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2159,7 +2176,7 @@ function QuotationsPage() {
                                                     children: "Services"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 843,
+                                                    lineNumber: 845,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2171,7 +2188,7 @@ function QuotationsPage() {
                                                                 children: s.serviceName || s.name || "Service"
                                                             }, si, false, {
                                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                lineNumber: 845,
+                                                                lineNumber: 847,
                                                                 columnNumber: 79
                                                             }, this)),
                                                         quote.services.length > 3 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Badge"], {
@@ -2184,19 +2201,19 @@ function QuotationsPage() {
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 846,
+                                                            lineNumber: 848,
                                                             columnNumber: 53
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 844,
+                                                    lineNumber: 846,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 842,
+                                            lineNumber: 844,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2207,7 +2224,7 @@ function QuotationsPage() {
                                                     children: "Status"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 851,
+                                                    lineNumber: 853,
                                                     columnNumber: 19
                                                 }, this),
                                                 isClient ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2215,7 +2232,7 @@ function QuotationsPage() {
                                                     children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$status$2d$presentation$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["getStatusPresentation"])(quote.status || "Pending").label
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 853,
+                                                    lineNumber: 855,
                                                     columnNumber: 21
                                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Select"], {
                                                     value: quote.status || "PENDING",
@@ -2234,12 +2251,12 @@ function QuotationsPage() {
                                                             className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["cn"])("h-8 px-2 font-semibold text-xs w-[110px]", quote.status === "APPROVED" && "bg-green-100 text-green-800 border-green-300", quote.status === "REJECTED" && "bg-red-100 text-red-800 border-red-300", (!quote.status || quote.status === "PENDING") && "bg-yellow-100 text-yellow-800 border-yellow-300"),
                                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectValue"], {}, void 0, false, {
                                                                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                lineNumber: 856,
+                                                                lineNumber: 858,
                                                                 columnNumber: 349
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 856,
+                                                            lineNumber: 858,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -2249,7 +2266,7 @@ function QuotationsPage() {
                                                                     children: "Pending"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                    lineNumber: 858,
+                                                                    lineNumber: 860,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2257,7 +2274,7 @@ function QuotationsPage() {
                                                                     children: "Approved"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                    lineNumber: 859,
+                                                                    lineNumber: 861,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -2265,31 +2282,31 @@ function QuotationsPage() {
                                                                     children: "Rejected"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                                    lineNumber: 860,
+                                                                    lineNumber: 862,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                            lineNumber: 857,
+                                                            lineNumber: 859,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                                    lineNumber: 855,
+                                                    lineNumber: 857,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 850,
+                                            lineNumber: 852,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 824,
+                                    lineNumber: 826,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2303,7 +2320,7 @@ function QuotationsPage() {
                                             children: "View"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 867,
+                                            lineNumber: 869,
                                             columnNumber: 17
                                         }, this),
                                         !isClient && quote.status === "APPROVED" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2313,7 +2330,18 @@ function QuotationsPage() {
                                             children: "Create Project"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 868,
+                                            lineNumber: 870,
+                                            columnNumber: 62
+                                        }, this),
+                                        !isClient && quote.status === "APPROVED" && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
+                                            size: "sm",
+                                            variant: "outline",
+                                            className: "h-8 text-xs border-2 border-black font-bold",
+                                            onClick: ()=>sendLogin(quote),
+                                            children: "Send Login"
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/app/(crm)/quotations/page.tsx",
+                                            lineNumber: 871,
                                             columnNumber: 62
                                         }, this),
                                         !isClient && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["Button"], {
@@ -2326,32 +2354,32 @@ function QuotationsPage() {
                                             children: "Delete"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                            lineNumber: 869,
+                                            lineNumber: 872,
                                             columnNumber: 31
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                                    lineNumber: 866,
+                                    lineNumber: 868,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, qid ?? idx, true, {
                             fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                            lineNumber: 823,
+                            lineNumber: 825,
                             columnNumber: 13
                         }, this);
                     })
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-                lineNumber: 812,
+                lineNumber: 814,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/(crm)/quotations/page.tsx",
-        lineNumber: 353,
+        lineNumber: 355,
         columnNumber: 5
     }, this);
 }

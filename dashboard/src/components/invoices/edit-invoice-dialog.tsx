@@ -1,5 +1,6 @@
 "use client";
 
+import { Combobox } from "@/components/ui/combobox";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useState } from "react";
 import {
@@ -260,17 +261,7 @@ export function EditInvoiceDialog({
                   <FormItem>
                     <FormLabel>Client</FormLabel>
                     <FormControl>
-                      <select {...field} className="w-full border rounded p-2">
-                        <option value="">Select client</option>
-                        {clients.map((c) => (
-                          <option
-                            key={String(c.id ?? c._id)}
-                            value={String(c.id ?? c._id)}
-                          >
-                            {c.name}
-                          </option>
-                        ))}
-                      </select>
+                      <Combobox options={clients.map((c: any) => ({ value: String(c.id ?? c._id), label: c.name, image: c.logo || "" }))} value={field.value} onChange={field.onChange} placeholder="Select client" searchPlaceholder="Search clients..." />
                     </FormControl>
                   </FormItem>
                 )}
@@ -283,7 +274,7 @@ export function EditInvoiceDialog({
                   <FormItem>
                     <FormLabel>Project Title</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input placeholder="Enter project title" {...field} />
                     </FormControl>
                   </FormItem>
                 )}
@@ -296,7 +287,7 @@ export function EditInvoiceDialog({
                   <FormItem>
                     <FormLabel>Invoice Title</FormLabel>
                     <FormControl>
-                      <Input {...field} />
+                      <Input placeholder="Enter invoice title" {...field} />
                     </FormControl>
                   </FormItem>
                 )}

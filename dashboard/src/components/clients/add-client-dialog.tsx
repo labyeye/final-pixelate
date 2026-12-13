@@ -37,6 +37,7 @@ import React from "react";
 import { useEffect, useState } from "react";
 import { Separator } from "../ui/separator";
 import { apiFetch } from "@/lib/api-fetch";
+import { PhotoField } from "@/components/ui/photo-field";
 import { Loader2 } from "lucide-react";
 
 const formSchema = z
@@ -48,6 +49,17 @@ const formSchema = z
     city: z.string().min(2, "City is required."),
     state: z.string().min(2, "State is required."),
     pin: z.string().min(6, "PIN must be at least 6 digits."),
+    contactPerson: z.string().optional(),
+    designation: z.string().optional(),
+    whatsapp: z.string().optional(),
+    website: z.string().optional(),
+    industry: z.string().optional(),
+    pan: z.string().optional(),
+    source: z.string().optional(),
+    notes: z.string().optional(),
+    logo: z.string().optional(),
+    status: z.enum(["active", "inactive", "prospect", "churned"]).default("active"),
+    tags: z.string().optional(),
     hasGst: z.boolean().default(false),
     gstCompanyName: z.string().optional(),
     gstNumber: z.string().optional(),
@@ -66,19 +78,7 @@ const formSchema = z
 
     product: z.enum(["none", "nesthr", "nestleads", "nestplay"]).default("none"),
     externalTenantId: z.string().optional().or(z.literal("")),
-  })
-  .refine(
-    (data) => {
-      if (data.hasGst) {
-        return !!data.gstCompanyName && !!data.gstNumber && !!data.gstAddress;
-      }
-      return true;
-    },
-    {
-      message: "GST details are required when toggled on.",
-      path: ["gstCompanyName"],
-    },
-  );
+  });
 
 type AddClientDialogProps = {
   isOpen: boolean;
@@ -114,6 +114,17 @@ export function AddClientDialog({
       city: (initialValues as any)?.city ?? "",
       state: (initialValues as any)?.state ?? "",
       pin: (initialValues as any)?.pin ?? "",
+      contactPerson: (initialValues as any)?.contactPerson ?? "",
+      designation: (initialValues as any)?.designation ?? "",
+      whatsapp: (initialValues as any)?.whatsapp ?? "",
+      website: (initialValues as any)?.website ?? "",
+      industry: (initialValues as any)?.industry ?? "",
+      pan: (initialValues as any)?.pan ?? "",
+      source: (initialValues as any)?.source ?? "",
+      notes: (initialValues as any)?.notes ?? "",
+      logo: (initialValues as any)?.logo ?? "",
+      status: (initialValues as any)?.status ?? "active",
+      tags: ((initialValues as any)?.tags || []).join(", "),
       hasGst: initialValues?.hasGst ?? false,
       loginEmail: initialValues?.loginEmail ?? "",
       loginPassword: "",
@@ -124,7 +135,6 @@ export function AddClientDialog({
 
   const product = form.watch("product");
 
-  const hasGst = form.watch("hasGst");
 
   const [showNestAcademyCreate, setShowNestAcademyCreate] = useState(false);
   const [nsOwnerName, setNsOwnerName] = useState("");
@@ -204,10 +214,21 @@ export function AddClientDialog({
         city: (initialValues as any).city ?? "",
         state: (initialValues as any).state ?? "",
         pin: (initialValues as any).pin ?? "",
+        contactPerson: (initialValues as any)?.contactPerson ?? "",
+        designation: (initialValues as any)?.designation ?? "",
+        whatsapp: (initialValues as any)?.whatsapp ?? "",
+        website: (initialValues as any)?.website ?? "",
+        industry: (initialValues as any)?.industry ?? "",
+        pan: (initialValues as any)?.pan ?? "",
+        source: (initialValues as any)?.source ?? "",
+        notes: (initialValues as any)?.notes ?? "",
+        logo: (initialValues as any)?.logo ?? "",
+        status: (initialValues as any)?.status ?? "active",
+        tags: ((initialValues as any)?.tags || []).join(", "),
         hasGst: initialValues.hasGst ?? false,
-        gstCompanyName: initialValues.gstCompanyName ?? undefined,
-        gstNumber: initialValues.gstNumber ?? undefined,
-        gstAddress: initialValues.gstAddress ?? undefined,
+        gstCompanyName: initialValues.gstCompanyName ?? "",
+        gstNumber: initialValues.gstNumber ?? "",
+        gstAddress: initialValues.gstAddress ?? "",
         loginEmail: initialValues.loginEmail ?? "",
         loginPassword: "",
         product: (initialValues as any).product ?? "none",
@@ -217,14 +238,15 @@ export function AddClientDialog({
   }, [initialValues]);
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+    const payload: any = { ...values, hasGst: !!values.gstNumber?.trim(), tags: (values.tags || "").split(",").map((t) => t.trim()).filter(Boolean) };
     if (initialValues && (initialValues._id || initialValues.id)) {
       const id = initialValues._id ?? initialValues.id;
       if (onSave) {
-        await onSave(id as any, values as Partial<Client>);
+        await onSave(id as any, payload as Partial<Client>);
       }
     } else {
       if (onAddClient) {
-        await onAddClient(values);
+        await onAddClient(payload);
       }
     }
     form.reset();
@@ -248,16 +270,21 @@ export function AddClientDialog({
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <div className="space-y-6 max-h-[65vh] overflow-y-auto pr-2">
+              <FormField
+                control={form.control}
+                name="logo"
+                render={({ field }) => <PhotoField title="Client Logo / Photo" name={form.watch("name")} value={field.value} onChange={field.onChange} />}
+              />
               {}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <FormField
                   control={form.control}
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Client Name</FormLabel>
+                      <FormLabel required>Client Name</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input placeholder="Enter client name" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -268,9 +295,9 @@ export function AddClientDialog({
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Client Email</FormLabel>
+                      <FormLabel required>Client Email</FormLabel>
                       <FormControl>
-                        <Input type="email" {...field} />
+                        <Input placeholder="name@company.com" type="email" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -281,9 +308,9 @@ export function AddClientDialog({
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Client Phone</FormLabel>
+                      <FormLabel required>Client Phone</FormLabel>
                       <FormControl>
-                        <Input type="tel" {...field} />
+                        <Input placeholder="10-digit mobile number" type="tel" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -294,9 +321,9 @@ export function AddClientDialog({
                   name="city"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>City</FormLabel>
+                      <FormLabel required>City</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input placeholder="Enter city" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -307,9 +334,9 @@ export function AddClientDialog({
                   name="state"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>State</FormLabel>
+                      <FormLabel required>State</FormLabel>
                       <FormControl>
-                        <Input {...field} />
+                        <Input placeholder="Enter state" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -320,9 +347,9 @@ export function AddClientDialog({
                   name="pin"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>PIN Code</FormLabel>
+                      <FormLabel required>PIN Code</FormLabel>
                       <FormControl>
-                        <Input inputMode="numeric" {...field} />
+                        <Input placeholder="6-digit PIN code" inputMode="numeric" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -333,9 +360,149 @@ export function AddClientDialog({
                   name="address"
                   render={({ field }) => (
                     <FormItem className="md:col-span-2">
-                      <FormLabel>Client Address</FormLabel>
+                      <FormLabel required>Client Address</FormLabel>
                       <FormControl>
-                        <Textarea {...field} />
+                        <Textarea placeholder="Enter client address" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <FormField
+                  control={form.control}
+                  name="contactPerson"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Contact Person</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter contact person" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="designation"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Designation</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter designation" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="whatsapp"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>WhatsApp Number</FormLabel>
+                      <FormControl>
+                        <Input placeholder="10-digit mobile number" type="tel" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="website"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Website</FormLabel>
+                      <FormControl>
+                        <Input placeholder="https://" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="industry"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Industry</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter industry" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="pan"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>PAN</FormLabel>
+                      <FormControl>
+                        <Input placeholder="ABCDE1234F" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="source"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Lead Source</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Referral, Instagram, website" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="tags"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Tags (comma separated)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter tags" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="status"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Status</FormLabel>
+                      <Select value={field.value || "active"} onValueChange={(v) => v && field.onChange(v)}>
+                        <FormControl>
+                          <SelectTrigger><SelectValue /></SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          <SelectItem value="active">Active</SelectItem>
+                          <SelectItem value="prospect">Prospect</SelectItem>
+                          <SelectItem value="inactive">Inactive</SelectItem>
+                          <SelectItem value="churned">Churned</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="notes"
+                  render={({ field }) => (
+                    <FormItem className="md:col-span-3">
+                      <FormLabel>Notes</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Enter notes" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -493,7 +660,7 @@ export function AddClientDialog({
                           </div>
                           <div>
                             <label className="text-sm font-bold block mb-1">Student Count</label>
-                            <Input
+                            <Input placeholder="Enter student count"
                               type="number"
                               min={1}
                               value={nsStudentCount}
@@ -502,7 +669,7 @@ export function AddClientDialog({
                           </div>
                           <div>
                             <label className="text-sm font-bold block mb-1">Employee Count</label>
-                            <Input
+                            <Input placeholder="Enter employee count"
                               type="number"
                               min={0}
                               value={nsEmployeeCount}
@@ -571,36 +738,16 @@ export function AddClientDialog({
 
               {}
               <div className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="hasGst"
-                  render={({ field }) => (
-                    <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
-                      <div className="space-y-0.5">
-                        <FormLabel className="text-base">Has GST</FormLabel>
-                        <FormDescription>
-                          Does this client have a GST registration?
-                        </FormDescription>
-                      </div>
-                      <FormControl>
-                        <Switch
-                          checked={field.value}
-                          onCheckedChange={field.onChange}
-                        />
-                      </FormControl>
-                    </FormItem>
-                  )}
-                />
-                {hasGst && (
+                <h4 className="text-base font-bold">Company Details</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 border p-4">
                     <FormField
                       control={form.control}
                       name="gstCompanyName"
                       render={({ field }) => (
                         <FormItem className="md:col-span-2">
-                          <FormLabel>GST Company Name</FormLabel>
+                          <FormLabel>Company Name</FormLabel>
                           <FormControl>
-                            <Input {...field} />
+                            <Input placeholder="Enter company name" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -611,9 +758,9 @@ export function AddClientDialog({
                       name="gstNumber"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>GST Number</FormLabel>
+                          <FormLabel>GSTIN (if registered)</FormLabel>
                           <FormControl>
-                            <Input {...field} />
+                            <Input placeholder="22AAAAA0000A1Z5" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
@@ -624,16 +771,15 @@ export function AddClientDialog({
                       name="gstAddress"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>GST Address</FormLabel>
+                          <FormLabel>Company Address</FormLabel>
                           <FormControl>
-                            <Input {...field} />
+                            <Input placeholder="Enter company address" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
                   </div>
-                )}
               </div>
             </div>
             <DialogFooter className="pt-4">

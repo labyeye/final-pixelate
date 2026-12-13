@@ -1,10 +1,13 @@
 "use client";
 
+import { FilterMenu } from "@/components/ui/toolbar-menus";
+import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect, useMemo } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { format } from "date-fns";
 import {
+  Search,
   Loader2,
   DollarSign,
   CheckCircle2,
@@ -143,6 +146,7 @@ export default function PaymentsPage() {
   const [downloadingReceipt, setDownloadingReceipt] = useState<string | null>(
     null,
   );
+  const [search, setSearch] = useState("");
   const [sendingWhatsApp, setSendingWhatsApp] = useState<string | null>(null);
 
   const toggleInvoiceExpand = (id: string) => {
@@ -640,6 +644,13 @@ export default function PaymentsPage() {
     }
   };
 
+  const query = search.trim().toLowerCase();
+  const shownPayments = !query
+    ? allPayments
+    : allPayments.filter((p: any) =>
+        [p.receiptNo, p.clientName, p.invoiceNo, p.projectTitle, p.mode, p.remarks].some((v) => String(v || "").toLowerCase().includes(query)),
+      );
+
   const formatCurrency = (amount: number) =>
     new Intl.NumberFormat("en-IN", {
       style: "currency",
@@ -665,14 +676,14 @@ export default function PaymentsPage() {
   }
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="space-y-6 font-headline">
       {!isClient && <ProofReview />}
-      <div className="flex flex-col gap-4 border-b pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <header className="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
             {isClient ? "My Payments" : "Receive Payments"}
           </h1>
-          <p className="text-muted-foreground font-medium">
+          <p className="text-muted-foreground text-lg">
             {isClient
               ? "Track your invoices and payment history"
               : "Manage incoming cash flow and reconcile client accounts"}
@@ -681,13 +692,13 @@ export default function PaymentsPage() {
         {canRecordPayments && (
           <Button
             onClick={openReceiveDialog}
-            className="border-2 border-black bg-black font-bold text-white hover:bg-neutral-800"
+            className="font-bold"
           >
             <Plus className="mr-2 h-4 w-4" />
             Receive Payment
           </Button>
         )}
-      </div>
+      </header>
 
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
@@ -700,18 +711,18 @@ export default function PaymentsPage() {
 
       {!isClient && (
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-          <Card className="border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <Card className="rounded-none border-2 border-black shadow-none">
             <CardHeader>
               <CardTitle className="text-base font-black">Collections</CardTitle>
               <CardDescription>Payments received over the last six months</CardDescription>
             </CardHeader>
             <CardContent>
               {allPayments.length === 0 ? (
-                <div className="flex h-64 items-center justify-center text-sm text-muted-foreground">
+                <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
                   No payment history to chart yet.
                 </div>
               ) : (
-                <ResponsiveContainer width="100%" height={260}>
+                <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={monthlyCollections} margin={{ top: 8, right: 12, left: 8, bottom: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="month" tickLine={false} axisLine={false} />
@@ -728,18 +739,18 @@ export default function PaymentsPage() {
             </CardContent>
           </Card>
 
-          <Card className="border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <Card className="rounded-none border-2 border-black shadow-none">
             <CardHeader>
               <CardTitle className="text-base font-black">Payment Methods</CardTitle>
               <CardDescription>Received amounts by method this month</CardDescription>
             </CardHeader>
             <CardContent>
               {paymentMethodsThisMonth.length === 0 ? (
-                <div className="flex h-64 items-center justify-center text-sm text-muted-foreground">
+                <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
                   No payments received this month.
                 </div>
               ) : (
-                <ResponsiveContainer width="100%" height={260}>
+                <ResponsiveContainer width="100%" height={220}>
                   <PieChart>
                     <Pie
                       data={paymentMethodsThisMonth}
@@ -766,82 +777,35 @@ export default function PaymentsPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-        {}
-        <div className="lg:col-span-1 space-y-6">
+      <div className="space-y-4">
+        <div className="flex flex-col sm:flex-row gap-2">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input placeholder="Search receipt, client, invoice, project or mode…" value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" />
+          </div>
           {!isClient && (
-            <Card className="border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-              <CardHeader className="bg-neutral-50 border-b-2 border-black">
-                <CardTitle className="text-xs font-black tracking-wide text-neutral-500 flex items-center gap-2">
-                  <Receipt className="w-4 h-4" /> Filter by Client
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="pt-6">
-                <Select
-                  value={selectedClient}
-                  onValueChange={setSelectedClient}
-                >
-                  <SelectTrigger className="w-full border-2 border-black font-black h-12 bg-white">
-                    <SelectValue placeholder="Select a client..." />
-                  </SelectTrigger>
-                  <SelectContent className="border-2 border-black font-bold">
-                    <SelectItem value="all">All clients</SelectItem>
-                    {clients.map((c) => (
-                      <SelectItem key={String(c._id || c.id)} value={String(c._id || c.id)}>
-                        {c.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </CardContent>
-            </Card>
-          )}
-
-          {selectedClient !== "all" && (
-            <div className="space-y-4">
-              <Card className="border-2 border-neutral-200 shadow-sm bg-neutral-50/50 overflow-hidden">
-                <div className="p-4 space-y-4">
-                  <div className="space-y-1">
-                    <p className="text-xs font-bold text-neutral-400 tracking-wide">
-                      Total Billed
-                    </p>
-                    <p className="text-2xl font-black">
-                      {formatCurrency(clientSummary.billed)}
-                    </p>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-xs font-bold text-neutral-400 tracking-wide">
-                      Total Received
-                    </p>
-                    <p className="text-2xl font-black text-green-600">
-                      {formatCurrency(clientSummary.received)}
-                    </p>
-                  </div>
-                  <div className="pt-2 border-t border-neutral-300">
-                    <p className="text-xs font-bold text-red-500 tracking-wide mb-1">
-                      Total Outstanding
-                    </p>
-                    <p className="text-3xl font-black text-red-600 underline decoration-4 underline-offset-4">
-                      {formatCurrency(outstanding)}
-                    </p>
-                  </div>
-                  <div className="pt-1 border-t border-neutral-200">
-                    <p className="text-xs font-bold text-neutral-400 tracking-wide mb-1">
-                      Total Payments
-                    </p>
-                    <p className="text-xl font-black text-neutral-700">
-                      {allPayments.length} transaction
-                      {allPayments.length !== 1 ? "s" : ""}
-                    </p>
-                  </div>
-                </div>
-              </Card>
+            <FilterMenu count={selectedClient && selectedClient !== "all" ? 1 : 0} onClear={() => setSelectedClient("all")}>
+              <div className="space-y-1">
+              <Label>Client</Label>
+              <Select value={selectedClient} onValueChange={setSelectedClient}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All clients</SelectItem>
+                  {clients.map((c) => (
+                    <SelectItem key={String(c._id || c.id)} value={String(c._id || c.id)}>
+                      <ClientAvatar src={(c as any).logo} name={c.name} />{c.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
+            </FilterMenu>
           )}
         </div>
 
-        {}
-        <div className="lg:col-span-3 space-y-6">
+        <div className="space-y-6">
           {!selectedClient ? (
             <div className="flex flex-col items-center justify-center p-12 border-2 border-dashed border-neutral-300 rounded-xl bg-neutral-50/50 opacity-60">
               <Info className="w-12 h-12 text-neutral-400 mb-4" />
@@ -855,63 +819,27 @@ export default function PaymentsPage() {
           ) : (
             <div className="space-y-6">
               {}
-              <div className="bg-white border-2 border-black rounded-xl shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
-                  <div className="flex items-center justify-between p-4 border-b-2 border-black bg-green-50">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 bg-green-600 rounded flex items-center justify-center">
-                        <ArrowDownUp className="w-4 h-4 text-white" />
-                      </div>
-                      <div>
-                        <h2 className="font-black text-lg tracking-tight">
-                          Recent Payments
-                        </h2>
-                        <p className="text-xs text-neutral-500 font-medium">
-                          {allPayments.length} transactions • Download or send
-                          receipt via WhatsApp
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
+              <div className="bg-white border-2 border-black overflow-hidden">
                   <div className="overflow-x-auto">
-                    <table className="w-full">
+                    <table className="app-table w-full">
                       <thead>
-                        <tr className="border-b-2 border-black bg-neutral-50">
-                          <th className="text-left px-4 py-3 text-xs font-bold tracking-wide text-neutral-500">
-                            Date
-                          </th>
-                          <th className="text-left px-4 py-3 text-xs font-bold tracking-wide text-neutral-500">
-                            Receipt No.
-                          </th>
-                          <th className="text-left px-4 py-3 text-xs font-bold tracking-wide text-neutral-500">
-                            Client
-                          </th>
-                          <th className="text-left px-4 py-3 text-xs font-bold tracking-wide text-neutral-500">
-                            Invoice
-                          </th>
-                          <th className="text-left px-4 py-3 text-xs font-bold tracking-wide text-neutral-500 hidden md:table-cell">
-                            Project
-                          </th>
-                          <th className="text-left px-4 py-3 text-xs font-bold tracking-wide text-neutral-500">
-                            Mode
-                          </th>
-                          <th className="text-right px-4 py-3 text-xs font-bold tracking-wide text-neutral-500">
-                            Amount
-                          </th>
-                          <th className="min-w-[150px] text-center px-4 py-3 text-xs font-bold tracking-wide text-neutral-500">
-                            Actions
-                          </th>
+                        <tr>
+                          {["Client", "Receipt", "Date", "Invoice", "Project", "Mode"].map((label) => (
+                            <th key={label} className="text-left">{label}</th>
+                          ))}
+                          <th className="text-right">Amount</th>
+                          <th className="text-left">Actions</th>
                         </tr>
                       </thead>
                       <tbody>
-                        {allPayments.length === 0 && (
+                        {shownPayments.length === 0 && (
                           <tr>
                             <td colSpan={8} className="px-4 py-10 text-center text-sm text-neutral-500">
-                              No payments have been recorded for this selection yet.
+                              No payments match.
                             </td>
                           </tr>
                         )}
-                        {allPayments.map((payment, rowIdx) => {
+                        {shownPayments.map((payment) => {
                           const key = `${payment.invoiceId}-${payment.paymentIndex}`;
                           const isDownloading = downloadingReceipt === key;
                           const isSendingWA = sendingWhatsApp === key;
@@ -919,17 +847,12 @@ export default function PaymentsPage() {
                           return (
                             <tr
                               key={key}
-                              className={cn(
-                                "border-b border-neutral-100 hover:bg-neutral-50 transition-colors",
-                                rowIdx % 2 === 0
-                                  ? "bg-white"
-                                  : "bg-neutral-50/40",
-                              )}
-                            >
+                                                          >
                               <td className="px-4 py-3">
-                                <p className="font-bold text-sm text-neutral-800">
-                                  {format(new Date(payment.date), "dd MMM yy")}
-                                </p>
+                                <div className="flex items-center">
+                                  <ClientAvatar src={(clients.find((c) => c.name === payment.clientName) as any)?.logo} name={payment.clientName} className="h-8 w-8" />
+                                  <p className="font-bold text-black">{payment.clientName}</p>
+                                </div>
                               </td>
                               <td className="px-4 py-3">
                                 <span className="font-black text-xs text-green-700 bg-green-50 border border-green-200 px-2 py-0.5 rounded">
@@ -937,8 +860,8 @@ export default function PaymentsPage() {
                                 </span>
                               </td>
                               <td className="px-4 py-3">
-                                <p className="max-w-[160px] truncate text-sm font-semibold">
-                                  {payment.clientName}
+                                <p className="font-bold text-sm text-neutral-800">
+                                  {format(new Date(payment.date), "dd MMM yy")}
                                 </p>
                               </td>
                               <td className="px-4 py-3">
@@ -970,7 +893,7 @@ export default function PaymentsPage() {
                                 </p>
                               </td>
                               <td className="px-4 py-3">
-                                <div className="flex items-center justify-center gap-2 whitespace-nowrap">
+                                <div className="flex items-center gap-1 whitespace-nowrap">
                                   <button
                                     onClick={() =>
                                       handleDownloadReceipt(payment)
@@ -978,15 +901,14 @@ export default function PaymentsPage() {
                                     disabled={isDownloading}
                                     aria-label={`Download receipt for ${payment.invoiceNo}`}
                                     title="Download Payment Receipt (PDF)"
-                                    className="inline-flex h-9 items-center gap-2 rounded-md border border-black bg-black px-3 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-neutral-800 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="p-1.5 border-2 border-transparent hover:border-black hover:bg-[#024BAB]/10 disabled:opacity-40"
                                   >
                                     {isDownloading ? (
-                                      <Loader2 className="h-4 w-4 animate-spin" />
+                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
                                     ) : (
-                                      <Download className="h-4 w-4" />
+                                      <Download className="h-3.5 w-3.5" />
                                     )}
-                                    <span>Receipt</span>
-                                  </button>
+                                                                      </button>
 
                                   <button
                                     onClick={() =>
@@ -1005,12 +927,12 @@ export default function PaymentsPage() {
                                         ? `No phone number for ${payment.clientName}`
                                         : `Send receipt to ${payment.clientName} via WhatsApp`
                                     }
-                                    className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[#1ebe5a] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="p-1.5 border-2 border-transparent hover:border-black hover:bg-[#25D366]/10 text-[#128C4A] disabled:opacity-40"
                                   >
                                     {isSendingWA ? (
-                                      <Loader2 className="h-4 w-4 animate-spin" />
+                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
                                     ) : (
-                                      <FontAwesomeIcon icon={faWhatsapp} className="text-lg" />
+                                      <FontAwesomeIcon icon={faWhatsapp} className="h-3.5 w-3.5" />
                                     )}
                                   </button>
                                 </div>
@@ -1024,8 +946,8 @@ export default function PaymentsPage() {
                 </div>
 
               {}
-              <div className="flex justify-between items-center bg-white p-5 border-2 border-black rounded-lg shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
-                <h2 className="text-2xl font-black flex items-center gap-3">
+              <div className="flex justify-between items-center gap-3 flex-wrap">
+                <h2 className="text-xl font-bold flex items-center gap-2">
                   <Receipt className="w-6 h-6" /> Invoice Ledger
                 </h2>
                 <div className="text-xs font-semibold bg-neutral-100 px-3 py-1 rounded-full border border-neutral-200">
@@ -1059,10 +981,8 @@ export default function PaymentsPage() {
                       <div
                         key={inv._id || inv.id}
                         className={cn(
-                          "bg-white border-2 border-black rounded-xl transition-all overflow-hidden",
-                          isPaid
-                            ? "bg-neutral-50 border-neutral-300"
-                            : "shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]",
+                          "bg-white border-2 border-black overflow-hidden",
+                          isPaid && "border-black/20",
                         )}
                       >
                         <div className="p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
@@ -1322,7 +1242,7 @@ export default function PaymentsPage() {
                         key={String(client._id || client.id)}
                         value={String(client._id || client.id)}
                       >
-                        {client.name}
+                        <ClientAvatar src={((client) as any).logo} name={client.name} />{client.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -1374,8 +1294,8 @@ export default function PaymentsPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="payment-amount">Amount received (INR)</Label>
-                  <Input
+                  <Label htmlFor="payment-amount" required>Amount received (INR)</Label>
+                  <Input placeholder="0"
                     id="payment-amount"
                     type="number"
                     min="0.01"
@@ -1390,7 +1310,7 @@ export default function PaymentsPage() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
-                    <Label htmlFor="payment-date">Received date</Label>
+                    <Label htmlFor="payment-date" required>Received date</Label>
                     <Input
                       id="payment-date"
                       type="date"

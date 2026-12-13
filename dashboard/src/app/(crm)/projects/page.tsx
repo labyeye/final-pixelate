@@ -1,5 +1,25 @@
 "use client";
 
+import { ProjectBoard, ProjectCalendar, ProjectCards } from "@/components/projects/project-views";
+import {
+  Input,
+} from "@/components/ui/input";
+import {
+  Label,
+} from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
@@ -30,6 +50,9 @@ import {
   ListChecks,
   History,
   RefreshCw,
+  Search,
+  Filter,
+  ChevronDown,
 } from "lucide-react";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { StatCard } from "@/components/ui/stat-card";
@@ -57,6 +80,16 @@ export default function ProjectsPage() {
   const [loadingLogs, setLoadingLogs] = useState(false);
   const [logSearch, setLogSearch] = useState("");
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [view, setView] = useState("table");
+  useEffect(() => {
+    setView(localStorage.getItem("projects_view") || "table");
+  }, []);
+  const changeView = (next: string) => {
+    setView(next);
+    localStorage.setItem("projects_view", next);
+  };
   const showSuccess = (msg: string) => {
     setSuccessMessage(msg);
     setTimeout(() => setSuccessMessage(null), 2000);
@@ -153,8 +186,39 @@ export default function ProjectsPage() {
     return found?.name || "—";
   };
 
+  const openEdit = async (project: Project) => {
+    try {
+      const res = await apiFetch(`/api/projects/${project._id ?? project.id}`);
+      if (!res.ok) throw new Error("Failed to fetch project");
+      const data = await res.json();
+      setEditing({ ...data, id: data._id ? String(data._id) : data.id });
+      setFormOpen(true);
+    } catch {
+      toast({ title: "Could not open project", variant: "destructive" });
+    }
+  };
+
+  const changeStatus = async (id: string, status: string) => {
+    try {
+      const res = await apiFetch(`/api/projects/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+      if (!res.ok) throw new Error("Failed");
+      const updated = await res.json();
+      setProjects((prev) => prev.map((p) => (String(p._id ?? p.id) === id ? updated : p)));
+      loadActionLogs();
+    } catch {
+      toast({ title: "Could not change status", variant: "destructive" });
+    }
+  };
+
+  const query = search.trim().toLowerCase();
+  const shownProjects = projects.filter(
+    (p: any) =>
+      (statusFilter === "all" || (p.status || "BACKLOG") === statusFilter) &&
+      (!query || `${p.title} ${getClientName(p.client, p)}`.toLowerCase().includes(query)),
+  );
+
   return (
-    <div className="space-y-8 font-headline">
+    <div className="space-y-6 font-headline">
       {successMessage && <SuccessModal message={successMessage} />}
       <header>
         <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
@@ -174,9 +238,35 @@ export default function ProjectsPage() {
         ))}
       </div>
 
-      <div className="flex justify-end">
+      <div className="flex flex-col sm:flex-row gap-2">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input placeholder="Search project or client…" value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" />
+        </div>
+        <Popover>
+          <PopoverTrigger asChild>
+            <Button variant="outline">
+              <Filter className="mr-2 h-4 w-4" /> Filter
+              {statusFilter !== "all" && <span className="ml-2 bg-[#024BAB] px-1.5 text-xs font-bold text-white">1</span>}
+              <ChevronDown className="ml-1 h-4 w-4" />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent align="end" className="w-60 space-y-1">
+            <Label>Status</Label>
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All statuses</SelectItem>
+                {[...new Set(projects.map((p: any) => p.status || "BACKLOG"))].map((v) => (
+                  <SelectItem key={v} value={v}>{getStatusPresentation(v).label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </PopoverContent>
+        </Popover>
         <Button
-          className="font-black"
           onClick={() => {
             setEditing(null);
             setFormOpen(true);
@@ -267,46 +357,51 @@ export default function ProjectsPage() {
         </div>
 
         <TabsContent value="projects" className="space-y-4 mt-0">
+      <div className="flex w-fit flex-wrap border-2 border-black bg-white p-1">
+        {["table", "board", "cards", "calendar"].map((v) => (
+          <button
+            key={v}
+            type="button"
+            aria-pressed={view === v}
+            onClick={() => changeView(v)}
+            className={`px-4 py-1.5 text-xs font-bold capitalize ${view === v ? "bg-[#024BAB] text-white" : "hover:bg-[#024BAB]/10"}`}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
+      {view === "board" && <ProjectBoard projects={shownProjects} clientName={(p) => getClientName(p.client, p)} onEdit={openEdit} onStatus={changeStatus} />}
+      {view === "cards" && <ProjectCards projects={shownProjects} clientName={(p) => getClientName(p.client, p)} onEdit={openEdit} />}
+      {view === "calendar" && <ProjectCalendar projects={shownProjects} />}
+      {view === "table" && (
+        <>
       <div className="hidden md:block border-2 border-black overflow-hidden">
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="border-b-2 border-black bg-primary hover:bg-black">
-                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
-                  Project
-                </TableHead>
-                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
-                  Client
-                </TableHead>
-                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
-                  Status
-                </TableHead>
-                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
-                  Progress
-                </TableHead>
-                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
-                  Amount
-                </TableHead>
-                <TableHead className="text-white font-bold text-xs tracking-wide py-3">
-                  Assignees
-                </TableHead>
-                <TableHead className="text-white font-bold text-xs tracking-wide py-3 text-right">
-                  Actions
-                </TableHead>
+              <TableRow>
+                <TableHead>Project</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Progress</TableHead>
+                <TableHead>Delivery</TableHead>
+                <TableHead>Value</TableHead>
+                <TableHead>Team</TableHead>
+                <CreatedByHead />
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {projects.length === 0 && (
+              {shownProjects.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={7} className="py-16 text-center">
+                  <TableCell colSpan={8} className="py-16 text-center">
                     <div className="flex flex-col items-center gap-3 text-muted-foreground">
                       <FolderOpen className="h-10 w-10 opacity-30" />
-                      <p className="text-sm font-medium">No projects yet</p>
+                      <p className="text-sm font-medium">No projects to show</p>
                     </div>
                   </TableCell>
                 </TableRow>
               )}
-              {projects.map((project, idx) => (
+              {shownProjects.map((project, idx) => (
                 <TableRow
                   key={project.id ?? String(project._id)}
                   className={`border-b border-black/10 last:border-b-0 transition-colors hover:bg-muted/40 ${idx % 2 === 0 ? "" : "bg-muted/20"}`}
@@ -324,20 +419,12 @@ export default function ProjectsPage() {
                         >
                           {project.title}
                         </Link>
-                        {project.description && (
-                          <div className="text-xs text-muted-foreground line-clamp-1 max-w-[220px]">
-                            {project.description}
-                          </div>
-                        )}
+                        <div className="text-xs text-muted-foreground">{getClientName(project.client, project)}</div>
                       </div>
                     </div>
                   </TableCell>
 
-                  {}
-                  <TableCell className="text-sm py-3 font-medium">
-                    {getClientName(project.client, project)}
-                  </TableCell>
-
+                  
                   {}
                   <TableCell className="py-3">
                     <span
@@ -349,38 +436,23 @@ export default function ProjectsPage() {
 
                   {}
                   <TableCell className="py-3 min-w-[140px]">
-                    {(() => {
-                      const completedSteps = Object.values(
-                        (project as any).workflowSteps || {},
-                      ).filter((s: any) => s?.completed).length;
-                      return (
-                        <div className="space-y-1">
-                          <div className="flex justify-between text-xs font-bold">
-                            <span>{project.progress ?? 0}%</span>
-                            <span className="text-muted-foreground font-medium">
-                              {completedSteps}/14 steps
-                            </span>
-                          </div>
-                          <Progress value={project.progress ?? 0} className="h-2" />
-                        </div>
-                      );
-                    })()}
+                    <div className="space-y-1">
+                      <span className="text-xs font-bold">{project.progress ?? 0}%</span>
+                      <Progress value={project.progress ?? 0} className="h-2" />
+                    </div>
+                  </TableCell>
+
+                  <TableCell className="py-3 text-xs whitespace-nowrap">
+                    {(project as any).deliveryDate ? new Date((project as any).deliveryDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "—"}
                   </TableCell>
 
                   {}
                   <TableCell className="py-3">
-                    <div className="font-bold text-sm">
-                      ₹{(project.amount ?? 0).toLocaleString()}
-                    </div>
-                    {project.assignees && project.assignees.length > 0 && (
-                      <div className="text-xs text-muted-foreground">
-                        ₹
-                        {Math.floor(
-                          (project.amount ?? 0) / project.assignees.length,
-                        ).toLocaleString()}{" "}
-                        / member
-                      </div>
-                    )}
+                    <div className="font-bold text-sm">₹{(project.amount ?? 0).toLocaleString("en-IN")}</div>
+                    {(() => {
+                      const contract = (project.assignees || []).reduce((sum: number, a: any) => sum + (Number(a?.payout) || 0), 0);
+                      return contract > 0 ? <div className="text-xs text-muted-foreground">Contract ₹{contract.toLocaleString("en-IN")}</div> : null;
+                    })()}
                   </TableCell>
 
                   {}
@@ -411,6 +483,7 @@ export default function ProjectsPage() {
                   </TableCell>
 
                   {}
+                      <CreatedByCell row={project} />
                   <TableCell className="text-right py-3">
                     <div className="flex items-center justify-end gap-1.5">
                       <Button
@@ -552,10 +625,10 @@ export default function ProjectsPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {projects.length === 0 && (
-          <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No projects yet.</div>
+        {shownProjects.length === 0 && (
+          <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No projects to show.</div>
         )}
-        {projects.map((project) => {
+        {shownProjects.map((project) => {
           const pid = project.id ?? String(project._id);
           return (
             <div key={pid} className="border-2 border-black bg-white">
@@ -653,6 +726,8 @@ export default function ProjectsPage() {
           );
         })}
       </div>
+        </>
+      )}
         </TabsContent>
 
         <TabsContent value="logs" className="mt-0">

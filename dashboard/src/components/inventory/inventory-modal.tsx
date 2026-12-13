@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoField } from "@/components/ui/photo-field";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useState, useEffect } from "react";
 import {
@@ -121,6 +122,11 @@ export default function InventoryModal({
             {}
             <div className="grid grid-cols-2 gap-4">
               <FormField
+                control={form.control}
+                name={"photo" as any}
+                render={({ field }) => <PhotoField title="Item Photo" max={800} name={form.watch("itemName")} value={field.value as any} onChange={field.onChange} />}
+              />
+              <FormField
                 name="itemName"
                 control={form.control}
                 render={({ field }) => (
@@ -129,7 +135,7 @@ export default function InventoryModal({
                       Item Name
                     </FormLabel>
                     <FormControl>
-                      <Input
+                      <Input placeholder="Enter item name"
                         className="border-2 border-black rounded-lg"
                         {...field}
                       />
@@ -146,7 +152,7 @@ export default function InventoryModal({
                       Category
                     </FormLabel>
                     <FormControl>
-                      <Input
+                      <Input placeholder="Enter category"
                         className="border-2 border-black rounded-lg"
                         {...field}
                       />
@@ -167,7 +173,7 @@ export default function InventoryModal({
                       Quantity
                     </FormLabel>
                     <FormControl>
-                      <Input
+                      <Input placeholder="0"
                         type="number"
                         className="border-2 border-black rounded-lg"
                         {...field}
@@ -185,7 +191,7 @@ export default function InventoryModal({
                       Unit
                     </FormLabel>
                     <FormControl>
-                      <Input
+                      <Input placeholder="Enter unit"
                         className="border-2 border-black rounded-lg"
                         {...field}
                       />
@@ -202,7 +208,7 @@ export default function InventoryModal({
                       Price (₹)
                     </FormLabel>
                     <FormControl>
-                      <Input
+                      <Input placeholder="0"
                         type="number"
                         className="border-2 border-black rounded-lg"
                         {...field}
@@ -224,7 +230,7 @@ export default function InventoryModal({
                       Vendor Name
                     </FormLabel>
                     <FormControl>
-                      <Input
+                      <Input placeholder="Enter vendor name"
                         className="border-2 border-black rounded-lg"
                         {...field}
                       />
@@ -277,7 +283,7 @@ export default function InventoryModal({
                           GST Number
                         </FormLabel>
                         <FormControl>
-                          <Input
+                          <Input placeholder="22AAAAA0000A1Z5"
                             className="border-2 border-black rounded-lg"
                             {...field}
                           />
@@ -294,7 +300,7 @@ export default function InventoryModal({
                           GST %
                         </FormLabel>
                         <FormControl>
-                          <Input
+                          <Input placeholder="0"
                             type="number"
                             className="border-2 border-black rounded-lg"
                             {...field}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -994,7 +995,7 @@ export default function SupportPage() {
                         key={client._id || client.id}
                         value={client.name || "Unknown Client"}
                       >
-                        {client.name}
+                        <ClientAvatar src={((client) as any).logo} name={client.name} />{client.name}
                       </SelectItem>
                     ))}
                   </SelectContent>

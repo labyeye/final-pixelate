@@ -262,25 +262,25 @@ export default function WorkGalleryPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium">Title</label>
-                  <Input {...form.register("title")} />
+                  <Input placeholder="Enter title" {...form.register("title")} />
                 </div>
                 <div>
                   <label className="block text-sm font-medium">
                     Project Link (optional)
                   </label>
-                  <Input {...form.register("link")} />
+                  <Input placeholder="https://" {...form.register("link")} />
                 </div>
                 <div>
                   <label className="block text-sm font-medium">
                     Tech / Tags (comma separated)
                   </label>
-                  <Input {...form.register("tech")} />
+                  <Input placeholder="Enter tech / tags" {...form.register("tech")} />
                 </div>
                 <div>
                   <label className="block text-sm font-medium">
                     Rating (0-5)
                   </label>
-                  <Input
+                  <Input placeholder="Enter rating"
                     type="number"
                     min={0}
                     max={5}
@@ -365,12 +365,12 @@ export default function WorkGalleryPage() {
 
               <div>
                 <label className="block text-sm font-medium">Note</label>
-                <Textarea {...form.register("note")} />
+                <Textarea placeholder="Enter note" {...form.register("note")} />
               </div>
 
               <div>
                 <label className="block text-sm font-medium">Description</label>
-                <Textarea {...form.register("description")} />
+                <Textarea placeholder="Enter description" {...form.register("description")} />
               </div>
 
               <DialogFooter>

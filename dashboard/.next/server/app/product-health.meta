@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/product-health/layout,_N_T_/(crm)/product-health/page,_N_T_/product-health"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGNybSk/product-health/__PAGE__",
+    "/!KGNybSk/product-health",
+    "/!KGNybSk",
+    "/_index",
+    "/_head"
+  ]
+}

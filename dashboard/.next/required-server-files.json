@@ -218,7 +218,7 @@
       "browserDebugInfoInTerminal": false,
       "lockDistDir": true,
       "isolatedDevBuild": true,
-      "proxyClientMaxBodySize": 10485760,
+      "proxyClientMaxBodySize": 62914560,
       "hideLogsAfterAbort": false,
       "mcpServer": true,
       "optimizePackageImports": [

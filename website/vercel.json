@@ -1,5 +1,30 @@
 {
   "redirects": [
+{
+  "source": "/locations/:state/:city/services/video-editing-in-:slug.html",
+  "destination": "/locations/:state/:city/services/content-creation-in-:slug.html",
+  "statusCode": 301
+},
+{
+  "source": "/services/video-editing-services-for-:slug.html",
+  "destination": "/services/content-creation-services-for-:slug.html",
+  "statusCode": 301
+},
+{
+  "source": "/services/video-editing.html",
+  "destination": "/services/content-creation.html",
+  "statusCode": 301
+},
+{
+  "source": "/services/video-editing",
+  "destination": "/services/content-creation.html",
+  "statusCode": 301
+},
+{
+  "source": "/services/detailed/video-editing/",
+  "destination": "/services/detailed/content-creation/",
+  "statusCode": 301
+},
     {
       "source": "/products.html",
       "destination": "/pages/product.html",
@@ -187,7 +212,7 @@
     },
     {
       "source": "/locations/:state/:city/services/video-editing.html",
-      "destination": "/locations/:state/:city/services/video-editing-in-:city.html",
+      "destination": "/locations/:state/:city/services/content-creation-in-:city.html",
       "permanent": true
     },
     {
@@ -587,22 +612,22 @@
     },
     {
       "source": "/video-ed.html",
-      "destination": "/services/video-editing.html",
+      "destination": "/services/content-creation.html",
       "statusCode": 301
     },
     {
       "source": "/video-ed",
-      "destination": "/services/video-editing.html",
+      "destination": "/services/content-creation.html",
       "statusCode": 301
     },
     {
       "source": "/videoediting.html",
-      "destination": "/services/video-editing.html",
+      "destination": "/services/content-creation.html",
       "statusCode": 301
     },
     {
       "source": "/videoediting",
-      "destination": "/services/video-editing.html",
+      "destination": "/services/content-creation.html",
       "statusCode": 301
     },
     {
@@ -637,12 +662,12 @@
     },
     {
       "source": "/detailed-services/video-editing/",
-      "destination": "/services/video-editing.html",
+      "destination": "/services/content-creation.html",
       "statusCode": 301
     },
     {
       "source": "/detailed-services/video-editing",
-      "destination": "/services/video-editing.html",
+      "destination": "/services/content-creation.html",
       "statusCode": 301
     },
     {
@@ -852,7 +877,7 @@
     },
     {
       "source": "/video-ed.html.html",
-      "destination": "/services/video-editing.html",
+      "destination": "/services/content-creation.html",
       "statusCode": 301
     },
     {

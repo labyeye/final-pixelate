@@ -122,7 +122,7 @@ export default function AgreementsPage() {
       <div className="grid grid-cols-1 gap-4 rounded-lg border p-4 md:grid-cols-3">
         <div className="space-y-1.5">
           <Label>Recipient name</Label>
-          <Input value={form.name} onChange={(e) => set("name", e.target.value)} />
+          <Input placeholder="Enter recipient name" value={form.name} onChange={(e) => set("name", e.target.value)} />
         </div>
         <div className="space-y-1.5">
           <Label>Role</Label>
@@ -163,19 +163,19 @@ export default function AgreementsPage() {
         </div>
         <div className="space-y-1.5">
           <Label>Compensation (₹)</Label>
-          <Input type="number" value={form.compensation} onChange={(e) => set("compensation", e.target.value)} />
+          <Input placeholder="Enter compensation" type="number" value={form.compensation} onChange={(e) => set("compensation", e.target.value)} />
         </div>
         <div className="space-y-1.5 md:col-span-3">
           <Label>Payment terms</Label>
-          <Input value={form.paymentTerms} onChange={(e) => set("paymentTerms", e.target.value)} />
+          <Input placeholder="0" value={form.paymentTerms} onChange={(e) => set("paymentTerms", e.target.value)} />
         </div>
         <div className="space-y-1.5 md:col-span-3">
           <Label>Work deliverables (one bullet per line)</Label>
-          <Textarea rows={4} value={form.deliverables} onChange={(e) => set("deliverables", e.target.value)} />
+          <Textarea placeholder="Enter work deliverables" rows={4} value={form.deliverables} onChange={(e) => set("deliverables", e.target.value)} />
         </div>
         <div className="space-y-1.5 md:col-span-3">
           <Label>Responsibilities / terms (one bullet per line)</Label>
-          <Textarea rows={6} value={form.responsibilities} onChange={(e) => set("responsibilities", e.target.value)} />
+          <Textarea placeholder="Enter responsibilities / terms" rows={6} value={form.responsibilities} onChange={(e) => set("responsibilities", e.target.value)} />
         </div>
 
         <div className="flex flex-wrap items-center gap-2 md:col-span-3">

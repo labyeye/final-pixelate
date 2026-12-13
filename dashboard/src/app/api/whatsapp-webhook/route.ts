@@ -31,6 +31,9 @@ interface WAInboundMessage {
   image?: { caption?: string };
   document?: { caption?: string; filename?: string };
   video?: { caption?: string };
+  reaction?: { emoji?: string };
+  location?: { name?: string; address?: string; latitude?: number; longitude?: number };
+  contacts?: { name?: { formatted_name?: string }; phones?: { phone?: string }[] }[];
 }
 
 const inboundText = (m: WAInboundMessage): string =>
@@ -43,6 +46,9 @@ const inboundText = (m: WAInboundMessage): string =>
     (m.type === "video" ? "🎥 Video" : "") ||
     (m.type === "audio" ? "🎤 Voice message" : "") ||
     (m.type === "sticker" ? "Sticker" : "") ||
+    (m.type === "reaction" ? (m.reaction?.emoji ? `Reacted ${m.reaction.emoji}` : "Removed a reaction") : "") ||
+    (m.type === "location" ? `📍 ${m.location?.name || m.location?.address || `${m.location?.latitude}, ${m.location?.longitude}`}` : "") ||
+    (m.type === "contacts" ? `👤 ${(m.contacts ?? []).map((x) => [x.name?.formatted_name, x.phones?.[0]?.phone].filter(Boolean).join(" ")).join(", ")}` : "") ||
     `(${m.type} message)`);
 
 interface WAContact {

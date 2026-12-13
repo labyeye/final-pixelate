@@ -1,5 +1,7 @@
 "use client";
 
+import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
+import { quotationTotal } from "@/lib/quotation-total";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -178,6 +180,29 @@ export default function QuotationsPage() {
     }
   };
 
+  const sendLetter = async (quote: any, channel: "email" | "whatsapp") => {
+    const res = await apiFetch(`/api/quotations/${quote._id || quote.id}/welcome-letter`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ channels: [channel] }),
+    });
+    const j = await res.json().catch(() => ({}));
+    toast(res.ok
+      ? { title: "Welcome letter", description: `${channel}: ${j.result?.[channel]}` }
+      : { title: "Letter not sent", description: j.error, variant: "destructive" });
+  };
+
+  const viewLetter = async (quote: any) => {
+    const tab = window.open("", "_blank"); // open before the await, or the popup is blocked
+    const res = await apiFetch(`/api/quotations/${quote._id || quote.id}/welcome-letter`);
+    if (!res.ok || !tab) {
+      tab?.close();
+      toast({ title: "Could not open the letter", variant: "destructive" });
+      return;
+    }
+    tab.location.href = URL.createObjectURL(await res.blob());
+  };
+
   const createProjectFromQuote = async (quote: Quotation) => {
     const id = String((quote as any)._id || quote.id);
     const res = await apiFetch(`/api/quotations/${id}/convert`, { method: "POST" });
@@ -233,7 +258,7 @@ export default function QuotationsPage() {
     setWaModal({ open: true, step: "generating" });
     try {
       const clientName = client?.businessName || client?.name || (quote as any).clientName || "Client";
-      const grandTotal = (quote.services || []).reduce((s: number, sv: any) => s + (Number(sv.price || 0) * Number(sv.qty || 1)), 0);
+      const grandTotal = quotationTotal(quote);
 
       // Step 1 — generate PDF on server via pdf-lib
       const { blob, filename } = await generateQuotationPdf(quote, client);
@@ -322,6 +347,7 @@ export default function QuotationsPage() {
             title: (quote as any).title,
             date: (quote as any).date,
             services: quote.services,
+            lineItems: (quote as any).lineItems,
             timeline: (quote as any).timeline,
             paymentTerms: (quote as any).paymentTerms,
             notes: (quote as any).notes,
@@ -488,6 +514,7 @@ export default function QuotationsPage() {
                 <TableHead className="text-base font-bold text-center">
                   Status
                 </TableHead>
+              <CreatedByHead />
                 <TableHead className="text-base font-bold text-right">
                   Actions
                 </TableHead>
@@ -497,7 +524,7 @@ export default function QuotationsPage() {
               {quotations.length === 0 ? (
                 <TableRow>
                   <TableCell
-                    colSpan={8}
+                    colSpan={9}
                     className="text-center py-10 text-muted-foreground"
                   >
                     No quotations found. Create your first quotation to get
@@ -506,36 +533,7 @@ export default function QuotationsPage() {
                 </TableRow>
               ) : (
                 quotations.map((quote, idx) => {
-                  const servicesTotal = (quote.services || []).reduce(
-                    (sum: number, item: any) => {
-                      const fromAmount = Number(item?.amount ?? NaN);
-                      const fromTotal = Number(item?.total ?? NaN);
-                      const fromPriceQty =
-                        item?.price && item?.qty
-                          ? Number(item.price) * Number(item.qty)
-                          : NaN;
-                      const fromUnitPriceQty =
-                        item?.unitPrice && item?.qty
-                          ? Number(item.unitPrice) * Number(item.qty)
-                          : NaN;
-                      const val =
-                        Number.isFinite(fromAmount) && !Number.isNaN(fromAmount)
-                          ? fromAmount
-                          : Number.isFinite(fromTotal) &&
-                              !Number.isNaN(fromTotal)
-                            ? fromTotal
-                            : Number.isFinite(fromPriceQty) &&
-                                !Number.isNaN(fromPriceQty)
-                              ? fromPriceQty
-                              : Number.isFinite(fromUnitPriceQty) &&
-                                  !Number.isNaN(fromUnitPriceQty)
-                                ? fromUnitPriceQty
-                                : 0;
-                      return sum + val;
-                    },
-                    0,
-                  );
-                  const totalAmount = servicesTotal || quote.amount || 0;
+                  const totalAmount = quotationTotal(quote) || quote.amount || 0;
 
                   return (
                     <TableRow
@@ -710,6 +708,7 @@ export default function QuotationsPage() {
                         )}
                       </TableCell>
 
+                      <CreatedByCell row={quote} />
                       <TableCell className="text-right py-4">
                         <div className="flex items-center justify-end gap-2">
                           <Button
@@ -779,6 +778,14 @@ export default function QuotationsPage() {
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
+                                {quote.status === "APPROVED" && (
+                                  <>
+                                    <DropdownMenuItem onClick={() => viewLetter(quote)}>View welcome letter</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => sendLetter(quote, "email")}>Email welcome letter</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => sendLetter(quote, "whatsapp")}>WhatsApp welcome letter</DropdownMenuItem>
+                                    <DropdownMenuItem onClick={() => sendLogin(quote)}>Send login</DropdownMenuItem>
+                                  </>
+                                )}
                                 <DropdownMenuItem
                                   onClick={() => {
                                     const id =
@@ -815,11 +822,7 @@ export default function QuotationsPage() {
         {quotations.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No quotations found.</div>}
         {quotations.map((quote, idx) => {
           const qid = (quote as any)._id || (quote as any).id;
-          const servicesTotal = (quote.services || []).reduce((sum: number, item: any) => {
-            const v = Number(item?.amount ?? item?.total ?? (item?.price && item?.qty ? Number(item.price) * Number(item.qty) : item?.unitPrice && item?.qty ? Number(item.unitPrice) * Number(item.qty) : 0));
-            return sum + (Number.isFinite(v) ? v : 0);
-          }, 0);
-          const totalAmount = servicesTotal || quote.amount || 0;
+          const totalAmount = quotationTotal(quote) || quote.amount || 0;
           const clientName = (quote.clientId && clientsMap[String(quote.clientId)]?.businessName) || (quote.clientId && clientsMap[String(quote.clientId)]?.name) || quote.clientName || "Client";
           return (
             <div key={qid ?? idx} className="border-2 border-black bg-white">
@@ -869,6 +872,9 @@ export default function QuotationsPage() {
                 <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => router.push(`/quotations/${qid}/view`)}>View</Button>
                 {!isClient && quote.status === "APPROVED" && <Button size="sm" className="bg-[#F36F21] hover:bg-[#d85e1a] h-8 text-xs" onClick={() => createProjectFromQuote(quote)}>Create Project</Button>}
                 {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => sendLogin(quote)}>Send Login</Button>}
+                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => viewLetter(quote)}>View Letter</Button>}
+                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => sendLetter(quote, "email")}>Email Letter</Button>}
+                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => sendLetter(quote, "whatsapp")}>WhatsApp Letter</Button>}
                 {!isClient && <Button size="sm" variant="ghost" className="h-8 text-xs text-red-600 hover:text-red-700 ml-auto" onClick={() => { if (qid && window.confirm("Delete this quotation?")) deleteQuotation(String(qid)); }}>Delete</Button>}
               </div>
             </div>

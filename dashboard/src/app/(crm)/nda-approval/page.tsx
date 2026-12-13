@@ -1,5 +1,6 @@
 "use client";
 
+import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useState, useEffect } from "react";
 import jsPDF from "jspdf";
@@ -311,7 +312,7 @@ export default function NdaApprovalPage() {
                         key={c._id ?? c.id}
                         value={String(c._id ?? c.id)}
                       >
-                        {c.name} {c.companyName ? `(${c.companyName})` : ""}
+                        <ClientAvatar src={((c) as any).logo} name={c.name} />{c.name} {c.companyName ? `(${c.companyName})` : ""}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -327,7 +328,7 @@ export default function NdaApprovalPage() {
               <label className="block text-sm font-medium mb-1">
                 Client / Party Name
               </label>
-              <Input
+              <Input placeholder="Enter client / party name"
                 value={form.clientName}
                 onChange={(e: any) => update("clientName", e.target.value)}
               />
@@ -337,7 +338,7 @@ export default function NdaApprovalPage() {
               <label className="block text-sm font-medium mb-1">
                 Disclosing Party
               </label>
-              <Input
+              <Input placeholder="Enter disclosing party"
                 value={form.disclosingParty}
                 onChange={(e: any) => update("disclosingParty", e.target.value)}
               />
@@ -346,7 +347,7 @@ export default function NdaApprovalPage() {
               <label className="block text-sm font-medium mb-1">
                 Receiving Party
               </label>
-              <Input
+              <Input placeholder="Enter receiving party"
                 value={form.receivingParty}
                 onChange={(e: any) => update("receivingParty", e.target.value)}
               />
@@ -364,7 +365,7 @@ export default function NdaApprovalPage() {
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">Term</label>
-              <Input
+              <Input placeholder="Enter term"
                 value={form.term}
                 onChange={(e: any) => update("term", e.target.value)}
               />
@@ -374,7 +375,7 @@ export default function NdaApprovalPage() {
               <label className="block text-sm font-medium mb-1">
                 Scope / Description
               </label>
-              <Textarea
+              <Textarea placeholder="Enter scope / description"
                 rows={6}
                 value={form.scope}
                 onChange={(e: any) => update("scope", e.target.value)}
@@ -385,7 +386,7 @@ export default function NdaApprovalPage() {
               <label className="block text-sm font-medium mb-1">
                 Confidential Definition
               </label>
-              <Textarea
+              <Textarea placeholder="Enter confidential definition"
                 rows={4}
                 value={form.confidentialDefinition}
                 onChange={(e: any) =>
@@ -398,7 +399,7 @@ export default function NdaApprovalPage() {
               <label className="block text-sm font-medium mb-1">
                 Exclusions
               </label>
-              <Textarea
+              <Textarea placeholder="Enter exclusions"
                 rows={3}
                 value={form.exclusions}
                 onChange={(e: any) => update("exclusions", e.target.value)}
@@ -413,7 +414,7 @@ export default function NdaApprovalPage() {
               <label className="block text-sm font-medium mb-1">
                 Signature Name
               </label>
-              <Input
+              <Input placeholder="Enter signature name"
                 value={form.signatureName}
                 onChange={(e: any) => update("signatureName", e.target.value)}
               />

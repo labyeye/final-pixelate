@@ -23,11 +23,13 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { PhotoField } from "@/components/ui/photo-field";
 
 const schema = z.object({
   name: z.string().min(2),
   email: z.string().email(),
   password: z.string().min(6),
+  avatar: z.string().optional(),
   role: z.union([z.literal("admin"), z.literal("staff")]),
 });
 
@@ -46,7 +48,7 @@ export function AddUserDialog({
 }: Props) {
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", email: "", password: "", role: "staff" },
+    defaultValues: { name: "", email: "", password: "", role: "staff", avatar: "" },
   });
 
   async function onSubmit(values: z.infer<typeof schema>) {
@@ -77,12 +79,17 @@ export function AddUserDialog({
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <FormField
               control={form.control}
+              name="avatar"
+              render={({ field }) => <PhotoField value={field.value} onChange={field.onChange} name={form.watch("name")} />}
+            />
+            <FormField
+              control={form.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full name</FormLabel>
+                  <FormLabel required>Full name</FormLabel>
                   <FormControl>
-                    <Input {...field} />
+                    <Input placeholder="Enter full name" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -94,9 +101,9 @@ export function AddUserDialog({
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel required>Email</FormLabel>
                   <FormControl>
-                    <Input type="email" {...field} />
+                    <Input placeholder="name@company.com" type="email" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -108,9 +115,9 @@ export function AddUserDialog({
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Password</FormLabel>
+                  <FormLabel required>Password</FormLabel>
                   <FormControl>
-                    <Input type="password" {...field} />
+                    <Input placeholder="Minimum 6 characters" type="password" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -122,9 +129,9 @@ export function AddUserDialog({
               name="role"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Role</FormLabel>
+                  <FormLabel required>Role</FormLabel>
                   <FormControl>
-                    <select {...field} className="w-full border p-2">
+                    <select {...field} className="w-full border-2 border-black bg-white h-10 px-3 text-sm">
                       <option value="staff">Staff</option>
                       <option value="admin">Admin</option>
                     </select>

@@ -250,7 +250,7 @@ export function Campaigns() {
     <div className="space-y-3">
       <Button variant="outline" size="sm" className="border-2 border-black font-bold" onClick={load}><RefreshCw className="w-4 h-4 mr-1" />Refresh</Button>
       <div className="border-2 border-black overflow-x-auto">
-        <table className="w-full text-sm min-w-[720px]">
+        <table className="app-table w-full text-sm min-w-[720px]">
           <thead><tr className="text-left text-xs uppercase font-black border-b-2 border-black">{["Campaign", "Channel", "Date", "Message", "Sent", "Delivered", "Read", "Replied", "Failed", "Skipped"].map((h) => <th key={h} className="p-3">{h}</th>)}</tr></thead>
           <tbody>
             {rows.map((c) => (

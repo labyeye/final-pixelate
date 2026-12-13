@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { creator } from "@/lib/created-by";
 import * as svc from "@/lib/services";
 import { generateQuotationId } from "@/lib/quotation-models";
 import { getDb } from "@/lib/mongodb";
@@ -77,7 +78,7 @@ export async function POST(request: NextRequest) {
       updatedAt: new Date(),
     };
 
-    const result = await col.insertOne(newQuotation);
+    const result = await col.insertOne(Object.assign(newQuotation, await creator(auth)));
 
     const created = await col.findOne({ _id: result.insertedId });
 

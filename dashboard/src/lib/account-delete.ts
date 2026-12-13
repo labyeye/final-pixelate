@@ -21,9 +21,9 @@ const SPECS: Record<string, Spec> = {
 export const deletable = (product: string) => product in SPECS;
 
 // Each product connects with its own URI (the same one its backend uses); the database is the one named in that URI.
-const URI_ENV: Record<string, string> = { hrms: "NESTHR_MONGO_URI", leads: "NESTLEADS_MONGO_URI", gym: "NESTGYM_MONGO_URI" };
+const URI_ENV: Record<string, string> = { hrms: "NESTHR_MONGO_URI", leads: "NESTLEADS_MONGO_URI", gym: "NESTGYM_MONGO_URI", play: "NESTPLAY_MONGO_URI" };
 declare global { var _acctDelClients: Record<string, Promise<MongoClient>> | undefined }
-const productDb = async (product: string, _oid?: ObjectId): Promise<Db> => {
+export const productDb = async (product: string, _oid?: ObjectId): Promise<Db> => {
   const uri = process.env[URI_ENV[product]];
   if (!uri) throw new Error(`Not configured: add ${URI_ENV[product]} to the dashboard .env`);
   const clients = (global._acctDelClients ??= {});

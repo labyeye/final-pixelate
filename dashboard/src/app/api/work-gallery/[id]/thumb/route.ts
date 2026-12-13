@@ -5,7 +5,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
   const { id } = await params;
   const item: any = await svc.findById("workGallery", id);
   const src: string = item?.thumbnailBase64 || "";
-  const m = /^data:([^;]+);base64,(.*)$/s.exec(src);
+  const m = /^data:([^;]+);base64,([\s\S]*)$/.exec(src);
   if (!m) return new Response(null, { status: 404, headers: { "Access-Control-Allow-Origin": "*" } });
   return new Response(Buffer.from(m[2], "base64"), {
     headers: {

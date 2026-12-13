@@ -87,6 +87,19 @@ export default function WhatsAppSendPage() {
   const [sending, setSending] = useState(false);
   const [lastResult, setLastResult] = useState<{ success: boolean; messageId?: string } | null>(null);
 
+  // the step lives in the URL, so the browser Back button walks the flow instead of leaving it
+  const [step, setStep] = useState(1);
+  useEffect(() => {
+    window.history.replaceState(null, "", window.location.pathname);
+    const sync = () => setStep(Number(new URLSearchParams(window.location.search).get("step")) || 1);
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+  const goTo = (n: number) => {
+    window.history.pushState(null, "", n === 1 ? window.location.pathname : `?step=${n}`);
+    setStep(n);
+  };
+
   useEffect(() => {
     apiFetch("/api/whatsapp-templates?status=APPROVED")
       .then((res) => res.json())
@@ -232,7 +245,7 @@ export default function WhatsAppSendPage() {
 
       if (res.ok && data?.success) {
         setLastResult({ success: true, messageId: data.messageId });
-        toast({ title: "Message sent!", description: `Delivered to ${effectivePhone}` });
+        toast({ title: "Message sent!", description: `Sent to ${effectivePhone}` });
       } else {
         setLastResult({ success: false });
         toast({
@@ -250,28 +263,52 @@ export default function WhatsAppSendPage() {
   }
 
   const variables = bodyVarNums;
+  const phoneOk = effectivePhone.replace(/\D/g, "").length >= 10;
+  const reachable = [true, phoneOk, phoneOk && !!selectedTemplate];
+  const steps = [
+    { title: "Recipient", detail: phoneOk ? selectedClient?.name || effectivePhone : "Who is this for?" },
+    { title: "Template", detail: selectedTemplate?.name.replace(/_/g, " ") || "Pick an approved message" },
+    { title: "Review & send", detail: "Fill details and confirm" },
+  ];
+  // a step that is no longer valid (e.g. Back after clearing the phone) falls back
+  const current = reachable[step - 1] ? step : 1;
+  const missing = variables.filter((n) => !variableValues[String(n)]?.trim()).length;
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="mb-6">
-          <div className="flex items-center gap-3 mb-1">
-            <div className="w-9 h-9 rounded-xl bg-[#25D366] flex items-center justify-center">
-              <WhatsAppIcon className="w-5 h-5 text-white" />
-            </div>
-            <h1 className="text-2xl font-bold text-gray-900">Send WhatsApp Message</h1>
-          </div>
-          <p className="text-sm text-gray-500 ml-12">
-            Select a client and a template, fill in the variables, then send.
-          </p>
-        </div>
+    <div className="space-y-4 font-headline">
+      <header>
+        <h1 className="flex items-center gap-2 text-3xl font-bold tracking-tight">
+          <WhatsAppIcon className="h-7 w-7 text-[#25D366]" /> Send Message
+        </h1>
+        <p className="text-muted-foreground">Send an approved WhatsApp template in three steps.</p>
+      </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left panel: recipient + template picker */}
-          <div className="lg:col-span-2 space-y-5">
+      <ol className="grid border-2 border-black bg-white sm:grid-cols-3">
+        {steps.map((item, i) => (
+          <li key={item.title} className="border-b-2 border-black last:border-b-0 sm:border-b-0 sm:border-r-2 sm:last:border-r-0">
+            <button
+              type="button"
+              disabled={!reachable[i]}
+              onClick={() => goTo(i + 1)}
+              aria-current={current === i + 1 ? "step" : undefined}
+              className={cn("flex w-full items-center gap-3 px-4 py-3 text-left disabled:opacity-50", current === i + 1 && "bg-[#024BAB]/10")}
+            >
+              <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center border-2 border-black text-sm font-bold", current === i + 1 ? "bg-[#024BAB] text-white" : current > i + 1 ? "bg-[#25D366] text-white" : "bg-white")}>
+                {current > i + 1 ? "✓" : i + 1}
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-bold">{item.title}</span>
+                <span className="block truncate text-xs text-muted-foreground">{item.detail}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      {current === 1 && (
+        <div className="mx-auto max-w-2xl space-y-4">
             {/* Recipient */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+            <div className="border-2 border-black bg-white p-5">
               <h2 className="text-sm font-semibold text-gray-700 mb-4 flex items-center gap-2">
                 <User className="w-4 h-4" /> Recipient
               </h2>
@@ -350,8 +387,18 @@ export default function WhatsAppSendPage() {
               </div>
             </div>
 
+          <div className="flex justify-end">
+            <Button disabled={!phoneOk} onClick={() => goTo(2)}>
+              Next: Template
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {current === 2 && (
+        <div className="space-y-4">
             {/* Template picker */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+            <div className="border-2 border-black bg-white p-5">
               <h2 className="text-sm font-semibold text-gray-700 mb-4 flex items-center gap-2">
                 <FileText className="w-4 h-4" /> Choose a Template
               </h2>
@@ -380,7 +427,7 @@ export default function WhatsAppSendPage() {
                   </p>
                 </div>
               ) : (
-                <div className="grid gap-3 max-h-[420px] overflow-y-auto pr-1">
+                <div className="grid gap-3 md:grid-cols-2 max-h-[52vh] overflow-y-auto pr-1">
                   {filteredTemplates.map((t) => {
                     const isSelected = selectedTemplate?._id === t._id;
                     return (
@@ -429,13 +476,32 @@ export default function WhatsAppSendPage() {
                 </div>
               )}
             </div>
+          <div className="flex justify-between">
+            <Button variant="outline" onClick={() => goTo(1)}>
+              Back
+            </Button>
+            <Button disabled={!selectedTemplate} onClick={() => goTo(3)}>
+              Next: Review
+            </Button>
           </div>
+        </div>
+      )}
 
-          {/* Right panel: variables + preview + send */}
-          <div className="space-y-5">
+      {current === 3 && selectedTemplate && (
+        <div className="grid items-start gap-4 lg:grid-cols-2">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-3 border-2 border-black bg-white p-4">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold">{selectedClient?.name || "Manual number"}</p>
+                <p className="text-xs text-muted-foreground">+{effectivePhone.replace(/^\+/, "")}</p>
+              </div>
+              <Button variant="outline" size="sm" onClick={() => goTo(1)}>
+                Change
+              </Button>
+            </div>
             {/* Document attachment */}
             {selectedTemplate && needsDocument && (
-              <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+              <div className="border-2 border-black bg-white p-5">
                 <h2 className="text-sm font-semibold text-gray-700 mb-1 flex items-center gap-2">
                   <Paperclip className="w-4 h-4" /> Attach PDF
                 </h2>
@@ -492,7 +558,7 @@ export default function WhatsAppSendPage() {
 
             {/* Variables */}
             {selectedTemplate && variables.length > 0 && (
-              <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+              <div className="border-2 border-black bg-white p-5">
                 <h2 className="text-sm font-semibold text-gray-700 mb-4">
                   Fill Variables
                 </h2>
@@ -518,9 +584,11 @@ export default function WhatsAppSendPage() {
               </div>
             )}
 
+          </div>
+          <div className="space-y-4">
             {/* Preview */}
             {selectedTemplate && (
-              <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+              <div className="border-2 border-black bg-white p-5">
                 <h2 className="text-sm font-semibold text-gray-700 mb-3">Preview</h2>
                 <div className="bg-[#ECE5DD] rounded-xl p-3">
                   <div className="bg-white rounded-lg p-3 shadow-sm max-w-[260px] ml-auto">
@@ -544,14 +612,11 @@ export default function WhatsAppSendPage() {
                         </span>
                       </div>
                     )}
-                    <p
-                      className="text-xs text-gray-800 whitespace-pre-wrap leading-relaxed"
-                      dangerouslySetInnerHTML={{
-                        __html: renderBodyPreview(selectedTemplate.body, variableValues)
-                          .replace(/\*(.+?)\*/g, "<strong>$1</strong>")
-                          .replace(/\n/g, "<br/>"),
-                      }}
-                    />
+                    <p className="text-xs text-gray-800 whitespace-pre-wrap leading-relaxed">
+                      {renderBodyPreview(selectedTemplate.body, variableValues)
+                        .split(/\*(.+?)\*/g)
+                        .map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
+                    </p>
                     {selectedTemplate.footer && (
                       <p className="text-[10px] text-gray-400 mt-2 border-t pt-1">
                         {selectedTemplate.footer}
@@ -565,74 +630,46 @@ export default function WhatsAppSendPage() {
               </div>
             )}
 
-            {/* Send button */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-              {lastResult?.success && (
-                <div className="flex items-center gap-2 text-green-600 bg-green-50 rounded-lg p-3 mb-4 text-sm">
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <div>
-                    <p className="font-medium">Sent successfully!</p>
-                    {lastResult.messageId && (
-                      <p className="text-xs text-green-500 mt-0.5 break-all">
-                        ID: {lastResult.messageId}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {lastResult?.success === false && (
-                <div className="flex items-center gap-2 text-red-600 bg-red-50 rounded-lg p-3 mb-4 text-sm">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <p>Failed to send. Check the phone number and template.</p>
-                </div>
-              )}
-
-              <Button
-                className="w-full bg-green-500 hover:bg-green-600 text-white gap-2"
-                disabled={!canSend || sending}
-                onClick={handleSend}
-              >
-                {sending ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                    Sending…
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-4 h-4" />
-                    Send Message
-                  </>
-                )}
+            {lastResult?.success && (
+              <p className="flex items-center gap-2 border-2 border-green-600 bg-green-50 p-3 text-sm font-bold text-green-700">
+                <CheckCircle2 className="h-4 w-4 shrink-0" /> Sent successfully.
+              </p>
+            )}
+            {lastResult?.success === false && (
+              <p className="flex items-center gap-2 border-2 border-red-600 bg-red-50 p-3 text-sm font-bold text-red-700">
+                <AlertCircle className="h-4 w-4 shrink-0" /> Failed to send. Check the phone number and template.
+              </p>
+            )}
+            <div className="flex justify-between gap-2">
+              <Button variant="outline" onClick={() => goTo(2)}>
+                Back
               </Button>
-
-              {!selectedTemplate && (
-                <p className="text-xs text-gray-400 text-center mt-2">
-                  Select a template first
-                </p>
-              )}
-              {selectedTemplate && !effectivePhone && (
-                <p className="text-xs text-gray-400 text-center mt-2">
-                  Enter a phone number to send
-                </p>
-              )}
-              {selectedTemplate &&
-                effectivePhone &&
-                variables.length > 0 &&
-                !variables.every((_, i) => variableValues[String(i + 1)]?.trim()) && (
-                  <p className="text-xs text-gray-400 text-center mt-2">
-                    Fill all variables to enable send
-                  </p>
-                )}
-              {selectedTemplate && effectivePhone && needsDocument && !documentMediaId && (
-                <p className="text-xs text-gray-400 text-center mt-2">
-                  Attach a PDF to enable send
-                </p>
+              {lastResult?.success ? (
+                <Button
+                  onClick={() => {
+                    clearClient();
+                    setSelectedTemplate(null);
+                    setLastResult(null);
+                    goTo(1);
+                  }}
+                >
+                  Send another
+                </Button>
+              ) : (
+                <Button className="bg-[#25D366] text-white hover:bg-[#1fb858]" disabled={!canSend || sending} onClick={handleSend}>
+                  {sending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Send className="mr-2 h-4 w-4" />}
+                  Send Message
+                </Button>
               )}
             </div>
+            {!canSend && (
+              <p className="text-right text-xs text-muted-foreground">
+                {missing > 0 ? `Fill ${missing} more field${missing > 1 ? "s" : ""}` : "Attach the PDF"} to enable send.
+              </p>
+            )}
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

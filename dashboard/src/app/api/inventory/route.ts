@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { creator } from "@/lib/created-by";
 import * as svc from "@/lib/services";
 import { requireAuth } from "@/lib/require-auth";
 
@@ -22,7 +23,7 @@ export async function POST(request: NextRequest) {
   if (auth.error) return auth.error;
   try {
     const body = await request.json();
-    const created = await svc.createInventory(body);
+    const created = await svc.createInventory({ ...body, ...(await creator(auth)) });
     return NextResponse.json(created, { status: 201 });
   } catch (e: any) {
     console.error("Error creating inventory", e);

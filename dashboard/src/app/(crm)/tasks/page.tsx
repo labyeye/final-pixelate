@@ -204,7 +204,7 @@ export default function TasksPage() {
 
       {view === "list" && (
         <div className="nb-rise overflow-x-auto border-2 border-black bg-card shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-          <table className="w-full min-w-[720px] text-sm">
+          <table className="app-table w-full min-w-[720px] text-sm">
             <thead className="border-b-2 border-black bg-muted/60 text-left text-[11px] font-black uppercase">
               <tr>{["Task", "Status", "Priority", "Assignee", "Project", "Due"].map((h) => <th key={h} className="px-3 py-2">{h}</th>)}</tr>
             </thead>

@@ -1,7 +1,7 @@
 "use client";
 
 import { apiFetch } from "@/lib/api-fetch";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import {
   navGroups,
@@ -13,29 +13,21 @@ import {
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Switch } from "@/components/ui/switch";
+import { ClientAvatar } from "@/components/ui/client-avatar";
 import { useToast } from "@/hooks/use-toast";
 import {
   Loader2,
   Save,
   Users,
   UserCheck,
-  ChevronRight,
-  ChevronDown,
   ShieldAlert,
   FileText,
 } from "lucide-react";
@@ -59,7 +51,9 @@ function StaffPermissions() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
 
-  const [openPages, setOpenPages] = useState<Record<string, Set<string>>>({});
+  const [selectedId, setSelectedId] = useState("");
+  const [query, setQuery] = useState("");
+  const [dirty, setDirty] = useState<string[]>([]);
 
   useEffect(() => {
     (async () => {
@@ -94,32 +88,6 @@ function StaffPermissions() {
     })();
   }, []);
 
-  const togglePermission = (
-    userId: string,
-    href: string,
-    perm: keyof NonNullable<ManagedUser["pagePermissions"]>,
-  ) =>
-    setStaffUsers((prev) =>
-      prev.map((u) => {
-        if (u.id !== userId) return u;
-        const perms = { ...(u.pagePermissions || {}) } as Record<string, any>;
-        perms[href] = perms[href] || {
-          add: false,
-          view: false,
-          edit: false,
-          delete: false,
-        };
-        perms[href][perm] = !perms[href][perm];
-
-        const anyTrue = Object.values(perms[href]).some(Boolean);
-        const allowedPages = anyTrue
-          ? Array.from(new Set([...(u.allowedPages || []), href]))
-          : (u.allowedPages || []).filter((p) => p !== href);
-
-        return { ...u, pagePermissions: perms, allowedPages };
-      }),
-    );
-
   const save = async (staff: ManagedUser) => {
     setSaving(staff.id);
     try {
@@ -142,6 +110,7 @@ function StaffPermissions() {
         }),
       });
       if (!res.ok) throw new Error("Failed to save");
+      setDirty((prev) => prev.filter((id) => id !== staff.id));
       toast({
         title: "Saved",
         description: `Permissions updated for ${staff.name}`,
@@ -157,44 +126,25 @@ function StaffPermissions() {
     }
   };
 
-  const setPermission = (
-    userId: string,
-    href: string,
-    perm: keyof NonNullable<ManagedUser["pagePermissions"]>,
-    value: boolean,
-  ) =>
+  /** Apply the same flags to one or many pages of one person. */
+  const patch = (userId: string, hrefs: string[], change: (old: Record<string, boolean>) => Record<string, boolean>) => {
+    setDirty((prev) => (prev.includes(userId) ? prev : [...prev, userId]));
     setStaffUsers((prev) =>
       prev.map((u) => {
         if (u.id !== userId) return u;
-        const perms = { ...(u.pagePermissions || {}) } as Record<string, any>;
-        perms[href] = perms[href] || {
-          add: false,
-          view: false,
-          edit: false,
-          delete: false,
-        };
-        perms[href][perm] = value;
-
-        const anyTrue = Object.values(perms[href]).some(Boolean);
-        const allowedPages = anyTrue
-          ? Array.from(new Set([...(u.allowedPages || []), href]))
-          : (u.allowedPages || []).filter((p) => p !== href);
-
+        const perms: Record<string, any> = { ...(u.pagePermissions || {}) };
+        for (const href of hrefs) perms[href] = change({ view: false, add: false, edit: false, delete: false, ...perms[href] });
+        const allowedPages = Object.keys(perms).filter((h) => Object.values(perms[h]).some(Boolean));
         return { ...u, pagePermissions: perms, allowedPages };
       }),
     );
+  };
 
-  const isPageOpen = (userId: string, href: string) =>
-    !!(openPages[userId] && openPages[userId].has(href));
-  const togglePageOpen = (userId: string, href: string) =>
-    setOpenPages((prev) => {
-      const copy: Record<string, Set<string>> = { ...prev };
-      const setForUser = new Set(copy[userId] ? Array.from(copy[userId]) : []);
-      if (setForUser.has(href)) setForUser.delete(href);
-      else setForUser.add(href);
-      copy[userId] = setForUser;
-      return copy;
-    });
+  // add / edit / delete make no sense on a page the person cannot open
+  const setPermission = (userId: string, href: string, perm: "view" | "add" | "edit" | "delete", value: boolean) =>
+    patch(userId, [href], (old) =>
+      perm === "view" && !value ? { view: false, add: false, edit: false, delete: false } : { ...old, [perm]: value, view: perm === "view" ? value : old.view || value },
+    );
 
   if (loading) {
     return (
@@ -212,198 +162,112 @@ function StaffPermissions() {
     );
   }
 
-  return (
-    <Accordion type="single" collapsible className="w-full space-y-2">
-      {staffUsers.map((staff) => (
-        <AccordionItem
-          key={staff.id}
-          value={staff.id}
-          className="border-2 border-black rounded-lg overflow-hidden"
-        >
-          <AccordionTrigger className="px-4 hover:no-underline hover:bg-muted/50 transition-colors">
-            <div className="flex items-center gap-3 text-left">
-              <div className="w-8 h-8 rounded-md bg-primary text-primary-foreground flex items-center justify-center font-black text-sm border-2 border-black">
-                {staff.name.charAt(0).toUpperCase()}
-              </div>
-              <div>
-                <p className="font-black text-sm">{staff.name}</p>
-                <p className="text-xs text-muted-foreground font-normal">
-                  {staff.email}
-                </p>
-              </div>
-              <Badge
-                variant="outline"
-                className="ml-2 border-black font-bold text-xs"
-              >
-                {
-                  Object.keys(staff.pagePermissions || {}).filter((h) => {
-                    const p = staff.pagePermissions?.[h] || {};
-                    return !!(p.view || p.add || p.edit || p.delete);
-                  }).length
-                }{" "}
-                pages
-              </Badge>
-            </div>
-          </AccordionTrigger>
-          <AccordionContent className="px-4 pb-4 pt-2 border-t-2 border-black bg-muted/20">
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 pt-4">
-              {navGroups.map((group) => {
-                if (group.items.length === 0) return null;
-                if (group.title === "Nest HR") return null;
-                return (
-                  <div key={group.title} className="space-y-3">
-                    <h4 className="text-xs font-black text-muted-foreground uppercase tracking-widest">
-                      {group.title}
-                    </h4>
-                    <div className="space-y-2">
-                      {group.items.map((item) => {
-                        const perms = staff.pagePermissions?.[item.href] || {
-                          add: false,
-                          view: false,
-                          edit: false,
-                          delete: false,
-                        };
-                        const idBase = `staff-${staff.id}-${item.href}`;
-                        const open = isPageOpen(staff.id, item.href);
-                        return (
-                          <div
-                            key={item.href}
-                            className="border-b border-transparent last:border-b-0"
-                          >
-                            <div className="flex items-center justify-between py-2">
-                              <div className="flex items-center gap-2">
-                                <Label className="text-sm font-semibold flex items-center gap-1.5">
-                                  <item.icon className="w-3.5 h-3.5 text-muted-foreground" />
-                                  {item.label}
-                                </Label>
-                                {item.adminOnly && (
-                                  <span
-                                    title="Admin-only page — grant access carefully"
-                                    className="flex items-center gap-0.5 text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-300 rounded px-1 py-0.5 leading-none"
-                                  >
-                                    <ShieldAlert className="w-2.5 h-2.5" />
-                                    Admin
-                                  </span>
-                                )}
-                              </div>
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  togglePageOpen(staff.id, item.href)
-                                }
-                                aria-expanded={open}
-                                className="p-1 rounded hover:bg-muted/30"
-                              >
-                                {open ? (
-                                  <ChevronDown className="w-4 h-4" />
-                                ) : (
-                                  <ChevronRight className="w-4 h-4" />
-                                )}
-                              </button>
-                            </div>
+  const groups = navGroups.filter((g) => g.items.length > 0 && g.title !== "Nest HR");
+  const pageCount = (u: ManagedUser) => Object.values(u.pagePermissions || {}).filter((p) => Object.values(p).some(Boolean)).length;
+  const q = query.trim().toLowerCase();
+  const listed = staffUsers.filter((u) => `${u.name} ${u.email}`.toLowerCase().includes(q));
+  const staff = staffUsers.find((u) => u.id === selectedId) ?? staffUsers[0];
+  const allHrefs = groups.flatMap((g) => g.items.map((i) => i.href));
 
-                            {open && (
-                              <div className="flex items-center gap-3 pl-8 pb-2">
-                                <div className="flex items-center gap-1">
-                                  <Checkbox
-                                    id={`${idBase}-view`}
-                                    checked={!!perms.view}
-                                    onCheckedChange={(v) =>
-                                      setPermission(
-                                        staff.id,
-                                        item.href,
-                                        "view",
-                                        !!v,
-                                      )
-                                    }
-                                    className="border-2 border-black"
-                                  />
-                                  <span className="text-xs font-semibold">
-                                    View
-                                  </span>
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <Checkbox
-                                    id={`${idBase}-add`}
-                                    checked={!!perms.add}
-                                    onCheckedChange={(v) =>
-                                      setPermission(
-                                        staff.id,
-                                        item.href,
-                                        "add",
-                                        !!v,
-                                      )
-                                    }
-                                    className="border-2 border-black"
-                                  />
-                                  <span className="text-xs font-semibold">
-                                    Add
-                                  </span>
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <Checkbox
-                                    id={`${idBase}-edit`}
-                                    checked={!!perms.edit}
-                                    onCheckedChange={(v) =>
-                                      setPermission(
-                                        staff.id,
-                                        item.href,
-                                        "edit",
-                                        !!v,
-                                      )
-                                    }
-                                    className="border-2 border-black"
-                                  />
-                                  <span className="text-xs font-semibold">
-                                    Edit
-                                  </span>
-                                </div>
-                                <div className="flex items-center gap-1">
-                                  <Checkbox
-                                    id={`${idBase}-delete`}
-                                    checked={!!perms.delete}
-                                    onCheckedChange={(v) =>
-                                      setPermission(
-                                        staff.id,
-                                        item.href,
-                                        "delete",
-                                        !!v,
-                                      )
-                                    }
-                                    className="border-2 border-black"
-                                  />
-                                  <span className="text-xs font-semibold">
-                                    Delete
-                                  </span>
-                                </div>
-                              </div>
+  return (
+    <div className="grid items-start gap-4 lg:grid-cols-[280px_1fr]">
+      <aside className="border-2 border-black bg-white">
+        <div className="border-b-2 border-black p-3">
+          <Input placeholder="Search staff" value={query} onChange={(e) => setQuery(e.target.value)} className="h-9" />
+        </div>
+        <div className="max-h-[65vh] overflow-y-auto">
+          {listed.map((u) => (
+            <button
+              key={u.id}
+              type="button"
+              onClick={() => setSelectedId(u.id)}
+              className={`flex w-full items-center gap-3 border-b border-black/10 px-3 py-3 text-left ${u.id === staff.id ? "bg-[#024BAB]/10" : "hover:bg-muted/50"}`}
+            >
+              <ClientAvatar name={u.name} className="mr-0 h-9 w-9 shrink-0 text-sm" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-bold">{u.name}</span>
+                <span className="block truncate text-xs text-muted-foreground">{u.email}</span>
+              </span>
+              <span className={`shrink-0 text-xs font-bold ${dirty.includes(u.id) ? "text-amber-600" : "text-muted-foreground"}`}>
+                {dirty.includes(u.id) ? "Unsaved" : pageCount(u)}
+              </span>
+            </button>
+          ))}
+        </div>
+      </aside>
+
+      <section className="min-w-0 border-2 border-black bg-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black p-4">
+          <div>
+            <h2 className="text-lg font-bold">{staff.name}</h2>
+            <p className="text-xs text-muted-foreground">
+              {pageCount(staff)} of {allHrefs.length} pages visible. Unticked pages are hidden from their sidebar.
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => patch(staff.id, allHrefs, (old) => ({ ...old, view: true }))}>
+              View all
+            </Button>
+            <Button variant="outline" onClick={() => patch(staff.id, allHrefs, () => ({ view: false, add: false, edit: false, delete: false }))}>
+              Clear
+            </Button>
+            <Button onClick={() => save(staff)} disabled={saving === staff.id || !dirty.includes(staff.id)}>
+              {saving === staff.id ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+              Save Changes
+            </Button>
+          </div>
+        </div>
+        <div className="max-h-[65vh] overflow-auto">
+          <table className="w-full text-sm">
+            <thead className="sticky top-0 z-10 bg-[#EEF3FB]">
+              <tr className="border-b-2 border-black text-xs uppercase tracking-wider">
+                <th className="px-4 py-3 text-left">Page</th>
+                {(["view", "add", "edit", "delete"] as const).map((p) => (
+                  <th key={p} className="w-20 px-2 py-3 text-center">{p}</th>
+                ))}
+                <th className="w-20 px-2 py-3 text-center">All</th>
+              </tr>
+            </thead>
+            <tbody>
+              {groups.map((group) => (
+                <Fragment key={group.title}>
+                  <tr className="border-b border-black/10 bg-muted/60">
+                    <td colSpan={6} className="px-4 py-1.5 text-[11px] font-bold uppercase tracking-widest text-muted-foreground">{group.title}</td>
+                  </tr>
+                  {group.items.map((item) => {
+                    const perms: Record<string, boolean | undefined> = staff.pagePermissions?.[item.href] || {};
+                    const full = (["view", "add", "edit", "delete"] as const).every((p) => perms[p]);
+                    return (
+                      <tr key={item.href} className="border-b border-black/10 hover:bg-[#024BAB]/5">
+                        <td className="px-4 py-2">
+                          <span className="flex items-center gap-2 font-medium">
+                            <item.icon className="h-4 w-4 text-muted-foreground" />
+                            {item.label}
+                            {item.adminOnly && (
+                              <span title="Admin-only page — grant access carefully" className="flex items-center gap-0.5 border border-amber-300 bg-amber-50 px-1 text-[10px] font-bold text-amber-700">
+                                <ShieldAlert className="h-2.5 w-2.5" /> Admin
+                              </span>
                             )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            <div className="flex justify-end pt-5 mt-4 border-t-2 border-black/10">
-              <Button
-                onClick={() => save(staff)}
-                disabled={saving === staff.id}
-                className="border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-black"
-              >
-                {saving === staff.id ? (
-                  <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                ) : (
-                  <Save className="w-4 h-4 mr-2" />
-                )}
-                {saving === staff.id ? "Saving…" : "Save Changes"}
-              </Button>
-            </div>
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+                          </span>
+                        </td>
+                        {(["view", "add", "edit", "delete"] as const).map((p) => (
+                          <td key={p} className="px-2 py-2 text-center">
+                            <Checkbox aria-label={`${p} ${item.label}`} checked={!!perms[p]} onCheckedChange={(v) => setPermission(staff.id, item.href, p, !!v)} />
+                          </td>
+                        ))}
+                        <td className="px-2 py-2 text-center">
+                          <Switch aria-label={`Full access to ${item.label}`} checked={full} onCheckedChange={(v) => patch(staff.id, [item.href], () => ({ view: v, add: v, edit: v, delete: v }))} />
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -471,69 +335,38 @@ function ClientPermissions() {
   }
 
   return (
-    <div className="space-y-6">
-      {}
-      <div className="flex items-start gap-3 p-4 rounded-lg border-2 border-black bg-amber-50">
-        <UserCheck className="w-5 h-5 mt-0.5 text-amber-600 shrink-0" />
-        <p className="text-sm font-semibold text-amber-800">
-          These settings apply to{" "}
-          <span className="font-black">all clients</span>. Toggling a page
-          on/off will show or hide it in every client's portal sidebar
-          immediately.
-        </p>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-black bg-white p-4">
+        <div className="flex items-start gap-3">
+          <UserCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#024BAB]" />
+          <div>
+            <p className="font-bold">What every client sees in their portal</p>
+            <p className="text-xs text-muted-foreground">
+              Applies to all clients. {allowedPages.length} of {clientNavItems.length} pages enabled.
+            </p>
+          </div>
+        </div>
+        <Button onClick={save} disabled={saving}>
+          {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+          Save Changes
+        </Button>
       </div>
 
-      {/* Grouped page toggles */}
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
         {clientPortalGroups.map((group) => (
-          <div key={group.title} className="space-y-3">
-            <h4 className="text-xs font-black text-muted-foreground uppercase tracking-widest">
-              {group.title}
-            </h4>
-            <div className="space-y-2">
-              {group.items.map((item) => {
-                const checked = allowedPages.includes(item.href);
-                const id = `client-global-${item.href}`;
-                return (
-                  <div key={item.href} className="flex items-center gap-2">
-                    <Checkbox
-                      id={id}
-                      checked={checked}
-                      onCheckedChange={() => toggle(item.href)}
-                      className="border-2 border-black"
-                    />
-                    <Label
-                      htmlFor={id}
-                      className="text-sm font-semibold cursor-pointer flex items-center gap-1.5"
-                    >
-                      <item.icon className="w-3.5 h-3.5 text-muted-foreground" />
-                      {item.label}
-                    </Label>
-                  </div>
-                );
-              })}
-            </div>
+          <div key={group.title} className="border-2 border-black bg-white">
+            <h4 className="border-b-2 border-black bg-[#024BAB]/5 px-4 py-2 text-xs font-bold uppercase tracking-wider">{group.title}</h4>
+            {group.items.map((item) => (
+              <label key={item.href} className="flex cursor-pointer items-center justify-between gap-3 border-b border-black/10 px-4 py-3 last:border-b-0 hover:bg-muted/40">
+                <span className="flex items-center gap-2 text-sm font-medium">
+                  <item.icon className="h-4 w-4 text-muted-foreground" />
+                  {item.label}
+                </span>
+                <Switch checked={allowedPages.includes(item.href)} onCheckedChange={() => toggle(item.href)} />
+              </label>
+            ))}
           </div>
         ))}
-      </div>
-
-      {/* Save button */}
-      <div className="flex items-center justify-between pt-4 border-t-2 border-black/10">
-        <p className="text-sm text-muted-foreground font-semibold">
-          {allowedPages.length} of {clientNavItems.length} pages enabled
-        </p>
-        <Button
-          onClick={save}
-          disabled={saving}
-          className="border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-black"
-        >
-          {saving ? (
-            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-          ) : (
-            <Save className="w-4 h-4 mr-2" />
-          )}
-          {saving ? "Saving…" : "Save Changes"}
-        </Button>
       </div>
     </div>
   );
@@ -603,146 +436,40 @@ function DocumentSettings() {
     );
   }
 
+  const documents = [
+    { key: "invoice", title: "Invoice", hint: "e.g. KTS/" },
+    { key: "receipt", title: "Receipt", hint: "e.g. RCPT/" },
+    { key: "quotation", title: "Quotation", hint: "e.g. PXL-" },
+  ];
+
   return (
-    <div className="space-y-8">
-      <div className="grid gap-8 md:grid-cols-2">
-        {/* Invoice Settings */}
-        <div className="space-y-4 p-4 border-2 border-black rounded-lg bg-muted/30">
-          <h3 className="font-black text-lg flex items-center gap-2">
-            <FileText className="w-5 h-5" />
-            Invoice Numbering
-          </h3>
-          <div className="space-y-2">
-            <Label htmlFor="invPrefix" className="font-bold">
-              Prefix
-            </Label>
-            <Input
-              id="invPrefix"
-              value={settings.invoicePrefix}
-              onChange={(e) =>
-                setSettings({ ...settings, invoicePrefix: e.target.value })
-              }
-              className="border-2 border-black font-semibold"
-              placeholder="e.g. KTS/"
-            />
-            <p className="text-xs text-muted-foreground font-medium">
-              Prefix added before the number (e.g. KTS/2024-2025/0001)
-            </p>
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="invStart" className="font-bold">
-              Starting Number
-            </Label>
-            <Input
-              id="invStart"
-              type="number"
-              value={settings.invoiceStartNumber}
-              onChange={(e) =>
-                setSettings({
-                  ...settings,
-                  invoiceStartNumber: parseInt(e.target.value) || 1,
-                })
-              }
-              className="border-2 border-black font-semibold"
-            />
-            <p className="text-xs text-muted-foreground font-medium">
-              The sequence will start from this number for new invoices.
-            </p>
-          </div>
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-black bg-white p-4">
+        <div>
+          <p className="font-bold">Document numbering</p>
+          <p className="text-xs text-muted-foreground">Prefix and starting number for new invoices, receipts and quotations.</p>
         </div>
-
-        {/* Receipt Settings */}
-        <div className="space-y-4 p-4 border-2 border-black rounded-lg bg-muted/30">
-          <h3 className="font-black text-lg flex items-center gap-2">
-            <FileText className="w-5 h-5" />
-            Receipt Numbering
-          </h3>
-          <div className="space-y-2">
-            <Label htmlFor="rcptPrefix" className="font-bold">
-              Prefix
-            </Label>
-            <Input
-              id="rcptPrefix"
-              value={settings.receiptPrefix}
-              onChange={(e) =>
-                setSettings({ ...settings, receiptPrefix: e.target.value })
-              }
-              className="border-2 border-black font-semibold"
-              placeholder="e.g. RCPT/"
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="rcptStart" className="font-bold">
-              Starting Number
-            </Label>
-            <Input
-              id="rcptStart"
-              type="number"
-              value={settings.receiptStartNumber}
-              onChange={(e) =>
-                setSettings({
-                  ...settings,
-                  receiptStartNumber: parseInt(e.target.value) || 1,
-                })
-              }
-              className="border-2 border-black font-semibold"
-            />
-          </div>
-        </div>
-
-        {/* Quotation Settings */}
-        <div className="space-y-4 p-4 border-2 border-black rounded-lg bg-muted/30">
-          <h3 className="font-black text-lg flex items-center gap-2">
-            <FileText className="w-5 h-5" />
-            Quotation Numbering
-          </h3>
-          <div className="space-y-2">
-            <Label htmlFor="quotPrefix" className="font-bold">
-              Prefix
-            </Label>
-            <Input
-              id="quotPrefix"
-              value={settings.quotationPrefix}
-              onChange={(e) =>
-                setSettings({ ...settings, quotationPrefix: e.target.value })
-              }
-              className="border-2 border-black font-semibold"
-              placeholder="e.g. PXL-"
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="quotStart" className="font-bold">
-              Starting Number
-            </Label>
-            <Input
-              id="quotStart"
-              type="number"
-              value={settings.quotationStartNumber}
-              onChange={(e) =>
-                setSettings({
-                  ...settings,
-                  quotationStartNumber: parseInt(e.target.value) || 1,
-                })
-              }
-              className="border-2 border-black font-semibold"
-            />
-          </div>
-        </div>
-      </div>
-
-      <div className="flex justify-end pt-4 border-t-2 border-black/10">
-        <Button
-          onClick={save}
-          disabled={saving}
-          className="border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all font-black"
-        >
-          {saving ? (
-            <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-          ) : (
-            <Save className="w-4 h-4 mr-2" />
-          )}
-          {saving ? "Saving…" : "Save Changes"}
+        <Button onClick={save} disabled={saving}>
+          {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}
+          Save Changes
         </Button>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3">
+        {documents.map(({ key, title, hint }) => (
+          <div key={key} className="space-y-3 border-2 border-black bg-white p-4">
+            <h3 className="flex items-center gap-2 font-bold">
+              <FileText className="h-4 w-4 text-[#024BAB]" /> {title}
+            </h3>
+            <div className="space-y-1">
+              <Label htmlFor={`${key}-prefix`}>Prefix</Label>
+              <Input id={`${key}-prefix`} placeholder={hint} value={settings[`${key}Prefix`]} onChange={(e) => setSettings({ ...settings, [`${key}Prefix`]: e.target.value })} />
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor={`${key}-start`}>Starting Number</Label>
+              <Input id={`${key}-start`} type="number" min={1} placeholder="1" value={settings[`${key}StartNumber`]} onChange={(e) => setSettings({ ...settings, [`${key}StartNumber`]: parseInt(e.target.value) || 1 })} />
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -772,96 +499,34 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="space-y-8 font-headline max-w-5xl">
-      {/* Page header */}
+    <div className="space-y-4 font-headline">
       <header>
-        <h1 className="text-5xl font-black tracking-tighter">SETTINGS</h1>
-        <p className="text-muted-foreground text-lg mt-1">
-          Manage sidebar visibility for staff members and client portals.
-        </p>
+        <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
+        <p className="text-muted-foreground">Team access, client portal and document numbering.</p>
       </header>
 
       <Tabs defaultValue="staff" className="w-full">
-        <TabsList className="border-2 border-black rounded-lg p-1 h-auto gap-1 bg-muted/50 mb-6">
-          <TabsTrigger
-            value="staff"
-            className="font-black data-[state=active]:border-2 data-[state=active]:border-black data-[state=active]:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] rounded-md px-5 py-2 flex items-center gap-2"
-          >
-            <Users className="w-4 h-4" />
-            Staff Permissions
+        <TabsList className="h-auto gap-1 rounded-none border-2 border-black bg-white p-1">
+          <TabsTrigger value="staff" className="gap-2 rounded-none px-5 py-2 font-bold data-[state=active]:bg-[#024BAB] data-[state=active]:text-white">
+            <Users className="h-4 w-4" /> Staff Permissions
           </TabsTrigger>
-          <TabsTrigger
-            value="clients"
-            className="font-black data-[state=active]:border-2 data-[state=active]:border-black data-[state=active]:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] rounded-md px-5 py-2 flex items-center gap-2"
-          >
-            <UserCheck className="w-4 h-4" />
-            Client Portal
+          <TabsTrigger value="clients" className="gap-2 rounded-none px-5 py-2 font-bold data-[state=active]:bg-[#024BAB] data-[state=active]:text-white">
+            <UserCheck className="h-4 w-4" /> Client Portal
           </TabsTrigger>
-          <TabsTrigger
-            value="documents"
-            className="font-black data-[state=active]:border-2 data-[state=active]:border-black data-[state=active]:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] rounded-md px-5 py-2 flex items-center gap-2"
-          >
-            <FileText className="w-4 h-4" />
-            Documents
+          <TabsTrigger value="documents" className="gap-2 rounded-none px-5 py-2 font-bold data-[state=active]:bg-[#024BAB] data-[state=active]:text-white">
+            <FileText className="h-4 w-4" /> Documents
           </TabsTrigger>
         </TabsList>
 
-        {/* ── Staff Tab ─────────────────────────────────────────────── */}
-        <TabsContent value="staff">
-          <Card className="border-2 border-black">
-            <CardHeader className="border-b-2 border-black">
-              <CardTitle className="font-black tracking-tight text-xl flex items-center gap-2">
-                <Users className="w-5 h-5" />
-                Staff Sidebar Permissions
-              </CardTitle>
-              <CardDescription className="font-semibold">
-                Choose which sidebar pages each staff member can see. Unchecked
-                pages are hidden from their navigation.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <StaffPermissions />
-            </CardContent>
-          </Card>
+        {/* forceMount keeps unsaved ticks when switching tabs */}
+        <TabsContent value="staff" forceMount className="data-[state=inactive]:hidden">
+          <StaffPermissions />
         </TabsContent>
-
-        {/* ── Client Tab ────────────────────────────────────────────── */}
         <TabsContent value="clients">
-          <Card className="border-2 border-black">
-            <CardHeader className="border-b-2 border-black">
-              <CardTitle className="font-black tracking-tight text-xl flex items-center gap-2">
-                <UserCheck className="w-5 h-5" />
-                Client Portal Visibility
-              </CardTitle>
-              <CardDescription className="font-semibold">
-                Control which pages clients can see in their portal sidebar.
-                "Client Portal Exclusive" pages are client-only routes. All
-                other pages are shared dashboard routes accessible to clients.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <ClientPermissions />
-            </CardContent>
-          </Card>
+          <ClientPermissions />
         </TabsContent>
-
-        {/* ── Document Tab ─────────────────────────────────────────── */}
         <TabsContent value="documents">
-          <Card className="border-2 border-black">
-            <CardHeader className="border-b-2 border-black">
-              <CardTitle className="font-black tracking-tight text-xl flex items-center gap-2">
-                <FileText className="w-5 h-5" />
-                Document Numbering Settings
-              </CardTitle>
-              <CardDescription className="font-semibold">
-                Configure how Invoice, Receipt, and Quotation numbers are
-                generated.
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="pt-6">
-              <DocumentSettings />
-            </CardContent>
-          </Card>
+          <DocumentSettings />
         </TabsContent>
       </Tabs>
     </div>

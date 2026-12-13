@@ -24,7 +24,9 @@ export interface AgreementContent {
   /** Each document starts on a fresh letterhead page, all share the same Ref no. */
   documents: { title: string; subject: string; blocks: AgreementBlock[] }[];
   signatory: { name: string; designation: string; company: string };
-  recipient: { name: string; designation: string };
+  /** Omit for letters that need no counter-signature. */
+  recipient?: { name: string; designation: string };
+  docTitle?: string;
   includeCompanySign?: boolean;
 }
 
@@ -182,13 +184,13 @@ export async function generateAgreementPdf(c: AgreementContent): Promise<Uint8Ar
   y = sigTop - 50;
   const left = [c.signatory.name, c.signatory.designation, c.signatory.company];
   const rightX = PAGE_W - MARGIN_X - 170;
-  const right = [c.recipient.name, c.recipient.designation];
+  const right = c.recipient ? [c.recipient.name, c.recipient.designation] : [];
   const rowY = y;
   left.forEach((l, i) => {
     page.drawText(l, { x: MARGIN_X, y: rowY - i * LINE_H, size: BODY_SIZE, font: i === 0 ? bold : font, color: INK });
   });
   // Recipient signature line (left blank for Adobe Sign placement)
-  page.drawLine({
+  if (c.recipient) page.drawLine({
     start: { x: rightX, y: rowY + 14 },
     end: { x: PAGE_W - MARGIN_X, y: rowY + 14 },
     thickness: 0.6,
@@ -200,7 +202,7 @@ export async function generateAgreementPdf(c: AgreementContent): Promise<Uint8Ar
 
   }
 
-  doc.setTitle(`Agreement - ${c.agreementNo}`);
+  doc.setTitle(c.docTitle || `Agreement - ${c.agreementNo}`);
   doc.setAuthor("Kalahanu Tech Studios LLP");
   return doc.save();
 }

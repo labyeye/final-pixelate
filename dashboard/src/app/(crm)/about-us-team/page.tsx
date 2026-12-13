@@ -3,7 +3,6 @@
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import {
   Table,
@@ -327,11 +326,13 @@ export default function AboutUsTeamPage() {
   };
 
   return (
-    <div className="container mx-auto py-10">
+    <div className="space-y-6 font-headline">
       {successMessage && <SuccessModal message={successMessage} />}
-      <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>About Us - Team Management</CardTitle>
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-bold tracking-tight">About Us Team</h1>
+            <p className="text-muted-foreground text-lg">{members.length} people shown on the website</p>
+          </div>
           <Dialog
             open={dialogOpen}
             onOpenChange={(open) => {
@@ -365,8 +366,8 @@ export default function AboutUsTeamPage() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label htmlFor="name">Name *</Label>
-                    <Input
+                    <Label htmlFor="name" required>Name *</Label>
+                    <Input placeholder="Enter name"
                       id="name"
                       value={formData.name}
                       onChange={(e) =>
@@ -376,8 +377,8 @@ export default function AboutUsTeamPage() {
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="designation">Designation *</Label>
-                    <Input
+                    <Label htmlFor="designation" required>Designation *</Label>
+                    <Input placeholder="Enter designation"
                       id="designation"
                       value={formData.designation}
                       onChange={(e) =>
@@ -423,7 +424,7 @@ export default function AboutUsTeamPage() {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="order">Display Order</Label>
-                    <Input
+                    <Input placeholder="Enter display order"
                       id="order"
                       type="number"
                       value={formData.order}
@@ -656,14 +657,13 @@ export default function AboutUsTeamPage() {
               </form>
             </DialogContent>
           </Dialog>
-        </CardHeader>
-        <CardContent>
+        </header>
           {fetching && !members.length ? (
             <div className="text-center py-10">Loading...</div>
           ) : (
             <>
               {/* Desktop table */}
-              <div className="hidden md:block overflow-x-auto">
+              <div className="hidden md:block overflow-x-auto border-2 border-black bg-white">
                 <Table>
                   <TableHeader>
                     <TableRow>
@@ -691,9 +691,21 @@ export default function AboutUsTeamPage() {
                           <TableCell>{member.phone || "-"}</TableCell>
                           <TableCell>
                             <div className="flex gap-1">
-                              {member.socialLinks?.instagram && <span title="Instagram">📷</span>}
-                              {member.socialLinks?.linkedin && <span title="LinkedIn">💼</span>}
-                              {member.socialLinks?.facebook && <span title="Facebook">📘</span>}
+                              {member.socialLinks?.instagram && (
+                                <a href={member.socialLinks.instagram} target="_blank" rel="noreferrer" className="border border-black px-1.5 text-xs font-bold hover:bg-[#024BAB] hover:text-white">
+                                  Instagram
+                                </a>
+                              )}
+                              {member.socialLinks?.linkedin && (
+                                <a href={member.socialLinks.linkedin} target="_blank" rel="noreferrer" className="border border-black px-1.5 text-xs font-bold hover:bg-[#024BAB] hover:text-white">
+                                  LinkedIn
+                                </a>
+                              )}
+                              {member.socialLinks?.facebook && (
+                                <a href={member.socialLinks.facebook} target="_blank" rel="noreferrer" className="border border-black px-1.5 text-xs font-bold hover:bg-[#024BAB] hover:text-white">
+                                  Facebook
+                                </a>
+                              )}
                               {!member.socialLinks?.instagram && !member.socialLinks?.linkedin && !member.socialLinks?.facebook && "-"}
                             </div>
                           </TableCell>
@@ -729,9 +741,21 @@ export default function AboutUsTeamPage() {
                         <span className="text-sm">{member.phone}</span>
                       </div>}
                       <div className="px-3 py-2 flex gap-2">
-                        {member.socialLinks?.instagram && <span title="Instagram">📷</span>}
-                        {member.socialLinks?.linkedin && <span title="LinkedIn">💼</span>}
-                        {member.socialLinks?.facebook && <span title="Facebook">📘</span>}
+                        {member.socialLinks?.instagram && (
+                                <a href={member.socialLinks.instagram} target="_blank" rel="noreferrer" className="border border-black px-1.5 text-xs font-bold hover:bg-[#024BAB] hover:text-white">
+                                  Instagram
+                                </a>
+                              )}
+                        {member.socialLinks?.linkedin && (
+                                <a href={member.socialLinks.linkedin} target="_blank" rel="noreferrer" className="border border-black px-1.5 text-xs font-bold hover:bg-[#024BAB] hover:text-white">
+                                  LinkedIn
+                                </a>
+                              )}
+                        {member.socialLinks?.facebook && (
+                                <a href={member.socialLinks.facebook} target="_blank" rel="noreferrer" className="border border-black px-1.5 text-xs font-bold hover:bg-[#024BAB] hover:text-white">
+                                  Facebook
+                                </a>
+                              )}
                       </div>
                     </div>
                     <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2">
@@ -743,8 +767,6 @@ export default function AboutUsTeamPage() {
               </div>
             </>
           )}
-        </CardContent>
-      </Card>
     </div>
   );
 }

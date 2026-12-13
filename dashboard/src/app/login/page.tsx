@@ -196,12 +196,12 @@ function LoginContent() {
               <>
                 <div className="space-y-2">
                   <label className="block text-sm font-medium">Mobile number</label>
-                  <Input type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setPhoneSent(false); setPhoneOtp(""); }} required />
+                  <Input placeholder="10-digit mobile number" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setPhoneSent(false); setPhoneOtp(""); }} required />
                 </div>
                 {phoneSent && (
                   <div className="space-y-2">
                     <label className="block text-sm font-medium">6-digit code</label>
-                    <Input value={phoneOtp} onChange={(e) => setPhoneOtp(e.target.value)} inputMode="numeric" maxLength={6} autoComplete="one-time-code" autoFocus required />
+                    <Input placeholder="Enter 6-digit code" value={phoneOtp} onChange={(e) => setPhoneOtp(e.target.value)} inputMode="numeric" maxLength={6} autoComplete="one-time-code" autoFocus required />
                     <button type="button" className="text-sm font-bold underline" onClick={() => { setPhoneSent(false); setPhoneOtp(""); setMsg(""); }}>Send a new code</button>
                   </div>
                 )}
@@ -210,7 +210,7 @@ function LoginContent() {
               <>
             <div className="space-y-2">
               <label className="block text-sm font-medium">Email</label>
-              <Input
+              <Input placeholder="name@company.com"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -219,7 +219,7 @@ function LoginContent() {
             </div>
             <div className="space-y-2">
               <label className="block text-sm font-medium">Password</label>
-              <Input
+              <Input placeholder="Minimum 6 characters"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -243,7 +243,7 @@ function LoginContent() {
             {needCode && (
               <div className="space-y-2">
                 <label className="block text-sm font-medium">Authenticator code (or a backup code)</label>
-                <Input value={code} onChange={(e) => setCode(e.target.value)} autoComplete="one-time-code" inputMode="text" autoFocus required />
+                <Input placeholder="Enter authenticator code" value={code} onChange={(e) => setCode(e.target.value)} autoComplete="one-time-code" inputMode="text" autoFocus required />
               </div>
             )}
             {msg && <p className="text-sm font-bold text-red-600">{msg}</p>}

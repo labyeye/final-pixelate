@@ -1,5 +1,6 @@
 "use client";
 
+import { shrinkImage } from "@/lib/shrink-image";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -47,6 +48,7 @@ interface Photo {
   link?: string;
   showOn?: string[];
   createdAt?: string;
+  createdByName?: string;
   updatedAt?: string;
 }
 
@@ -56,7 +58,6 @@ export default function PhotoGalleriesPage() {
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
-  const [categories, setCategories] = useState<string[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingPhoto, setEditingPhoto] = useState<Photo | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -76,6 +77,9 @@ export default function PhotoGalleriesPage() {
   const { user } = useAuth();
   const { toast } = useToast();
 
+  const categories = [...new Set(photos.map((p) => p.category).filter(Boolean))] as string[];
+  const [editCategory, setEditCategory] = useState<{ from: string; name: string; ids: string[] } | null>(null);
+
   useEffect(() => {
     const loadPhotos = async () => {
       try {
@@ -92,10 +96,6 @@ export default function PhotoGalleriesPage() {
         const data = await response.json();
         setPhotos(data);
 
-        const uniqueCategories = [
-          ...new Set(data.map((p: Photo) => p.category).filter(Boolean)),
-        ];
-        setCategories(uniqueCategories as string[]);
       } catch (error) {
         console.error("Error loading photos:", error);
         toast({
@@ -121,7 +121,7 @@ export default function PhotoGalleriesPage() {
     if (searchTerm) {
       filtered = filtered.filter(
         (p) =>
-          p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          (p.title || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
           p.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
           p.category?.toLowerCase().includes(searchTerm.toLowerCase()),
       );
@@ -185,43 +185,23 @@ export default function PhotoGalleriesPage() {
     setIsDialogOpen(true);
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
-    if (files.length > 0) {
-      const newFiles: { file: File; preview: string }[] = [];
-      let processedCount = 0;
-
-      files.forEach((file) => {
-        if (file.size > 2 * 1024 * 1024) {
-          toast({
-            title: "File too large",
-            description: `${file.name} is larger than 2MB and will be skipped.`,
-            variant: "destructive",
-          });
-          processedCount++;
-          if (processedCount === files.length && newFiles.length > 0) {
-            setPendingFiles([...pendingFiles, ...newFiles]);
-          }
-          return;
-        }
-
-        const reader = new FileReader();
-        reader.onloadend = () => {
-          newFiles.push({ file, preview: reader.result as string });
-          processedCount++;
-          if (processedCount === files.length) {
-            setPendingFiles([...pendingFiles, ...newFiles]);
-            if (!editingPhoto && !formData.title && files.length === 1) {
-              setFormData((prev) => ({
-                ...prev,
-                title: file.name.split(".")[0],
-              }));
-            }
-          }
-        };
-        reader.readAsDataURL(file);
-      });
+    const added: { file: File; preview: string }[] = [];
+    for (const file of files) {
+      if (file.size > 50 * 1024 * 1024) {
+        toast({ title: "File too large", description: `${file.name} is larger than 50MB and will be skipped.`, variant: "destructive" });
+        continue;
+      }
+      try {
+        // The picture is stored inside the database record (16MB cap), so it is resized before upload.
+        added.push({ file, preview: await shrinkImage(file, 1920) });
+      } catch {
+        toast({ title: "Could not read image", description: `${file.name} is not a supported picture (use JPG, PNG or WebP).`, variant: "destructive" });
+      }
     }
+    if (!added.length) return;
+    setPendingFiles((prev) => [...prev, ...added]);
   };
 
   const removePendingFile = (index: number) => {
@@ -229,10 +209,10 @@ export default function PhotoGalleriesPage() {
   };
 
   const handleSavePhoto = async () => {
-    if (!formData.title && pendingFiles.length === 0) {
+    if (!editingPhoto && pendingFiles.length === 0) {
       toast({
-        title: "Title or files required",
-        description: "Please provide a title or select files to upload",
+        title: "Choose a photo",
+        description: "Please select files to upload",
         variant: "destructive",
       });
       return;
@@ -266,10 +246,6 @@ export default function PhotoGalleriesPage() {
         const uploadPromises = pendingFiles.map(async (pf) => {
           const photoData = {
             ...formData,
-            title:
-              pendingFiles.length > 1
-                ? pf.file.name.split(".")[0]
-                : formData.title || pf.file.name.split(".")[0],
             thumbnailBase64: pf.preview,
           };
 
@@ -307,6 +283,47 @@ export default function PhotoGalleriesPage() {
       setIsSaving(false);
     }
   };
+
+  const openCategory = (name: string) =>
+    setEditCategory({ from: name, name, ids: photos.filter((p) => (p.category || "General") === name).map((p) => p._id) });
+
+  const saveCategory = async () => {
+    if (!editCategory) return;
+    const name = editCategory.name.trim();
+    if (!name) {
+      toast({ title: "Category name required", variant: "destructive" });
+      return;
+    }
+    // ticked photos move to the new name; unticked former members lose the category
+    const changes = photos.flatMap((p) => {
+      const next = editCategory.ids.includes(p._id) ? name : (p.category || "General") === editCategory.from ? "" : null;
+      return next === null || next === (p.category || "") ? [] : [{ id: p._id, category: next }];
+    });
+    setIsSaving(true);
+    try {
+      for (const change of changes) {
+        const res = await apiFetch(`/api/photos/${change.id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ category: change.category }),
+        });
+        if (!res.ok) throw new Error("Failed to update category");
+        setPhotos((prev) => prev.map((p) => (p._id === change.id ? { ...p, category: change.category } : p)));
+      }
+      setSelectedCategory("all");
+      setEditCategory(null);
+      toast({ title: "Success", description: "Category updated" });
+    } catch (error: any) {
+      toast({ title: "Error", description: error.message, variant: "destructive" });
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const addedBy = (p: Photo) =>
+    [p.createdByName, p.createdAt && new Date(p.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })]
+      .filter(Boolean)
+      .join(" · ") || "—";
 
   const getImageUrl = (photo: Photo) => {
     return (
@@ -494,10 +511,27 @@ export default function PhotoGalleriesPage() {
                 <h2 className="text-xl font-bold text-primary">{category}</h2>
                 <div className="h-px flex-1 bg-border" />
                 <Badge variant="outline">{categoryPhotos.length} Photos</Badge>
+                {user?.role === "admin" && (
+                  <>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => {
+                        handleOpenAddDialog();
+                        setFormData((prev) => ({ ...prev, category: category === "General" ? "" : category }));
+                      }}
+                    >
+                      <Plus className="w-4 h-4 mr-1" /> Add images
+                    </Button>
+                    <Button size="sm" variant="outline" onClick={() => openCategory(category)}>
+                      <Edit2 className="w-4 h-4 mr-1" /> Edit category
+                    </Button>
+                  </>
+                )}
               </div>
 
               {viewMode === "grid" ? (
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid gap-3 grid-cols-3 md:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8">
                   {categoryPhotos.map((photo) => (
                     <div
                       key={photo._id}
@@ -513,7 +547,7 @@ export default function PhotoGalleriesPage() {
                       </div>
 
                       {}
-                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-wrap content-center items-center justify-center gap-1">
                         <Button
                           size="sm"
                           variant="secondary"
@@ -547,10 +581,8 @@ export default function PhotoGalleriesPage() {
                       </div>
 
                       {}
-                      <div className="p-3 space-y-1">
-                        <h3 className="font-semibold text-sm line-clamp-1">
-                          {photo.title}
-                        </h3>
+                      <div className="p-2 space-y-1">
+                        <p className="text-[11px] text-muted-foreground line-clamp-2">Added: {addedBy(photo)}</p>
                         {photo.description && (
                           <p className="text-xs text-muted-foreground line-clamp-2">
                             {photo.description}
@@ -579,9 +611,7 @@ export default function PhotoGalleriesPage() {
 
                         {}
                         <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-sm">
-                            {photo.title}
-                          </h3>
+                          <p className="text-sm font-semibold">Added: {addedBy(photo)}</p>
                           {photo.description && (
                             <p className="text-sm text-muted-foreground line-clamp-1">
                               {photo.description}
@@ -653,7 +683,7 @@ export default function PhotoGalleriesPage() {
 
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="title">Title *</Label>
+              <Label htmlFor="title">Caption (optional)</Label>
               <Input
                 id="title"
                 placeholder="Photo Title"
@@ -668,12 +698,18 @@ export default function PhotoGalleriesPage() {
               <Label htmlFor="category">Category / Gallery Title</Label>
               <Input
                 id="category"
+                list="photo-categories"
                 placeholder="e.g. Products, Events, Portrait"
                 value={formData.category}
                 onChange={(e) =>
                   setFormData({ ...formData, category: e.target.value })
                 }
               />
+              <datalist id="photo-categories">
+                {categories.map((c) => (
+                  <option key={c} value={c} />
+                ))}
+              </datalist>
               <p className="text-xs text-muted-foreground">
                 Photos are grouped by this field on the website.
               </p>
@@ -746,7 +782,7 @@ export default function PhotoGalleriesPage() {
                   </div>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  Max size: 2MB per photo. You can select multiple files.
+                  Max size: 50MB per photo (large pictures are resized automatically). You can select multiple files.
                 </p>
               </div>
             </div>
@@ -791,12 +827,59 @@ export default function PhotoGalleriesPage() {
         </DialogContent>
       </Dialog>
 
+      <Dialog open={!!editCategory} onOpenChange={(open) => !open && setEditCategory(null)}>
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>Edit Category</DialogTitle>
+            <DialogDescription>Rename it, and tick the photos that belong to it. Unticked photos are not deleted.</DialogDescription>
+          </DialogHeader>
+          {editCategory && (
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="category-name">Category Name</Label>
+                <Input id="category-name" value={editCategory.name} onChange={(e) => setEditCategory({ ...editCategory, name: e.target.value })} />
+              </div>
+              <div className="grid grid-cols-4 gap-2 md:grid-cols-6">
+                {photos.map((p) => {
+                  const on = editCategory.ids.includes(p._id);
+                  return (
+                    <button
+                      key={p._id}
+                      type="button"
+                      aria-pressed={on}
+                      title={`${p.title} — ${p.category || "General"}`}
+                      onClick={() => setEditCategory({ ...editCategory, ids: on ? editCategory.ids.filter((id) => id !== p._id) : [...editCategory.ids, p._id] })}
+                      className={`relative aspect-square overflow-hidden border-2 ${on ? "border-[#024BAB]" : "border-transparent opacity-50"}`}
+                    >
+                      <img src={getImageUrl(p)} alt={p.title} className="h-full w-full object-cover" />
+                      {on && <span className="absolute right-0 top-0 bg-[#024BAB] px-1 text-xs font-bold text-white">✓</span>}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex justify-end gap-2">
+                <Button variant="outline" onClick={() => setEditCategory(null)}>
+                  Cancel
+                </Button>
+                <Button onClick={saveCategory} disabled={isSaving}>
+                  {isSaving && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                  Save Category
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
       {}
       <Dialog open={showPreview} onOpenChange={setShowPreview}>
         <DialogContent className="max-w-3xl">
           <DialogHeader>
-            <DialogTitle>{selectedPhoto?.title}</DialogTitle>
-            <DialogDescription>{selectedPhoto?.category}</DialogDescription>
+            <DialogTitle>{selectedPhoto?.title || "Photo"}</DialogTitle>
+            <DialogDescription>
+              {selectedPhoto?.category}
+              {selectedPhoto && ` · Added: ${addedBy(selectedPhoto)}`}
+            </DialogDescription>
           </DialogHeader>
           <div className="mt-4">
             {selectedPhoto && (

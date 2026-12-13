@@ -142,7 +142,7 @@ function AddFixedExpenseDialog({ onCreated }: { onCreated: () => void }) {
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label className="text-sm font-bold">Amount (₹) *</label>
-              <Input
+              <Input placeholder="0"
                 type="number"
                 min={0}
                 step={0.01}
@@ -172,7 +172,7 @@ function AddFixedExpenseDialog({ onCreated }: { onCreated: () => void }) {
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label className="text-sm font-bold">Vendor / Paid To</label>
-              <Input value={vendor} onChange={(e) => setVendor(e.target.value)} />
+              <Input placeholder="Enter vendor / paid to" value={vendor} onChange={(e) => setVendor(e.target.value)} />
             </div>
             <div className="space-y-1.5">
               <label className="text-sm font-bold">Payment Method</label>
@@ -192,7 +192,7 @@ function AddFixedExpenseDialog({ onCreated }: { onCreated: () => void }) {
           </div>
           <div className="space-y-1.5">
             <label className="text-sm font-bold">Notes</label>
-            <Textarea
+            <Textarea placeholder="Enter notes"
               rows={2}
               value={note}
               onChange={(e) => setNote(e.target.value)}

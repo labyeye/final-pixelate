@@ -280,7 +280,7 @@ export default function BlogsAdminPage() {
           <div>
             <h4 className="font-bold mb-2">Server posts</h4>
             <div className="overflow-x-auto">
-              <table className="w-full text-left">
+              <table className="app-table w-full text-left">
                 <thead>
                   <tr>
                     <th className="px-2 py-1">Title</th>

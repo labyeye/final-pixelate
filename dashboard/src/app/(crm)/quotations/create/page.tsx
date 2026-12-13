@@ -1,5 +1,6 @@
 "use client";
 
+import { Combobox } from "@/components/ui/combobox";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -128,6 +129,7 @@ export default function CreateQuotationPage() {
     fields: serviceFields,
     append: appendService,
     remove: removeService,
+    replace: replaceServices,
   } = useFieldArray({
     control,
     name: "services",
@@ -137,6 +139,7 @@ export default function CreateQuotationPage() {
     fields: moduleFields,
     append: appendModule,
     remove: removeModule,
+    replace: replaceModules,
   } = useFieldArray({
     control,
     name: "modules",
@@ -215,6 +218,41 @@ export default function CreateQuotationPage() {
     })();
   }, [editId, setValue, toast]);
 
+  const [catalogue, setCatalogue] = useState<string[]>([]);
+  useEffect(() => {
+    apiFetch("/api/services")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list: any[]) => setCatalogue([...new Set(list.map((x) => x.name).filter(Boolean))] as string[]))
+      .catch(() => setCatalogue([]));
+  }, []);
+
+  // Tick a service from the Services page to add it; price is filled in later by hand.
+  const toggleService = (name: string) => {
+    const rows = watch("services").filter((r) => r.serviceName.trim());
+    replaceServices(
+      rows.some((r) => r.serviceName === name)
+        ? rows.filter((r) => r.serviceName !== name)
+        : [...rows, { serviceName: name, qty: 1, price: 0, total: 0 }],
+    );
+  };
+
+  const [moduleList, setModuleList] = useState<{ name: string; description?: string }[]>([]);
+  useEffect(() => {
+    apiFetch("/api/modules")
+      .then((r) => (r.ok ? r.json() : []))
+      .then(setModuleList)
+      .catch(() => setModuleList([]));
+  }, []);
+
+  const toggleModule = (name: string, description = "") => {
+    const rows = watch("modules").filter((r) => r.moduleName.trim());
+    replaceModules(
+      rows.some((r) => r.moduleName === name)
+        ? rows.filter((r) => r.moduleName !== name)
+        : [...rows, { moduleName: name, description, status: "Planned" }],
+    );
+  };
+
   const watchLineItems = watch("lineItems");
   useEffect(() => {
     watchLineItems.forEach((item, idx) => {
@@ -289,7 +327,7 @@ export default function CreateQuotationPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto py-8 px-4 space-y-6 font-headline">
+    <div className="w-full space-y-6 font-headline">
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-4xl font-black tracking-tight">
@@ -311,7 +349,7 @@ export default function CreateQuotationPage() {
           <CardHeader>
             <CardTitle>Proposal Details</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start">
             <div>
               <label className="text-sm font-semibold">Proposal Title *</label>
               <Input
@@ -333,33 +371,25 @@ export default function CreateQuotationPage() {
                 placeholder="Optional: short tagline or project summary (e.g., Improve conversion rate)"
               />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="text-sm font-semibold">Proposal Date *</label>
                 <Input type="date" {...register("date")} />
               </div>
               <div>
                 <label className="text-sm font-semibold">Client *</label>
-                <select
-                  {...register("clientId")}
-                  className="w-full border rounded px-3 py-2"
-                >
-                  <option value="">
-                    Select client (or create new client in Clients) ...
-                  </option>
-                  {clients.map((c) => (
-                    <option key={c._id || c.id} value={c._id || c.id}>
-                      {c.name}
-                    </option>
-                  ))}
-                </select>
+                <Combobox
+                  options={clients.map((c: any) => ({ value: String(c._id || c.id), label: c.name, image: c.logo || "" }))}
+                  value={watch("clientId")}
+                  onChange={(v) => setValue("clientId", v, { shouldValidate: true })}
+                  placeholder="Select client (or create new client in Clients)"
+                  searchPlaceholder="Search clients..."
+                />
                 {errors.clientId && (
                   <p className="text-red-600 text-sm mt-1">
                     {errors.clientId.message}
                   </p>
                 )}
               </div>
-            </div>
           </CardContent>
         </Card>
 
@@ -368,7 +398,7 @@ export default function CreateQuotationPage() {
           <CardHeader>
             <CardTitle>Project Information</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
             <div>
               <label className="text-sm font-semibold">Objective *</label>
               <Textarea
@@ -399,6 +429,7 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
           </CardContent>
         </Card>
 
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
         {}
         <Card className="border-2 border-black">
           <CardHeader className="flex flex-row items-center justify-between">
@@ -470,6 +501,7 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
             ))}
           </CardContent>
         </Card>
+        </div>
 
         {}
         <Card className="border-2 border-black">
@@ -523,7 +555,7 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
         {}
         <Card className="border-2 border-black">
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Services Breakdown</CardTitle>
+            <CardTitle>Services</CardTitle>
             <Button
               type="button"
               size="sm"
@@ -535,53 +567,36 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
             </Button>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="grid grid-cols-12 gap-2 items-center text-sm font-medium text-gray-600 mb-2">
-              <div className="col-span-5">Service</div>
-              <div className="col-span-2 text-center">Qty</div>
-              <div className="col-span-2 text-right pr-2">Unit Price</div>
-              <div className="col-span-2 text-right pr-2">Total</div>
-              <div className="col-span-1 text-center">Action</div>
-            </div>
-            {serviceFields.map((field, idx) => (
-              <div
-                key={field.id}
-                className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-start"
-              >
-                <Input
-                  {...register(`services.${idx}.serviceName`)}
-                  placeholder="e.g., Frontend Development, SEO Audit"
-                  className="sm:col-span-5"
-                />
-                <Input
-                  type="number"
-                  {...register(`services.${idx}.qty`, { valueAsNumber: true })}
-                  placeholder="Qty (hours/units)"
-                  className="sm:col-span-2"
-                />
-                <Input
-                  type="number"
-                  {...register(`services.${idx}.price`, {
-                    valueAsNumber: true,
-                  })}
-                  placeholder="Unit price (INR)"
-                  className="sm:col-span-2"
-                />
-                <Input
-                  value={watchServices[idx]?.total.toFixed(2) || "0.00"}
-                  readOnly
-                  className="sm:col-span-2 bg-gray-50"
-                />
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => removeService(idx)}
-                  className="sm:col-span-1"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+            {catalogue.length > 0 ? (
+              <div className="flex flex-wrap gap-2 pb-2">
+                {catalogue.map((name) => {
+                  const on = watchServices.some((r) => r.serviceName === name);
+                  return (
+                    <button
+                      key={name}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => toggleService(name)}
+                      className={`border-2 border-black px-3 py-1.5 text-xs font-bold ${on ? "bg-[#024BAB] text-white" : "bg-white hover:bg-[#024BAB]/10"}`}
+                    >
+                      {on ? "✓ " : "+ "}{name}
+                    </button>
+                  );
+                })}
               </div>
-            ))}
+            ) : (
+              <p className="text-xs text-muted-foreground">No saved services yet. Add them on the Services page and they will show here.</p>
+            )}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+              {serviceFields.map((field, idx) => (
+                <div key={field.id} className="flex gap-2 items-center">
+                  <Input {...register(`services.${idx}.serviceName`)} placeholder="e.g., Frontend Development, SEO Audit" />
+                  <Button type="button" variant="ghost" size="icon" aria-label="Remove service" onClick={() => removeService(idx)}>
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
+                </div>
+              ))}
+            </div>
           </CardContent>
         </Card>
 
@@ -607,9 +622,8 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="grid grid-cols-12 gap-2 items-center text-sm font-medium text-gray-600 mb-2">
-              <div className="col-span-4">Item / Description</div>
-              <div className="col-span-1 text-center">Qty</div>
-              <div className="col-span-2 text-right pr-2">Unit Price</div>
+              <div className="col-span-5">Item / Description</div>
+              <div className="col-span-2 text-right pr-2">Price</div>
               <div className="col-span-1 text-center">Tax %</div>
               <div className="col-span-3 text-right pr-2">Total</div>
               <div className="col-span-1 text-center">Action</div>
@@ -621,21 +635,15 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
               >
                 <Input
                   {...register(`lineItems.${idx}.name`)}
-                  placeholder="e.g., UI Design (40 hours)"
-                  className="sm:col-span-4"
-                />
-                <Input
-                  type="number"
-                  {...register(`lineItems.${idx}.qty`, { valueAsNumber: true })}
-                  placeholder="Qty (e.g., 40)"
-                  className="sm:col-span-1"
+                  placeholder="e.g., Website design and development"
+                  className="sm:col-span-5"
                 />
                 <Input
                   type="number"
                   {...register(`lineItems.${idx}.unitPrice`, {
                     valueAsNumber: true,
                   })}
-                  placeholder="Unit price (e.g., 500)"
+                  placeholder="Price (e.g., 25000)"
                   className="sm:col-span-2"
                 />
                 <Input
@@ -682,6 +690,26 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
             </Button>
           </CardHeader>
           <CardContent className="space-y-3">
+            {moduleList.length > 0 ? (
+              <div className="flex flex-wrap gap-2 pb-2">
+                {moduleList.map((m) => {
+                  const on = watch("modules").some((r) => r.moduleName === m.name);
+                  return (
+                    <button
+                      key={m.name}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => toggleModule(m.name, m.description)}
+                      className={`border-2 border-black px-3 py-1.5 text-xs font-bold ${on ? "bg-[#024BAB] text-white" : "bg-white hover:bg-[#024BAB]/10"}`}
+                    >
+                      {on ? "✓ " : "+ "}{m.name}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-xs text-muted-foreground">No saved modules yet. Add them on the Modules page and they will show here.</p>
+            )}
             <div className="grid grid-cols-12 gap-2 items-center text-sm font-medium text-gray-600 mb-2">
               <div className="col-span-4">Module</div>
               <div className="col-span-5">Description</div>
@@ -705,7 +733,7 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
                 />
                 <select
                   {...register(`modules.${idx}.status`)}
-                  className="sm:col-span-2 border rounded px-2 py-2"
+                  className="sm:col-span-2 h-10 border-2 border-black bg-white px-2 text-sm"
                 >
                   <option value="Planned">Planned</option>
                   <option value="Ongoing">Ongoing</option>
@@ -730,7 +758,7 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
           <CardHeader>
             <CardTitle>Additional Information</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
             <div>
               <label className="text-sm font-semibold">Notes</label>
               <Textarea

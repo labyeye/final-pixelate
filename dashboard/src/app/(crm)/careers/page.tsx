@@ -1,15 +1,13 @@
 "use client";
 
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { FilterMenu } from "@/components/ui/toolbar-menus";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Search } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
 import { Plus, Briefcase, Users, Eye, Edit, Trash2, CheckCircle2, FileText } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import Link from "next/link";
@@ -42,6 +40,7 @@ export default function CareersPage() {
   const [loading, setLoading] = useState(true);
   const { toast } = useToast();
   const [filter, setFilter] = useState<"all" | "active" | "closed">("all");
+  const [search, setSearch] = useState("");
   const router = useRouter();
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const showSuccess = (msg: string) => {
@@ -108,10 +107,11 @@ export default function CareersPage() {
     }
   };
 
-  const filteredJobs = jobs.filter((job) => {
-    if (filter === "all") return true;
-    return job.status === filter;
-  });
+  const query = search.trim().toLowerCase();
+  const filteredJobs = jobs
+    .filter((job) => (filter === "all" || job.status === filter) && (!query || `${job.title} ${job.department} ${job.location}`.toLowerCase().includes(query)))
+    // ObjectIds start with their creation time, so this is latest first
+    .sort((x, y) => y._id.localeCompare(x._id));
 
   const stats = {
     total: jobs.length,
@@ -124,12 +124,12 @@ export default function CareersPage() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 font-headline">
       {successMessage && <SuccessModal message={successMessage} />}
       {}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Careers Management</h1>
+          <h1 className="text-3xl font-bold">Careers</h1>
           <p className="text-muted-foreground mt-1">
             Manage job postings and track applications
           </p>
@@ -149,132 +149,91 @@ export default function CareersPage() {
         <StatCard icon={Users} label="APPLICATIONS" value={stats.totalApplications} sub="total received" iconVariant="secondary" />
       </div>
 
-      {}
-      <div className="flex gap-2">
-        <Button
-          variant={filter === "all" ? "default" : "outline"}
-          onClick={() => setFilter("all")}
-        >
-          All Jobs
-        </Button>
-        <Button
-          variant={filter === "active" ? "default" : "outline"}
-          onClick={() => setFilter("active")}
-        >
-          Active
-        </Button>
-        <Button
-          variant={filter === "closed" ? "default" : "outline"}
-          onClick={() => setFilter("closed")}
-        >
-          Closed
-        </Button>
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input placeholder="Search job, department or location" value={search} onChange={(e) => setSearch(e.target.value)} className="pl-9" />
+        </div>
+        <FilterMenu count={filter === "all" ? 0 : 1} onClear={() => setFilter("all")}>
+          <div className="space-y-1">
+            <Label>Status</Label>
+            <select aria-label="Status" value={filter} onChange={(e) => setFilter(e.target.value as "all" | "active" | "closed")} className="h-10 w-full border-2 border-black bg-white px-2 text-sm">
+              <option value="all">All jobs</option>
+              <option value="active">Active</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+        </FilterMenu>
       </div>
 
-      {}
-      {loading ? (
-        <div className="text-center py-12">Loading...</div>
-      ) : filteredJobs.length === 0 ? (
-        <Card>
-          <CardContent className="py-12 text-center">
-            <Briefcase className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-semibold mb-2">
-              No job postings found
-            </h3>
-            <p className="text-muted-foreground mb-4">
-              Get started by creating your first job posting
-            </p>
-            <Link href="/careers/add">
-              <Button>
-                <Plus className="mr-2 h-4 w-4" />
-                Add Job Posting
-              </Button>
-            </Link>
-          </CardContent>
-        </Card>
-      ) : (
-        <div className="grid gap-4">
-          {filteredJobs.map((job) => (
-            <Card key={job._id}>
-              <CardHeader>
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
-                      {job.imageUrl ? (
-                        <img
-                          src={job.imageUrl}
-                          alt={job.title}
-                          className="w-12 h-12 rounded-md object-cover mr-2"
-                        />
-                      ) : null}
-                      <CardTitle className="text-xl">{job.title}</CardTitle>
-                      <span
-                        className={`px-2 py-1 text-xs rounded-full ${
-                          job.status === "active"
-                            ? "bg-green-100 text-green-800"
-                            : "bg-gray-100 text-gray-800"
-                        }`}
-                      >
-                        {job.status}
-                      </span>
+      <div className="border-2 border-black bg-white">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Job</TableHead>
+              <TableHead>Type</TableHead>
+              <TableHead>Experience</TableHead>
+              <TableHead>Salary</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Applications</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {filteredJobs.length === 0 && (
+              <TableRow>
+                <TableCell colSpan={7} className="py-12 text-center text-muted-foreground">
+                  {loading ? "Loading..." : "No job postings found."}
+                </TableCell>
+              </TableRow>
+            )}
+            {filteredJobs.map((job) => (
+              <TableRow key={job._id}>
+                <TableCell>
+                  <div className="flex items-center gap-3">
+                    {job.imageUrl && <img src={job.imageUrl} alt="" className="h-10 w-10 border-2 border-black object-cover" />}
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold">{job.title}</p>
+                      <p className="text-xs capitalize text-muted-foreground">{[job.department, job.location].filter(Boolean).join(" · ")}</p>
                     </div>
-                    <CardDescription className="flex flex-wrap gap-3 text-sm">
-                      <span>📁 {job.department}</span>
-                      <span>📍 {job.location}</span>
-                      <span>⏰ {job.type}</span>
-                      <span>💼 {job.experience}</span>
-                      {job.salaryType && (
-                        <span>
-                          💰{" "}
-                          {job.salaryType === "paid"
-                            ? job.salary || "Paid"
-                            : "Unpaid"}
-                        </span>
-                      )}
-                      {job.duration && <span>📅 {job.duration}</span>}
-                    </CardDescription>
                   </div>
-                  <div className="flex gap-2">
+                </TableCell>
+                <TableCell className="text-sm">
+                  {job.type}
+                  {job.duration && <p className="text-xs text-muted-foreground">{job.duration}</p>}
+                </TableCell>
+                <TableCell className="text-sm">{job.experience || "—"}</TableCell>
+                <TableCell className="text-sm">{job.salaryType === "paid" ? job.salary || "Paid" : job.salaryType ? "Unpaid" : "—"}</TableCell>
+                <TableCell>
+                  <span className={`border-2 px-2 py-0.5 text-xs font-bold capitalize ${job.status === "active" ? "border-green-600 bg-green-50 text-green-700" : "border-black/30 bg-muted text-muted-foreground"}`}>
+                    {job.status}
+                  </span>
+                </TableCell>
+                <TableCell>
+                  <Button asChild variant="outline" size="sm">
                     <Link href={`/careers/${job._id}/applications`}>
-                      <Button variant="outline" size="sm">
-                        <Users className="mr-2 h-4 w-4" />
-                        {job.applicationsCount || 0}
-                      </Button>
+                      <Users className="mr-2 h-4 w-4" />
+                      {job.applicationsCount || 0}
                     </Link>
-                    <Link href={`/careers/edit/${job._id}`}>
-                      <Button variant="outline" size="sm">
+                  </Button>
+                </TableCell>
+                <TableCell className="text-right">
+                  <div className="flex justify-end gap-1">
+                    <Button asChild variant="ghost" size="sm" aria-label={`Edit ${job.title}`}>
+                      <Link href={`/careers/edit/${job._id}`}>
                         <Edit className="h-4 w-4" />
-                      </Button>
-                    </Link>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => deleteJob(job._id)}
-                    >
+                      </Link>
+                    </Button>
+                    <Button variant="ghost" size="sm" aria-label={`Delete ${job.title}`} onClick={() => deleteJob(job._id)}>
                       <Trash2 className="h-4 w-4 text-red-600" />
                     </Button>
                   </div>
-                </div>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-muted-foreground mb-3">
-                  {job.description.substring(0, 200)}...
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {job.tags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="px-2 py-1 bg-blue-50 text-blue-700 text-xs rounded-full"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
     </div>
   );
 }

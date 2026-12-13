@@ -1,5 +1,6 @@
 "use client";
 
+import { priceRows, quotationTotal } from "@/lib/quotation-total";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -161,9 +162,7 @@ export default function QuotationViewPage() {
     month: "long",
     year: "numeric",
   });
-  const grandTotal = quotation.services
-    ? quotation.services.reduce((sum, item) => sum + item.price * item.qty, 0)
-    : 0;
+  const grandTotal = quotationTotal(quotation);
 
   // Build TOC entries and total page count
   // P1=Cover, P2=TOC, P3=About, P4=Client Info
@@ -960,124 +959,37 @@ export default function QuotationViewPage() {
                     </section>
                   )}
 
-                {quotation.services && quotation.services.length > 0 && (
-                  <section>
-                    <SectionHeading>Services Breakdown</SectionHeading>
-                    <table
-                      style={{
-                        width: "100%",
-                        borderCollapse: "collapse",
-                        fontSize: "13px",
-                      }}
-                    >
-                      <thead>
-                        <tr
-                          style={{
-                            background: "#fff",
-                            color: "#000",
-                            border: "2px solid #111",
-                          }}
-                        >
-                          {["Service", "Qty", "Price", "Total"].map((h, i) => (
-                            <th
-                              key={h}
-                              style={{
-                                padding: "11px 14px",
-                                textAlign:
-                                  i > 1 ? "right" : i === 1 ? "center" : "left",
-                                fontSize: "13px",
-                                fontWeight: "700",
-                                textTransform: "uppercase",
-                                letterSpacing: "0.08em",
-                              }}
-                            >
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {quotation.services.map((item, idx) => {
-                          const itemTotal = item.price * item.qty;
-                          return (
-                            <tr
-                              key={idx}
-                              style={{
-                                background: idx % 2 === 0 ? "#fff" : "#fafafa",
-                                borderBottom: "1px solid #f0f0f0",
-                              }}
-                            >
-                              <td
-                                style={{
-                                  padding: "11px 14px",
-                                  fontWeight: "600",
-                                  color: "#111",
-                                }}
-                              >
-                                {item.serviceName}
-                              </td>
-                              <td
-                                style={{
-                                  padding: "11px 14px",
-                                  textAlign: "center",
-                                  color: "#555",
-                                }}
-                              >
-                                {item.qty}
-                              </td>
-                              <td
-                                style={{
-                                  padding: "11px 14px",
-                                  textAlign: "right",
-                                  color: "#555",
-                                }}
-                              >
-                                Rs.{item.price.toLocaleString("en-IN")}
-                              </td>
-                              <td
-                                style={{
-                                  padding: "11px 14px",
-                                  textAlign: "right",
-                                  fontWeight: "700",
-                                  color: "#111",
-                                }}
-                              >
-                                Rs.{itemTotal.toLocaleString("en-IN")}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                      <tfoot>
-                        <tr style={{ background: "#fff", color: "#000" }}>
-                          <td
-                            colSpan={3}
-                            style={{
-                              padding: "13px 14px",
-                              textAlign: "right",
-                              fontWeight: "700",
-                              fontSize: "14px",
-                              textTransform: "uppercase",
-                              letterSpacing: "0.08em",
-                            }}
-                          >
-                            Grand Total
-                          </td>
-                          <td
-                            style={{
-                              padding: "13px 14px",
-                              textAlign: "right",
-                              fontWeight: "900",
-                              fontSize: "14px",
-                            }}
-                          >
-                            Rs.{grandTotal.toLocaleString("en-IN")}
-                          </td>
-                        </tr>
-                      </tfoot>
-                    </table>
-                  </section>
-                )}
+            {quotation.services && quotation.services.length > 0 && (
+              <section>
+                <SectionHeading>Services</SectionHeading>
+                <ul style={{ fontSize: "13px", margin: 0, padding: 0, listStyle: "none" }}>
+                  {quotation.services.map((item, idx) => (
+                    <li key={idx} style={{ padding: "9px 14px", borderBottom: "1px solid #ddd", fontWeight: 600, color: "#111" }}>{item.serviceName}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {priceRows(quotation).length > 0 && (
+              <section>
+                <SectionHeading>Pricing</SectionHeading>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
+                  <tbody>
+                    {priceRows(quotation).map((row, idx) => (
+                      <tr key={idx} style={{ borderBottom: "1px solid #ddd" }}>
+                        <td style={{ padding: "11px 14px", fontWeight: 600, color: "#111" }}>{row.name}</td>
+                        <td style={{ padding: "11px 14px", textAlign: "right", fontWeight: 700, color: "#111" }}>Rs.{row.amount.toLocaleString("en-IN")}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr style={{ borderTop: "2px solid #111" }}>
+                      <td style={{ padding: "13px 14px", fontWeight: 900, textTransform: "uppercase" }}>Grand Total</td>
+                      <td style={{ padding: "13px 14px", textAlign: "right", fontWeight: 900, fontSize: "18px" }}>Rs.{grandTotal.toLocaleString("en-IN")}</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </section>
+            )}
                 <PageNumber num={pn} total={totalPages} />
               </div>
             );

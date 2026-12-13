@@ -1,3 +1,4 @@
+import { priceRows, quotationTotal } from "@/lib/quotation-total";
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { requireAuth } from "@/lib/require-auth";
@@ -31,6 +32,7 @@ export async function POST(request: NextRequest) {
         title?: string;
         date?: string;
         services?: Array<{ serviceName: string; price: number; qty: number }>;
+        lineItems?: Array<{ name: string; total: number }>;
         timeline?: Array<{ phase: string; duration: string }>;
         paymentTerms?: string;
         notes?: string;
@@ -41,25 +43,18 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Recipient email is required" }, { status: 400 });
     }
 
-    const grandTotal = (quotation.services || []).reduce(
-      (sum, s) => sum + s.price * s.qty,
-      0,
-    );
+    const grandTotal = quotationTotal(quotation);
 
     const quoteDate = quotation.date
       ? new Date(quotation.date).toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })
       : new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" });
 
     const servicesRows = (quotation.services || [])
-      .map(
-        (s) => `
-        <tr>
-          <td style="padding:10px 14px;border:1px solid #ddd;font-weight:600;color:#111;">${s.serviceName}</td>
-          <td style="padding:10px 14px;border:1px solid #ddd;text-align:center;color:#555;">${s.qty}</td>
-          <td style="padding:10px 14px;border:1px solid #ddd;text-align:right;color:#555;">Rs.${s.price.toLocaleString("en-IN")}</td>
-          <td style="padding:10px 14px;border:1px solid #ddd;text-align:right;font-weight:700;color:#111;">Rs.${(s.price * s.qty).toLocaleString("en-IN")}</td>
-        </tr>`,
-      )
+      .map((s) => `<tr><td style="padding:10px 14px;border:1px solid #ddd;font-weight:600;color:#111;">${s.serviceName}</td></tr>`)
+      .join("");
+
+    const priceHtml = priceRows(quotation)
+      .map((r) => `<tr><td style="padding:10px 14px;border:1px solid #ddd;color:#111;">${r.name}</td><td style="padding:10px 14px;border:1px solid #ddd;text-align:right;font-weight:700;color:#111;">Rs.${r.amount.toLocaleString("en-IN")}</td></tr>`)
       .join("");
 
     const timelineRows = (quotation.timeline || [])
@@ -109,33 +104,18 @@ export async function POST(request: NextRequest) {
     ${servicesRows ? `
     <!-- Services -->
     <div style="margin-bottom:24px;">
-      <div style="background:#111;padding:12px 16px;border:2px solid #111 border-bottom:none;">
-        <span style="color:#fff;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;">Services Breakdown</span>
-      </div>
-      <table style="width:100%;border-collapse:collapse;font-size:13px;">
-        <thead>
-          <tr style="background:#f0f0f0;">
-            <th style="padding:10px 14px;border:1px solid #ddd;text-align:left;font-weight:900;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;">Service</th>
-            <th style="padding:10px 14px;border:1px solid #ddd;text-align:center;font-weight:900;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;">Qty</th>
-            <th style="padding:10px 14px;border:1px solid #ddd;text-align:right;font-weight:900;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;">Price</th>
-            <th style="padding:10px 14px;border:1px solid #ddd;text-align:right;font-weight:900;font-size:10px;text-transform:uppercase;letter-spacing:0.08em;">Total</th>
-          </tr>
-        </thead>
-        <tbody>${servicesRows}</tbody>
-        <tfoot>
-          <tr style="background:#111;">
-            <td colspan="3" style="padding:14px;border:1px solid #333;text-align:right;color:#fff;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;">Grand Total</td>
-            <td style="padding:14px;border:1px solid #333;text-align:right;color:#fff;font-weight:900;font-size:18px;">Rs.${grandTotal.toLocaleString("en-IN")}</td>
-          </tr>
-        </tfoot>
+      <div style="background:#111;padding:12px 16px;"><span style="color:#fff;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;">Services</span></div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;background:#fff;"><tbody>${servicesRows}</tbody></table>
+    </div>` : ""}
+
+    ${priceHtml ? `
+    <!-- Pricing -->
+    <div style="margin-bottom:24px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;background:#fff;">
+        <tbody>${priceHtml}</tbody>
+        <tfoot><tr style="background:#111;"><td style="padding:14px;color:#fff;font-weight:900;text-transform:uppercase;">Grand Total</td><td style="padding:14px;text-align:right;color:#fff;font-weight:900;font-size:18px;">Rs.${grandTotal.toLocaleString("en-IN")}</td></tr></tfoot>
       </table>
-    </div>
-    ` : `
-    <div style="background:#fff;border:2px solid #111;padding:20px 24px;margin-bottom:24px;text-align:center;">
-      <div style="font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:0.1em;color:#555;margin-bottom:8px;">Total Amount</div>
-      <div style="font-size:32px;font-weight:900;color:#111;">Rs.${grandTotal.toLocaleString("en-IN")}</div>
-    </div>
-    `}
+    </div>` : ""}
 
     ${timelineRows ? `
     <!-- Timeline -->

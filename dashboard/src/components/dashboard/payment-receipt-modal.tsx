@@ -1,3 +1,4 @@
+import { ClientAvatar } from "@/components/ui/client-avatar";
 import { useState, useMemo } from "react";
 import { format } from "date-fns";
 import {
@@ -136,7 +137,7 @@ export function PaymentReceiptModal({
                   aria-expanded={clientOpen}
                   className="w-full justify-between font-normal text-base h-11"
                 >
-                  {selectedClient ? selectedClient.name : "Select client..."}
+                  <span className="truncate">{selectedClient && <ClientAvatar src={(selectedClient as any).logo} name={selectedClient.name} />}{selectedClient ? selectedClient.name : "Select client..."}</span>
                   <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
                 </Button>
               </PopoverTrigger>
@@ -165,6 +166,7 @@ export function PaymentReceiptModal({
                                 : "opacity-0",
                             )}
                           />
+                          <ClientAvatar src={(client as any).logo} name={client.name} />
                           {client.name}
                         </CommandItem>
                       ))}

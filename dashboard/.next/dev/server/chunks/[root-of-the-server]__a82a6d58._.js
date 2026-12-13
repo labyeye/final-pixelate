@@ -1441,12 +1441,13 @@ async function GET(request) {
             whatsapp_opted_in: 1,
             whatsapp_opt_in_time: 1,
             userId: 1,
-            loginEmail: 1
+            loginEmail: 1,
+            logo: 1
         } : undefined;
         let items = await __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$services$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["getClients"](projection);
         const me = auth.decoded;
         if (me.role === "client") {
-            items = items.filter((c)=>me.clientId && String(c._id ?? c.id) === String(me.clientId)).map(({ metaAccessToken, ...c })=>c);
+            items = items.filter((c)=>me.clientId && String(c._id ?? c.id) === String(me.clientId)).map(({ metaAccessToken, notes, source, tags, ...c })=>c);
         }
         return __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$server$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["NextResponse"].json(items, {
             headers: {

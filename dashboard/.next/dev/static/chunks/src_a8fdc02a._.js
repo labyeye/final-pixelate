@@ -15,7 +15,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$
 const Input = /*#__PURE__*/ __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["forwardRef"](_c = ({ className, type, ...props }, ref)=>{
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
         type: type,
-        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex h-10 w-full rounded-lg border-2 border-black shadow-[2px_2px_0px_#0a0a0a] bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50", className),
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex h-10 w-full rounded-none border-2 border-black bg-white px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#024BAB]/30 disabled:cursor-not-allowed disabled:opacity-50", className),
         ref: ref,
         ...props
     }, void 0, false, {
@@ -49,7 +49,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$
 ;
 const Textarea = /*#__PURE__*/ __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["forwardRef"](_c = ({ className, ...props }, ref)=>{
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
-        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex min-h-[80px] w-full rounded-lg border-2 border-black shadow-[2px_2px_0px_#0a0a0a] bg-background px-3 py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50", className),
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex min-h-[80px] w-full rounded-none border-2 border-black bg-white px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#024BAB]/30 disabled:cursor-not-allowed disabled:opacity-50", className),
         ref: ref,
         ...props
     }, void 0, false, {
@@ -283,7 +283,7 @@ const DialogContent = /*#__PURE__*/ __TURBOPACK__imported__module__$5b$project$5
             }, ("TURBOPACK compile-time value", void 0)),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Content"], {
                 ref: ref,
-                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border-2 border-black bg-background p-6 shadow-[6px_6px_0px_#0a0a0a] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg", className),
+                className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 border-2 border-black bg-background p-6 shadow-[6px_6px_0px_#0a0a0a] max-h-[92vh] overflow-y-auto [&:not(.p-0)>[data-dialog-header]]:-mx-6 [&:not(.p-0)>[data-dialog-header]]:-mt-6 [&:not(.p-0)>[data-dialog-header]]:border-b-2 [&:not(.p-0)>[data-dialog-header]]:border-black [&:not(.p-0)>[data-dialog-header]]:bg-[#024BAB]/5 [&:not(.p-0)>[data-dialog-header]]:px-6 [&:not(.p-0)>[data-dialog-header]]:py-4 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]", className),
                 ...props,
                 children: [
                     children,
@@ -326,6 +326,7 @@ const DialogContent = /*#__PURE__*/ __TURBOPACK__imported__module__$5b$project$5
 _c2 = DialogContent;
 DialogContent.displayName = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$dialog$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Content"].displayName;
 const DialogHeader = ({ className, ...props })=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        "data-dialog-header": "",
         className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex flex-col space-y-1.5 text-center sm:text-left", className),
         ...props
     }, void 0, false, {
@@ -340,7 +341,7 @@ const DialogFooter = ({ className, ...props })=>/*#__PURE__*/ (0, __TURBOPACK__i
         ...props
     }, void 0, false, {
         fileName: "[project]/src/components/ui/dialog.tsx",
-        lineNumber: 74,
+        lineNumber: 75,
         columnNumber: 3
     }, ("TURBOPACK compile-time value", void 0));
 _c4 = DialogFooter;
@@ -351,7 +352,7 @@ const DialogTitle = /*#__PURE__*/ __TURBOPACK__imported__module__$5b$project$5d2
         ...props
     }, void 0, false, {
         fileName: "[project]/src/components/ui/dialog.tsx",
-        lineNumber: 88,
+        lineNumber: 89,
         columnNumber: 3
     }, ("TURBOPACK compile-time value", void 0)));
 _c6 = DialogTitle;
@@ -362,7 +363,7 @@ const DialogDescription = /*#__PURE__*/ __TURBOPACK__imported__module__$5b$proje
         ...props
     }, void 0, false, {
         fileName: "[project]/src/components/ui/dialog.tsx",
-        lineNumber: 103,
+        lineNumber: 104,
         columnNumber: 3
     }, ("TURBOPACK compile-time value", void 0)));
 _c8 = DialogDescription;
@@ -425,7 +426,7 @@ const SelectGroup = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules
 const SelectValue = __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$select$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Value"];
 const SelectTrigger = /*#__PURE__*/ __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["forwardRef"](_c = ({ className, children, ...props }, ref)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$radix$2d$ui$2f$react$2d$select$2f$dist$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Trigger"], {
         ref: ref,
-        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex h-10 w-full items-center justify-between rounded-lg border-2 border-foreground bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1", className),
+        className: (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$utils$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["cn"])("flex h-10 w-full items-center justify-between rounded-none border-2 border-black bg-white px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1", className),
         ...props,
         children: [
             children,
@@ -625,7 +626,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$d
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/select.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$book$2d$open$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__BookOpen$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/book-open.js [app-client] (ecmascript) <export default as BookOpen>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mail$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mail$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/mail.js [app-client] (ecmascript) <export default as Mail>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$message$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MessageCircle$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/message-circle.js [app-client] (ecmascript) <export default as MessageCircle>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$plus$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Plus$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/plus.js [app-client] (ecmascript) <export default as Plus>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$upload$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Upload$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/upload.js [app-client] (ecmascript) <export default as Upload>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$trash$2d$2$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Trash2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/trash-2.js [app-client] (ecmascript) <export default as Trash2>");
@@ -641,9 +641,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/circle-check.js [app-client] (ecmascript) <export default as CheckCircle2>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Circle$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/circle.js [app-client] (ecmascript) <export default as Circle>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/sparkles.js [app-client] (ecmascript) <export default as Sparkles>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$nest$2d$hr$2d$wa$2f$wa$2d$icon$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/nest-hr-wa/wa-icon.tsx [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature(), _s2 = __turbopack_context__.k.signature();
 "use client";
+;
 ;
 ;
 ;
@@ -941,10 +943,20 @@ function BrandGuidePage() {
                 brandName: f.brandName || client?.name || ""
             }));
     }
+    async function safeJson(res) {
+        const text = await res.text();
+        try {
+            return text ? JSON.parse(text) : {};
+        } catch  {
+            throw new Error(res.status === 413 ? "File is too large for the server (HTTP 413)." : `Server returned an unexpected response (HTTP ${res.status}).`);
+        }
+    }
     function handleFileChange(e) {
         const file = e.target.files?.[0];
+        e.target.value = "";
         if (!file) return;
-        if (file.type !== "application/pdf") {
+        const isPdf = file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+        if (!isPdf) {
             toast({
                 title: "Invalid file",
                 description: "Only PDF files are allowed.",
@@ -964,30 +976,51 @@ function BrandGuidePage() {
         setParsing(true);
         setParseStep(1);
         (async ()=>{
+            let uploadedPdfUrl = "";
             try {
-                // Step 1 — Upload PDF to server
-                const uploadFormData = new FormData();
-                uploadFormData.append("file", file);
-                const uploadRes = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/upload-brand-guide-pdf", {
-                    method: "POST",
-                    body: uploadFormData
-                });
-                const uploadData = await uploadRes.json();
-                if (!uploadRes.ok) throw new Error(uploadData.error || "Upload failed");
+                // Step 1 — Upload PDF to server (chunked in 4 MB pieces to stay under Cloud Run 32 MB limit)
+                const CHUNK_SIZE = 4 * 1024 * 1024;
+                let uploadData = {};
+                if (file.size <= CHUNK_SIZE) {
+                    const uploadFormData = new FormData();
+                    uploadFormData.append("file", file);
+                    const uploadRes = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/upload-brand-guide-pdf", {
+                        method: "POST",
+                        body: uploadFormData
+                    });
+                    uploadData = await safeJson(uploadRes);
+                    if (!uploadRes.ok) throw new Error(uploadData.error || "Upload failed");
+                } else {
+                    const uploadId = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+                    const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
+                    for(let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++){
+                        const start = chunkIndex * CHUNK_SIZE;
+                        const end = Math.min(start + CHUNK_SIZE, file.size);
+                        const chunkForm = new FormData();
+                        chunkForm.append("uploadId", uploadId);
+                        chunkForm.append("chunkIndex", String(chunkIndex));
+                        chunkForm.append("totalChunks", String(totalChunks));
+                        chunkForm.append("filename", file.name);
+                        chunkForm.append("chunk", file.slice(start, end), file.name);
+                        const chunkRes = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/upload-brand-guide-pdf", {
+                            method: "POST",
+                            body: chunkForm
+                        });
+                        uploadData = await safeJson(chunkRes);
+                        if (!chunkRes.ok) throw new Error(uploadData.error || "Upload failed");
+                    }
+                }
                 const pdfUrl = uploadData.url;
+                if (!pdfUrl) throw new Error("Server did not return a PDF URL.");
+                uploadedPdfUrl = pdfUrl;
                 setForm((f)=>({
                         ...f,
                         pdfUrl,
                         pdfBase64: ""
                     }));
                 setPdfPreview("new");
-                // Step 2 — Processing (read base64 for AI analysis only)
+                // Step 2 — Processing on server (no second upload from browser)
                 setParseStep(2);
-                const base64 = await new Promise((res)=>{
-                    const reader = new FileReader();
-                    reader.onload = (ev)=>res((ev.target?.result).split(",")[1]);
-                    reader.readAsDataURL(file);
-                });
                 // Step 3 — AI analysis
                 setParseStep(3);
                 const parseRes = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/parse-brand-guide-pdf", {
@@ -996,10 +1029,10 @@ function BrandGuidePage() {
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        pdfBase64: base64
+                        pdfUrl
                     })
                 });
-                const data = await parseRes.json();
+                const data = await safeJson(parseRes);
                 if (!parseRes.ok) throw new Error(data.error || "Parse failed");
                 // Step 4 — Done, auto-fill
                 setParseStep(4);
@@ -1018,11 +1051,18 @@ function BrandGuidePage() {
             } catch (err) {
                 const msg = err.message || "";
                 const isOverload = msg.includes("503") || msg.toLowerCase().includes("unavailable") || msg.toLowerCase().includes("overload");
-                toast({
-                    title: isOverload ? "Auto-fill failed" : "Upload failed",
-                    description: isOverload ? "Google AI is temporarily overloaded. PDF was uploaded — fill in details manually." : msg || "Could not upload or read the PDF.",
-                    variant: "destructive"
-                });
+                if (uploadedPdfUrl) {
+                    toast({
+                        title: "Auto-fill skipped",
+                        description: isOverload ? "Google AI is temporarily overloaded. PDF was uploaded — fill in details manually." : `PDF was uploaded, but AI auto-fill could not run: ${msg}`
+                    });
+                } else {
+                    toast({
+                        title: "Upload failed",
+                        description: msg || "Could not upload the PDF.",
+                        variant: "destructive"
+                    });
+                }
             } finally{
                 setParsing(false);
                 setParseStep(0);
@@ -1125,29 +1165,41 @@ function BrandGuidePage() {
         }
         setSendingEmail(id);
         try {
-            // Fetch PDF from server and convert to base64 for email attachment
-            const pdfRes = await fetch(guide.pdfUrl);
-            if (!pdfRes.ok) throw new Error("Could not read the stored PDF file");
-            const pdfBlob = await pdfRes.blob();
-            const pdfBase64 = await new Promise((resolve)=>{
-                const reader = new FileReader();
-                reader.onloadend = ()=>resolve(reader.result.split(",")[1]);
-                reader.readAsDataURL(pdfBlob);
-            });
-            const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/send-brand-guide-email", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
+            const isInternalFile = guide.pdfUrl.startsWith("/api/brand-guides/file/") || guide.pdfUrl.startsWith("/uploads/brand-guides/");
+            let payload;
+            if (isInternalFile) {
+                payload = {
+                    to: email,
+                    clientName: guide.clientName,
+                    brandName: guide.brandName,
+                    pdfUrl: guide.pdfUrl,
+                    fileName: `Brand-Guide-${guide.brandName}.pdf`
+                };
+            } else {
+                const pdfRes = await fetch(guide.pdfUrl);
+                if (!pdfRes.ok) throw new Error("Could not read the stored PDF file");
+                const pdfBlob = await pdfRes.blob();
+                const pdfBase64 = await new Promise((resolve)=>{
+                    const reader = new FileReader();
+                    reader.onloadend = ()=>resolve(reader.result.split(",")[1]);
+                    reader.readAsDataURL(pdfBlob);
+                });
+                payload = {
                     to: email,
                     clientName: guide.clientName,
                     brandName: guide.brandName,
                     pdfBase64,
                     fileName: `Brand-Guide-${guide.brandName}.pdf`
-                })
+                };
+            }
+            const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/send-brand-guide-email", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
             });
-            const data = await res.json();
+            const data = await safeJson(res);
             if (!res.ok) throw new Error(data.error || "Failed to send");
             toast({
                 title: "Email sent!",
@@ -1186,42 +1238,64 @@ function BrandGuidePage() {
         setSendingWa(id);
         setWaStep(1);
         try {
-            // Step 1: Fetch PDF and upload to WhatsApp media
-            const pdfRes = await fetch(guide.pdfUrl);
-            if (!pdfRes.ok) throw new Error("Could not read the stored PDF file");
-            const pdfBlob = await pdfRes.blob();
-            const waForm = new FormData();
-            waForm.append("file", new File([
-                pdfBlob
-            ], `Brand-Guide-${guide.brandName}.pdf`, {
-                type: "application/pdf"
-            }));
-            const uploadRes = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/upload-whatsapp-media", {
-                method: "POST",
-                body: waForm
-            });
-            const uploadData = await uploadRes.json();
+            // Step 1: Upload PDF directly from server storage (avoids Cloud Run 32 MB upload limit)
+            const isInternalFile = guide.pdfUrl.startsWith("/api/brand-guides/file/") || guide.pdfUrl.startsWith("/uploads/brand-guides/");
+            const fileName = `Brand-Guide-${guide.brandName || guide.clientName}.pdf`;
+            let uploadRes;
+            if (isInternalFile) {
+                uploadRes = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/upload-whatsapp-media", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        pdfUrl: guide.pdfUrl,
+                        filename: fileName
+                    })
+                });
+            } else {
+                const pdfRes = await fetch(guide.pdfUrl);
+                if (!pdfRes.ok) throw new Error("Could not read the stored PDF file");
+                const pdfBlob = await pdfRes.blob();
+                const waForm = new FormData();
+                waForm.append("file", new File([
+                    pdfBlob
+                ], fileName, {
+                    type: "application/pdf"
+                }));
+                uploadRes = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/upload-whatsapp-media", {
+                    method: "POST",
+                    body: waForm
+                });
+            }
+            const uploadData = await safeJson(uploadRes);
             if (!uploadRes.ok) throw new Error(uploadData.error || "Media upload failed");
             const mediaId = uploadData.mediaId || uploadData.id;
             // Step 2: Send WhatsApp message
             setWaStep(2);
+            const rawDigits = String(phone).replace(/\D/g, "");
+            const normalizedPhone = String(phone).trim().startsWith("+") ? rawDigits : rawDigits.length === 10 ? "91" + rawDigits : rawDigits;
             const res = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2d$fetch$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["apiFetch"])("/api/send-brand-guide-whatsapp", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    phone,
+                    phone: normalizedPhone,
                     clientName: guide.clientName,
                     brandName: guide.brandName,
                     mediaId
                 })
             });
-            const data = await res.json();
+            const data = await safeJson(res);
             if (!res.ok) throw new Error(data.error || "Failed to send");
             // Step 3: Done
             setWaStep(3);
-            await new Promise((r)=>setTimeout(r, 1800));
+            toast({
+                title: "WhatsApp sent!",
+                description: `Brand guide sent to ${guide.clientName}`
+            });
+            await new Promise((r)=>setTimeout(r, 1500));
         } catch (err) {
             toast({
                 title: "WhatsApp failed",
@@ -1253,12 +1327,12 @@ function BrandGuidePage() {
                                     className: "w-5 h-5 text-primary-foreground"
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 522,
+                                    lineNumber: 602,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                lineNumber: 521,
+                                lineNumber: 601,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1268,7 +1342,7 @@ function BrandGuidePage() {
                                         children: "Brand Guides"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                        lineNumber: 525,
+                                        lineNumber: 605,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1276,19 +1350,19 @@ function BrandGuidePage() {
                                         children: "Upload and send brand guides to clients"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                        lineNumber: 526,
+                                        lineNumber: 606,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                lineNumber: 524,
+                                lineNumber: 604,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                        lineNumber: 520,
+                        lineNumber: 600,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -1299,20 +1373,20 @@ function BrandGuidePage() {
                                 className: "w-4 h-4 mr-2"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                lineNumber: 535,
+                                lineNumber: 615,
                                 columnNumber: 11
                             }, this),
                             "New Brand Guide"
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                        lineNumber: 531,
+                        lineNumber: 611,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                lineNumber: 519,
+                lineNumber: 599,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1349,12 +1423,12 @@ function BrandGuidePage() {
                                         className: "w-4 h-4"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                        lineNumber: 551,
+                                        lineNumber: 631,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 550,
+                                    lineNumber: 630,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1364,7 +1438,7 @@ function BrandGuidePage() {
                                             children: value
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 554,
+                                            lineNumber: 634,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1372,29 +1446,29 @@ function BrandGuidePage() {
                                             children: label
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 555,
+                                            lineNumber: 635,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 553,
+                                    lineNumber: 633,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 549,
+                            lineNumber: 629,
                             columnNumber: 13
                         }, this)
                     }, label, false, {
                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                        lineNumber: 548,
+                        lineNumber: 628,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                lineNumber: 541,
+                lineNumber: 621,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1410,12 +1484,12 @@ function BrandGuidePage() {
                                     placeholder: "Filter by client"
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 566,
+                                    lineNumber: 646,
                                     columnNumber: 13
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                lineNumber: 565,
+                                lineNumber: 645,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -1425,7 +1499,7 @@ function BrandGuidePage() {
                                         children: "All Clients"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                        lineNumber: 569,
+                                        lineNumber: 649,
                                         columnNumber: 13
                                     }, this),
                                     clientsWithGuides.map((c)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectItem"], {
@@ -1433,19 +1507,19 @@ function BrandGuidePage() {
                                             children: c.name
                                         }, String(c._id ?? c.id), false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 571,
+                                            lineNumber: 651,
                                             columnNumber: 15
                                         }, this))
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                lineNumber: 568,
+                                lineNumber: 648,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                        lineNumber: 564,
+                        lineNumber: 644,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1457,13 +1531,13 @@ function BrandGuidePage() {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                        lineNumber: 577,
+                        lineNumber: 657,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                lineNumber: 563,
+                lineNumber: 643,
                 columnNumber: 7
             }, this),
             loading ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1472,12 +1546,12 @@ function BrandGuidePage() {
                     className: "w-6 h-6 animate-spin text-muted-foreground"
                 }, void 0, false, {
                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                    lineNumber: 585,
+                    lineNumber: 665,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                lineNumber: 584,
+                lineNumber: 664,
                 columnNumber: 9
             }, this) : filtered.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Card"], {
                 className: "border-2 border-dashed border-black/30",
@@ -1488,7 +1562,7 @@ function BrandGuidePage() {
                             className: "w-12 h-12 text-muted-foreground/40"
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 590,
+                            lineNumber: 670,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1496,7 +1570,7 @@ function BrandGuidePage() {
                             children: "No brand guides yet"
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 591,
+                            lineNumber: 671,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1504,18 +1578,18 @@ function BrandGuidePage() {
                             children: 'Click "New Brand Guide" to create one for a client.'
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 592,
+                            lineNumber: 672,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                    lineNumber: 589,
+                    lineNumber: 669,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                lineNumber: 588,
+                lineNumber: 668,
                 columnNumber: 9
             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "grid gap-4 md:grid-cols-2 xl:grid-cols-3",
@@ -1539,7 +1613,7 @@ function BrandGuidePage() {
                                                     children: guide.brandName || guide.clientName
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 611,
+                                                    lineNumber: 691,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardDescription"], {
@@ -1547,13 +1621,13 @@ function BrandGuidePage() {
                                                     children: guide.clientName
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 614,
+                                                    lineNumber: 694,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 610,
+                                            lineNumber: 690,
                                             columnNumber: 21
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$badge$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Badge"], {
@@ -1561,18 +1635,18 @@ function BrandGuidePage() {
                                             children: hasPdf ? "PDF Ready" : "No PDF"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 618,
+                                            lineNumber: 698,
                                             columnNumber: 21
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 609,
+                                    lineNumber: 689,
                                     columnNumber: 19
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                lineNumber: 608,
+                                lineNumber: 688,
                                 columnNumber: 17
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$card$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CardContent"], {
@@ -1585,7 +1659,7 @@ function BrandGuidePage() {
                                                 className: "w-3.5 h-3.5 text-muted-foreground shrink-0"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 633,
+                                                lineNumber: 713,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1601,18 +1675,18 @@ function BrandGuidePage() {
                                                         title: c
                                                     }, c, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 636,
+                                                        lineNumber: 716,
                                                         columnNumber: 27
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 634,
+                                                lineNumber: 714,
                                                 columnNumber: 23
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                        lineNumber: 632,
+                                        lineNumber: 712,
                                         columnNumber: 21
                                     }, this),
                                     guide.fonts?.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1622,7 +1696,7 @@ function BrandGuidePage() {
                                                 className: "w-3.5 h-3.5 text-muted-foreground shrink-0"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 650,
+                                                lineNumber: 730,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1630,14 +1704,53 @@ function BrandGuidePage() {
                                                 children: guide.fonts.join(", ")
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 651,
+                                                lineNumber: 731,
                                                 columnNumber: 23
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                        lineNumber: 649,
+                                        lineNumber: 729,
                                         columnNumber: 21
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "space-y-1.5",
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                className: "text-sm font-black flex items-center gap-1.5",
+                                                children: [
+                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Image$3e$__["Image"], {
+                                                        className: "w-3.5 h-3.5"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
+                                                        lineNumber: 740,
+                                                        columnNumber: 17
+                                                    }, this),
+                                                    " Logo URL"
+                                                ]
+                                            }, void 0, true, {
+                                                fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
+                                                lineNumber: 739,
+                                                columnNumber: 15
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
+                                                value: form.logoUrl,
+                                                onChange: (e)=>setForm((f)=>({
+                                                            ...f,
+                                                            logoUrl: e.target.value
+                                                        })),
+                                                placeholder: "https://...",
+                                                className: "border-2 border-black font-medium"
+                                            }, void 0, false, {
+                                                fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
+                                                lineNumber: 742,
+                                                columnNumber: 15
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
+                                        lineNumber: 738,
+                                        columnNumber: 13
                                     }, this),
                                     guide.brandVoice && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "flex items-start gap-2",
@@ -1646,7 +1759,7 @@ function BrandGuidePage() {
                                                 className: "w-3.5 h-3.5 text-muted-foreground shrink-0 mt-0.5"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 660,
+                                                lineNumber: 753,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1654,13 +1767,13 @@ function BrandGuidePage() {
                                                 children: guide.brandVoice
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 661,
+                                                lineNumber: 754,
                                                 columnNumber: 23
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                        lineNumber: 659,
+                                        lineNumber: 752,
                                         columnNumber: 21
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1676,14 +1789,14 @@ function BrandGuidePage() {
                                                         className: "w-3 h-3 mr-1"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 675,
+                                                        lineNumber: 768,
                                                         columnNumber: 23
                                                     }, this),
                                                     "Edit"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 669,
+                                                lineNumber: 762,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -1697,20 +1810,20 @@ function BrandGuidePage() {
                                                         className: "w-3 h-3 mr-1 animate-spin"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 686,
+                                                        lineNumber: 779,
                                                         columnNumber: 25
                                                     }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$mail$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Mail$3e$__["Mail"], {
                                                         className: "w-3 h-3 mr-1"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 688,
+                                                        lineNumber: 781,
                                                         columnNumber: 25
                                                     }, this),
                                                     "Email"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 678,
+                                                lineNumber: 771,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -1724,20 +1837,20 @@ function BrandGuidePage() {
                                                         className: "w-3 h-3 mr-1 animate-spin"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 700,
+                                                        lineNumber: 793,
                                                         columnNumber: 25
-                                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$message$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MessageCircle$3e$__["MessageCircle"], {
-                                                        className: "w-3 h-3 mr-1"
+                                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$nest$2d$hr$2d$wa$2f$wa$2d$icon$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["WhatsAppIcon"], {
+                                                        className: "w-3.5 h-3.5 mr-1"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 702,
+                                                        lineNumber: 795,
                                                         columnNumber: 25
                                                     }, this),
                                                     "WhatsApp"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 692,
+                                                lineNumber: 785,
                                                 columnNumber: 21
                                             }, this),
                                             guide.pdfUrl && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1749,12 +1862,12 @@ function BrandGuidePage() {
                                                     className: "w-3 h-3"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 713,
+                                                    lineNumber: 806,
                                                     columnNumber: 25
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 707,
+                                                lineNumber: 800,
                                                 columnNumber: 23
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -1766,36 +1879,36 @@ function BrandGuidePage() {
                                                     className: "w-3 h-3"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 722,
+                                                    lineNumber: 815,
                                                     columnNumber: 23
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 716,
+                                                lineNumber: 809,
                                                 columnNumber: 21
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                        lineNumber: 668,
+                                        lineNumber: 761,
                                         columnNumber: 19
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                lineNumber: 629,
+                                lineNumber: 709,
                                 columnNumber: 17
                             }, this)
                         ]
                     }, id, true, {
                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                        lineNumber: 604,
+                        lineNumber: 684,
                         columnNumber: 15
                     }, this);
                 })
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                lineNumber: 598,
+                lineNumber: 678,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -1813,19 +1926,19 @@ function BrandGuidePage() {
                                         className: "w-5 h-5 text-primary"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                        lineNumber: 740,
+                                        lineNumber: 833,
                                         columnNumber: 15
                                     }, this),
                                     "Reading Brand Guide"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                lineNumber: 739,
+                                lineNumber: 832,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 738,
+                            lineNumber: 831,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1863,24 +1976,24 @@ function BrandGuidePage() {
                                                 className: "w-6 h-6 text-green-600"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 758,
+                                                lineNumber: 851,
                                                 columnNumber: 23
                                             }, this) : isActive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__["Loader2"], {
                                                 className: "w-6 h-6 text-primary animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 760,
+                                                lineNumber: 853,
                                                 columnNumber: 23
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Circle$3e$__["Circle"], {
                                                 className: "w-6 h-6 text-muted-foreground/30"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 762,
+                                                lineNumber: 855,
                                                 columnNumber: 23
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 756,
+                                            lineNumber: 849,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1890,7 +2003,7 @@ function BrandGuidePage() {
                                                     children: label
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 766,
+                                                    lineNumber: 859,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1898,36 +2011,36 @@ function BrandGuidePage() {
                                                     children: desc
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 769,
+                                                    lineNumber: 862,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 765,
+                                            lineNumber: 858,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, step, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 755,
+                                    lineNumber: 848,
                                     columnNumber: 17
                                 }, this);
                             })
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 745,
+                            lineNumber: 838,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                    lineNumber: 734,
+                    lineNumber: 827,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                lineNumber: 733,
+                lineNumber: 826,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
@@ -1941,23 +2054,23 @@ function BrandGuidePage() {
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogTitle"], {
                                 className: "font-black text-lg flex items-center gap-2",
                                 children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$message$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MessageCircle$3e$__["MessageCircle"], {
-                                        className: "w-5 h-5 text-green-600"
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$nest$2d$hr$2d$wa$2f$wa$2d$icon$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["WhatsAppIcon"], {
+                                        className: "w-5 h-5 text-[#25D366]"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                        lineNumber: 788,
+                                        lineNumber: 881,
                                         columnNumber: 15
                                     }, this),
                                     "Sending via WhatsApp"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                lineNumber: 787,
+                                lineNumber: 880,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 786,
+                            lineNumber: 879,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1990,24 +2103,24 @@ function BrandGuidePage() {
                                                 className: "w-6 h-6 text-green-600"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 804,
+                                                lineNumber: 897,
                                                 columnNumber: 23
                                             }, this) : isActive ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$loader$2d$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Loader2$3e$__["Loader2"], {
                                                 className: "w-6 h-6 text-green-600 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 806,
+                                                lineNumber: 899,
                                                 columnNumber: 23
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Circle$3e$__["Circle"], {
                                                 className: "w-6 h-6 text-muted-foreground/30"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 808,
+                                                lineNumber: 901,
                                                 columnNumber: 23
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 802,
+                                            lineNumber: 895,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2017,7 +2130,7 @@ function BrandGuidePage() {
                                                     children: label
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 812,
+                                                    lineNumber: 905,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2025,43 +2138,43 @@ function BrandGuidePage() {
                                                     children: desc
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 815,
+                                                    lineNumber: 908,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 811,
+                                            lineNumber: 904,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, step, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 801,
+                                    lineNumber: 894,
                                     columnNumber: 17
                                 }, this);
                             })
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 792,
+                            lineNumber: 885,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                    lineNumber: 782,
+                    lineNumber: 875,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                lineNumber: 781,
+                lineNumber: 874,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Dialog"], {
                 open: showForm,
                 onOpenChange: setShowForm,
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogContent"], {
-                    className: "max-w-2xl max-h-[90vh] overflow-y-auto border-2 border-black",
+                    className: "max-w-4xl max-h-[90vh] overflow-y-auto border-2 border-black",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogHeader"], {
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogTitle"], {
@@ -2069,16 +2182,16 @@ function BrandGuidePage() {
                                 children: editingId ? "Edit Brand Guide" : "New Brand Guide"
                             }, void 0, false, {
                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                lineNumber: 830,
+                                lineNumber: 923,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 829,
+                            lineNumber: 922,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "space-y-5 py-2",
+                            className: "grid grid-cols-1 md:grid-cols-2 gap-4 items-start py-2",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "space-y-1.5",
@@ -2088,7 +2201,7 @@ function BrandGuidePage() {
                                             children: "Client *"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 838,
+                                            lineNumber: 931,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
@@ -2101,12 +2214,12 @@ function BrandGuidePage() {
                                                         placeholder: "Select a client"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 841,
+                                                        lineNumber: 934,
                                                         columnNumber: 19
                                                     }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 840,
+                                                    lineNumber: 933,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["SelectContent"], {
@@ -2115,24 +2228,24 @@ function BrandGuidePage() {
                                                             children: c.name
                                                         }, String(c._id ?? c.id), false, {
                                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                            lineNumber: 845,
+                                                            lineNumber: 938,
                                                             columnNumber: 21
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 843,
+                                                    lineNumber: 936,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 839,
+                                            lineNumber: 932,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 837,
+                                    lineNumber: 930,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2143,7 +2256,7 @@ function BrandGuidePage() {
                                             children: "Brand Name"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 855,
+                                            lineNumber: 948,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -2156,17 +2269,17 @@ function BrandGuidePage() {
                                             className: "border-2 border-black font-medium"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 856,
+                                            lineNumber: 949,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 854,
+                                    lineNumber: 947,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "grid md:grid-cols-2 gap-4",
+                                    className: "contents",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "space-y-1.5",
@@ -2178,14 +2291,14 @@ function BrandGuidePage() {
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                            lineNumber: 868,
+                                                            lineNumber: 961,
                                                             columnNumber: 19
                                                         }, this),
                                                         " Primary Colors"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 867,
+                                                    lineNumber: 960,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ColorChips, {
@@ -2196,13 +2309,13 @@ function BrandGuidePage() {
                                                             }))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 870,
+                                                    lineNumber: 963,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 866,
+                                            lineNumber: 959,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2215,14 +2328,14 @@ function BrandGuidePage() {
                                                             className: "w-3.5 h-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                            lineNumber: 877,
+                                                            lineNumber: 970,
                                                             columnNumber: 19
                                                         }, this),
                                                         " Secondary Colors"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 876,
+                                                    lineNumber: 969,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(ColorChips, {
@@ -2233,19 +2346,19 @@ function BrandGuidePage() {
                                                             }))
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 879,
+                                                    lineNumber: 972,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 875,
+                                            lineNumber: 968,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 865,
+                                    lineNumber: 958,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2258,14 +2371,14 @@ function BrandGuidePage() {
                                                     className: "w-3.5 h-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 889,
+                                                    lineNumber: 982,
                                                     columnNumber: 17
                                                 }, this),
                                                 " Fonts / Typography"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 888,
+                                            lineNumber: 981,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(FontChips, {
@@ -2276,13 +2389,13 @@ function BrandGuidePage() {
                                                     }))
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 891,
+                                            lineNumber: 984,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 887,
+                                    lineNumber: 980,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2295,14 +2408,14 @@ function BrandGuidePage() {
                                                     className: "w-3.5 h-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 900,
+                                                    lineNumber: 993,
                                                     columnNumber: 17
                                                 }, this),
                                                 " Brand Voice & Tone"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 899,
+                                            lineNumber: 992,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$textarea$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Textarea"], {
@@ -2316,56 +2429,48 @@ function BrandGuidePage() {
                                             rows: 3
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 902,
+                                            lineNumber: 995,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 898,
+                                    lineNumber: 991,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "space-y-1.5",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                            className: "text-sm font-black flex items-center gap-1.5",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$image$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Image$3e$__["Image"], {
-                                                    className: "w-3.5 h-3.5"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 914,
-                                                    columnNumber: 17
-                                                }, this),
-                                                " Logo URL"
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 913,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
-                                            value: form.logoUrl,
-                                            onChange: (e)=>setForm((f)=>({
-                                                        ...f,
-                                                        logoUrl: e.target.value
-                                                    })),
-                                            placeholder: "https://...",
-                                            className: "border-2 border-black font-medium"
+                                            className: "text-sm font-black",
+                                            children: "Notes"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 916,
+                                            lineNumber: 1006,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$textarea$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Textarea"], {
+                                            value: form.notes,
+                                            onChange: (e)=>setForm((f)=>({
+                                                        ...f,
+                                                        notes: e.target.value
+                                                    })),
+                                            placeholder: "Any additional notes about this brand guide...",
+                                            className: "border-2 border-black font-medium resize-none",
+                                            rows: 3
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
+                                            lineNumber: 1007,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 912,
+                                    lineNumber: 1005,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "space-y-1.5",
+                                    className: "space-y-1.5 md:col-span-2",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
                                             className: "text-sm font-black flex items-center gap-1.5",
@@ -2374,18 +2479,18 @@ function BrandGuidePage() {
                                                     className: "w-3.5 h-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 927,
+                                                    lineNumber: 1019,
                                                     columnNumber: 17
                                                 }, this),
                                                 " Brand Guide PDF"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 926,
+                                            lineNumber: 1018,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "border-2 border-dashed border-black rounded-lg p-6 text-center cursor-pointer hover:bg-muted/50 transition-colors",
+                                            className: "border-2 border-dashed border-black p-4 text-center cursor-pointer hover:bg-muted/50 transition-colors",
                                             onClick: ()=>!parsing && fileInputRef.current?.click(),
                                             children: pdfPreview === "new" && pdfFile ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "flex flex-col items-center gap-2",
@@ -2394,7 +2499,7 @@ function BrandGuidePage() {
                                                         className: "w-8 h-8 text-primary"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 935,
+                                                        lineNumber: 1027,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2402,7 +2507,7 @@ function BrandGuidePage() {
                                                         children: pdfFile.name
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 936,
+                                                        lineNumber: 1028,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2413,13 +2518,13 @@ function BrandGuidePage() {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 937,
+                                                        lineNumber: 1029,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 934,
+                                                lineNumber: 1026,
                                                 columnNumber: 19
                                             }, this) : pdfPreview === "existing" ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "flex flex-col items-center gap-2",
@@ -2428,7 +2533,7 @@ function BrandGuidePage() {
                                                         className: "w-8 h-8 text-green-600"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 943,
+                                                        lineNumber: 1035,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2436,7 +2541,7 @@ function BrandGuidePage() {
                                                         children: "PDF already uploaded"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 944,
+                                                        lineNumber: 1036,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2444,13 +2549,13 @@ function BrandGuidePage() {
                                                         children: "Click to replace with a new PDF"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 945,
+                                                        lineNumber: 1037,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 942,
+                                                lineNumber: 1034,
                                                 columnNumber: 19
                                             }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                 className: "flex flex-col items-center gap-2",
@@ -2459,7 +2564,7 @@ function BrandGuidePage() {
                                                         className: "w-8 h-8 text-muted-foreground"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 949,
+                                                        lineNumber: 1041,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2467,7 +2572,7 @@ function BrandGuidePage() {
                                                         children: "Click to upload PDF"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 950,
+                                                        lineNumber: 1042,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2475,18 +2580,18 @@ function BrandGuidePage() {
                                                         children: "Max 50 MB · PDF only · AI auto-fills the form"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                        lineNumber: 951,
+                                                        lineNumber: 1043,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 948,
+                                                lineNumber: 1040,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 929,
+                                            lineNumber: 1021,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2497,7 +2602,7 @@ function BrandGuidePage() {
                                             onChange: handleFileChange
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 955,
+                                            lineNumber: 1047,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2507,7 +2612,7 @@ function BrandGuidePage() {
                                                     className: "flex-1 h-px bg-border"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 964,
+                                                    lineNumber: 1056,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2515,20 +2620,20 @@ function BrandGuidePage() {
                                                     children: "OR"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 965,
+                                                    lineNumber: 1057,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "flex-1 h-px bg-border"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                    lineNumber: 966,
+                                                    lineNumber: 1058,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 963,
+                                            lineNumber: 1055,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$input$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Input"], {
@@ -2541,50 +2646,19 @@ function BrandGuidePage() {
                                             className: "border-2 border-black font-medium"
                                         }, void 0, false, {
                                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 968,
+                                            lineNumber: 1060,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 925,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "space-y-1.5",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                            className: "text-sm font-black",
-                                            children: "Notes"
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 978,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$textarea$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Textarea"], {
-                                            value: form.notes,
-                                            onChange: (e)=>setForm((f)=>({
-                                                        ...f,
-                                                        notes: e.target.value
-                                                    })),
-                                            placeholder: "Any additional notes about this brand guide...",
-                                            className: "border-2 border-black font-medium resize-none",
-                                            rows: 2
-                                        }, void 0, false, {
-                                            fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                            lineNumber: 979,
-                                            columnNumber: 15
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 977,
+                                    lineNumber: 1017,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 835,
+                            lineNumber: 928,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$dialog$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DialogFooter"], {
@@ -2597,7 +2671,7 @@ function BrandGuidePage() {
                                     children: "Cancel"
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 990,
+                                    lineNumber: 1070,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -2610,7 +2684,7 @@ function BrandGuidePage() {
                                                 className: "w-4 h-4 mr-2 animate-spin"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 1004,
+                                                lineNumber: 1084,
                                                 columnNumber: 19
                                             }, this),
                                             "Saving..."
@@ -2621,7 +2695,7 @@ function BrandGuidePage() {
                                                 className: "w-4 h-4 mr-2"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                                lineNumber: 1009,
+                                                lineNumber: 1089,
                                                 columnNumber: 19
                                             }, this),
                                             editingId ? "Update Guide" : "Create Guide"
@@ -2629,30 +2703,30 @@ function BrandGuidePage() {
                                     }, void 0, true)
                                 }, void 0, false, {
                                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                                    lineNumber: 997,
+                                    lineNumber: 1077,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                            lineNumber: 989,
+                            lineNumber: 1069,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                    lineNumber: 828,
+                    lineNumber: 921,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-                lineNumber: 827,
+                lineNumber: 920,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/(crm)/brand-guide/page.tsx",
-        lineNumber: 517,
+        lineNumber: 597,
         columnNumber: 5
     }, this);
 }

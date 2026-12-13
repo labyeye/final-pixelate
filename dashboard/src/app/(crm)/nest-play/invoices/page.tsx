@@ -1,5 +1,8 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ExportMenu, FilterMenu } from "@/components/ui/toolbar-menus";
 import {
   Table,
   TableBody,
@@ -128,10 +131,24 @@ export default function NestAcademyInvoicesPage() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button size="sm" variant="outline" onClick={exportCsv}>
-            Export Excel
-          </Button>
-          <Button size="sm" variant="outline" onClick={fetchInvoices} disabled={loading}>
+          <FilterMenu count={statusFilter === "all" ? 0 : 1} onClear={() => setStatusFilter("all")}>
+            <div className="space-y-1">
+              <Label>Status</Label>
+              <Select value={statusFilter} onValueChange={setStatusFilter}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All statuses</SelectItem>
+                  <SelectItem value="paid">Paid</SelectItem>
+                  <SelectItem value="unpaid">Unpaid</SelectItem>
+                  <SelectItem value="overdue">Overdue</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </FilterMenu>
+          <ExportMenu items={[{ label: "Excel (CSV)", onClick: exportCsv }]} />
+          <Button variant="outline" onClick={fetchInvoices} disabled={loading}>
             <RefreshCw className={cn("w-4 h-4 mr-1", loading && "animate-spin")} />
             Refresh
           </Button>
@@ -171,21 +188,6 @@ export default function NestAcademyInvoicesPage() {
           },
         ].map(({ icon, label, value, sub, variant }) => (
           <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} />
-        ))}
-      </div>
-
-      {/* Filter */}
-      <div className="flex gap-2">
-        {["all", "paid", "unpaid", "overdue"].map((s) => (
-          <Button
-            key={s}
-            size="sm"
-            variant={statusFilter === s ? "default" : "outline"}
-            onClick={() => setStatusFilter(s)}
-            className="capitalize"
-          >
-            {s === "all" ? "All" : s.charAt(0).toUpperCase() + s.slice(1)}
-          </Button>
         ))}
       </div>
 

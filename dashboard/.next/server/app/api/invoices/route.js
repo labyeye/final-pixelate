@@ -1,7 +1,7 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/invoices/route.js")
 R.c("server/chunks/[root-of-the-server]__fbfa9ac1._.js")
 R.c("server/chunks/node_modules_zod_v3_external_d1e61c8a.js")
-R.c("server/chunks/_a7ba5aee._.js")
+R.c("server/chunks/_4c014d54._.js")
 R.c("server/chunks/_e2882052._.js")
 R.c("server/chunks/[root-of-the-server]__6dccc211._.js")
 R.c("server/chunks/node_modules_nodemailer_lib_39d13c62._.js")

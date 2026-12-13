@@ -9,7 +9,7 @@ R.c("server/chunks/node_modules_pako_5efc97ef._.js")
 R.c("server/chunks/node_modules_@pdf-lib_standard-fonts_es_0e490e76._.js")
 R.c("server/chunks/node_modules_@pdf-lib_fontkit_dist_fontkit_es_90497363.js")
 R.c("server/chunks/node_modules_15738f64._.js")
-R.c("server/chunks/[root-of-the-server]__46de83b4._.js")
+R.c("server/chunks/[root-of-the-server]__413a6146._.js")
 R.c("server/chunks/ce889_server_app_api_product-accounts_[product]_[[___path]]_route_actions_879f97ee.js")
 R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/product-accounts/[product]/[[...path]]/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
 module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/product-accounts/[product]/[[...path]]/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

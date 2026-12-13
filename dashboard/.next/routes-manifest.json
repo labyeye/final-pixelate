@@ -232,6 +232,14 @@
       "namedRegex": "^/api/milestones/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/modules/[id]",
+      "regex": "^/api/modules/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/modules/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/nestleads-offers/[id]",
       "regex": "^/api/nestleads\\-offers/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -313,6 +321,14 @@
       "namedRegex": "^/api/projects/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/projects/[id]/bill",
+      "regex": "^/api/projects/([^/]+?)/bill(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/projects/(?<nxtPid>[^/]+?)/bill(?:/)?$"
+    },
+    {
       "page": "/api/projects/[id]/flow",
       "regex": "^/api/projects/([^/]+?)/flow(?:/)?$",
       "routeKeys": {
@@ -359,6 +375,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/quotations/(?<nxtPid>[^/]+?)/welcome(?:/)?$"
+    },
+    {
+      "page": "/api/quotations/[id]/welcome-letter",
+      "regex": "^/api/quotations/([^/]+?)/welcome\\-letter(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/quotations/(?<nxtPid>[^/]+?)/welcome\\-letter(?:/)?$"
     },
     {
       "page": "/api/reels/[id]",
@@ -775,6 +799,12 @@
       "namedRegex": "^/api/careers(?:/)?$"
     },
     {
+      "page": "/api/change-log",
+      "regex": "^/api/change\\-log(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/change\\-log(?:/)?$"
+    },
+    {
       "page": "/api/clients",
       "regex": "^/api/clients(?:/)?$",
       "routeKeys": {},
@@ -961,6 +991,12 @@
       "namedRegex": "^/api/milestones(?:/)?$"
     },
     {
+      "page": "/api/modules",
+      "regex": "^/api/modules(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/modules(?:/)?$"
+    },
+    {
       "page": "/api/my/dashboard",
       "regex": "^/api/my/dashboard(?:/)?$",
       "routeKeys": {},
@@ -1121,6 +1157,12 @@
       "regex": "^/api/portal\\-passes(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/portal\\-passes(?:/)?$"
+    },
+    {
+      "page": "/api/product-health",
+      "regex": "^/api/product\\-health(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/product\\-health(?:/)?$"
     },
     {
       "page": "/api/product-metrics",
@@ -1471,6 +1513,12 @@
       "namedRegex": "^/careers/add(?:/)?$"
     },
     {
+      "page": "/change-log",
+      "regex": "^/change\\-log(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/change\\-log(?:/)?$"
+    },
+    {
       "page": "/client/development",
       "regex": "^/client/development(?:/)?$",
       "routeKeys": {},
@@ -1601,6 +1649,12 @@
       "regex": "^/login\\-audit(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/login\\-audit(?:/)?$"
+    },
+    {
+      "page": "/modules",
+      "regex": "^/modules(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/modules(?:/)?$"
     },
     {
       "page": "/nda-approval",
@@ -1841,6 +1895,12 @@
       "regex": "^/portal(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/portal(?:/)?$"
+    },
+    {
+      "page": "/product-health",
+      "regex": "^/product\\-health(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/product\\-health(?:/)?$"
     },
     {
       "page": "/profile",

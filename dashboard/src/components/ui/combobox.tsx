@@ -1,5 +1,6 @@
 "use client";
 
+import { ClientAvatar } from "@/components/ui/client-avatar";
 import * as React from "react";
 import { Check, ChevronsUpDown } from "lucide-react";
 
@@ -19,6 +20,8 @@ export type ComboboxOption = {
   value: string;
   label: string;
   sublabel?: string;
+  /** Set (even to "") to show a picture / initial beside the label. */
+  image?: string;
 };
 
 export function Combobox({
@@ -59,6 +62,7 @@ export function Combobox({
           )}
         >
           <span className="truncate">
+            {selected?.image !== undefined && <ClientAvatar src={selected.image} name={selected.label} />}
             {selected ? selected.label : placeholder}
           </span>
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
@@ -85,6 +89,7 @@ export function Combobox({
                       value === option.value ? "opacity-100" : "opacity-0",
                     )}
                   />
+                  {option.image !== undefined && <ClientAvatar src={option.image} name={option.label} className="h-8 w-8" />}
                   <div className="flex flex-col">
                     <span>{option.label}</span>
                     {option.sublabel && (

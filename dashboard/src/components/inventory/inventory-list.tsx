@@ -1,5 +1,6 @@
 "use client";
 
+import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useEffect, useState } from "react";
 import {
@@ -101,6 +102,7 @@ export default function InventoryList() {
               <TableHead className="text-white font-black text-xs uppercase tracking-widest py-3 text-center">
                 Status
               </TableHead>
+              <CreatedByHead />
               <TableHead className="text-white font-black text-xs uppercase tracking-widest py-3 text-right">
                 Actions
               </TableHead>
@@ -109,7 +111,7 @@ export default function InventoryList() {
           <TableBody>
             {sorted.length === 0 && (
               <TableRow>
-                <TableCell colSpan={8} className="py-16 text-center">
+                <TableCell colSpan={9} className="py-16 text-center">
                   <div className="flex flex-col items-center gap-3 text-muted-foreground">
                     <Package className="h-10 w-10 opacity-30" />
                     <p className="text-sm font-medium">
@@ -125,7 +127,12 @@ export default function InventoryList() {
                 className={`border-b border-black/10 last:border-b-0 transition-colors hover:bg-muted/40 ${idx % 2 === 0 ? "" : "bg-muted/20"}`}
               >
                 <TableCell className="font-bold text-sm py-3">
-                  {it.itemName}
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-white">
+                      {it.photo ? <img src={it.photo} alt="" className="h-full w-full object-cover" /> : <Package className="h-4 w-4 opacity-40" />}
+                    </span>
+                    {it.itemName}
+                  </div>
                 </TableCell>
                 <TableCell className="text-sm py-3">
                   <span className="bg-primary text-white text-xs font-bold px-2 py-0.5">
@@ -170,6 +177,7 @@ export default function InventoryList() {
                     {it.status || "Available"}
                   </span>
                 </TableCell>
+                <CreatedByCell row={it} />
                 <TableCell className="text-right py-3">
                   <div className="flex items-center justify-end gap-1.5">
                     <Button

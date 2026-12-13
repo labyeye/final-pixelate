@@ -1,5 +1,10 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { exportExcel, exportPdf } from "@/lib/expense-export";
+import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState, useMemo, useCallback } from "react";
 import {
@@ -26,7 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
 import AddExpenseDialog, {
   EXPENSE_CATEGORIES,
   PAYMENT_METHODS,
@@ -35,22 +40,7 @@ import { ImportExpenseDialog } from "@/components/expenses/import-expense-dialog
 import { expenseVoucherPdf } from "@/lib/expense-import";
 import { FixedExpensesSection } from "@/components/expenses/fixed-expenses-section";
 import { StatCard } from "@/components/ui/stat-card";
-import {
-  TrendingUp,
-  TrendingDown,
-  Wallet,
-  CalendarDays,
-  Search,
-  Trash2,
-  Pencil,
-  AlertCircle,
-  CheckCircle2,
-  XCircle,
-  FileText,
-  FileDown,
-  LayoutGrid,
-  Repeat,
-} from "lucide-react";
+import { TrendingUp, TrendingDown, Wallet, CalendarDays, Search, Trash2, Pencil, AlertCircle, CheckCircle2, XCircle, FileText, FileDown, LayoutGrid, Repeat, Filter, ChevronDown, Plus, Download } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -128,6 +118,8 @@ function PdfButton({ expense }: { expense: any }) {
   );
 }
 
+const categoryName = (value: string) => EXPENSE_CATEGORIES.find((c) => c.value === value)?.label ?? value;
+
 function CategoryCell({ category }: { category: string }) {
   const known = EXPENSE_CATEGORIES.find((c) => c.value === category);
   if (known)
@@ -158,6 +150,17 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
+/** Uploaded photo, else the staff member's picture for salary, else the title's initial. */
+function ExpenseThumb({ expense, team }: { expense: any; team: any[] }) {
+  const member = expense.staffMemberId ? team.find((m) => String(m._id || m.id) === expense.staffMemberId) : null;
+  const src = expense.photo || member?.avatar || member?.avatarUrl || "";
+  return (
+    <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-[#024BAB] text-sm font-bold text-white">
+      {src ? <img src={src} alt="" className="h-full w-full bg-white object-cover" /> : (expense.staffName || expense.title || "?")[0].toUpperCase()}
+    </span>
+  );
+}
+
 export default function ExpensesPage() {
   const [expenses, setExpenses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -166,6 +169,15 @@ export default function ExpensesPage() {
   const [filterStatus, setFilterStatus] = useState("all");
   const [filterMonth, setFilterMonth] = useState("all");
   const [activeTab, setActiveTab] = useState("all");
+  const [adding, setAdding] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const [team, setTeam] = useState<any[]>([]);
+  useEffect(() => {
+    apiFetch("/api/team-members")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => setTeam(Array.isArray(d) ? d : []))
+      .catch(() => {});
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -277,6 +289,8 @@ export default function ExpensesPage() {
     [filtered],
   );
 
+  const activeFilters = [activeTab, filterStatus, filterMonth].filter((v) => v !== "all").length;
+
   return (
     <div className="space-y-6 font-headline">
       {}
@@ -289,8 +303,101 @@ export default function ExpensesPage() {
           </p>
         </div>
         <div className="flex gap-2">
-          <ImportExpenseDialog existing={expenses} onImported={load} />
-          <AddExpenseDialog onCreated={load} />
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button variant="outline">
+                <Filter className="mr-2 h-4 w-4" /> Filter
+                {activeFilters > 0 && <span className="ml-2 bg-[#024BAB] px-1.5 text-xs font-bold text-white">{activeFilters}</span>}
+                <ChevronDown className="ml-1 h-4 w-4" />
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent align="end" className="w-72 space-y-3">
+              <div className="space-y-1">
+                <Label>Category</Label>
+                <Select value={activeTab} onValueChange={setActiveTab}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All categories</SelectItem>
+                    <SelectItem value="fixed">Fixed Expenses</SelectItem>
+                    {EXPENSE_CATEGORIES.map((cat) => (
+                      <SelectItem key={cat.value} value={cat.value}>{cat.label}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1">
+                <Label>Status</Label>
+                <Select value={filterStatus} onValueChange={setFilterStatus}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Status</SelectItem>
+                    <SelectItem value="paid">Paid</SelectItem>
+                    <SelectItem value="pending">Pending</SelectItem>
+                    <SelectItem value="cancelled">Cancelled</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="space-y-1">
+                <Label>Month</Label>
+                <Select value={filterMonth} onValueChange={setFilterMonth}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Months</SelectItem>
+                    {months.map((m) => {
+                      const [y, mo] = m.split("-");
+                      const label = new Date(
+                        Number(y),
+                        Number(mo) - 1,
+                      ).toLocaleString("default", { month: "long", year: "numeric" });
+                      return (
+                        <SelectItem key={m} value={m}>
+                          {label}
+                        </SelectItem>
+                      );
+                    })}
+                  </SelectContent>
+                </Select>
+              </div>
+              {activeFilters > 0 && (
+                <Button variant="ghost" size="sm" className="w-full" onClick={() => { setActiveTab("all"); setFilterStatus("all"); setFilterMonth("all"); }}>
+                  Clear filters
+                </Button>
+              )}
+            </PopoverContent>
+          </Popover>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button>
+                <Plus className="mr-2 h-4 w-4" /> Add <ChevronDown className="ml-1 h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => setAdding(true)}>Add expense</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setImporting(true)}>Import bills</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" disabled={!filtered.length}>
+                <Download className="mr-2 h-4 w-4" /> Export <ChevronDown className="ml-1 h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem onSelect={() => exportPdf(filtered, categoryName)}>PDF report</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => exportExcel(filtered, categoryName)}>Excel</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          <AddExpenseDialog onCreated={load} open={adding} onOpenChange={setAdding} />
+          <ImportExpenseDialog existing={expenses} onImported={load} open={importing} onOpenChange={setImporting} />
         </div>
       </header>
 
@@ -339,36 +446,6 @@ export default function ExpensesPage() {
 
       {}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <div className="overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden pb-1 -mx-1 px-1">
-          <TabsList className="flex h-auto w-max gap-1.5 bg-transparent p-0">
-            <TabsTrigger
-              value="all"
-              className="shrink-0 flex items-center gap-1.5 border-black data-[state=active]:bg-black data-[state=active]:text-white rounded-lg px-3 py-1.5 text-sm font-bold whitespace-nowrap"
-            >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              All
-            </TabsTrigger>
-            <TabsTrigger
-              value="fixed"
-              className="shrink-0 flex items-center gap-1.5 border-black data-[state=active]:bg-black data-[state=active]:text-white rounded-lg px-3 py-1.5 text-sm font-bold whitespace-nowrap"
-            >
-              <Repeat className="h-3.5 w-3.5" />
-              Fixed Expenses
-            </TabsTrigger>
-            {EXPENSE_CATEGORIES.map((cat) => (
-              <TabsTrigger
-                key={cat.value}
-                value={cat.value}
-                className="shrink-0 flex items-center gap-1.5 border-black data-[state=active]:bg-black data-[state=active]:text-white rounded-lg px-3 py-1.5 text-sm font-bold whitespace-nowrap"
-              >
-                <cat.icon className="h-3.5 w-3.5" />
-                {cat.label}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </div>
-
-        {}
         <div className="flex flex-wrap gap-3 mt-4">
           <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -379,37 +456,6 @@ export default function ExpensesPage() {
               className="pl-9 border-2 border-black"
             />
           </div>
-          <Select value={filterStatus} onValueChange={setFilterStatus}>
-            <SelectTrigger className="w-[140px] border-2 border-black font-semibold">
-              <SelectValue placeholder="Status" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Status</SelectItem>
-              <SelectItem value="paid">Paid</SelectItem>
-              <SelectItem value="pending">Pending</SelectItem>
-              <SelectItem value="cancelled">Cancelled</SelectItem>
-            </SelectContent>
-          </Select>
-          <Select value={filterMonth} onValueChange={setFilterMonth}>
-            <SelectTrigger className="w-[160px] border-2 border-black font-semibold">
-              <SelectValue placeholder="Month" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All Months</SelectItem>
-              {months.map((m) => {
-                const [y, mo] = m.split("-");
-                const label = new Date(
-                  Number(y),
-                  Number(mo) - 1,
-                ).toLocaleString("default", { month: "long", year: "numeric" });
-                return (
-                  <SelectItem key={m} value={m}>
-                    {label}
-                  </SelectItem>
-                );
-              })}
-            </SelectContent>
-          </Select>
         </div>
 
         {}
@@ -477,6 +523,7 @@ export default function ExpensesPage() {
                               <TableHead className="font-black text-right">
                                 Date
                               </TableHead>
+                              <CreatedByHead />
                               <TableHead className="font-black text-center">
                                 Actions
                               </TableHead>
@@ -489,27 +536,13 @@ export default function ExpensesPage() {
                                 className="hover:bg-muted/30 transition-colors"
                               >
                                 <TableCell>
-                                  <div className="font-bold">{e.title}</div>
-                                  {e.staffName && (
-                                    <div className="text-xs text-blue-600 font-semibold">
-                                      Staff: {e.staffName}
+                                  <div className="flex items-center gap-3">
+                                    <ExpenseThumb expense={e} team={team} />
+                                    <div>
+                                      <div className="font-bold">{e.title}</div>
+                                      {e.staffName && <div className="text-xs text-muted-foreground">{e.staffName}</div>}
                                     </div>
-                                  )}
-                                  {e.linkedProjectTitle && (
-                                    <div className="text-xs text-purple-600 font-semibold">
-                                      Project: {e.linkedProjectTitle}
-                                    </div>
-                                  )}
-                                  {e.reference && (
-                                    <div className="text-xs text-muted-foreground">
-                                      Ref: {e.reference}
-                                    </div>
-                                  )}
-                                  {e.note && (
-                                    <div className="text-xs text-muted-foreground italic truncate max-w-[180px]">
-                                      {e.note}
-                                    </div>
-                                  )}
+                                  </div>
                                 </TableCell>
                                 <TableCell>
                                   <CategoryCell category={e.category} />
@@ -548,6 +581,7 @@ export default function ExpensesPage() {
                                         })
                                       : "—"}
                                 </TableCell>
+                                <CreatedByCell row={e} />
                                 <TableCell>
                                   <div className="flex items-center justify-center gap-1">
                                     {e.billUrl && (

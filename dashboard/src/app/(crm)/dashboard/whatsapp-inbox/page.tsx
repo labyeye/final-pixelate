@@ -1,5 +1,8 @@
 "use client";
 
+import { Fragment } from "react";
+import { ClientAvatar } from "@/components/ui/client-avatar";
+import { Textarea } from "@/components/ui/textarea";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Button } from "@/components/ui/button";
@@ -45,6 +48,24 @@ interface Message {
   timestamp: string;
 }
 
+// Meta sends type "unsupported" with no content (polls, view-once, edits, deletes…): nothing to show.
+const UNSUPPORTED = "(unsupported message)";
+
+const clock = (d: string) => new Date(d).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+
+function dayLabel(d: string) {
+  const date = new Date(d);
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (date.toDateString() === new Date().toDateString()) return "Today";
+  if (date.toDateString() === yesterday.toDateString()) return "Yesterday";
+  return date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
+/** Time for today's chats, date for older ones. */
+const shortTime = (d?: string) =>
+  !d ? "" : dayLabel(d) === "Today" ? clock(d) : new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+
 function StatusTick({ status }: { status?: string }) {
   if (status === "read") return <CheckCheck className="w-3.5 h-3.5 text-blue-500 inline" />;
   if (status === "delivered") return <CheckCheck className="w-3.5 h-3.5 text-gray-500 inline" />;
@@ -62,7 +83,8 @@ export default function WhatsAppInboxPage() {
   const [reply, setReply] = useState("");
   const [sending, setSending] = useState(false);
   const [loading, setLoading] = useState(true);
-  const endRef = useRef<HTMLDivElement>(null);
+  const threadRef = useRef<HTMLDivElement>(null);
+  const [unreadOnly, setUnreadOnly] = useState(false);
 
   const loadConvos = useCallback(async () => {
     try {
@@ -92,12 +114,17 @@ export default function WhatsAppInboxPage() {
     return () => clearInterval(timer);
   }, [loadConvos, loadThread, active?.phone]);
 
+  // scroll only the thread, never the page; keyed on the last message so switching chats also lands at the bottom
+  const lastId = messages[messages.length - 1]?._id;
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages.length]);
+    const el = threadRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [lastId]);
 
   const openConvo = async (c: Convo) => {
     setActive(c);
+    setMessages([]);
+    setReply("");
     await loadThread(c.phone);
     if ((c.unreadCount ?? 0) > 0) {
       await apiFetch("/api/whatsapp/messages", {
@@ -146,200 +173,181 @@ export default function WhatsAppInboxPage() {
     );
   }, [convos, search]);
 
+  // a run of content-less messages becomes one notice instead of a wall of identical bubbles
+  const thread: (Message & { repeats?: number })[] = [];
+  for (const m of messages) {
+    const last = thread[thread.length - 1];
+    if (m.message === UNSUPPORTED && last?.message === UNSUPPORTED) {
+      thread[thread.length - 1] = { ...m, repeats: (last.repeats ?? 1) + 1 };
+    } else thread.push(m);
+  }
+
+  const unreadTotal = convos.filter((c) => (c.unreadCount ?? 0) > 0).length;
+  const listed = unreadOnly ? filteredConvos.filter((c) => (c.unreadCount ?? 0) > 0) : filteredConvos;
+
   return (
-    <div className="p-4 sm:p-6 space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-black pb-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg border-2 border-black bg-[#25D366] flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            <WhatsAppIcon className="w-5 h-5 text-white" />
-          </div>
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight uppercase">
-              WhatsApp Inbox
+    <div className="flex h-[calc(100vh-7rem)] min-h-[520px] overflow-hidden border-2 border-black bg-white">
+      {/* Conversation list */}
+      <aside className={`w-full md:w-[340px] shrink-0 border-r-2 border-black flex-col min-h-0 ${active ? "hidden md:flex" : "flex"}`}>
+        <div className="space-y-3 border-b-2 border-black p-3">
+          <div className="flex items-center justify-between">
+            <h1 className="flex items-center gap-2 text-lg font-bold">
+              <WhatsAppIcon className="h-5 w-5 text-[#25D366]" /> WhatsApp Inbox
             </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground font-semibold">
-              All sent templates, PDFs (quotations, invoices, brand guides, receipts) &amp; client replies
-            </p>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Refresh"
+              onClick={() => {
+                loadConvos();
+                if (active?.phone) loadThread(active.phone);
+              }}
+            >
+              <RefreshCw className="h-4 w-4" />
+            </Button>
+          </div>
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, number or message" className="h-9 pl-9 text-sm" />
+          </div>
+          <div className="flex gap-2">
+            {[false, true].map((only) => (
+              <button
+                key={String(only)}
+                type="button"
+                aria-pressed={unreadOnly === only}
+                onClick={() => setUnreadOnly(only)}
+                className={`border-2 border-black px-3 py-1 text-xs font-bold ${unreadOnly === only ? "bg-[#024BAB] text-white" : "bg-white hover:bg-[#024BAB]/10"}`}
+              >
+                {only ? `Unread (${unreadTotal})` : "All"}
+              </button>
+            ))}
           </div>
         </div>
-        <Button
-          variant="outline"
-          className="border-2 border-black font-bold gap-2 self-start sm:self-auto"
-          onClick={() => {
-            loadConvos();
-            if (active?.phone) loadThread(active.phone);
-          }}
-        >
-          <RefreshCw className="w-4 h-4" />
-          Refresh
-        </Button>
-      </div>
-
-      <div className="grid md:grid-cols-[340px_1fr] border-2 border-black bg-white h-[74vh] overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        {/* Conversation list */}
-        <div className={`border-r-2 border-black flex flex-col min-h-0 ${active ? "hidden md:flex" : "flex"}`}>
-          <div className="p-2.5 border-b-2 border-black bg-neutral-50">
-            <div className="relative">
-              <Search className="w-4 h-4 text-muted-foreground absolute left-2.5 top-1/2 -translate-y-1/2" />
-              <Input
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search client, phone, template..."
-                className="pl-8 border-2 border-black bg-white h-9 text-sm"
-              />
-            </div>
-          </div>
-          <div className="flex-1 overflow-y-auto">
-            {loading ? (
-              <p className="p-6 text-sm text-muted-foreground font-semibold">Loading inbox...</p>
-            ) : filteredConvos.length === 0 ? (
-              <p className="p-6 text-sm text-muted-foreground font-semibold">No WhatsApp conversations yet.</p>
-            ) : (
-              filteredConvos.map((c) => {
-                const isSelected = active?.phone === c.phone;
-                return (
-                  <button
-                    key={c.phone}
-                    onClick={() => openConvo(c)}
-                    className={`w-full text-left p-3 border-b border-black/10 hover:bg-green-50/50 transition-colors ${
-                      isSelected ? "bg-green-50" : ""
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-black text-sm truncate">
-                        {c.contactName || `+${c.phone}`}
-                      </span>
-                      {(c.unreadCount ?? 0) > 0 && (
-                        <Badge className="bg-[#25D366] text-white font-bold text-[10px]">
-                          {c.unreadCount}
-                        </Badge>
-                      )}
-                    </div>
-                    <div className="text-[11px] text-muted-foreground font-medium">
-                      +{c.phone}
-                    </div>
-                    <div className="text-xs text-muted-foreground truncate mt-1">
-                      {c.lastType === "sent" ? "You: " : ""}
-                      {c.lastMessage || c.lastTemplate || "Attachment"}
-                    </div>
-                    <div className="flex items-center justify-between mt-1 text-[10px] text-muted-foreground">
-                      <span className="truncate max-w-[160px]">
-                        {c.lastTemplate ? `[${c.lastTemplate}]` : ""}
-                      </span>
-                      <span>
-                        {c.lastTimestamp
-                          ? new Date(c.lastTimestamp).toLocaleDateString("en-IN", {
-                              day: "2-digit",
-                              month: "short",
-                            })
-                          : ""}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })
-            )}
-          </div>
-        </div>
-
-        {/* Thread view */}
-        <div className={`flex-col min-h-0 ${active ? "flex" : "hidden md:flex"}`}>
-          {!active ? (
-            <div className="m-auto text-center space-y-2 p-6">
-              <WhatsAppIcon className="w-10 h-10 text-[#25D366] mx-auto opacity-80" />
-              <p className="font-bold text-muted-foreground">Select a conversation to view history</p>
-            </div>
+        <div className="flex-1 overflow-y-auto">
+          {loading ? (
+            <p className="p-6 text-sm text-muted-foreground">Loading inbox...</p>
+          ) : listed.length === 0 ? (
+            <p className="p-6 text-center text-sm text-muted-foreground">No conversations found.</p>
           ) : (
-            <>
-              <div className="p-3 border-b-2 border-black flex items-center justify-between bg-white">
-                <div className="flex items-center gap-2">
-                  <button
-                    className="md:hidden p-1"
-                    onClick={() => setActive(null)}
-                    aria-label="Back"
-                  >
-                    <ArrowLeft className="w-5 h-5" />
-                  </button>
-                  <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
-                  <div>
-                    <div className="font-black text-sm">
-                      {active.contactName || `+${active.phone}`}
-                    </div>
-                    <div className="text-xs text-muted-foreground">+{active.phone}</div>
-                  </div>
-                </div>
-                <Badge
-                  variant="outline"
-                  className={`border-2 font-bold text-xs ${
-                    windowOpen
-                      ? "border-green-600 text-green-700 bg-green-50"
-                      : "border-amber-500 text-amber-700 bg-amber-50"
-                  }`}
+            listed.map((c) => {
+              const unread = c.unreadCount ?? 0;
+              return (
+                <button
+                  key={c.phone}
+                  onClick={() => openConvo(c)}
+                  className={`flex w-full items-center gap-3 border-b border-black/10 px-3 py-3 text-left transition-colors ${active?.phone === c.phone ? "bg-[#024BAB]/10" : "hover:bg-muted/50"}`}
                 >
-                  {windowOpen ? "24h Window Open" : "Template Only (24h Closed)"}
-                </Badge>
-              </div>
-
-              <div className="flex-1 overflow-y-auto p-4 space-y-2.5 bg-[#efeae2]">
-                {messages.map((m) => (
-                  <div
-                    key={m._id}
-                    className={`max-w-[85%] sm:max-w-[75%] rounded-lg p-3 text-sm shadow-sm whitespace-pre-wrap break-words ${
-                      m.messageType === "sent"
-                        ? "ml-auto bg-[#d9fdd3]"
-                        : "bg-white"
-                    }`}
-                  >
-                    {m.templateName && (
-                      <div className="text-[10px] font-bold uppercase tracking-wide text-green-800 mb-1">
-                        Template: {m.templateName}
-                      </div>
-                    )}
-                    {m.attachment && (
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-blue-800 bg-white/70 border border-black/10 rounded px-2 py-1 mb-1.5">
-                        <FileText className="w-3.5 h-3.5 shrink-0" />
-                        <span className="truncate">{m.attachment}</span>
-                      </div>
-                    )}
-                    <div>{m.message}</div>
-                    <div className="text-[10px] text-muted-foreground text-right mt-1 flex items-center justify-end gap-1">
-                      <span>{new Date(m.timestamp).toLocaleString("en-IN")}</span>
-                      {m.messageType === "sent" && <StatusTick status={m.status} />}
+                  <ClientAvatar name={c.contactName || c.phone.slice(-2)} className="mr-0 h-10 w-10 shrink-0 text-sm" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="truncate text-sm font-bold">{c.contactName || `+${c.phone}`}</span>
+                      <span className={`shrink-0 text-[10px] ${unread ? "font-bold text-green-700" : "text-muted-foreground"}`}>{shortTime(c.lastTimestamp)}</span>
+                    </div>
+                    <div className="mt-0.5 flex items-center justify-between gap-2">
+                      <span className="truncate text-xs text-muted-foreground">
+                        {c.lastType === "sent" ? "You: " : ""}
+                        {c.lastMessage === UNSUPPORTED ? "Message not shown by WhatsApp" : c.lastMessage || c.lastTemplate || "Attachment"}
+                      </span>
+                      {unread > 0 && <span className="shrink-0 rounded-full bg-[#25D366] px-1.5 text-[10px] font-bold text-white">{unread}</span>}
                     </div>
                   </div>
-                ))}
-                <div ref={endRef} />
-              </div>
-
-              {!windowOpen && (
-                <div className="px-3 py-1.5 text-xs font-bold text-amber-800 bg-amber-50 border-t border-amber-200">
-                  24-hour customer reply window is closed. Free-text replies only deliver after the client messages you; use an approved template otherwise.
-                </div>
-              )}
-
-              <div className="p-2.5 flex gap-2 border-t-2 border-black bg-white">
-                <Input
-                  className="border-2 border-black"
-                  placeholder="Type a WhatsApp reply..."
-                  value={reply}
-                  onChange={(e) => setReply(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && reply.trim() && !sending) sendReply();
-                  }}
-                />
-                <Button
-                  disabled={!reply.trim() || sending}
-                  className="border-2 border-black bg-[#25D366] hover:bg-[#1fb858] text-white font-bold"
-                  onClick={sendReply}
-                >
-                  <Send className="w-4 h-4 mr-1" />
-                  Send
-                </Button>
-              </div>
-            </>
+                </button>
+              );
+            })
           )}
         </div>
-      </div>
+      </aside>
+
+      {/* Thread */}
+      <section className={`min-w-0 flex-1 flex-col min-h-0 ${active ? "flex" : "hidden md:flex"}`}>
+        {!active ? (
+          <div className="m-auto space-y-2 p-6 text-center">
+            <WhatsAppIcon className="mx-auto h-12 w-12 text-[#25D366]" />
+            <p className="font-bold">Select a conversation</p>
+            <p className="text-sm text-muted-foreground">Sent templates, PDFs and client replies show up here.</p>
+          </div>
+        ) : (
+          <>
+            <div className="flex items-center gap-3 border-b-2 border-black px-4 py-3">
+              <button className="p-1 md:hidden" onClick={() => setActive(null)} aria-label="Back">
+                <ArrowLeft className="h-5 w-5" />
+              </button>
+              <ClientAvatar name={active.contactName || active.phone.slice(-2)} className="mr-0 h-10 w-10 shrink-0 text-sm" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-sm font-bold">{active.contactName || `+${active.phone}`}</div>
+                <a href={`tel:+${active.phone}`} className="text-xs text-muted-foreground hover:underline">
+                  +{active.phone}
+                </a>
+              </div>
+              <Badge variant="outline" className={`shrink-0 text-xs font-bold ${windowOpen ? "border-green-600 bg-green-50 text-green-700" : "border-amber-500 bg-amber-50 text-amber-700"}`}>
+                {windowOpen ? "Reply window open" : "Templates only"}
+              </Badge>
+            </div>
+
+            <div ref={threadRef} className="flex-1 overflow-y-auto bg-[#efeae2] px-4 py-3 md:px-8">
+              {thread.map((m, i) => {
+                const day = dayLabel(m.timestamp);
+                const sent = m.messageType === "sent";
+                return (
+                  <Fragment key={m._id}>
+                    {(i === 0 || day !== dayLabel(thread[i - 1].timestamp)) && (
+                      <p className="mx-auto my-3 w-fit rounded-full bg-white px-3 py-1 text-[11px] font-bold text-muted-foreground shadow-sm">{day}</p>
+                    )}
+                    {m.message === UNSUPPORTED ? (
+                      <p className="mx-auto my-2 w-fit max-w-[85%] rounded border border-amber-200 bg-amber-50 px-3 py-1.5 text-center text-xs text-amber-900">
+                        {(m.repeats ?? 1) > 1 ? `${m.repeats} messages` : "1 message"} could not be shown: WhatsApp did not share the content. · {clock(m.timestamp)}
+                      </p>
+                    ) : (
+                      <div className={`mb-1.5 flex ${sent ? "justify-end" : "justify-start"}`}>
+                        <div className={`max-w-[85%] rounded-lg px-3 py-2 text-sm shadow-sm md:max-w-[65%] ${sent ? "rounded-tr-none bg-[#d9fdd3]" : "rounded-tl-none bg-white"}`}>
+                          {m.templateName && <div className="mb-1 text-[10px] font-bold text-green-800">Template · {m.templateName.replace(/_/g, " ")}</div>}
+                          {m.attachment && (
+                            <div className="mb-1.5 flex items-center gap-2 rounded border border-black/10 bg-white/70 px-2 py-2 text-xs font-bold">
+                              <FileText className="h-4 w-4 shrink-0 text-red-600" />
+                              <span className="truncate">{m.attachment}</span>
+                            </div>
+                          )}
+                          <div className="whitespace-pre-wrap break-words">{m.message}</div>
+                          <div className="mt-0.5 flex items-center justify-end gap-1 text-[10px] text-muted-foreground">
+                            {clock(m.timestamp)}
+                            {sent && <StatusTick status={m.status} />}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </Fragment>
+                );
+              })}
+            </div>
+
+            {!windowOpen && (
+              <p className="border-t border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-800">
+                The 24-hour reply window is closed. Typed messages will not deliver until this contact messages you; send an approved template instead.
+              </p>
+            )}
+
+            <div className="flex items-end gap-2 border-t-2 border-black p-3">
+              <Textarea
+                rows={1}
+                className="max-h-32 min-h-[40px] resize-none"
+                placeholder="Type a reply (Shift+Enter for a new line)"
+                value={reply}
+                onChange={(e) => setReply(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    if (reply.trim() && !sending) sendReply();
+                  }
+                }}
+              />
+              <Button disabled={!reply.trim() || sending} className="bg-[#25D366] font-bold text-white hover:bg-[#1fb858]" onClick={sendReply}>
+                <Send className="mr-1 h-4 w-4" /> Send
+              </Button>
+            </div>
+          </>
+        )}
+      </section>
     </div>
   );
 }

@@ -112,7 +112,7 @@ export default function DbManagerPage() {
               {data && (
                 <>
                   <div className="border-2 border-black bg-white overflow-auto">
-                    <table className="w-full text-xs">
+                    <table className="app-table w-full text-xs">
                       <thead className="bg-gray-100"><tr>{keys.map((k) => <th key={k} className="text-left p-2 font-black">{k}</th>)}<th className="p-2" /></tr></thead>
                       <tbody>
                         {data.docs.map((d, i) => (

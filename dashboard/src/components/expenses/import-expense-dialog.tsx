@@ -11,8 +11,10 @@ import { EXPENSE_CATEGORIES, PAYMENT_METHODS } from "@/components/expenses/add-e
 type Row = ImportedExpense & { pick: boolean; duplicate: boolean; kind?: "expense" | "inventory"; gstNumber?: string };
 const cell = "w-full border border-black/30 rounded-sm px-1.5 py-1 text-xs bg-white";
 
-export function ImportExpenseDialog({ existing, onImported }: { existing: any[]; onImported: () => void }) {
-  const [open, setOpen] = React.useState(false);
+export function ImportExpenseDialog({ existing, onImported, open: controlledOpen, onOpenChange }: { existing: any[]; onImported: () => void; open?: boolean; onOpenChange?: (open: boolean) => void }) {
+  const [ownOpen, setOwnOpen] = React.useState(false);
+  const open = controlledOpen ?? ownOpen;
+  const setOpen = onOpenChange ?? setOwnOpen;
   const [rows, setRows] = React.useState<Row[]>([]);
   const [message, setMessage] = React.useState("");
   const [saving, setSaving] = React.useState(false);
@@ -116,11 +118,13 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
         setMessage("");
       }}
     >
+      {controlledOpen === undefined && (
       <DialogTrigger asChild>
         <Button size="lg" variant="outline" className="gap-2 border-2 border-black">
           <FileSpreadsheet className="h-5 w-5" /> Import Bill
         </Button>
       </DialogTrigger>
+      )}
       <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl font-black">Import bill (PDF / Excel)</DialogTitle>
@@ -142,7 +146,7 @@ export function ImportExpenseDialog({ existing, onImported }: { existing: any[];
         {message && <p className="text-sm font-semibold">{message}</p>}
         {rows.length > 0 && (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[1100px] text-xs">
+            <table className="app-table w-full min-w-[1100px] text-xs">
               <thead>
                 <tr className="text-left font-black">
                   {["", "Date", "What for", "Category", "Paid to", "Ref no.", "Payment", "Status", "Amount", "Notes"].map((h, i) => (

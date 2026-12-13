@@ -8,12 +8,12 @@ function crmHeaders() {
   return { "x-api-key": API_KEY, "Content-Type": "application/json" };
 }
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
 
   try {
-    const res = await fetch(`${BASE}/offers/${params.id}`, { headers: crmHeaders() });
+    const res = await fetch(`${BASE}/offers/${(await params).id}`, { headers: crmHeaders() });
     const data = await res.json();
     if (!res.ok) throw new Error(data?.message ?? `CRM error ${res.status}`);
     return NextResponse.json(data);
@@ -22,13 +22,13 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
   }
 }
 
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
 
   try {
     const body = await request.json();
-    const res = await fetch(`${BASE}/offers/${params.id}`, {
+    const res = await fetch(`${BASE}/offers/${(await params).id}`, {
       method: "PATCH",
       headers: crmHeaders(),
       body: JSON.stringify(body),
@@ -41,12 +41,12 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
   }
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
 
   try {
-    const res = await fetch(`${BASE}/offers/${params.id}`, {
+    const res = await fetch(`${BASE}/offers/${(await params).id}`, {
       method: "DELETE",
       headers: crmHeaders(),
     });

@@ -1,5 +1,7 @@
 "use client";
 
+import { PhotoField } from "@/components/ui/photo-field";
+
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -151,7 +153,7 @@ export default function ClientDetailPage() {
       const res = await apiFetch(`/api/clients/${clientId}`, {
         method: "PUT",
         headers: authHeaders(),
-        body: JSON.stringify(editForm),
+        body: JSON.stringify({ ...editForm, hasGst: !!editForm.gstNumber?.trim() }),
       });
       if (!res.ok) throw new Error("Save failed");
       const updated = await res.json();
@@ -346,6 +348,12 @@ export default function ClientDetailPage() {
             <CardContent className="space-y-3">
               {isEditing ? (
                 <div className="space-y-2">
+                  <PhotoField
+                    title="Client Logo / Photo"
+                    name={editForm.name}
+                    value={editForm.logo}
+                    onChange={(logo) => setEditForm((p) => ({ ...p, logo }))}
+                  />
                   <Input
                     placeholder="Name"
                     value={editForm.name || ""}
@@ -488,6 +496,48 @@ export default function ClientDetailPage() {
                     }
                     className="border-2 border-black"
                   />
+                  <Input
+                    placeholder="Contact person"
+                    value={editForm.contactPerson || ""}
+                    onChange={(e) =>
+                      setEditForm((p) => ({ ...p, contactPerson: e.target.value }))
+                    }
+                  />
+                  <Input
+                    placeholder="Designation"
+                    value={editForm.designation || ""}
+                    onChange={(e) =>
+                      setEditForm((p) => ({ ...p, designation: e.target.value }))
+                    }
+                  />
+                  <Input
+                    placeholder="WhatsApp number"
+                    value={editForm.whatsapp || ""}
+                    onChange={(e) =>
+                      setEditForm((p) => ({ ...p, whatsapp: e.target.value }))
+                    }
+                  />
+                  <Input
+                    placeholder="Website"
+                    value={editForm.website || ""}
+                    onChange={(e) =>
+                      setEditForm((p) => ({ ...p, website: e.target.value }))
+                    }
+                  />
+                  <Input
+                    placeholder="PAN"
+                    value={editForm.pan || ""}
+                    onChange={(e) =>
+                      setEditForm((p) => ({ ...p, pan: e.target.value }))
+                    }
+                  />
+                  <Input
+                    placeholder="Lead source"
+                    value={editForm.source || ""}
+                    onChange={(e) =>
+                      setEditForm((p) => ({ ...p, source: e.target.value }))
+                    }
+                  />
                   <Textarea
                     placeholder="Internal notes..."
                     value={editForm.notes || ""}
@@ -513,6 +563,14 @@ export default function ClientDetailPage() {
                       <span className="font-medium">{client.industry}</span>
                     </div>
                   )}
+                  {([["Contact", client.contactPerson], ["Designation", client.designation], ["WhatsApp", client.whatsapp], ["Website", client.website], ["PAN", client.pan], ["Source", client.source]] as const).map(([label, value]) =>
+                    value ? (
+                      <div key={label} className="flex justify-between gap-3">
+                        <span className="text-muted-foreground">{label}</span>
+                        <span className="font-medium text-right break-all">{value}</span>
+                      </div>
+                    ) : null,
+                  )}
                   {client.createdAt && (
                     <div className="flex justify-between">
                       <span className="text-muted-foreground">Since</span>
@@ -537,36 +595,18 @@ export default function ClientDetailPage() {
           </Card>
 
           {}
-          {(client.hasGst || isEditing) && (
+          {(client.gstCompanyName || client.gstNumber || client.gstAddress || isEditing) && (
             <Card className="border-2 border-black">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm font-bold tracking-wide">
-                  GST Details
+                  Company Details
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2 text-sm">
                 {isEditing ? (
                   <div className="space-y-2">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={!!editForm.hasGst}
-                        onChange={(e) =>
-                          setEditForm((p) => ({
-                            ...p,
-                            hasGst: e.target.checked,
-                          }))
-                        }
-                        className="w-4 h-4"
-                      />
-                      <span className="text-sm font-medium">
-                        GST Registered
-                      </span>
-                    </label>
-                    {editForm.hasGst && (
-                      <>
                         <Input
-                          placeholder="GST Company Name"
+                          placeholder="Company name"
                           value={editForm.gstCompanyName || ""}
                           onChange={(e) =>
                             setEditForm((p) => ({
@@ -577,7 +617,7 @@ export default function ClientDetailPage() {
                           className="border-2 border-black"
                         />
                         <Input
-                          placeholder="GSTIN"
+                          placeholder="GSTIN (if registered)"
                           value={editForm.gstNumber || ""}
                           onChange={(e) =>
                             setEditForm((p) => ({
@@ -588,7 +628,7 @@ export default function ClientDetailPage() {
                           className="border-2 border-black"
                         />
                         <Input
-                          placeholder="GST Address"
+                          placeholder="Company address"
                           value={editForm.gstAddress || ""}
                           onChange={(e) =>
                             setEditForm((p) => ({
@@ -598,8 +638,6 @@ export default function ClientDetailPage() {
                           }
                           className="border-2 border-black"
                         />
-                      </>
-                    )}
                   </div>
                 ) : (
                   <>
@@ -622,7 +660,7 @@ export default function ClientDetailPage() {
                     {client.gstAddress && (
                       <div>
                         <span className="text-muted-foreground">
-                          GST Address:{" "}
+                          Address:{" "}
                         </span>
                         {client.gstAddress}
                       </div>

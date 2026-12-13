@@ -23,7 +23,7 @@
       ["app-development", "app-development"],
       ["software-development", "software-development"],
       ["digital-marketing", "digital-marketing"],
-      ["video-editing", "video-editing"],
+      ["content-creation", "video-editing"], // dashboard category key
       ["uiux-branding", "uiux-branding"],
       ["hosting-maintenance", "hosting-maintenance"],
     ];
@@ -79,16 +79,16 @@
 
   function build(track, logos) {
     track.textContent = "";
-    // one logo set repeated enough times to fill the screen, then doubled for a seamless loop
-    var reps = Math.max(1, Math.ceil(10 / logos.length));
-    var set = [];
-    for (var r = 0; r < reps; r++) set = set.concat(logos);
-    var all = set.concat(set);
+        // too few logos to scroll without visible repeats: show each once, centred
+    var scroll = logos.length >= 10;
+    var all = scroll ? logos.concat(logos) : logos;
     all.forEach(function (l) {
       track.appendChild(slide(l));
     });
-    track.classList.add("pn-marquee");
-    track.style.setProperty("--pn-dur", Math.max(20, set.length * 4) + "s");
+    track.classList.toggle("pn-marquee", scroll);
+    track.classList.toggle("pn-static", !scroll);
+    if (!scroll) return;
+    track.style.setProperty("--pn-dur", Math.max(20, logos.length * 4) + "s");
     if (track.parentElement)
       track.parentElement.classList.add("pn-marquee-wrap");
   }

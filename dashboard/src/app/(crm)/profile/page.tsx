@@ -241,7 +241,7 @@ export default function ProfilePage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-1">
             <label className="text-sm font-bold">Full Name</label>
-            <Input
+            <Input placeholder="Enter full name"
               value={profile.name || ""}
               onChange={(e) => setProfile((p: any) => ({ ...p, name: e.target.value }))}
               className="border-2 border-black"
@@ -249,7 +249,7 @@ export default function ProfilePage() {
           </div>
           <div className="space-y-1">
             <label className="text-sm font-bold">Email</label>
-            <Input
+            <Input placeholder="name@company.com"
               value={profile.email || ""}
               onChange={(e) => setProfile((p: any) => ({ ...p, email: e.target.value }))}
               className="border-2 border-black"
@@ -257,7 +257,7 @@ export default function ProfilePage() {
           </div>
           <div className="space-y-1">
             <label className="text-sm font-bold">Mobile (WhatsApp, for OTP login)</label>
-            <Input
+            <Input placeholder="10-digit mobile number"
               type="tel"
               value={profile.phone || ""}
               onChange={(e) => setProfile((p: any) => ({ ...p, phone: e.target.value }))}

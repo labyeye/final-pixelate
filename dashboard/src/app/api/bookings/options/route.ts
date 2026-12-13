@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     const [clients, projects, teamMembers, inventory, services] =
       await Promise.all([
         db.collection("clients")
-          .find({}, { projection: { name: 1 } })
+          .find({}, { projection: { name: 1, logo: 1 } })
           .sort({ name: 1 })
           .toArray(),
         db.collection("projects")
@@ -52,6 +52,7 @@ export async function GET(request: Request) {
       clients: clients.map((client) => ({
         id: String(client._id),
         name: String(client.name || "Unnamed client"),
+        logo: String(client.logo || ""),
       })),
       projects: projects.map((project) => ({
         id: String(project._id),

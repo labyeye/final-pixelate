@@ -1,4 +1,5 @@
 (async () => {})();
+import { creator } from "@/lib/created-by";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { ObjectId } from "mongodb";
@@ -18,7 +19,7 @@ export async function GET(request: Request) {
       svc.getCollection("users"),
     ]);
     const [items, clients, teamMembers] = await Promise.all([
-      col.find().toArray(),
+      col.find().sort({ createdAt: -1, _id: -1 }).toArray(),
       clientCol.find().toArray(),
       usersCol.find({ jobRole: { $exists: true } }).toArray(),
     ]);
@@ -76,7 +77,7 @@ export async function POST(request: Request) {
   try {
     const body = await request.json();
     const col = await svc.getCollection("projects");
-    const toInsert = { ...body, createdAt: new Date() };
+    const toInsert = { ...body, createdAt: new Date(), ...(await creator(auth)) };
     const res = await col.insertOne(toInsert);
     const created = { ...toInsert, _id: res.insertedId };
 

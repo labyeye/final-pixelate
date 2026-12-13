@@ -42,6 +42,8 @@ type LineItem = {
   hsnCode: string;
   quantity: number;
   rate: number;
+  /** Typed / project line: free text instead of the service list. */
+  custom?: boolean;
 };
 
 const emptyLineItem = (): LineItem => ({
@@ -129,13 +131,45 @@ export function AddInvoiceDialog({
       clients.map((c) => ({
         value: String(c.id ?? c._id),
         label: c.name,
+        image: (c as any).logo || "",
         sublabel: (c as any).phone || (c as any).whatsapp || undefined,
       })),
     [clients],
   );
 
+  const [mode, setMode] = useState<"manual" | "project">("manual");
+  const [projects, setProjects] = useState<any[]>([]);
+  const [projectId, setProjectId] = useState("");
+
+  React.useEffect(() => {
+    if (!open) return;
+    apiFetch("/api/projects")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list) => setProjects(Array.isArray(list) ? list : []))
+      .catch(() => setProjects([]));
+  }, [open]);
+
+  const switchMode = (next: "manual" | "project") => {
+    if (next === mode) return;
+    setMode(next);
+    setProjectId("");
+    setLineItems([emptyLineItem()]);
+  };
+
+  const loadProject = async (id: string) => {
+    setProjectId(id);
+    const project = projects.find((p) => String(p._id ?? p.id) === id);
+    if (project?.clientId) form.setValue("clientId", String(project.clientId));
+    const res = await apiFetch(`/api/projects/${id}/bill`);
+    if (!res.ok) return;
+    const { items } = await res.json();
+    setLineItems(items.map((i: any) => ({ ...emptyLineItem(), custom: true, description: i.description, rate: i.rate })));
+  };
+
   React.useEffect(() => {
     if (!open) {
+      setMode("manual");
+      setProjectId("");
       setWaOptIn(false);
       setLineItems([emptyLineItem()]);
       setDiscountInput("0");
@@ -197,6 +231,7 @@ export function AddInvoiceDialog({
 
       const invoice: any = {
         clientId: values.clientId || null,
+        ...(projectId ? { projectId } : {}),
         clientName: selectedClient?.name || "",
         clientAddress: selectedClient?.address || "",
         clientCity: selectedClient?.city || "",
@@ -365,14 +400,53 @@ export function AddInvoiceDialog({
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(handleSave)} className="space-y-6">
-            {/* ── Basic Info ── */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex border-2 border-black">
+                {([["manual", "Make it myself"], ["project", "From a project"]] as const).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={mode === value}
+                    onClick={() => switchMode(value)}
+                    className={`px-4 py-2 text-xs font-bold ${mode === value ? "bg-[#024BAB] text-white" : "bg-white"}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              {mode === "project" && (
+                <Combobox
+                  className="max-w-md flex-1"
+                  options={projects
+                    .filter((p) => !form.watch("clientId") || String(p.clientId) === String(form.watch("clientId")))
+                    .map((p) => ({ value: String(p._id ?? p.id), label: p.title || "Project", sublabel: p.clientName }))}
+                  value={projectId}
+                  onChange={loadProject}
+                  placeholder="Select project"
+                  searchPlaceholder="Search projects..."
+                  emptyText="No projects found."
+                />
+              )}
+            </div>
+
+            {/* The form is laid out like the invoice itself */}
+            <div className="border-2 border-black bg-white">
+              <div className="flex items-center justify-between gap-4 border-b-2 border-black p-4">
+                <div>
+                  <img src="/assets/images/Logo_Color_Name_Large.png" alt="Pixelate Nest" className="h-10 w-auto" />
+                  <p className="mt-1 text-xs text-muted-foreground">www.pixelatenest.com</p>
+                </div>
+                <p className="text-2xl font-black uppercase tracking-tight text-[#024BAB]">Tax Invoice</p>
+              </div>
+
+              <div className="grid border-b-2 border-black md:grid-cols-2">
+                <div className="space-y-2 border-b-2 border-black p-4 md:border-b-0 md:border-r-2">
               <FormField
                 name="clientId"
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Client</FormLabel>
+                    <FormLabel required>Bill To</FormLabel>
                     <FormControl>
                       <Combobox
                         options={clientOptions}
@@ -386,7 +460,20 @@ export function AddInvoiceDialog({
                   </FormItem>
                 )}
               />
-
+                  {(() => {
+                    const client: any = clients.find((c) => String(c.id ?? c._id) === String(form.watch("clientId")));
+                    if (!client) return <p className="text-xs text-muted-foreground">Client details will appear here.</p>;
+                    return (
+                      <div className="text-xs leading-5">
+                        <p className="text-sm font-bold">{client.gstCompanyName || client.name}</p>
+                        <p>{[client.gstAddress || client.address, client.city, client.state, client.pin].filter(Boolean).join(", ")}</p>
+                        <p>{[client.phone, client.email].filter(Boolean).join(" | ")}</p>
+                        {client.gstNumber && <p className="font-bold">GSTIN: {client.gstNumber}</p>}
+                      </div>
+                    );
+                  })()}
+                </div>
+                <div className="grid content-start gap-3 p-4 sm:grid-cols-2">
               <FormField
                 name="invoiceDate"
                 control={form.control}
@@ -399,7 +486,6 @@ export function AddInvoiceDialog({
                   </FormItem>
                 )}
               />
-
               <FormField
                 name="dueDate"
                 control={form.control}
@@ -412,12 +498,11 @@ export function AddInvoiceDialog({
                   </FormItem>
                 )}
               />
-
               <FormField
                 name="renewalDate"
                 control={form.control}
                 render={({ field }) => (
-                  <FormItem>
+                  <FormItem className="sm:col-span-2">
                     <FormLabel>Subscription Renewal Date (optional)</FormLabel>
                     <FormControl>
                       <Input type="date" {...field} />
@@ -429,12 +514,13 @@ export function AddInvoiceDialog({
                   </FormItem>
                 )}
               />
-            </div>
+                </div>
+              </div>
 
             {/* ── Line Items ── */}
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="font-semibold text-base">
+            <div className="border-b-2 border-black">
+              <div className="flex items-center justify-between px-4 py-2">
+                <h3 className="text-xs font-bold uppercase tracking-wider">
                   Services / Line Items
                 </h3>
                 <Button
@@ -447,8 +533,9 @@ export function AddInvoiceDialog({
                 </Button>
               </div>
 
+              <div className="overflow-x-auto border-t-2 border-black"><div className="min-w-[640px]">
               {/* Table Header */}
-              <div className="grid grid-cols-[2fr_1fr_80px_100px_100px_40px] gap-2 text-xs font-semibold text-muted-foreground border-b pb-1 mb-1 px-1">
+              <div className="grid grid-cols-[2fr_1fr_80px_100px_100px_40px] gap-2 bg-[#024BAB] px-2 py-2 text-xs font-bold uppercase tracking-wide text-white">
                 <span>Service</span>
                 <span>HSN Code</span>
                 <span>Qty</span>
@@ -457,14 +544,17 @@ export function AddInvoiceDialog({
                 <span></span>
               </div>
 
-              <div className="space-y-2">
+              <div className="divide-y-2 divide-black/10">
                 {lineItems.map((row, idx) => {
                   const amt = Number(row.rate || 0) * Number(row.quantity || 0);
                   return (
                     <div
                       key={idx}
-                      className="grid grid-cols-[2fr_1fr_80px_100px_100px_40px] gap-2 items-center"
+                      className="grid grid-cols-[2fr_1fr_80px_100px_100px_40px] gap-2 items-center px-2 py-2"
                     >
+                      {row.custom ? (
+                        <Input value={row.description} placeholder="Description" onChange={(e) => updateLineItem(idx, { description: e.target.value })} />
+                      ) : (
                       <Combobox
                         options={serviceOptions}
                         value={row.serviceName}
@@ -481,6 +571,7 @@ export function AddInvoiceDialog({
                         emptyText="No services found."
                         className="h-9"
                       />
+                      )}
                       <Input
                         value={row.hsnCode}
                         placeholder="HSN"
@@ -523,72 +614,12 @@ export function AddInvoiceDialog({
                   );
                 })}
               </div>
-
-              {/* Totals summary */}
-              <div className="mt-4 flex flex-col items-end gap-1.5 text-sm border-t pt-3">
-                <div className="flex gap-8">
-                  <span className="text-muted-foreground">Subtotal</span>
-                  <span className="w-28 text-right font-medium">
-                    ₹
-                    {subtotal.toLocaleString("en-IN", {
-                      minimumFractionDigits: 2,
-                    })}
-                  </span>
-                </div>
-                <div className="flex gap-8 items-center">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-muted-foreground">Discount</span>
-                    <div className="flex rounded border overflow-hidden text-xs">
-                      <button
-                        type="button"
-                        className={`px-1.5 py-0.5 font-medium ${discountType === "flat" ? "bg-primary text-primary-foreground" : "bg-muted"}`}
-                        onClick={() => setDiscountType("flat")}
-                      >
-                        ₹
-                      </button>
-                      <button
-                        type="button"
-                        className={`px-1.5 py-0.5 font-medium ${discountType === "percent" ? "bg-primary text-primary-foreground" : "bg-muted"}`}
-                        onClick={() => setDiscountType("percent")}
-                      >
-                        %
-                      </button>
-                    </div>
-                    <Input
-                      type="number"
-                      min={0}
-                      max={discountType === "percent" ? 100 : undefined}
-                      value={discountInput}
-                      onChange={(e) => setDiscountInput(e.target.value)}
-                      className="w-20 h-7 text-right text-sm"
-                    />
-                  </div>
-                  <span className="w-28 text-right font-medium text-green-700">
-                    {discountAmt > 0
-                      ? `-₹${discountAmt.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`
-                      : "—"}
-                  </span>
-                </div>
-                <div className="flex gap-8">
-                  <span className="text-muted-foreground">GST (18%)</span>
-                  <span className="w-28 text-right font-medium">
-                    ₹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
-                  </span>
-                </div>
-                <div className="flex gap-8 text-base font-semibold border-t pt-1 mt-1">
-                  <span>Total</span>
-                  <span className="w-28 text-right">
-                    ₹
-                    {total.toLocaleString("en-IN", {
-                      minimumFractionDigits: 2,
-                    })}
-                  </span>
-                </div>
-              </div>
+              </div></div>
             </div>
 
+              <div className="grid md:grid-cols-2">
             {/* ── Venue (optional) ── */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid content-start gap-3 border-b-2 border-black p-4 md:border-b-0 md:border-r-2">
               <div className="flex flex-col gap-2">
                 <FormField
                   name="includeVenueName"
@@ -663,6 +694,70 @@ export function AddInvoiceDialog({
                     </FormItem>
                   )}
                 />
+              </div>
+            </div>
+
+              {/* Totals summary */}
+              <div className="flex flex-col items-end gap-1.5 p-4 text-sm">
+                <div className="flex gap-8">
+                  <span className="text-muted-foreground">Subtotal</span>
+                  <span className="w-28 text-right font-medium">
+                    ₹
+                    {subtotal.toLocaleString("en-IN", {
+                      minimumFractionDigits: 2,
+                    })}
+                  </span>
+                </div>
+                <div className="flex gap-8 items-center">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-muted-foreground">Discount</span>
+                    <div className="flex rounded border overflow-hidden text-xs">
+                      <button
+                        type="button"
+                        className={`px-1.5 py-0.5 font-medium ${discountType === "flat" ? "bg-primary text-primary-foreground" : "bg-muted"}`}
+                        onClick={() => setDiscountType("flat")}
+                      >
+                        ₹
+                      </button>
+                      <button
+                        type="button"
+                        className={`px-1.5 py-0.5 font-medium ${discountType === "percent" ? "bg-primary text-primary-foreground" : "bg-muted"}`}
+                        onClick={() => setDiscountType("percent")}
+                      >
+                        %
+                      </button>
+                    </div>
+                    <Input
+                      type="number"
+                      min={0}
+                      max={discountType === "percent" ? 100 : undefined}
+                      value={discountInput}
+                      onChange={(e) => setDiscountInput(e.target.value)}
+                      className="w-20 h-7 text-right text-sm"
+                    />
+                  </div>
+                  <span className="w-28 text-right font-medium text-green-700">
+                    {discountAmt > 0
+                      ? `-₹${discountAmt.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`
+                      : "—"}
+                  </span>
+                </div>
+                <div className="flex gap-8">
+                  <span className="text-muted-foreground">GST (18%)</span>
+                  <span className="w-28 text-right font-medium">
+                    ₹{tax.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
+                  </span>
+                </div>
+                <div className="mt-1 flex gap-8 border-2 border-black bg-[#024BAB]/5 px-3 py-2 text-base font-bold">
+                  <span>Total</span>
+                  <span className="w-28 text-right">
+                    ₹
+                    {total.toLocaleString("en-IN", {
+                      minimumFractionDigits: 2,
+                    })}
+                  </span>
+                </div>
+              </div>
               </div>
             </div>
 

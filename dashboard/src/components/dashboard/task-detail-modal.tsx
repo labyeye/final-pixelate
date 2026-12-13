@@ -332,7 +332,7 @@ export function TaskDetailModal({
               <label className="text-xs font-black uppercase tracking-wider text-muted-foreground">
                 Title
               </label>
-              <Input
+              <Input placeholder="Enter title"
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
                 className="border-2 border-black rounded-lg h-11 font-bold"
@@ -454,7 +454,7 @@ export function TaskDetailModal({
               <label className="text-xs font-black uppercase tracking-wider text-muted-foreground">
                 Description
               </label>
-              <Textarea
+              <Textarea placeholder="Enter description"
                 value={editDescription}
                 onChange={(e) => setEditDescription(e.target.value)}
                 className="min-h-[120px] border-2 border-black rounded-lg resize-none"

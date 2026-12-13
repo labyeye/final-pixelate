@@ -12,10 +12,13 @@ RewriteRule ^index\.html$ / [R=301,L]
 # .html is the canonical form (canonical tags + sitemap use it): do NOT strip it.
 # Extensionless URLs still work via the internal rewrite at the end of this block.
 
+# video-editing -> content-creation
+RewriteRule ^(.*services/(?:detailed/)?)video-editing(-in-[a-z0-9-]+|-services-for-[a-z-]+-business)?(\.html|/)?$ /$1content-creation$2$3 [R=301,L]
+
 # === LEGACY REDIRECTS ===
-RewriteRule ^videoediting$ /services/video-editing [R=301,L]
-RewriteRule ^video-editing$ /services/video-editing [R=301,L]
-RewriteRule ^video-ed$ /services/video-editing [R=301,L]
+RewriteRule ^videoediting$ /services/content-creation [R=301,L]
+RewriteRule ^video-editing$ /services/content-creation [R=301,L]
+RewriteRule ^video-ed$ /services/content-creation [R=301,L]
 RewriteRule ^appdev$ /services/app-development [R=301,L]
 RewriteRule ^app-dev$ /services/app-development [R=301,L]
 RewriteRule ^webdev$ /services/web-development [R=301,L]
@@ -24,7 +27,7 @@ RewriteRule ^hosting-maintenance$ /services/hosting-maintenance [R=301,L]
 RewriteRule ^detailed-services-digital$ /services/digital-marketing [R=301,L]
 RewriteRule ^detailed-services-uiux$ /services/uiux-branding [R=301,L]
 RewriteRule ^detailed-services$ /services/index.html [R=301,L]
-RewriteRule ^detailed-services/video-editing/?$ /services/detailed/video-editing/ [R=301,L]
+RewriteRule ^detailed-services/video-editing/?$ /services/detailed/content-creation/ [R=301,L]
 RewriteRule ^detailed-services/app-development/?$ /services/detailed/app-development/ [R=301,L]
 RewriteRule ^detailed-services/web-development/?$ /services/detailed/web-development/ [R=301,L]
 RewriteRule ^detailed-services/software-development/?$ /services/detailed/software-development/ [R=301,L]
@@ -41,7 +44,7 @@ RewriteCond %{QUERY_STRING} (^|&)service=software-development(&|$) [NC]
 RewriteRule ^detailed-services(\.html)?$ /services/software-development.html? [R=301,L]
 
 RewriteCond %{QUERY_STRING} (^|&)service=video-editing(&|$) [NC]
-RewriteRule ^detailed-services(\.html)?$ /services/video-editing.html? [R=301,L]
+RewriteRule ^detailed-services(\.html)?$ /services/content-creation.html? [R=301,L]
 
 RewriteCond %{QUERY_STRING} (^|&)service=digital-marketing(&|$) [NC]
 RewriteRule ^detailed-services(\.html)?$ /services/digital-marketing.html? [R=301,L]

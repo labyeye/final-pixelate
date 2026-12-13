@@ -401,6 +401,12 @@ export const navGroups = [
         icon: Code,
       },
       {
+        href: "/modules",
+        label: "Modules",
+        adminOnly: true,
+        icon: BoxIcon,
+      },
+      {
         href: "/inventory",
         label: "Inventory",
         adminOnly: false,
@@ -529,6 +535,18 @@ export const navGroups = [
         icon: Lock,
       },
       {
+        href: "/product-health",
+        label: "Usage & Health",
+        adminOnly: true,
+        icon: Lock,
+      },
+      {
+        href: "/change-log",
+        label: "Change Log",
+        adminOnly: true,
+        icon: Lock,
+      },
+      {
         href: "/db-manager",
         label: "Database Manager",
         adminOnly: true,
@@ -598,6 +616,7 @@ export const clientPortalGroups = [
       { href: "/projects", label: "Projects", icon: Briefcase },
       { href: "/tasks", label: "Tasks", icon: SquareCheck },
       { href: "/services", label: "Services", icon: Code },
+      { href: "/modules", label: "Modules", icon: BoxIcon },
       { href: "/inventory", label: "Inventory", icon: BoxIcon },
     ],
   },

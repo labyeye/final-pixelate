@@ -1,3 +1,4 @@
+import { priceRows, quotationTotal } from "@/lib/quotation-total";
 import React from "react";
 import { Target, Eye, Rocket, CheckSquare } from "lucide-react";
 import type { Quotation, AgencySettings, Client } from "@/lib/quotation-models";
@@ -122,10 +123,7 @@ export function QuotationPrintLayout({ quotation, client, settings }: Props) {
     month: "long",
     year: "numeric",
   });
-  const grandTotal = (quotation.services || []).reduce(
-    (sum, item) => sum + item.price * item.qty,
-    0,
-  );
+  const grandTotal = quotationTotal(quotation);
 
   let totalPages = 2;
   totalPages += 1;
@@ -755,117 +753,30 @@ export function QuotationPrintLayout({ quotation, client, settings }: Props) {
             )}
             {quotation.services && quotation.services.length > 0 && (
               <section>
-                <SectionHeading>Services Breakdown</SectionHeading>
-                <table
-                  style={{
-                    width: "100%",
-                    borderCollapse: "collapse",
-                    fontSize: "13px",
-                  }}
-                >
-                  <thead>
-                    <tr style={{ background: "#111", color: "#fff" }}>
-                      {["Service", "Qty", "Price", "Total"].map((h, i) => (
-                        <th
-                          key={h}
-                          style={{
-                            padding: "12px 14px",
-                            textAlign:
-                              i > 1 ? "right" : i === 1 ? "center" : "left",
-                            fontSize: "10px",
-                            fontWeight: "900",
-                            textTransform: "uppercase",
-                            letterSpacing: "0.1em",
-                            border: "1px solid #333",
-                          }}
-                        >
-                          {h}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
+                <SectionHeading>Services</SectionHeading>
+                <ul style={{ fontSize: "13px", margin: 0, padding: 0, listStyle: "none" }}>
+                  {quotation.services.map((item, idx) => (
+                    <li key={idx} style={{ padding: "9px 14px", borderBottom: "1px solid #ddd", fontWeight: 600, color: "#111" }}>{item.serviceName}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {priceRows(quotation).length > 0 && (
+              <section>
+                <SectionHeading>Pricing</SectionHeading>
+                <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "13px" }}>
                   <tbody>
-                    {quotation.services.map((item, idx) => {
-                      const itemTotal = item.price * item.qty;
-                      return (
-                        <tr
-                          key={idx}
-                          style={{
-                            background: idx % 2 === 0 ? "#fff" : "#f8f8f8",
-                          }}
-                        >
-                          <td
-                            style={{
-                              padding: "11px 14px",
-                              border: "1px solid #ddd",
-                              fontWeight: "700",
-                              color: "#111",
-                            }}
-                          >
-                            {item.serviceName}
-                          </td>
-                          <td
-                            style={{
-                              padding: "11px 14px",
-                              border: "1px solid #ddd",
-                              textAlign: "center",
-                              color: "#333",
-                            }}
-                          >
-                            {item.qty}
-                          </td>
-                          <td
-                            style={{
-                              padding: "11px 14px",
-                              border: "1px solid #ddd",
-                              textAlign: "right",
-                              color: "#333",
-                            }}
-                          >
-                            Rs.{item.price.toLocaleString()}
-                          </td>
-                          <td
-                            style={{
-                              padding: "11px 14px",
-                              border: "1px solid #ddd",
-                              textAlign: "right",
-                              fontWeight: "700",
-                              color: "#111",
-                            }}
-                          >
-                            Rs.{itemTotal.toLocaleString()}
-                          </td>
-                        </tr>
-                      );
-                    })}
+                    {priceRows(quotation).map((row, idx) => (
+                      <tr key={idx} style={{ borderBottom: "1px solid #ddd" }}>
+                        <td style={{ padding: "11px 14px", fontWeight: 600, color: "#111" }}>{row.name}</td>
+                        <td style={{ padding: "11px 14px", textAlign: "right", fontWeight: 700, color: "#111" }}>Rs.{row.amount.toLocaleString("en-IN")}</td>
+                      </tr>
+                    ))}
                   </tbody>
                   <tfoot>
-                    <tr style={{ background: "#111", color: "#fff" }}>
-                      <td
-                        colSpan={3}
-                        style={{
-                          padding: "14px",
-                          textAlign: "right",
-                          fontWeight: "900",
-                          fontSize: "11px",
-                          textTransform: "uppercase",
-                          letterSpacing: "0.08em",
-                          border: "1px solid #333",
-                        }}
-                      >
-                        Grand Total
-                      </td>
-                      <td
-                        style={{
-                          padding: "14px",
-                          textAlign: "right",
-                          fontWeight: "900",
-                          fontSize: "18px",
-                          border: "1px solid #333",
-                        }}
-                      >
-                        Rs.{grandTotal.toLocaleString()}
-                      </td>
+                    <tr style={{ borderTop: "2px solid #111" }}>
+                      <td style={{ padding: "13px 14px", fontWeight: 900, textTransform: "uppercase" }}>Grand Total</td>
+                      <td style={{ padding: "13px 14px", textAlign: "right", fontWeight: 900, fontSize: "18px" }}>Rs.{grandTotal.toLocaleString("en-IN")}</td>
                     </tr>
                   </tfoot>
                 </table>

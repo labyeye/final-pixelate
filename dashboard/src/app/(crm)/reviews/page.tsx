@@ -512,7 +512,7 @@ export default function ReviewsPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="edit-name">Name</Label>
-                  <Input
+                  <Input placeholder="Enter name"
                     id="edit-name"
                     value={editingReview.name}
                     onChange={(e) =>
@@ -525,7 +525,7 @@ export default function ReviewsPage() {
                 </div>
                 <div>
                   <Label htmlFor="edit-email">Email</Label>
-                  <Input
+                  <Input placeholder="name@company.com"
                     id="edit-email"
                     type="email"
                     value={editingReview.email}
@@ -542,7 +542,7 @@ export default function ReviewsPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="edit-brand">Brand</Label>
-                  <Input
+                  <Input placeholder="Enter brand"
                     id="edit-brand"
                     value={editingReview.brand}
                     onChange={(e) =>
@@ -621,7 +621,7 @@ export default function ReviewsPage() {
 
               <div>
                 <Label htmlFor="edit-message">Testimonial</Label>
-                <Textarea
+                <Textarea placeholder="Enter testimonial"
                   id="edit-message"
                   value={editingReview.message}
                   onChange={(e) =>

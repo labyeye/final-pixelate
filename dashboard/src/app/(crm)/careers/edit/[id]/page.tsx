@@ -159,7 +159,7 @@ export default function EditJobPage() {
             {}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label htmlFor="title">Job Title *</Label>
+                <Label htmlFor="title" required>Job Title *</Label>
                 <Input
                   id="title"
                   required
@@ -206,7 +206,7 @@ export default function EditJobPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="location">Location *</Label>
+                <Label htmlFor="location" required>Location *</Label>
                 <Input
                   id="location"
                   required
@@ -241,7 +241,7 @@ export default function EditJobPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="experience">Experience Required *</Label>
+                <Label htmlFor="experience" required>Experience Required *</Label>
                 <Input
                   id="experience"
                   required
@@ -254,7 +254,7 @@ export default function EditJobPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="duration">Duration *</Label>
+                <Label htmlFor="duration" required>Duration *</Label>
                 <Input
                   id="duration"
                   required
@@ -330,7 +330,7 @@ export default function EditJobPage() {
 
             {}
             <div className="space-y-2">
-              <Label htmlFor="description">Job Description *</Label>
+              <Label htmlFor="description" required>Job Description *</Label>
               <Textarea
                 id="description"
                 required

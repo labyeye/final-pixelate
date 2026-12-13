@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
+import { requireRole } from "@/lib/require-auth";
 import { ObjectId } from "mongodb";
 
 const CORS = {
@@ -20,6 +21,10 @@ export async function GET(
     const { id } = await params;
     const col = await svc.getCollection("photos");
     const item = await col.findOne({ _id: new ObjectId(id) });
+    if (item && requireRole(request, ["admin", "staff"]).error) {
+      delete item.createdBy;
+      delete item.createdByName;
+    }
     return NextResponse.json(item, { headers: CORS });
   } catch (e: any) {
     return NextResponse.json(

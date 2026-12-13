@@ -198,10 +198,10 @@
           "/appdev.html": "/services/app-development.html",
           "/webdev": "/services/web-development.html",
           "/webdev.html": "/services/web-development.html",
-          "/video-ed": "/services/video-editing.html",
-          "/video-ed.html": "/services/video-editing.html",
-          "/videoediting": "/services/video-editing.html",
-          "/videoediting.html": "/services/video-editing.html",
+          "/video-ed": "/services/content-creation.html",
+          "/video-ed.html": "/services/content-creation.html",
+          "/videoediting": "/services/content-creation.html",
+          "/videoediting.html": "/services/content-creation.html",
           "/hosting-maintenance": "/services/hosting-maintenance.html",
           "/services.html": "/services/index.html",
           "/detailed-services-uiux.html": "/services/uiux-branding.html",
@@ -241,7 +241,7 @@
             "web-development": "/services/web-development.html",
             "app-development": "/services/app-development.html",
             "software-development": "/services/software-development.html",
-            "video-editing": "/services/video-editing.html",
+            "video-editing": "/services/content-creation.html",
             "digital-marketing": "/services/digital-marketing.html",
           };
           window.location.replace(svcMap[svc] || "/services/index.html");
@@ -252,7 +252,7 @@
         if (path.startsWith("/detailed-services/")) {
           var slug = path.replace("/detailed-services/", "");
           var slugMap = {
-            "video-editing": "/services/video-editing.html",
+            "video-editing": "/services/content-creation.html",
             "app-development": "/services/app-development.html",
             "web-development": "/services/web-development.html",
             "software-development": "/services/software-development.html",
@@ -339,7 +339,7 @@
               <option value="Website Development">Website Development</option>
               <option value="App Development">App Development</option>
               <option value="Software Development">Software Development</option>
-              <option value="Video Editing">Video Editing</option>
+              <option value="Video Editing">Content Creation</option>
               <option value="Digital Marketing">Digital Marketing</option>
               <option value="Other">Other</option>
             </select>

@@ -5285,3 +5285,11 @@ video {
     overflow-x: auto !important;
   }
 }
+
+.brands-carousel.pn-static {
+  width: 100% !important;
+  flex-wrap: wrap;
+  justify-content: center !important;
+  row-gap: 16px;
+  animation: none !important;
+}

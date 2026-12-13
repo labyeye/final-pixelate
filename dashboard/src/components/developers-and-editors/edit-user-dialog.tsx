@@ -22,10 +22,10 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { PhotoField } from "@/components/ui/photo-field";
 import type { User } from "@/lib/models";
 import { apiFetch } from "@/lib/api-fetch";
 import { useToast } from "@/hooks/use-toast";
-import { compressImage } from "@/lib/compress-image";
 
 const schema = z.object({
   name: z.string().min(1),
@@ -49,7 +49,6 @@ export default function EditUserDialog({
 }: Props) {
   const { toast } = useToast();
   const [avatar, setAvatar] = React.useState((initialValues as any).avatar || "");
-  const [uploading, setUploading] = React.useState(false);
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
     defaultValues: {
@@ -64,32 +63,6 @@ export default function EditUserDialog({
     setAvatar((initialValues as any).avatar || "");
   }, [initialValues]);
 
-  async function handleAvatarUpload(file: File) {
-    setUploading(true);
-    try {
-      const compressed = await compressImage(file);
-      const formData = new FormData();
-      formData.append("file", compressed);
-      const res = await apiFetch("/api/upload/avatar", {
-        method: "POST",
-        body: formData,
-      });
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error || "Upload failed");
-      }
-      const { url } = await res.json();
-      setAvatar(url);
-      toast({ title: "Photo Uploaded", description: "Save to apply changes." });
-    } catch (e: any) {
-      toast({
-        title: "Upload Failed",
-        description: e.message || "Something went wrong",
-        variant: "destructive",
-      });
-    }
-    setUploading(false);
-  }
 
   async function handleSubmit(values: z.infer<typeof schema>) {
     const update: any = {
@@ -118,50 +91,16 @@ export default function EditUserDialog({
             onSubmit={form.handleSubmit(handleSubmit)}
             className="space-y-4"
           >
-            <div className="space-y-2">
-              <FormLabel>Photo</FormLabel>
-              <div className="flex items-center gap-4">
-                {avatar ? (
-                  <img
-                    src={avatar}
-                    alt="avatar"
-                    className="h-16 w-16 rounded-full object-cover border-2 border-black"
-                  />
-                ) : (
-                  <div className="h-16 w-16 rounded-full bg-gray-200 border-2 border-black" />
-                )}
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={uploading}
-                  onClick={() =>
-                    document.getElementById("edit-user-avatar-upload")?.click()
-                  }
-                >
-                  {uploading ? "Uploading..." : "Upload Photo"}
-                </Button>
-                <input
-                  id="edit-user-avatar-upload"
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) handleAvatarUpload(file);
-                    e.target.value = "";
-                  }}
-                />
-              </div>
-            </div>
+            <PhotoField value={avatar} onChange={setAvatar} name={form.watch("name")} />
 
             <FormField
               control={form.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name</FormLabel>
+                  <FormLabel required>Name</FormLabel>
                   <FormControl>
-                    <Input {...field} />
+                    <Input placeholder="Enter name" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -172,9 +111,9 @@ export default function EditUserDialog({
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel required>Email</FormLabel>
                   <FormControl>
-                    <Input type="email" {...field} />
+                    <Input placeholder="name@company.com" type="email" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -185,7 +124,7 @@ export default function EditUserDialog({
               name="role"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Role</FormLabel>
+                  <FormLabel required>Role</FormLabel>
                   <FormControl>
                     <select {...field} className="w-full border p-2">
                       <option value="staff">Staff</option>
@@ -203,7 +142,7 @@ export default function EditUserDialog({
                 <FormItem>
                   <FormLabel>New Password (leave blank to keep)</FormLabel>
                   <FormControl>
-                    <Input type="password" {...field} />
+                    <Input placeholder="Minimum 6 characters" type="password" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

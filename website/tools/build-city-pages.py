@@ -29,7 +29,7 @@ SERVICES = [
     ("app-development", "Mobile App Development", "fa-mobile-screen"),
     ("software-development", "Software Development", "fa-laptop-code"),
     ("digital-marketing", "Digital Marketing & SEO", "fa-bullhorn"),
-    ("video-editing", "Video Production", "fa-video"),
+    ("content-creation", "Content Creation", "fa-video"),
     ("uiux-branding", "UI/UX Design & Branding", "fa-pen-ruler"),
     ("hosting-maintenance", "Hosting & Maintenance", "fa-server"),
 ]

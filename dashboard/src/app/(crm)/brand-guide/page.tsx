@@ -1,5 +1,7 @@
 "use client";
 
+import { ClientAvatar } from "@/components/ui/client-avatar";
+import { PhotoField } from "@/components/ui/photo-field";
 import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { useToast } from "@/hooks/use-toast";
@@ -41,7 +43,6 @@ import {
   Palette,
   Type,
   Mic2,
-  Image as ImageIcon,
   Send,
   Eye,
   CheckCircle2,
@@ -734,7 +735,16 @@ export default function BrandGuidePage() {
                     </div>
                   )}
 
-                  {/* Brand voice */}
+                  {/* Logo */}
+            <PhotoField
+              title="Brand Logo"
+              max={600}
+              name={form.brandName}
+              value={form.logoUrl}
+              onChange={(logoUrl) => setForm((f) => ({ ...f, logoUrl }))}
+            />
+
+            {/* Brand voice */}
                   {guide.brandVoice && (
                     <div className="flex items-start gap-2">
                       <Mic2 className="w-3.5 h-3.5 text-muted-foreground shrink-0 mt-0.5" />
@@ -905,14 +915,14 @@ export default function BrandGuidePage() {
 
       {/* Create / Edit Dialog */}
       <Dialog open={showForm} onOpenChange={setShowForm}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto border-2 border-black">
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto border-2 border-black">
           <DialogHeader>
             <DialogTitle className="font-black text-xl">
               {editingId ? "Edit Brand Guide" : "New Brand Guide"}
             </DialogTitle>
           </DialogHeader>
 
-          <div className="space-y-5 py-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start py-2">
             {/* Client */}
             <div className="space-y-1.5">
               <label className="text-sm font-black">Client *</label>
@@ -923,7 +933,7 @@ export default function BrandGuidePage() {
                 <SelectContent>
                   {clients.map((c) => (
                     <SelectItem key={String(c._id ?? c.id)} value={String(c._id ?? c.id)}>
-                      {c.name}
+                      <ClientAvatar src={((c) as any).logo} name={c.name} />{c.name}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -942,7 +952,7 @@ export default function BrandGuidePage() {
             </div>
 
             {/* Colors */}
-            <div className="grid md:grid-cols-2 gap-4">
+            <div className="contents">
               <div className="space-y-1.5">
                 <label className="text-sm font-black flex items-center gap-1.5">
                   <Palette className="w-3.5 h-3.5" /> Primary Colors
@@ -988,26 +998,25 @@ export default function BrandGuidePage() {
               />
             </div>
 
-            {/* Logo URL */}
+            {/* Notes */}
             <div className="space-y-1.5">
-              <label className="text-sm font-black flex items-center gap-1.5">
-                <ImageIcon className="w-3.5 h-3.5" /> Logo URL
-              </label>
-              <Input
-                value={form.logoUrl}
-                onChange={(e) => setForm((f) => ({ ...f, logoUrl: e.target.value }))}
-                placeholder="https://..."
-                className="border-2 border-black font-medium"
+              <label className="text-sm font-black">Notes</label>
+              <Textarea
+                value={form.notes}
+                onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
+                placeholder="Any additional notes about this brand guide..."
+                className="border-2 border-black font-medium resize-none"
+                rows={3}
               />
             </div>
 
             {/* PDF Upload */}
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 md:col-span-2">
               <label className="text-sm font-black flex items-center gap-1.5">
                 <FileText className="w-3.5 h-3.5" /> Brand Guide PDF
               </label>
               <div
-                className="border-2 border-dashed border-black rounded-lg p-6 text-center cursor-pointer hover:bg-muted/50 transition-colors"
+                className="border-2 border-dashed border-black p-4 text-center cursor-pointer hover:bg-muted/50 transition-colors"
                 onClick={() => !parsing && fileInputRef.current?.click()}
               >
                 {pdfPreview === "new" && pdfFile ? (
@@ -1050,18 +1059,6 @@ export default function BrandGuidePage() {
                 onChange={(e) => setForm((f) => ({ ...f, pdfUrl: e.target.value }))}
                 placeholder="Public HTTPS URL of the PDF"
                 className="border-2 border-black font-medium"
-              />
-            </div>
-
-            {/* Notes */}
-            <div className="space-y-1.5">
-              <label className="text-sm font-black">Notes</label>
-              <Textarea
-                value={form.notes}
-                onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
-                placeholder="Any additional notes about this brand guide..."
-                className="border-2 border-black font-medium resize-none"
-                rows={2}
               />
             </div>
           </div>

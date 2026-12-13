@@ -1,3 +1,4 @@
+import { quotationTotal } from "@/lib/quotation-total";
 import { ObjectId } from "mongodb";
 import * as svc from "@/lib/services";
 import { getDb } from "@/lib/mongodb";
@@ -23,7 +24,7 @@ export async function convertQuotation(quotationId: string): Promise<string> {
   try {
     const q: any = await quotes.findOne({ _id });
     const client: any = q.clientId ? await svc.findById("clients", String(q.clientId)) : null;
-    const total = (q.services || []).reduce((s: number, x: any) => s + Number(x.price || 0) * Number(x.qty || 1), 0);
+    const total = quotationTotal(q);
     const clientName = client?.businessName || client?.name || q.clientName || "Client";
     const title = q.title || `Project for ${clientName}`;
     const project: any = {

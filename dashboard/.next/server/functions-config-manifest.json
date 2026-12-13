@@ -20,7 +20,16 @@
     "/api/upload-whatsapp-media": {
       "maxDuration": 120
     },
+    "/uploads/tasks/[name]": {},
     "/uploads/expense-bills/[name]": {},
-    "/uploads/tasks/[name]": {}
+    "/_middleware": {
+      "runtime": "nodejs",
+      "matchers": [
+        {
+          "regexp": "^(?:\\/(_next\\/data\\/[^/]{1,}))?\\/api(?:\\/((?:[^\\/#\\?]+?)(?:\\/(?:[^\\/#\\?]+?))*))?(\\.json)?[\\/#\\?]?$",
+          "originalSource": "/api/:path*"
+        }
+      ]
+    }
   }
 }

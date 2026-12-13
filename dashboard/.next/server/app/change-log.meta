@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/change-log/layout,_N_T_/(crm)/change-log/page,_N_T_/change-log"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGNybSk/change-log/__PAGE__",
+    "/!KGNybSk/change-log",
+    "/!KGNybSk",
+    "/_index",
+    "/_head"
+  ]
+}

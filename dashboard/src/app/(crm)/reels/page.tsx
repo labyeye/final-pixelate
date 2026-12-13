@@ -374,7 +374,7 @@ export default function ReelsPage() {
                   <label className="block text-sm font-medium">
                     Brand Name
                   </label>
-                  <Input {...register("brandName")} className="mt-1" />
+                  <Input placeholder="Enter brand name" {...register("brandName")} className="mt-1" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium">

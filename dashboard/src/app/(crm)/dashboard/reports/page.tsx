@@ -1,5 +1,6 @@
 "use client";
 
+import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useRef, useEffect } from "react";
 import { useAuth } from "@/hooks/use-auth";
@@ -446,7 +447,7 @@ export default function ReportsPage() {
                         key={c._id || c.id}
                         value={String(c._id || c.id)}
                       >
-                        {c.name}
+                        <ClientAvatar src={((c) as any).logo} name={c.name} />{c.name}
                       </SelectItem>
                     ))}
                   </SelectContent>

@@ -1,6 +1,7 @@
 import { randomInt } from "crypto";
 import * as svc from "@/lib/services";
 import { sendWelcome } from "@/lib/welcome";
+import { sendWelcomeLetter } from "@/lib/welcome-letter";
 
 // When a quotation is approved: make sure the client has a portal login, then send the SAME welcome package the
 // product accounts get (lib/welcome.ts): envelope email + Certificate of Welcome PDF + sealed card page + WhatsApp.
@@ -38,5 +39,11 @@ export async function sendClientWelcome(quote: any, opts: { reset?: boolean } = 
     password,
     web: `${base}/login`,
   });
-  return `email ${r.email}, whatsapp ${r.whatsapp}`;
+  // first welcome only; a "resend login" must not send the letter again
+  let letter = "";
+  if (!opts.reset) {
+    const l: any = await sendWelcomeLetter(quote, ["email", "whatsapp"]).catch((e) => ({ error: e.message }));
+    letter = `, letter (mail: ${l.email || l.error}; wa: ${l.whatsapp || l.error})`;
+  }
+  return `email ${r.email}, whatsapp ${r.whatsapp}${letter}`;
 }

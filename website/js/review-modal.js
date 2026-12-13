@@ -349,7 +349,7 @@
     '<div class="form-group"><label for="reviewEmail">Email Address *</label><input type="email" id="reviewEmail" name="email" required placeholder="john@example.com" /></div></div>' +
     '<div class="form-row"><div class="form-group"><label for="reviewBrand">Your Brand/Company *</label><input type="text" id="reviewBrand" name="brand" required placeholder="Company Name" /></div>' +
     '<div class="form-group"><label for="reviewWorkDone">What Service Did We Provide? *</label><select id="reviewWorkDone" name="workDone" required><option value="">Select a service...</option>' +
-    '<option>Video Editing</option><option>Web Development</option><option>App Development</option><option>Software Development</option><option>Digital Marketing</option><option value="UI/UX Design">UI/UX Design</option><option>Hosting &amp; Maintenance</option>' +
+    '<option>Content Creation</option><option>Web Development</option><option>App Development</option><option>Software Development</option><option>Digital Marketing</option><option value="UI/UX Design">UI/UX Design</option><option>Hosting &amp; Maintenance</option>' +
     '<optgroup label="Products">' +
     [
       "School Management System",

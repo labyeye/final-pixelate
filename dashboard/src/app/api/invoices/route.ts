@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { creator } from "@/lib/created-by";
 import * as svc from "@/lib/services";
 import { requireAuth } from "@/lib/require-auth";
 import { requireRole } from "@/lib/require-auth";
@@ -67,7 +68,7 @@ export async function POST(request: NextRequest) {
       );
     }
     const invoiceData = parsed.data;
-    const created = await svc.createInvoice(invoiceData);
+    const created = await svc.createInvoice({ ...invoiceData, ...(await creator(auth)) });
     await writeAuditLog({
       actorId: String((auth.decoded as any).id),
       action: "create",

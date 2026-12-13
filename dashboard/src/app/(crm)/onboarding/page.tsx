@@ -1,5 +1,6 @@
 "use client";
 
+import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useState, useEffect } from "react";
 import { pdf } from "@react-pdf/renderer";
@@ -501,7 +502,7 @@ export default function OnboardingPage() {
                         key={c._id ?? c.id}
                         value={String(c._id ?? c.id)}
                       >
-                        {c.name} {c.companyName ? `(${c.companyName})` : ""}
+                        <ClientAvatar src={((c) as any).logo} name={c.name} />{c.name} {c.companyName ? `(${c.companyName})` : ""}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -559,21 +560,21 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Client Name
               </label>
-              <Input
+              <Input placeholder="Enter client name"
                 value={form.clientName}
                 onChange={(e: any) => update("clientName", e.target.value)}
               />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">Company</label>
-              <Input
+              <Input placeholder="Enter company"
                 value={form.company}
                 onChange={(e: any) => update("company", e.target.value)}
               />
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">Email</label>
-              <Input
+              <Input placeholder="name@company.com"
                 type="email"
                 value={form.email}
                 onChange={(e: any) => update("email", e.target.value)}
@@ -581,14 +582,14 @@ export default function OnboardingPage() {
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">Phone</label>
-              <Input
+              <Input placeholder="10-digit mobile number"
                 value={form.phone}
                 onChange={(e: any) => update("phone", e.target.value)}
               />
             </div>
             <div className="md:col-span-2">
               <label className="block text-sm font-medium mb-1">Address</label>
-              <Textarea
+              <Textarea placeholder="Enter address"
                 value={form.address}
                 onChange={(e: any) => update("address", e.target.value)}
               />
@@ -598,7 +599,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Project Type
               </label>
-              <Input
+              <Input placeholder="Enter project type"
                 value={form.projectType}
                 onChange={(e: any) => update("projectType", e.target.value)}
               />
@@ -607,7 +608,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Product Type (Website/App)
               </label>
-              <Input
+              <Input placeholder="Enter product type"
                 value={form.productType}
                 onChange={(e: any) => update("productType", e.target.value)}
               />
@@ -617,7 +618,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Pages / Modules
               </label>
-              <Input
+              <Input placeholder="Enter pages / modules"
                 value={form.pages}
                 onChange={(e: any) => update("pages", e.target.value)}
               />
@@ -626,7 +627,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Estimated Budget
               </label>
-              <Input
+              <Input placeholder="0"
                 value={form.budget}
                 onChange={(e: any) => update("budget", e.target.value)}
               />
@@ -657,7 +658,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Project Brief
               </label>
-              <Textarea
+              <Textarea placeholder="Enter project brief"
                 rows={6}
                 value={form.brief}
                 onChange={(e: any) => update("brief", e.target.value)}
@@ -668,7 +669,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Deliverables (one per line)
               </label>
-              <Textarea
+              <Textarea placeholder="Enter deliverables"
                 rows={4}
                 value={(form.deliverables || []).join("\n")}
                 onChange={(e: any) =>
@@ -685,7 +686,7 @@ export default function OnboardingPage() {
 
             <div className="md:col-span-2">
               <label className="block text-sm font-medium mb-1">Notes</label>
-              <Textarea
+              <Textarea placeholder="Enter notes"
                 rows={4}
                 value={form.notes}
                 onChange={(e: any) => update("notes", e.target.value)}
@@ -786,7 +787,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Discovery
               </label>
-              <Textarea
+              <Textarea placeholder="Enter discovery"
                 rows={2}
                 value={form.deliveryDiscovery}
                 onChange={(e: any) =>
@@ -798,7 +799,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Wireframes
               </label>
-              <Textarea
+              <Textarea placeholder="Enter wireframes"
                 rows={2}
                 value={form.deliveryWireframes}
                 onChange={(e: any) =>
@@ -808,7 +809,7 @@ export default function OnboardingPage() {
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">Design</label>
-              <Textarea
+              <Textarea placeholder="Enter design"
                 rows={2}
                 value={form.deliveryDesign}
                 onChange={(e: any) => update("deliveryDesign", e.target.value)}
@@ -818,7 +819,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Development
               </label>
-              <Textarea
+              <Textarea placeholder="Enter development"
                 rows={2}
                 value={form.deliveryDevelopment}
                 onChange={(e: any) =>
@@ -828,7 +829,7 @@ export default function OnboardingPage() {
             </div>
             <div>
               <label className="block text-sm font-medium mb-1">Testing</label>
-              <Textarea
+              <Textarea placeholder="Enter testing"
                 rows={2}
                 value={form.deliveryTesting}
                 onChange={(e: any) => update("deliveryTesting", e.target.value)}
@@ -838,7 +839,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Deployment
               </label>
-              <Textarea
+              <Textarea placeholder="Enter deployment"
                 rows={2}
                 value={form.deliveryDeployment}
                 onChange={(e: any) =>
@@ -858,7 +859,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Revision Policy
               </label>
-              <Textarea
+              <Textarea placeholder="Enter revision policy"
                 rows={3}
                 value={form.termsRevision}
                 onChange={(e: any) => update("termsRevision", e.target.value)}
@@ -868,7 +869,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Scope Change Policy
               </label>
-              <Textarea
+              <Textarea placeholder="Enter scope change policy"
                 rows={3}
                 value={form.termsScope}
                 onChange={(e: any) => update("termsScope", e.target.value)}
@@ -878,7 +879,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Payment Policy
               </label>
-              <Textarea
+              <Textarea placeholder="0"
                 rows={3}
                 value={form.termsPayment}
                 onChange={(e: any) => update("termsPayment", e.target.value)}
@@ -888,7 +889,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Client Responsibilities
               </label>
-              <Textarea
+              <Textarea placeholder="Enter client responsibilities"
                 rows={3}
                 value={form.termsClientResp}
                 onChange={(e: any) => update("termsClientResp", e.target.value)}
@@ -903,7 +904,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Primary Contact Name
               </label>
-              <Input
+              <Input placeholder="Enter primary contact name"
                 value={form.contactName}
                 onChange={(e: any) => update("contactName", e.target.value)}
               />
@@ -912,7 +913,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Primary Contact Email
               </label>
-              <Input
+              <Input placeholder="name@company.com"
                 value={form.contactEmail}
                 onChange={(e: any) => update("contactEmail", e.target.value)}
               />
@@ -921,7 +922,7 @@ export default function OnboardingPage() {
               <label className="block text-sm font-medium mb-1">
                 Primary Contact Phone
               </label>
-              <Input
+              <Input placeholder="10-digit mobile number"
                 value={form.contactPhone}
                 onChange={(e: any) => update("contactPhone", e.target.value)}
               />

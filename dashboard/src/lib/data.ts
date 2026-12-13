@@ -1,4 +1,12 @@
 export interface Client {
+  logo?: string;
+  contactPerson?: string;
+  designation?: string;
+  whatsapp?: string;
+  website?: string;
+  pan?: string;
+  source?: string;
+  notes?: string;
   id?: number | string;
   _id?: string | any;
   name: string;
@@ -19,7 +27,6 @@ export interface Client {
   status?: "active" | "inactive" | "prospect" | "churned";
   tags?: string[];
   industry?: string;
-  notes?: string;
   createdAt?: Date | string;
 }
 

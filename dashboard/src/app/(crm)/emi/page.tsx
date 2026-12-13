@@ -1,5 +1,7 @@
 "use client";
 
+import { Label } from "@/components/ui/label";
+import { FilterMenu } from "@/components/ui/toolbar-menus";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState, useMemo, useCallback } from "react";
 import { useForm } from "react-hook-form";
@@ -240,7 +242,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
               control={form.control}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="font-bold">
+                  <FormLabel required className="font-bold">
                     Item / Purchase Name *
                   </FormLabel>
                   <FormControl>
@@ -260,7 +262,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">Category *</FormLabel>
+                    <FormLabel required className="font-bold">Category *</FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
@@ -304,11 +306,11 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">
+                    <FormLabel required className="font-bold">
                       Total Price (₹) *
                     </FormLabel>
                     <FormControl>
-                      <Input type="number" min={0} {...field} />
+                      <Input placeholder="0" type="number" min={0} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -320,11 +322,11 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">
+                    <FormLabel required className="font-bold">
                       Down Payment (₹)
                     </FormLabel>
                     <FormControl>
-                      <Input type="number" min={0} {...field} />
+                      <Input placeholder="0" type="number" min={0} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -338,11 +340,11 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">
+                    <FormLabel required className="font-bold">
                       Duration (Months) *
                     </FormLabel>
                     <FormControl>
-                      <Input type="number" min={1} {...field} />
+                      <Input placeholder="Enter duration" type="number" min={1} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -354,7 +356,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">
+                    <FormLabel required className="font-bold">
                       Interest Rate (%)
                     </FormLabel>
                     <FormControl>
@@ -376,11 +378,11 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">
+                    <FormLabel required className="font-bold">
                       Monthly EMI (₹) *
                     </FormLabel>
                     <FormControl>
-                      <Input
+                      <Input placeholder="Enter monthly EMI"
                         type="number"
                         min={0}
                         {...field}
@@ -402,7 +404,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">
+                    <FormLabel required className="font-bold">
                       First EMI Date *
                     </FormLabel>
                     <FormControl>
@@ -418,7 +420,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
                 control={form.control}
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="font-bold">
+                    <FormLabel required className="font-bold">
                       Payment Method *
                     </FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
@@ -996,22 +998,22 @@ export default function EmiPage() {
       </div>
 
       {}
-      <div className="flex gap-2">
-        {(["all", "active", "completed"] as const).map((s) => (
-          <Button
-            key={s}
-            variant={filterStatus === s ? "default" : "outline"}
-            size="sm"
-            className={`capitalize font-bold border-2 border-black ${filterStatus === s ? "bg-black text-white" : ""}`}
-            onClick={() => setFilterStatus(s)}
-          >
-            {s === "all"
-              ? "All"
-              : s === "active"
-                ? "🔄 Active"
-                : "✅ Completed"}
-          </Button>
-        ))}
+      <div className="flex justify-end gap-2">
+        <FilterMenu count={filterStatus === "all" ? 0 : 1} onClear={() => setFilterStatus("all")}>
+            <div className="space-y-1">
+              <Label>Status</Label>
+              <Select value={filterStatus} onValueChange={(v) => setFilterStatus(v as "all" | "active" | "completed")}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All</SelectItem>
+                  <SelectItem value="active">Active</SelectItem>
+                  <SelectItem value="completed">Completed</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+        </FilterMenu>
       </div>
 
       {}

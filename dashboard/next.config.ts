@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
 
   turbopack: {},
 
+  // src/proxy.ts sees every API request; without this, uploads over 10MB would arrive cut off
+  experimental: { proxyClientMaxBodySize: "60mb" },
+
   // backend.pixelatenest.com/api/* was getting crawled by Google
   async headers() {
     return [{ source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
