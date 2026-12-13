@@ -88,6 +88,14 @@
       "namedRegex": "^/api/bookings/(?<nxtPid>[^/]+?)/invoice(?:/)?$"
     },
     {
+      "page": "/api/brand-guides/file/[id]",
+      "regex": "^/api/brand\\-guides/file/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/brand\\-guides/file/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/brand-guides/[id]",
       "regex": "^/api/brand\\-guides/([^/]+?)(?:/)?$",
       "routeKeys": {

@@ -120,6 +120,7 @@
   "/api/bookings/options/route": "app/api/bookings/options/route.js",
   "/api/bookings/route": "app/api/bookings/route.js",
   "/api/brand-guides/[id]/route": "app/api/brand-guides/[id]/route.js",
+  "/api/brand-guides/file/[id]/route": "app/api/brand-guides/file/[id]/route.js",
   "/api/brand-guides/route": "app/api/brand-guides/route.js",
   "/api/brand-logos/[id]/route": "app/api/brand-logos/[id]/route.js",
   "/api/brand-logos/route": "app/api/brand-logos/route.js",

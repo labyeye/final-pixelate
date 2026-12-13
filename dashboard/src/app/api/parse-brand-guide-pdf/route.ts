@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ai } from "@/ai/genkit";
+import { readBrandGuidePdf } from "@/lib/brand-guide-storage";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -7,27 +8,57 @@ const CORS = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization",
 };
 
+const MAX_AI_INLINE_BYTES = 20 * 1024 * 1024;
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
 export async function OPTIONS() {
   return new NextResponse(null, { headers: CORS });
 }
 
 export async function POST(req: NextRequest) {
   try {
-    const { pdfBase64 } = await req.json();
+    const body = await req.json();
+    const pdfUrl = typeof body?.pdfUrl === "string" ? body.pdfUrl : "";
+    let pdfBase64 = typeof body?.pdfBase64 === "string" ? body.pdfBase64 : "";
+
+    if (!pdfBase64 && pdfUrl) {
+      const stored = await readBrandGuidePdf(pdfUrl);
+      if (!stored) {
+        return NextResponse.json(
+          { error: "Uploaded PDF could not be read from storage." },
+          { status: 404, headers: CORS },
+        );
+      }
+      if (stored.buffer.length > MAX_AI_INLINE_BYTES) {
+        return NextResponse.json(
+          {
+            error:
+              "PDF is over 20 MB — AI auto-fill skipped. Your PDF was uploaded; please fill in the details manually.",
+          },
+          { status: 422, headers: CORS },
+        );
+      }
+      pdfBase64 = stored.buffer.toString("base64");
+    }
 
     if (!pdfBase64) {
       return NextResponse.json(
-        { error: "pdfBase64 is required" },
+        { error: "pdfUrl or pdfBase64 is required" },
         { status: 400, headers: CORS },
       );
     }
 
-    // Check decoded size — reject above 50 MB
     const byteSize = Math.ceil((pdfBase64.length * 3) / 4);
-    if (byteSize > 50 * 1024 * 1024) {
+    if (byteSize > MAX_AI_INLINE_BYTES) {
       return NextResponse.json(
-        { error: "PDF must be under 50 MB." },
-        { status: 413, headers: CORS },
+        {
+          error:
+            "PDF is over 20 MB — AI auto-fill skipped. Your PDF was uploaded; please fill in the details manually.",
+        },
+        { status: 422, headers: CORS },
       );
     }
 
@@ -50,7 +81,6 @@ Rules:
 
     const models = ["googleai/gemini-2.5-flash", "googleai/gemini-1.5-flash"];
     let response: any;
-    let lastErr: any;
     for (const model of models) {
       try {
         response = await ai.generate({
@@ -67,10 +97,11 @@ Rules:
         });
         break;
       } catch (err: any) {
-        lastErr = err;
-        const is503 = err?.status === 503 || err?.message?.includes("503") || err?.message?.toLowerCase().includes("unavailable");
+        const is503 =
+          err?.status === 503 ||
+          err?.message?.includes("503") ||
+          err?.message?.toLowerCase().includes("unavailable");
         if (is503) {
-          // try next model in list
           continue;
         }
         throw err;
@@ -79,13 +110,12 @@ Rules:
     if (!response) {
       return NextResponse.json(
         { error: "AI service is temporarily unavailable due to high demand. Please try again in a minute." },
-        { status: 503, headers: CORS }
+        { status: 503, headers: CORS },
       );
     }
 
     const rawText = response.text.trim();
 
-    // Strip markdown code fences if Gemini wraps output
     const jsonText = rawText
       .replace(/^```json\s*/i, "")
       .replace(/^```\s*/i, "")

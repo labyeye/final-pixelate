@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import React from "react";
-import { renderToBuffer } from "@react-pdf/renderer";
 import { ObjectId } from "mongodb";
 import { requireAuth } from "@/lib/require-auth";
 import { getDb } from "@/lib/mongodb";
-import { QuotationPDFDocument } from "@/components/quotations/quotation-pdf-document";
+import { generateQuotationPdfBytes } from "@/lib/quotation-pdf";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -44,24 +42,18 @@ export async function POST(request: NextRequest) {
       (await db.collection("agencySettings").findOne({})) ||
       (await db.collection("settings").findOne({}));
 
-    const pdfBuffer = await renderToBuffer(
-      React.createElement(QuotationPDFDocument, {
-        quotation,
-        client,
-        settings,
-      }) as any,
-    );
+    const pdfBytes = await generateQuotationPdfBytes(quotation, client, settings);
 
     const safeTitle = ((quotation.title || "Quotation") as string).replace(/[^a-zA-Z0-9-_]/g, "-");
     const filename = `${quotation.quoteId || quotationId}-${safeTitle}.pdf`;
 
-    return new NextResponse(new Uint8Array(pdfBuffer), {
+    return new NextResponse(Buffer.from(pdfBytes), {
       status: 200,
       headers: {
         "Content-Type": "application/pdf",
         "Content-Disposition": `attachment; filename="${filename}"`,
         "X-Filename": filename,
-        "Content-Length": String(pdfBuffer.length),
+        "Content-Length": String(pdfBytes.length),
       },
     });
   } catch (e: any) {

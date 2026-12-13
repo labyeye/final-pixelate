@@ -120,6 +120,7 @@
   "/api/bookings/options/route": "/api/bookings/options",
   "/api/bookings/route": "/api/bookings",
   "/api/brand-guides/[id]/route": "/api/brand-guides/[id]",
+  "/api/brand-guides/file/[id]/route": "/api/brand-guides/file/[id]",
   "/api/brand-guides/route": "/api/brand-guides",
   "/api/brand-logos/[id]/route": "/api/brand-logos/[id]",
   "/api/brand-logos/route": "/api/brand-logos",

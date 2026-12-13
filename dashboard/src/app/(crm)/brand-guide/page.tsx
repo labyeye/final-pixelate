@@ -279,10 +279,27 @@ export default function BrandGuidePage() {
     }));
   }
 
+  async function safeJson(res: Response): Promise<Record<string, any>> {
+    const text = await res.text();
+    try {
+      return text ? JSON.parse(text) : {};
+    } catch {
+      throw new Error(
+        res.status === 413
+          ? "File is too large for the server (HTTP 413)."
+          : `Server returned an unexpected response (HTTP ${res.status}).`,
+      );
+    }
+  }
+
   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
+    e.target.value = "";
     if (!file) return;
-    if (file.type !== "application/pdf") {
+    const isPdf =
+      file.type === "application/pdf" ||
+      file.name.toLowerCase().endsWith(".pdf");
+    if (!isPdf) {
       toast({ title: "Invalid file", description: "Only PDF files are allowed.", variant: "destructive" });
       return;
     }
@@ -295,36 +312,59 @@ export default function BrandGuidePage() {
     setParseStep(1);
 
     (async () => {
+      let uploadedPdfUrl = "";
       try {
-        // Step 1 — Upload PDF to server
-        const uploadFormData = new FormData();
-        uploadFormData.append("file", file);
-        const uploadRes = await apiFetch("/api/upload-brand-guide-pdf", {
-          method: "POST",
-          body: uploadFormData,
-        });
-        const uploadData = await uploadRes.json();
-        if (!uploadRes.ok) throw new Error(uploadData.error || "Upload failed");
+        // Step 1 — Upload PDF to server (chunked in 4 MB pieces to stay under Cloud Run 32 MB limit)
+        const CHUNK_SIZE = 4 * 1024 * 1024;
+        let uploadData: Record<string, any> = {};
+
+        if (file.size <= CHUNK_SIZE) {
+          const uploadFormData = new FormData();
+          uploadFormData.append("file", file);
+          const uploadRes = await apiFetch("/api/upload-brand-guide-pdf", {
+            method: "POST",
+            body: uploadFormData,
+          });
+          uploadData = await safeJson(uploadRes);
+          if (!uploadRes.ok) throw new Error(uploadData.error || "Upload failed");
+        } else {
+          const uploadId = `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+          const totalChunks = Math.ceil(file.size / CHUNK_SIZE);
+          for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
+            const start = chunkIndex * CHUNK_SIZE;
+            const end = Math.min(start + CHUNK_SIZE, file.size);
+            const chunkForm = new FormData();
+            chunkForm.append("uploadId", uploadId);
+            chunkForm.append("chunkIndex", String(chunkIndex));
+            chunkForm.append("totalChunks", String(totalChunks));
+            chunkForm.append("filename", file.name);
+            chunkForm.append("chunk", file.slice(start, end), file.name);
+            const chunkRes = await apiFetch("/api/upload-brand-guide-pdf", {
+              method: "POST",
+              body: chunkForm,
+            });
+            uploadData = await safeJson(chunkRes);
+            if (!chunkRes.ok) throw new Error(uploadData.error || "Upload failed");
+          }
+        }
+
         const pdfUrl = uploadData.url as string;
+        if (!pdfUrl) throw new Error("Server did not return a PDF URL.");
+        uploadedPdfUrl = pdfUrl;
         setForm((f) => ({ ...f, pdfUrl, pdfBase64: "" }));
         setPdfPreview("new");
 
-        // Step 2 — Processing (read base64 for AI analysis only)
+        // Step 2 — Processing on server (no second upload from browser)
         setParseStep(2);
-        const base64 = await new Promise<string>((res) => {
-          const reader = new FileReader();
-          reader.onload = (ev) => res((ev.target?.result as string).split(",")[1]);
-          reader.readAsDataURL(file);
-        });
 
         // Step 3 — AI analysis
         setParseStep(3);
         const parseRes = await apiFetch("/api/parse-brand-guide-pdf", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pdfBase64: base64 }),
+          body: JSON.stringify({ pdfUrl }),
         });
-        const data = await parseRes.json();
+        const data = await safeJson(parseRes);
         if (!parseRes.ok) throw new Error(data.error || "Parse failed");
 
         // Step 4 — Done, auto-fill
@@ -344,13 +384,20 @@ export default function BrandGuidePage() {
       } catch (err: any) {
         const msg = err.message || "";
         const isOverload = msg.includes("503") || msg.toLowerCase().includes("unavailable") || msg.toLowerCase().includes("overload");
-        toast({
-          title: isOverload ? "Auto-fill failed" : "Upload failed",
-          description: isOverload
-            ? "Google AI is temporarily overloaded. PDF was uploaded — fill in details manually."
-            : msg || "Could not upload or read the PDF.",
-          variant: "destructive",
-        });
+        if (uploadedPdfUrl) {
+          toast({
+            title: "Auto-fill skipped",
+            description: isOverload
+              ? "Google AI is temporarily overloaded. PDF was uploaded — fill in details manually."
+              : `PDF was uploaded, but AI auto-fill could not run: ${msg}`,
+          });
+        } else {
+          toast({
+            title: "Upload failed",
+            description: msg || "Could not upload the PDF.",
+            variant: "destructive",
+          });
+        }
       } finally {
         setParsing(false);
         setParseStep(0);

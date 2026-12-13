@@ -249,7 +249,7 @@ export default function QuotationsPage() {
       const clientName = client?.businessName || client?.name || (quote as any).clientName || "Client";
       const grandTotal = (quote.services || []).reduce((s: number, sv: any) => s + (Number(sv.price || 0) * Number(sv.qty || 1)), 0);
 
-      // Step 1 — generate PDF on server via @react-pdf/renderer
+      // Step 1 — generate PDF on server via pdf-lib
       const { blob, filename } = await generateQuotationPdf(quote, client);
 
       // Step 2 — upload to WhatsApp media

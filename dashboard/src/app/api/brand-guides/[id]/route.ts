@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import getDb from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { unlink } from "fs/promises";
-import { join } from "path";
+import { deleteBrandGuidePdf } from "@/lib/brand-guide-storage";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -21,16 +20,6 @@ function resolveId(id: string) {
       : { _id: id as any };
   } catch {
     return { _id: id as any };
-  }
-}
-
-async function deleteFile(pdfUrl: string | undefined) {
-  if (!pdfUrl || !pdfUrl.startsWith("/uploads/brand-guides/")) return;
-  try {
-    const filePath = join(process.cwd(), "public", pdfUrl);
-    await unlink(filePath);
-  } catch {
-    // file already gone — ignore
   }
 }
 
@@ -55,7 +44,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
 
     const existing = await db.collection("brand_guides").findOne(resolveId(id));
     if (existing?.pdfUrl && update.pdfUrl && existing.pdfUrl !== update.pdfUrl) {
-      await deleteFile(existing.pdfUrl);
+      await deleteBrandGuidePdf(existing.pdfUrl);
     }
 
     await db.collection("brand_guides").updateOne(resolveId(id), {
@@ -73,7 +62,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ 
     const { id } = await params;
     const db = await getDb();
     const existing = await db.collection("brand_guides").findOne(resolveId(id));
-    await deleteFile(existing?.pdfUrl);
+    await deleteBrandGuidePdf(existing?.pdfUrl);
     await db.collection("brand_guides").deleteOne(resolveId(id));
     return NextResponse.json({ success: true }, { headers: CORS });
   } catch (err: any) {
