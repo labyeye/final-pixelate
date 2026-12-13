@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/require-auth";
 import { NextRequest, NextResponse } from "next/server";
 import getDb from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
@@ -5,6 +6,8 @@ import { ObjectId } from "mongodb";
 const COLLECTION = "whatsapp_templates";
 
 export async function GET(req: NextRequest) {
+  const auth = requireAuth(req);
+  if (auth.error) return auth.error;
   try {
     const db = await getDb();
     const { searchParams } = new URL(req.url);
@@ -37,6 +40,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = requireAuth(req);
+  if (auth.error) return auth.error;
   try {
     const body = await req.json();
     const {

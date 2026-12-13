@@ -6,6 +6,8 @@ import Link from "next/link";
 import { apiFetch } from "@/lib/api-fetch";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
+import { ProjectFiles } from "@/components/projects/project-files";
+import { ProjectReview } from "@/components/projects/project-review";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -241,6 +243,8 @@ export default function ProjectFlowPage() {
 
   return (
     <div className="space-y-6 font-headline">
+      <ProjectReview project={project} />
+      <ProjectFiles projectId={String(project._id ?? project.id)} />
       {/* Header */}
       <div className="border-2 border-black bg-white p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -287,6 +291,7 @@ export default function ProjectFlowPage() {
               <SelectContent>
                 <SelectItem value="BACKLOG">Backlog</SelectItem>
                 <SelectItem value="IN PROGRESS">In Progress</SelectItem>
+                <SelectItem value="TESTING">Testing</SelectItem>
                 <SelectItem value="COMPLETED">Completed</SelectItem>
                 <SelectItem value="CANCELLED">Cancelled</SelectItem>
               </SelectContent>

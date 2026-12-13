@@ -805,6 +805,12 @@ async function createInvoice(invoice) {
         }
         return created;
     } catch (error) {
+        if (invoice.sourceBookingId && Number(error?.code) === 11000) {
+            const existing = await col.findOne({
+                sourceBookingId: String(invoice.sourceBookingId)
+            });
+            if (existing) return existing;
+        }
         await counters.updateOne({
             _id: "invoice"
         }, {
@@ -1296,10 +1302,11 @@ async function issueLogin(u, req, method) {
         },
         $unset: {
             loginLockUntil: "",
-            unlockOtp: ""
+            unlockOtp: "",
+            loginOtp: ""
         }
     });
-    await audit("login", u.email, method === "passkey" ? "User logged in (passkey)" : method === "2fa" ? "User logged in (2FA)" : method === "trusted-device" ? "User logged in (trusted device)" : "User logged in", {
+    await audit("login", u.email, method === "passkey" ? "User logged in (passkey)" : method === "2fa" ? "User logged in (2FA)" : method === "trusted-device" ? "User logged in (trusted device)" : method === "otp" ? "User logged in (WhatsApp OTP)" : "User logged in", {
         ip,
         ua,
         userId: u._id,

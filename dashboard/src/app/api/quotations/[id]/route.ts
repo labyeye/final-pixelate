@@ -4,11 +4,15 @@ import { verifyToken } from "@/lib/auth";
 import { getDb } from "@/lib/mongodb";
 import { createQuotationJourneyEvent } from "@/lib/journey-helpers";
 import { sendClientWelcome } from "@/lib/client-welcome";
+import { requireAuth } from "@/lib/require-auth";
+import { convertQuotation } from "@/lib/quote-accept";
 
 export async function GET(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
     const { id } = await params;
     const quote = await svc.findById("quotations", id);
@@ -28,6 +32,8 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
     const { id } = await params;
     const body = await request.json();
@@ -67,6 +73,12 @@ export async function PUT(
       }
     }
 
+    // Approved -> project + advance invoice (once)
+    let conversion = "";
+    if (updated && newStatus === "APPROVED" && prevStatus !== "APPROVED") {
+      conversion = await convertQuotation(id).catch((e) => `failed: ${e.message}`);
+    }
+
     // Approved -> create the client's portal login (if missing) and email the welcome, once per quotation.
     if (updated && newStatus === "APPROVED" && prevStatus !== "APPROVED" && !(updated as any).welcomeSentAt) {
       let welcome = "";
@@ -77,10 +89,10 @@ export async function PUT(
         console.error("Client welcome failed:", e);
         welcome = `failed: ${e.message}`;
       }
-      return NextResponse.json({ ...updated, welcome });
+      return NextResponse.json({ ...updated, welcome, conversion });
     }
 
-    return NextResponse.json(updated);
+    return NextResponse.json({ ...updated, conversion });
   } catch (error: any) {
     console.error("Error updating quotation:", error);
     return NextResponse.json(

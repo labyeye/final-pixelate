@@ -1,0 +1,10 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/payment-proofs/[id]/route.js")
+R.c("server/chunks/[root-of-the-server]__fbfa9ac1._.js")
+R.c("server/chunks/node_modules_next_0700e68e._.js")
+R.c("server/chunks/_f2c045a9._.js")
+R.c("server/chunks/[root-of-the-server]__6dccc211._.js")
+R.c("server/chunks/_e2882052._.js")
+R.c("server/chunks/node_modules_nodemailer_lib_39d13c62._.js")
+R.c("server/chunks/_next-internal_server_app_api_payment-proofs_[id]_route_actions_c166be06.js")
+R.m(993609)
+module.exports=R.m(993609).exports

@@ -1,6 +1,5 @@
 "use client";
 
-import { apiFetch } from "@/lib/api-fetch";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -10,8 +9,6 @@ import { useAuth } from "@/hooks/use-auth";
 import {
   navGroups,
   defaultStaffAllowed,
-  clientNavItems,
-  defaultClientAllowed,
   clientSpecificNavItems,
 } from "@/lib/nav-config";
 import { useEffect, useState } from "react";
@@ -24,8 +21,6 @@ const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar-1");
 export function Sidebar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
-  const [globalClientPages, setGlobalClientPages] =
-    useState<string[]>(defaultClientAllowed);
 
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [q, setQ] = useState("");
@@ -39,17 +34,6 @@ export function Sidebar() {
       return next;
     });
 
-  useEffect(() => {
-    apiFetch("/api/settings/client-sidebar")
-      .then((r) => r.json())
-      .then((data) => {
-        if (Array.isArray(data.allowedClientPages)) {
-          setGlobalClientPages(data.allowedClientPages);
-        }
-      })
-      .catch(() => {});
-  }, []);
-
   if (!user) {
     return (
       <aside className="hidden md:flex md:w-60 lg:w-72 flex-col fixed inset-y-0 z-10 border-r-2 border-black bg-background"></aside>
@@ -61,10 +45,6 @@ export function Sidebar() {
   const isStaff = user?.role === "staff";
   const userAllowedPages =
     user.allowedPages !== undefined ? user.allowedPages : defaultStaffAllowed;
-
-  const visibleClientNavItems = clientNavItems.filter((item) =>
-    globalClientPages.includes(item.href),
-  );
 
   return (
     <aside className="hidden md:flex md:w-60 lg:w-[15.5rem] flex-col fixed inset-y-0 z-10 border-r-2 border-black bg-white font-headline">
@@ -87,29 +67,6 @@ export function Sidebar() {
       >
         {isClient ? (
           <>
-            <div className="space-y-2">
-              <h3 className="px-2 text-xs font-black text-muted-foreground tracking-wide">
-                Dashboard
-              </h3>
-              <div className="space-y-1">
-                {visibleClientNavItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={cn(
-                      "flex items-center gap-3 px-3 py-2 text-sm font-bold transition-all border-2 rounded-md hover:translate-x-1",
-                      pathname.startsWith(item.href)
-                        ? "bg-primary text-primary-foreground border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]"
-                        : "bg-transparent text-muted-foreground border-transparent hover:text-foreground hover:bg-muted hover:border-black/10",
-                    )}
-                  >
-                    <item.icon className="w-4 h-4" />
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
             <div className="space-y-2">
               <h3 className="px-2 text-xs font-black text-muted-foreground tracking-wide">
                 Client Portal

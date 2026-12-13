@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/require-auth";
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { readBrandGuidePdf } from "@/lib/brand-guide-storage";
@@ -16,6 +17,8 @@ export async function OPTIONS() {
 }
 
 export async function POST(request: Request) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
     const body = await request.json();
     const EMAIL = process.env.EMAIL;

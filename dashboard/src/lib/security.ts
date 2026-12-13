@@ -137,13 +137,13 @@ export async function revokeSessions(userId: any, opts: { exceptSid?: string; si
 }
 
 // Creates the session row, signs the JWT and returns the login response body (password and passkey logins share this).
-export async function issueLogin(u: any, req: Request, method: "password" | "2fa" | "passkey" | "trusted-device") {
+export async function issueLogin(u: any, req: Request, method: "password" | "2fa" | "passkey" | "trusted-device" | "otp") {
   const sid = crypto.randomUUID();
   const { ip, ua } = clientInfo(req);
   const db = await getDb();
   await db.collection("auth_sessions").insertOne({ sid, userId: String(u._id), email: u.email, ip, ua, method, createdAt: new Date(), exp: new Date(Date.now() + 7 * 864e5) });
-  await db.collection("users").updateOne({ _id: u._id }, { $set: { loginFailed: 0 }, $unset: { loginLockUntil: "", unlockOtp: "" } });
-  await audit("login", u.email, method === "passkey" ? "User logged in (passkey)" : method === "2fa" ? "User logged in (2FA)" : method === "trusted-device" ? "User logged in (trusted device)" : "User logged in", { ip, ua, userId: u._id, adminName: u.name });
+  await db.collection("users").updateOne({ _id: u._id }, { $set: { loginFailed: 0 }, $unset: { loginLockUntil: "", unlockOtp: "", loginOtp: "" } });
+  await audit("login", u.email, method === "passkey" ? "User logged in (passkey)" : method === "2fa" ? "User logged in (2FA)" : method === "trusted-device" ? "User logged in (trusted device)" : method === "otp" ? "User logged in (WhatsApp OTP)" : "User logged in", { ip, ua, userId: u._id, adminName: u.name });
   const token = signToken({ id: u._id, email: u.email, role: u.role, clientId: u.clientId, sid });
   return { token, user: { id: u._id, email: u.email, name: u.name, role: u.role, allowedPages: u.allowedPages, clientId: u.clientId } };
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
+import { phoneKey, usersByPhone } from "@/lib/phone-login";
 import { verifyPassword } from "@/lib/auth";
 import { requireAuth } from "@/lib/require-auth";
 import { revokeTrustedDevices } from "@/lib/trusted-device";
@@ -26,7 +27,7 @@ export async function GET(request: Request) {
         { status: 404, headers: CORS },
       );
 
-    const { password, totpSecret, backupCodes, unlockOtp, loginFailed, loginLockUntil, ...safe } = user;
+    const { password, totpSecret, backupCodes, unlockOtp, loginOtp, loginFailed, loginLockUntil, ...safe } = user;
     return NextResponse.json(safe, { headers: CORS });
   } catch (e: any) {
     return NextResponse.json(
@@ -46,13 +47,18 @@ export async function PATCH(request: Request) {
     const updates = Object.fromEntries(
       allowed.filter((key) => body[key] !== undefined).map((key) => [key, body[key]]),
     );
+    if (updates.phone) {
+      const others = (await usersByPhone(String(updates.phone))).filter((x) => String(x._id) !== String(decoded.id));
+      if (!phoneKey(updates.phone) || others.length)
+        return NextResponse.json({ error: others.length ? "This number is already used by another account" : "Enter a valid mobile number" }, { status: 400, headers: CORS });
+    }
     const updated = await svc.updateById("users", decoded.id, updates);
     if (!updated)
       return NextResponse.json(
         { error: "not found" },
         { status: 404, headers: CORS },
       );
-    const { password, totpSecret, backupCodes, unlockOtp, loginFailed, loginLockUntil, ...safe } = updated;
+    const { password, totpSecret, backupCodes, unlockOtp, loginOtp, loginFailed, loginLockUntil, ...safe } = updated;
     return NextResponse.json(safe, { headers: CORS });
   } catch (e: any) {
     return NextResponse.json(

@@ -625,6 +625,7 @@ export const clientNavItems = clientPortalGroups.flatMap((g) => g.items);
 export const defaultClientAllowed = ["/invoicing", "/projects", "/support"];
 
 export const clientSpecificNavItems = [
+  { href: "/client-portal", label: "Overview", icon: Rocket },
   { href: "/client/development", label: "Development", icon: Rocket },
   { href: "/client/support", label: "Support", icon: Headphones },
 ];

@@ -36,9 +36,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-if (typeof window !== "undefined" && !(window as any).__projectsStore) {
-  (window as any).__projectsStore = [];
-}
 
 function WhatsAppLogo({ size = 16 }: { size?: number }) {
   return (
@@ -146,7 +143,7 @@ export default function QuotationsPage() {
             : q,
         ),
       );
-      toast({ title: "Updated", description: (updated as any).welcome ? `Quotation approved. Welcome mail: ${(updated as any).welcome}` : "Quotation status saved." });
+      toast({ title: "Updated", description: (updated as any).welcome ? `Quotation approved. ${(updated as any).conversion || ""}. Welcome mail: ${(updated as any).welcome}` : "Quotation status saved." });
     } catch (err: any) {
       console.error("Failed to persist status", err);
       toast({
@@ -181,24 +178,13 @@ export default function QuotationsPage() {
     }
   };
 
-  const createProjectFromQuote = (quote: Quotation) => {
-    const servicesList = quote.services ?? [];
-    const newProject: Project = {
-      id: new Date().getTime(),
-      title: `New Project for ${quote.clientName}`,
-      client: quote.clientName,
-      progress: 0,
-      description: `Project created from quotation ${
-        quote.id
-      }. Services: ${servicesList.map((s) => s.name).join(", ")}`,
-    };
-
-    (window as any).__projectsStore.push(newProject);
-
-    toast({
-      title: "Project Created!",
-      description: `A new project has been created for ${quote.clientName}.`,
-    });
+  const createProjectFromQuote = async (quote: Quotation) => {
+    const id = String((quote as any)._id || quote.id);
+    const res = await apiFetch(`/api/quotations/${id}/convert`, { method: "POST" });
+    const data = await res.json().catch(() => ({}));
+    toast(res.ok
+      ? { title: "Create Project", description: (data as any).result }
+      : { title: "Could not create project", description: (data as any).error, variant: "destructive" });
   };
 
   const generatePdf = (quote: Quotation) => {

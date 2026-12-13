@@ -1,0 +1,10 @@
+var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/quotations/[id]/convert/route.js")
+R.c("server/chunks/[root-of-the-server]__fbfa9ac1._.js")
+R.c("server/chunks/node_modules_next_0700e68e._.js")
+R.c("server/chunks/_f2e8193f._.js")
+R.c("server/chunks/node_modules_nodemailer_lib_39d13c62._.js")
+R.c("server/chunks/[root-of-the-server]__6dccc211._.js")
+R.c("server/chunks/_e2882052._.js")
+R.c("server/chunks/_next-internal_server_app_api_quotations_[id]_convert_route_actions_efcdedcb.js")
+R.m(197599)
+module.exports=R.m(197599).exports

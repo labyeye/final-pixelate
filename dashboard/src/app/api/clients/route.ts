@@ -12,7 +12,13 @@ export async function GET(request: Request) {
     const projection = slim
       ? { name: 1, email: 1, phone: 1, address: 1, city: 1, state: 1, pin: 1, gst: 1, gstin: 1, gstNumber: 1, businessName: 1, whatsapp_opt_in: 1, whatsapp_opted_in: 1, whatsapp_opt_in_time: 1, userId: 1, loginEmail: 1 }
       : undefined;
-    const items = await svc.getClients(projection);
+    let items: any[] = await svc.getClients(projection);
+    const me = auth.decoded as any;
+    if (me.role === "client") {
+      items = items
+        .filter((c: any) => me.clientId && String(c._id ?? c.id) === String(me.clientId))
+        .map(({ metaAccessToken, ...c }: any) => c);
+    }
     return NextResponse.json(items, {
       headers: { "Cache-Control": "private, max-age=30, stale-while-revalidate=60" },
     });

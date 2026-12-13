@@ -1,3 +1,4 @@
+import { clientMayCall } from "@/lib/client-access";
 import { NextResponse } from "next/server";
 import { verifyToken } from "@/lib/auth";
 import { isRevoked } from "@/lib/security";
@@ -16,6 +17,12 @@ export function requireAuth(request: Request): AuthSuccess | AuthFailure {
     return {
       decoded: null,
       error: NextResponse.json({ error: "unauthorized" }, { status: 401 }),
+    };
+  }
+  if (String((decoded as any).role).toLowerCase() === "client" && !clientMayCall(request.method, new URL(request.url).pathname)) {
+    return {
+      decoded: null,
+      error: NextResponse.json({ error: "forbidden" }, { status: 403 }),
     };
   }
   return {

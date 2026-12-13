@@ -41,6 +41,7 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { ProofReview } from "@/components/payments/proof-review";
 import { pdf } from "@react-pdf/renderer";
 import { PaymentReceiptPDFDocument } from "@/components/payments/payment-receipt-pdf";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -665,6 +666,7 @@ export default function PaymentsPage() {
 
   return (
     <div className="p-6 space-y-6">
+      {!isClient && <ProofReview />}
       <div className="flex flex-col gap-4 border-b pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">

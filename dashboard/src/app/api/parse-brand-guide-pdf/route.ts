@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/require-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { ai } from "@/ai/genkit";
 import { readBrandGuidePdf } from "@/lib/brand-guide-storage";
@@ -112,6 +113,8 @@ async function deleteGeminiFile(fileName: string, apiKey: string): Promise<void>
 }
 
 export async function POST(req: NextRequest) {
+  const auth = requireAuth(req);
+  if (auth.error) return auth.error;
   let uploadedGeminiFile: { uri: string; name: string } | null = null;
   const apiKey = getGeminiApiKey();
 

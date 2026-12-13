@@ -1,7 +1,10 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/send-brand-guide-whatsapp/route.js")
-R.c("server/chunks/[root-of-the-server]__5ce2c49a._.js")
-R.c("server/chunks/[root-of-the-server]__6dccc211._.js")
+R.c("server/chunks/_adae7fab._.js")
 R.c("server/chunks/node_modules_next_0700e68e._.js")
+R.c("server/chunks/[root-of-the-server]__fbfa9ac1._.js")
+R.c("server/chunks/node_modules_nodemailer_lib_39d13c62._.js")
+R.c("server/chunks/_e2882052._.js")
+R.c("server/chunks/[root-of-the-server]__6dccc211._.js")
 R.c("server/chunks/_next-internal_server_app_api_send-brand-guide-whatsapp_route_actions_e4242329.js")
 R.m(258860)
 module.exports=R.m(258860).exports

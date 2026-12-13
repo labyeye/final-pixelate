@@ -21,7 +21,14 @@ export async function GET(request: NextRequest) {
   const projectId = searchParams.get("projectId");
   if (!projectId) return NextResponse.json({ error: "projectId is required" }, { status: 400 });
   const col = await svc.getCollection("deliverables");
-  return NextResponse.json(await col.find({ projectId }).sort({ createdAt: -1 }).toArray());
+  const me = auth.decoded as any;
+  const filter: Record<string, any> = { projectId };
+  if (me.role === "client") {
+    const project: any = await svc.findById("projects", projectId);
+    if (!project || String(project.clientId) !== String(me.clientId)) return NextResponse.json([]);
+    filter.status = { $in: ["client-review", "approved"] };
+  }
+  return NextResponse.json(await col.find(filter).sort({ createdAt: -1 }).toArray());
 }
 
 export async function POST(request: NextRequest) {

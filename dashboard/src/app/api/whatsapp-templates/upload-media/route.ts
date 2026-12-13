@@ -1,6 +1,9 @@
+import { requireAuth } from "@/lib/require-auth";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
+  const auth = requireAuth(req);
+  if (auth.error) return auth.error;
   const accessToken = process.env.META_ACCESS_TOKEN;
   const appId = process.env.WHATSAPP_APP_ID;
   const apiVersion = process.env.WHATSAPP_API_VERSION ?? "v21.0";

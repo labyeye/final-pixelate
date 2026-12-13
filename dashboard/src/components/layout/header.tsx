@@ -1,20 +1,17 @@
 "use client";
 
-import { apiFetch } from "@/lib/api-fetch";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Menu, LifeBuoy } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
 import {
   navGroups,
   defaultStaffAllowed,
-  clientNavItems,
-  defaultClientAllowed,
   clientSpecificNavItems,
 } from "@/lib/nav-config";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -25,19 +22,6 @@ export function MobileHeader() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const { user, logout } = useAuth();
-  const [globalClientPages, setGlobalClientPages] =
-    useState<string[]>(defaultClientAllowed);
-
-  useEffect(() => {
-    apiFetch("/api/settings/client-sidebar")
-      .then((r) => r.json())
-      .then((data) => {
-        if (Array.isArray(data.allowedClientPages)) {
-          setGlobalClientPages(data.allowedClientPages);
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   const close = () => setIsOpen(false);
 
@@ -46,10 +30,6 @@ export function MobileHeader() {
   const isStaff = user?.role === "staff";
   const userAllowedPages =
     user?.allowedPages !== undefined ? user.allowedPages : defaultStaffAllowed;
-
-  const visibleClientNavItems = clientNavItems.filter((item) =>
-    globalClientPages.includes(item.href),
-  );
 
   const linkClass = (href: string, exact = false) =>
     cn(
@@ -106,23 +86,6 @@ export function MobileHeader() {
             <nav className="flex-1 overflow-y-auto p-3 space-y-5">
               {isClient ? (
                 <>
-                  <div className="space-y-1">
-                    <h3 className="px-2 text-xs font-black text-muted-foreground tracking-wide mb-1">
-                      Dashboard
-                    </h3>
-                    {visibleClientNavItems.map((item) => (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={close}
-                        className={linkClass(item.href)}
-                      >
-                        <item.icon className="w-4 h-4 shrink-0" />
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-
                   <div className="space-y-1">
                     <h3 className="px-2 text-xs font-black text-muted-foreground tracking-wide mb-1">
                       Client Portal

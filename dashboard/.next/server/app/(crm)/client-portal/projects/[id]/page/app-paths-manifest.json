@@ -1,0 +1,3 @@
+{
+  "/(crm)/client-portal/projects/[id]/page": "app/(crm)/client-portal/projects/[id]/page.js"
+}

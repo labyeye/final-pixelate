@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   try {
     const items = await svc.getUsers();
     const safeItems = items.map((item: any) => {
-      const { password, totpSecret, backupCodes, unlockOtp, ...safe } = item;
+      const { password, totpSecret, backupCodes, unlockOtp, loginOtp, ...safe } = item;
       return safe;
     });
     return NextResponse.json(safeItems, {

@@ -1,9 +1,12 @@
+import { requireAuth } from "@/lib/require-auth";
 import { NextResponse } from "next/server";
 import getDb from "@/lib/mongodb";
 
 const COLLECTION = "whatsapp_templates";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const auth = requireAuth(req);
+  if (auth.error) return auth.error;
   const accessToken = process.env.META_ACCESS_TOKEN;
   const wabaId = process.env.WHATSAPP_BUSINESS_ACCOUNT_ID;
   const apiVersion = process.env.WHATSAPP_API_VERSION ?? "v21.0";

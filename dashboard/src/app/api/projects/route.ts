@@ -55,7 +55,10 @@ export async function GET(request: Request) {
       return enriched;
     });
 
-    return NextResponse.json(enrichedItems, {
+    const me = auth.decoded as any;
+    const visible = me.role === "client" ? enrichedItems.filter((p: any) => me.clientId && String(p.clientId) === String(me.clientId)) : enrichedItems;
+
+    return NextResponse.json(visible, {
       headers: { "Cache-Control": "private, max-age=30, stale-while-revalidate=60" },
     });
   } catch (e: any) {

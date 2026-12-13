@@ -2,6 +2,7 @@
 
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useAuth } from "@/hooks/use-auth";
 import {
   Card,
@@ -28,6 +29,8 @@ import {
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { StatCard } from "@/components/ui/stat-card";
+import { ProjectReview } from "@/components/projects/project-review";
+import { ProofUpload } from "@/components/payments/proof-upload";
 
 export default function ClientPortalPage() {
   const { user, logout } = useAuth();
@@ -204,7 +207,7 @@ export default function ClientPortalPage() {
                 >
                   <CardContent className="py-4 flex items-center justify-between gap-4">
                     <div className="flex-1 min-w-0">
-                      <p className="font-bold text-base truncate">{p.title}</p>
+                      <Link href={`/client-portal/projects/${p._id ?? p.id}`} className="font-bold text-base truncate block underline">{p.title}</Link>
                       {p.deliveryDate && (
                         <p className="text-sm text-muted-foreground">
                           Delivery:{" "}
@@ -234,6 +237,7 @@ export default function ClientPortalPage() {
                       )}
                     </div>
                   </CardContent>
+                  <ProjectReview project={p} client />
                 </Card>
               ))}
             </div>
@@ -277,7 +281,8 @@ export default function ClientPortalPage() {
                         </p>
                       )}
                     </div>
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center gap-3 shrink-0 flex-wrap justify-end">
+                      <ProofUpload invoice={inv} />
                       {inv.amount != null && (
                         <Badge
                           variant="outline"
@@ -289,9 +294,9 @@ export default function ClientPortalPage() {
                       {inv.status && (
                         <Badge
                           className={
-                            inv.status === "paid"
+                            String(inv.status).toUpperCase() === "PAID"
                               ? "bg-green-500 text-white border-green-700"
-                              : inv.status === "overdue"
+                              : String(inv.status).toUpperCase() === "OVERDUE"
                                 ? "bg-red-500 text-white border-red-700"
                                 : "border-black"
                           }

@@ -45,6 +45,8 @@ export async function POST(request: NextRequest) {
   try {
 
     const ticketData = await request.json();
+    const me = auth.decoded as any;
+    if (me.role === "client") ticketData.clientId = me.clientId; // can't file as someone else
     const col = await svc.getCollection("supportTickets");
     const res = await col.insertOne({ ...ticketData, createdAt: new Date() });
     const inserted = { ...ticketData, _id: res.insertedId };

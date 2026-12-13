@@ -264,6 +264,14 @@
       "namedRegex": "^/api/payment\\-links/(?<nxtPtoken>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/payment-proofs/[id]",
+      "regex": "^/api/payment\\-proofs/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/payment\\-proofs/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/payments/[id]",
       "regex": "^/api/payments/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -313,6 +321,14 @@
       "namedRegex": "^/api/projects/(?<nxtPid>[^/]+?)/flow(?:/)?$"
     },
     {
+      "page": "/api/projects/[id]/review",
+      "regex": "^/api/projects/([^/]+?)/review(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/projects/(?<nxtPid>[^/]+?)/review(?:/)?$"
+    },
+    {
       "page": "/api/public/team-images/[id]",
       "regex": "^/api/public/team\\-images/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -327,6 +343,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/quotations/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/quotations/[id]/convert",
+      "regex": "^/api/quotations/([^/]+?)/convert(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/quotations/(?<nxtPid>[^/]+?)/convert(?:/)?$"
     },
     {
       "page": "/api/quotations/[id]/welcome",
@@ -479,6 +503,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/careers/(?<nxtPid>[^/]+?)/applications(?:/)?$"
+    },
+    {
+      "page": "/client-portal/projects/[id]",
+      "regex": "^/client\\-portal/projects/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/client\\-portal/projects/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
       "page": "/clients/[id]",
@@ -663,6 +695,12 @@
       "regex": "^/api/auth/meta/connect(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/auth/meta/connect(?:/)?$"
+    },
+    {
+      "page": "/api/auth/otp",
+      "regex": "^/api/auth/otp(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/auth/otp(?:/)?$"
     },
     {
       "page": "/api/auth/passkey",
@@ -1041,6 +1079,12 @@
       "regex": "^/api/parse\\-brand\\-guide\\-pdf(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/parse\\-brand\\-guide\\-pdf(?:/)?$"
+    },
+    {
+      "page": "/api/payment-proofs",
+      "regex": "^/api/payment\\-proofs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/payment\\-proofs(?:/)?$"
     },
     {
       "page": "/api/payments",

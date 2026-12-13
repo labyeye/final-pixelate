@@ -21,6 +21,10 @@ function LoginContent() {
   const router = useRouter();
   const { login } = useAuth();
   const [email, setEmail] = useState("");
+  const [byPhone, setByPhone] = useState(false);
+  const [phone, setPhone] = useState("");
+  const [phoneOtp, setPhoneOtp] = useState("");
+  const [phoneSent, setPhoneSent] = useState(false);
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [code, setCode] = useState("");
@@ -116,7 +120,17 @@ function LoginContent() {
     setLoading(true);
     setMsg("");
     try {
-      const { res, body } = await post("/api/auth/login", { email, password, rememberDevice, ...(needCode ? { code } : {}) });
+      const extra = { rememberDevice, ...(needCode ? { code } : {}) };
+      if (byPhone && !phoneSent) {
+        const r = await post("/api/auth/otp", { phone });
+        if (!r.res.ok) throw new Error(r.body?.error || "Could not send the code");
+        setPhoneSent(true);
+        setMsg("If this number has an account, a code is on its way on WhatsApp.");
+        return;
+      }
+      const { res, body } = byPhone
+        ? await post("/api/auth/otp", { phone, otp: phoneOtp, ...extra })
+        : await post("/api/auth/login", { email, password, ...extra });
       if (body?.twoFactorRequired) { setNeedCode(true); return; }
       if (body?.locked) showLockout(body);
       if (!res.ok) throw new Error(body?.error || "Login failed");
@@ -171,6 +185,29 @@ function LoginContent() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-2 gap-2">
+              {[false, true].map((v) => (
+                <Button key={String(v)} type="button" variant={byPhone === v ? "default" : "outline"} onClick={() => { setByPhone(v); setNeedCode(false); setCode(""); setPhoneSent(false); setPhoneOtp(""); setForgot(false); setMsg(""); }}>
+                  {v ? "WhatsApp OTP" : "Password"}
+                </Button>
+              ))}
+            </div>
+            {byPhone ? (
+              <>
+                <div className="space-y-2">
+                  <label className="block text-sm font-medium">Mobile number</label>
+                  <Input type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setPhoneSent(false); setPhoneOtp(""); }} required />
+                </div>
+                {phoneSent && (
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium">6-digit code</label>
+                    <Input value={phoneOtp} onChange={(e) => setPhoneOtp(e.target.value)} inputMode="numeric" maxLength={6} autoComplete="one-time-code" autoFocus required />
+                    <button type="button" className="text-sm font-bold underline" onClick={() => { setPhoneSent(false); setPhoneOtp(""); setMsg(""); }}>Send a new code</button>
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
             <div className="space-y-2">
               <label className="block text-sm font-medium">Email</label>
               <Input
@@ -189,6 +226,8 @@ function LoginContent() {
                 required
               />
             </div>
+              </>
+            )}
             <div className="flex items-center justify-between gap-3">
               <label htmlFor="remember-device" className="text-sm font-medium">
                 <span className="block">Remember this device for 30 days</span>
@@ -209,13 +248,13 @@ function LoginContent() {
             )}
             {msg && <p className="text-sm font-bold text-red-600">{msg}</p>}
             <Button type="submit" className="w-full" disabled={loading || locked}>
-              {loading ? "Signing in..." : needCode ? "Verify and sign in" : "Sign in"}
+              {loading ? "Please wait..." : byPhone && !phoneSent ? "Send code on WhatsApp" : needCode ? "Verify and sign in" : "Sign in"}
             </Button>
           </form>
           {!forgot && (
             <div className="mt-4 flex flex-col gap-2">
               <Button type="button" variant="outline" className="w-full" onClick={passkeyLogin} disabled={loading || locked}>Sign in with a passkey</Button>
-              <button type="button" className="text-sm font-bold underline" onClick={() => { setForgot(true); setMsg(""); }}>Forgot password?</button>
+              {!byPhone && <button type="button" className="text-sm font-bold underline" onClick={() => { setForgot(true); setMsg(""); }}>Forgot password?</button>}
             </div>
           )}
           {forgot && (

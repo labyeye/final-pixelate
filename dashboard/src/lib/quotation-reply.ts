@@ -2,6 +2,7 @@ import { ObjectId } from "mongodb";
 import getDb from "@/lib/mongodb";
 import { logWaSent } from "@/lib/wa-log";
 import { sendClientWelcome } from "@/lib/client-welcome";
+import { convertQuotation } from "@/lib/quote-accept";
 
 /** Client tapped Accept / Reject on the quotation template: update status and answer. */
 export async function handleQuotationReply(from: string, buttonText: string, repliedTo: string) {
@@ -41,7 +42,8 @@ export async function handleQuotationReply(from: string, buttonText: string, rep
   if (r.ok) await logWaSent({ phone: from, messageId: j?.messages?.[0]?.id, contactName: sent.contactName, message: text });
   else console.error("[quotation-reply] auto message failed:", JSON.stringify(j));
 
-  // same as approving from the dashboard: portal login + welcome mail, once
+  // same as approving from the dashboard: project + advance invoice, then portal login + welcome mail, once
+  if (status === "APPROVED") await convertQuotation(id).catch((e) => console.error("[quotation-reply] convert failed:", e));
   if (status === "APPROVED" && quote?.clientId && !quote.welcomeSentAt) {
     const welcome = await sendClientWelcome({ ...quote, _id: id });
     if (welcome.includes("email sent")) await db.collection("quotations").updateOne({ _id }, { $set: { welcomeSentAt: new Date() } });

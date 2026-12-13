@@ -123,6 +123,7 @@ export default function ProfilePage() {
           name: profile.name,
           email: profile.email,
           jobRole: profile.jobRole,
+          phone: profile.phone || "",
         }),
       });
       if (res.ok) {
@@ -251,6 +252,15 @@ export default function ProfilePage() {
             <Input
               value={profile.email || ""}
               onChange={(e) => setProfile((p: any) => ({ ...p, email: e.target.value }))}
+              className="border-2 border-black"
+            />
+          </div>
+          <div className="space-y-1">
+            <label className="text-sm font-bold">Mobile (WhatsApp, for OTP login)</label>
+            <Input
+              type="tel"
+              value={profile.phone || ""}
+              onChange={(e) => setProfile((p: any) => ({ ...p, phone: e.target.value }))}
               className="border-2 border-black"
             />
           </div>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/mongodb";
 import { requireAuth } from "@/lib/require-auth";
+import { unpaidOnProject } from "@/lib/project-review";
 import {
   PROJECT_FLOW_STAGES,
   PROJECT_FLOW_STEPS,
@@ -89,6 +90,13 @@ export async function PATCH(
     const actor = await resolveActor(db, auth.decoded);
 
     const { stepKey, completed, note, status, syncOnly } = body;
+
+    // no delivery before full payment (projects made from a quotation)
+    const delivering = String(status || "").trim().toUpperCase() === "COMPLETED" || (stepKey === "final_delivery_handover" && completed === true);
+    if (delivering && (raw as any).quotationId) {
+      const due = await unpaidOnProject(raw);
+      if (due > 0) return NextResponse.json({ error: `Rs.${due.toLocaleString("en-IN")} is still unpaid. Record the payment before marking this delivered.` }, { status: 409 });
+    }
 
     if (syncOnly) {
       const flow = await syncProjectFlow(db, project, actor, true);

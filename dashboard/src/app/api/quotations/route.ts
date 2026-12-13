@@ -12,7 +12,9 @@ export async function GET(request: NextRequest) {
   try {
     const col = await svc.getCollection("quotations");
     const { searchParams } = new URL(request.url);
-    const clientIdParam = searchParams.get("clientId");
+    const me = auth.decoded as any;
+    if (me.role === "client" && !me.clientId) return NextResponse.json([]);
+    const clientIdParam = me.role === "client" ? String(me.clientId) : searchParams.get("clientId");
 
     let filter: Record<string, any> = {};
     if (clientIdParam) {

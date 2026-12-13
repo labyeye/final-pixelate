@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import getDb from "@/lib/mongodb";
+import { requireAuth } from "@/lib/require-auth";
 import { logWaSent, renderTemplate } from "@/lib/wa-log";
 
 function sanitisePhone(raw: string): string {
@@ -125,11 +126,9 @@ async function sendTextFallback(
 }
 export async function POST(req: NextRequest) {
   const internalSecret = process.env.INTERNAL_API_SECRET;
-  if (internalSecret) {
-    const authHeader = req.headers.get("x-internal-secret");
-    if (authHeader !== internalSecret) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  if (!internalSecret || req.headers.get("x-internal-secret") !== internalSecret) {
+    const auth = requireAuth(req);
+    if (auth.error) return auth.error;
   }
   let body: SendInvoiceBody;
   try {

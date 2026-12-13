@@ -6,6 +6,7 @@ import {
   parseJourneyOccurredAt,
 } from "@/lib/journey-helpers";
 import { requireAuth } from "@/lib/require-auth";
+import { unpaidOnProject } from "@/lib/project-review";
 import { logProjectAction, resolveActor } from "@/lib/action-logger";
 import { syncProjectFlow } from "@/lib/project-flow";
 
@@ -74,6 +75,10 @@ export async function PUT(
     const { id } = await params;
     const body = await request.json();
     const before = await svc.findById("projects", id);
+    if (String(body.status).toUpperCase() === "COMPLETED" && (before as any)?.quotationId) {
+      const due = await unpaidOnProject(before);
+      if (due > 0) return NextResponse.json({ error: `Rs.${due.toLocaleString("en-IN")} is still unpaid. Record the payment before marking this delivered.` }, { status: 409 });
+    }
     const updated = await svc.updateById("projects", id, {
       ...body,
       updatedAt: new Date(),

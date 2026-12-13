@@ -25,7 +25,7 @@ export async function GET(request: Request, context: RouteContext) {
     const item = await svc.findById("users", id);
     if (!item)
       return NextResponse.json({ error: "Not found" }, { status: 404 });
-    const { password, totpSecret, backupCodes, unlockOtp, ...safe } = item;
+    const { password, totpSecret, backupCodes, unlockOtp, loginOtp, ...safe } = item;
     return NextResponse.json(safe);
   } catch (e: any) {
     return NextResponse.json(
@@ -49,6 +49,7 @@ export async function PUT(request: Request, context: RouteContext) {
       totpSecret,
       backupCodes,
       unlockOtp,
+      loginOtp,
       loginFailed,
       loginLockUntil,
       _id,
@@ -56,7 +57,7 @@ export async function PUT(request: Request, context: RouteContext) {
     } = body;
     const updated = await svc.updateById("users", id, allowed);
     if (!updated) return NextResponse.json({ error: "Not found" }, { status: 404 });
-    const { password: _password, totpSecret: _totp, backupCodes: _codes, unlockOtp: _otp, ...safe } = updated;
+    const { password: _password, totpSecret: _totp, backupCodes: _codes, unlockOtp: _otp, loginOtp: _login, ...safe } = updated;
     return NextResponse.json(safe);
   } catch (e: any) {
     return NextResponse.json(

@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/require-auth";
 import { NextRequest, NextResponse } from "next/server";
 import { logWaSent, renderTemplate } from "@/lib/wa-log";
 
@@ -10,6 +11,8 @@ function isValidPhone(digits: string): boolean {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = requireAuth(req);
+  if (auth.error) return auth.error;
   let body: any;
   try {
     body = await req.json();
