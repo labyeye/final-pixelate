@@ -25,6 +25,11 @@ function renderReels(reels) {
   // repeat until the hidden part of the wheel is long enough to loop unseen
   let items = list.slice();
   while (items.length * STEP < 260) items = items.concat(list);
+  // play only the cards on screen
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const playing = new IntersectionObserver((list) =>
+    list.forEach(({ target, isIntersecting }) =>
+      isIntersecting ? target.play().catch(() => {}) : target.pause()));
   const cards = items.map((it) => {
     const a = document.createElement(it.link ? "a" : "div");
     a.className = "arc-card";
@@ -33,16 +38,26 @@ function renderReels(reels) {
       a.target = "_blank";
       a.rel = "noopener";
     }
-    const img = document.createElement("img");
-    img.src = it.img;
-    img.alt = it.name + " reel";
-    a.appendChild(img);
+    // muted preview at /assets/reels/<instagram code>.mp4; no file = thumbnail stays
+    const code = (it.link.match(/instagram\.com\/(?:p|reel|reels)\/([\w-]+)/) || [])[1];
+    const media = document.createElement(code ? "video" : "img");
+    if (code) {
+      media.muted = media.loop = media.playsInline = true;
+      media.preload = "none";
+      media.poster = it.img;
+      media.src = "/assets/reels/" + code + ".mp4";
+      media.setAttribute("aria-label", it.name + " reel");
+      if (!still.matches) playing.observe(media);
+    } else {
+      media.src = it.img;
+      media.alt = it.name + " reel";
+    }
+    a.appendChild(media);
     track.appendChild(a);
     return a;
   });
 
   const mobile = window.matchMedia("(max-width: 767px)");
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const total = cards.length * STEP;
   let turn = 0,
     last = 0,
