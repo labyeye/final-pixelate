@@ -1,12 +1,12 @@
 {
   "version": 1,
   "functions": {
-    "/api/agreements/[id]/pdf": {},
-    "/api/bills/analyze": {},
-    "/api/brand-guides/file/[id]": {},
     "/api/cron/task-alerts": {
       "maxDuration": 300
     },
+    "/api/brand-guides/file/[id]": {},
+    "/api/agreements/[id]/pdf": {},
+    "/api/bills/analyze": {},
     "/api/cron/deactivate-expired-subscriptions": {
       "maxDuration": 300
     },
@@ -20,8 +20,8 @@
     "/api/upload-whatsapp-media": {
       "maxDuration": 120
     },
-    "/uploads/tasks/[name]": {},
     "/uploads/expense-bills/[name]": {},
+    "/uploads/tasks/[name]": {},
     "/_middleware": {
       "runtime": "nodejs",
       "matchers": [

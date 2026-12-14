@@ -79,7 +79,7 @@
 
   function build(track, logos) {
     track.textContent = "";
-        // too few logos to scroll without visible repeats: show each once, centred
+    // too few logos to scroll without visible repeats: show each once, centred
     var scroll = logos.length >= 10;
     var all = scroll ? logos.concat(logos) : logos;
     all.forEach(function (l) {

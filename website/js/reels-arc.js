@@ -2,13 +2,15 @@
 function renderReels(reels) {
   const box = document.getElementById("reels-slider-container");
   if (!box) return;
-  const list = reels.flatMap((r) =>
-    (r.entries || []).map((e) => ({
-      img: e.thumbnailBase64 || e.thumbnail,
-      link: /^https?:\/\//.test(e.link || "") ? e.link : "",
-      name: r.brandName || r.brand || r.name || "Reel",
-    })),
-  ).filter((e) => e.img);
+  const list = reels
+    .flatMap((r) =>
+      (r.entries || []).map((e) => ({
+        img: e.thumbnailBase64 || e.thumbnail,
+        link: /^https?:\/\//.test(e.link || "") ? e.link : "",
+        name: r.brandName || r.brand || r.name || "Reel",
+      })),
+    )
+    .filter((e) => e.img);
   box.innerHTML = "";
   if (!list.length) return;
 
@@ -42,7 +44,10 @@ function renderReels(reels) {
   const mobile = window.matchMedia("(max-width: 767px)");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const total = cards.length * STEP;
-  let turn = 0, last = 0, paused = false, visible = true;
+  let turn = 0,
+    last = 0,
+    paused = false,
+    visible = true;
 
   function place() {
     if (mobile.matches) {
@@ -51,17 +56,24 @@ function renderReels(reels) {
       return;
     }
     const w = arc.clientWidth;
-    const cw = cards[0].offsetWidth, ch = cards[0].offsetHeight;
+    const cw = cards[0].offsetWidth,
+      ch = cards[0].offsetHeight;
     const R = Math.min(600, (w - ch) / 2);
     arc.style.height = R + ch + "px";
     cards.forEach((c, i) => {
       // angle from the top of the wheel, wrapped to [-total/2, total/2)
-      const d = ((((i * STEP + turn + total / 2) % total) + total) % total) - total / 2;
+      const d =
+        ((((i * STEP + turn + total / 2) % total) + total) % total) - total / 2;
       const rad = (d * Math.PI) / 180;
       c.style.visibility = Math.abs(d) > 105 ? "hidden" : "";
       c.style.transform =
-        "translate(" + (w / 2 + R * Math.sin(rad) - cw / 2) + "px," +
-        (R + ch / 2 - R * Math.cos(rad) - ch / 2) + "px) rotate(" + d + "deg)";
+        "translate(" +
+        (w / 2 + R * Math.sin(rad) - cw / 2) +
+        "px," +
+        (R + ch / 2 - R * Math.cos(rad) - ch / 2) +
+        "px) rotate(" +
+        d +
+        "deg)";
     });
   }
 
@@ -80,13 +92,18 @@ function renderReels(reels) {
     if (!mobile.matches || paused || !visible || still.matches) return;
     const stepX = cards[1].offsetLeft - cards[0].offsetLeft;
     const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 5;
-    track.scrollTo({ left: end ? 0 : track.scrollLeft + stepX, behavior: "smooth" });
+    track.scrollTo({
+      left: end ? 0 : track.scrollLeft + stepX,
+      behavior: "smooth",
+    });
   }, 3000);
 
   ["mouseover", "touchstart", "focusin"].forEach((ev) =>
-    track.addEventListener(ev, () => (paused = true), { passive: true }));
+    track.addEventListener(ev, () => (paused = true), { passive: true }),
+  );
   ["mouseout", "touchend", "focusout"].forEach((ev) =>
-    track.addEventListener(ev, () => (paused = false), { passive: true }));
+    track.addEventListener(ev, () => (paused = false), { passive: true }),
+  );
   new IntersectionObserver((e) => (visible = e[0].isIntersecting)).observe(arc);
   new ResizeObserver(place).observe(arc); // width settles after first paint
   place();
@@ -99,7 +116,15 @@ function renderReels(reels) {
   if (!box) return;
   fetch("https://backend.pixelatenest.com/api/reels")
     .then((r) => (r.ok ? r.json() : []))
-    .then((all) => renderReels(all.filter(
-      (r) => !r.category || r.category === "reel" || r.category === "digital-marketing")))
+    .then((all) =>
+      renderReels(
+        all.filter(
+          (r) =>
+            !r.category ||
+            r.category === "reel" ||
+            r.category === "digital-marketing",
+        ),
+      ),
+    )
     .catch(() => {});
 })();

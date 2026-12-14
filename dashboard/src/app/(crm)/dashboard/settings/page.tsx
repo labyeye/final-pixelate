@@ -385,8 +385,8 @@ function DocumentSettings() {
         if (!res.ok) throw new Error("Failed to fetch");
         const data = await res.json();
         setSettings({
-          invoicePrefix: data.invoicePrefix ?? "KTS/",
-          invoiceStartNumber: data.invoiceStartNumber ?? 1,
+          invoicePrefix: data.invoicePrefix ?? "KHT/",
+          invoiceStartNumber: data.invoiceStartNumber ?? 10,
           receiptPrefix: data.receiptPrefix ?? "RCPT/",
           receiptStartNumber: data.receiptStartNumber ?? 1,
           quotationPrefix: data.quotationPrefix ?? "PXL-",

@@ -75,6 +75,12 @@ E-commerce, Education, Healthcare, Real Estate, Travel & Hospitality, Logistics,
 - Privacy Policy: https://www.pixelatenest.com/legal/privacy-policy.html
 - Terms of Service: https://www.pixelatenest.com/legal/terms-of-service.html
 
+## Guides
+
+- PF and ESI calculation for employers, with worked examples: https://www.pixelatenest.com/blog/pf-esi-calculation-guide.html
+- Biometric vs face recognition vs GPS attendance: https://www.pixelatenest.com/blog/biometric-vs-face-vs-gps-attendance.html
+- Attendance and payroll software price in India: https://www.pixelatenest.com/blog/attendance-payroll-software-price-india.html
+
 ## Social Media
 
 - Instagram: https://www.instagram.com/pixelatenest
