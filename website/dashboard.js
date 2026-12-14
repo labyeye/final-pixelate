@@ -1,7 +1,5 @@
 /**
- * Pixelate Nest — Admin Dashboard JS
- * Covers: dynamic fields, tag inputs, repeaters, file previews,
- *         video embed preview, color pickers, char counter, validation.
+
  *
  * ─────────────────────────────────────────────────────────────────
  * EXPECTED MONGODB DOCUMENT SHAPE (base fields common to all types)
