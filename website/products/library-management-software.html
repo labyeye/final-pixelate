@@ -52,7 +52,7 @@
 
     <link
       rel="preload"
-      href="../assets/images/products/library-details/library-person.webp"
+      href="../assets/images/products/library-manage.webp"
       as="image"
     />
 
@@ -154,26 +154,38 @@
       <div class="main-hero">
         <section class="nav-wrap">
           <div class="nav-bar-wrap">
-            <div role="banner" class="navbar w-nav">
+            <div
+              data-animation="default"
+              data-collapse="medium"
+              data-duration="400"
+              data-easing="ease"
+              data-easing2="ease"
+              role="banner"
+              class="navbar w-nav"
+            >
               <div class="navbar-wrapper">
                 <div class="navbar-left">
                   <a
                     href="https://www.pixelatenest.com/"
                     class="navbar-brand w-nav-brand"
-                    ><img
+                  >
+                    <img
                       loading="lazy"
                       src="https://www.pixelatenest.com/assets/images/logos/Logo_Color_Name_Large.webp"
                       alt="Pixelate Nest logo"
                       class="logo-desktop"
                       width="200"
-                      height="50" /><img
+                      height="50"
+                    />
+                    <img
                       loading="lazy"
                       src="https://www.pixelatenest.com/assets/images/logos/Logo_Color.webp"
                       alt="Pixelate Nest logo"
                       class="logo-mobile"
                       width="60"
                       height="60"
-                  /></a>
+                    />
+                  </a>
                 </div>
                 <div class="navbar-center">
                   <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
@@ -188,6 +200,7 @@
                           height="24"
                           viewBox="0 0 24 24"
                           fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
                         >
                           <path
                             d="M18 6L6 18"
@@ -218,8 +231,9 @@
                         <a
                           href="https://www.pixelatenest.com/pages/about.html"
                           class="nav-link w-inline-block"
-                          ><span class="nav-link-text">About</span></a
                         >
+                          <span class="nav-link-text">About</span>
+                        </a>
                       </li>
                       <li class="nav-item">
                         <a
@@ -232,15 +246,20 @@
                         <a
                           href="https://www.pixelatenest.com/services/index.html"
                           class="nav-link dropdown-toggle w-inline-block"
-                          ><span class="nav-link-text">Services</span
-                          ><i class="fas fa-chevron-down dropdown-arrow"></i
-                        ></a>
+                        >
+                          <span class="nav-link-text">Services</span>
+                          <i
+                            class="fas fa-chevron-down dropdown-arrow"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
                         <div class="services-mega-dropdown">
                           <div class="services-mega-cards">
                             <a
                               href="https://www.pixelatenest.com/services/web-development.html"
                               class="services-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/services/nav/website-development.webp"
                                 alt="Website development services"
                                 loading="lazy"
@@ -249,11 +268,13 @@
                                 <span class="services-card-title"
                                   >Web Development</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/services/app-development.html"
                               class="services-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/services/nav/app-development.webp"
                                 alt="Mobile app development services"
                                 loading="lazy"
@@ -262,11 +283,13 @@
                                 <span class="services-card-title"
                                   >App Development</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/services/software-development.html"
                               class="services-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/services/nav/software-development.webp"
                                 alt="Custom software development services"
                                 loading="lazy"
@@ -275,11 +298,13 @@
                                 <span class="services-card-title"
                                   >Software Development</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/services/digital-marketing.html"
                               class="services-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/services/nav/digital-marketing.webp"
                                 alt="Digital marketing and SEO services"
                                 loading="lazy"
@@ -288,8 +313,23 @@
                                 <span class="services-card-title"
                                   >Digital Marketing</span
                                 >
-                              </div></a
+                              </div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/services/content-creation.html"
+                              class="services-mega-card"
                             >
+                              <img
+                                src="../assets/images/services/nav/video-editing.webp"
+                                alt="Video editing and content creation services"
+                                loading="lazy"
+                              />
+                              <div>
+                                <span class="services-card-title"
+                                  >Content Creation</span
+                                >
+                              </div>
+                            </a>
                           </div>
                         </div>
                       </li>
@@ -297,130 +337,150 @@
                         <a
                           href="https://www.pixelatenest.com/pages/product.html"
                           class="nav-link dropdown-toggle w-inline-block"
-                          ><span class="nav-link-text">Products</span
-                          ><i class="fas fa-chevron-down dropdown-arrow"></i
-                        ></a>
+                        >
+                          <span class="nav-link-text">Products</span>
+                          <i
+                            class="fas fa-chevron-down dropdown-arrow"
+                            aria-hidden="true"
+                          ></i>
+                        </a>
                         <div class="products-mega-dropdown">
                           <div class="products-mega-cards">
                             <a
                               href="https://www.pixelatenest.com/products/school-management-system.html"
                               class="products-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/products/nav/school-manage.webp"
-                                alt="School Management"
+                                alt="School Management System"
                                 loading="lazy"
                               />
                               <div>
                                 <span class="products-mega-card-title"
                                   >School Management</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/products/counter-billing-software.html"
                               class="products-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/products/nav/counter-billing.webp"
-                                alt="Counter Billing"
+                                alt="Counter Billing Software"
                                 loading="lazy"
                               />
                               <div>
                                 <span class="products-mega-card-title"
                                   >Counter Billing</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/products/fmcg-retail-and-wholesale-software.html"
                               class="products-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/products/nav/fmcg-manage.webp"
-                                alt="FMCG Retail"
+                                alt="FMCG Retail and Wholesale Software"
                                 loading="lazy"
                               />
                               <div>
                                 <span class="products-mega-card-title"
                                   >FMCG Retail</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/products/library-management-software.html"
                               class="products-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/products/nav/library-manage.webp"
-                                alt="Library Management"
+                                alt="Library Management Software"
                                 loading="lazy"
                               />
                               <div>
                                 <span class="products-mega-card-title"
                                   >Library Management</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/products/transport-management-software.html"
                               class="products-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/products/nav/transport-manage.webp"
-                                alt="Transport Management"
+                                alt="Transport Management Software"
                                 loading="lazy"
                               />
                               <div>
                                 <span class="products-mega-card-title"
                                   >Transport Management</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/products/lead-generation-software.html"
                               class="products-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/products/nav/lead-manage.webp"
-                                alt="Lead Generation"
+                                alt="Lead Generation Software"
                                 loading="lazy"
                               />
                               <div>
                                 <span class="products-mega-card-title"
                                   >Lead Generation</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/products/hotel-management-software.html"
                               class="products-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/products/nav/hotel-manage.webp"
-                                alt="Hotel Management"
+                                alt="Hotel Management Software"
                                 loading="lazy"
                               />
                               <div>
                                 <span class="products-mega-card-title"
                                   >Hotel Management</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/products/gst-billing-software.html"
                               class="products-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/products/nav/gst-bill-manage.webp"
-                                alt="GST Billing"
+                                alt="GST Billing Software"
                                 loading="lazy"
                               />
                               <div>
                                 <span class="products-mega-card-title"
                                   >GST Billing</span
                                 >
-                              </div></a
-                            ><a
+                              </div>
+                            </a>
+                            <a
                               href="https://www.pixelatenest.com/products/attendance-payroll-software.html"
                               class="products-mega-card"
-                              ><img
+                            >
+                              <img
                                 src="../assets/images/products/nav/attendance-payroll.webp"
-                                alt="Attendance &amp; Payroll"
+                                alt="Attendance & Payroll Software"
                                 loading="lazy"
                               />
                               <div>
                                 <span class="products-mega-card-title"
                                   >Attendance &amp; Payroll</span
                                 >
-                              </div></a
-                            >
-
+                              </div>
+                            </a>
                             <a
                               href="https://www.pixelatenest.com/products/academy-management-software.html"
                               class="products-mega-card"
@@ -480,22 +540,25 @@
                         <a
                           href="https://www.pixelatenest.com/pages/careers.html"
                           class="nav-link w-inline-block"
-                          ><div class="nav-link-text">Careers</div></a
                         >
+                          <div class="nav-link-text">Careers</div>
+                        </a>
                       </li>
                       <li class="nav-item">
                         <a
                           href="https://www.pixelatenest.com/pages/technologies.html"
                           class="nav-link w-inline-block"
-                          ><div class="nav-link-text">Technologies</div></a
                         >
+                          <div class="nav-link-text">Technologies</div>
+                        </a>
                       </li>
                       <li class="nav-item">
                         <a
                           href="https://www.pixelatenest.com/pages/contact.html"
                           class="nav-link w-inline-block"
-                          ><div class="nav-link-text">Contact</div></a
                         >
+                          <div class="nav-link-text">Contact</div>
+                        </a>
                       </li>
                     </ul>
                   </nav>
@@ -506,14 +569,30 @@
                     aria-label="menu"
                     role="button"
                     tabindex="0"
+                    aria-controls="w-nav-overlay-0"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
                   >
-                    <div class="hamburger-menu">
+                    <div
+                      data-is-ix2-target="1"
+                      class="hamburger-menu"
+                      data-w-id="87959840-dee1-9d4c-adfe-a49c217b8a08"
+                      data-animation-type="lottie"
+                      data-loop="0"
+                      data-direction="1"
+                      data-autoplay="0"
+                      data-renderer="svg"
+                      data-default-duration="0"
+                      data-duration="2.3333333333333335"
+                      data-ix2-initial-state="0"
+                    >
                       <svg
                         class="hamburger-icon"
                         width="24"
                         height="24"
                         viewBox="0 0 24 24"
                         fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
                       >
                         <path
                           d="M3 12H21"
@@ -570,7 +649,7 @@
             <!-- RIGHT: hero visual (cards & circle are baked into the image) -->
             <div class="nh-hs-right slide-right">
               <img
-                src="../assets/images/products/library-details/library-person.webp"
+                src="../assets/images/products/library-manage.webp"
                 alt="Library Management Software"
                 class="nh-hs-person"
                 loading="eager"
@@ -682,7 +761,7 @@
                 <img
                   loading="lazy"
                   class="nh-yt-thumb s-a2bbb0"
-                  src="../assets/images/products/library-details/dashboard.webp"
+                  src="../assets/images/products/library-manage.webp"
                   alt="Library Management Software Demo"
                 />
                 <div class="nh-yt-card-overlay">
@@ -812,245 +891,6 @@
         </div>
       </section>
 
-      <!-- SECTION: Screens -->
-      <section class="nh-methods-section">
-        <div class="nh-container">
-          <h2 class="nh-section-title slide-up">
-            Everything your library needs,<br /><span class="nh-accent"
-              >in one smart dashboard</span
-            >
-          </h2>
-          <p class="nh-section-sub">
-            See the catalogue, circulation, member and report screens your
-            librarian will use every day.
-          </p>
-          <div class="nh-methods-grid">
-            <div
-              class="nh-method-card slide-up s-0950e0"
-              onclick="
-                nhDashOpen(
-                  '../assets/images/products/library-details/dashboard.webp',
-                  'Library Dashboard',
-                )
-              "
-            >
-              <div class="nh-method-card-img-wrap">
-                <img
-                  src="../assets/images/products/library-details/dashboard.webp"
-                  alt="Library Dashboard"
-                  loading="lazy"
-                  width="400"
-                  height="260"
-                />
-                <div class="nh-method-card-zoom">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                  </svg>
-                </div>
-              </div>
-              <div class="nh-method-card-body">
-                <p>Library Dashboard</p>
-                <span
-                  >Books issued, due today, overdue and most-borrowed
-                  titles.</span
-                >
-              </div>
-            </div>
-            <div
-              class="nh-method-card slide-up s-0672bc"
-              onclick="
-                nhDashOpen(
-                  '../assets/images/products/library-details/catalogue.webp',
-                  'Book Catalogue',
-                )
-              "
-            >
-              <div class="nh-method-card-img-wrap">
-                <img
-                  src="../assets/images/products/library-details/catalogue.webp"
-                  alt="Book Catalogue"
-                  loading="lazy"
-                  width="400"
-                  height="260"
-                />
-                <div class="nh-method-card-zoom">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                  </svg>
-                </div>
-              </div>
-              <div class="nh-method-card-body">
-                <p>Book Catalogue</p>
-                <span
-                  >Searchable catalogue with categories, copies and shelf
-                  location.</span
-                >
-              </div>
-            </div>
-            <div
-              class="nh-method-card slide-up s-8fd3bb"
-              onclick="
-                nhDashOpen(
-                  '../assets/images/products/library-details/members.webp',
-                  'Member Management',
-                )
-              "
-            >
-              <div class="nh-method-card-img-wrap">
-                <img
-                  src="../assets/images/products/library-details/members.webp"
-                  alt="Member Management"
-                  loading="lazy"
-                  width="400"
-                  height="260"
-                />
-                <div class="nh-method-card-zoom">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                  </svg>
-                </div>
-              </div>
-              <div class="nh-method-card-body">
-                <p>Member Management</p>
-                <span
-                  >Students, staff and public members with borrowing
-                  limits.</span
-                >
-              </div>
-            </div>
-            <div
-              class="nh-method-card slide-up s-ca6514"
-              onclick="
-                nhDashOpen(
-                  '../assets/images/products/library-details/issue-return.webp',
-                  'Issue &amp; Return',
-                )
-              "
-            >
-              <div class="nh-method-card-img-wrap">
-                <img
-                  src="../assets/images/products/library-details/issue-return.webp"
-                  alt="Issue &amp; Return"
-                  loading="lazy"
-                  width="400"
-                  height="260"
-                />
-                <div class="nh-method-card-zoom">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                  </svg>
-                </div>
-              </div>
-              <div class="nh-method-card-body">
-                <p>Issue &amp; Return</p>
-                <span>Scan to issue, return or renew a book in seconds.</span>
-              </div>
-            </div>
-            <div
-              class="nh-method-card slide-up s-08423d"
-              onclick="
-                nhDashOpen(
-                  '../assets/images/products/library-details/fines.webp',
-                  'Fines &amp; Overdue',
-                )
-              "
-            >
-              <div class="nh-method-card-img-wrap">
-                <img
-                  src="../assets/images/products/library-details/fines.webp"
-                  alt="Fines &amp; Overdue"
-                  loading="lazy"
-                  width="400"
-                  height="260"
-                />
-                <div class="nh-method-card-zoom">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                  </svg>
-                </div>
-              </div>
-              <div class="nh-method-card-body">
-                <p>Fines &amp; Overdue</p>
-                <span
-                  >Overdue list, fine calculation and receipt of payments.</span
-                >
-              </div>
-            </div>
-            <div
-              class="nh-method-card slide-up s-af73e7"
-              onclick="
-                nhDashOpen(
-                  '../assets/images/products/library-details/reports.webp',
-                  'Reports &amp; Analytics',
-                )
-              "
-            >
-              <div class="nh-method-card-img-wrap">
-                <img
-                  src="../assets/images/products/library-details/reports.webp"
-                  alt="Reports &amp; Analytics"
-                  loading="lazy"
-                  width="400"
-                  height="260"
-                />
-                <div class="nh-method-card-zoom">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-                  </svg>
-                </div>
-              </div>
-              <div class="nh-method-card-body">
-                <p>Reports &amp; Analytics</p>
-                <span
-                  >Circulation, popular titles, member activity and stock
-                  reports.</span
-                >
-              </div>
-            </div>
-          </div>
-
-          <!-- Dashboard preview modal -->
-          <div
-            class="nh-dash-modal-backdrop"
-            id="nhDashBackdrop"
-            onclick="nhDashClose(event)"
-          >
-            <div class="nh-dash-modal">
-              <button
-                class="nh-dash-modal-close"
-                onclick="nhDashClose(null, true)"
-                aria-label="Close"
-              >
-                &times;
-              </button>
-              <img loading="lazy" id="nhDashModalImg" src="" alt="" />
-            </div>
-          </div>
-          <script>
-            function nhDashOpen(src, alt) {
-              var img = document.getElementById("nhDashModalImg");
-              img.src = src;
-              img.alt = alt;
-              document.getElementById("nhDashBackdrop").classList.add("active");
-              document.body.style.overflow = "hidden";
-            }
-            function nhDashClose(e, force) {
-              if (
-                force ||
-                (e && e.target === document.getElementById("nhDashBackdrop"))
-              ) {
-                document
-                  .getElementById("nhDashBackdrop")
-                  .classList.remove("active");
-                document.body.style.overflow = "";
-              }
-            }
-            document.addEventListener("keydown", function (e) {
-              if (e.key === "Escape") nhDashClose(null, true);
-            });
-          </script>
-        </div>
-      </section>
 
       <!-- ===== FEATURE DETAIL SECTIONS ===== -->
 
@@ -1058,7 +898,7 @@
         <div class="nsf-row">
           <div class="nsf-img-box slide-left">
             <img
-              src="../assets/images/products/library-details/catalogue.webp"
+              src="../assets/images/products/library-manage.webp"
               alt="Book Cataloguing"
               loading="lazy"
               width="640"
@@ -1133,7 +973,7 @@
           </div>
           <div class="nsf-img-box slide-left">
             <img
-              src="../assets/images/products/library-details/issue-return.webp"
+              src="../assets/images/products/library-manage.webp"
               alt="Issue &amp; Return"
               loading="lazy"
               width="640"
@@ -1147,7 +987,7 @@
         <div class="nsf-row">
           <div class="nsf-img-box slide-left">
             <img
-              src="../assets/images/products/library-details/members.webp"
+              src="../assets/images/products/library-manage.webp"
               alt="Member Management"
               loading="lazy"
               width="640"
@@ -1221,7 +1061,7 @@
           </div>
           <div class="nsf-img-box slide-left">
             <img
-              src="../assets/images/products/library-details/fines.webp"
+              src="../assets/images/products/library-manage.webp"
               alt="Fines &amp; Alerts"
               loading="lazy"
               width="640"
@@ -1235,7 +1075,7 @@
         <div class="nsf-row">
           <div class="nsf-img-box slide-left">
             <img
-              src="../assets/images/products/library-details/reports.webp"
+              src="../assets/images/products/library-manage.webp"
               alt="Reports &amp; Analytics"
               loading="lazy"
               width="640"
@@ -2428,12 +2268,14 @@
                     <a
                       href="https://www.pixelatenest.com/"
                       class="footer-logo w-inline-block"
-                      ><img
+                    >
+                      <img
                         src="https://www.pixelatenest.com/assets/images/logos/Logo_Color_Name_Large.webp"
                         loading="lazy"
                         alt="Pixelate Nest logo"
                         class="fit-cover"
-                    /></a>
+                      />
+                    </a>
                   </div>
                   <div
                     id="footer-review-stars"
@@ -2478,21 +2320,25 @@
                     that delivers measurable growth.
                   </p>
                   <div class="s-3ae1f6">
-                    <p class="p-text-03"><strong>Contact Us</strong></p>
-                    <p class="p-text-03 text-white-60">
+                    <p class="p-text-03 s-d51702">
+                      <strong>Contact Us</strong>
+                    </p>
+                    <p class="p-text-03 text-white-60 s-980cd4">
                       <i class="fas fa-envelope s-d10994"></i
                       >support@pixelatenest.com
                     </p>
-                    <p class="p-text-03 text-white-60">
+                    <p class="p-text-03 text-white-60 s-980cd4">
                       <i class="fas fa-phone s-d10994"></i>+91-84069-12345
                     </p>
                     <p class="p-text-03 text-white-60">
                       <i class="fas fa-map-marker-alt s-d10994"></i>Muzaffarpur,
-                      Bihar, India
+                      Bihar, India &mdash; Serving clients across India &amp;
+                      globally
                     </p>
                   </div>
                 </div>
               </div>
+
               <div class="footer-right-link-wrap">
                 <div class="footer-link-wrap">
                   <div class="p-text-01">Company</div>
@@ -2500,85 +2346,237 @@
                     <a
                       href="https://www.pixelatenest.com/pages/about.html"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text">About Us</div></a
-                    ><a
+                    >
+                      <div class="footer-link-text">About Us</div>
+                    </a>
+                    <a
                       href="https://www.pixelatenest.com/pages/careers.html"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text">Careers</div></a
-                    ><a
+                    >
+                      <div class="footer-link-text">Careers</div>
+                    </a>
+                    <a
                       href="https://www.pixelatenest.com/pages/contact.html"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text">Contact Us</div></a
-                    ><a
+                    >
+                      <div class="footer-link-text">Contact Us</div>
+                    </a>
+                    <a
                       href="https://www.pixelatenest.com/blog/"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text">Blog</div></a
                     >
+                      <div class="footer-link-text">Blog</div>
+                    </a>
                   </div>
                 </div>
+
+                <div class="footer-link-wrap">
+                  <div class="p-text-01">Services</div>
+                  <div class="footer-link-list">
+                    <a
+                      href="https://www.pixelatenest.com/services/content-creation.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Content Creation</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/services/web-development.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Web Development</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/services/app-development.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">App Development</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/services/software-development.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Software Development</div>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="footer-link-wrap">
+                  <div class="p-text-01">Industries We Serve</div>
+                  <div class="footer-link-list">
+                    <a
+                      href="https://www.pixelatenest.com/industries/ecommerce.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">
+                        Ecommerce &amp; Multivendor
+                      </div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/industries/real-estate.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">
+                        Real Estate &amp; Construction
+                      </div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/industries/travel.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">
+                        Travel &amp; Hospitality
+                      </div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/industries/education.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Education</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/industries/logistics.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">
+                        Transportation &amp; Logistics
+                      </div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/industries/manufacturing.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Manufacturing</div>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="footer-link-wrap">
+                  <div class="p-text-01">Resources</div>
+                  <div class="footer-link-list">
+                    <a
+                      href="https://www.pixelatenest.com/pages/pricing.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Pricing</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/pages/locations.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Locations</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/pages/technologies.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Technologies</div>
+                    </a>
+                  </div>
+                </div>
+
                 <div class="footer-link-wrap">
                   <div class="p-text-01">Legal</div>
                   <div class="footer-link-list">
                     <a
                       href="https://www.pixelatenest.com/legal/privacy-policy.html"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text">Privacy Policy</div></a
-                    ><a
+                    >
+                      <div class="footer-link-text">Privacy Policy</div>
+                    </a>
+                    <a
                       href="https://www.pixelatenest.com/legal/terms-of-service.html"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text">Terms of Service</div></a
-                    ><a
+                    >
+                      <div class="footer-link-text">Terms of Service</div>
+                    </a>
+                    <a
                       href="https://www.pixelatenest.com/legal/refund-policy.html"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text">Refund Policy</div></a
                     >
+                      <div class="footer-link-text">Refund Policy</div>
+                    </a>
+                    <a
+                      href="https://www.pixelatenest.com/legal/cookie-policy.html"
+                      class="footer-link w-inline-block"
+                    >
+                      <div class="footer-link-text">Cookie Policy</div>
+                    </a>
                   </div>
                 </div>
+
                 <div class="footer-link-wrap">
                   <div class="p-text-01">Follow Us</div>
                   <div class="footer-link-list">
                     <a
-                      href="https://www.linkedin.com/company/pixelate-nest/"
+                      href="https://www.linkedin.com/company/pixelate-nest/?viewAsMember=true"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text s-871a87">
-                        <i class="fab fa-linkedin-in"></i><span>LinkedIn</span>
-                      </div></a
-                    ><a
+                    >
+                      <div class="footer-link-text s-e49c31">
+                        <i class="fab fa-linkedin-in" aria-hidden="true"></i
+                        ><span>LinkedIn</span>
+                      </div>
+                    </a>
+                    <a
                       href="https://www.instagram.com/pixelate.nest/"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text s-871a87">
-                        <i class="fab fa-instagram"></i><span>Instagram</span>
-                      </div></a
-                    ><a
+                    >
+                      <div class="footer-link-text s-e49c31">
+                        <i class="fab fa-instagram" aria-hidden="true"></i
+                        ><span>Instagram</span>
+                      </div>
+                    </a>
+                    <a
                       href="https://www.facebook.com/p/Kalahanu-Tech-Studios-LLP-61587634310440/"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text s-871a87">
-                        <i class="fab fa-facebook-f"></i><span>Facebook</span>
-                      </div></a
-                    ><a
+                    >
+                      <div class="footer-link-text s-e49c31">
+                        <i class="fab fa-facebook-f" aria-hidden="true"></i
+                        ><span>Facebook</span>
+                      </div>
+                    </a>
+                    <a
                       href="https://www.youtube.com/@nestpixelate"
                       target="_blank"
                       rel="noopener noreferrer"
                       class="footer-link w-inline-block"
-                      ><div class="footer-link-text s-871a87">
-                        <i class="fab fa-youtube"></i><span>YouTube</span>
-                      </div></a
                     >
+                      <div class="footer-link-text s-e49c31">
+                        <i class="fab fa-youtube" aria-hidden="true"></i
+                        ><span>YouTube</span>
+                      </div>
+                    </a>
                   </div>
                 </div>
               </div>
             </div>
+
             <div class="footer-bottom">
               <div class="vertical-divider"></div>
               <div class="footer-bottom-wrap">
                 <div class="p-text-03 text-white-60">
-                  &copy; 2026 Kalahanu Tech Studios LLP. All Rights Reserved.
+                  &copy; 2026 Kalahanu Tech Studios LLP. All Rights Reserved. |
+                  Crafted with
+                  <i class="fas fa-heart s-f9226b"></i> in India
+                </div>
+                <div class="p-text-03 text-white-60">
+                  <strong>Payments Accepted:</strong>
+                  <div class="s-ee726e">
+                    <span class="s-2a6163"
+                      ><i class="fas fa-money-bill-wave"></i> Cash</span
+                    >
+                    <span class="s-2a6163"
+                      ><i class="fas fa-university"></i> Bank</span
+                    >
+                    <span class="s-2a6163"
+                      ><i class="fas fa-mobile-alt"></i> UPI</span
+                    >
+                  </div>
                 </div>
               </div>
             </div>
