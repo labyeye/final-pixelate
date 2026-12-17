@@ -1,4 +1,70 @@
 /* Reels: rotating semicircle on desktop, linear carousel on mobile. */
+/* Soft tick each time the next reel reaches the top. Browsers only allow sound
+   after a click/tap/key press, so it stays silent until the visitor interacts. */
+const reelSound = (function () {
+  let ctx = null;
+  let buf = null; // /assets/sounds/reel-next.mp3 if it exists, else the synthesized tick below
+  let on = true;
+  try { on = localStorage.getItem("reelsSound") !== "off"; } catch (e) {}
+  function unlock() {
+    if (!ctx) {
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (A) ctx = new A();
+    }
+    if (ctx && ctx.state === "suspended") ctx.resume();
+    if (ctx && buf === null) {
+      buf = false; // tried once; stays false when there is no file
+      fetch("/assets/sounds/reel-next.mp3")
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject()))
+        .then((b) => ctx.decodeAudioData(b))
+        .then((d) => (buf = d))
+        .catch(() => {});
+    }
+  }
+  ["pointerdown", "keydown", "touchend"].forEach((ev) =>
+    addEventListener(ev, unlock, { passive: true }),
+  );
+  return {
+    get on() { return on; },
+    set(v) {
+      on = v;
+      try { localStorage.setItem("reelsSound", v ? "on" : "off"); } catch (e) {}
+      if (v) { unlock(); this.tick(); }
+    },
+    tick() {
+      if (!on || !ctx || ctx.state !== "running") return;
+      const t = ctx.currentTime;
+      if (buf) {
+        const src = ctx.createBufferSource();
+        const gain = ctx.createGain();
+        gain.gain.value = 0.6;
+        src.buffer = buf;
+        src.connect(gain).connect(ctx.destination);
+        src.start(t);
+        return;
+      }
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(720, t);
+      o.frequency.exponentialRampToValueAtTime(360, t + 0.12);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.07, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+      o.connect(g).connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 0.16);
+    },
+  };
+})();
+
+function reelPlatform(link) {
+  if (/instagram\.com/i.test(link)) return "Instagram";
+  if (/youtu(\.be|be\.com)/i.test(link)) return "YouTube";
+  if (/facebook\.com|fb\.watch|fb\.com/i.test(link)) return "Facebook";
+  return "";
+}
+
 function renderReels(reels) {
   const box = document.getElementById("reels-slider-container");
   if (!box) return;
@@ -16,10 +82,21 @@ function renderReels(reels) {
 
   box.innerHTML =
     '<div class="reel-arc"><div class="reel-arc-text"><h2>Reels We Create</h2>' +
-    "<p>Short videos made to stop the scroll.</p></div>" +
+    "<p>Short videos made to stop the scroll.</p>" +
+    '<button type="button" class="reel-sound" aria-pressed="true"></button></div>' +
     '<div class="reel-arc-track"></div></div>';
   const arc = box.firstChild;
   const track = arc.querySelector(".reel-arc-track");
+  const soundBtn = arc.querySelector(".reel-sound");
+  function showSound() {
+    soundBtn.setAttribute("aria-pressed", String(reelSound.on));
+    soundBtn.textContent = reelSound.on ? "Sound on" : "Sound off";
+  }
+  soundBtn.addEventListener("click", () => {
+    reelSound.set(!reelSound.on);
+    showSound();
+  });
+  showSound();
 
   const STEP = 22; // degrees between cards
   // repeat until the hidden part of the wheel is long enough to loop unseen
@@ -53,6 +130,18 @@ function renderReels(reels) {
       media.alt = it.name + " reel";
     }
     a.appendChild(media);
+    if (it.link) {
+      const via = reelPlatform(it.link);
+      a.setAttribute("aria-label", "Watch " + it.name + " reel" + (via ? " on " + via : ""));
+      const ov = document.createElement("span");
+      ov.className = "arc-play";
+      ov.setAttribute("aria-hidden", "true");
+      ov.innerHTML =
+        '<svg viewBox="0 0 64 64"><circle class="arc-ring-bg" cx="32" cy="32" r="26"/>' +
+        '<circle class="arc-ring" cx="32" cy="32" r="26"/><path class="arc-tri" d="M26 21l18 11-18 11z"/></svg>' +
+        (via ? '<span class="arc-via">' + via + "</span>" : "");
+      a.appendChild(ov);
+    }
     track.appendChild(a);
     return a;
   });
@@ -62,7 +151,8 @@ function renderReels(reels) {
   let turn = 0,
     last = 0,
     paused = false,
-    visible = true;
+    visible = true,
+    topIdx = -1;
 
   function place() {
     if (mobile.matches) {
@@ -75,10 +165,12 @@ function renderReels(reels) {
       ch = cards[0].offsetHeight;
     const R = Math.min(600, (w - ch) / 2);
     arc.style.height = R + ch + "px";
+    let best = 1e9, bestI = 0;
     cards.forEach((c, i) => {
       // angle from the top of the wheel, wrapped to [-total/2, total/2)
       const d =
         ((((i * STEP + turn + total / 2) % total) + total) % total) - total / 2;
+      if (Math.abs(d) < best) { best = Math.abs(d); bestI = i; }
       const rad = (d * Math.PI) / 180;
       c.style.visibility = Math.abs(d) > 105 ? "hidden" : "";
       c.style.transform =
@@ -90,6 +182,7 @@ function renderReels(reels) {
         d +
         "deg)";
     });
+    return bestI;
   }
 
   function frame(t) {
@@ -97,7 +190,11 @@ function renderReels(reels) {
     last = t;
     if (visible && !paused && !mobile.matches && !still.matches) {
       turn += dt * 0.006; // 6 degrees per second
-      place();
+      const top = place();
+      if (top !== topIdx) {
+        if (topIdx !== -1) reelSound.tick(); // next reel reached the top
+        topIdx = top;
+      }
     }
     requestAnimationFrame(frame);
   }
@@ -111,6 +208,7 @@ function renderReels(reels) {
       left: end ? 0 : track.scrollLeft + stepX,
       behavior: "smooth",
     });
+    reelSound.tick();
   }, 3000);
 
   ["mouseover", "touchstart", "focusin"].forEach((ev) =>
