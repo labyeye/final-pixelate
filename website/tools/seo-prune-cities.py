@@ -7,6 +7,7 @@ Safe to re-run (e.g. after build-city-pages.py regenerates pages).
 - states/<st>/<city>.html (all 372)                -> noindex: 98% identical to each other and
   they compete with locations/<st>/<city>/services/website-development-in-<city>.html
 - noindexed pages get a self canonical (noindex + canonical-to-other can pass noindex to the target)
+- states/<st>/<service>.html (231)                 -> noindex (duplicate service-by-state pages)
 - sitemap.xml: drops every URL whose page is noindex, adds self-canonical indexable KEEP-city pages
 """
 import os, re, glob
@@ -25,6 +26,8 @@ gujarat/surat gujarat/ahmedabad gujarat/vadodara gujarat/rajkot uttarakhand/dehr
 jharkhand/ranchi goa/panaji chhattisgarh/raipur assam/guwahati andhra-pradesh/visakhapatnam
 andhra-pradesh/vijayawada
 '''.split())
+
+STATE_SERVICES = {'app-development', 'content-creation', 'digital-marketing', 'hosting-maintenance', 'software-development', 'uiux-branding', 'web-development'}
 
 ROBOTS = re.compile(r'<meta\s+name="robots"\s+content="[^"]*"\s*/?>', re.S)
 GBOT = re.compile(r'<meta\s+name="googlebot"\s+content="[^"]*"\s*/?>', re.S)
@@ -64,6 +67,11 @@ def main():
     missing = KEEP - cities
     assert not missing, f'KEEP cities without a locations/ folder: {missing}'
     changed = n = 0
+    # state-level service pages (states/<st>/app-development.html ...): ~60% duplicate, Google reports them crawled-not-indexed
+    for rel in sorted(glob.glob('states/*/*.html')):
+        rel = rel.replace('\\', '/')
+        if os.path.basename(rel)[:-5] in STATE_SERVICES:
+            n += 1; changed += noindex(rel)
     for c in sorted(cities):
         targets = [] if c in KEEP else glob.glob(f'locations/{c}/*/*.html')
         targets += [f'states/{c}.html'] if os.path.exists(f'states/{c}.html') else []
