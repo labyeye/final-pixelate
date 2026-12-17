@@ -811,6 +811,61 @@
       "statusCode": 301
     },
     {
+      "source": "/locations/:state/:city/attendance-management-software.html",
+      "destination": "/locations/:state/:city/products/attendance-management-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/attendance-payroll-software.html",
+      "destination": "/locations/:state/:city/products/attendance-management-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/fmcg-retail-software.html",
+      "destination": "/locations/:state/:city/products/fmcg-retail-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/kirana-store-billing-software.html",
+      "destination": "/locations/:state/:city/products/fmcg-retail-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/hotel-management-software.html",
+      "destination": "/locations/:state/:city/products/hotel-management-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/lead-management-software.html",
+      "destination": "/locations/:state/:city/products/lead-management-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/library-management-software.html",
+      "destination": "/locations/:state/:city/products/library-management-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/school-management-software.html",
+      "destination": "/locations/:state/:city/products/school-management-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/transport-management-software.html",
+      "destination": "/locations/:state/:city/products/transport-management-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/sports-management-software.html",
+      "destination": "/locations/:state/:city/products/academy-management-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/academy-management-software.html",
+      "destination": "/locations/:state/:city/products/academy-management-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
       "source": "/locations/:state/:city/:page([^/]+-software)\\.html",
       "destination": "/locations/:state/:city/products/:page.html",
       "statusCode": 301

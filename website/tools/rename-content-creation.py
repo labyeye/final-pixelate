@@ -47,7 +47,7 @@ def dest(s):  # only rewrite destinations, never sources
     s = re.sub(r'("destination":\s*"[^"]*")', lambda m: fix(m[1]), s)
     s = re.sub(r'(?m)^(/\S+\s+)(\S+)(\s+30\d)', lambda m: m[1] + fix(m[2]) + m[3], s)
     return re.sub(r'(?m)^(RewriteRule \S+ )(\S+)', lambda m: m[1] + fix(m[2]), s)
-for c in ('.htaccess', '_redirects', 'vercel.json'):
+for c in ('.htaccess', '_redirects', 'redirects.json'):
     rw(c, dest)
 
 def htaccess(s):
@@ -76,5 +76,5 @@ def vercel(s):
     json.loads(n)
     return n
 
-rw('.htaccess', htaccess); rw('_redirects', netlify); rw('vercel.json', vercel)
+rw('.htaccess', htaccess); rw('_redirects', netlify); rw('redirects.json', vercel)
 print('edited', changed, 'renamed', len(old))
