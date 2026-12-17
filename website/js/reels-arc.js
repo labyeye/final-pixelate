@@ -83,7 +83,11 @@ function renderReels(reels) {
   box.innerHTML =
     '<div class="reel-arc"><div class="reel-arc-text"><h2>Reels We Create</h2>' +
     "<p>Short videos made to stop the scroll.</p>" +
-    '<button type="button" class="reel-sound" aria-pressed="true"></button></div>' +
+    '<div class="reel-nav">' +
+    '<button type="button" class="reel-btn reel-prev" aria-label="Previous reel"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    '<button type="button" class="reel-sound" aria-pressed="true"></button>' +
+    '<button type="button" class="reel-btn reel-next" aria-label="Next reel"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>' +
+    "</div></div>" +
     '<div class="reel-arc-track"></div></div>';
   const arc = box.firstChild;
   const track = arc.querySelector(".reel-arc-track");
@@ -152,7 +156,8 @@ function renderReels(reels) {
     last = 0,
     paused = false,
     visible = true,
-    topIdx = -1;
+    topIdx = -1,
+    goal = null; // set by the prev/next buttons: wheel eases to this angle
 
   function place() {
     if (mobile.matches) {
@@ -188,7 +193,15 @@ function renderReels(reels) {
   function frame(t) {
     const dt = Math.min(50, t - last);
     last = t;
-    if (visible && !paused && !mobile.matches && !still.matches) {
+    if (goal !== null && !mobile.matches) {
+      turn += (goal - turn) * Math.min(1, dt * 0.012);
+      if (Math.abs(goal - turn) < 0.05) { turn = goal; goal = null; }
+      const top = place();
+      if (top !== topIdx) {
+        if (topIdx !== -1) reelSound.tick();
+        topIdx = top;
+      }
+    } else if (visible && !paused && !mobile.matches && !still.matches) {
       turn += dt * 0.006; // 6 degrees per second
       const top = place();
       if (top !== topIdx) {
@@ -210,6 +223,20 @@ function renderReels(reels) {
     });
     reelSound.tick();
   }, 3000);
+
+  // prev / next: one reel per click (wheel on desktop, scroll on mobile)
+  function step(dir) {
+    if (mobile.matches) {
+      const stepX = cards[1].offsetLeft - cards[0].offsetLeft;
+      track.scrollBy({ left: dir * stepX, behavior: "smooth" });
+      reelSound.tick();
+      return;
+    }
+    const base = goal !== null ? goal : turn;
+    goal = (dir > 0 ? Math.floor(base / STEP + 1e-6) + 1 : Math.ceil(base / STEP - 1e-6) - 1) * STEP;
+  }
+  arc.querySelector(".reel-next").addEventListener("click", () => step(1));
+  arc.querySelector(".reel-prev").addEventListener("click", () => step(-1));
 
   ["mouseover", "touchstart", "focusin"].forEach((ev) =>
     track.addEventListener(ev, () => (paused = true), { passive: true }),
