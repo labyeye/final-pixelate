@@ -1,0 +1,51 @@
+
+          .ind-fa {
+            order: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #eaf3ff, #d4e6ff);
+            color: #044bab;
+            font-size: 56px;
+          }
+          #vidTypesGrid .ind-card,
+          #indGrid .ind-card {
+            text-align: left;
+            min-height: 0;
+          }
+          .ind-cta {
+            order: 3;
+            margin-top: auto;
+            font-size: 13px;
+            font-weight: 700;
+            color: #044bab;
+          }
+          .ind-eyebrow {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #044bab;
+            margin-bottom: 8px;
+          }
+          .vt-wrap {
+            text-align: center;
+            padding: 48px 20px;
+            background: linear-gradient(180deg, #fff, #f6fbff);
+          }
+          .vt-h {
+            display: block;
+            font-size: 40px;
+            font-weight: 800;
+            color: #044bab;
+          }
+          .vt-sub {
+            max-width: 760px;
+            margin: 12px auto 0;
+            color: rgba(0, 0, 0, 0.65);
+          }
+        

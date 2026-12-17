@@ -1,0 +1,157 @@
+
+        /* Homepage services: simple six-card layout with a single reveal animation. */
+        .svc-carousel-section {
+          padding: 88px 24px;
+        }
+        .svc-pin-wrapper,
+        .svc-pin-stage {
+          height: auto;
+          position: relative;
+          inset: auto;
+          overflow: visible;
+          transform: none;
+        }
+        .svc-carousel-container {
+          max-width: 1480px;
+          padding: 0;
+          display: block;
+        }
+        .svc-carousel-image-wrap {
+          display: none;
+        }
+        .svc-carousel-header {
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 24px;
+          margin-bottom: 42px;
+        }
+        .svc-carousel-header h2 {
+          margin-bottom: 0 !important;
+        }
+        .svc-carousel-header p {
+          max-width: 390px;
+          margin-top: 8px;
+        }
+        .svc-carousel-track-wrap,
+        .svc-carousel-track {
+          display: block;
+          overflow: visible;
+        }
+        .svc-carousel-track {
+          display: grid;
+          grid-template-columns: repeat(5, minmax(0, 1fr));
+          gap: 20px;
+          padding: 0;
+        }
+        .svc-card,
+        .svc-card.active {
+          min-width: 0;
+          width: auto;
+          height: auto;
+          min-height: 300px;
+          padding: 28px;
+          background: #fff;
+          border: 1px solid rgba(5, 75, 171, 0.16);
+          border-radius: 16px;
+          box-shadow: 0 8px 24px rgba(5, 75, 171, 0.06);
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+          opacity: 1;
+          transform: none;
+          transition:
+            opacity 0.55s ease,
+            transform 0.55s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease;
+        }
+        .svc-card.svc-reveal-ready {
+          opacity: 0;
+          transform: translateY(60px);
+        }
+        .svc-card.is-visible {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        .svc-card:hover {
+          border-color: rgba(5, 75, 171, 0.4);
+          box-shadow: 0 14px 30px rgba(5, 75, 171, 0.12);
+        }
+        .svc-card.active .svc-num,
+        .svc-num {
+          color: var(--primary-900);
+        }
+        .svc-card.active .svc-card-title,
+        .svc-card-title {
+          color: var(--primary-900);
+        }
+        .svc-card.active .svc-card-desc,
+        .svc-card-desc {
+          color: rgba(0, 0, 0, 0.65);
+        }
+        .svc-card.active .svc-arrow,
+        .svc-arrow {
+          color: var(--primary-900);
+        }
+        .svc-card,
+        .svc-card.active {
+          justify-content: flex-start;
+          gap: 18px;
+        }
+        .svc-card-img {
+          width: 100%;
+          height: 210px;
+          object-fit: cover;
+          border-radius: 10px;
+        }
+        .svc-card-title {
+          min-height: 3.6em; /* fits the 3-line title so every description starts at the same y */
+        }
+        .svc-card:nth-child(2) {
+          transition-delay: 0.08s;
+        }
+        .svc-card:nth-child(3) {
+          transition-delay: 0.16s;
+        }
+        .svc-card:nth-child(4) {
+          transition-delay: 0.24s;
+        }
+        .svc-card:nth-child(5) {
+          transition-delay: 0.32s;
+        }
+        .svc-card:nth-child(6) {
+          transition-delay: 0.4s;
+        }
+        .svc-card.is-visible:hover {
+          transition-delay: 0s;
+        }
+        .svc-carousel-controls {
+          display: none;
+        }
+        @media (max-width: 900px) {
+          .svc-carousel-track {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+        @media (max-width: 600px) {
+          .svc-carousel-section {
+            padding: 64px 20px;
+          }
+          .svc-carousel-header {
+            display: block;
+            margin-bottom: 30px;
+          }
+          .svc-carousel-header p {
+            margin-top: 16px;
+          }
+          .svc-carousel-track {
+            grid-template-columns: 1fr;
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .svc-card {
+            opacity: 1;
+            transform: none;
+            transition: none;
+          }
+        }
+      

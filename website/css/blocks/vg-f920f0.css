@@ -1,0 +1,97 @@
+
+          .vg {
+            padding: 64px 20px;
+            background: #fff;
+          }
+          .vg * {
+            box-sizing: border-box;
+          }
+          .vg-in {
+            max-width: 1100px;
+            margin: 0 auto;
+          }
+          .vg h2 {
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            line-height: 1.2;
+            color: var(--primary-900, #054bab);
+            margin: 0 0 16px;
+          }
+          .vg h3 {
+            font-size: 1.15rem;
+            color: var(--primary-900, #054bab);
+            margin: 0 0 12px;
+          }
+          .vg p,
+          .vg li {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #333;
+          }
+          .vg .lead {
+            font-size: 1.1rem;
+            max-width: 880px;
+            margin: 0 0 32px;
+          }
+          .vg-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+          }
+          .vg-card {
+            background: #f7f9fd;
+            border: 1px solid rgba(5, 75, 171, 0.14);
+            border-radius: 14px;
+            padding: 24px;
+          }
+          .vg-card ul {
+            margin: 0;
+            padding-left: 20px;
+          }
+          .vg-card li {
+            margin-bottom: 8px;
+          }
+          .vg-faq details {
+            border: 1px solid rgba(5, 75, 171, 0.14);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            background: #fff;
+          }
+          .vg-faq summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-900, #054bab);
+          }
+          .vg-faq details p {
+            margin: 10px 0 0;
+          }
+          .vg-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+          }
+          .vg-links a {
+            display: inline-block;
+            padding: 8px 14px;
+            border: 1px solid rgba(5, 75, 171, 0.25);
+            border-radius: 999px;
+            font-size: 0.92rem;
+            color: var(--primary-900, #054bab);
+            text-decoration: none;
+          }
+          .vg-links a:hover {
+            background: rgba(5, 75, 171, 0.08);
+          }
+          .vg-sub {
+            margin-top: 32px;
+          }
+          @media (max-width: 720px) {
+            .vg {
+              padding: 44px 16px;
+            }
+            .vg-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+        

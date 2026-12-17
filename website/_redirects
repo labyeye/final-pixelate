@@ -420,7 +420,11 @@
 /services/video-editing-services-for-travel-business  /services/content-creation-services-for-travel-business.html  301
 /services/video-editing-services-for-utilities-business  /services/content-creation-services-for-utilities-business.html  301
 /services/video-editing  /services/content-creation.html  301
-/services/detailed/video-editing/  /services/detailed/content-creation/  301
+/services/detailed/video-editing/  /services/content-creation.html  301
+/services/detailed/content-creation/  /services/content-creation.html  301
+/services/detailed/app-development/  /services/app-development.html  301
+/services/detailed/web-development/  /services/web-development.html  301
+/services/detailed/software-development/  /services/software-development.html  301
 # Pixelate Nest — Netlify Redirects (301)
 
 # Location pages — old root-level paths → /locations/ subdirectory
@@ -496,14 +500,14 @@
 /detailed-services                                      /services/index.html                 301
 
 # Detailed-services path segments (with and without trailing slash)
-/detailed-services/video-editing/       /services/detailed/content-creation/    301
-/detailed-services/video-editing        /services/detailed/content-creation/    301
-/detailed-services/app-development/     /services/detailed/app-development/       301
-/detailed-services/app-development      /services/detailed/app-development/       301
-/detailed-services/web-development/     /services/detailed/web-development/       301
-/detailed-services/web-development      /services/detailed/web-development/       301
-/detailed-services/software-development/ /services/detailed/software-development/ 301
-/detailed-services/software-development /services/detailed/software-development/  301
+/detailed-services/video-editing/       /services/content-creation.html    301
+/detailed-services/video-editing        /services/content-creation.html    301
+/detailed-services/app-development/     /services/app-development.html       301
+/detailed-services/app-development      /services/app-development.html       301
+/detailed-services/web-development/     /services/web-development.html       301
+/detailed-services/web-development      /services/web-development.html       301
+/detailed-services/software-development/ /services/software-development.html 301
+/detailed-services/software-development /services/software-development.html  301
 /detailed-services/*                    /services/index.html                 301
 /detailed-services                      /services/index.html                 301
 

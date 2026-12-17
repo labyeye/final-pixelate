@@ -1,4 +1,44 @@
 (function () {
+  var GAL_URL = "https://backend.pixelatenest.com/api/work-gallery";
+  var GAL_KEY = "pn_gallery_v1";
+  var GAL_TTL = 10 * 60 * 1000;
+  var galPromise;
+
+  // Cached in sessionStorage so pages reached after the home page render instantly.
+  function fetchGallery() {
+    if (galPromise) return galPromise;
+    var ctl = new AbortController();
+    var tm = setTimeout(function () { ctl.abort(); }, 8000);
+    galPromise = fetch(GAL_URL, { signal: ctl.signal })
+      .then(function (r) {
+        if (!r.ok) throw new Error("Failed to fetch gallery");
+        return r.json();
+      })
+      .then(function (d) {
+        try { sessionStorage.setItem(GAL_KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+        return d;
+      })
+      .finally(function () { clearTimeout(tm); galPromise = null; });
+    return galPromise;
+  }
+
+  async function getGallery() {
+    try {
+      var c = JSON.parse(sessionStorage.getItem(GAL_KEY) || "null");
+      if (c && Date.now() - c.t < GAL_TTL) return c.d;
+    } catch (e) {}
+    return fetchGallery();
+  }
+
+  // Warm the cache in the background so later pages don't wait on the API.
+  (function warm() {
+    var conn = navigator.connection || {};
+    if (conn.saveData || /2g/.test(conn.effectiveType || "")) return;
+    var go = function () { getGallery().catch(function () {}); };
+    if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 4000 });
+    else setTimeout(go, 2000);
+  })();
+
   function normalizeLocation(value) {
     return String(value || "")
       .normalize("NFD")
@@ -273,16 +313,7 @@
       </div>`;
 
     try {
-      const ctl = new AbortController();
-      const tm = setTimeout(() => ctl.abort(), 8000);
-      const res = await fetch(
-        "https://backend.pixelatenest.com/api/work-gallery",
-        { cache: "no-cache", signal: ctl.signal },
-      ).finally(() => clearTimeout(tm));
-
-      if (!res.ok) throw new Error("Failed to fetch gallery");
-
-      const items = await res.json();
+      const items = await getGallery();
       renderGallery(items, grid, services, detailsUrl, placeholderUrl);
     } catch (e) {
       grid.innerHTML =

@@ -1,0 +1,25 @@
+
+      .pn-loader {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 60px 0;
+        width: 100%;
+        color: #888;
+        font: 500 14px sans-serif;
+      }
+      .pn-loader i {
+        width: 38px;
+        height: 38px;
+        border: 4px solid rgba(128, 128, 128, 0.25);
+        border-top-color: #6c47ff;
+        border-radius: 50%;
+        animation: pnspin 0.8s linear infinite;
+      }
+      @keyframes pnspin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    

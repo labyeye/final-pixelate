@@ -22,7 +22,7 @@
     },
     {
       "source": "/services/detailed/video-editing/",
-      "destination": "/services/detailed/content-creation/",
+      "destination": "/services/content-creation.html",
       "statusCode": 301
     },
     {
