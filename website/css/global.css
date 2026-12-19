@@ -5293,3 +5293,8 @@ video {
   row-gap: 16px;
   animation: none !important;
 }
+
+/* Coming Soon products: only nav, hero heading and footer show. Remove the pn-soon body class to restore a page. */
+body.pn-soon :is(.nh-proof-wrapper, .nh-about-section, .nh-methods-section, .nh-features-section, .pn-ind-sec, .nh-industries-section, .nh-why-section, .nh-testi-section, .nh-clients-section, .nh-stats-section, .vg, .nh-price-section, .lc, .pn-faq, .nh-mobile-app-section, .nh-cta-banner, .testimonials-section, .nh-hub, .nsf-section, .nh-hs-left > p) {
+  display: none !important;
+}
