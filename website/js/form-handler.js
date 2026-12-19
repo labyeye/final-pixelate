@@ -1,4 +1,4 @@
-// NestLeads lead-capture integration
+// Nest Leads lead-capture integration
 const NESTLEADS_URL = "https://leads-backend.pixelatenest.com/api/public/leads";
 const NESTLEADS_API_KEY =
   "nlk_live_e21bbff6128b87b1878ee90c3e1ea7a3af1983707ce2765c21fc2a96c94a584f";
@@ -153,8 +153,8 @@ window.addEventListener("DOMContentLoaded", () => {
     };
 
     // Whatever the user picked — a service (e.g. "Web Development") or,
-    // when "Products" is selected, the specific product (e.g. "NestHR") —
-    // send that as the "product" field to NestLeads.
+    // when "Products" is selected, the specific product (e.g. "Nest HR") —
+    // send that as the "product" field to Nest Leads.
     const isProducts = serviceSelect && serviceSelect.value === "products";
     const nestLeadsProduct =
       isProducts && productSelect && productSelect.selectedOptions[0]

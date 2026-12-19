@@ -2,7 +2,8 @@
   "name": "Araria",
   "profile": [
     "Araria is part of Seemanchal in north-eastern Bihar, bordering Nepal. Its most important commercial point is Jogbani, a border town facing Biratnagar, one of Nepal's largest industrial cities, with an Integrated Check Post handling road and rail trade. Forbesganj, the district's biggest market town, serves as a trading centre for goods moving across the border.",
-    "Araria is the home district of Phanishwar Nath Renu, the celebrated Hindi novelist whose work 'Maila Anchal' portrayed life in this region. Agriculture, especially maize, jute and paddy, is the main livelihood, and many families rely on remittances from members working in other states."
+    "Araria is the home district of Phanishwar Nath Renu, the celebrated Hindi novelist whose work 'Maila Anchal' portrayed life in this region. Agriculture, especially maize, jute and paddy, is the main livelihood, and many families rely on remittances from members working in other states.",
+    "Araria borders Nepal at Jogbani, a major trade crossing opposite Biratnagar, one of Nepal's largest industrial cities, so traders, transporters and shoppers move across the border daily. Phanishwar Nath Renu, the Hindi writer whose novel Maila Anchal portrayed this region, came from the district. Araria's markets serve Forbesganj, Narpatganj and Raniganj, and Hindi, Maithili, Surjapuri and Bengali are all heard in local trade."
   ],
   "sectors": [
     "Border trade (Jogbani)",
@@ -147,5 +148,6 @@
         "Yes. Leads can be assigned to staff who speak the customer's language."
       ]
     }
-  }
+  },
+  "seasons": "Araria's trade follows the jute season after the monsoon and the maize and paddy harvests, and cross-border business through Jogbani rises before Nepal's Dashain and Tihar and before Chhath and Durga Puja in India. The wedding season from November to February drives retail, and monsoon floods from the Kosi and Parmar rivers can disrupt rural business between July and September."
 }

@@ -2,7 +2,8 @@
   "name": "Lakhisarai",
   "profile": [
     "Lakhisarai, south of the Ganga between Munger and Patna, sits on one of eastern India's key rail corridors, with Kiul Junction connecting the Howrah-Delhi main line with the routes to Gaya and Jhajha. The junction makes the district an important transit point for passengers and freight.",
-    "The district has a rich archaeological past, with Buddhist remains excavated at Lali Pahari and the Ashokdham temple drawing large crowds, especially during Shravan. Agriculture, particularly pulses and paddy in the Tal region, retail and services form the core of the local economy, with Barahiya and Suryagarha as notable market towns."
+    "The district has a rich archaeological past, with Buddhist remains excavated at Lali Pahari and the Ashokdham temple drawing large crowds, especially during Shravan. Agriculture, particularly pulses and paddy in the Tal region, retail and services form the core of the local economy, with Barahiya and Suryagarha as notable market towns.",
+    "Lakhisarai lies on the Ganga between Munger and Patna, and archaeological finds at Lal Pahari have revealed a large Buddhist monastery site. The Ashokdham temple draws devotees from across Bihar, and the Kiul junction makes the town a rail hub on the main Howrah-Delhi line. Its markets serve Surajgarha, Barahiya and Halsi, and the Barahiya tal area is a major pulse-growing belt."
   ],
   "sectors": [
     "Rail junction (Kiul)",
@@ -147,5 +148,6 @@
         "Yes. The app works fully on mobile."
       ]
     }
-  }
+  },
+  "seasons": "Lakhisarai's busiest religious event is Shivratri and the Shravan month at the Ashokdham temple, which draw large crowds. The pulse harvest in the tal areas in spring brings traders and cash into rural markets, and Chhath, Durga Puja and the wedding season from November to February drive retail. Floods in the low-lying tal areas affect farming in the monsoon."
 }

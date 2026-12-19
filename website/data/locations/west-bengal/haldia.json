@@ -1,0 +1,154 @@
+{
+  "name": "Haldia",
+  "profile": [
+    "Haldia, in Purba Medinipur, is a port and industrial town at the meeting of the Hooghly and Haldi rivers. The Haldia Dock Complex, part of the Syama Prasad Mookerjee Port, handles bulk cargo that large ships cannot take up to Kolkata, and the town has grown around its port.",
+    "Haldia has a refinery run by Indian Oil, Haldia Petrochemicals, chemical and fertiliser plants, and many logistics and shipping firms. Its planned township, industrial workforce and engineering colleges create demand for housing, schools, healthcare and services.",
+    "Haldia's business community is shaped by its industrial township. Many residents come from other states to work in the port, refinery and petrochemical plants, so demand for English and Hindi services is high alongside Bengali. The town is about 125 km from Kolkata by road, with a ferry link across the Hooghly to Nandigram and Kukrahati, and nearby Mahishadal and Tamluk add a rural customer base. Contractors, shipping agents, schools, clinics and hotels here work with large corporate clients that expect professional systems."
+  ],
+  "sectors": [
+    "Port & shipping",
+    "Petrochemicals & refining",
+    "Chemicals",
+    "Logistics",
+    "Education",
+    "Healthcare"
+  ],
+  "areas": [
+    "Haldia Township",
+    "City Centre",
+    "Durgachak",
+    "Basudevpur",
+    "Sutahata",
+    "Chiranjibpur",
+    "Manjusree",
+    "Brajalalchak",
+    "Bhabanipur",
+    "Haldia Port"
+  ],
+  "nearby": ["medinipur", "kharagpur", "kolkata", "howrah"],
+  "visit_faq": [
+    "Do you work with Haldia businesses remotely?",
+    "Yes. Haldia projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Haldia's shipping agents, logistics firms, chemical suppliers and engineering contractors sell to large industrial clients, while schools, clinics and shops serve the township. We build B2B websites with services, certifications and enquiry forms, and local business sites.",
+      "faq": [
+        "Can a Haldia shipping agent get a professional website?",
+        "Yes. A site showing services, vessel handling experience, certifications and contacts builds trust with clients and principals."
+      ]
+    },
+    "app-development": {
+      "angle": "Haldia's port and plant contractors need apps for site reports, safety checks and gate passes, and families use apps for school and services. We build Android and iOS apps for these needs.",
+      "faq": [
+        "Can a Haldia contractor use an app for safety checks?",
+        "Yes. Supervisors complete checklists with photos, and managers see reports."
+      ]
+    },
+    "software-development": {
+      "angle": "Haldia's logistics and shipping firms manage vessels, cargo, containers, documentation and billing. We build custom software for these workflows.",
+      "faq": [
+        "Can you build cargo tracking software for a Haldia logistics firm?",
+        "Yes. Cargo, documents, trucks and billing are tracked per shipment."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Haldia businesses need visibility with industrial clients and local customers. We run SEO, Google Ads, LinkedIn and Google Business Profile management.",
+      "faq": [
+        "Can digital marketing help Haldia B2B firms?",
+        "Yes. SEO, search ads and LinkedIn reach industrial buyers."
+      ]
+    },
+    "content-creation": {
+      "angle": "Haldia content can show the port, plants and riverside. We shoot corporate videos, reels and testimonials, following site safety rules.",
+      "faq": [
+        "Can you shoot corporate videos in Haldia?",
+        "Yes. Facility tours and capability videos."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Haldia users include engineers, contractors and families. We design clean, bilingual interfaces.",
+      "faq": [
+        "Do you design dashboards for logistics firms?",
+        "Yes. Clear dashboards for shipments and billing."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Haldia business websites need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you host a Haldia company website?",
+        "Yes. Hosting, security and updates are included."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Haldia's schools serve families of port, refinery and petrochemical employees, contractors and local residents, many of whom transfer in from other states. Our school software manages admissions, transfers, fees, attendance, exams and buses across the township, and keeps parents informed in Bengali and English.",
+      "faq": [
+        "Can Haldia schools manage transfer admissions?",
+        "Yes. Mid-year admissions and transfer certificates are handled easily."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Haldia coaching centres prepare students for JEE, NEET, WBJEE and government exams, and the town's engineering colleges add demand for skill courses. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can Haldia institutes manage skill courses?",
+        "Yes. Courses, batches, fees and certificates are managed."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Haldia clinics serve industrial workers, their families and villagers from Sutahata and Mahishadal. Our clinic software manages appointments, records, prescriptions and billing, including corporate tie-up patients.",
+      "faq": [
+        "Can Haldia clinics manage corporate patients?",
+        "Yes. Corporate patients are tagged and billed separately."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Haldia's gyms serve engineers, plant staff and students. Our gym software manages memberships, renewals, payments and attendance, and suits shift workers.",
+      "faq": [
+        "Can Haldia gyms serve shift workers?",
+        "Yes. Flexible access and automatic tracking."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Haldia hotels host ship crews, surveyors, auditors, contractors and corporate visitors, often on long stays. Our hotel software handles corporate accounts, long stays, GST billing and housekeeping.",
+      "faq": [
+        "Can Haldia hotels manage long-stay contractors?",
+        "Yes. Long stays and monthly billing are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Haldia serve students preparing for WBCS, SSC, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Haldia reading rooms send reminders?",
+        "Yes. Fee reminders go automatically."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Haldia transporters carry cargo from the port and products from refineries and chemical plants, including hazardous goods. Our transport software records consignments, trips, fuel, tolls, driver advances, permits and freight.",
+      "faq": [
+        "Can Haldia transporters track tanker permits?",
+        "Yes. Vehicle documents and permits are tracked with expiry reminders."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Haldia's plants and port contractors employ large numbers of contract workers. Our attendance software supports biometric devices, shifts, overtime and contractor-wise reports.",
+      "faq": [
+        "Can Haldia contractors produce compliance reports?",
+        "Yes. Contractor-wise attendance and wage reports are available."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Haldia distributors supply shops in the township and nearby Purba Medinipur towns. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Haldia distributors manage credit?",
+        "Yes. Credit and dues are tracked per retailer."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Haldia logistics firms, contractors and schools get enquiries from many channels. Our lead management software organises enquiries and tracks follow-ups.",
+      "faq": [
+        "Can Haldia logistics firms track enquiries?",
+        "Yes. Every enquiry is tracked until conversion."
+      ]
+    }
+  }
+}

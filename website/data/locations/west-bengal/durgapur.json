@@ -1,0 +1,154 @@
+{
+  "name": "Durgapur",
+  "profile": [
+    "Durgapur is one of eastern India's main industrial cities, built around the Durgapur Steel Plant of SAIL and the Durgapur Barrage on the Damodar. It also has Alloy Steels Plant, power plants, chemical and engineering units, and a large number of private engineering and management colleges, along with NIT Durgapur.",
+    "The city is planned with townships, wide roads and City Centre as its commercial hub. Its industrial workforce, students and growing IT and services sector create demand for healthcare, education, retail and hospitality.",
+    "For local businesses, Durgapur is a city of commuters and students. Thousands of young people from Bankura, Purulia, Birbhum and Bihar study at its engineering, management and nursing colleges, and the Durgapur Expressway puts Kolkata about three hours away. Junction Mall and City Centre have brought national retail brands, so local shops, clinics, coaching centres and restaurants now compete on online visibility as much as location. The planned township layout, with zones and sectors, also makes delivery, school buses and field sales easy to organise by area."
+  ],
+  "sectors": [
+    "Steel & metals",
+    "Power & engineering",
+    "Education",
+    "Healthcare",
+    "Retail",
+    "IT & services"
+  ],
+  "areas": [
+    "City Centre",
+    "Bidhannagar",
+    "Benachity",
+    "Muchipara",
+    "Steel Township",
+    "A-Zone",
+    "B-Zone",
+    "Bamunara",
+    "Durgapur Barrage",
+    "Angadpur"
+  ],
+  "nearby": ["asansol", "bardhaman", "bankura", "kolkata"],
+  "visit_faq": [
+    "Do you work with Durgapur businesses remotely?",
+    "Yes. Durgapur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Durgapur's engineering and steel ancillary units, private colleges, hospitals and retailers all need a credible online presence. We build B2B sites for suppliers, admission-focused sites for colleges, and sites for hospitals and shops in City Centre and Benachity.",
+      "faq": [
+        "Can a Durgapur engineering college attract students online?",
+        "Yes. A website with courses, placements, faculty, hostels and enquiry forms, plus SEO and ads, reaches students across Bengal and beyond."
+      ]
+    },
+    "app-development": {
+      "angle": "Durgapur's students, patients and factories use apps for learning, appointments and maintenance. We build Android and iOS apps for colleges, hospitals, retailers and industrial units.",
+      "faq": [
+        "Can Durgapur colleges use apps for students?",
+        "Yes. Attendance, notices, timetables and results can be shared through an app."
+      ]
+    },
+    "software-development": {
+      "angle": "Durgapur's industrial units and colleges have workflows that need custom software. We build systems for production, maintenance, inventory and college administration.",
+      "faq": [
+        "Can you build college ERP software for Durgapur?",
+        "Yes. Admissions, fees, exams, attendance and placements in one system."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Durgapur businesses compete for customers in the city and Paschim Bardhaman. We run SEO, Google Ads, Meta ads and admission campaigns for colleges.",
+      "faq": [
+        "Can Durgapur colleges run admission campaigns?",
+        "Yes. Search, Meta and YouTube ads, with lead forms, during admission season."
+      ]
+    },
+    "content-creation": {
+      "angle": "Durgapur content can show its colleges, industrial landscape and local businesses. We shoot reels, campus films, testimonials and product videos.",
+      "faq": [
+        "Can you shoot campus videos in Durgapur?",
+        "Yes. Campus tours, student testimonials and faculty videos."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Durgapur users include students, engineers and families. We design clean, bilingual interfaces.",
+      "faq": [
+        "Do you design student-friendly apps?",
+        "Yes. Simple, fast interfaces suited to students."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Durgapur college and hospital websites need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you keep a Durgapur college website fast during admissions?",
+        "Yes. Proper hosting and caching handle traffic peaks."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Durgapur's schools serve families of steel plant and power employees, engineers, doctors and traders across the townships and City Centre. Parents expect efficient admissions and updates. Our school software manages admissions, fees, attendance, exams, report cards and buses, and keeps parents informed in Bengali and English.",
+      "faq": [
+        "Can Durgapur schools share report cards online?",
+        "Yes. Report cards and attendance go to parents through the app."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Durgapur coaching institutes prepare students for JEE, NEET, WBJEE and government exams, with students from Bankura, Purulia and Birbhum. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can Durgapur coaching centres manage students from nearby districts?",
+        "Yes. Parents get updates by SMS or app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Durgapur's hospitals and clinics serve patients from Paschim Bardhaman, Bankura, Birbhum and Purulia. Our clinic software manages appointments, records, prescriptions and billing, with follow-up reminders.",
+      "faq": [
+        "Can Durgapur clinics manage advance appointments?",
+        "Yes. Advance booking and reminders reduce waiting."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Durgapur's gyms serve students from the colleges, engineers and plant employees. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can Durgapur gyms offer student plans?",
+        "Yes. Custom plans and renewals are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Durgapur hotels host industrial visitors, college parents and wedding guests. Our hotel software handles corporate and OTA bookings, GST billing and housekeeping.",
+      "faq": [
+        "Can Durgapur hotels manage corporate stays?",
+        "Yes. Corporate accounts and credit billing are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Durgapur serve students preparing for WBCS, SSC, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Durgapur library owners manage seats?",
+        "Yes. Seats, shifts and fees are tracked automatically."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Durgapur transporters carry steel, coal and industrial goods. Our transport software records trips, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can Durgapur transporters track freight?",
+        "Yes. Freight and payments are tracked per trip."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Durgapur's plants, ancillaries and colleges employ shift and contract staff. Our attendance software supports biometric devices, shifts and payroll reports.",
+      "faq": [
+        "Can Durgapur units track contract workers?",
+        "Yes. Contractor-wise reports are available."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Durgapur distributors supply shops in the city and nearby towns. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Durgapur distributors manage credit?",
+        "Yes. Credit limits and dues are tracked per retailer."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Durgapur colleges, hospitals and suppliers get enquiries from many sources. Our lead management software organises enquiries, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can Durgapur colleges track admission enquiries?",
+        "Yes. Each enquiry is followed up until admission."
+      ]
+    }
+  }
+}

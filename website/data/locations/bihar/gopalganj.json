@@ -2,7 +2,8 @@
   "name": "Gopalganj",
   "profile": [
     "Gopalganj lies in north-western Bihar on the border with Uttar Pradesh, along the Gandak river. It is sugarcane country, with sugar mills in the district buying cane from thousands of farmers each season, and the local economy moves with the crushing calendar from roughly November to April.",
-    "The Thawe Durga temple draws large crowds, especially during Navratri, and the district, like neighbouring Siwan, has many families with members working in the Gulf and other states. Trade across the UP border towards Kushinagar and Gorakhpur, and the NH-27 East-West corridor, also make Gopalganj a busy transit town."
+    "The Thawe Durga temple draws large crowds, especially during Navratri, and the district, like neighbouring Siwan, has many families with members working in the Gulf and other states. Trade across the UP border towards Kushinagar and Gorakhpur, and the NH-27 East-West corridor, also make Gopalganj a busy transit town.",
+    "Gopalganj, on the UP border in north-western Bihar, has a large number of families with members working in the Gulf, and money sent home supports busy markets for construction, jewellery and consumer goods. Sugar mills at Sasamusa, Sidhwalia and Harkhua are major employers, and the Thawe Bhawani temple draws devotees from Bihar and UP. The town's markets serve Mirganj, Barauli and villages along the Gandak."
   ],
   "sectors": [
     "Sugar mills & cane",
@@ -147,5 +148,6 @@
         "Yes. Leads can be tagged by town or district, showing where most enquiries come from."
       ]
     }
-  }
+  },
+  "seasons": "Gopalganj's sugarcane crushing season from November to April keeps mills, farmers and transporters busy. Navratri brings large crowds to the Thawe temple, and Chhath, Eid and Durga Puja bring peak retail as Gulf and migrant workers return home. The wedding season from November to February drives demand for jewellers, caterers and tent houses, and Gandak floods can affect villages in the monsoon."
 }

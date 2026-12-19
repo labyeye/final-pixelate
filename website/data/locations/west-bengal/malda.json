@@ -1,0 +1,154 @@
+{
+  "name": "Malda",
+  "profile": [
+    "Malda, in north-central Bengal, is famous for its mangoes, with varieties such as Fazli, Himsagar and Laxmanbhog grown in vast orchards and sent across India. Its silk industry is also important, and the district produces much of Bengal's mulberry silk.",
+    "The district holds the ruins of Gaur and Pandua, once capitals of Bengal's sultans. English Bazar is the main town and trading centre, close to the Bangladesh border and on the route between south Bengal and the north. Agriculture, mango trade, silk, education and healthcare make up the economy.",
+    "Malda's business year peaks in the mango season from May to July, when traders, packhouses, transporters and buyers from across India crowd English Bazar. The district borders Bangladesh and Bihar's Katihar and Purnia, so traders and patients come from both sides, and the town is a stop on the main rail and road route between Kolkata and Siliguri. Malda's businesses need seasonal staff management, fast dispatch tracking and websites that can handle a burst of orders in a few weeks."
+  ],
+  "sectors": [
+    "Mango trade",
+    "Silk",
+    "Agriculture",
+    "Trade",
+    "Education",
+    "Healthcare"
+  ],
+  "areas": [
+    "English Bazar",
+    "Rathbari",
+    "Gour Road",
+    "Chittaranjan Market",
+    "Old Malda",
+    "Gazole",
+    "Manikchak",
+    "Ratua",
+    "Chanchal",
+    "Kaliachak"
+  ],
+  "nearby": ["jalpaiguri", "siliguri", "krishnanagar", "bardhaman"],
+  "visit_faq": [
+    "Do you work with Malda businesses remotely?",
+    "Yes. Malda projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Malda's mango traders, silk producers, schools and clinics need a credible online presence. We build B2B sites for mango traders and exporters, online stores for mangoes and silk, and sites for schools, coaching centres and nursing homes.",
+      "faq": [
+        "Can Malda mango traders sell online?",
+        "Yes. An online store or B2B site with varieties, seasons, packing and shipping lets buyers across India order."
+      ]
+    },
+    "app-development": {
+      "angle": "Malda's traders, students and patients use apps. We build Android and iOS apps for mango and silk sellers, schools and clinics.",
+      "faq": [
+        "Can a Malda mango trader take orders through an app?",
+        "Yes. Buyers order, track dispatch and pay online."
+      ]
+    },
+    "software-development": {
+      "angle": "Malda mango traders and silk businesses manage procurement, grading, packing, dispatch and payments. We build custom software for these workflows.",
+      "faq": [
+        "Can you build software for a Malda mango trader?",
+        "Yes. Purchases, grading, packing, dispatch and payments in one system."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Malda businesses can reach buyers across India. We run SEO, Google Ads, Meta ads and Google Business Profile management, with seasonal campaigns for mangoes.",
+      "faq": [
+        "When should Malda mango sellers advertise?",
+        "From May, before and during the harvest season."
+      ]
+    },
+    "content-creation": {
+      "angle": "Malda content can show mango orchards, silk weaving and the ruins of Gaur. We shoot reels, product videos and brand stories.",
+      "faq": [
+        "Can you shoot mango orchard content?",
+        "Yes. Orchards, harvest and packing for social media."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Malda users often prefer Bengali. We design simple Bengali-first interfaces.",
+      "faq": [
+        "Do you design Bengali apps?",
+        "Yes. Bengali-first with English options."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Malda websites need to stay online, especially during the mango season. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you handle mango season traffic?",
+        "Yes. Hosting and caching handle peaks."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Malda's schools serve English Bazar and villages across a large district, from Gazole to Kaliachak. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by Bengali SMS.",
+      "faq": [
+        "Can Malda schools reach rural parents?",
+        "Yes. Bengali SMS reaches every parent."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Malda coaching centres prepare students for WBJEE, NEET, WBCS, SSC and banking exams, serving students from across Malda and Dinajpur. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can Malda coaching centres manage fee instalments?",
+        "Yes. Instalments and reminders are tracked."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Malda clinics serve patients from across Malda and the Dinajpur districts, and from Bihar's border areas. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can Malda clinics manage advance appointments?",
+        "Yes. Advance booking and reminders are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Malda's gyms serve students, young professionals and recruitment aspirants. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can Malda gyms send reminders?",
+        "Yes. Renewal reminders go automatically."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Malda hotels host mango buyers, traders, officials, wedding guests and tourists visiting Gaur and Pandua. Our hotel software handles bookings, GST billing and housekeeping.",
+      "faq": [
+        "Can Malda hotels manage trader stays?",
+        "Yes. Short and long stays are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Malda serve students preparing for WBCS, SSC, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Malda reading rooms track seats?",
+        "Yes. Seats, shifts and fees are tracked."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Malda transporters carry mangoes to markets across India during a short, intense season, along with silk and goods. Our transport software records consignments, trips, fuel, tolls and freight.",
+      "faq": [
+        "Can transporters track mango shipments?",
+        "Yes. Each consignment is tracked to delivery."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Malda's mango packhouses hire seasonal workers, and silk units pay by piece. Our attendance software handles seasonal staff, daily and piece-rate wages.",
+      "faq": [
+        "Can packhouses track seasonal workers?",
+        "Yes. Seasonal attendance and wages are tracked."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Malda distributors supply shops across a large district. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Malda distributors take mobile orders?",
+        "Yes. Mobile ordering is supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Malda mango traders, silk sellers and schools get enquiries from many channels. Our lead management software organises enquiries and tracks follow-ups.",
+      "faq": [
+        "Can mango traders track buyer enquiries?",
+        "Yes. Each enquiry is tracked with variety and quantity."
+      ]
+    }
+  }
+}

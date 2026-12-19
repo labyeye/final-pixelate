@@ -1,0 +1,154 @@
+{
+  "name": "Bardhaman",
+  "profile": [
+    "Bardhaman, also written Burdwan, is the headquarters of Purba Bardhaman district, often called the rice bowl of Bengal. The district grows huge quantities of paddy and potatoes, and Bardhaman town is surrounded by rice mills, cold storages and agricultural markets.",
+    "The town is known for its sweets, especially sitabhog and mihidana, the University of Burdwan and Burdwan Medical College, and historic sites from the Bardhaman Raj. Education, healthcare, rice milling, agri trade and retail make up its economy, and it is a junction on the main Howrah-Delhi rail line.",
+    "Bardhaman's business calendar follows the paddy and potato harvests, when cold storages, rice mills, fertiliser dealers and transporters are busiest. The town is about 100 km from Kolkata on the main rail line, which brings in traders, students and patients from Memari, Kalna, Katwa and Guskara. Its sweet shops around Curzon Gate draw visitors from across Bengal. Many local customers prefer Bengali, and businesses here need tools that handle seasonal work, credit-based trading and simple communication."
+  ],
+  "sectors": [
+    "Rice milling & agri trade",
+    "Cold storage",
+    "Education",
+    "Healthcare",
+    "Sweets & food",
+    "Retail"
+  ],
+  "areas": [
+    "Curzon Gate",
+    "BC Road",
+    "Tinkonia",
+    "Golapbag",
+    "Sadarghat",
+    "Kalna Gate",
+    "Memari",
+    "Guskara",
+    "Katwa",
+    "Kalna"
+  ],
+  "nearby": ["durgapur", "asansol", "hooghly", "bankura"],
+  "visit_faq": [
+    "Do you work with Bardhaman businesses remotely?",
+    "Yes. Bardhaman projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Bardhaman's rice mills and agri traders sell across India, its sweet shops are famous across Bengal, and its schools, colleges and nursing homes serve a large district. We build B2B websites for rice mills, online stores for sweet shops, and sites for schools, coaching centres and clinics.",
+      "faq": [
+        "Can a Bardhaman sweet shop sell mihidana and sitabhog online?",
+        "Yes. An online store with festival boxes, delivery areas and online payment lets customers across Bengal order."
+      ]
+    },
+    "app-development": {
+      "angle": "Bardhaman's mills, traders and families use apps for procurement, orders and school updates. We build Android and iOS apps for rice mills, sweet shops, schools and clinics, with Bengali support.",
+      "faq": [
+        "Can a rice mill use an app for paddy procurement?",
+        "Yes. Staff record purchases, weights, moisture and payments from the field."
+      ]
+    },
+    "software-development": {
+      "angle": "Bardhaman rice mills and cold storages manage procurement, milling, storage, rent and sales. We build custom software for these workflows.",
+      "faq": [
+        "Can you build software for a Bardhaman cold storage?",
+        "Yes. We track bonds, lots, storage rent, withdrawals and payments."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Bardhaman businesses compete for customers across the district and beyond. We run SEO, Google Ads, Meta ads and Google Business Profile management, and campaigns for sweet shops before festivals.",
+      "faq": [
+        "Can a Bardhaman sweet shop advertise before Puja?",
+        "Yes. Festive campaigns on Facebook and Instagram drive pre-orders."
+      ]
+    },
+    "content-creation": {
+      "angle": "Bardhaman content can show its sweets, rice fields, Curzon Gate and the university. We shoot reels, food videos and testimonials.",
+      "faq": [
+        "Can you shoot sweet-making videos?",
+        "Yes. We shoot preparation and products for social media."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Bardhaman users often prefer Bengali. We design simple Bengali-first interfaces.",
+      "faq": [
+        "Do you design Bengali-first apps?",
+        "Yes. Bengali-first, with English options."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Bardhaman business websites need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you maintain an online sweet store?",
+        "Yes. We keep products, prices and orders working."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Bardhaman's schools serve the town and villages across a large agricultural district, from Memari to Guskara, and many students travel daily by bus or van. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by SMS in Bengali, which reaches families without smartphones.",
+      "faq": [
+        "Can Bardhaman schools reach parents in villages?",
+        "Yes. Bengali SMS reaches every parent."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Bardhaman coaching centres prepare students for WBJEE, NEET, WBCS, SSC and banking exams, serving students from across Purba Bardhaman who prefer not to move to Kolkata. Our academy software manages enquiries, batches, fee instalments, attendance and tests with rankings.",
+      "faq": [
+        "Can Bardhaman coaching centres manage instalments?",
+        "Yes. Instalments, dues and reminders are tracked."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Bardhaman clinics serve patients from across the district who come to the town for specialists near Burdwan Medical College. Our clinic software manages advance appointments, tokens, records, prescriptions and billing, with SMS reminders.",
+      "faq": [
+        "Can patients from Katwa book in advance?",
+        "Yes. Advance booking and reminders are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Bardhaman's gyms serve university and medical students, young professionals and traders. Our gym software manages memberships, renewals, payments and attendance from a phone, with reminders before plans lapse.",
+      "faq": [
+        "Can Bardhaman gyms offer student plans?",
+        "Yes. Custom plans are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Bardhaman hotels host rice and potato traders, university visitors, wedding guests and travellers on the Howrah-Delhi line. Our hotel software handles bookings, GST billing, banquets and housekeeping.",
+      "faq": [
+        "Can Bardhaman hotels manage banquets?",
+        "Yes. Banquet bookings and billing are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Bardhaman serve university students and aspirants preparing for WBCS, SSC, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Bardhaman reading rooms collect UPI fees?",
+        "Yes. UPI payments and reminders are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Bardhaman transporters carry rice, paddy, potatoes and fertiliser across Bengal and to other states. Our transport software records consignments, trips, fuel, tolls, driver advances and freight, with seasonal reports for harvest peaks.",
+      "faq": [
+        "Can Bardhaman transporters manage harvest season trips?",
+        "Yes. Trips, loads and freight are tracked, with seasonal reports."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Bardhaman rice mills and cold storages hire seasonal workers during harvest and loading. Our attendance software handles seasonal and permanent staff, shifts, daily wages and payroll.",
+      "faq": [
+        "Can rice mills track daily wage workers?",
+        "Yes. Daily attendance and wages are calculated automatically."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Bardhaman distributors supply shops across the district, from Memari to Katwa and Kalna. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Bardhaman distributors manage rural beats?",
+        "Yes. Rural beats and mobile orders are supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Bardhaman rice mills, sweet shops, schools and builders get enquiries from calls, WhatsApp and online. Our lead management software organises enquiries and tracks follow-ups.",
+      "faq": [
+        "Can rice mills track buyer enquiries?",
+        "Yes. Each enquiry is logged with product, quantity and price."
+      ]
+    }
+  }
+}

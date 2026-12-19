@@ -1,0 +1,154 @@
+{
+  "name": "Hooghly",
+  "profile": [
+    "Hooghly district lies along the western bank of the Hooghly river north of Kolkata, and its towns, Chinsurah, Chandannagar, Serampore, Bandel and Arambagh, carry a rare colonial history: Dutch, French, Danish and Portuguese settlements once stood here. Chandannagar is famous for its Jagadhatri Puja and illumination artists.",
+    "The district has jute mills along the river, the Tata Nano site at Singur that became a turning point in Bengal's politics, potato and vegetable farming, and suburban towns linked to Kolkata by frequent local trains. Trade, education, small industry and healthcare drive the local economy.",
+    "Hooghly's towns are closely linked by the Howrah-Bandel local train line, so customers move easily between Uttarpara, Konnagar, Serampore, Chandannagar and Chinsurah, and many commute daily to Kolkata. Inland, Arambagh, Tarakeswar and Goghat form a separate agricultural belt known for potatoes. The district also has a strong small manufacturing base in Rishra and Konnagar. Local businesses need a presence that reaches both the suburban riverside towns and the rural interior, often in Bengali."
+  ],
+  "sectors": [
+    "Jute mills",
+    "Agriculture & cold storage",
+    "Small industry",
+    "Education",
+    "Healthcare",
+    "Retail"
+  ],
+  "areas": [
+    "Chinsurah",
+    "Chandannagar",
+    "Serampore",
+    "Bandel",
+    "Uttarpara",
+    "Rishra",
+    "Singur",
+    "Arambagh",
+    "Tarakeswar",
+    "Sheoraphuli"
+  ],
+  "nearby": ["kolkata", "howrah", "bardhaman", "barasat"],
+  "visit_faq": [
+    "Do you work with Hooghly businesses remotely?",
+    "Yes. Hooghly projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Hooghly businesses are spread across riverside towns from Uttarpara to Bandel and inland to Arambagh and Tarakeswar. We build websites for schools, clinics, jute and engineering units, cold storages and retailers, and sites for Chandannagar's lighting artists to show their work to buyers across India.",
+      "faq": [
+        "Can a Chandannagar lighting artist get orders through a website?",
+        "Yes. A portfolio site with videos of their illuminations and an enquiry form brings orders from Puja committees and event planners."
+      ]
+    },
+    "app-development": {
+      "angle": "Hooghly's commuters and families use apps for shopping, school and healthcare. We build Android and iOS apps for schools, clinics, retailers and small manufacturers, with Bengali support.",
+      "faq": [
+        "Can a Serampore clinic get an appointment app?",
+        "Yes. Patients book, see schedules and get reminders."
+      ]
+    },
+    "software-development": {
+      "angle": "Hooghly's jute mills, cold storages and small factories need software for production, storage and payroll. We build custom systems for these needs.",
+      "faq": [
+        "Can you build software for a Hooghly cold storage?",
+        "Yes. Bonds, lots, rent and withdrawals are tracked."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Hooghly businesses compete for customers across the district. We run SEO, Google Ads, Meta ads and Google Business Profile management, with festive campaigns for Jagadhatri Puja.",
+      "faq": [
+        "Can Chandannagar businesses advertise for Jagadhatri Puja?",
+        "Yes. Festive campaigns are timed for the Puja season."
+      ]
+    },
+    "content-creation": {
+      "angle": "Hooghly content can show Chandannagar's lights, the riverside ghats, Bandel Church and colonial buildings. We shoot reels and brand videos.",
+      "faq": [
+        "Can you shoot Jagadhatri Puja content?",
+        "Yes. We shoot illuminations and festive campaigns."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Hooghly users often prefer Bengali. We design simple Bengali-first interfaces.",
+      "faq": [
+        "Do you design Bengali apps?",
+        "Yes. Bengali-first interfaces with English options."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Hooghly business websites need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you host a Hooghly school website?",
+        "Yes. Hosting, security and updates are included."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Hooghly's schools include some of Bengal's oldest institutions in Chinsurah, Serampore and Chandannagar, and many newer English-medium schools serve commuting families. Our school software manages admissions, fees, attendance, exams, report cards and bus routes, and keeps parents informed in Bengali and English.",
+      "faq": [
+        "Can Hooghly schools share notices in Bengali?",
+        "Yes. Notices and messages can be sent in Bengali."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Hooghly coaching centres in Chinsurah, Serampore and Arambagh prepare students for WBJEE, NEET, WBCS, SSC and banking exams. Our academy software manages enquiries, batches, fees, attendance and tests, and shares results with parents.",
+      "faq": [
+        "Can Hooghly coaching centres run test series?",
+        "Yes. Tests, results and rankings are managed."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Hooghly clinics serve patients across a long district, from riverside towns to Arambagh and Goghat. Our clinic software manages appointments, records, prescriptions and billing, with follow-up reminders.",
+      "faq": [
+        "Can Hooghly clinics send SMS reminders?",
+        "Yes. Reminders go by SMS or WhatsApp."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Hooghly's gyms serve commuters, students and young professionals in Serampore, Chinsurah, Chandannagar and Uttarpara. Our gym software manages memberships, renewals, payments and attendance, with reminders.",
+      "faq": [
+        "Can Hooghly gyms manage multiple branches?",
+        "Yes. Branches are managed from one dashboard."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hooghly hotels and guest houses host Jagadhatri Puja visitors, pilgrims to Tarakeswar and wedding guests. Our hotel software handles bookings, festival rates, GST billing and housekeeping.",
+      "faq": [
+        "Can Chandannagar guest houses set festival rates?",
+        "Yes. Seasonal rates apply automatically."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Hooghly serve students preparing for WBCS, SSC, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Hooghly reading rooms manage seats by shift?",
+        "Yes. Shifts, seats and fees are tracked."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Hooghly transporters carry potatoes from Arambagh and Singur, jute and industrial goods. Our transport software records trips, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can potato transporters track seasonal trips?",
+        "Yes. Trips, loads and freight are tracked."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Hooghly jute mills and factories employ shift workers. Our attendance software supports biometric devices, shifts, overtime and payroll.",
+      "faq": [
+        "Can jute mills track three shifts?",
+        "Yes. Multiple shifts and overtime are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Hooghly distributors supply shops along the riverside towns and inland to Arambagh. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Hooghly distributors take mobile orders?",
+        "Yes. Salesmen take orders on mobile."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Hooghly schools, clinics, builders and artists get enquiries from many channels. Our lead management software organises enquiries and tracks follow-ups.",
+      "faq": [
+        "Can Hooghly builders track enquiries?",
+        "Yes. Each enquiry is tracked until conversion."
+      ]
+    }
+  }
+}

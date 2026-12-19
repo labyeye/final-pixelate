@@ -2,7 +2,8 @@
   "name": "Khagaria",
   "profile": [
     "Khagaria is often described as the land of rivers: the Ganga, Kosi, Gandak, Bagmati and their channels all flow through or around the district, making it one of the most flood-affected parts of Bihar. Large parts of the district become islands during the monsoon, and many villages depend on boats for several months each year.",
-    "Despite this, the fertile alluvial soil makes Khagaria a major producer of maize, along with bananas, wheat and pulses, and the district is a significant maize trading centre. Khagaria town, Gogri and Mansi junction are the main markets, and many families also rely on earnings from members working outside Bihar."
+    "Despite this, the fertile alluvial soil makes Khagaria a major producer of maize, along with bananas, wheat and pulses, and the district is a significant maize trading centre. Khagaria town, Gogri and Mansi junction are the main markets, and many families also rely on earnings from members working outside Bihar.",
+    "Khagaria is surrounded by seven rivers, including the Ganga, Kosi, Gandak and Bagmati, which make its land fertile but flood-prone. It is a junction on the Barauni-Katihar rail line and a market for maize, bananas and dairy. Many families have members working in Delhi, Punjab and Mumbai, and the town's markets serve Gogri, Parbatta, Mansi and Alauli."
   ],
   "sectors": [
     "Maize trade",
@@ -154,5 +155,6 @@
         "Yes. B2B buyer enquiries can be tracked separately from retail leads."
       ]
     }
-  }
+  },
+  "seasons": "Khagaria's year is shaped by its rivers. Floods from July to September can cut off villages, while the dry months bring the maize harvest, banana trade and construction. Chhath along the rivers and Durga Puja drive the biggest retail spending, migrant workers return home for festivals and weddings, and the wedding season from November to February keeps local markets busy."
 }

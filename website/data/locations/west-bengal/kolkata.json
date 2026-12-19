@@ -1,0 +1,154 @@
+{
+  "name": "Kolkata",
+  "profile": [
+    "Kolkata is eastern India's largest city and commercial capital, with a port on the Hooghly, the head offices of many old trading houses and companies, and a fast-growing IT sector in Salt Lake Sector V and New Town. Burrabazar is one of the country's biggest wholesale markets, supplying goods across eastern and north-eastern India.",
+    "The city is known for its culture, education and food: Durga Puja, College Street's book market, Jadavpur and Calcutta universities, and a restaurant and sweet-shop scene that runs from Park Street to every para. Healthcare on the EM Bypass draws patients from across the east, Bangladesh and the north-east."
+  ],
+  "sectors": [
+    "Wholesale trade",
+    "IT & services",
+    "Healthcare",
+    "Education",
+    "Food & hospitality",
+    "Real estate",
+    "Media & events"
+  ],
+  "areas": [
+    "Salt Lake Sector V",
+    "New Town",
+    "Park Street",
+    "Burrabazar",
+    "Gariahat",
+    "EM Bypass",
+    "Behala",
+    "Dum Dum",
+    "Ballygunge",
+    "Garia"
+  ],
+  "nearby": ["howrah", "barasat", "hooghly", "kharagpur"],
+  "visit_faq": [
+    "Do you work with Kolkata businesses remotely?",
+    "Yes. Kolkata projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Kolkata businesses range from old Burrabazar trading firms to Sector V tech startups, EM Bypass hospitals and Park Street restaurants, and each needs a different kind of website. We build B2B catalogue sites for wholesalers, booking and doctor-profile sites for hospitals, menus and reservation pages for restaurants, and lead-focused sites for New Town and Rajarhat developers, with Bengali options where they help.",
+      "faq": [
+        "Can a Burrabazar wholesaler sell to retailers across eastern India online?",
+        "Yes. A catalogue website with product ranges, MOQ, price-on-request forms and WhatsApp ordering helps retailers in Bihar, Odisha, Assam and the north-east order without visiting Kolkata."
+      ]
+    },
+    "app-development": {
+      "angle": "Kolkata's customers order food, book doctors, track deliveries and pay online every day. We build Android and iOS apps for restaurants and sweet shops, hospital appointment and report apps, B2B ordering apps for wholesalers and their retailers, and internal apps for logistics firms, with Bengali and English interfaces.",
+      "faq": [
+        "Can a Kolkata sweet shop chain get its own ordering app?",
+        "Yes. Customers can order for pickup or delivery, pre-book festival boxes for Bijoya and Diwali, and the outlets see orders on a dashboard."
+      ]
+    },
+    "software-development": {
+      "angle": "Kolkata's trading houses, logistics companies, jute and tea firms and hospitals often run on old systems or spreadsheets. We build custom ERP, inventory, order management, billing and reporting systems, and modernise legacy software for companies that have grown across eastern India.",
+      "faq": [
+        "Can you replace an old desktop system used by a Kolkata trading firm?",
+        "Yes. We move the data to a modern web system with role-based access, GST billing and reports, and train staff on the change."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Kolkata audiences are big on Facebook, Instagram and YouTube, and searches spike around Durga Puja, weddings and winter events. We run local SEO, Google Ads, Meta ads and influencer campaigns for restaurants, hospitals, coaching institutes, real estate and retail, with Bengali creative where it performs better.",
+      "faq": [
+        "Should Kolkata brands advertise in Bengali?",
+        "For many local audiences, yes. Bengali creative often gets higher engagement, while English works for corporate and Sector V audiences. We test both."
+      ]
+    },
+    "content-creation": {
+      "angle": "Kolkata has endless visual material: pandals and Durga Puja, Howrah Bridge, trams, Kumartuli, College Street and its food. We shoot reels, food videos, doctor and faculty interviews, product videos and brand films, and write captions in Bengali and English.",
+      "faq": [
+        "Can you create Durga Puja campaigns for Kolkata brands?",
+        "Yes. We plan and shoot festive content, pandal tie-ins and offers, and schedule them for the weeks before and during the Pujas."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Kolkata users range from Sector V professionals to older customers in north Kolkata who prefer Bengali. We design websites, apps and dashboards with clear typography, Bengali and English support, and simple flows tested on everyday phones.",
+      "faq": [
+        "Do you design Bengali-language interfaces?",
+        "Yes. We design with proper Bengali fonts and layouts and test them for readability on mobile."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Kolkata hospitals, schools, restaurants and e-commerce stores lose money when their websites go down during Pujas, admissions or sales. We host and maintain websites with backups, SSL, security updates, uptime monitoring and quick content changes.",
+      "faq": [
+        "Can you keep a Kolkata e-commerce site stable during Puja sales?",
+        "Yes. We plan hosting capacity, caching and monitoring for festival traffic, and respond quickly to any issue."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Kolkata has some of India's oldest and most sought-after schools, along with hundreds of CBSE, ICSE and state board schools across Salt Lake, Behala, Garia and Dum Dum, and admissions are highly competitive. Our school software manages admission forms and lotteries, fees, attendance, exams, report cards and bus routes, and keeps parents informed in Bengali and English.",
+      "faq": [
+        "Can Kolkata schools handle online admission forms and lotteries?",
+        "Yes. Parents apply online, and the school can shortlist, run draws, publish results and collect fees in one system."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Kolkata coaching institutes in Gariahat, Salt Lake and Behala prepare students for JEE, NEET, WBJEE, WBCS and banking, and the city also has many music, dance and art academies. Our academy software manages enquiries, batches, fees, attendance, tests and results, and suits both coaching centres and arts academies with term-based fees.",
+      "faq": [
+        "Can Kolkata music and dance academies use this software?",
+        "Yes. Batches, monthly or term fees, attendance and recitals can be managed alongside coaching institutes."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Kolkata is a medical hub for eastern India, with patients coming from Bihar, Odisha, Assam, the north-east and Bangladesh, and clinics in every neighbourhood. Our clinic software manages appointments, token queues, patient histories, prescriptions, lab reports and billing, and sends follow-up reminders by SMS or WhatsApp.",
+      "faq": [
+        "Can Kolkata clinics manage patients who travel from other states?",
+        "Yes. Patients can book in advance, records stay available for follow-ups, and reminders reach them wherever they are."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Kolkata's gyms in Salt Lake, New Town, Ballygunge and Behala serve IT professionals with odd working hours, students and older members focused on health. Our gym software manages memberships, renewals, payments, attendance, personal training and multiple branches, and sends reminders before plans lapse.",
+      "faq": [
+        "Can Kolkata gym chains manage several branches?",
+        "Yes. Members, payments and attendance across branches are managed from one dashboard."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Kolkata hotels host business travellers, medical tourists, wedding guests, Puja visitors and tourists from across India and Bangladesh. Our hotel software handles OTA and direct bookings, corporate accounts, GST billing, restaurant and banquet bills, and housekeeping, and helps manage peak demand during Durga Puja and the winter wedding season.",
+      "faq": [
+        "Can Kolkata hotels manage Puja-season demand?",
+        "Yes. Seasonal rates, advance bookings and group reservations are managed easily."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Kolkata's reading rooms and study centres serve students preparing for WBCS, SSC, banking, railway and medical exams, many from districts outside the city. Our library software manages seats by shift, monthly fees by UPI, entry records and book issue, and sends automatic fee reminders.",
+      "faq": [
+        "Can Kolkata study centres manage seats by shift?",
+        "Yes. Seats, shifts, fees and attendance are tracked automatically."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Kolkata is the logistics gateway to eastern India and the north-east, with transporters carrying goods from Burrabazar, the port and factories to Bihar, Odisha, Assam and beyond. Our transport software records consignments, trips, fuel, tolls, driver advances and freight, and shows profit per truck and route.",
+      "faq": [
+        "Can Kolkata transporters manage north-east routes?",
+        "Yes. Long routes, multiple drops, freight and payments are tracked per consignment."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Kolkata's offices, hospitals, restaurants, factories and warehouses employ staff on different shifts and contracts. Our attendance software supports biometric devices and phone check-ins with location, handles shifts, overtime and leave, and produces payroll-ready reports.",
+      "faq": [
+        "Can Kolkata companies track field staff attendance?",
+        "Yes. Field staff can check in from their phones with location and photo."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Kolkata distributors supply kirana shops, supermarkets and wholesalers across the city and its districts, many starting from Burrabazar. Our FMCG software manages stock, salesman orders by beat, schemes, retailer credit and GST billing, and shows daily orders and collections.",
+      "faq": [
+        "Can Kolkata distributors manage large retailer networks?",
+        "Yes. Thousands of retailers, beats and salesmen can be managed, with credit and scheme tracking."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Kolkata businesses get leads from Google, JustDial, IndiaMART, Facebook, Instagram, walk-ins and WhatsApp. Our lead management software collects every enquiry in one place, assigns it, schedules follow-ups and shows conversion by source, for real estate, hospitals, coaching institutes, wholesalers and agencies.",
+      "faq": [
+        "Can New Town real estate developers track site visits?",
+        "Yes. Leads, site visits and follow-ups are tracked for every enquiry, with source-wise reports."
+      ]
+    }
+  }
+}

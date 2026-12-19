@@ -1,4 +1,4 @@
-/* Lean main.js for the NestHR (attendance) pages: only what these pages use.
+/* Lean main.js for the Nest HR (attendance) pages: only what these pages use.
    Shared site-wide script stays in main.js. */
 (function () {
   var d = document,

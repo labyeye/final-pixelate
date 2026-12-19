@@ -180,6 +180,11 @@
     loop = n >= 3;
     const all = loop ? [...list, ...list, ...list] : list;
     track.innerHTML = all.map(cardHtml).join("");
+    // loop copies are visual only; keep one set for screen readers and crawlers
+    if (loop)
+      [...track.children].forEach((c, i) => {
+        if (i < n || i >= 2 * n) c.setAttribute("aria-hidden", "true");
+      });
     idx = loop ? n : 0;
     [...track.children].forEach((c, i) =>
       c.addEventListener("click", () => {

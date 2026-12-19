@@ -2,7 +2,8 @@
   "name": "Sheohar",
   "profile": [
     "Sheohar is Bihar's smallest district, carved out of Sitamarhi in 1994, and lies in the Bagmati river basin between Sitamarhi, Muzaffarpur and East Champaran. The Bagmati floods regularly during the monsoon, shaping farming patterns, road access and the rhythm of the local economy.",
-    "Most people in the district depend on paddy, wheat, maize and sugarcane farming, and many families have members working in Delhi, Punjab and other states. Sheohar town and blocks like Piprahi, Purnahiya and Tariyani have a growing number of private schools, clinics and shops that serve a population which until recently had to travel to Sitamarhi or Muzaffarpur for most needs."
+    "Most people in the district depend on paddy, wheat, maize and sugarcane farming, and many families have members working in Delhi, Punjab and other states. Sheohar town and blocks like Piprahi, Purnahiya and Tariyani have a growing number of private schools, clinics and shops that serve a population which until recently had to travel to Sitamarhi or Muzaffarpur for most needs.",
+    "Sheohar is Bihar's smallest district by area, lying on the Bagmati near the Nepal border and close to Sitamarhi. It is almost entirely rural, with farming families growing paddy, sugarcane and vegetables, and many households have members working in other states. Sheohar town is the main market for Piprahi, Purnahiya, Tariyani and Dumri Katsari."
   ],
   "sectors": [
     "Agriculture",
@@ -145,5 +146,6 @@
         "Yes. Even a few missed enquiries a month can mean lost income, and the software makes sure each one is followed up."
       ]
     }
-  }
+  },
+  "seasons": "Sheohar's business year follows the paddy harvest and sugarcane season, and Bagmati floods from July to September can cut off villages. Chhath, Durga Puja and the return of migrant workers for festivals bring the main retail peaks, the wedding season from November to February keeps markets busy, and Vivah Panchami celebrations in nearby Sitamarhi draw pilgrims through the district."
 }

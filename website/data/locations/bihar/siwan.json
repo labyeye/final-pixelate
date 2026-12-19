@@ -2,7 +2,8 @@
   "name": "Siwan",
   "profile": [
     "Siwan, in north-western Bihar near the Uttar Pradesh border, is one of the state's best-known remittance districts. A very large number of households have someone working in Saudi Arabia, the UAE, Qatar or Kuwait, and money sent home has funded new houses, market complexes, private schools and hospitals across the town and in blocks like Mairwa and Maharajganj.",
-    "The district is the birthplace of Dr Rajendra Prasad, India's first President, whose ancestral home at Ziradei is a national memorial. Siwan's economy is built on retail, construction, education and services rather than industry, and gold, garments and building materials shops do especially well around festivals and the wedding season."
+    "The district is the birthplace of Dr Rajendra Prasad, India's first President, whose ancestral home at Ziradei is a national memorial. Siwan's economy is built on retail, construction, education and services rather than industry, and gold, garments and building materials shops do especially well around festivals and the wedding season.",
+    "Siwan has one of Bihar's highest shares of families with members working in the Gulf, and money sent home from Saudi Arabia, Qatar, the UAE and Kuwait has built a busy market for construction, jewellery, electronics and vehicles. Dr. Rajendra Prasad, India's first President, was born at Ziradei in the district, and the town is a market for Maharajganj, Mairwa and villages along the UP border."
   ],
   "sectors": [
     "Construction & building materials",
@@ -147,5 +148,6 @@
         "Yes. Leads can be tagged by country or source, so staff can follow up at times that suit the customer's time zone."
       ]
     }
-  }
+  },
+  "seasons": "Siwan's retail is busiest when migrant workers come home, typically around Eid, Chhath and the wedding season from November to February. Construction booms after the monsoon, and gold and electronics sales spike before weddings and festivals. Durga Puja and Chhath bring the main autumn rush, and many families plan school admissions in March and April, which brings enquiries for schools and coaching centres."
 }

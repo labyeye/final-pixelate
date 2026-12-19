@@ -2,7 +2,8 @@
   "name": "Motihari",
   "profile": [
     "Motihari is the headquarters of East Champaran, where Mahatma Gandhi's 1917 Champaran Satyagraha began; the Gandhi Memorial and Mahatma Gandhi Central University keep that link alive. The town is also the birthplace of George Orwell, and the district contains the Kesaria Stupa, one of the tallest excavated Buddhist stupas in the world.",
-    "East Champaran's most important commercial point is Raxaul, the main road and rail crossing between India and Nepal, facing Birgunj. A large share of India-Nepal trade passes through here, supporting clearing agents, transporters, warehouses and wholesalers, while Motihari itself serves as the district's market, education and healthcare centre."
+    "East Champaran's most important commercial point is Raxaul, the main road and rail crossing between India and Nepal, facing Birgunj. A large share of India-Nepal trade passes through here, supporting clearing agents, transporters, warehouses and wholesalers, while Motihari itself serves as the district's market, education and healthcare centre.",
+    "Motihari, the headquarters of East Champaran, is close to the Nepal border at Raxaul, India's busiest land route into Nepal, so traders and transporters move goods across the border every day. Mahatma Gandhi launched his first satyagraha in India here in 1917, and George Orwell was born in the town in 1903. The Kesaria stupa, among the tallest Buddhist stupas in the world, lies in the district."
   ],
   "sectors": [
     "India-Nepal trade (Raxaul)",
@@ -147,5 +148,6 @@
         "Yes. International numbers are supported, and leads can be tagged by country."
       ]
     }
-  }
+  },
+  "seasons": "Motihari's trade is busiest in the sugarcane crushing season from November to April, when sugar mills in the district buy cane and farmers have cash to spend. Cross-border trade through Raxaul peaks before Dashain and Tihar in Nepal and before Chhath and Durga Puja on the Indian side. The wedding season from November to February, and monsoon floods from the Gandak and Bagmati, also shape the local business calendar."
 }

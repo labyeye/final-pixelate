@@ -2,7 +2,8 @@
   "name": "Katihar",
   "profile": [
     "Katihar is one of the most important railway junctions in eastern India and the headquarters of a division of the Northeast Frontier Railway, linking Bihar with Bengal, Assam and the North-East. Lines to Barauni, Malda, Siliguri and Jogbani meet here, and the railway is a major employer.",
-    "The district was historically known for jute mills, and it remains a significant producer of makhana, maize and bananas. Manihari on the Ganga, Barsoi and Kursela are busy market towns, and Katihar's medical college and hospitals serve patients from across Seemanchal and nearby Bengal."
+    "The district was historically known for jute mills, and it remains a significant producer of makhana, maize and bananas. Manihari on the Ganga, Barsoi and Kursela are busy market towns, and Katihar's medical college and hospitals serve patients from across Seemanchal and nearby Bengal.",
+    "Katihar is one of north-east Bihar's main railway junctions, with routes to Siliguri, Guwahati, Kolkata and Patna, which makes it a trading and transport hub. The district grows maize, jute and makhana, and has jute mills and rice mills. Katihar's markets serve Barsoi, Manihari, Kadwa and Pranpur, and the town has a mixed population of Hindi, Bengali, Surjapuri and Maithili speakers."
   ],
   "sectors": [
     "Railways (NFR division)",
@@ -147,5 +148,6 @@
         "Yes. B2B and retail leads can have separate pipelines."
       ]
     }
-  }
+  },
+  "seasons": "Katihar's trade peaks during the maize harvest from March to May and the makhana season after the monsoon, when traders and processors are busiest. Durga Puja is celebrated on a large scale, and Chhath and the wedding season from November to February are the main retail peaks. Floods from the Ganga, Kosi and Mahananda can disrupt trade and transport between July and September."
 }

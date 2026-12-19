@@ -5,7 +5,7 @@ PRODUCT = '../products/attendance-payroll-software.html'
 GUIDES = [
 {
 'slug': 'pf-esi-calculation-guide',
-'title': 'PF & ESI Calculation Guide for Employers (2026) | NestHR',
+'title': 'PF & ESI Calculation Guide for Employers (2026) | Nest HR',
 'h1': 'PF and ESI Calculation: A Simple Guide for Employers',
 'desc': 'How to calculate PF and ESI for employees in India: who is covered, 2026 rates, the 50% wage rule, three worked salary examples and due dates.',
 'sub': 'Who is covered, what the rates are, and three worked salary examples. Updated 14 December 2026.',
@@ -106,8 +106,8 @@ GUIDES = [
 <li>New joiners without a UAN or with incomplete KYC, which holds up the monthly ECR.</li>
 </ol>
 
-<h2>How NestHR handles this</h2>
-<p><a href="{PRODUCT}">NestHR</a> keeps attendance, leave and overtime in the same system as payroll. When you run payroll it calculates PF, ESI and TDS from the days actually worked, so the working in the examples above happens for every employee automatically. Payslips go to employees on WhatsApp. NestHR is free for up to 10 employees.</p>
+<h2>How Nest HR handles this</h2>
+<p><a href="{PRODUCT}">Nest HR</a> keeps attendance, leave and overtime in the same system as payroll. When you run payroll it calculates PF, ESI and TDS from the days actually worked, so the working in the examples above happens for every employee automatically. Payslips go to employees on WhatsApp. Nest HR is free for up to 10 employees.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Is PF deducted on gross salary?</h3>
@@ -120,7 +120,7 @@ GUIDES = [
 },
 {
 'slug': 'biometric-vs-face-vs-gps-attendance',
-'title': 'Biometric vs Face vs GPS Attendance | NestHR Guide',
+'title': 'Biometric vs Face vs GPS Attendance | Nest HR Guide',
 'h1': 'Biometric vs Face Recognition vs GPS Attendance: Which Should You Use?',
 'desc': 'Compare fingerprint biometric, face recognition and GPS mobile attendance on cost, accuracy, field staff and privacy, with recommendations by business type.',
 'sub': 'A plain comparison of cost, accuracy and fit for offices, factories, shops and field teams. Updated 14 December 2026.',
@@ -186,8 +186,8 @@ GUIDES = [
 </ul>
 <p>For the software side of the cost, see our <a href="attendance-payroll-software-price-india.html">attendance and payroll software price guide</a>.</p>
 
-<h2>How NestHR supports all three</h2>
-<p>With <a href="{PRODUCT}">NestHR</a>, employees can mark attendance on their phones with GPS or face recognition, and existing fingerprint devices can be synced. All punches go into one attendance register with leave, shifts and regularisation requests, and payroll is calculated from it. It is free for up to 10 employees.</p>
+<h2>How Nest HR supports all three</h2>
+<p>With <a href="{PRODUCT}">Nest HR</a>, employees can mark attendance on their phones with GPS or face recognition, and existing fingerprint devices can be synced. All punches go into one attendance register with leave, shifts and regularisation requests, and payroll is calculated from it. It is free for up to 10 employees.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>Is face recognition attendance accurate?</h3>
@@ -255,13 +255,13 @@ GUIDES = [
 <h2>Is free software enough?</h2>
 <p>For a team under about 10 people, often yes. Free plans usually limit the number of employees or leave out payroll. Once you need payroll with PF and ESI, or more than one branch, a paid plan usually costs less than the hours spent fixing spreadsheets. Our <a href="pf-esi-calculation-guide.html">PF and ESI calculation guide</a> shows the working that payroll software automates.</p>
 
-<h2>What NestHR costs</h2>
-<p><a href="{PRODUCT}">NestHR</a> uses simple yearly slabs with every feature included:</p>
+<h2>What Nest HR costs</h2>
+<p><a href="{PRODUCT}">Nest HR</a> uses simple yearly slabs with every feature included:</p>
 <ul>
 <li>Up to 10 employees: free</li>
 <li>11 to 25 employees: ₹8,500 a year</li>
 <li>26 to 50 employees: ₹15,500 a year</li>
-<li>Larger teams: see the calculator on the <a href="{PRODUCT}">NestHR page</a> or ask for a quote</li>
+<li>Larger teams: see the calculator on the <a href="{PRODUCT}">Nest HR page</a> or ask for a quote</li>
 </ul>
 <p>Prices exclude 18% GST. GPS, face recognition, payroll and WhatsApp payslips are part of the plan, not add-ons.</p>
 

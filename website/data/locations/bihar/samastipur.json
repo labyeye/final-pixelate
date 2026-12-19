@@ -2,7 +2,8 @@
   "name": "Samastipur",
   "profile": [
     "Samastipur is a major railway town in North Bihar and the headquarters of a division of the East Central Railway, which brings a large population of railway employees and contractors. The district sits between Muzaffarpur, Darbhanga and Begusarai, and its roads and rail lines carry much of the traffic between North Bihar and the Ganga crossings.",
-    "The district is one of Bihar's strongest agricultural areas, known for tobacco, maize, vegetables and turmeric, and Pusa is home to Dr Rajendra Prasad Central Agricultural University, one of India's oldest agricultural research centres. Samastipur town, Dalsinghsarai, Rosera and Patori are busy market towns serving this farming economy."
+    "The district is one of Bihar's strongest agricultural areas, known for tobacco, maize, vegetables and turmeric, and Pusa is home to Dr Rajendra Prasad Central Agricultural University, one of India's oldest agricultural research centres. Samastipur town, Dalsinghsarai, Rosera and Patori are busy market towns serving this farming economy.",
+    "Samastipur is a railway division headquarters and an agricultural district known for tobacco, maize and vegetables. Dr. Rajendra Prasad Central Agricultural University at Pusa makes it a centre for farm research, and the town is a junction between Darbhanga, Muzaffarpur and Barauni. Its markets serve farming families from Rosera, Dalsinghsarai and Pusa, and many households have members working in other states."
   ],
   "sectors": [
     "Agriculture & agri inputs",
@@ -147,5 +148,6 @@
         "Yes. Leads collected at fairs can be entered and followed up like any other lead."
       ]
     }
-  }
+  },
+  "seasons": "Samastipur's trade follows the maize harvest in spring and the tobacco season, when traders and processors are busiest. Kisan melas at Pusa draw farmers from across Bihar. Chhath, Durga Puja and the wedding season from November to February drive the main retail peaks, and floods in parts of the district during the monsoon can slow rural business."
 }

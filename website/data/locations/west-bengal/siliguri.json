@@ -1,0 +1,155 @@
+{
+  "name": "Siliguri",
+  "profile": [
+    "Siliguri is the gateway to north-east India, Sikkim, Darjeeling, Nepal, Bhutan and Bangladesh. It sits in the narrow Siliguri Corridor, also called the Chicken's Neck, and almost all road and rail traffic to the north-east passes through it, which makes it a major trading and logistics hub.",
+    "The city's economy is built on tea from the Darjeeling hills and the Dooars, tourism to Darjeeling, Sikkim and the Dooars forests, timber, wholesale trade and transport. Sevoke Road, Hill Cart Road and Bidhan Market are busy commercial areas, and the city has grown quickly into north Bengal's main centre for education and healthcare.",
+    "Siliguri's customers come from far beyond the city: tourists in transit through New Jalpaiguri station and Bagdogra airport, traders from Sikkim, Bhutan and Nepal, students from the hills and patients from Bihar's Kishanganj and Purnia. Bengali, Hindi and Nepali are all widely spoken. The city's trade calendar follows the tourist seasons in spring and autumn and the tea flush seasons, and many businesses serve customers who will never visit in person."
+  ],
+  "sectors": [
+    "Tea",
+    "Tourism & travel",
+    "Logistics & transport",
+    "Wholesale trade",
+    "Healthcare",
+    "Education",
+    "Hospitality"
+  ],
+  "areas": [
+    "Sevoke Road",
+    "Hill Cart Road",
+    "Bidhan Market",
+    "Pradhan Nagar",
+    "Matigara",
+    "Bagdogra",
+    "Champasari",
+    "Siliguri Junction",
+    "Salugara",
+    "Dagapur"
+  ],
+  "nearby": ["jalpaiguri", "malda", "kolkata", "krishnanagar"],
+  "visit_faq": [
+    "Do you work with Siliguri businesses remotely?",
+    "Yes. Siliguri projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Siliguri businesses serve tourists heading to Darjeeling and Sikkim, buyers of tea, traders across the north-east, and a growing local population. We build sites for tour operators with packages and booking, tea estates and traders, hotels near NJP and Bagdogra, and schools and hospitals.",
+      "faq": [
+        "Can a Siliguri tour operator take bookings online?",
+        "Yes. A website with Darjeeling, Sikkim and Dooars packages, permit information, prices and online booking brings direct enquiries from tourists across India."
+      ]
+    },
+    "app-development": {
+      "angle": "Siliguri's tourism and logistics sectors need apps for bookings, cab dispatch, tracking and field work. We build Android and iOS apps for travel operators, transporters, retailers and clinics, with Bengali, Hindi and Nepali options where needed.",
+      "faq": [
+        "Can Siliguri taxi operators get a booking app?",
+        "Yes. Tourists book cabs to Darjeeling, Gangtok and the Dooars, and operators assign drivers and track trips."
+      ]
+    },
+    "software-development": {
+      "angle": "Siliguri wholesalers, tea traders and transporters manage inventory, auctions, consignments and credit across a wide region. We build custom inventory, order, tea procurement and logistics software.",
+      "faq": [
+        "Can you build software for a Siliguri tea trader?",
+        "Yes. We track purchases, grades, stock, sales and payments."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Siliguri businesses compete for tourists planning trips and customers across north Bengal and Sikkim. We run SEO, Google Ads, Meta ads and Google Business Profile management, with tourism campaigns timed for summer and the October to December season.",
+      "faq": [
+        "When should Siliguri tour operators advertise?",
+        "Before summer holidays and the Puja to winter season, when tourists plan trips to Darjeeling and Sikkim."
+      ]
+    },
+    "content-creation": {
+      "angle": "Siliguri content can show the hills, tea gardens, the Teesta, the Dooars forests and the toy train. We shoot reels, travel videos, hotel walkthroughs and product shoots for tea brands.",
+      "faq": [
+        "Can you shoot tea garden content for a Siliguri tea brand?",
+        "Yes. We shoot gardens, plucking, processing and products for social media and online stores."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Siliguri users include tourists, traders and local families who speak Bengali, Hindi or Nepali. We design simple multilingual interfaces.",
+      "faq": [
+        "Can you design interfaces in Nepali?",
+        "Yes. We can design Nepali, Bengali, Hindi and English interfaces."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Siliguri tourism sites must stay online during peak booking months. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you update package prices on a Siliguri travel site?",
+        "Yes. We update packages, prices and photos quickly."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Siliguri's schools serve local families, traders' children and students from the hills, Dooars and Sikkim, many in hostels. Our school software manages admissions, hostels, fees, attendance, exams and buses, and keeps parents informed in Bengali, Hindi and English.",
+      "faq": [
+        "Can Siliguri schools manage hostel students from the hills?",
+        "Yes. Hostels, attendance, fees and parent updates are managed together."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Siliguri is north Bengal's coaching hub for JEE, NEET, WBJEE, WBCS and banking, with students from Jalpaiguri, Cooch Behar, Darjeeling, Sikkim and Bihar's Kishanganj. Our academy software manages enquiries, batches, fees, attendance and tests, and shares results with parents.",
+      "faq": [
+        "Can Siliguri institutes manage students from other districts?",
+        "Yes. Parents get results and attendance by SMS or app, wherever they live."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Siliguri clinics serve patients from north Bengal, Sikkim, Bihar's border districts, Nepal and Bhutan. Our clinic software manages appointments, records, prescriptions and billing, and sends follow-up reminders.",
+      "faq": [
+        "Can Siliguri clinics manage patients from Nepal and Bhutan?",
+        "Yes. Advance bookings, records and reminders support patients who travel."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Siliguri's gyms serve students, young professionals and army personnel from nearby cantonments. Our gym software manages memberships, renewals, payments and attendance, and sends reminders before plans lapse.",
+      "faq": [
+        "Can Siliguri gyms manage multiple branches?",
+        "Yes. Branches are managed from one dashboard."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Siliguri hotels host tourists in transit to Darjeeling, Sikkim and the Dooars, traders and business travellers near NJP and Bagdogra. Our hotel software handles OTA and direct bookings, tour packages, GST billing and housekeeping.",
+      "faq": [
+        "Can Siliguri hotels sell tour packages?",
+        "Yes. Packages with rooms, cabs and sightseeing can be sold and billed."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Siliguri serve students preparing for WBCS, SSC, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Siliguri reading rooms send fee reminders?",
+        "Yes. Reminders go automatically."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Siliguri transporters carry goods to Assam, the north-east, Sikkim, Bhutan and Nepal, and tourist operators run cabs to the hills. Our transport software records consignments, trips, fuel, tolls, driver advances and freight, and manages tourist cab bookings.",
+      "faq": [
+        "Can Siliguri transporters manage north-east trips?",
+        "Yes. Long trips, multiple drops, freight and payments are tracked."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Siliguri tea estates, warehouses, hotels and hospitals employ many staff on shifts and seasons. Our attendance software supports biometric devices and phone check-ins, seasonal staff and payroll.",
+      "faq": [
+        "Can tea estates near Siliguri track worker attendance?",
+        "Yes. Attendance and wages are tracked by section and day."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Siliguri distributors supply shops across north Bengal, Sikkim and beyond. Our FMCG software manages stock, orders, schemes, credit and GST billing, including interstate billing for Sikkim.",
+      "faq": [
+        "Can Siliguri distributors bill retailers in Sikkim?",
+        "Yes. Interstate GST billing is supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Siliguri tour operators, hotels, schools and wholesalers get enquiries from many channels. Our lead management software organises enquiries, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can Siliguri tour operators track enquiries?",
+        "Yes. Each enquiry is tracked until booking."
+      ]
+    }
+  }
+}

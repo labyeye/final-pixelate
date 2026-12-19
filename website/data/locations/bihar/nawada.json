@@ -2,7 +2,8 @@
   "name": "Nawada",
   "profile": [
     "Nawada lies in the south of Bihar along the Jharkhand border, between Gaya, Nalanda and Jamui. The district is known for Kakolat waterfall, a popular picnic spot and the site of a traditional Bisua bathing fair, and it sits close to the Rajgir hills and the Jain pilgrimage centre at Pawapuri.",
-    "Nawada's economy is largely agricultural, with paddy, wheat and vegetables, and Warisaliganj has a cooperative sugar mill heritage. Hisua and Warisaliganj are busy market towns, and Nawada's position on the road between Bihar Sharif and Jharkhand makes it a trading point for goods moving between the two states."
+    "Nawada's economy is largely agricultural, with paddy, wheat and vegetables, and Warisaliganj has a cooperative sugar mill heritage. Hisua and Warisaliganj are busy market towns, and Nawada's position on the road between Bihar Sharif and Jharkhand makes it a trading point for goods moving between the two states.",
+    "Nawada lies in south Bihar near the Jharkhand border and the Rajgir hills, and the district has the Kakolat waterfall, one of Bihar's most visited, and Jain sites at Gunawa. Its markets serve Hisua, Warisaliganj, Rajauli and Pakribarawan, and many families have members working in Kolkata, Delhi and Gujarat. The new Rajgir-Nawada rail link and highway improvements have boosted trade."
   ],
   "sectors": [
     "Agriculture & vegetables",
@@ -147,5 +148,6 @@
         "Yes. Leads can be tagged by state or district."
       ]
     }
-  }
+  },
+  "seasons": "Nawada's summer brings visitors to the Kakolat waterfall, where the Kakolat Mela draws crowds around Chaitra Sankranti in April. The paddy harvest and the onion and vegetable season bring cash into rural markets, and Chhath, Durga Puja and the wedding season from November to February are the main retail peaks."
 }

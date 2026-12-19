@@ -1,0 +1,154 @@
+{
+  "name": "Asansol",
+  "profile": [
+    "Asansol is West Bengal's second-largest city and the heart of the Raniganj coalfield, where coal mining in India began in the 18th century. Eastern Coalfields Limited has its headquarters nearby at Sanctoria, and the IISCO steel plant at Burnpur, now part of SAIL, is a major employer.",
+    "Asansol is also a key railway division and junction on the Howrah-Delhi line, and sits on NH-19 near the Jharkhand border. Trade, transport, coal-related services, education and healthcare make up much of the economy, with busy markets on GT Road and in Burnpur.",
+    "Asansol's customer base is unusually mixed. Bengali, Hindi and Urdu-speaking families live side by side, many with roots in Bihar and Jharkhand who came to work in the mines, railways and steel plant. The city sits right on the Jharkhand border at Barakar, so shops, hospitals and schools draw customers from Dhanbad and Chirkunda as well. Businesses here often need bilingual websites and messages, credit-based billing for traders, and software that handles both coal-belt contractors and ordinary retail customers."
+  ],
+  "sectors": [
+    "Coal mining",
+    "Steel",
+    "Railways & transport",
+    "Trade",
+    "Education",
+    "Healthcare"
+  ],
+  "areas": [
+    "GT Road",
+    "Burnpur",
+    "Kalyanpur",
+    "Apcar Garden",
+    "Hirapur",
+    "Raniganj",
+    "Kulti",
+    "Jamuria",
+    "Barakar",
+    "Chelidanga"
+  ],
+  "nearby": ["durgapur", "bardhaman", "bankura", "kolkata"],
+  "visit_faq": [
+    "Do you work with Asansol businesses remotely?",
+    "Yes. Asansol projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Asansol's coal service companies, transporters, schools, hospitals and GT Road shops need a credible online presence. We build sites for contractors with projects and certifications, schools and hospitals, and local retailers.",
+      "faq": [
+        "Can an Asansol coal contractor get a professional website?",
+        "Yes. A site with machinery, safety records, past projects and certifications helps with tenders and client checks."
+      ]
+    },
+    "app-development": {
+      "angle": "Asansol's coal and transport sectors need apps for site reports and fleet tracking, and families use apps for school and healthcare. We build Android and iOS apps, with offline support for mining sites.",
+      "faq": [
+        "Can apps work in Raniganj mining areas?",
+        "Yes. Offline-first apps sync when the network returns."
+      ]
+    },
+    "software-development": {
+      "angle": "Asansol contractors and transporters manage machines, fuel, production and billing across sites. We build custom software for these workflows.",
+      "faq": [
+        "Can you build equipment tracking software for an Asansol contractor?",
+        "Yes. Machine hours, fuel and production are tracked per site."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Asansol businesses compete for customers in the city and across the coal belt. We run SEO, Google Ads, Meta ads and Google Business Profile management.",
+      "faq": [
+        "Can digital marketing reach customers in Raniganj and Kulti?",
+        "Yes. Location targeting reaches the whole coal belt."
+      ]
+    },
+    "content-creation": {
+      "angle": "Asansol content can show local businesses, schools and hospitals. We shoot reels, testimonials and brand videos.",
+      "faq": [
+        "Can you shoot hospital videos in Asansol?",
+        "Yes. Doctor interviews, facility tours and patient testimonials."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Asansol users speak Bengali and Hindi. We design simple bilingual interfaces.",
+      "faq": [
+        "Do you design Hindi and Bengali apps?",
+        "Yes. Both languages, with simple flows."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Asansol websites need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you host an Asansol school website?",
+        "Yes. We host it and update notices and results."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Asansol's schools serve families of ECL, IISCO and railway employees, traders and families across Raniganj, Kulti and Jamuria, teaching in Bengali, Hindi and English media. Our school software manages admissions, fees, attendance, exams and buses, and keeps parents informed in their language.",
+      "faq": [
+        "Can Asansol schools send messages in Hindi and Bengali?",
+        "Yes. Messages can be sent in either language."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Asansol coaching centres prepare students for JEE, NEET, WBJEE, railway and banking exams. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can Asansol coaching centres run test series?",
+        "Yes. Tests, results and rankings are managed."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Asansol clinics serve coal belt workers, railway families and patients from nearby Jharkhand. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can Asansol clinics send reminders?",
+        "Yes. Follow-up reminders go by SMS or WhatsApp."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Asansol's gyms serve students, young professionals and railway and plant staff. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can Asansol gyms track payments?",
+        "Yes. Payments and dues are tracked automatically."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Asansol hotels host coal and steel company visitors, railway travellers and wedding guests. Our hotel software handles corporate and OTA bookings, GST billing and housekeeping.",
+      "faq": [
+        "Can Asansol hotels manage corporate guests?",
+        "Yes. Corporate accounts and GST invoices are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Asansol serve students preparing for railway, SSC, banking and WBCS exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Asansol libraries manage seats by shift?",
+        "Yes. Shifts, seats and fees are tracked."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Asansol transporters carry coal, steel and goods along NH-19. Our transport software records trips, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can Asansol transporters track profit per truck?",
+        "Yes. Income and expenses per truck are reported."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Asansol coal contractors and factories employ shift and contract workers. Our attendance software supports biometric devices, phone check-ins, shifts and payroll.",
+      "faq": [
+        "Can Asansol contractors record site attendance?",
+        "Yes. Supervisors record attendance on a phone with location."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Asansol distributors supply shops across the coal belt, from Barakar to Raniganj. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Asansol distributors take mobile orders?",
+        "Yes. Salesmen take orders on mobile."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Asansol contractors, schools and hospitals get enquiries from many channels. Our lead management software organises enquiries, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can Asansol businesses track follow-ups?",
+        "Yes. Follow-ups are scheduled and tracked."
+      ]
+    }
+  }
+}

@@ -17,7 +17,7 @@ CSS_HREF = "../../../../css/blocks/lc-local.css"
 
 LC_RE = re.compile(r'<section class="lc" id="local-context">.*?</section>', re.S)
 MARK_RE = re.compile(r"<!--lc-start-->.*?<!--lc-end-->", re.S)
-CSS_RE = re.compile(r'<link rel="stylesheet" href="[^"]*css/blocks/lc-[a-z0-9]+\.css">')
+CSS_RE = re.compile(r'<link\s+rel="stylesheet"\s+href="[^"]*css/blocks/lc-[a-z0-9]+\.css"\s*/?>')
 
 
 def esc(s):
@@ -51,6 +51,9 @@ def build(state, city, data, kind, slug, old_block, names):
         f"\n          <details class=\"lc-faq\"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs)
     sectors = "".join(f"<li>{esc(s)}</li>" for s in data["sectors"])
     areas = "".join(f"<li>{esc(s)}</li>" for s in data["areas"])
+    seasons_html = (f"""
+            <h3>Business seasons in {esc(cname)}</h3>
+            <p>{esc(data["seasons"])}</p>""" if data.get("seasons") else "")
     near_html = (f"""
             <h3>{esc(label)} in nearby cities</h3>
             <ul class="lc-chips lc-links">{''.join(nearby)}</ul>""" if nearby else "")
@@ -69,7 +72,7 @@ def build(state, city, data, kind, slug, old_block, names):
             <h3>Key sectors in {esc(cname)}</h3>
             <ul class="lc-chips">{sectors}</ul>
             <h3>Areas we serve</h3>
-            <ul class="lc-chips">{areas}</ul>{near_html}
+            <ul class="lc-chips">{areas}</ul>{seasons_html}{near_html}
           </div>
         </div>
         <div class="lc-card lc-faqs">
