@@ -4998,12 +4998,22 @@ video {
 }
 
 /* Testimonials: tilted cards, focused card centred (rendered by js/review-modal.js) */
+.pn-t-wrap {
+  align-items: flex-start !important;
+}
+
 .pn-t-vp {
   overflow: hidden !important;
-  padding: 84px 0 36px !important;
+  padding: 76px 0 36px !important;
+  min-height: 496px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 .pn-t-track {
+  position: relative;
+  flex: 0 0 auto;
   display: flex !important;
   align-items: center;
   gap: 30px !important;
@@ -5017,6 +5027,7 @@ video {
 .pn-t-card {
   position: relative;
   flex: 0 0 clamp(250px, 24vw, 310px);
+  min-height: 290px;
   box-sizing: border-box;
   background: #e3ebff;
   color: #1b2440;
@@ -5110,7 +5121,10 @@ video {
 .pn-t-card.on .pn-t-msg {
   -webkit-line-clamp: unset;
   display: block;
-  overflow: visible;
+  max-height: 224px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
 }
 
 .pn-t-svc {
@@ -5128,12 +5142,17 @@ video {
 }
 
 .pn-t-wrap .carousel-btn {
+  align-self: flex-start;
+  margin-top: 244px;
   background: #fff !important;
   color: #1b2440 !important;
   border: 1px solid #d6dbe3 !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 @media (max-width: 640px) {
+  .pn-t-vp {
+    min-height: 440px;
+  }
   .pn-t-card {
     flex-basis: 76vw;
   }

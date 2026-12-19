@@ -167,6 +167,12 @@
   }
   function step(d) {
     const len = track.children.length;
+    if (!len) return;
+    if (loop && (idx + d >= len || idx + d < 0)) {
+      idx = ((idx - n) % n + n) % n + n;
+      place(false);
+      void track.offsetWidth;
+    }
     go(loop ? idx + d : (idx + d + len) % len);
   }
   function restart() {
@@ -174,10 +180,25 @@
     if (n > 1) timer = setInterval(() => step(1), 5000);
   }
 
+  function dedupeReviews(list) {
+    const best = new Map();
+    for (const r of list) {
+      const name = String(r.name || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const brandFirst = String(r.brand || "").trim().toLowerCase().split(/\s+/)[0] || "";
+      const key = name ? `${name}|${brandFirst}` : `raw|${Math.random()}`;
+      const prev = best.get(key);
+      if (!prev || String(r.message || "").length > String(prev.message || "").length) {
+        best.set(key, r);
+      }
+    }
+    return [...best.values()];
+  }
+
   function render(list) {
     items = list;
     n = list.length;
-    loop = n >= 3;
+    // Only clone for infinite loop when enough unique reviews fill the desktop viewport without visible repeats
+    loop = n >= 5;
     const all = loop ? [...list, ...list, ...list] : list;
     track.innerHTML = all.map(cardHtml).join("");
     // loop copies are visual only; keep one set for screen readers and crawlers
@@ -185,7 +206,7 @@
       [...track.children].forEach((c, i) => {
         if (i < n || i >= 2 * n) c.setAttribute("aria-hidden", "true");
       });
-    idx = loop ? n : 0;
+    idx = loop ? n : Math.floor((n - 1) / 2);
     [...track.children].forEach((c, i) =>
       c.addEventListener("click", () => {
         if (i !== idx) go(i);
@@ -268,11 +289,12 @@
       );
       if (!res.ok) throw new Error("fetch failed");
       const all = await res.json();
-      const list = all.filter(
+      const filtered = all.filter(
         (r) =>
           r.approved === true &&
           (!f.length || f.includes(String(r.workDone || "").toLowerCase())),
       );
+      const list = dedupeReviews(filtered);
       if (!list.length) {
         track.style.transform = "";
         track.innerHTML =
