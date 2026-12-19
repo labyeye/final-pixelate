@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/meetings/layout,_N_T_/(crm)/meetings/page,_N_T_/meetings"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGNybSk/meetings/__PAGE__",
+    "/!KGNybSk/meetings",
+    "/!KGNybSk",
+    "/_index",
+    "/_head"
+  ]
+}
