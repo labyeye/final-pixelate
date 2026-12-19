@@ -45,7 +45,7 @@ SEO optimization, social media marketing, content marketing, paid advertising, a
 - **Lead Generation Software**: CRM and sales pipeline management
 - **Library Management Software**: Book catalog, lending, and member management
 - **Transport Management Software**: Fleet and logistics tracking
-- **GST Billing Software**: Indian tax-compliant invoicing
+- **NestGST / Pixelate Billing (GST Billing Software)**: India's simplest billing app for chai tapris to enterprises — Non-GST, Composition & full GST (GSTR-1/3B), 1-tap POS, UPI QR, Khata, Stock, POs & Expenses. Plans from ₹299 to ₹1,999/month + 18% GST.
 
 Products URL: https://www.pixelatenest.com/pages/product.html
 

@@ -2719,6 +2719,175 @@ details.faq-item[open] .faq-answer {
   margin-top: 24px;
 }
 
+/* NestGST 4-plan sales-based monthly pricing grid */
+.nh-price-wrap.ng-four-wrap {
+  max-width: 1320px;
+}
+
+.nh-price-grid.ng-four-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  padding: 30px 22px 24px;
+  border: 2px solid #0f172a;
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 rgba(5, 75, 171, 0.16);
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 7px 7px 0 rgba(5, 75, 171, 0.24);
+}
+
+.nh-price-grid.ng-four-grid .nh-price-card.hl {
+  border-color: #054bab;
+  background: linear-gradient(180deg, #f3f8ff 0%, #ffffff 100%);
+  box-shadow: 6px 6px 0 #054bab;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-card.hl:hover {
+  box-shadow: 8px 8px 0 #054bab;
+}
+
+.nh-price-popular-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border: 2px solid #0f172a;
+  border-radius: 999px;
+  background: #fa731b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-plan {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-amt {
+  font-size: 34px;
+  font-weight: 800;
+  color: #054bab;
+  line-height: 1.05;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-amt small {
+  font-size: 14px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.nh-price-gst {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #c2410c;
+  text-transform: uppercase;
+}
+
+.nh-price-cap {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #eef4ff;
+  border: 1px solid rgba(5, 75, 171, 0.22);
+  color: #054bab;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nh-price-best {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-card ul {
+  margin: 16px 0 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  flex: 1 1 auto;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-card li {
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 5px 0 5px 22px;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-btn {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+  text-align: center;
+  padding: 12px 18px;
+  border: 2px solid #054bab;
+  border-radius: 12px;
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-card.hl .nh-price-btn {
+  background: #fa731b;
+  border-color: #0f172a;
+  color: #fff;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-btn:hover {
+  background: #033b88;
+  border-color: #033b88;
+  color: #fff;
+}
+
+.nh-price-grid.ng-four-grid .nh-price-card.hl .nh-price-btn:hover {
+  background: #e05a00;
+  border-color: #0f172a;
+}
+
+@media (max-width: 1080px) {
+  .nh-price-grid.ng-four-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .nh-price-grid.ng-four-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}
+
 .lc-sr-only {
   position: absolute;
   width: 1px;

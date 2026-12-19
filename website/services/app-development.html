@@ -68,7 +68,7 @@
       rel="stylesheet"
     />
     <link href="../css/global.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/services.css?v=proof1" />
+    <link rel="stylesheet" href="../css/services.css?v=proof2" />
 
     <link
       href="../assets/icons/favicon.ico"
@@ -1427,6 +1427,22 @@
     </section>
 
     <section class="hero">
+      <div class="portfolio-showcase-heading" style="text-align:center;max-width:760px;margin:0 auto 12px;padding:0 20px;">
+        <h2
+          style="
+            margin-bottom: 12px;
+            font-size: clamp(2rem, 4vw, 4.2rem);
+            color: var(--primary-900);
+            line-height: 1.15;
+          "
+        >
+          Portfolio Works
+        </h2>
+        <p class="portfolio-showcase-subtitle" style="margin:0 auto;color:#515152;">
+          Explore mobile apps we have built for startups and growing businesses
+          across iOS, Android, Flutter and React Native.
+        </p>
+      </div>
       <div class="pn-carousel-wrap">
         <div id="portfolio-grid" class="portfolio-grid pn-carousel"></div>
         <button class="pn-carousel-btn prev" aria-label="Previous project">
@@ -1629,7 +1645,7 @@
               try {
                 localStorage.setItem("pn_portfolio_item", JSON.stringify(it));
               } catch (err) {}
-              window.location.href = "portfolio-details.html";
+              window.location.href = "../pages/portfolio-details.html";
             });
 
             const buttonsContainer = document.createElement("div");
@@ -1654,6 +1670,8 @@
         function initCarousel(grid) {
           const cards = [...grid.children];
           const n = cards.length;
+          if (!n) return;
+          grid.style.height = "";
           const wrap = grid.parentElement;
           pnActive = 0;
 
@@ -1742,7 +1760,7 @@
             },
             {
               root: null,
-              threshold: 0.2,
+              threshold: 0.05,
               rootMargin: "0px",
             },
           );
@@ -1771,7 +1789,55 @@
       </script>
     </section>
 
-    <section class="pn-tech" aria-labelledby="pn-tech-title">
+        <link rel="stylesheet" href="../css/blocks/pn-process-video.css?v=2" />
+    <section class="pn-proc-sec" data-pn-proc-video="general-process.webm">
+      <div class="pn-proc-inner">
+        <span class="pn-proc-eyebrow">OUR PROCESS</span>
+        <h2 class="pn-proc-title">How We Build Your Vision</h2>
+        <p class="pn-proc-sub">From discovery and design to launch and ongoing support — a clear, step-by-step build process.</p>
+        <div class="pn-proc-frame">
+          <video
+            class="pn-proc-video"
+            src="../assets/videos/general-process.webm"
+            width="2172"
+            height="724"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+            aria-label="How We Build Your Vision"
+          ></video>
+        </div>
+        <div class="pn-proc-steps">
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Discovery &amp; Planning</h3>
+            <p class="pn-proc-step-desc">Align on goals, scope, and timeline before building.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">UI / UX Design</h3>
+            <p class="pn-proc-step-desc">Clean wireframes and layouts built for your users.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Development</h3>
+            <p class="pn-proc-step-desc">Fast, scalable code across web, mobile, and backend.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">QA &amp; Testing</h3>
+            <p class="pn-proc-step-desc">Thorough testing to keep every flow smooth and bug-free.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Launch &amp; Deployment</h3>
+            <p class="pn-proc-step-desc">Smooth go-live with hosting, domain, and setup.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Support &amp; Updates</h3>
+            <p class="pn-proc-step-desc">Ongoing fixes, maintenance, and growth updates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="pn-tech" aria-labelledby="pn-tech-title">
       <h2
         id="pn-tech-title"
         style="
@@ -2507,7 +2573,6 @@
           var singles = [
             { sel: ".offerings-section h2, .offerings-sub", cls: "ad-anim" },
             { sel: ".nh-proof-bubbles", cls: "ad-anim ad-anim-r" },
-            { sel: ".pn-carousel-wrap", cls: "ad-anim" },
             { sel: ".pn-tech h2, .pn-tech > p", cls: "ad-anim" },
             { sel: ".faq-headline", cls: "ad-anim" },
             { sel: ".testimonials-section .heading-wrap", cls: "ad-anim" },

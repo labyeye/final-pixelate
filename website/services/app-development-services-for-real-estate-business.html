@@ -68,7 +68,7 @@
       rel="stylesheet"
     />
     <link href="../css/global.css" rel="stylesheet" />
-    <link rel="stylesheet" href="../css/services.css?v=proof1" />
+    <link rel="stylesheet" href="../css/services.css?v=proof2" />
 
     <link
       href="../assets/icons/favicon.ico"
@@ -786,6 +786,7 @@
           </div>
         </div>
       </section>
+    </div>
 
       <!-- SECTION: Stats + floating brand logos -->
       <section class="offerings-section" aria-labelledby="offerings-headline">
@@ -810,7 +811,7 @@
               <div>
                 <img
                   loading="lazy"
-                  src="../assets/images/services/app/1.webp"
+                  src="../assets/images/services/app/1.webp?v=2"
                   alt="Consumer Mobile Apps"
                 />
                 <div class="offer-title">Consumer Mobile Apps</div>
@@ -834,7 +835,7 @@
               <div>
                 <img
                   loading="lazy"
-                  src="../assets/images/services/app/2.webp"
+                  src="../assets/images/services/app/2.webp?v=2"
                   alt="Cross-platform Apps"
                 />
                 <div class="offer-title">Cross-platform Apps</div>
@@ -858,7 +859,7 @@
               <div>
                 <img
                   loading="lazy"
-                  src="../assets/images/services/app/3.webp"
+                  src="../assets/images/services/app/3.webp?v=2"
                   alt="Enterprise Mobile Apps"
                 />
                 <div class="offer-title">Enterprise Mobile Apps</div>
@@ -1424,10 +1425,24 @@
           </div>
         </div>
       </section>
-      >
-    </div>
 
     <section class="hero">
+      <div class="portfolio-showcase-heading" style="text-align:center;max-width:760px;margin:0 auto 12px;padding:0 20px;">
+        <h2
+          style="
+            margin-bottom: 12px;
+            font-size: clamp(2rem, 4vw, 4.2rem);
+            color: var(--primary-900);
+            line-height: 1.15;
+          "
+        >
+          Portfolio Works
+        </h2>
+        <p class="portfolio-showcase-subtitle" style="margin:0 auto;color:#515152;">
+          Explore mobile apps we have built for startups and growing businesses
+          across iOS, Android, Flutter and React Native.
+        </p>
+      </div>
       <div class="pn-carousel-wrap">
         <div id="portfolio-grid" class="portfolio-grid pn-carousel"></div>
         <button class="pn-carousel-btn prev" aria-label="Previous project">
@@ -1617,7 +1632,7 @@
               try {
                 localStorage.setItem("pn_portfolio_item", JSON.stringify(it));
               } catch (err) {}
-              window.location.href = "portfolio-details.html";
+              window.location.href = "../pages/portfolio-details.html";
             });
 
             const buttonsContainer = document.createElement("div");
@@ -1642,6 +1657,8 @@
         function initCarousel(grid) {
           const cards = [...grid.children];
           const n = cards.length;
+          if (!n) return;
+          grid.style.height = "";
           const wrap = grid.parentElement;
           pnActive = 0;
 
@@ -1730,7 +1747,7 @@
             },
             {
               root: null,
-              threshold: 0.2,
+              threshold: 0.05,
               rootMargin: "0px",
             },
           );
@@ -1757,6 +1774,209 @@
           });
         });
       </script>
+    </section>
+
+        <link rel="stylesheet" href="../css/blocks/pn-process-video.css?v=2" />
+    <section class="pn-proc-sec" data-pn-proc-video="general-process.webm">
+      <div class="pn-proc-inner">
+        <span class="pn-proc-eyebrow">OUR PROCESS</span>
+        <h2 class="pn-proc-title">How We Build Your Vision</h2>
+        <p class="pn-proc-sub">From discovery and design to launch and ongoing support — a clear, step-by-step build process.</p>
+        <div class="pn-proc-frame">
+          <video
+            class="pn-proc-video"
+            src="../assets/videos/general-process.webm"
+            width="2172"
+            height="724"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+            aria-label="How We Build Your Vision"
+          ></video>
+        </div>
+        <div class="pn-proc-steps">
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Discovery &amp; Planning</h3>
+            <p class="pn-proc-step-desc">Align on goals, scope, and timeline before building.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">UI / UX Design</h3>
+            <p class="pn-proc-step-desc">Clean wireframes and layouts built for your users.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Development</h3>
+            <p class="pn-proc-step-desc">Fast, scalable code across web, mobile, and backend.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">QA &amp; Testing</h3>
+            <p class="pn-proc-step-desc">Thorough testing to keep every flow smooth and bug-free.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Launch &amp; Deployment</h3>
+            <p class="pn-proc-step-desc">Smooth go-live with hosting, domain, and setup.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Support &amp; Updates</h3>
+            <p class="pn-proc-step-desc">Ongoing fixes, maintenance, and growth updates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+<section class="pn-tech" aria-labelledby="pn-tech-title">
+      <h2
+        id="pn-tech-title"
+        style="
+          margin-bottom: 12px;
+          font-size: clamp(2rem, 4vw, 5rem);
+          color: var(--primary-900);
+          line-height: 1.2;
+        "
+      >
+        Our Technologies
+      </h2>
+      <p>
+        We use modern, secure and well-maintained technologies so your mobile
+        app stays fast, scalable and easy to manage.
+      </p>
+      <ul class="pn-tech-grid">
+        <li>
+          <img
+            src="../assets/images/tech/flutter.svg"
+            alt="Flutter logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>Flutter</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/react.svg"
+            alt="React Native logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>React Native</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/firebase.svg"
+            alt="Firebase logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>Firebase</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/nodejs.svg"
+            alt="Node.js logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>Node.js</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/python.svg"
+            alt="Python logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>Python</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/spring.svg"
+            alt="Spring Boot logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>Spring Boot</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/java.svg"
+            alt="Java logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>Java</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/javascript.svg"
+            alt="JavaScript logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>JavaScript</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/typescript.svg"
+            alt="TypeScript logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>TypeScript</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/aws.svg"
+            alt="AWS logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>AWS</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/mongodb.svg"
+            alt="MongoDB logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>MongoDB</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/postgresql.svg"
+            alt="PostgreSQL logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>PostgreSQL</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/mysql.svg"
+            alt="MySQL logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>MySQL</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/docker.svg"
+            alt="Docker logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>Docker</span>
+        </li>
+        <li>
+          <img
+            src="../assets/images/tech/git.svg"
+            alt="Git logo"
+            width="52"
+            height="52"
+            loading="lazy"
+          /><span>Git</span>
+        </li>
+      </ul>
     </section>
 
     <div class="pricing-faq-wrap">
@@ -2547,6 +2767,88 @@
             obs.observe(el);
           }
         });
+      })();
+    </script>
+    <script>
+      (function () {
+        if (window.__pnAdAnimInit) return;
+        window.__pnAdAnimInit = true;
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var style = document.createElement("style");
+        style.textContent =
+          ".ad-anim{opacity:0;transform:translate3d(0,28px,0);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}" +
+          ".ad-anim-l{transform:translate3d(-38px,0,0)}" +
+          ".ad-anim-r{transform:translate3d(38px,0,0)}" +
+          ".ad-anim.in-view{opacity:1;transform:none}" +
+          "@media(prefers-reduced-motion:reduce){.ad-anim,.slide-up,.slide-left,.slide-right,.section-animate{opacity:1!important;transform:none!important;transition:none!important}}";
+        document.head.appendChild(style);
+
+        function initAnimations() {
+          var staggerGroups = [
+            { sel: ".offer-card", cls: "ad-anim", step: 90 },
+            { sel: ".nh-proof-card", cls: "ad-anim", step: 70 },
+            { sel: ".pn-tech-grid li", cls: "ad-anim", step: 35 },
+            { sel: ".faq-section details", cls: "ad-anim", step: 60 },
+            { sel: ".crm-card", cls: "ad-anim", step: 60 },
+          ];
+          var singles = [
+            { sel: ".offerings-section h2, .offerings-sub", cls: "ad-anim" },
+            { sel: ".nh-proof-bubbles", cls: "ad-anim ad-anim-r" },
+            { sel: ".portfolio-showcase-heading", cls: "ad-anim" },
+            { sel: ".pn-tech h2, .pn-tech > p", cls: "ad-anim" },
+            { sel: ".faq-headline", cls: "ad-anim" },
+            { sel: ".testimonials-section .heading-wrap", cls: "ad-anim" },
+            { sel: ".testimonials-carousel-wrap", cls: "ad-anim ad-anim-r" },
+          ];
+          staggerGroups.forEach(function (group) {
+            document.querySelectorAll(group.sel).forEach(function (el, idx) {
+              if (el.classList.contains("ad-anim")) return;
+              el.classList.add(group.cls);
+              el.style.transitionDelay = Math.min(idx * group.step, 420) + "ms";
+            });
+          });
+          singles.forEach(function (item) {
+            document.querySelectorAll(item.sel).forEach(function (el) {
+              item.cls.split(" ").forEach(function (c) {
+                el.classList.add(c);
+              });
+            });
+          });
+          var targets = Array.prototype.slice.call(
+            document.querySelectorAll(".ad-anim, .slide-up, .slide-left, .slide-right, .section-animate"),
+          );
+          if (reduced || !("IntersectionObserver" in window)) {
+            targets.forEach(function (el) {
+              el.classList.add("in-view");
+            });
+            return;
+          }
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in-view");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.05, rootMargin: "0px 0px -20px 0px" },
+          );
+          targets.forEach(function (el) {
+            if (el.classList.contains("in-view")) return;
+            var rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+              el.classList.add("in-view");
+            } else {
+              observer.observe(el);
+            }
+          });
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initAnimations, { once: true });
+        } else {
+          initAnimations();
+        }
       })();
     </script>
     <script src="https://www.pixelatenest.com/js/slide-in.js" defer></script>

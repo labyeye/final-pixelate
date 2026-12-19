@@ -520,13 +520,18 @@
             </div>
             <div class="nh-hs-right slide-right">
               <img
-                src="../../../../assets/images/services/software.webp"
-                alt="Software development"
-                class="nh-hs-person is-card"
+                src="../../../../assets/images/services/software-development/hero-software-dev-1088.webp"
+                srcset="
+                  ../../../../assets/images/services/software-development/hero-software-dev-544.webp   544w,
+                  ../../../../assets/images/services/software-development/hero-software-dev-1088.webp 1088w
+                "
+                sizes="(max-width: 860px) 100vw, 544px"
+                alt="Software Developer"
+                class="nh-hs-person"
                 loading="eager"
                 fetchpriority="high"
                 width="720"
-                height="405"
+                height="540"
               />
             </div>
           </div>
@@ -1225,98 +1230,54 @@
         </div>
       </section>
 
-      <section class="pn-section" id="pn-section">
-        <div class="pn-container">
-          <div class="pn-header">
-            <span class="pn-eyebrow">OUR PROCESS</span>
-            <h2 class="pn-headline">How We Build Your Software</h2>
-            <p class="pn-subtext">
-              A clear, structured process from first call to final delivery.
-            </p>
+          <link rel="stylesheet" href="../../../../css/blocks/pn-process-video.css?v=2" />
+    <section class="pn-proc-sec" id="pn-section" data-pn-proc-video="general-process.webm">
+      <div class="pn-proc-inner">
+        <span class="pn-proc-eyebrow">OUR PROCESS</span>
+        <h2 class="pn-proc-title">How We Build Your Vision</h2>
+        <p class="pn-proc-sub">From discovery and design to launch and ongoing support — a clear, step-by-step build process.</p>
+        <div class="pn-proc-frame">
+          <video
+            class="pn-proc-video"
+            src="../../../../assets/videos/general-process.webm"
+            width="2172"
+            height="724"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+            aria-label="How We Build Your Vision"
+          ></video>
+        </div>
+        <div class="pn-proc-steps">
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Discovery &amp; Planning</h3>
+            <p class="pn-proc-step-desc">Align on goals, scope, and timeline before building.</p>
           </div>
-          <div class="pn-snake" id="pn-snake">
-            <svg id="pn-svg" class="pn-svg" aria-hidden="true">
-              <path
-                id="pn-path-bg"
-                fill="none"
-                stroke="#e5e7eb"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                id="pn-path-fg"
-                fill="none"
-                stroke="#f97316"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <div class="pn-row pn-ltr">
-              <div class="pn-step" data-index="0">
-                <div class="pn-num">01</div>
-                <div class="pn-circle">
-                  <i class="fa-solid fa-lightbulb"></i>
-                </div>
-                <h3 class="pn-label">Requirements Analysis</h3>
-                <p class="pn-desc">
-                  We study your workflows and pain points to define what to
-                  build.
-                </p>
-              </div>
-              <div class="pn-step" data-index="1">
-                <div class="pn-num">02</div>
-                <div class="pn-circle"><i class="fa-solid fa-sitemap"></i></div>
-                <h3 class="pn-label">Architecture &amp; Design</h3>
-                <p class="pn-desc">
-                  A scalable architecture and clear interface plan before coding
-                  starts.
-                </p>
-              </div>
-              <div class="pn-step" data-index="2">
-                <div class="pn-num">03</div>
-                <div class="pn-circle"><i class="fa-solid fa-code"></i></div>
-                <h3 class="pn-label">Agile Development</h3>
-                <p class="pn-desc">
-                  Working builds every sprint, so you see progress early and
-                  often.
-                </p>
-              </div>
-            </div>
-
-            <div class="pn-row pn-rtl">
-              <div class="pn-step" data-index="3">
-                <div class="pn-num">04</div>
-                <div class="pn-circle">
-                  <i class="fa-solid fa-shield-halved"></i>
-                </div>
-                <h3 class="pn-label">Testing &amp; QA</h3>
-                <p class="pn-desc">
-                  Automated and manual testing to catch issues before release.
-                </p>
-              </div>
-              <div class="pn-step" data-index="4">
-                <div class="pn-num">05</div>
-                <div class="pn-circle"><i class="fa-solid fa-rocket"></i></div>
-                <h3 class="pn-label">Deployment</h3>
-                <p class="pn-desc">
-                  Smooth rollout with data migration, training, and monitoring.
-                </p>
-              </div>
-              <div class="pn-step" data-index="5">
-                <div class="pn-num">06</div>
-                <div class="pn-circle"><i class="fa-solid fa-headset"></i></div>
-                <h3 class="pn-label">Support &amp; Maintenance</h3>
-                <p class="pn-desc">
-                  Updates, security patches, and dedicated support after
-                  go-live.
-                </p>
-              </div>
-            </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">UI / UX Design</h3>
+            <p class="pn-proc-step-desc">Clean wireframes and layouts built for your users.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Development</h3>
+            <p class="pn-proc-step-desc">Fast, scalable code across web, mobile, and backend.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">QA &amp; Testing</h3>
+            <p class="pn-proc-step-desc">Thorough testing to keep every flow smooth and bug-free.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Launch &amp; Deployment</h3>
+            <p class="pn-proc-step-desc">Smooth go-live with hosting, domain, and setup.</p>
+          </div>
+          <div class="pn-proc-step">
+            <h3 class="pn-proc-step-title">Support &amp; Updates</h3>
+            <p class="pn-proc-step-desc">Ongoing fixes, maintenance, and growth updates.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
       <section class="portfolio-works">
         <div class="container">
@@ -2767,6 +2728,97 @@
               submitButton.disabled = false;
             });
         });
+      })();
+    </script>
+<script>
+      (function () {
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var style = document.createElement("style");
+        style.textContent =
+          ".sd-anim{opacity:0;transform:translate3d(0,28px,0);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}" +
+          ".sd-anim-l{transform:translate3d(-38px,0,0)}" +
+          ".sd-anim-r{transform:translate3d(38px,0,0)}" +
+          ".sd-anim.in-view{opacity:1;transform:none}" +
+          "@media(prefers-reduced-motion:reduce){.sd-anim,.slide-up,.slide-left,.slide-right,.section-animate{opacity:1!important;transform:none!important;transition:none!important}}";
+        document.head.appendChild(style);
+
+        function initAnimations() {
+          var staggerGroups = [
+            { sel: ".offer-card", cls: "sd-anim", step: 80 },
+            { sel: ".nh-proof-card", cls: "sd-anim", step: 70 },
+            { sel: ".pn-tech-grid li", cls: "sd-anim", step: 30 },
+            { sel: ".faq-item", cls: "sd-anim", step: 55 },
+            { sel: ".crm-card", cls: "sd-anim", step: 55 },
+          ];
+
+          var singles = [
+            { sel: ".offerings-section h2, .offerings-sub", cls: "sd-anim" },
+            { sel: ".nh-proof-bubbles", cls: "sd-anim sd-anim-r" },
+            { sel: ".portfolio-heading", cls: "sd-anim" },
+            { sel: ".pn-tech h2, .pn-tech > p", cls: "sd-anim" },
+            { sel: ".faq-headline, .faq-sub", cls: "sd-anim" },
+            { sel: ".cta-container", cls: "sd-anim" },
+            { sel: ".testimonials-section .heading-wrap", cls: "sd-anim" },
+            { sel: ".testimonials-carousel-wrap", cls: "sd-anim sd-anim-r" },
+          ];
+
+          staggerGroups.forEach(function (group) {
+            document.querySelectorAll(group.sel).forEach(function (el, idx) {
+              if (el.classList.contains("sd-anim")) return;
+              el.classList.add(group.cls);
+              el.style.transitionDelay = Math.min(idx * group.step, 420) + "ms";
+            });
+          });
+
+          singles.forEach(function (item) {
+            document.querySelectorAll(item.sel).forEach(function (el) {
+              item.cls.split(" ").forEach(function (c) {
+                el.classList.add(c);
+              });
+            });
+          });
+
+          var targets = Array.prototype.slice.call(
+            document.querySelectorAll(
+              ".sd-anim, .slide-up, .slide-left, .slide-right, .section-animate",
+            ),
+          );
+
+          if (reduced || !("IntersectionObserver" in window)) {
+            targets.forEach(function (el) {
+              el.classList.add("in-view");
+            });
+            return;
+          }
+
+          var observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in-view");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.05, rootMargin: "0px 0px -20px 0px" },
+          );
+
+          targets.forEach(function (el) {
+            if (el.classList.contains("in-view")) return;
+            var rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+              el.classList.add("in-view");
+            } else {
+              observer.observe(el);
+            }
+          });
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initAnimations, { once: true });
+        } else {
+          initAnimations();
+        }
       })();
     </script>
     <script src="https://www.pixelatenest.com/js/slide-in.js" defer></script>
