@@ -1,0 +1,159 @@
+{
+  "name": "Muzaffarpur",
+  "profile": [
+    "Muzaffarpur is the headquarters of Tirhut division and the main wholesale and retail market for North Bihar. Traders from Sitamarhi, Vaishali, Sheohar and East Champaran buy stock here, and the city is known across India for its Shahi litchi, which carries a GI tag.",
+    "It is also an education and medical centre, with BRA Bihar University, LS College and SKMCH drawing students and patients from surrounding districts, and the BIADA industrial area at Bela hosting food processing and small manufacturing units. Pixelate Nest is based in Muzaffarpur, so this is the city we know best."
+  ],
+  "sectors": [
+    "Wholesale trade",
+    "Litchi & food processing",
+    "Coaching & schools",
+    "Hospitals & clinics",
+    "Bela industrial area",
+    "Retail showrooms"
+  ],
+  "areas": [
+    "Juran Chhapra",
+    "Mithanpura",
+    "Brahmpura",
+    "Club Road",
+    "Saraiyaganj",
+    "Motijheel",
+    "Bela",
+    "Kalambagh Chowk"
+  ],
+  "nearby": [
+    "hajipur",
+    "sitamarhi",
+    "darbhanga",
+    "samastipur",
+    "motihari",
+    "sheohar",
+    "patna"
+  ],
+  "visit_faq": [
+    "Can we meet your team in person in Muzaffarpur?",
+    "Yes. Our office is in Muzaffarpur, so we can meet at your shop, clinic or office anywhere in the city, usually within a day of your call. Most follow-up work happens over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Most Muzaffarpur businesses still rely on word of mouth from Saraiyaganj and Motijheel, which stops working once a customer searches Google from a nearby district. We build fast, mobile-first websites for wholesalers who want to show a product catalogue to retailers across North Bihar, for litchi growers and processors who sell to buyers in Delhi and abroad, and for clinics and coaching centres that need enquiry forms which actually reach the owner's phone.",
+      "faq": [
+        "Can a Muzaffarpur wholesaler show stock to retailers in other districts on a website?",
+        "Yes. We build catalogue websites where retailers in Sitamarhi, Sheohar or Motihari can browse products, see minimum order quantities and send an order request on WhatsApp, without you having to publish retail prices openly."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps make sense in Muzaffarpur when the same customers come back often: a wholesaler taking repeat orders from village retailers, a coaching institute on Club Road sharing tests and notices, or a litchi trader tracking crates from orchard to truck during the short May-June season. We build Android-first apps, because that is what most customers and field staff in North Bihar carry, with offline support for areas where the signal drops.",
+      "faq": [
+        "Will the app work for field staff outside Muzaffarpur town where internet is weak?",
+        "We design apps to save entries offline and sync when the phone gets signal again, which suits staff visiting villages in Kanti, Motipur or Minapur blocks."
+      ]
+    },
+    "software-development": {
+      "angle": "Many firms in Muzaffarpur run billing on one PC and stock in a register, which breaks down once there are two godowns or a second branch. We build custom software for distributors who need party-wise credit tracking, for food processing units at Bela that need batch and dispatch records, and for hospitals near SKMCH that want OPD, pharmacy and billing in one system rather than three.",
+      "faq": [
+        "Can you replace our Excel and register system without stopping daily work?",
+        "Yes. We usually run the new software alongside your existing registers for two to four weeks, import your old party and stock data, and switch over only once your staff are comfortable."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Customers in Muzaffarpur mostly use mid-range Android phones and many prefer Hindi, so a design copied from a Delhi startup often confuses them. We design screens with large tap targets, clear Hindi and English labels, and simple flows for things local users actually do, such as booking a clinic slot, checking fees, or placing a repeat order, and we test them with people from the city before development starts.",
+      "faq": [
+        "Do you design in Hindi for Muzaffarpur customers?",
+        "Yes. We design bilingual layouts and check that Hindi text fits buttons and menus properly, since Devanagari often needs more space than English."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Search demand in Muzaffarpur peaks around admission season, wedding season and the litchi harvest, and much of it comes from surrounding districts rather than the city itself. We run Google Business Profile, local SEO and Meta ads targeted at Muzaffarpur and nearby towns like Hajipur and Sitamarhi, so a showroom in Mithanpura or a coaching centre in Brahmpura reaches people who are actually able to visit.",
+      "faq": [
+        "Should a Muzaffarpur shop target only the city in its ads?",
+        "Usually not. Many buyers travel in from Vaishali, Sitamarhi and East Champaran, so we often target a 40 to 60 km radius and adjust it based on where calls actually come from."
+      ]
+    },
+    "content-creation": {
+      "angle": "Muzaffarpur has strong stories that most local businesses never tell online: litchi orchards in bloom, busy Saraiyaganj markets, wedding shopping in Motijheel. We shoot reels, product photos and short videos in and around the city, write Hindi and English captions that sound local rather than translated, and plan posts around festivals such as Chhath and Diwali, when local buying intent is highest.",
+      "faq": [
+        "Can you shoot at our shop or orchard in Muzaffarpur?",
+        "Yes. Since we are based in the city we can shoot on location, including orchards in Kanti and Mushahari, without travel charges inside Muzaffarpur."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "A lot of Muzaffarpur business websites were built once by a freelancer and then left alone, so they expire, get hacked or slow down without anyone noticing. We take over hosting, SSL, backups, updates and small content changes for local firms, and because we are in the same city, the owner can call us directly when a price list or admission notice needs changing that day.",
+      "faq": [
+        "Our old developer in Muzaffarpur is not responding. Can you take over our website?",
+        "Usually yes. If you can access your domain account, we can move the site to our hosting, restore it from a backup if needed, and set up regular updates and monitoring."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Muzaffarpur has hundreds of private CBSE and BSEB schools, many with students coming in by van from nearby villages. Our school software tracks fee instalments, transport routes, attendance and exam results, and sends parents SMS or WhatsApp updates in Hindi, which cuts down on the queues at the fee counter at the start of every quarter.",
+      "faq": [
+        "Can parents in Muzaffarpur pay school fees online through the software?",
+        "Yes. Parents can pay through UPI or a payment link, and the receipt and balance update automatically, so the accounts office no longer has to reconcile cash and online payments by hand."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching for medical, engineering, banking and BPSC exams is a large industry around Club Road and Brahmpura, with batches that change every few months. Our academy software manages enquiries, batch timings, fee instalments, test scores and faculty schedules, so a growing institute can open a second centre without losing track of which student paid what.",
+      "faq": [
+        "Can we run online tests for students who study from home outside Muzaffarpur?",
+        "Yes. You can share mock tests and study material through the student app, and results show up alongside classroom tests in each student's record."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Patients come to Muzaffarpur clinics from across North Bihar, often travelling a long way and arriving without appointments. Our clinic software handles token queues, appointment booking, patient history, prescriptions and billing, and can send an SMS when the patient's turn is near, which helps busy practices near Juran Chhapra and SKMCH manage crowded waiting areas.",
+      "faq": [
+        "Can patients from villages book a clinic slot by phone instead of an app?",
+        "Yes. Reception can book a slot during the call and the patient gets an SMS with the token number, so patients without smartphones are not left out."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Muzaffarpur have grown quickly in areas like Mithanpura and Brahmpura, but most still track memberships in a notebook and chase renewals by memory. Our gym software records members, plans, renewals, payments and attendance, and sends automatic reminders before a membership lapses, which is often where small gyms quietly lose a third of their income.",
+      "faq": [
+        "Can our Muzaffarpur gym send renewal reminders on WhatsApp?",
+        "Yes. The software sends reminders a few days before expiry and again on the due date, and records whether the member has renewed."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Muzaffarpur serve business travellers visiting wholesale markets, families attending weddings, and patients' relatives staying near hospitals. Our hotel software covers room bookings, check-in with ID records, billing, housekeeping and restaurant orders, and keeps occupancy accurate during wedding season, when double bookings are most likely.",
+      "faq": [
+        "Does the software keep guest ID records as police require?",
+        "Yes. You can capture and store guest ID details at check-in and print the guest register whenever local authorities ask for it."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries, where students pay monthly for a seat and quiet hours, have opened all over Muzaffarpur as competitive exam preparation has grown. Our library software manages seat allocation, shifts, monthly fees, attendance and book issue, so an owner running two or three reading halls can see which seats are free and who is behind on payment.",
+      "faq": [
+        "Can the software manage seat-based self-study libraries, not just book lending?",
+        "Yes. It is built for both: seat booking by shift and monthly plan, as well as traditional book issue and return."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Muzaffarpur sits on NH-27 and NH-22 and acts as a freight hub for goods moving between Patna, the Nepal border and the rest of North Bihar. Our transport software tracks trips, drivers, fuel, maintenance and freight bills, which helps fleet owners and school van operators see which vehicles are profitable and which are costing money.",
+      "faq": [
+        "Can we track litchi or produce trips during the harvest season?",
+        "Yes. You can log trips by consignment and destination, record loading and delivery times, and see freight income and expenses for each trip."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Factories at Bela, large showrooms and hospitals in Muzaffarpur often have staff across shifts, and attendance disputes at salary time are common. Our attendance software records check-ins by biometric device, mobile app or geo-fence, calculates overtime and leave, and produces salary-ready reports, so the owner is not settling arguments from a register at the end of every month.",
+      "faq": [
+        "Can field staff mark attendance from outside the Muzaffarpur office?",
+        "Yes. Sales and field staff can mark attendance from the mobile app with location, so you can confirm they reached the right market or client."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Muzaffarpur is the main distribution point for FMCG goods going into North Bihar, with distributors supplying thousands of kirana shops in surrounding blocks. Our FMCG software handles beat planning, salesman orders, stock across godowns, schemes and retailer credit, which suits distributors in Saraiyaganj and the Bela area who are still adding up orders from paper slips each evening.",
+      "faq": [
+        "Can our salesmen take orders from village retailers on their phones?",
+        "Yes. Salesmen take orders in the app during their beat, and the orders reach the godown for packing the same day, with credit limits checked automatically."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Businesses in Muzaffarpur get enquiries from IndiaMART, Facebook ads, Google and walk-ins, and they often get lost across different staff phones. Our lead management software brings all enquiries into one place, assigns them to the right person, and reminds staff to follow up, which matters for coaching institutes, real estate firms and dealers whose leads cool down within a day.",
+      "faq": [
+        "Can IndiaMART and Facebook leads reach our Muzaffarpur team automatically?",
+        "Yes. Leads from IndiaMART, Facebook lead forms and your website flow straight into the software and are assigned to a staff member with a follow-up reminder."
+      ]
+    }
+  }
+}

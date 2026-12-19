@@ -86,7 +86,7 @@ export default function ClientsPage() {
 
   const showSuccess = (msg: string) => {
     setSuccessMessage(msg);
-    setTimeout(() => setSuccessMessage(null), 2000);
+    setTimeout(() => setSuccessMessage(null), 8000);
   };
 
   useEffect(() => {
@@ -149,7 +149,7 @@ export default function ClientsPage() {
       if (!res.ok) throw new Error(`Failed: ${res.status}`);
       const newClient = await res.json();
       setClients((prev) => [...prev, newClient as Client]);
-      showSuccess("Client created!");
+      showSuccess(["Client created!", (newClient as any).welcome].filter(Boolean).join(" "));
     } catch (err) {
       console.error("Failed to add client", err);
       throw err;

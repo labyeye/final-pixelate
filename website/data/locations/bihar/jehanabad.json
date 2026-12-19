@@ -1,0 +1,151 @@
+{
+  "name": "Jehanabad",
+  "profile": [
+    "Jehanabad lies on the Patna-Gaya road and railway, roughly halfway between the two cities, in the Magadh region of South Bihar. The district contains the Barabar Caves, rock-cut chambers from the Mauryan era over 2,000 years old and among the oldest surviving caves of their kind in India, with polished granite interiors.",
+    "Jehanabad is primarily agricultural, growing paddy, wheat and pulses, and its proximity to Patna means many residents commute or send children there for education. The town and Makhdumpur act as local markets, and the improved Patna-Gaya highway has brought more retail, schools and clinics to the area."
+  ],
+  "sectors": [
+    "Agriculture",
+    "Retail",
+    "Schools & coaching",
+    "Clinics",
+    "Heritage (Barabar Caves)",
+    "Highway businesses"
+  ],
+  "areas": [
+    "Jehanabad town",
+    "Makhdumpur",
+    "Ghosi",
+    "Kako",
+    "Hulasganj",
+    "Modanganj",
+    "Ratni",
+    "Kurtha"
+  ],
+  "nearby": ["patna", "gaya", "arrah", "aurangabad", "nawada", "bihar-sharif"],
+  "visit_faq": [
+    "Can your team visit Jehanabad?",
+    "Yes. Jehanabad is on the Patna-Gaya route, so visits for meetings, shoots and training are easy to arrange."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Jehanabad sits between Patna and Gaya, and many local families end up spending money in those cities because they cannot find good options at home online. We build websites for Jehanabad schools, coaching centres, clinics and shops that show what they offer and help local customers choose them, along with sites for highway hotels and businesses on the Patna-Gaya road.",
+      "faq": [
+        "Can a website stop Jehanabad customers going to Patna?",
+        "It helps. When local families can see your services, prices and reviews online, they are more likely to choose a nearby option instead of travelling."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Jehanabad suit schools and coaching centres sharing updates with parents, clinics managing appointments, and highway businesses taking orders. We build Android apps with simple Hindi interfaces.",
+      "faq": [
+        "Can our school app share homework with parents?",
+        "Yes. Homework, notices and results can be shared through the parent app."
+      ]
+    },
+    "software-development": {
+      "angle": "Agri traders, wholesalers and highway businesses in Jehanabad need simple systems for stock, billing and credit. We build custom software for these needs, plus administration systems for schools and clinics.",
+      "faq": [
+        "Can software help a highway dhaba manage billing?",
+        "Yes. Billing, stock and daily sales can be managed easily."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Jehanabad users speak Magahi and Hindi and mostly use mid-range Android phones. We design simple, clear Hindi interfaces that are easy for parents, patients and customers to use.",
+      "faq": [
+        "Can you simplify our website for mobile users?",
+        "Yes. We redesign for mobile-first use with clear navigation."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Jehanabad businesses can win local customers who would otherwise go to Patna or Gaya. We run local SEO, Google Business Profile and targeted ads for schools, coaching centres, clinics and shops across the district.",
+      "faq": [
+        "Can we target customers along the Patna-Gaya highway?",
+        "Yes. Ads can target towns and villages along the highway."
+      ]
+    },
+    "content-creation": {
+      "angle": "Jehanabad's Barabar Caves, rural life and local businesses offer authentic content. We create Hindi and Magahi photos, reels and videos for schools, clinics, shops and highway businesses.",
+      "faq": [
+        "Can you create content about the Barabar Caves?",
+        "Yes. We create heritage content for tourism and local businesses."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "We provide hosting, backups, SSL and updates for Jehanabad businesses, so their websites stay online and current with minimal effort.",
+      "faq": [
+        "Can you manage everything for a small business?",
+        "Yes. We handle hosting, renewals and updates."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Jehanabad compete with Patna and Gaya schools for students. Our school software manages admissions, fees, attendance, exams and transport, with professional parent communication that builds trust.",
+      "faq": [
+        "Can parents pay fees online?",
+        "Yes. UPI and online payments are supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching centres in Jehanabad help students prepare locally instead of moving to Patna. Our academy software manages enquiries, batches, fees, attendance and tests professionally.",
+      "faq": [
+        "Can we offer online tests like Patna institutes?",
+        "Yes. Online tests with rankings can be run through the app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Jehanabad treat local patients and highway accident cases. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can we send prescriptions digitally?",
+        "Yes. Prescriptions can be sent by SMS or WhatsApp."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Jehanabad serve young people focused on fitness and recruitment tests. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can we send renewal reminders?",
+        "Yes. Automatic reminders are sent before expiry."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels and dhabas on the Patna-Gaya highway in Jehanabad host travellers, pilgrims heading to Gaya and wedding guests. Our hotel software manages bookings, check-in, ID records and billing.",
+      "faq": [
+        "Can we manage pilgrims travelling to Gaya?",
+        "Yes. Group and short stays are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Jehanabad give students a local alternative to Patna libraries. Our library software manages seats, shifts, fees and attendance.",
+      "faq": [
+        "Can we offer flexible shifts?",
+        "Yes. Any number of shifts can be created."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Jehanabad operate on the busy Patna-Gaya corridor. Our transport software tracks trips, vehicles, drivers, fuel and billing.",
+      "faq": [
+        "Can we track Patna-Gaya trips?",
+        "Yes. Routes, costs and income are recorded per trip."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, clinics and shops in Jehanabad can replace registers with digital attendance. Our software records attendance by mobile or biometric device and produces salary reports.",
+      "faq": [
+        "Can teachers mark attendance on phones?",
+        "Yes. Mobile attendance is supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Jehanabad supply retailers across the district. Our FMCG software manages stock, orders, beat plans, credit and deliveries.",
+      "faq": [
+        "Can we track retailer dues?",
+        "Yes. Outstanding balances are tracked automatically."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Jehanabad businesses receive enquiries through calls, WhatsApp and ads. Our lead management software organises them and tracks follow-ups.",
+      "faq": [
+        "Can we capture leads from Facebook?",
+        "Yes. Facebook lead forms connect directly to the software."
+      ]
+    }
+  }
+}

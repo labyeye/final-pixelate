@@ -1,0 +1,151 @@
+{
+  "name": "Sasaram",
+  "profile": [
+    "Sasaram, headquarters of Rohtas district, is best known for the tomb of Sher Shah Suri, the 16th-century ruler who built the original Grand Trunk Road; his red sandstone mausoleum rises from the middle of an artificial lake. Rohtasgarh Fort, one of India's largest hill forts, sits on the Kaimur plateau in the same district.",
+    "Rohtas is often called the rice bowl of Bihar, thanks to canals from the Sone river and the Indrapuri barrage, and the district has many rice mills. Dehri-on-Sone, with the old Dalmianagar industrial township, is the other major town, and Sasaram is also a strong coaching centre for students preparing for government jobs."
+  ],
+  "sectors": [
+    "Rice mills",
+    "Stone & construction materials",
+    "Coaching institutes",
+    "Heritage tourism",
+    "Retail",
+    "Hospitals & clinics"
+  ],
+  "areas": [
+    "Sasaram town",
+    "Dehri-on-Sone",
+    "Bikramganj",
+    "Nokha",
+    "Dalmianagar",
+    "Kargahar",
+    "Chenari",
+    "Takia"
+  ],
+  "nearby": ["bhabua", "aurangabad", "arrah", "buxar", "gaya"],
+  "visit_faq": [
+    "Can your team visit Sasaram or Dehri?",
+    "Yes. We can visit Rohtas district for meetings, shoots and training when needed. Most work continues over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Rohtas rice mills sell across North India, and a good website helps them win buyers who now check suppliers online before calling. We build B2B websites for rice mills and stone suppliers, admission websites for Sasaram's coaching institutes, and local sites for clinics, shops and hotels near the Sher Shah tomb that want visitors and locals to find them.",
+      "faq": [
+        "Can a Rohtas rice mill reach more buyers with a website?",
+        "Yes. A website showing rice varieties, milling capacity, packing options and certifications helps distributors and wholesalers in other states find and trust your mill."
+      ]
+    },
+    "app-development": {
+      "angle": "Sasaram's coaching industry is a natural fit for apps that deliver mock tests, notes and notices to thousands of students, many living in lodges or commuting from villages. We also build apps for rice mills to record paddy purchases and for clinics and schools in Sasaram and Dehri to stay in touch with families.",
+      "faq": [
+        "Can our Sasaram coaching institute run mock tests on an app?",
+        "Yes. Students can take timed mock tests on the app, with instant results and rankings across batches."
+      ]
+    },
+    "software-development": {
+      "angle": "Rice mills in Rohtas manage paddy procurement, milling yield, by-products, government procurement and private sales, all of which benefit from proper software. We build custom systems for mills, stone and construction material suppliers, and wholesale businesses in Sasaram and Dehri-on-Sone.",
+      "faq": [
+        "Can software calculate milling yield and by-product sales?",
+        "Yes. We record paddy input, rice output, husk and bran, and show yield and profit per batch."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Sasaram's app users are mostly young aspirants who are comfortable with phones but expect fast, simple screens, alongside farmers and families who prefer Hindi. We design clean interfaces for coaching and student apps and simple Hindi flows for local businesses.",
+      "faq": [
+        "Can you design a student app that feels as smooth as national ed-tech apps?",
+        "Yes. We design clean, fast screens for tests, notes and results that compete with national ed-tech apps."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Sasaram coaching institutes compete hard for admissions, and rice mills and local businesses need visibility too. We run search and Meta campaigns for coaching admissions across Rohtas, Kaimur and Bhojpur, local SEO for clinics and shops, and B2B visibility for rice and stone suppliers.",
+      "faq": [
+        "When should Sasaram coaching institutes advertise?",
+        "Right after major exam notifications and results, when students decide where to prepare."
+      ]
+    },
+    "content-creation": {
+      "angle": "Sasaram has iconic visuals, from the Sher Shah Suri tomb to Rohtasgarh Fort and endless rice fields. We create coaching institute content such as faculty videos and topper interviews, heritage and tourism content, and product content for rice mills.",
+      "faq": [
+        "Can you create topper interview videos for our coaching institute?",
+        "Yes. We shoot and edit topper interviews and success stories for social media and ads."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Sasaram coaching websites see traffic spikes around exam notifications and results, and rice mill websites need to stay credible for buyers. We provide hosting that handles peaks, plus backups, security, SSL and quick content updates.",
+      "faq": [
+        "Can our website handle traffic on result day?",
+        "Yes. We use scalable hosting and caching to handle sudden traffic spikes."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Sasaram and Dehri-on-Sone serve students from towns and rice-growing villages across Rohtas. Our school software manages admissions, fees, attendance, exams and transport, with parent updates via app and SMS.",
+      "faq": [
+        "Can we manage school buses across Rohtas villages?",
+        "Yes. Routes, stops and transport fees can be managed for each village."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Sasaram is one of Bihar's notable coaching centres for railway, SSC, banking, police and defence exams, with institutes running large batches. Our academy software manages enquiries, admissions, batches, fees, attendance, mock tests and rankings, giving owners full visibility across centres.",
+      "faq": [
+        "Can we manage multiple coaching centres in Sasaram and Dehri?",
+        "Yes. Each centre has its own data, with combined reports for the owner."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Sasaram and Dehri treat patients from across Rohtas and nearby districts. Our clinic software manages appointments, tokens, records, prescriptions and billing, helping clinics serve more patients efficiently.",
+      "faq": [
+        "Can we run token queues for busy OPDs?",
+        "Yes. Token queues with display screens and SMS alerts are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Sasaram's large population of defence and police aspirants has led to many gyms and physical training centres. Our gym software manages memberships, renewals, payments and attendance, and lets trainers track running, push-up and other test practice.",
+      "faq": [
+        "Can we track physical test practice for aspirants?",
+        "Yes. Trainers can log timings and scores for each member."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Sasaram and Dehri host business visitors, tourists visiting the Sher Shah tomb and Rohtasgarh, exam candidates and wedding guests. Our hotel software manages bookings, check-in, ID records, billing and housekeeping.",
+      "faq": [
+        "Can we manage exam-day rushes of candidates?",
+        "Yes. Group and short-stay bookings help handle exam-day demand."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Sasaram has many self-study libraries for students preparing for competitive exams. Our library software manages seats, shifts, monthly fees, attendance and book lending across multiple halls.",
+      "faq": [
+        "Can we manage several reading halls?",
+        "Yes. Multiple halls with separate seat maps are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Rohtas transporters carry rice, stone and goods along the GT Road and to other states. Our transport software tracks trips, vehicles, drivers, fuel, tolls and freight billing.",
+      "faq": [
+        "Can we track rice shipments to other states?",
+        "Yes. Shipments record buyer, destination, freight and delivery status."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Rice mills, coaching institutes, schools and clinics in Sasaram need reliable attendance records. Our attendance software records attendance by biometric device or mobile and produces salary reports.",
+      "faq": [
+        "Can coaching faculty attendance be tracked?",
+        "Yes. Faculty attendance and class hours can be recorded."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Sasaram and Dehri supply retailers across Rohtas. Our FMCG software manages stock, orders, beat plans, credit and deliveries.",
+      "faq": [
+        "Can we see sales by area?",
+        "Yes. Sales reports show performance by area and route."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Sasaram coaching institutes, rice mills and local businesses receive enquiries from calls, WhatsApp and ads. Our lead management software organises them, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can we track admission enquiries by course?",
+        "Yes. Leads can be tagged by course and tracked through to admission."
+      ]
+    }
+  }
+}

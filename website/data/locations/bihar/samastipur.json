@@ -1,0 +1,151 @@
+{
+  "name": "Samastipur",
+  "profile": [
+    "Samastipur is a major railway town in North Bihar and the headquarters of a division of the East Central Railway, which brings a large population of railway employees and contractors. The district sits between Muzaffarpur, Darbhanga and Begusarai, and its roads and rail lines carry much of the traffic between North Bihar and the Ganga crossings.",
+    "The district is one of Bihar's strongest agricultural areas, known for tobacco, maize, vegetables and turmeric, and Pusa is home to Dr Rajendra Prasad Central Agricultural University, one of India's oldest agricultural research centres. Samastipur town, Dalsinghsarai, Rosera and Patori are busy market towns serving this farming economy."
+  ],
+  "sectors": [
+    "Agriculture & agri inputs",
+    "Railways & contractors",
+    "Tobacco & maize trade",
+    "Schools & coaching",
+    "Hospitals & clinics",
+    "Retail"
+  ],
+  "areas": [
+    "Kashipur",
+    "Mohanpur",
+    "Station Road",
+    "Pusa",
+    "Rosera",
+    "Dalsinghsarai",
+    "Tajpur",
+    "Patori"
+  ],
+  "nearby": ["muzaffarpur", "darbhanga", "begusarai", "hajipur", "khagaria"],
+  "visit_faq": [
+    "Can your team visit Samastipur?",
+    "Yes. Samastipur is close to our Muzaffarpur office, so in-person meetings, shoots and training are easy to arrange."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Samastipur's agri-input dealers, traders and processors are increasingly approached by buyers and companies who check online first. We build websites for agri businesses, railway contractors, schools, clinics and showrooms in Samastipur, showing products, services and credentials clearly, and helping them appear when customers across the district search on Google.",
+      "faq": [
+        "Can an agri-input dealer in Samastipur benefit from a website?",
+        "Yes. A website listing brands, products and services, with a WhatsApp contact, helps farmers and retailers find you and builds credibility with companies."
+      ]
+    },
+    "app-development": {
+      "angle": "Samastipur's farming community and agri businesses benefit from apps that connect farmers, dealers and buyers, such as ordering seeds and fertilisers, tracking procurement or sharing crop advice. We also build apps for schools and clinics serving the railway and town population, with offline support for rural areas.",
+      "faq": [
+        "Can farmers order inputs from our Samastipur shop through an app?",
+        "Yes. Farmers or village retailers can browse products, place orders and pay, and you can manage deliveries from a dashboard."
+      ]
+    },
+    "software-development": {
+      "angle": "Agri traders, cold storages and railway contractors in Samastipur manage procurement, stock, credit and billing across many parties. We build custom software for these workflows, including farmer ledgers, warehouse stock, contract billing and reporting, tailored to how local businesses work.",
+      "faq": [
+        "Can software manage our cold storage stock and rent?",
+        "Yes. We build systems that track lots stored by each farmer or trader, storage duration, rent due and releases."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Many users in Samastipur are farmers and rural customers who prefer Hindi and use basic phones, while railway families are more tech-savvy. We design interfaces that work for both, with clear Hindi text, icons and simple flows.",
+      "faq": [
+        "Can you design an app that farmers can use easily?",
+        "Yes. We use icons, local terms and simple steps, and test designs with farmers before development."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Samastipur businesses serve a large rural market and a sizable railway community. We run local SEO, Google Business Profile and targeted ads for agri-input dealers, schools, clinics and shops, timed around sowing seasons, admissions and festivals.",
+      "faq": [
+        "When should agri dealers in Samastipur advertise?",
+        "Before the kharif and rabi sowing seasons, when farmers are buying seeds and fertilisers."
+      ]
+    },
+    "content-creation": {
+      "angle": "Samastipur's farms, research at Pusa, railway life and local markets offer rich material for content. We create farmer testimonial videos, product demos, Hindi reels and photography for agri businesses, schools, clinics and shops.",
+      "faq": [
+        "Can you make product demo videos for farmers?",
+        "Yes. We shoot field demos and explainer videos in Hindi that show how products work."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Samastipur businesses need reliable websites that stay online and current. We provide hosting, backups, security, SSL and regular updates, including seasonal product changes and admission notices.",
+      "faq": [
+        "Can you update our product list for each season?",
+        "Yes. Seasonal product updates are included in our maintenance plans."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Samastipur's schools serve railway families, town residents and students from nearby villages. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by app and SMS.",
+      "faq": [
+        "Can railway employee families get fee concessions in the software?",
+        "Yes. Concessions and discounts can be set for different categories of students."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Samastipur prepare students for railway recruitment, agricultural entrance exams and other competitive tests. Our academy software manages enquiries, batches, fees, attendance and tests, helping institutes run efficiently.",
+      "faq": [
+        "Can we create batches for railway recruitment exams?",
+        "Yes. Batches for RRB and other exams can be created, with mock tests and results tracked."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Samastipur treat patients from the district and surrounding areas. Our clinic software manages appointments, tokens, records, prescriptions and billing, helping clinics handle busy days and keep proper histories.",
+      "faq": [
+        "Can we manage multiple doctors in one clinic?",
+        "Yes. Each doctor has their own schedule, and patients are booked accordingly."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Samastipur serve railway staff, students and young professionals. Our gym software manages memberships, renewals, payments and attendance, with reminders to keep members engaged.",
+      "faq": [
+        "Can railway staff on shifts use flexible plans?",
+        "Yes. Flexible plans without fixed time slots can be created."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Samastipur host railway officials, agricultural researchers visiting Pusa, business travellers and wedding guests. Our hotel software manages bookings, check-in, billing, restaurant orders and housekeeping, keeping operations smooth.",
+      "faq": [
+        "Can we manage bookings from government and institutional guests?",
+        "Yes. Institutional bookings can be billed to the organisation with proper GST invoices."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Samastipur serve students preparing for railway and competitive exams. Our library software manages seats, shifts, membership fees, attendance and book lending, making it easy to run a professional library.",
+      "faq": [
+        "Can we track how often members attend?",
+        "Yes. Attendance records show how often each member visits."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Samastipur's transporters move agricultural produce, inputs and goods across North Bihar. Our transport software tracks trips, vehicles, drivers, fuel, maintenance and freight billing, helping operators see profits by vehicle and route.",
+      "faq": [
+        "Can we track seasonal produce transport?",
+        "Yes. Trips can be tagged by season and commodity for reporting."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, clinics, cold storages and shops in Samastipur need accurate attendance records. Our attendance software records attendance by biometric device or mobile, handles shifts and leave, and creates salary reports.",
+      "faq": [
+        "Can we track daily-wage workers?",
+        "Yes. Daily-wage attendance and payments can be tracked separately."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Samastipur distributors supply retailers across the district's towns and villages. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, helping distributors serve rural markets efficiently.",
+      "faq": [
+        "Can we manage multiple godowns?",
+        "Yes. Stock can be tracked across multiple godowns with transfers between them."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Samastipur businesses receive enquiries from farmers, railway families and local customers through calls, WhatsApp and ads. Our lead management software organises them, assigns follow-ups and tracks results.",
+      "faq": [
+        "Can we capture leads from agricultural fairs?",
+        "Yes. Leads collected at fairs can be entered and followed up like any other lead."
+      ]
+    }
+  }
+}

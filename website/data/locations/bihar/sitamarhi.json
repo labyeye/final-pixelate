@@ -1,0 +1,151 @@
+{
+  "name": "Sitamarhi",
+  "profile": [
+    "Sitamarhi, in the Mithila region of North Bihar on the Nepal border, is revered as the birthplace of Goddess Sita. Punaura Dham and the Janaki temple draw pilgrims throughout the year, particularly on Sita Navami and during Ram Navami, and Janakpur in Nepal, Sita's home in the Ramayana, lies just across the border.",
+    "The district's economy is mainly agricultural, with paddy, sugarcane and vegetables, a sugar mill at Riga, and border trade through Bhitthamore and Sonbarsa. Sitamarhi town serves as the commercial centre for a largely rural population, and many households rely on income from members working in other states."
+  ],
+  "sectors": [
+    "Pilgrimage (Punaura Dham)",
+    "Agri & sugarcane",
+    "Border trade",
+    "Retail & wholesale",
+    "Schools & coaching",
+    "Clinics"
+  ],
+  "areas": [
+    "Dumra",
+    "Mehsaul Chowk",
+    "Station Road",
+    "Bairgania",
+    "Pupri",
+    "Riga",
+    "Sursand",
+    "Sonbarsa"
+  ],
+  "nearby": ["sheohar", "muzaffarpur", "madhubani", "darbhanga", "motihari"],
+  "visit_faq": [
+    "Can your team visit Sitamarhi?",
+    "Yes. Sitamarhi is close to our Muzaffarpur office, so we can visit for meetings, shoots and training. Most work continues over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Sitamarhi's businesses serve pilgrims visiting Punaura Dham, shoppers from across the district and buyers from Nepal. We build websites for hotels, dharamshalas and puja service providers that want pilgrims to book ahead, and for schools, clinics and wholesalers in Sitamarhi who want to be found by local customers searching on their phones.",
+      "faq": [
+        "Can a dharamshala near Punaura Dham take bookings online?",
+        "Yes. We build simple booking websites with room types, photos, donation or payment options and WhatsApp contact for pilgrims planning their visit."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps make sense in Sitamarhi for repeat users, such as students at coaching institutes, parents of school children and retailers ordering from wholesalers, and for pilgrims planning a Sita-Ram circuit including Janakpur. We build simple Android apps with Hindi and Maithili-friendly design that work on basic phones.",
+      "faq": [
+        "Can pilgrims plan a Sitamarhi-Janakpur trip through an app?",
+        "Yes. We can build travel apps with route information, stays, vehicle booking and temple timings for pilgrims."
+      ]
+    },
+    "software-development": {
+      "angle": "Wholesalers, rice mills and agri traders in Sitamarhi still rely on registers for stock, credit and dispatch. We build custom software for inventory, party ledgers, procurement and billing, and administration systems for schools and hospitals in the district.",
+      "faq": [
+        "Can software help us track credit sales to retailers?",
+        "Yes. Each retailer's purchases, payments and outstanding balance are tracked, with reminders for overdue amounts."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Many users in Sitamarhi speak Maithili, Bajjika or Hindi and use low-cost phones. We design interfaces with clear Hindi text, icons and simple flows, so pilgrims, students, parents and shopkeepers can use apps and websites without help.",
+      "faq": [
+        "Can apps be designed for first-time smartphone users?",
+        "Yes. We keep screens simple, use pictures and icons, and test with first-time users from the area."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Sitamarhi businesses can reach pilgrims from across India and Nepal as well as local customers. We run local SEO, Google Business Profile and Meta ads for hotels, shops, schools and clinics, with campaigns timed around Sita Navami, Ram Navami, Vivah Panchami and the wedding season.",
+      "faq": [
+        "When should hotels in Sitamarhi advertise to pilgrims?",
+        "A few weeks before major festivals such as Sita Navami and Vivah Panchami, when pilgrims plan their trips."
+      ]
+    },
+    "content-creation": {
+      "angle": "Sitamarhi's religious heritage and festivals offer meaningful content opportunities. We create respectful pilgrimage videos, temple and festival photography, and reels for local businesses, schools and clinics, in Hindi and Maithili.",
+      "faq": [
+        "Can you create devotional content for Sita Navami?",
+        "Yes. We plan and shoot festival content that is respectful and suitable for temples, dharamshalas and local businesses."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Sitamarhi businesses that rely on pilgrims and online enquiries need their websites to stay working during festivals. We provide hosting, backups, security, SSL and quick updates for festival dates, room rates and notices.",
+      "faq": [
+        "Can you update festival dates and offers on our site?",
+        "Yes. Festival and seasonal updates are part of our maintenance service."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Private schools in Sitamarhi serve students from the town and nearby villages, with many parents working outside Bihar. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents updated by app and SMS wherever they are.",
+      "faq": [
+        "Can parents working in other states see their child's results?",
+        "Yes. Results and report cards are available in the parent app from anywhere."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Sitamarhi prepare students for government jobs, railways, police and teaching exams. Our academy software manages enquiries, admissions, batches, fees, attendance and tests, helping institutes handle growth and track results.",
+      "faq": [
+        "Can we track fee dues for students paying in instalments?",
+        "Yes. Instalment plans are tracked, with reminders before each due date."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Sitamarhi treat patients from the district and nearby Nepal. Our clinic software manages appointments, tokens, records, prescriptions and billing, helping clinics reduce waiting time and keep patient histories.",
+      "faq": [
+        "Can we print prescriptions in Hindi?",
+        "Yes. Prescriptions can be printed in Hindi or English as you prefer."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Sitamarhi serve young people preparing for physical tests and those focused on fitness. Our gym software manages memberships, renewals, payments and attendance, with reminders that help keep members regular.",
+      "faq": [
+        "Can we run discounted plans for students?",
+        "Yes. Custom plans with discounts can be created and tracked."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels and dharamshalas in Sitamarhi host pilgrims, business travellers and wedding guests. Our hotel software manages bookings, check-in, ID records, billing and housekeeping, and handles large pilgrim groups during festivals.",
+      "faq": [
+        "Can we manage donations along with room bookings at a dharamshala?",
+        "Yes. Donations can be recorded separately with receipts, alongside room bookings."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Sitamarhi help students prepare for exams in a focused environment. Our library software manages seats, shifts, membership fees, attendance and book lending, making it easy to run a professional library.",
+      "faq": [
+        "Can we display seat availability to new students?",
+        "Yes. A seat map shows available seats by shift."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Sitamarhi carry agricultural produce, goods and passengers, including across the Nepal border. Our transport software tracks trips, vehicles, drivers, fuel, permits and billing, helping operators control costs and paperwork.",
+      "faq": [
+        "Can we manage passenger bus bookings?",
+        "Yes. Seat bookings, routes and collections for passenger buses can be managed in the software."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, clinics, mills and shops in Sitamarhi need accurate attendance records for staff. Our attendance software records attendance by biometric device or mobile, calculates leave and overtime, and produces salary reports.",
+      "faq": [
+        "Can we track attendance at multiple shops?",
+        "Yes. Each shop's staff attendance is recorded, with a combined report for the owner."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Sitamarhi distributors supply retailers across the district and border areas. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, helping distributors serve rural markets efficiently.",
+      "faq": [
+        "Can we manage schemes from multiple companies?",
+        "Yes. Schemes and discounts from different companies can be set up and applied automatically."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Sitamarhi businesses get enquiries from pilgrims, local customers and Nepal through calls, WhatsApp and ads. Our lead management software organises all leads, assigns follow-ups and tracks results, so busy festival periods do not mean lost enquiries.",
+      "faq": [
+        "Can we handle many enquiries during festivals?",
+        "Yes. Leads are assigned automatically, so the whole team can respond quickly during peak periods."
+      ]
+    }
+  }
+}

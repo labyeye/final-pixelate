@@ -1,0 +1,153 @@
+{
+  "name": "Medininagar",
+  "profile": [
+    "Medininagar, long known as Daltonganj, is the headquarters of Palamu district on the Koel river in north-western Jharkhand. It is the gateway to Betla National Park and the Palamau Tiger Reserve, one of India's first tiger reserves, and to the old and new Palamu forts.",
+    "The district's economy is based on agriculture, forest produce such as lac, mahua and tendu leaves, stone and mineral trade, and government services. Medininagar is the main market for Palamu, Garhwa and Latehar, with Nilambar Pitambar University and growing healthcare and education sectors."
+  ],
+  "sectors": [
+    "Agriculture & trading",
+    "Forest produce",
+    "Education",
+    "Healthcare",
+    "Tourism",
+    "Government services"
+  ],
+  "areas": [
+    "Kachahari Chowk",
+    "Chhahmuhan",
+    "Redma",
+    "Bairiya",
+    "Sudna",
+    "Hussainabad",
+    "Chainpur",
+    "Leslieganj",
+    "Patan",
+    "Betla"
+  ],
+  "nearby": ["ranchi", "hazaribagh", "ramgarh", "bokaro"],
+  "visit_faq": [
+    "Do you work with Medininagar businesses remotely?",
+    "Yes. Medininagar projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Medininagar businesses serve customers across Palamu, Garhwa and Latehar, and visitors heading to Betla. We build websites for schools, coaching centres, hospitals, traders and Betla resorts, with Hindi options and simple enquiry forms.",
+      "faq": [
+        "Can a Betla resort get bookings through its website?",
+        "Yes. A website with rooms, safari information, photos and online booking brings direct bookings from wildlife tourists."
+      ]
+    },
+    "app-development": {
+      "angle": "Medininagar's students, patients and customers increasingly use apps. We build Android and iOS apps for schools, coaching centres, clinics and traders, in Hindi and designed for patchy networks.",
+      "faq": [
+        "Can apps work in Palamu's rural areas with weak signal?",
+        "Yes. Apps can work offline and sync when the network returns."
+      ]
+    },
+    "software-development": {
+      "angle": "Medininagar traders, hospitals and colleges have workflows that need custom software. We build systems for trading, procurement, hospital records and college administration.",
+      "faq": [
+        "Can you build software for a Medininagar grain trader?",
+        "Yes. We track purchases, stock, sales, credit and payments."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Medininagar businesses compete for customers across Palamu, Garhwa and Latehar. We run local SEO, Google Ads, Meta ads and Google Business Profile management.",
+      "faq": [
+        "Can digital marketing reach customers in Garhwa and Latehar?",
+        "Yes. Location targeting reaches customers across all three districts."
+      ]
+    },
+    "content-creation": {
+      "angle": "Medininagar content can show Betla, the Palamu forts, the Koel river and local businesses. We shoot reels, resort videos and testimonials.",
+      "faq": [
+        "Can you shoot Betla safari content?",
+        "Yes, within park rules, along with resort footage."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Medininagar users often use basic phones and Hindi. We design simple, fast, Hindi-first interfaces.",
+      "faq": [
+        "Do you design Hindi-first apps?",
+        "Yes. Hindi-first interfaces with large text and simple steps."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Betla resorts need their booking pages online before the winter safari season and holidays, and Medininagar schools, coaching centres and hospitals need notices, results and doctor schedules updated quickly. We host and maintain websites with daily backups, SSL, security updates, uptime monitoring and fast content changes, so Palamu businesses do not lose enquiries to downtime.",
+      "faq": [
+        "Can you maintain a Medininagar school website?",
+        "Yes. We host it, keep it secure, and update notices."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Medininagar's schools serve families across Palamu, many of whom send children in from Chainpur, Patan, Hussainabad and Leslieganj, and from Garhwa. Our school software manages admissions, fees, attendance, exams, hostels and van routes, and keeps parents informed by SMS in Hindi, which reaches families without smartphones.",
+      "faq": [
+        "Can Medininagar schools reach parents without smartphones?",
+        "Yes. SMS in Hindi reaches every parent, and the app serves those with smartphones."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Medininagar coaching centres prepare students from Palamu, Garhwa and Latehar for JPSC, SSC, police, banking, NEET and JEE, sparing families the cost of Ranchi or Patna. Our academy software manages enquiries, batches, fee instalments, attendance and tests with rankings, and sends results to parents by SMS.",
+      "faq": [
+        "Can Medininagar coaching centres manage fee instalments?",
+        "Yes. Instalments and dues are tracked, with automatic reminders."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Medininagar clinics serve patients from across Palamu, Garhwa and Latehar, many travelling long distances for specialist care. Our clinic software manages advance appointments, tokens, records, prescriptions and billing, and sends follow-up reminders by SMS.",
+      "faq": [
+        "Can patients from Garhwa book in advance at Medininagar clinics?",
+        "Yes. Advance booking and reminders reduce wasted trips."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Medininagar's gyms around Kachahari Chowk, Redma and Bairiya serve students from Nilambar Pitambar University and GLA College, young people from Palamu villages preparing for police, army and CRPF recruitment, and government staff. Our gym software manages memberships, renewals, payments and attendance from a phone, lets trainers track running and fitness test practice, and sends reminders before plans lapse.",
+      "faq": [
+        "Can Medininagar gyms offer recruitment plans?",
+        "Yes. Custom plans and progress notes are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Medininagar hotels host officials, traders and wedding guests, and Betla resorts host wildlife tourists from Ranchi, Patna and Kolkata, especially in winter. Our hotel software handles OTA and direct bookings, safari packages, billing and housekeeping.",
+      "faq": [
+        "Can Betla resorts sell safari packages?",
+        "Yes. Packages with rooms, meals and safaris can be created and billed."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Medininagar serve students from across Palamu preparing for JPSC, SSC, police, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue, with automatic reminders.",
+      "faq": [
+        "Can Medininagar library owners manage seats by shift?",
+        "Yes. Seats, shifts, fees and attendance are tracked automatically."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Medininagar transporters carry grain, forest produce, stone and construction material, and run passenger vehicles to Ranchi, Garhwa and Betla. Our transport software records trips, fuel, tolls, driver advances and freight dues.",
+      "faq": [
+        "Can Medininagar transporters manage goods and passenger trips?",
+        "Yes. Both can be managed in one system."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Medininagar's hospitals, colleges, traders and contractors need reliable staff attendance and salaries. Our attendance software supports biometric devices and phone check-ins, shifts and payroll reports.",
+      "faq": [
+        "Can Medininagar hospitals manage rotating shifts?",
+        "Yes. Rotating and night shifts are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Medininagar distributors supply kirana shops across Palamu, Garhwa and Latehar, often on long rural routes. Our FMCG software manages stock, salesman orders by beat, schemes, credit and GST billing.",
+      "faq": [
+        "Can Medininagar distributors plan beats across districts?",
+        "Yes. Beats are planned by day and route, with mobile ordering."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Medininagar schools, coaching centres, hospitals and resorts get enquiries by phone and WhatsApp. Our lead management software organises enquiries, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can Betla resorts track enquiries?",
+        "Yes. Each enquiry is logged and followed up until booked."
+      ]
+    }
+  }
+}

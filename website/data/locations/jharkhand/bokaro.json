@@ -1,0 +1,153 @@
+{
+  "name": "Bokaro",
+  "profile": [
+    "Bokaro Steel City grew around the Bokaro Steel Plant of SAIL, one of India's largest integrated steel plants, built with Soviet help in the 1960s and 70s. The city is planned in sectors, with wide roads, green spaces and townships for plant employees.",
+    "Beyond the steel plant, Bokaro's economy includes ancillary units in the Balidih industrial area, Chas town's busy markets, coal and power at Bokaro Thermal and Chandrapura, and a strong education sector. Many families of steel employees invest in schooling and coaching."
+  ],
+  "sectors": [
+    "Steel & ancillaries",
+    "Power & coal",
+    "Education & coaching",
+    "Healthcare",
+    "Retail",
+    "Construction"
+  ],
+  "areas": [
+    "City Centre Sector 4",
+    "Chas",
+    "Sector 1",
+    "Sector 9",
+    "Sector 12",
+    "Balidih",
+    "Bokaro Thermal",
+    "Chandrapura",
+    "Phusro",
+    "Jaina More"
+  ],
+  "nearby": ["dhanbad", "ramgarh", "ranchi", "giridih"],
+  "visit_faq": [
+    "Do you work with Bokaro businesses remotely?",
+    "Yes. Bokaro projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Bokaro's steel ancillaries, contractors, schools and Chas retailers all need a credible online presence. We build B2B websites for Balidih suppliers, school and coaching sites with results and admissions, and local business sites for Chas and City Centre shops.",
+      "faq": [
+        "Can Bokaro ancillary units use websites to get orders?",
+        "Yes. A site with products, capacity, certifications and RFQ forms helps buyers at steel plants and other industries assess the unit."
+      ]
+    },
+    "app-development": {
+      "angle": "Bokaro's families use apps for school updates, food and services, while contractors need apps for site reporting. We build Android and iOS apps for schools, clinics, retailers and contractors.",
+      "faq": [
+        "Can Bokaro schools use an app for parent updates?",
+        "Yes. Attendance, homework, fees and notices can be shared with parents through an app."
+      ]
+    },
+    "software-development": {
+      "angle": "Bokaro contractors working for the steel plant manage work orders, labour, materials and billing. We build custom software for contract management, maintenance jobs and inventory, plus systems for schools and hospitals.",
+      "faq": [
+        "Can you build software for a Bokaro plant contractor?",
+        "Yes. We build tools for work orders, labour, materials, safety records and running bills."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Bokaro's market is spread between sectors and Chas, and customers search online for schools, clinics and shops. We run local SEO, Google Ads and Meta ads targeting each sector and Chas.",
+      "faq": [
+        "Can digital marketing reach customers in specific Bokaro sectors?",
+        "Yes. Ads and local SEO can target sectors, Chas and nearby towns by location."
+      ]
+    },
+    "content-creation": {
+      "angle": "Bokaro content can feature the Garga dam, City Park, school events and local food. We shoot reels, testimonials, product videos and event coverage.",
+      "faq": [
+        "Can you cover school events in Bokaro?",
+        "Yes. We shoot annual days, sports meets and result celebrations for school social media."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Bokaro users include steel employees, students and families. We design clear, simple interfaces in Hindi and English.",
+      "faq": [
+        "Do you design Hindi interfaces?",
+        "Yes. We design bilingual interfaces with clear typography."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Bokaro schools and suppliers need reliable websites. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you host a Bokaro school website?",
+        "Yes. We host, back up and update it, including results and notices."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Bokaro is known for strong schools such as DPS Bokaro, Chinmaya Vidyalaya and many sector schools, and parents are highly focused on board results. Our school software manages admissions, fees, attendance, exams, report cards and buses across sectors and Chas, and keeps parents informed through an app.",
+      "faq": [
+        "Can Bokaro schools publish board results to parents?",
+        "Yes. Results and report cards are shared through the parent app or SMS."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Bokaro has a strong coaching culture for JEE, NEET and Olympiads, with institutes in City Centre and Chas serving children of steel employees and students from Dhanbad and Ramgarh. Our academy software manages enquiries, batches, fees, attendance, test series and rankings.",
+      "faq": [
+        "Can Bokaro institutes run test series and rankings?",
+        "Yes. Tests, results and rankings are managed, and reports go to parents."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Bokaro sectors and Chas serve steel families, contractors and patients from Phusro, Bermo and Chandankiyari. Our clinic software manages appointments, records, prescriptions and billing, with follow-up reminders.",
+      "faq": [
+        "Can Bokaro clinics send follow-up reminders?",
+        "Yes. Reminders go by SMS or WhatsApp automatically."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Bokaro's gyms in City Centre, Chas and the sectors serve plant employees, students and young professionals. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can Bokaro gyms track renewals?",
+        "Yes. Renewals and dues are tracked, with reminders before plans lapse."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Bokaro hotels host SAIL visitors, vendors, contractors and wedding guests. Our hotel software handles corporate and OTA bookings, GST billing, restaurant and banquet bills and housekeeping.",
+      "faq": [
+        "Can Bokaro hotels manage vendor and corporate stays?",
+        "Yes. Corporate accounts, credit billing and GST invoices are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Chas and City Centre serve students preparing for SSC, banking, railway and JPSC exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Bokaro libraries manage seats by shift?",
+        "Yes. Shifts, seats, fees and attendance are tracked automatically."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Bokaro transporters carry steel products, raw materials and construction materials. Our transport software records trips, fuel, tolls, driver advances and freight, with profit per vehicle.",
+      "faq": [
+        "Can Bokaro steel transporters manage freight?",
+        "Yes. Freight, billing and payments are tracked per trip and client."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Bokaro contractors and ancillary units employ shift and contract workers. Our attendance software supports biometric devices, shifts, overtime and payroll reports.",
+      "faq": [
+        "Can Bokaro contractors track workers by site?",
+        "Yes. Attendance is recorded by site and shift, with reports for payroll."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Bokaro distributors supply kirana shops in the sectors, Chas, Phusro and Chandrapura. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Bokaro distributors take orders on mobile?",
+        "Yes. Salesmen take orders on a mobile app, synced to the distributor."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Bokaro schools, coaching institutes, builders and showrooms get enquiries from many channels. Our lead management software organises enquiries, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can Bokaro builders track site visit enquiries?",
+        "Yes. Enquiries, site visits and follow-ups are tracked for each lead."
+      ]
+    }
+  }
+}

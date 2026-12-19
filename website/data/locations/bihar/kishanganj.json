@@ -1,0 +1,151 @@
+{
+  "name": "Kishanganj",
+  "profile": [
+    "Kishanganj is Bihar's north-eastern gateway, squeezed between West Bengal, Nepal and close to Bangladesh, at the edge of the narrow Siliguri Corridor. It is the only district in Bihar where tea is grown commercially, with gardens around Thakurganj and Pothia, and it also produces pineapple, jute and maize.",
+    "Siliguri, the commercial hub of North Bengal, is about an hour away, and many Kishanganj traders buy and sell through it. Bangla, Surjapuri, Urdu and Hindi are all spoken here, and the town is an education centre for the region, with a medical college, an AMU centre and many madrasas and schools."
+  ],
+  "sectors": [
+    "Tea gardens & processing",
+    "Pineapple & agri produce",
+    "Trade with Siliguri",
+    "Schools & madrasas",
+    "Clinics",
+    "Transport"
+  ],
+  "areas": [
+    "Kishanganj town",
+    "Thakurganj",
+    "Bahadurganj",
+    "Pothia",
+    "Kochadhaman",
+    "Dighalbank",
+    "Terhagachh",
+    "Line Mohalla"
+  ],
+  "nearby": ["purnia", "araria", "katihar"],
+  "visit_faq": [
+    "Can your team visit Kishanganj?",
+    "Yes. We can visit Kishanganj for meetings, shoots and training when needed, including tea garden visits. Ongoing work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Kishanganj tea growers and small tea factories usually sell leaf to bought-leaf factories or auction houses without any brand of their own. A website changes that: we build sites that tell the story of Bihar's only tea district, show garden and factory details, and take wholesale and retail enquiries, alongside websites for Kishanganj schools, clinics and traders dealing with Siliguri buyers.",
+      "faq": [
+        "Can a Kishanganj tea grower build a brand with a website?",
+        "Yes. A website that explains the origin, garden, processing and grades, with wholesale enquiry and online sales, helps a grower move from selling raw leaf to selling branded tea."
+      ]
+    },
+    "app-development": {
+      "angle": "Tea gardens around Thakurganj employ many pluckers and buy leaf from small growers, which means daily weighments and payments. We build apps for leaf collection with weight and quality entry, grower payment statements, and order apps for traders who supply Siliguri, as well as parent apps for Kishanganj schools.",
+      "faq": [
+        "Can small tea growers check their leaf weight and payments in an app?",
+        "Yes. Each delivery is recorded with weight and rate, and growers see their totals and payments on their phone."
+      ]
+    },
+    "software-development": {
+      "angle": "Bought-leaf tea factories, pineapple traders and wholesalers in Kishanganj manage seasonal purchasing from many small farmers, plus processing and dispatch to Siliguri and Kolkata. We build custom software for procurement, processing batches, stock, grades and dispatch, and administration systems for schools and madrasas.",
+      "faq": [
+        "Can software track tea from green leaf to made tea?",
+        "Yes. We build systems that record green leaf purchased, made tea produced, grades and dispatch, so you can see recovery and costs per batch."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Kishanganj is one of Bihar's most multilingual districts, with Surjapuri, Bangla, Urdu and Hindi speakers. We design interfaces with language options, icon-led navigation and minimal text, so growers, garden workers, parents and patients can all use them comfortably.",
+      "faq": [
+        "Can you design an app in Bangla and Urdu as well as Hindi?",
+        "Yes. We can provide multiple languages, including right-to-left Urdu screens, depending on your users."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Kishanganj businesses can market regionally to Siliguri and North Bengal as well as locally. We run local SEO and Google Business Profile for Kishanganj clinics, schools and shops, and online campaigns that position Kishanganj tea and pineapple products for buyers across India.",
+      "faq": [
+        "Can we market Kishanganj tea to buyers outside Bihar?",
+        "Yes. Search, Instagram and marketplace campaigns can introduce Kishanganj tea as a distinctive origin to buyers across India."
+      ]
+    },
+    "content-creation": {
+      "angle": "Kishanganj's tea gardens, pineapple fields and multicultural markets are rarely seen online. We shoot garden-to-cup tea videos, product photography and local business content, captioned in Hindi, Bangla or Urdu as needed.",
+      "faq": [
+        "Can you film our tea garden for a brand video?",
+        "Yes. We shoot plucking, processing and tasting footage to tell the story of your tea."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Tea brands and local institutions in Kishanganj need websites that stay online, secure and updated with new products, prices and notices. We provide hosting, backups, security, SSL and regular updates with a direct contact.",
+      "faq": [
+        "Can you add new tea grades to our online shop?",
+        "Yes. New products and price changes are part of our maintenance service."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Kishanganj has many schools and madrasas, often teaching in more than one language and medium. Our school software manages admissions, fees, attendance, exams and transport, and can send notices to parents in Hindi, Urdu or Bangla.",
+      "faq": [
+        "Can a madrasa use the school software?",
+        "Yes. Classes, subjects and exam patterns can be configured for madrasas as well as regular schools."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Kishanganj prepare students for medical, engineering and government exams, including those aiming for AMU and other central universities. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we prepare students for AMU entrance exams?",
+        "Yes. Dedicated batches, tests and study material for AMU and similar entrances can be managed."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Kishanganj treat patients from the district, nearby West Bengal and Nepal, who might otherwise travel to Siliguri. Our clinic software manages appointments, records, prescriptions and billing, helping clinics serve patients efficiently.",
+      "faq": [
+        "Can we keep records for patients from West Bengal and Nepal?",
+        "Yes. Patient records support addresses from any state or country."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Kishanganj are growing among students and young professionals. Our gym software tracks memberships, renewals, payments and attendance, and sends reminders before plans expire, which helps small gyms keep a steady income.",
+      "faq": [
+        "Can we offer family memberships?",
+        "Yes. Family plans with multiple members can be created and tracked together."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Kishanganj host traders travelling between Bihar and Siliguri, officials, tea buyers and travellers heading towards Darjeeling and Nepal. Our hotel software manages bookings, check-in, ID records, billing and housekeeping for both short transit stays and longer business visits.",
+      "faq": [
+        "Can we handle guests on transit to Darjeeling or Nepal?",
+        "Yes. Quick check-in, ID capture and short-stay billing suit transit guests."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Kishanganj serve students preparing for competitive and university exams, often studying in several languages. Our library software manages seats, shifts, fees, attendance and multilingual book catalogues.",
+      "faq": [
+        "Can we catalogue books in Urdu and Bangla?",
+        "Yes. Books can be catalogued and searched in multiple languages."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Kishanganj sits on the NH-27 corridor into North Bengal and the North-East, and its transporters carry tea, pineapple, jute and goods to Siliguri and beyond. Our transport software tracks trips, vehicles, drivers, fuel, interstate permits and billing.",
+      "faq": [
+        "Can we track trips into West Bengal and the North-East?",
+        "Yes. Interstate trips can record permits, tolls and freight, with document expiry reminders."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Tea gardens, factories, schools and clinics in Kishanganj employ many workers, some seasonal. Our attendance software records attendance by biometric device or mobile, handles shifts and seasonal staff, and produces wage and salary reports.",
+      "faq": [
+        "Can we track tea pluckers' daily attendance?",
+        "Yes. Daily attendance and output-based wages for pluckers can be recorded."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Kishanganj distributors supply retailers across the district and often buy stock through Siliguri. Our FMCG software manages purchases, stock, orders, beat plans, credit and deliveries, helping distributors keep margins and dues under control.",
+      "faq": [
+        "Can we manage purchases from Siliguri suppliers?",
+        "Yes. Purchases, interstate GST and supplier ledgers are handled in the software."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Kishanganj businesses get enquiries from Bihar, West Bengal and Nepal, in several languages, through calls, WhatsApp and ads. Our lead management software organises them, assigns them to the right staff and tracks follow-ups.",
+      "faq": [
+        "Can leads be assigned by language?",
+        "Yes. Leads can be tagged by language and assigned to staff who speak it."
+      ]
+    }
+  }
+}

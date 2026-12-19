@@ -1,0 +1,153 @@
+{
+  "name": "Chaibasa",
+  "profile": [
+    "Chaibasa is the headquarters of West Singhbhum, a district that holds some of India's richest iron ore deposits. Mines at Noamundi, Kiriburu, Meghahatuburu and Gua supply Tata Steel and SAIL, and the Saranda forest, one of Asia's largest sal forests, covers much of the district.",
+    "Chaibasa is the main town of the Kolhan region and a centre of Ho tribal culture, with Kolhan University and government offices. Chakradharpur nearby is the headquarters of a railway division, and cement units such as ACC at Jhinkpani add to the local economy."
+  ],
+  "sectors": [
+    "Iron ore mining",
+    "Railways",
+    "Cement",
+    "Education",
+    "Government services",
+    "Trade & retail"
+  ],
+  "areas": [
+    "Sadar Bazar",
+    "Tungri",
+    "Gutusai",
+    "Sikuarsai",
+    "Chakradharpur",
+    "Jhinkpani",
+    "Noamundi",
+    "Jagannathpur",
+    "Manoharpur",
+    "Kiriburu"
+  ],
+  "nearby": ["jamshedpur", "ranchi", "bokaro", "ramgarh"],
+  "visit_faq": [
+    "Do you work with Chaibasa businesses remotely?",
+    "Yes. Chaibasa projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Chaibasa's mining contractors, transporters, schools and shops need a credible online presence. We build websites for contractors and suppliers to the mines, sites for schools and colleges, and local business sites.",
+      "faq": [
+        "Can a Chaibasa mining service company get a professional website?",
+        "Yes. We build sites with services, machinery, safety records and past projects, which help with tenders and client checks."
+      ]
+    },
+    "app-development": {
+      "angle": "Chaibasa's mining sector needs apps for site reports and equipment checks, and families need apps for school and services. We build offline-first Android and iOS apps in Hindi.",
+      "faq": [
+        "Can apps work in Saranda's remote mining areas?",
+        "Yes. Offline-first apps store data and sync later."
+      ]
+    },
+    "software-development": {
+      "angle": "Chaibasa contractors manage machines, fuel, production and contract billing across remote sites. We build custom software for these needs.",
+      "faq": [
+        "Can you track equipment and fuel for a Chaibasa contractor?",
+        "Yes. Machine hours, fuel and production are tracked per site."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Chaibasa businesses compete for customers in the town and across West Singhbhum. We run local SEO, Google Ads, Meta ads and Google Business Profile management.",
+      "faq": [
+        "Can digital marketing reach Chakradharpur customers?",
+        "Yes. Location targeting reaches Chakradharpur, Noamundi and nearby towns."
+      ]
+    },
+    "content-creation": {
+      "angle": "Chaibasa content can show Saranda forest, Ho culture and local businesses. We shoot reels, testimonials and brand videos, respecting local communities.",
+      "faq": [
+        "Can you shoot content around Chaibasa?",
+        "Yes. We shoot reels and brand videos with local permission."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Chaibasa users include mining supervisors, students and families. We design simple, offline-friendly, bilingual interfaces.",
+      "faq": [
+        "Do you design for outdoor use?",
+        "Yes. High-contrast screens and large buttons for site use."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Mining contractors in Noamundi and Kiriburu need their websites and tender documents online when PSU and Tata buyers check them, and Chaibasa schools need admission and result pages working every spring. We host and maintain websites with daily backups, SSL, security updates, uptime monitoring and quick changes to certificates, notices and results, so owners in remote areas do not need an IT person on site.",
+      "faq": [
+        "Can you maintain a Chaibasa school website?",
+        "Yes. We host it, keep it secure and update notices."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Chaibasa's schools serve families of government staff, railway employees in Chakradharpur, mine workers in Noamundi and Kiriburu, and tribal communities across West Singhbhum, with many residential students. Our school software manages admissions, hostels, fees, attendance, exams and transport, and informs parents by SMS in Hindi.",
+      "faq": [
+        "Can Chaibasa residential schools manage hostels?",
+        "Yes. Hostels, attendance, fees and parent updates are managed together."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Chaibasa coaching centres prepare students from across Kolhan for JPSC, SSC, railway, police, NEET and JEE, sparing families the cost of moving to Jamshedpur or Ranchi. Our academy software manages enquiries, batches, fee instalments, attendance and tests, and shares results with parents.",
+      "faq": [
+        "Can Chaibasa coaching centres run test series?",
+        "Yes. Tests, results and rankings are managed in the software."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Chaibasa clinics serve patients from across West Singhbhum, including mining areas and remote villages where travel is difficult. Our clinic software manages advance appointments, tokens, records, prescriptions and billing, with SMS follow-up reminders.",
+      "faq": [
+        "Can Chaibasa clinics keep records for remote patients?",
+        "Yes. Records are saved for every visit, and reminders go by SMS."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Chaibasa's gyms serve Kolhan University students, Chakradharpur railway staff, workers from the Noamundi and Kiriburu mines, and young Ho and Santhal athletes training for police, army and sports quotas, including hockey and archery. Our gym software manages memberships, renewals, payments and attendance from a phone, lets trainers record fitness test practice, and sends reminders before plans lapse.",
+      "faq": [
+        "Can Chaibasa gyms track renewals?",
+        "Yes. Renewals and dues are tracked, with reminders."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Chaibasa hotels host mining and railway officials, contractors, auditors and wedding guests. Our hotel software handles corporate and direct bookings, long stays, GST billing and housekeeping.",
+      "faq": [
+        "Can Chaibasa hotels handle long-stay contractors?",
+        "Yes. Long stays, monthly billing and corporate accounts are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Sadar Bazar, Tungri and near Kolhan University serve tribal and rural students from across West Singhbhum preparing for JPSC, SSC, railway exams at the Chakradharpur division, and police recruitment. Many travel daily from Jhinkpani, Khuntpani and Tonto. Our library software manages seats by shift, monthly fees by UPI or cash, entry records and book issue, and sends automatic fee reminders so a hall owner can run the place from a phone.",
+      "faq": [
+        "Can Chaibasa libraries collect fees by UPI?",
+        "Yes. UPI payments and automatic reminders are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Chaibasa transporters carry iron ore from Noamundi, Kiriburu and Gua to plants and railway sidings. Our transport software records trips, loads, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can iron ore transporters track loads per trip?",
+        "Yes. Load, fuel and freight are recorded for each trip."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Chaibasa's mining contractors and cement units employ many shift and contract workers at remote sites. Our attendance software supports biometric devices and offline phone check-ins, shifts and payroll reports.",
+      "faq": [
+        "Can attendance work at remote Chaibasa mine sites?",
+        "Yes. Offline check-ins sync when network is available."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Chaibasa distributors cover a large, forested district, supplying kirana shops in the town, Chakradharpur, Jhinkpani, Noamundi, Jagannathpur and Manoharpur, and weekly haats in tribal villages. Our FMCG software manages stock, salesman orders by beat and haat day, schemes, retailer credit and GST billing, and works offline on routes through Saranda where the network drops.",
+      "faq": [
+        "Can Chaibasa distributors manage long routes?",
+        "Yes. Beats and orders are planned by route, with mobile ordering."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Chaibasa contractors, schools and shops get enquiries by phone and WhatsApp. Our lead management software organises enquiries, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can Chaibasa contractors track tender enquiries?",
+        "Yes. Each enquiry or tender is logged and followed up."
+      ]
+    }
+  }
+}

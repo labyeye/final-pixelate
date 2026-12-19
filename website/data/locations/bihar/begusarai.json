@@ -1,0 +1,158 @@
+{
+  "name": "Begusarai",
+  "profile": [
+    "Begusarai is often called the industrial capital of Bihar. The Barauni oil refinery run by Indian Oil, the Barauni thermal power station and the HURL fertiliser plant are all here, along with a large network of contractors, transporters, engineering workshops and suppliers that serve them.",
+    "The district sits on the north bank of the Ganga, connected to South Bihar by the Rajendra Setu road-and-rail bridge, and it is known for Kanwar Lake (Kabartal), Bihar's first Ramsar wetland. Begusarai also has a strong education and coaching market and a busy retail trade serving surrounding blocks such as Teghra, Bakhri and Ballia."
+  ],
+  "sectors": [
+    "Refinery & industrial suppliers",
+    "Contractors & engineering",
+    "Transport & tankers",
+    "Coaching & schools",
+    "Hospitals & clinics",
+    "Retail & wholesale"
+  ],
+  "areas": [
+    "Barauni",
+    "Kachahari Road",
+    "Bishnupur",
+    "Lohianagar",
+    "Pokharia",
+    "Teghra",
+    "Bakhri",
+    "Ballia"
+  ],
+  "nearby": [
+    "samastipur",
+    "khagaria",
+    "lakhisarai",
+    "munger",
+    "darbhanga",
+    "patna"
+  ],
+  "visit_faq": [
+    "Can your team visit our office or plant in Begusarai?",
+    "Yes. We visit Begusarai for kick-off meetings, site visits and training when needed. Most design reviews and updates are handled over video calls and WhatsApp."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Begusarai has many firms that supply or service the Barauni refinery, the power plant and the fertiliser plant, and procurement teams often check a vendor's website and credentials before shortlisting them. We build professional websites for contractors, engineering workshops, transporters and suppliers that show capabilities, certifications and past projects, alongside local websites for schools, coaching centres and hospitals.",
+      "faq": [
+        "Does a Begusarai industrial contractor need a website?",
+        "Yes. A professional website with your services, certifications, equipment and project list makes your firm look credible to PSU and corporate buyers checking vendors."
+      ]
+    },
+    "app-development": {
+      "angle": "Begusarai's industrial businesses manage field crews, tankers and equipment at multiple sites, often with phone calls and paper reports. We build apps for daily site reports, work permits, equipment checklists and tanker trips, as well as customer apps for coaching institutes, hospitals and retailers in the city.",
+      "faq": [
+        "Can our supervisors submit daily site reports from the refinery area through an app?",
+        "Yes. Supervisors can submit reports with photos, manpower counts and work completed, and the office receives them instantly."
+      ]
+    },
+    "software-development": {
+      "angle": "Contractors and suppliers around Barauni deal with work orders, measurement books, manpower, materials and running bills, and errors delay payments. We build custom software for project tracking, labour and wage records, material stock and billing, plus systems for transport companies, schools and hospitals in Begusarai.",
+      "faq": [
+        "Can software help us prepare running bills for industrial clients?",
+        "Yes. We build systems that track work done against the work order and generate running bills and reports in the format your clients require."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Industrial users in Begusarai need fast, clear interfaces that work in noisy, busy sites, while local customers need simple Hindi-friendly screens. We design field apps with large buttons and minimal typing, dashboards for managers, and clean websites that make local businesses look professional.",
+      "faq": [
+        "Can you design an app that supervisors can use while wearing gloves?",
+        "Yes. We design with large tap areas, simple choices and photo uploads instead of long text, which suits site conditions."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Begusarai businesses target two very different audiences: industrial clients who search for vendors and services, and local families looking for schools, coaching, clinics and shops. We run local SEO, Google Business Profile, search ads and Meta campaigns tuned for each, so an engineering workshop and a coaching centre can both reach the right people.",
+      "faq": [
+        "Can digital marketing help us get industrial work in Begusarai?",
+        "Yes. Search visibility for specific services, plus LinkedIn and professional profiles, helps procurement teams and larger contractors find you."
+      ]
+    },
+    "content-creation": {
+      "angle": "Begusarai firms often have impressive work that never appears online: large fabrication jobs, fleets of tankers, busy workshops. We create project photos, company profile videos and social media content for industrial businesses, and reels and posts for local schools, hospitals and retailers around festivals and admission seasons.",
+      "faq": [
+        "Can you create a company profile video for our Begusarai firm?",
+        "Yes. We script and shoot company profile videos showing your facilities, team and projects, suitable for tenders and client presentations."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Begusarai businesses that bid for industrial work, a broken or expired website looks bad to potential clients. We provide hosting, backups, security, SSL and updates, and we keep project lists and certifications current, so your website always reflects your latest work.",
+      "faq": [
+        "Can you add our latest projects to our website regularly?",
+        "Yes. Send us photos and details, and we will add them to your projects page as part of the maintenance plan."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Begusarai has many private schools serving families of refinery and plant employees as well as local residents. Our school software manages admissions, fees, attendance, exams, transport and parent communication, giving parents app access and reducing paperwork for school offices.",
+      "faq": [
+        "Can the software handle multiple school branches in Begusarai district?",
+        "Yes. Each branch has its own data, and management can see combined reports for all branches."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Begusarai has a strong coaching market for engineering, medical and government exams, serving students from the district and neighbouring Samastipur and Khagaria. Our academy software tracks enquiries, admissions, batches, fees, tests and attendance, helping institutes manage growth and keep parents informed.",
+      "faq": [
+        "Can we analyse test performance by topic?",
+        "Yes. Test results can be broken down by subject and topic, so teachers can see where students need more practice."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Begusarai clinics see patients from the city, nearby blocks and industrial workers needing occupational checks or treatment. Our clinic software manages appointments, records, prescriptions, billing and follow-ups, and can handle corporate patients and medical fitness records for industrial clients.",
+      "faq": [
+        "Can we manage medical fitness checks for industrial workers?",
+        "Yes. You can record fitness tests, results and certificates for each worker and generate reports for the employer."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Begusarai's gyms serve students, young professionals and plant employees working shifts. Our gym software manages memberships, renewals, attendance, payments and trainers, and supports flexible timings so members on rotating shifts can still be tracked properly.",
+      "faq": [
+        "Can members on rotating shifts use flexible gym timings?",
+        "Yes. You can create plans without fixed time slots, and attendance is recorded whenever the member checks in."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Begusarai host engineers, auditors, contractors and officials visiting the refinery and plants, along with wedding guests. Our hotel software handles corporate bookings, long stays, GST invoices, restaurant billing and housekeeping, helping hotels serve business guests efficiently.",
+      "faq": [
+        "Can we create monthly invoices for corporate guests?",
+        "Yes. Corporate guests can be billed to their company account with consolidated GST invoices at the end of the stay or month."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Begusarai serve students preparing for competitive exams who need quiet space away from home. Our library software manages seat allocation, shifts, fees, attendance and book lending, helping owners run their halls professionally.",
+      "faq": [
+        "Can we limit entry to members with paid fees?",
+        "Yes. With biometric or QR entry, only members with active plans are allowed in, and expired members are flagged."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Begusarai has a large tanker and truck business serving the refinery, power plant and fertiliser plant. Our transport software tracks trips, vehicles, drivers, fuel, maintenance, compliance documents and freight billing, so fleet owners can manage costs and paperwork across many vehicles.",
+      "faq": [
+        "Can we track permits and insurance renewals for our tankers?",
+        "Yes. The software stores document expiry dates and sends reminders before permits, insurance or fitness certificates expire."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Begusarai contractors and plants employ large numbers of workers across shifts and sites, and attendance records often decide payments from clients. Our attendance software records attendance by biometric device or mobile with location, calculates overtime and creates reports suitable for client billing and wage payments.",
+      "faq": [
+        "Can we record attendance for workers at multiple sites?",
+        "Yes. Supervisors mark attendance at each site through the app, and reports show manpower by site and day."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Begusarai distributors supply retailers across the district and nearby areas, with demand boosted by industrial employment. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, so distributors can serve more outlets with fewer errors.",
+      "faq": [
+        "Can we see daily sales by salesman?",
+        "Yes. Reports show orders, collections and visits by salesman each day."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Begusarai businesses get enquiries from industrial clients, local customers, ads and referrals. Our lead management software organises all leads, assigns them, tracks follow-ups and records outcomes, so both B2B and local enquiries get proper attention.",
+      "faq": [
+        "Can we manage tender enquiries separately from regular leads?",
+        "Yes. Leads can be tagged by type, such as tender, corporate or retail, with separate pipelines and follow-up stages."
+      ]
+    }
+  }
+}

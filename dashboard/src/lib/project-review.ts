@@ -2,16 +2,34 @@ import { ObjectId } from "mongodb";
 import * as svc from "@/lib/services";
 import { getDb } from "@/lib/mongodb";
 import { tellInvoiceDue } from "@/lib/wa-text";
+import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
 
 export const FREE_REVISIONS = 2;
+export const ADVANCE_PERCENT = 50;
 
 const ids = (id: string) => (ObjectId.isValid(id) ? [id, new ObjectId(id)] : [id]);
 
-/** Money still unpaid on a quoted project; 0 means it may be delivered. */
+/** Money still unpaid on a quoted project, before GST; 0 means it may be delivered. */
 export async function unpaidOnProject(project: any): Promise<number> {
   const rows = await (await getDb()).collection("invoices").find({ projectId: { $in: ids(String(project._id)) as any[] }, deletedAt: { $exists: false } }).toArray();
-  const paid = rows.reduce((s: number, i: any) => s + Number(i.paidAmount || 0), 0);
-  return Math.max(0, Number(project.amount || 0) - paid);
+  // project.amount carries no GST, so only the non-GST share of each payment counts towards it
+  const paid = rows.reduce((sum: number, i: any) => {
+    const { total, paid } = getInvoicePaymentSummary(i);
+    const base = Math.max(0, Number(i.amount || 0) - Number(i.discount || 0));
+    return sum + (total > 0 ? (paid * base) / total : paid);
+  }, 0);
+  const due = Math.round((Number(project.amount || 0) - paid) * 100) / 100;
+  return due >= 1 ? due : 0;
+}
+
+/** True when a quoted project has not received its advance yet, so no work may be planned on it. */
+export async function depositMissing(projectId: string): Promise<boolean> {
+  if (!ObjectId.isValid(projectId)) return false;
+  const project: any = await (await getDb()).collection("projects").findOne({ _id: new ObjectId(projectId) });
+  const amount = Number(project?.amount || 0);
+  if (!project?.quotationId || !(amount > 0)) return false;
+  const paid = amount - (await unpaidOnProject(project));
+  return paid + 1 < (amount * ADVANCE_PERCENT) / 100;
 }
 
 /** Balance invoice after the client approves testing, once. */

@@ -1,3 +1,4 @@
+import { depositMissing } from "@/lib/project-review";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
@@ -48,6 +49,10 @@ export async function PUT(
         { error: "Only the task owner can edit this task" },
         { status: 403 },
       );
+    }
+
+    if (rest.projectId && String(rest.projectId) !== String(task.projectId || "") && (await depositMissing(String(rest.projectId)))) {
+      return NextResponse.json({ error: "The advance for this project is not received yet." }, { status: 409 });
     }
 
     const updateData: any = {

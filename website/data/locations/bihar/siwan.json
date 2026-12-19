@@ -1,0 +1,151 @@
+{
+  "name": "Siwan",
+  "profile": [
+    "Siwan, in north-western Bihar near the Uttar Pradesh border, is one of the state's best-known remittance districts. A very large number of households have someone working in Saudi Arabia, the UAE, Qatar or Kuwait, and money sent home has funded new houses, market complexes, private schools and hospitals across the town and in blocks like Mairwa and Maharajganj.",
+    "The district is the birthplace of Dr Rajendra Prasad, India's first President, whose ancestral home at Ziradei is a national memorial. Siwan's economy is built on retail, construction, education and services rather than industry, and gold, garments and building materials shops do especially well around festivals and the wedding season."
+  ],
+  "sectors": [
+    "Construction & building materials",
+    "Jewellery & garments retail",
+    "Gulf recruitment & travel agents",
+    "Private schools",
+    "Hospitals & clinics",
+    "Real estate"
+  ],
+  "areas": [
+    "Babunia Road",
+    "Station Road",
+    "Shastri Nagar",
+    "Mairwa",
+    "Maharajganj",
+    "Ziradei",
+    "Daraunda",
+    "Hussainganj"
+  ],
+  "nearby": ["gopalganj", "chhapra", "bettiah", "hajipur", "patna"],
+  "visit_faq": [
+    "Can your team come to Siwan for a meeting?",
+    "Yes. We can visit Siwan for kick-off meetings, shoots and training. Since many Siwan business owners have family abroad, we are also used to running full projects over WhatsApp and video calls across time zones."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Siwan has a very particular customer: the family member in Riyadh or Dubai who pays for a house, a wedding or a child's school fees back home. We build websites for Siwan builders, jewellers, travel and visa agents, schools and hospitals that let those decision-makers see work, prices and reviews from abroad, with WhatsApp buttons and Gulf-friendly contact hours.",
+      "faq": [
+        "Can a Siwan builder show past houses to clients working in the Gulf?",
+        "Yes. We build project galleries with photos, videos and floor plans, plus WhatsApp enquiry, so clients in Saudi Arabia or the UAE can shortlist a builder before calling family in Siwan."
+      ]
+    },
+    "app-development": {
+      "angle": "For Siwan, the most useful apps connect families split between the town and the Gulf: schools sharing attendance and results with fathers abroad, builders posting site photos for owners overseas, and travel agents tracking visa and ticket status for workers. We build Android apps with clear Hindi and Urdu-friendly screens and notifications that work across countries.",
+      "faq": [
+        "Can an overseas worker see their Siwan house construction in an app?",
+        "Yes. The builder uploads dated photos and stage updates, and the owner abroad sees progress, payments due and bills in one place."
+      ]
+    },
+    "software-development": {
+      "angle": "Building material dealers, jewellers and travel agencies in Siwan handle high-value transactions with many customers on credit or instalments. We build custom software for customer ledgers, instalment tracking, gold and stock records, visa and ticketing files, and branch reporting, replacing registers that are hard to reconcile.",
+      "faq": [
+        "Can software track customer instalments for gold or building materials?",
+        "Yes. Each customer's purchases, instalments paid and balance are tracked, with reminders sent before payments are due."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Many Siwan users are elderly parents, women managing the household while husbands work abroad, and young people comfortable with Instagram. We design interfaces that work for all of them: simple Hindi labels, Urdu where it helps, big buttons, and payment and booking flows that a family member abroad can also complete easily.",
+      "faq": [
+        "Can you design for users who read Urdu as well as Hindi?",
+        "Yes. We can include Urdu text and right-to-left layouts in key screens where your customers prefer it."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Marketing in Siwan works best when it reaches both the local market and Siwan families in the Gulf. We run local SEO and Google Business Profile for shops, schools and hospitals, and Meta campaigns targeted at Hindi and Urdu speakers from Bihar living in Saudi Arabia, the UAE and Qatar, timed around Eid, wedding season and admission months.",
+      "faq": [
+        "When should Siwan businesses run ads aimed at the Gulf?",
+        "Ahead of Eid, wedding season and the annual leave period when many workers return home and spend on houses, gold and family events."
+      ]
+    },
+    "content-creation": {
+      "angle": "Siwan's businesses sell trust: a jeweller's reputation, a builder's finished homes, a school's results. We shoot jewellery collections, house walkthroughs, school events and doctor explainer videos in Hindi and Urdu, so families in Siwan and relatives abroad can see real work, not stock photos.",
+      "faq": [
+        "Can you shoot jewellery for a Siwan store's Instagram?",
+        "Yes. We do close-up jewellery photography and short reels with proper lighting, suitable for Instagram, WhatsApp catalogues and your website."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Siwan businesses get a lot of traffic from abroad, so slow hosting or an expired SSL certificate shows up straight away as warnings on visitors' phones in the Gulf. We host and maintain sites with fast international delivery, backups, security and quick updates to gold rates, project photos or admission notices.",
+      "faq": [
+        "Can our gold rates be updated on the website every day?",
+        "Yes. We can set up a simple panel where your staff update rates daily, or update them for you as part of maintenance."
+      ]
+    },
+    "school-management-software": {
+      "angle": "In Siwan, many school fees are paid by fathers working abroad who want to see attendance and results themselves. Our school software handles admissions, fees, attendance, exams and transport, and gives parents app access from any country, with online fee payment and instant receipts.",
+      "faq": [
+        "Can a father in Saudi Arabia check his child's attendance at a Siwan school?",
+        "Yes. The parent app works from any country, showing attendance, homework, results and fee status in real time."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Siwan's coaching institutes prepare students for railways, SSC, defence and state exams, and many also run spoken English and computer courses for young people planning to work in the Gulf. Our academy software manages enquiries, batches, fees, attendance and tests across these different course types.",
+      "faq": [
+        "Can we manage short skill courses and long exam batches together?",
+        "Yes. Courses can have different durations and fee structures, all managed in one system with separate reports."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Siwan clinics often deal with patients whose treatment decisions involve relatives abroad. Our clinic software manages appointments, tokens, records, prescriptions and billing, and can send reports and bills to family members by WhatsApp so they stay informed wherever they are.",
+      "faq": [
+        "Can we send lab reports to a patient's son working abroad?",
+        "Yes. With the patient's consent, reports and bills can be sent to any phone number or email, including international ones."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Siwan see members who train hard before Gulf medical tests or defence recruitment, as well as returning workers on leave. Our gym software manages memberships, short-term plans, renewals, payments and attendance, so owners can handle members who join for a month or two and come back later.",
+      "faq": [
+        "Can we pause memberships for members who go abroad?",
+        "Yes. Memberships can be frozen and resumed later, with remaining days carried forward."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Siwan's hotels and lodges are busiest during wedding season and when Gulf workers return on leave with families. Our hotel software handles bookings, ID records, banquet halls, restaurant billing and housekeeping, which helps properties manage wedding blocks and walk-ins without double bookings.",
+      "faq": [
+        "Can we book rooms and banquet halls together for weddings?",
+        "Yes. Wedding bookings can include rooms, hall, catering packages and advance payments in a single booking."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Students in Siwan preparing for railway, SSC and state exams increasingly use paid reading halls instead of studying at crowded homes. Our library software tracks seats, shifts, monthly fees, entry and book issue, so owners can grow from one hall to several without confusion over seats or dues.",
+      "faq": [
+        "Can parents abroad pay library fees for students in Siwan?",
+        "Yes. Fees can be paid online through a payment link from anywhere, with a receipt sent to the student."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Siwan's transport operators carry building materials for the construction boom, goods between Bihar and Uttar Pradesh, and passengers to Gorakhpur and Patna. Our transport software tracks trips, vehicles, drivers, fuel, tolls and freight dues, so owners know which routes and customers are profitable.",
+      "faq": [
+        "Can we track interstate trips to Uttar Pradesh?",
+        "Yes. Trips record route, permits, tolls and freight, with documents and expiry reminders for interstate vehicles."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Large showrooms, schools, hospitals and hardware stores in Siwan employ many staff, and manual attendance creates disputes at month-end. Our attendance software records attendance by biometric device or phone, handles shifts and leave, and prepares salary reports automatically.",
+      "faq": [
+        "Can owners abroad check staff attendance at their Siwan shop?",
+        "Yes. Owners can see daily attendance reports on the app from anywhere, including from the Gulf."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Remittance income gives Siwan strong consumer demand, and FMCG distributors here supply shops across the district and towards the UP border. Our FMCG software handles stock, salesman orders, beat plans, schemes, retailer credit and deliveries, helping distributors grow volume without losing control of dues.",
+      "faq": [
+        "Can we manage stock for festival peaks like Eid and Diwali?",
+        "Yes. Past sales by item and month help you plan purchases for festival peaks."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Siwan businesses get enquiries from local walk-ins, WhatsApp, Facebook and many calls from international numbers. Our lead management software brings them together, assigns them to staff and tracks follow-ups, so an enquiry from a customer in Dubai is not forgotten among local calls.",
+      "faq": [
+        "Can we tag leads from overseas customers?",
+        "Yes. Leads can be tagged by country or source, so staff can follow up at times that suit the customer's time zone."
+      ]
+    }
+  }
+}

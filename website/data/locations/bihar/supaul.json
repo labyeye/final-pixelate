@@ -1,0 +1,151 @@
+{
+  "name": "Supaul",
+  "profile": [
+    "Supaul lies on the Kosi river along the Nepal border, home to the Kosi barrage area at Bhimnagar-Birpur and to the Kosi Mahasetu bridge, which reconnected Mithila and Kosi regions by road. The district was among the worst hit by the 2008 Kosi flood, and embankments, river channels and monsoon floods still shape life and business here.",
+    "Agriculture, makhana and fisheries dominate the local economy, alongside a growing retail and education sector in Supaul town, Birpur and Triveniganj. Many families depend on remittances from members working in other states, and improved roads and rail links have made the district more connected to Saharsa, Darbhanga and Nepal."
+  ],
+  "sectors": [
+    "Agriculture",
+    "Makhana & fisheries",
+    "Border trade (Birpur)",
+    "Retail",
+    "Schools & coaching",
+    "Clinics"
+  ],
+  "areas": [
+    "Supaul town",
+    "Birpur",
+    "Triveniganj",
+    "Nirmali",
+    "Raghopur",
+    "Pipra",
+    "Pratapganj",
+    "Chhatapur"
+  ],
+  "nearby": ["saharsa", "madhepura", "araria", "madhubani", "darbhanga"],
+  "visit_faq": [
+    "Can your team visit Supaul or Birpur?",
+    "Yes. We can visit Supaul district for meetings, shoots and training when needed. Day-to-day work continues over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Few businesses in Supaul are visible online, so a school, clinic or dealer with a clear website and Google listing can quickly become the default choice for people across the district. We build fast, mobile-first websites for Supaul and Birpur businesses, including border traders serving Nepali customers, with WhatsApp enquiry and maps that make it easy to find you.",
+      "faq": [
+        "Can a Birpur shop attract customers from Nepal online?",
+        "Yes. A Google listing and simple website, with content in Hindi and Nepali where useful, helps customers across the border find your shop."
+      ]
+    },
+    "app-development": {
+      "angle": "In Supaul, apps help businesses stay connected with customers spread across flood-prone villages and border areas. We build lightweight Android apps for schools, clinics, agri dealers and distributors, with offline support so key functions keep working when networks drop during the monsoon.",
+      "faq": [
+        "Can our app keep working when villages are cut off by floods?",
+        "Yes. Offline features let users record data and orders, which sync once the network is available."
+      ]
+    },
+    "software-development": {
+      "angle": "Agri dealers, makhana traders and wholesalers in Supaul need simple systems for stock, credit and billing that work despite frequent power and network issues. We build custom software that runs reliably on local machines and phones, syncing to the cloud when possible.",
+      "faq": [
+        "Will the software work during power cuts?",
+        "It can run on a laptop or phone, and data syncs to the cloud when power and internet return, so nothing is lost."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Supaul users speak Maithili and Hindi, and many are new to smartphones. We design simple, icon-led interfaces with short Hindi text and large buttons, so customers, parents and staff can use apps and websites easily.",
+      "faq": [
+        "Can you simplify our app for rural users?",
+        "Yes. We reduce steps, use familiar icons and test designs with local users."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "With little online competition in Supaul, local SEO and small ad budgets can deliver strong results. We set up Google Business Profiles and run targeted Facebook and Instagram ads for Supaul businesses, reaching customers across the district, nearby Saharsa and the Nepal border.",
+      "faq": [
+        "Do online ads work in a district like Supaul?",
+        "Yes. Many people use Facebook and YouTube daily, and low competition means ads are relatively cheap and effective."
+      ]
+    },
+    "content-creation": {
+      "angle": "Supaul's river landscape, local markets and community life give businesses authentic content to share. We create Hindi and Maithili photos, reels and videos for shops, schools and clinics, helping them build trust online.",
+      "faq": [
+        "Can you create content showing our shop and staff?",
+        "Yes. We shoot your shop, products and team to create authentic local content."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For small Supaul businesses, managing hosting and updates is a burden. We handle hosting, domain and SSL renewals, backups and updates, so your website stays online and current.",
+      "faq": [
+        "Can you manage everything for us?",
+        "Yes. We take care of hosting, renewals, security and updates, so you only need to send us changes."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Supaul serve students across a flood-prone district, where communication with parents is especially important. Our school software manages admissions, fees, attendance, exams and transport, and sends instant updates about closures and schedule changes.",
+      "faq": [
+        "Can we inform parents instantly about school closures?",
+        "Yes. Bulk SMS and app notifications reach all parents immediately."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Supaul help students prepare locally for exams instead of moving to bigger cities. Our academy software manages enquiries, batches, fees, attendance and tests, and supports online learning when travel is disrupted.",
+      "faq": [
+        "Can students continue learning online during floods?",
+        "Yes. Recorded lectures and online tests can be shared through the app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Supaul serve patients who often have limited access to larger hospitals. Our clinic software manages appointments, records, prescriptions and billing, helping doctors keep proper histories and follow up effectively.",
+      "faq": [
+        "Can we keep records even with poor internet?",
+        "Yes. Records are saved locally and synced when the connection is available."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Supaul serve young people focused on fitness and physical tests. Our gym software manages memberships, renewals, payments and attendance in a simple, affordable way.",
+      "faq": [
+        "Can we manage the gym from a phone?",
+        "Yes. All key functions work on a mobile phone."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Lodges and hotels in Supaul and Birpur host officials, engineers working on Kosi projects, traders and travellers to Nepal. Our hotel software manages bookings, check-in, ID records, billing and housekeeping in a simple way.",
+      "faq": [
+        "Can we record guests travelling to Nepal?",
+        "Yes. Guest ID and travel details can be recorded and printed in the guest register."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Supaul give students a quiet place to prepare for exams. Our library software manages seats, shifts, fees, attendance and book lending affordably.",
+      "faq": [
+        "Can small libraries afford the software?",
+        "Yes. Plans are priced for small libraries."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Supaul move produce, makhana and goods across the Kosi region and to Nepal, often adjusting to flood-affected roads. Our transport software tracks trips, vehicles, drivers, fuel and billing.",
+      "faq": [
+        "Can we track routes changed due to floods?",
+        "Yes. Actual routes and distances are recorded for accurate costing."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, clinics and shops in Supaul can replace registers with simple digital attendance. Our software records attendance by mobile or biometric device, calculates leave and produces salary reports.",
+      "faq": [
+        "Can staff mark attendance on their phones?",
+        "Yes. Mobile attendance with location verification is supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors serving Supaul supply kirana shops across villages and border areas, with flood-season disruptions. Our FMCG software manages stock, orders, beat plans, credit and deliveries, helping distributors plan effectively.",
+      "faq": [
+        "Can we plan deliveries around flood-affected routes?",
+        "Yes. Orders can be grouped by route and rescheduled as needed."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Supaul businesses receive enquiries through calls, WhatsApp and ads from across the district and Nepal. Our lead management software organises them, assigns follow-ups and tracks results.",
+      "faq": [
+        "Can we manage leads on a phone?",
+        "Yes. The lead management app works fully on mobile."
+      ]
+    }
+  }
+}

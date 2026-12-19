@@ -1,0 +1,142 @@
+{
+  "name": "Akola",
+  "profile": [
+    "Akola is a major trading town in western Vidarbha, known for its cotton market and for a large cluster of dal mills that process pulses grown across the region. Ginning and pressing units, oil mills and agri traders make the city a commercial centre for surrounding districts.",
+    "Dr. Panjabrao Deshmukh Krishi Vidyapeeth, one of Maharashtra's main agricultural universities, is based in Akola, and the city is a growing education centre for Vidarbha students. It sits on the Mumbai-Nagpur rail line and the national highway, linking it to markets in both directions."
+  ],
+  "sectors": [
+    "Dal mills & pulses",
+    "Cotton ginning & trade",
+    "Oil mills",
+    "Agri inputs",
+    "Education",
+    "Healthcare"
+  ],
+  "areas": [
+    "Jathar Peth",
+    "Gorakshan Road",
+    "Ramdaspeth",
+    "Akola MIDC",
+    "Old City",
+    "Murtizapur",
+    "Balapur",
+    "Akot"
+  ],
+  "nearby": ["amravati", "nagpur", "jalgaon", "nanded", "aurangabad"],
+  "visit_faq": [
+    "Do you work with Akola businesses remotely?",
+    "Yes. Akola projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or mill visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Akola's dal mills and cotton traders sell to wholesalers, brands and exporters across India, who increasingly check suppliers online. We build B2B websites showing pulse varieties, processing capacity, packing and certifications, sites for agri input dealers, and local websites for schools, coaching centres and clinics.",
+      "faq": [
+        "Can an Akola dal mill find buyers through a website?",
+        "Yes. A website showing varieties, grades, capacity and packing helps wholesalers and brands find you."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Akola dal mills and cotton traders record purchases from farmers, agri input dealers take orders from village retailers, and schools stay in touch with parents. We build Android apps with Marathi interfaces.",
+      "faq": [
+        "Can we record farmer purchases in an app?",
+        "Yes. Weight, grade and payments are recorded."
+      ]
+    },
+    "software-development": {
+      "angle": "Akola's dal mills manage raw pulse procurement, milling yield, by-products, packing and sales, and ginning units manage cotton, lint and seed. We build custom software for these processes.",
+      "faq": [
+        "Can software calculate dal milling yield?",
+        "Yes. Input, output and by-products are tracked per batch."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Akola users are mostly farmers, traders and local families who prefer Marathi. We design simple Marathi interfaces and clean B2B catalogues.",
+      "faq": [
+        "Can you design in Marathi?",
+        "Yes. Marathi-first designs are supported."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Akola businesses can reach pulse and cotton buyers nationally and customers across western Vidarbha. We run B2B and local campaigns, timed around harvest and admission seasons.",
+      "faq": [
+        "Can we reach dal buyers in other states?",
+        "Yes. B2B campaigns and portals can help."
+      ]
+    },
+    "content-creation": {
+      "angle": "Akola's mills, cotton markets and fields offer practical content. We create mill videos, product photography and reels for local businesses.",
+      "faq": [
+        "Can you film our dal mill?",
+        "Yes. Process videos build buyer trust."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Akola dal mills, seed companies and coaching institutes depend on websites for buyer enquiries and admissions, and downtime during the harvest or admission season costs leads. We host and maintain websites with backups, SSL, security updates, uptime monitoring and quick changes to rates, products and results.",
+      "faq": ["Can you update product prices?", "Yes. Updates are included."]
+    },
+    "school-management-software": {
+      "angle": "Akola's schools in Ramdaspeth, Jathar Peth and Kaulkhed serve families of traders, dal mill owners, government staff and farmers who send children in from Akot, Barshitakli and Balapur. Our school software manages admissions, fee instalments timed to harvest income, attendance, exams and van routes, and keeps parents informed in Marathi.",
+      "faq": [
+        "Can notices be sent in Marathi?",
+        "Yes. Marathi notices are supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Akola coaching institutes prepare students from western Vidarbha for NEET, JEE, MPSC and agricultural entrance exams, many living in hostels near the colleges. Our academy software manages enquiries, batches, fee instalments, attendance and mock tests with rankings, and keeps parents in villages informed by SMS.",
+      "faq": [
+        "Can we run agriculture entrance batches?",
+        "Yes. Custom batches are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Akola serve patients from Washim, Buldhana and villages across western Vidarbha who travel in for specialist care. Our clinic software manages appointments, token queues, patient histories, prescriptions and billing, and sends SMS follow-up reminders.",
+      "faq": [
+        "Can patients book by phone?",
+        "Yes. Phone bookings are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Akola's gyms serve students from the city's colleges and the agricultural university, young people preparing for police and army recruitment, and traders and professionals in Ramdaspeth and Gorakshan Road. Our gym software tracks memberships, renewals, payments and attendance, and sends reminders before plans lapse.",
+      "faq": [
+        "Can we manage the gym on mobile?",
+        "Yes. Mobile use is supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Akola hotels host cotton and pulse buyers during the trading season, travellers on the Mumbai-Nagpur route, visitors to the agricultural university and wedding guests. Our hotel software handles quick check-ins with ID capture, trader stays, restaurant and room billing, banquet bookings and housekeeping.",
+      "faq": [
+        "Can we manage trader stays?",
+        "Yes. Short and long stays are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Akola serve students preparing for MPSC, police, banking and agricultural services exams, many from villages across western Vidarbha. Our library software manages seats by shift, monthly fees, entry records and book issue, and sends fee reminders automatically.",
+      "faq": ["Can we send reminders?", "Yes. Reminders are automatic."]
+    },
+    "transport-management-software": {
+      "angle": "Akola transporters carry dal, cotton bales, soybean and oilseeds to Mumbai, Gujarat and south India. Our transport software records consignments, trips, fuel, tolls, driver advances and freight dues, and shows profit per truck and per route during the busy harvest months.",
+      "faq": [
+        "Can we track cotton bale shipments?",
+        "Yes. Consignments are tracked."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Akola's dal mills and ginning factories run shifts during the season and employ many daily-wage and seasonal workers. Our attendance software records attendance by biometric device or phone, handles shifts and overtime, and calculates daily and monthly wages without paper registers.",
+      "faq": [
+        "Can we track ginning season workers?",
+        "Yes. Seasonal staff are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Akola distributors supply kirana shops in the city, Akot, Murtizapur, Balapur and villages across western Vidarbha. Our FMCG software manages stock, salesman orders by route, schemes and retailer credit limits, and shows each salesman's orders and collections daily.",
+      "faq": ["Can we manage rural routes?", "Yes. Rural beats are supported."]
+    },
+    "lead-management-software": {
+      "angle": "Akola dal mills and cotton traders get enquiries from wholesalers, brands and exporters by phone, WhatsApp and IndiaMART, often comparing prices across mills. Our lead management software logs each enquiry with product, quantity and price quoted, assigns it and reminds staff to follow up before the buyer moves on.",
+      "faq": [
+        "Can we track buyer enquiries?",
+        "Yes. B2B pipelines are supported."
+      ]
+    }
+  }
+}

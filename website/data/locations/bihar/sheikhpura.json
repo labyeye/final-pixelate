@@ -1,0 +1,149 @@
+{
+  "name": "Sheikhpura",
+  "profile": [
+    "Sheikhpura is one of Bihar's smaller districts, created from Munger in 1994, and is notable for its rocky hills, which support a significant stone quarrying and crushing industry supplying construction projects across the region.",
+    "The rest of the economy is largely agricultural, with paddy, wheat and pulses grown on the plains around Barbigha and Ariari. Sheikhpura town and Barbigha serve as the main markets, and the district is well connected by road to Nalanda, Lakhisarai and Nawada."
+  ],
+  "sectors": [
+    "Stone quarrying & crushers",
+    "Construction materials",
+    "Agriculture",
+    "Retail",
+    "Schools",
+    "Clinics"
+  ],
+  "areas": [
+    "Sheikhpura town",
+    "Barbigha",
+    "Ariari",
+    "Chewara",
+    "Ghatkusumbha",
+    "Shekhopur Sarai"
+  ],
+  "nearby": ["lakhisarai", "bihar-sharif", "nawada", "jamui", "munger"],
+  "visit_faq": [
+    "Can your team visit Sheikhpura?",
+    "Yes. We can visit Sheikhpura for meetings, shoots and training when needed. Most work continues over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Sheikhpura's stone crusher owners and construction material suppliers sell to builders and contractors across South Bihar, but few have a website showing their products and capacity. We build simple, effective websites for these businesses, and for schools, clinics and shops in Sheikhpura and Barbigha.",
+      "faq": [
+        "Can a Sheikhpura stone crusher get more orders through a website?",
+        "Yes. A website listing aggregate sizes, capacity, delivery areas and contact details helps contractors find and contact you."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Sheikhpura suit crusher owners tracking truck loads and orders, schools communicating with parents and clinics managing appointments. We build simple Android apps with Hindi interfaces.",
+      "faq": [
+        "Can we track truck loads from our crusher in an app?",
+        "Yes. Each load can be recorded with vehicle, material, quantity and customer."
+      ]
+    },
+    "software-development": {
+      "angle": "Stone crushers and material suppliers in Sheikhpura handle many daily truck loads, credit sales and royalty records. We build custom software for loading, billing, customer ledgers and royalty tracking.",
+      "faq": [
+        "Can software track royalty and challans for each load?",
+        "Yes. Challans and royalty details can be recorded for each load."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Users in Sheikhpura mostly speak Magahi and Hindi. We design simple interfaces with clear Hindi labels and large buttons that work well for staff and customers.",
+      "faq": [
+        "Can weighbridge staff use the app easily?",
+        "Yes. We design minimal screens with large buttons for quick data entry."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Sheikhpura businesses face very little online competition. We set up Google Business Profiles and run targeted ads for crushers, material suppliers, schools and clinics, reaching customers across South Bihar.",
+      "faq": [
+        "Can we reach contractors in Patna and Nalanda?",
+        "Yes. Ads can be targeted at contractors and builders in nearby districts."
+      ]
+    },
+    "content-creation": {
+      "angle": "Sheikhpura businesses have almost no photos or videos online, which makes them easy to overlook. We shoot crusher plants, aggregate samples and loading operations for material suppliers, classrooms and events for schools, and clinic introductions for doctors, then write Hindi captions and post schedules that fit local festivals and admission months.",
+      "faq": [
+        "Can you photograph our crusher plant?",
+        "Yes. We shoot plant and product photos for websites and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Sheikhpura businesses rarely have anyone to look after a website once it is built. We handle hosting, domain and SSL renewals, backups and security, and update aggregate prices, product photos or admission notices whenever you send them on WhatsApp, so the site never goes offline or shows last year's rates.",
+      "faq": [
+        "Can you update our prices regularly?",
+        "Yes. Price updates are included in maintenance."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Private schools in Sheikhpura and Barbigha draw children from villages around the quarry belt and the farming plains, and many parents work on crushers or in other states. Our school software handles admissions, fee instalments, attendance, exams and van routes, and sends SMS updates in Hindi that reach even basic phones, so a parent working a crusher shift still knows about a test or a holiday.",
+      "faq": [
+        "Is the software suitable for small schools?",
+        "Yes. Pricing scales with student numbers."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Students from Sheikhpura usually leave for Bihar Sharif or Patna to prepare for railway, police and teacher exams, which costs families a lot. Local coaching centres in Sheikhpura town and Barbigha can keep them closer to home if they run professionally. Our academy software manages enquiries, batches, fee instalments, attendance and mock tests with rankings, the same tools larger Patna institutes use.",
+      "faq": [
+        "Can we start with a few batches?",
+        "Yes. The software works for institutes of any size."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Sheikhpura see farmers, quarry and crusher workers with dust and injury complaints, and patients who would otherwise travel to Bihar Sharif. Our clinic software keeps patient histories, prescriptions and bills, records occupational cases separately if you treat crusher workers under an employer arrangement, and sends SMS reminders for follow-up visits.",
+      "faq": [
+        "Can we keep patient histories digitally?",
+        "Yes. All visits and prescriptions are stored."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Young people in Sheikhpura and Barbigha are joining gyms to prepare for army, police and Agniveer physical tests. Our gym software tracks memberships, fees, renewals and attendance on a phone, and lets trainers note running and strength targets for each aspirant, so a small gym can show results and keep members renewing.",
+      "faq": [
+        "Can we manage the gym on a phone?",
+        "Yes. All features work on mobile."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Lodges in Sheikhpura host stone buyers, truck owners, contractors, officials and wedding guests, many staying a night or two while deals are done. Our hotel software handles quick check-in with ID capture, room and food billing, longer contractor stays billed weekly, and wedding blocks, all from a phone or a single computer at the front desk.",
+      "faq": [
+        "Can we manage contractor long stays?",
+        "Yes. Long stays with periodic billing are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Paid reading halls are just starting in Sheikhpura and Barbigha for students who cannot afford a room in Patna. Our library software lets a new owner set up seats by shift, collect monthly fees by UPI, record entry and keep a small book collection, and it shows at a glance which seats are free in the morning and evening batches.",
+      "faq": [
+        "Can we manage seat bookings by shift?",
+        "Yes. Seats can be assigned by shift."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Sheikhpura's tippers and trucks carry stone aggregate from crushers to construction sites across South Bihar, with royalty challans, weighbridge slips and diesel to account for on every trip. Our transport software records trips, loads, challans, fuel, driver advances and freight dues, so a fleet owner can see the profit on each vehicle instead of relying on drivers' notebooks.",
+      "faq": [
+        "Can we track aggregate deliveries to construction sites?",
+        "Yes. Each delivery records material, quantity, site and payment."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Crusher units in Sheikhpura employ daily-wage loaders, machine operators and drivers whose days and shifts change constantly, and wages are often disputed. Our attendance software records each worker's presence by biometric device or phone, calculates daily wages, overtime and advances, and gives the owner a clear weekly wage sheet, alongside simpler attendance for schools, clinics and shops.",
+      "faq": [
+        "Can we track crusher workers' attendance?",
+        "Yes. Daily attendance and wages can be recorded."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "FMCG distributors serving Sheikhpura cover kirana shops in town, in Barbigha and across villages towards Ariari and Chewara, often on credit. Our FMCG software manages stock, salesman orders, beat plans, schemes and retailer credit limits, so a distributor knows which beat is profitable and which shops are overdue before the salesman sets out.",
+      "faq": [
+        "Can we track outstanding payments?",
+        "Yes. Retailer balances are tracked automatically."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Enquiries to Sheikhpura crushers and material suppliers come from contractors in Patna, Nalanda and Nawada by phone and WhatsApp, often for urgent loads, while local businesses get leads from ads and walk-ins. Our lead management software logs every enquiry with material, quantity and site, assigns it to someone, and reminds them to quote and follow up before the contractor buys elsewhere.",
+      "faq": [
+        "Can we track enquiries from builders?",
+        "Yes. B2B enquiries can be tracked separately."
+      ]
+    }
+  }
+}

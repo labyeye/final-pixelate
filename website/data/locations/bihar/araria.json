@@ -1,0 +1,151 @@
+{
+  "name": "Araria",
+  "profile": [
+    "Araria is part of Seemanchal in north-eastern Bihar, bordering Nepal. Its most important commercial point is Jogbani, a border town facing Biratnagar, one of Nepal's largest industrial cities, with an Integrated Check Post handling road and rail trade. Forbesganj, the district's biggest market town, serves as a trading centre for goods moving across the border.",
+    "Araria is the home district of Phanishwar Nath Renu, the celebrated Hindi novelist whose work 'Maila Anchal' portrayed life in this region. Agriculture, especially maize, jute and paddy, is the main livelihood, and many families rely on remittances from members working in other states."
+  ],
+  "sectors": [
+    "Border trade (Jogbani)",
+    "Agriculture (maize, jute)",
+    "Wholesale & retail",
+    "Transport",
+    "Schools",
+    "Clinics"
+  ],
+  "areas": [
+    "Araria town",
+    "Forbesganj",
+    "Jogbani",
+    "Raniganj",
+    "Narpatganj",
+    "Kursakanta",
+    "Palasi",
+    "Sikti"
+  ],
+  "nearby": ["purnia", "kishanganj", "supaul", "katihar", "madhepura"],
+  "visit_faq": [
+    "Can your team visit Araria or Forbesganj?",
+    "Yes. We can visit Araria district for meetings, shoots and training when needed. Day-to-day work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Businesses in Forbesganj and Jogbani deal with customers from Biratnagar and the wider Nepal market as well as Seemanchal. We build websites that present products and services clearly to both audiences, with Hindi, English and Nepali content where helpful, and local websites for Araria schools, clinics and shops.",
+      "faq": [
+        "Can a Jogbani business attract customers from Biratnagar online?",
+        "Yes. A website and Google listing optimised for searches from Biratnagar help Nepali customers find your business."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Araria help border traders manage orders from Nepali buyers, schools communicate with parents, and clinics manage appointments. We build lightweight Android apps with Hindi and Nepali support and offline functionality.",
+      "faq": [
+        "Can Nepali wholesalers order from us through an app?",
+        "Yes. Buyers can see products and prices, place orders and track deliveries."
+      ]
+    },
+    "software-development": {
+      "angle": "Traders and transporters in Forbesganj and Jogbani handle cross-border shipments, documentation and multiple currencies. We build custom software for orders, shipments, billing in INR and NPR, stock and party ledgers.",
+      "faq": [
+        "Can software handle cross-border shipment documents?",
+        "Yes. We build systems that track shipment documents, statuses and charges for each consignment."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Araria's users include Hindi, Bangla, Maithili and Nepali speakers, many using basic phones. We design simple interfaces with language options, icons and clear text, so all users can navigate easily.",
+      "faq": [
+        "Can our app support Nepali language?",
+        "Yes. We can add Nepali screens for customers across the border."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Araria businesses can reach customers in Seemanchal and across the border in Biratnagar. We run local SEO, Google Business Profile and targeted ads for traders, schools, clinics and shops, with location targeting in both India and Nepal.",
+      "faq": [
+        "Can we run ads targeting Biratnagar?",
+        "Yes. Ads can target locations in Nepal, reaching customers in Biratnagar and nearby areas."
+      ]
+    },
+    "content-creation": {
+      "angle": "Araria's border trade, rural life and literary heritage offer authentic stories. We create Hindi and Nepali videos, reels and photos for local businesses that want to connect with customers on both sides of the border.",
+      "faq": [
+        "Can you create content in Nepali?",
+        "Yes. We can script and caption content in Nepali for cross-border audiences."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Araria businesses need websites that stay online and current. We provide hosting, backups, security, SSL and regular updates, ensuring fast loading for visitors from India and Nepal.",
+      "faq": [
+        "Will our website load fast in Nepal?",
+        "Yes. We use fast hosting with a CDN for quick loading across borders."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Araria and Forbesganj serve children from the towns and from rural blocks, including families with relatives across the border in Nepal. Our school software manages admissions, fees, attendance, exams and transport, and the parent app works from any country.",
+      "faq": [
+        "Can parents in Nepal access the parent app?",
+        "Yes. The parent app works from any country."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching centres in Araria and Forbesganj prepare students for police, SSB, railway and state exams, many running branches in both towns. Our academy software manages enquiries, batches, fee instalments, attendance and mock tests across branches, with combined reports for the owner.",
+      "faq": [
+        "Can we run coaching in multiple towns?",
+        "Yes. Branches in Araria and Forbesganj can be managed in one system."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Araria and Forbesganj treat patients from Seemanchal and from Biratnagar and other parts of Nepal. Our clinic software manages appointments, token queues, records with Nepali addresses and phone numbers, prescriptions and billing, and shares reports digitally with patients across the border.",
+      "faq": [
+        "Can we register patients from Nepal?",
+        "Yes. Patient records support addresses and phone numbers from Nepal."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Araria and Forbesganj serve young people preparing for army, police and SSB recruitment and a growing fitness crowd. Our gym software manages memberships, renewals, payments and attendance across branches, and lets trainers log physical test practice for recruitment aspirants.",
+      "faq": [
+        "Can we manage two gym branches?",
+        "Yes. Multiple branches can be managed from one account."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Forbesganj and Jogbani host traders, truckers and travellers crossing to Biratnagar, along with officials and wedding guests. Our hotel software manages bookings, quick check-in, foreign guest records, room and restaurant billing and housekeeping.",
+      "faq": [
+        "Can we register foreign guests?",
+        "Yes. Foreign guest details can be recorded and reported as required."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study halls in Araria and Forbesganj serve students preparing for government exams, many travelling in from rural blocks like Palasi and Sikti. Our library software manages seats by shift, monthly fees, entry and exit records and book issue, and lets students reserve a seat online before they travel.",
+      "faq": [
+        "Can we track member attendance?",
+        "Yes. Entry and exit times are recorded for each member."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Jogbani's border crossing makes Araria an important freight point between India and Nepal. Our transport software tracks trips, vehicles, drivers, fuel, permits, border charges and billing.",
+      "faq": [
+        "Can we track border crossing documents for each truck?",
+        "Yes. Documents and charges can be recorded for each crossing."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Traders and transporters at Jogbani and Forbesganj employ loaders and helpers paid daily, while schools and clinics need regular salary sheets. Our attendance software records presence by biometric device or phone, calculates daily wages and overtime, and produces clear wage and salary reports.",
+      "faq": [
+        "Can we track loading staff at the border?",
+        "Yes. Daily attendance and wages for loading staff can be recorded."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Araria distributors supply kirana shops across the district and wholesale buyers who take goods across the border into Nepal. Our FMCG software manages stock, orders, beat plans, schemes and retailer credit, and keeps export customers on separate price lists with their own documentation.",
+      "faq": [
+        "Can we manage export orders to Nepal?",
+        "Yes. Export customers can be managed with separate pricing and documentation."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Araria businesses receive enquiries from Indian and Nepali customers in Hindi, Bangla, Maithili and Nepali, by phone, WhatsApp and ads. Our lead management software records the language and country of each enquiry, assigns it to staff who can respond properly, and tracks follow-ups to a result.",
+      "faq": [
+        "Can we handle leads in different languages?",
+        "Yes. Leads can be assigned to staff who speak the customer's language."
+      ]
+    }
+  }
+}

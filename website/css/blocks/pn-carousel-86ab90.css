@@ -1,48 +1,46 @@
-
-          .pn-carousel .portfolio-title {
-            color: #fff;
-            font-size: 1.1rem;
-            margin: 0;
-          }
-          .pn-carousel .portfolio-desc {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 0.85rem;
-            line-height: 1.3;
-            margin: 0;
-          }
-          .pn-carousel .stars {
-            color: #555;
-          }
-          .pn-carousel .star.filled {
-            color: #f5b301;
-          }
-          .pn-carousel .details-button {
-            color: #fff;
-            border-color: rgba(255, 255, 255, 0.4);
-          }
-          .pn-carousel .visit-button,
-          .pn-carousel .details-button {
-            flex: 1;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-            border: 0;
-            font-size: 0.9rem;
-          }
-          .pn-carousel .visit-button {
-            background: #044bab;
-            color: #fff;
-          }
-          .pn-carousel .details-button {
-            background: transparent;
-            border: 2px solid rgba(255, 255, 255, 0.4);
-          }
-          .pn-carousel .visit-button:disabled {
-            opacity: 0.5;
-            cursor: default;
-          }
-          .pn-loading-text {
-            color: #1a3c8f;
-          }
-        
+.pn-carousel .portfolio-title {
+  color: #fff;
+  font-size: 1.1rem;
+  margin: 0;
+}
+.pn-carousel .portfolio-desc {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  margin: 0;
+}
+.pn-carousel .stars {
+  color: #555;
+}
+.pn-carousel .star.filled {
+  color: #f5b301;
+}
+.pn-carousel .details-button {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.pn-carousel .visit-button,
+.pn-carousel .details-button {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  font-size: 0.9rem;
+}
+.pn-carousel .visit-button {
+  background: #044bab;
+  color: #fff;
+}
+.pn-carousel .details-button {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+.pn-carousel .visit-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pn-loading-text {
+  color: #1a3c8f;
+}

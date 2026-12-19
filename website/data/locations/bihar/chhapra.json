@@ -1,0 +1,151 @@
+{
+  "name": "Chhapra",
+  "profile": [
+    "Chhapra is the headquarters of Saran district, at the meeting point of the Ganga and the Ghaghara in western Bihar. Saran has become a notable rail manufacturing centre, with the Rail Wheel Plant at Bela near Chhapra and the electric locomotive factory at Marhaura, and the town is a busy railway junction on the Gorakhpur-Siwan-Patna route.",
+    "Jai Prakash University is based in Chhapra, and Saran district is home to the famous Sonepur cattle fair, one of Asia's largest. A large share of families in Saran have members working in the Gulf, Delhi or Mumbai, and their remittances drive demand for construction, retail, education and healthcare in the town."
+  ],
+  "sectors": [
+    "Rail manufacturing suppliers",
+    "Construction & real estate",
+    "Education & coaching",
+    "Retail & wholesale",
+    "Hospitals & clinics",
+    "Remittance-driven retail"
+  ],
+  "areas": [
+    "Sahebganj",
+    "Daroga Rai Chowk",
+    "Bhagwan Bazar",
+    "Nagar Palika Chowk",
+    "Sonepur",
+    "Marhaura",
+    "Dighwara",
+    "Ekma"
+  ],
+  "nearby": ["siwan", "gopalganj", "hajipur", "patna", "arrah", "muzaffarpur"],
+  "visit_faq": [
+    "Can your team visit Chhapra for a meeting?",
+    "Yes. We visit Chhapra for kick-off meetings, shoots and training when needed. Day-to-day work happens over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Chhapra's construction boom, driven by families with members working abroad, has created demand for builders, hardware dealers and interior businesses to be found online. We build websites for real estate developers, material suppliers, schools, hospitals and shops in Chhapra, with WhatsApp enquiry so customers in the Gulf or other cities can contact them easily.",
+      "faq": [
+        "Can families working abroad find our Chhapra business online?",
+        "Yes. A website and Google profile let people in the Gulf or other cities see your work, prices and contact details before calling relatives at home."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Chhapra work for businesses with repeat customers or customers who live far away, such as builders updating buyers abroad on construction progress, schools sharing updates with parents, and clinics managing appointments. We build Android apps with simple interfaces and payment options.",
+      "faq": [
+        "Can buyers abroad track construction of their house in Chhapra through an app?",
+        "Yes. We build apps where builders upload photos and progress updates, and buyers can see payments and milestones from anywhere."
+      ]
+    },
+    "software-development": {
+      "angle": "Suppliers and contractors around the rail factories, along with hardware dealers and distributors in Chhapra, need better ways to manage orders, stock and accounts. We build custom software for inventory, billing, project tracking and party ledgers tailored to their work.",
+      "faq": [
+        "Can software help us manage supplies to the rail plants?",
+        "Yes. We build systems that track purchase orders, deliveries, invoices and payments for each client."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Chhapra users range from young people familiar with apps to elderly parents of migrant workers who rarely use phones. We design interfaces with large text, simple navigation and Hindi labels, so everyone can use them comfortably.",
+      "faq": [
+        "Can elderly parents use the apps you design?",
+        "Yes. We test designs with older users and simplify flows so they can complete tasks without help."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Chhapra businesses can reach both local customers and Saran families working outside Bihar who make many buying decisions. We run local SEO, Google Business Profile and Meta ads targeted at Saran district and at audiences in the Gulf and major Indian cities with links to the area.",
+      "faq": [
+        "Can we advertise to Saran families working in the Gulf?",
+        "Yes. Ads can be targeted to people in Gulf countries who speak Bhojpuri or Hindi and show interest in Bihar, which suits builders and retailers."
+      ]
+    },
+    "content-creation": {
+      "angle": "Chhapra's local culture, the Sonepur fair, Chhath on the Ganga and busy markets provide strong material for content. We create Hindi and Bhojpuri reels, photos and videos for builders, retailers, schools and clinics in Chhapra, aimed at both local and overseas audiences.",
+      "faq": [
+        "Can you make videos showing our completed houses for buyers abroad?",
+        "Yes. We shoot walkthrough videos and photos of completed projects, ideal for sharing on WhatsApp and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Chhapra businesses that receive enquiries from abroad need their websites to stay online and updated. We provide hosting, backups, security, SSL and regular content updates, with a direct contact for changes.",
+      "faq": [
+        "Will our website work well for visitors from the Gulf?",
+        "Yes. We use fast hosting and a CDN, so your site loads quickly for visitors from other countries."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Many Chhapra parents work away from home, so schools need to keep them informed remotely. Our school software manages admissions, fees, attendance, exams and transport, and lets parents check updates and pay fees online from anywhere.",
+      "faq": [
+        "Can parents working abroad pay school fees online?",
+        "Yes. Parents can pay through UPI or payment links from anywhere, and receipts are sent automatically."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Chhapra's coaching institutes prepare students for government jobs, railways, defence and university exams. Our academy software manages enquiries, admissions, batches, fees, attendance and tests, helping institutes grow and keep records accurate.",
+      "faq": [
+        "Can we run railway exam mock tests online?",
+        "Yes. You can create and schedule online mock tests, with results and rankings available in the app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Chhapra serve patients from across Saran district. Our clinic software manages appointments, tokens, records, prescriptions and billing, and can share reports with family members living elsewhere.",
+      "faq": [
+        "Can we share patient reports with relatives outside Chhapra?",
+        "Yes. Reports can be sent by WhatsApp or email to the patient's chosen contacts."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Chhapra's young population, including many preparing for defence and police jobs, has increased demand for gyms. Our gym software manages memberships, renewals, payments and attendance, with reminders to keep members regular.",
+      "faq": [
+        "Can we track member fitness progress?",
+        "Yes. Trainers can record weight and measurements, and members can see progress over time."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Chhapra host business visitors, railway officials, wedding guests and Sonepur Mela visitors. Our hotel software manages bookings, check-in, billing, restaurant orders and housekeeping, helping hotels handle busy seasons smoothly.",
+      "faq": [
+        "Can we manage bookings during the Sonepur Mela?",
+        "Yes. Advance bookings and deposits can be managed to avoid overbooking during the fair."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Chhapra serve students preparing for exams. Our library software manages seats, shifts, fees, attendance and book lending, making it easy to run and grow your library.",
+      "faq": [
+        "Can we manage multiple library branches?",
+        "Yes. Each branch has its own seats and members, with combined reports for the owner."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Chhapra's transporters carry construction materials, goods and passengers across Saran and to neighbouring districts. Our transport software tracks trips, vehicles, drivers, fuel, maintenance and billing, helping operators see costs and profits clearly.",
+      "faq": [
+        "Can we track sand and construction material trips?",
+        "Yes. Each trip records material, quantity, destination and payment, giving clear records for billing."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Chhapra's schools, hospitals, shops and suppliers need accurate attendance for staff. Our attendance software records attendance by biometric device or mobile, calculates leave and overtime, and generates salary reports.",
+      "faq": [
+        "Can staff mark attendance with a selfie?",
+        "Yes. Mobile attendance can include a selfie and location for verification."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Chhapra distributors supply retailers across Saran, where remittance income supports strong consumer demand. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, helping distributors serve their markets efficiently.",
+      "faq": [
+        "Can we track festival season demand?",
+        "Yes. Sales reports by month and item help you plan stock for festival seasons."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Chhapra businesses get enquiries from local customers, overseas families, ads and referrals. Our lead management software organises all leads, assigns follow-ups and tracks results, so enquiries from any source are handled properly.",
+      "faq": [
+        "Can we track leads coming from international numbers?",
+        "Yes. Leads are recorded with their phone number and source, so you can see enquiries from abroad separately."
+      ]
+    }
+  }
+}

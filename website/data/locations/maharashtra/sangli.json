@@ -1,0 +1,145 @@
+{
+  "name": "Sangli",
+  "profile": [
+    "Sangli is one of India's largest turmeric trading centres, and its market yard sets prices for turmeric grown across Maharashtra, Karnataka and beyond; Sangli turmeric carries a GI tag. The district is also known for grapes and raisins, especially around Tasgaon, and for cooperative sugar factories.",
+    "Its twin city Miraj is a long-established medical centre with many hospitals and medical colleges, and is famous for making sitars, tanpuras and other classical instruments. Kupwad and other MIDC areas host engineering and food processing units, and the Krishna river keeps the district's agriculture productive."
+  ],
+  "sectors": [
+    "Turmeric trade",
+    "Grapes & raisins",
+    "Sugar cooperatives",
+    "Healthcare (Miraj)",
+    "Musical instruments",
+    "Engineering & food processing"
+  ],
+  "areas": [
+    "Vishrambag",
+    "Market Yard",
+    "Miraj",
+    "Kupwad MIDC",
+    "Tasgaon",
+    "Islampur",
+    "Vita",
+    "Sangli-Miraj Road"
+  ],
+  "nearby": ["kolhapur", "satara", "solapur", "ratnagiri", "pune"],
+  "visit_faq": [
+    "Do you work with Sangli businesses remotely?",
+    "Yes. Sangli projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Sangli's turmeric traders, raisin processors and Miraj's instrument makers deal with buyers across India and abroad, who increasingly check suppliers online first. We build B2B and export websites for turmeric and raisin businesses, online stores for sitars and tanpuras, hospital websites for Miraj's medical centres, and local sites for schools and shops.",
+      "faq": [
+        "Can a Miraj sitar maker sell instruments online internationally?",
+        "Yes. We build stores with instrument details, audio samples, custom options and international shipping."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Sangli turmeric and raisin traders record purchases from farmers and track lots, hospitals in Miraj manage appointments and reports, and schools stay in touch with parents. We build Android apps with Marathi and Kannada options.",
+      "faq": [
+        "Can turmeric traders record lots and quality in an app?",
+        "Yes. Lots, moisture, curcumin and grades can be recorded."
+      ]
+    },
+    "software-development": {
+      "angle": "Sangli's turmeric traders and raisin processors manage procurement, storage, grading, cold storage and sales across many lots, while Miraj hospitals manage patient records and billing. We build custom trading, cold storage and hospital software.",
+      "faq": [
+        "Can software manage raisin cold storage?",
+        "Yes. Lots, storage periods, rent and releases are tracked."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Sangli's users include farmers, traders, patients and buyers abroad. We design Marathi-first interfaces for local users and premium product pages for instruments and food brands.",
+      "faq": [
+        "Can you design a page that showcases instrument sound?",
+        "Yes. Audio samples and detailed galleries can be included."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Sangli businesses can reach turmeric and raisin buyers nationwide, musicians worldwide looking for Miraj instruments, and patients across southern Maharashtra and northern Karnataka. We run B2B, ecommerce and local healthcare campaigns.",
+      "faq": [
+        "Can we reach musicians abroad?",
+        "Yes. Targeted campaigns can reach classical music communities."
+      ]
+    },
+    "content-creation": {
+      "angle": "Sangli's turmeric yards, raisin sheds and Miraj instrument workshops offer rich content. We create process videos, product photography and hospital content.",
+      "faq": [
+        "Can you film sitar making in Miraj?",
+        "Yes. Craft process videos are a speciality."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Sangli turmeric traders, Tasgaon raisin sellers, Miraj hospitals and the city's instrument makers rely on their websites to reach buyers and patients from outside the district. We host and maintain these sites with backups, SSL, security patches, uptime monitoring and quick updates for prices, doctor schedules and new products.",
+      "faq": [
+        "Can you update market rates on our site?",
+        "Yes. Regular updates are supported."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Sangli and Miraj schools serve families across the twin cities and rural district. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can we manage schools in Sangli and Miraj?",
+        "Yes. Multiple branches are supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Sangli's academies include coaching institutes and music schools teaching classical instruments. Our academy software manages enquiries, batches, fees, attendance and progress.",
+      "faq": [
+        "Can a music school use the software?",
+        "Yes. Classes and teachers can be configured."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Miraj has been a medical centre for more than a century, and clinics in Sangli and Miraj see patients from southern Maharashtra and northern Karnataka. Our clinic software manages appointments, token queues, patient histories, prescriptions and billing, with SMS reminders in Marathi and Kannada.",
+      "faq": [
+        "Can patients from Karnataka book in advance?",
+        "Yes. Online and phone bookings are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Sangli and Miraj serve students from the medical and engineering colleges, young professionals and wrestlers continuing the region's kusti tradition. Our gym software manages memberships across branches, renewals, payments and attendance, with reminders before plans lapse.",
+      "faq": [
+        "Can we run gyms in Sangli and Miraj?",
+        "Yes. Branches are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Sangli and Miraj hotels host turmeric buyers during the trading season, families of patients at Miraj's hospitals who stay for weeks, musicians visiting instrument makers, and wedding guests. Our hotel software handles long-stay billing, trader bookings, room and restaurant bills and housekeeping.",
+      "faq": [
+        "Can we manage long stays for patients' families?",
+        "Yes. Long-stay billing is supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Sangli and Miraj serve students preparing for MPSC, banking and medical entrance exams. Our library software manages seats by shift, monthly fees by UPI, entry records and book issue, and sends automatic fee reminders.",
+      "faq": ["Can we accept online payments?", "Yes. UPI is supported."]
+    },
+    "transport-management-software": {
+      "angle": "Sangli transporters carry turmeric to markets across India, raisins from Tasgaon cold storages, and sugar from cooperative factories. Our transport software records consignments, trips, fuel, tolls and freight dues, and tracks raisin and turmeric shipments by buyer.",
+      "faq": [
+        "Can we track raisin shipments?",
+        "Yes. Shipments are tracked per consignment."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Raisin processing sheds around Tasgaon, sugar factories and turmeric units in Sangli employ seasonal workers, while Miraj hospitals run round-the-clock shifts. Our attendance software handles seasonal staff, rotating shifts, overtime and wages.",
+      "faq": [
+        "Can we track raisin season workers?",
+        "Yes. Seasonal staff are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Sangli distributors supply kirana shops in Sangli, Miraj, Islampur, Tasgaon and border villages towards Karnataka. Our FMCG software manages stock, salesman orders, schemes and retailer credit, and applies interstate GST for Karnataka retailers.",
+      "faq": ["Can we manage rural beats?", "Yes. Rural routes are supported."]
+    },
+    "lead-management-software": {
+      "angle": "Sangli businesses get enquiries from turmeric and raisin buyers across India, patients seeking Miraj hospitals, and musicians worldwide looking for Miraj sitars and tanpuras. Our lead management software tags each enquiry by type and country, assigns it and tracks follow-ups to orders or appointments.",
+      "faq": [
+        "Can we track international enquiries?",
+        "Yes. Leads can be tagged by country."
+      ]
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { ProjectFiles } from "@/components/projects/project-files";
 import { ProjectReview } from "@/components/projects/project-review";
+import { ProjectMilestones } from "@/components/projects/project-milestones";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -243,6 +244,7 @@ export default function ProjectFlowPage() {
 
   return (
     <div className="space-y-6 font-headline">
+      <ProjectMilestones projectId={String(project._id ?? project.id)} />
       <ProjectReview project={project} />
       <ProjectFiles projectId={String(project._id ?? project.id)} />
       {/* Header */}

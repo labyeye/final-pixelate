@@ -1,0 +1,152 @@
+{
+  "name": "Saharanpur",
+  "profile": [
+    "Saharanpur, in the far north-west of UP near the Uttarakhand and Haryana borders, is famous for wood carving, a GI-tagged craft that produces furniture, boxes, screens and decor sold across India and exported. Thousands of artisans work in workshops in the old city.",
+    "The district is also known for mangoes and other fruit, paper mills, sugar and a cigarette factory, and Deoband, home of the Darul Uloom seminary, lies nearby. Saharanpur is a gateway towards Dehradun and the hills, and its trade links extend into Haryana and Uttarakhand."
+  ],
+  "sectors": [
+    "Wood carving & furniture",
+    "Fruit (mango) trade",
+    "Paper & sugar mills",
+    "Education",
+    "Healthcare",
+    "Wholesale trade"
+  ],
+  "areas": [
+    "Court Road",
+    "Ambala Road",
+    "Delhi Road",
+    "Chakrata Road",
+    "Nehru Market",
+    "Deoband",
+    "Gangoh",
+    "Behat",
+    "Nakur"
+  ],
+  "nearby": ["meerut", "moradabad", "ghaziabad", "bareilly"],
+  "visit_faq": [
+    "Do you work with Saharanpur businesses remotely?",
+    "Yes. Saharanpur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or workshop visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Saharanpur's wood carving workshops sell mostly through traders and fairs, yet interior designers, home decor retailers and overseas buyers increasingly look for makers online. We build catalogue and ecommerce websites for wood craft and furniture businesses, B2B sites for fruit traders and mills, and local websites for schools, clinics and shops.",
+      "faq": [
+        "Can a Saharanpur wood carving workshop sell online?",
+        "Yes. We build stores with detailed product photos, dimensions, wood types and custom order options, shipping across India and abroad."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Saharanpur wood craft businesses take orders from retailers and designers, manage custom commissions and coordinate artisans, and help fruit traders record purchases during mango season. We build Android and iOS apps in Hindi and English.",
+      "faq": [
+        "Can designers commission custom carved furniture through an app?",
+        "Yes. Designers can share drawings, approve samples and track progress."
+      ]
+    },
+    "software-development": {
+      "angle": "Wood carving production involves timber, seasoning, carving, finishing and many artisans working on job basis. We build custom software for job work, materials, orders and payments, as well as procurement and stock systems for fruit traders and mills.",
+      "faq": [
+        "Can software track carving work with artisans?",
+        "Yes. We record wood issued, pieces completed and payments."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Saharanpur's handcrafted products need presentation that shows detail and quality. We design image-rich stores and catalogues, and simple apps for local users.",
+      "faq": [
+        "Can you design a store for carved furniture?",
+        "Yes. Large galleries, dimensions and material details are emphasised."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Saharanpur businesses can reach home decor buyers nationwide and customers across western UP, Haryana and Uttarakhand. We run Instagram, search and marketplace campaigns for wood craft brands, and local SEO for schools, clinics and shops.",
+      "faq": [
+        "Can we reach interior designers with ads?",
+        "Yes. Targeted campaigns can reach designers and decor buyers."
+      ]
+    },
+    "content-creation": {
+      "angle": "Saharanpur's carving workshops offer remarkable craft content. We create process videos, product photography and reels for wood craft businesses, and content for local businesses.",
+      "faq": [
+        "Can you film our carvers at work?",
+        "Yes. Process videos highlight craftsmanship and build trust."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Saharanpur businesses need websites that stay online and updated with new products. We provide hosting, backups, security, SSL and regular updates.",
+      "faq": [
+        "Can you add new products regularly?",
+        "Yes. Product updates are included."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Saharanpur's schools serve families in the city and in towns like Deoband, Gangoh and Behat, often with long van routes. Our school software manages admissions, fees, attendance, exams and transport routes, and keeps parents informed in Hindi and Urdu through an app and SMS.",
+      "faq": [
+        "Can we manage branches in nearby towns?",
+        "Yes. Multiple branches are supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Saharanpur coaching institutes prepare students for NEET, JEE, UP Police, defence and teacher exams, and many students commute from Deoband, Nakur and Gangoh. Our academy software manages enquiries, batches, fee instalments, attendance and mock tests with rankings, and keeps parents updated by SMS.",
+      "faq": [
+        "Can we run online tests?",
+        "Yes. Online tests with rankings are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Saharanpur treat patients from the district and from nearby Yamunanagar in Haryana and Haridwar and Dehradun districts in Uttarakhand. Our clinic software manages appointments, token queues, patient histories, prescriptions and billing, and sends SMS follow-up reminders to patients wherever they live.",
+      "faq": [
+        "Can patients from Haryana book appointments?",
+        "Yes. Patients can book by phone or online."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Saharanpur serve students from the city's colleges, young people preparing for army and police recruitment, and working professionals on Court Road and Delhi Road. Our gym software tracks memberships, renewals, payments and QR or biometric check-ins on a phone, and sends reminders before plans lapse, which is where most small gyms quietly lose members.",
+      "faq": [
+        "Can we manage the gym on mobile?",
+        "Yes. All features work on mobile."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Saharanpur hotels host wood craft buyers, mango traders in season, visitors to Deoband, travellers heading to Dehradun and Mussoorie, and big wedding parties. Our hotel software handles quick transit check-ins with ID capture, longer buyer stays, room and restaurant billing, banquet bookings and housekeeping.",
+      "faq": [
+        "Can we manage transit guests?",
+        "Yes. Short stays are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Saharanpur, Deoband and Gangoh serve students preparing for UP Police, UPSSSC, teacher and university exams. Our library software manages seats by shift, monthly fees by UPI, biometric or QR entry and book issue, and sends automatic fee reminders so owners are not chasing students at month-end.",
+      "faq": [
+        "Can we send fee reminders?",
+        "Yes. Automatic reminders are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Saharanpur transporters move mangoes and fruit in season, carved furniture to buyers across India, and goods into Haryana and Uttarakhand. Our transport software records trips, loads, loading and delivery times for perishables, fuel, permits and freight dues, and shows profit per vehicle.",
+      "faq": [
+        "Can we track perishable mango shipments?",
+        "Yes. Loading and delivery times are recorded per trip."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Wood carving workshops in Saharanpur pay many carvers and polishers by piece, while paper and sugar mills run shifts and schools and clinics need monthly salaries. Our attendance software records attendance, shifts and output, calculates piece-rate and monthly wages, and produces clear wage sheets.",
+      "faq": [
+        "Can we pay carvers by output?",
+        "Yes. Piece-rate wages are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Saharanpur distributors supply kirana shops in the city, Deoband, Gangoh and Behat, and retailers across the border in Haryana's Yamunanagar belt and in Uttarakhand. Our FMCG software manages stock, salesman orders, beat plans, schemes and retailer credit, and applies interstate GST automatically.",
+      "faq": [
+        "Can we manage retailers in Haryana and Uttarakhand?",
+        "Yes. Interstate GST is handled automatically."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Saharanpur businesses get enquiries from interior designers and decor retailers for carved furniture, from fruit buyers in mango season, and from local customers through calls, WhatsApp and IndiaMART. Our lead management software tags each enquiry by type and product, assigns it, and reminds staff to send quotes and photos before the buyer moves on.",
+      "faq": [
+        "Can we track enquiries from designers?",
+        "Yes. Leads can be tagged by type."
+      ]
+    }
+  }
+}

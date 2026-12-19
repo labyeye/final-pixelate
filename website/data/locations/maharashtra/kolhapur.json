@@ -1,0 +1,148 @@
+{
+  "name": "Kolhapur",
+  "profile": [
+    "Kolhapur in southern Maharashtra is famous for Kolhapuri chappals and Kolhapur jaggery, both GI-tagged, for its fiery cuisine and for the Mahalaxmi temple, one of the region's most important shrines. The city has a long wrestling tradition, with talims still training young wrestlers.",
+    "The district is one of India's richest agricultural belts, with sugarcane, cooperative sugar factories and dairies, and Kolhapur is a major foundry and engineering centre, with industrial areas at Shiroli and Gokul Shirgaon supplying castings and components to automotive companies. Ichalkaranji, nearby, is a large powerloom textile centre."
+  ],
+  "sectors": [
+    "Foundries & engineering",
+    "Sugar & dairy cooperatives",
+    "Kolhapuri chappals",
+    "Jaggery trade",
+    "Textiles (Ichalkaranji)",
+    "Pilgrimage & tourism"
+  ],
+  "areas": [
+    "Rajarampuri",
+    "Shahupuri",
+    "Tarabai Park",
+    "Shiroli MIDC",
+    "Gokul Shirgaon",
+    "Ichalkaranji",
+    "Mahadwar Road",
+    "Kasba Bawda"
+  ],
+  "nearby": ["sangli", "satara", "ratnagiri", "pune", "solapur"],
+  "visit_faq": [
+    "Do you work with Kolhapur businesses remotely?",
+    "Yes. Kolhapur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or factory visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Kolhapur foundries compete for castings orders from auto and engineering companies across India and abroad, chappal makers increasingly sell directly online, and jaggery producers can reach buyers nationwide. We build B2B capability websites, online stores for authentic Kolhapuri chappals and jaggery products, and local websites for clinics, schools and restaurants.",
+      "faq": [
+        "Can a Kolhapuri chappal maker sell directly online?",
+        "Yes. We build stores with sizes, leather details, GI authenticity information and shipping across India."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Kolhapur's sugar and dairy cooperatives communicate with farmer members, foundries track production, and chappal businesses take retailer orders. We build Android apps with Marathi interfaces.",
+      "faq": [
+        "Can a dairy cooperative share milk collection data with farmers in an app?",
+        "Yes. Farmers see daily collections, fat and SNF readings and payments."
+      ]
+    },
+    "software-development": {
+      "angle": "Kolhapur foundries manage patterns, melts, castings, rejections and machining, while cooperatives manage members, collections and payments. We build custom foundry ERP, cooperative management and chappal production software.",
+      "faq": [
+        "Can software track foundry rejections?",
+        "Yes. Melts, castings, rejections and reasons are recorded for analysis."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Kolhapur users include farmers, foundry staff and buyers nationwide. We design Marathi-first interfaces for local users and premium product pages for crafts and food brands.",
+      "faq": [
+        "Can you design in Marathi?",
+        "Yes. Marathi-first designs are supported."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Kolhapur businesses can reach castings buyers, chappal and jaggery customers nationwide, and visitors to the Mahalaxmi temple. We run B2B, ecommerce and local campaigns.",
+      "faq": [
+        "Can we sell Kolhapuri jaggery online across India?",
+        "Yes. Ecommerce campaigns can reach buyers nationwide."
+      ]
+    },
+    "content-creation": {
+      "angle": "Kolhapur's chappal workshops, jaggery units, foundries, food and wrestling culture offer distinctive content. We create process videos, product shoots and reels.",
+      "faq": [
+        "Can you film jaggery making?",
+        "Yes. Process videos work well for food brands."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Kolhapur businesses need reliable websites and stores. We provide hosting, backups, security, SSL and updates.",
+      "faq": [
+        "Can you manage our online store?",
+        "Yes. Store hosting and updates are included."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Kolhapur's schools serve families in Rajarampuri, Shahupuri and Tarabai Park and children from sugar and dairy villages across the district, many arriving by van. Our school software manages admissions, fees, attendance, exams and transport routes, and keeps parents informed in Marathi through an app and SMS.",
+      "faq": [
+        "Can notices go in Marathi?",
+        "Yes. Marathi notices are supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Kolhapur has coaching institutes for NEET, JEE and MPSC, and a living wrestling culture in its talims, along with sports academies. Our academy software manages enquiries, batches, fees, attendance and tests, and lets sports and wrestling academies track trainees' weight categories, training and competition results.",
+      "faq": [
+        "Can a wrestling academy track trainees?",
+        "Yes. Training and progress can be tracked."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Kolhapur see patients from the district and from Belagavi and Nipani across the Karnataka border. Our clinic software manages appointments, token queues, patient histories, prescriptions and billing, with SMS reminders in Marathi or Kannada.",
+      "faq": [
+        "Can we register patients from Karnataka?",
+        "Yes. Any address is supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Kolhapur takes strength seriously, from traditional talims to modern gyms in Rajarampuri and Tarabai Park. Our gym software manages memberships, renewals, payments and attendance, and lets trainers log lifts, weight and diet plans for serious trainees.",
+      "faq": [
+        "Can we track strength training progress?",
+        "Yes. Trainers can log progress."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Kolhapur hotels host devotees visiting the Mahalaxmi temple and Jyotiba, castings buyers visiting Shiroli foundries, tourists heading to Panhala and the Konkan, and food lovers coming for Kolhapuri cuisine. Our hotel software handles pilgrim groups, buyer stays, billing and housekeeping.",
+      "faq": [
+        "Can we manage pilgrim group bookings?",
+        "Yes. Group bookings are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Kolhapur serve students from Shivaji University and aspirants preparing for MPSC, police and banking exams. Our library software manages seats by shift, monthly fees, entry records and book issue, with automatic fee reminders.",
+      "faq": [
+        "Can we send fee reminders?",
+        "Yes. Automatic reminders are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Kolhapur transporters carry castings to auto plants in Pune and Karnataka, sugar and jaggery to markets across India, and textiles from Ichalkaranji. Our transport software records consignments, trips, fuel, tolls and freight dues, and tracks sugar-season peaks.",
+      "faq": [
+        "Can we track sugar season trips?",
+        "Yes. Seasonal trips can be tracked."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Kolhapur foundries run hot, heavy shifts, sugar factories hire seasonal workers for crushing, and Ichalkaranji powerlooms pay weavers by output. Our attendance software handles shifts, seasonal staff and piece-rate wages, and produces payroll-ready reports.",
+      "faq": [
+        "Can we track crushing season workers?",
+        "Yes. Seasonal workers are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Kolhapur distributors supply kirana shops in the city, Ichalkaranji, Gadhinglaj and villages up to the Karnataka border. Our FMCG software manages stock, salesman orders, schemes and retailer credit, and handles interstate GST for Karnataka retailers.",
+      "faq": ["Can we manage rural routes?", "Yes. Rural beats are supported."]
+    },
+    "lead-management-software": {
+      "angle": "Kolhapur businesses get enquiries from castings buyers, chappal and jaggery retailers, online customers and pilgrims. Our lead management software tags each enquiry by product and source, assigns follow-ups and tracks orders.",
+      "faq": [
+        "Can we track castings RFQs?",
+        "Yes. B2B pipelines are supported."
+      ]
+    }
+  }
+}

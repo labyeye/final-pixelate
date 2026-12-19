@@ -1,0 +1,158 @@
+{
+  "name": "Darbhanga",
+  "profile": [
+    "Darbhanga is the cultural capital of Mithila, the region of North Bihar known for Maithili language, Madhubani-style painting and makhana. The former Darbhanga Raj left behind palaces, temples and institutions, and the city is still home to Lalit Narayan Mithila University, Kameshwar Singh Darbhanga Sanskrit University and DMCH, one of Bihar's oldest medical colleges.",
+    "Mithila makhana, which carries a GI tag, is grown in the ponds around Darbhanga and processed and traded here for markets across India. The airport, which started commercial flights in 2020, has made Darbhanga easier to reach for people from Mithila working in Delhi, Mumbai and Bengaluru, and many families here are supported by those earnings."
+  ],
+  "sectors": [
+    "Makhana processing & trade",
+    "Hospitals & DMCH area",
+    "Universities & coaching",
+    "Retail & wedding shopping",
+    "Mithila art",
+    "Real estate"
+  ],
+  "areas": [
+    "Laheriasarai",
+    "Lalbagh",
+    "Donar",
+    "Benta",
+    "Tower Chowk",
+    "Bela Mor",
+    "Allalpatti",
+    "Shubhankarpur"
+  ],
+  "nearby": [
+    "madhubani",
+    "samastipur",
+    "muzaffarpur",
+    "sitamarhi",
+    "saharsa",
+    "khagaria"
+  ],
+  "visit_faq": [
+    "Can your team visit Darbhanga to understand our business?",
+    "Yes. Darbhanga is close to our Muzaffarpur office, so we can visit for kick-off meetings, shoots and training. Day-to-day updates happen over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Darbhanga's makhana processors and traders increasingly sell to brands, wholesalers and online buyers in other states, and a credible website helps win those orders. We build B2B catalogue sites for makhana and agri businesses, online stores for Mithila art and products, and local websites for hospitals near DMCH, coaching centres in Laheriasarai and showrooms in Tower Chowk that want customers from across Mithila to find them.",
+      "faq": [
+        "Can a makhana processor in Darbhanga get bulk buyers through a website?",
+        "Yes. We build websites with product grades, packaging options, certifications and bulk enquiry forms, which help processors reach brands and wholesalers outside Bihar."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Darbhanga work well where customers come back regularly or live far away. We build apps for makhana traders managing farmer procurement and buyer orders, for diagnostic and medical services around DMCH that offer reports and bookings online, and for coaching institutes teaching students from across Mithila, with offline support for weak rural networks.",
+      "faq": [
+        "Can farmers selling makhana to us be recorded through an app?",
+        "Yes. Field staff can record purchases from farmers, including weight, grade and payment, and the data syncs to your office system."
+      ]
+    },
+    "software-development": {
+      "angle": "Makhana processing in Darbhanga involves buying raw seeds from many farmers, roasting, popping, grading and packing, and most units still track this on paper. We build software for procurement, processing batches, grading, stock and sales, as well as custom systems for hospitals, universities' affiliated colleges and distributors in the city.",
+      "faq": [
+        "Can software track makhana from raw seed to packed product?",
+        "Yes. We build batch tracking that records purchases, processing yield, grades and packed stock, so you know your real costs and margins per batch."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Many Darbhanga users are more comfortable in Hindi or Maithili than English, and many families use one shared phone. We design simple, bilingual interfaces for local apps and websites, and premium product pages for makhana and Mithila art brands targeting buyers in metros, so the same business can look polished outside Bihar and stay easy to use for staff at home.",
+      "faq": [
+        "Can you design an interface in Maithili or Hindi for Darbhanga users?",
+        "Yes. We can design screens in Hindi and include Maithili text where it helps, and we test them with local users before development."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Darbhanga businesses serve a whole region: patients and shoppers come in from Madhubani, Samastipur and Sitamarhi, and families working outside Bihar often buy for relatives here. We run local SEO and Google Business Profile for hospitals, clinics and shops, regional Meta campaigns across Mithila, and national campaigns for makhana and Mithila art brands selling online.",
+      "faq": [
+        "Can we target people from Mithila who live in Delhi or Mumbai?",
+        "Yes. Ads can be targeted by location and interests, so a Darbhanga business can reach Maithili-speaking families in other cities who buy for relatives or plan visits home."
+      ]
+    },
+    "content-creation": {
+      "angle": "Darbhanga has rich visual and cultural material: the Raj palaces, ponds where makhana is harvested by hand, Mithila painting and festivals like Chhath and Sama Chakeva. We create brand content for makhana and food companies, product photography for art sellers, and reels and videos for local hospitals, schools and shops, written in Hindi, Maithili and English as needed.",
+      "faq": [
+        "Can you film makhana harvesting for our brand story?",
+        "Yes. We can shoot harvesting, processing and packing footage, which works well for brand videos, websites and buyer presentations."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Many websites in Darbhanga were built once and then left without updates, backups or SSL renewals. We host and maintain sites for hospitals, schools, makhana exporters and shops, keeping them secure, fast and current, and making updates such as doctor timings, admission notices or new product grades whenever you need them.",
+      "faq": [
+        "Can you renew our domain and SSL so the site does not expire?",
+        "Yes. We manage domain renewals, SSL certificates and hosting, and remind you before anything is due so your Darbhanga website stays online."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Darbhanga has a large number of private and missionary schools, with many students commuting from surrounding blocks. Our school software manages admissions, fees, attendance, exams, transport and parent communication, so schools in Laheriasarai, Lalbagh and Donar can handle growing enrolment without extra admin staff.",
+      "faq": [
+        "Can parents in Darbhanga see fee dues on their phones?",
+        "Yes. Parents can see dues, payment history and receipts in the app, and pay through UPI."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Darbhanga is a coaching centre for Mithila, especially for medical, engineering and government exams, with many students staying in lodges near the university. Our academy software tracks enquiries, admissions, batches, fees, tests and attendance, helping institutes manage students from many districts and keep parents informed.",
+      "faq": [
+        "Can we send attendance alerts to parents who live outside Darbhanga?",
+        "Yes. Parents get SMS or WhatsApp alerts when their child is absent, wherever they live."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Darbhanga is the medical hub for Mithila, with DMCH and many private clinics and nursing homes in Laheriasarai and Bela Mor seeing patients from Madhubani, Sitamarhi and Saharsa. Our clinic software manages appointments, tokens, patient records, prescriptions and billing, helping busy practices handle crowds and keep proper records.",
+      "faq": [
+        "Can patients book a slot before travelling to Darbhanga?",
+        "Yes. Patients can book online or by phone and receive a token by SMS, so they spend less time waiting after a long journey."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Darbhanga are growing alongside the student and young working population. Our gym software manages members, plans, renewals, payments, attendance and trainers, with automatic reminders so owners in Lalbagh, Donar or Laheriasarai can keep members coming back.",
+      "faq": [
+        "Can we track trainer sessions separately from memberships?",
+        "Yes. Personal training packages and sessions are tracked separately, including trainer allocation and payments."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "With the airport and the medical college attracting visitors, Darbhanga's hotels host patients' families, business visitors, students and wedding guests. Our hotel software manages reservations, check-in, ID records, billing, restaurant orders and housekeeping, helping hotels handle peaks during the wedding season and festivals.",
+      "faq": [
+        "Can we take advance bookings from guests flying into Darbhanga?",
+        "Yes. Advance bookings and deposits are recorded with arrival details, and rooms are blocked automatically to prevent double bookings."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Darbhanga's university-town character means many students rely on self-study libraries to prepare for exams. Our library software manages seats, shifts, membership fees, attendance and book lending, so library owners can run multiple halls and avoid disputes over seats and payments.",
+      "faq": [
+        "Can the software handle Sanskrit and regional language book catalogues?",
+        "Yes. Books can be catalogued with titles in Hindi, Sanskrit or other languages, and searched by title, author or subject."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Darbhanga's transporters move makhana, grain and goods across Mithila and to markets in other states, while school and hospital fleets operate within the city. Our transport software tracks trips, vehicles, fuel, maintenance and freight billing, helping operators understand costs and profits by route and customer.",
+      "faq": [
+        "Can we track makhana shipments to buyers outside Bihar?",
+        "Yes. Each shipment is logged with buyer, destination, freight and delivery status, so you can track dispatches and payments."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Darbhanga hospitals, schools, processing units and shops often manage attendance on paper, which leads to disputes at salary time. Our attendance software uses biometric devices or mobile check-in, handles shifts, leave and overtime, and produces salary-ready reports.",
+      "faq": [
+        "Can we track seasonal workers during the makhana season?",
+        "Yes. Seasonal workers can be added with start and end dates and paid separately from permanent staff."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Darbhanga is a distribution centre for FMCG goods supplied to retailers across Mithila. Our FMCG software manages stock, salesman orders, beat plans, schemes, retailer credit and deliveries, so distributors can serve Darbhanga, Madhubani and Samastipur markets efficiently.",
+      "faq": [
+        "Can salesmen take orders offline in rural areas around Darbhanga?",
+        "Yes. Orders are saved offline and synced once the salesman's phone has signal again."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Darbhanga hospitals, coaching institutes, builders and makhana exporters receive leads from calls, ads, WhatsApp and IndiaMART. Our lead management software collects all enquiries, assigns them to staff and tracks follow-ups, so fewer leads are lost and owners can see which sources produce real business.",
+      "faq": [
+        "Can we see which ads bring patients or students?",
+        "Yes. Each lead records its source, and reports show conversions by campaign, so you can spend more on what works."
+      ]
+    }
+  }
+}

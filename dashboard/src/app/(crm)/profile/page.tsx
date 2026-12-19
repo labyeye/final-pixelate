@@ -264,7 +264,7 @@ export default function ProfilePage() {
               className="border-2 border-black"
             />
           </div>
-          <div className="space-y-1">
+          {profile.role !== "client" && <div className="space-y-1">
             <label className="text-sm font-bold">Job Role</label>
             <Select
               value={profile.jobRole || ""}
@@ -282,7 +282,7 @@ export default function ProfilePage() {
                 )}
               </SelectContent>
             </Select>
-          </div>
+          </div>}
         </div>
         <Button
           onClick={saveProfile}

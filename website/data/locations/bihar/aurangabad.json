@@ -1,0 +1,151 @@
+{
+  "name": "Aurangabad",
+  "profile": [
+    "Aurangabad in south-western Bihar, not to be confused with the city in Maharashtra, lies between the Sone river and the Jharkhand border on the Grand Trunk Road. It is home to the Deo Sun Temple, one of the most important sites for Chhath Puja, where huge crowds gather each year to offer prayers to the Sun God.",
+    "The district has become a power generation centre with the NTPC Nabinagar and Bhartiya Rail Bijlee Company plants, bringing engineers, contractors and suppliers. Obra is known for its handwoven carpets and durries, Daudnagar is a busy market town, and agriculture irrigated by the Sone canals remains the backbone of the economy."
+  ],
+  "sectors": [
+    "Power plants (Nabinagar)",
+    "Contractors & suppliers",
+    "Carpet weaving (Obra)",
+    "Agriculture",
+    "Schools & coaching",
+    "Clinics"
+  ],
+  "areas": [
+    "Aurangabad town",
+    "Daudnagar",
+    "Obra",
+    "Nabinagar",
+    "Rafiganj",
+    "Deo",
+    "Barun",
+    "Kutumba"
+  ],
+  "nearby": ["gaya", "sasaram", "jehanabad", "bhabua", "arrah"],
+  "visit_faq": [
+    "Can your team visit Aurangabad (Bihar)?",
+    "Yes. We can visit Aurangabad district for meetings, shoots and training when needed. Day-to-day work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Aurangabad has two very different kinds of businesses that need websites: contractors and suppliers serving the Nabinagar power plants, who need to look credible to large companies, and Obra carpet weavers, who can sell handmade durries directly to buyers across India. We build both, along with local websites for schools, clinics and shops in Aurangabad and Daudnagar.",
+      "faq": [
+        "Can Obra carpet weavers sell online through a website?",
+        "Yes. We build catalogue and online store websites with product photos, sizes and prices, so buyers across India can order handwoven carpets and durries directly."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Aurangabad can help contractors at the power plants with daily site reports and manpower tracking, help carpet producers manage orders and weavers, and help schools and clinics communicate with families. We build Android apps suited to each use.",
+      "faq": [
+        "Can contractors submit daily manpower reports from the plant site?",
+        "Yes. Supervisors can record manpower, work done and photos, and the office receives reports instantly."
+      ]
+    },
+    "software-development": {
+      "angle": "Contractors and suppliers at Nabinagar manage work orders, manpower, materials and running bills, while Obra carpet producers manage yarn, weavers and orders. We build custom software for both, plus billing and stock systems for local wholesalers.",
+      "faq": [
+        "Can software track yarn and carpets for our weavers?",
+        "Yes. Yarn issued, carpets received, wages and orders can be tracked for each weaver."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Aurangabad users range from plant engineers to carpet weavers and farmers. We design professional dashboards for business users and simple, Hindi-friendly screens for local users, and product pages that present handmade carpets beautifully.",
+      "faq": [
+        "Can you design an online store that shows carpet details well?",
+        "Yes. We design product pages with zoomable images, size guides and weave details."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Aurangabad businesses can reach plant-related clients, carpet buyers across India and local customers. We run local SEO, Google Business Profile and targeted ads for schools, clinics and shops, B2B visibility for contractors, and national campaigns for Obra carpets, plus Chhath-season campaigns around Deo.",
+      "faq": [
+        "Can we advertise around Chhath at Deo?",
+        "Yes. Location-targeted campaigns during Chhath can reach the large crowds visiting Deo."
+      ]
+    },
+    "content-creation": {
+      "angle": "Aurangabad offers strong content: the Deo Sun Temple and Chhath celebrations, Obra's looms and carpets, and modern power infrastructure. We create Hindi videos, reels and photography for local businesses, carpet producers and institutions.",
+      "faq": [
+        "Can you film carpet weaving in Obra?",
+        "Yes. We film the weaving process and finished products for websites and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Aurangabad businesses need reliable, secure websites, especially those dealing with large clients or selling online. We provide hosting, backups, security, SSL and regular updates.",
+      "faq": [
+        "Can you add new carpet designs to our store?",
+        "Yes. New products and prices are part of our maintenance service."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Aurangabad serve local families, power plant employees and students from villages. Our school software manages admissions, fees, attendance, exams and transport, with parent updates through the app and SMS.",
+      "faq": [
+        "Can we manage students from the NTPC township?",
+        "Yes. Students can be grouped by area, with transport and fees managed accordingly."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Aurangabad and Daudnagar prepare students for engineering, medical and government exams. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run branches in Aurangabad and Daudnagar?",
+        "Yes. Multiple branches can be managed in one system."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Aurangabad treat local patients, plant workers and GT Road accident cases. Our clinic software manages appointments, records, prescriptions and billing, including occupational health checks for industrial clients.",
+      "faq": [
+        "Can we manage health checks for plant contractors' workers?",
+        "Yes. Health check records and certificates can be managed for corporate clients."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Aurangabad serve young people, plant employees and recruitment aspirants. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can plant employees on shifts use flexible plans?",
+        "Yes. Flexible plans are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Aurangabad host plant engineers, contractors, GT Road travellers, Chhath pilgrims and wedding guests. Our hotel software manages bookings, check-in, ID records, billing and housekeeping, including long stays for project staff.",
+      "faq": [
+        "Can we manage the Chhath rush at Deo?",
+        "Yes. Advance bookings and group stays can be managed for festival crowds."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Aurangabad serve students preparing for exams. Our library software manages seats, shifts, fees and attendance.",
+      "faq": [
+        "Can we accept fees online?",
+        "Yes. UPI and online payments are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Aurangabad's transporters serve the power plants, carry goods on the GT Road and move agricultural produce. Our transport software tracks trips, vehicles, drivers, fuel, tolls and billing.",
+      "faq": [
+        "Can we track trips for plant contracts?",
+        "Yes. Trips can be tracked by client and contract."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Contractors at Nabinagar, schools, clinics and carpet units in Aurangabad need reliable attendance records. Our attendance software records attendance by biometric device or mobile and produces wage reports.",
+      "faq": [
+        "Can we track contract labour at plant sites?",
+        "Yes. Site-wise attendance with location is supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Aurangabad supply retailers across the district. Our FMCG software manages stock, orders, beat plans, credit and deliveries.",
+      "faq": [
+        "Can we manage schemes from multiple brands?",
+        "Yes. Schemes are applied automatically by brand."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Aurangabad businesses receive enquiries from plant clients, carpet buyers and local customers. Our lead management software organises them and tracks follow-ups.",
+      "faq": [
+        "Can we track carpet buyer enquiries?",
+        "Yes. Leads can be tagged by product and source."
+      ]
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "name": "Lucknow",
+  "profile": [
+    "Lucknow is the capital of Uttar Pradesh and the seat of the state government, the High Court bench and hundreds of state departments and corporations, which makes government contracting and supplies a large part of its business economy. It is also a major medical centre, with SGPGI, KGMU and a growing number of private hospitals drawing patients from across eastern and central UP.",
+    "The city is famous for chikankari embroidery, which carries a GI tag, and for Awadhi food from Chowk and Aminabad to the newer restaurant strips in Gomti Nagar. Real estate along Shaheed Path and Sultanpur Road, an expanding IT and startup scene, and a large coaching market in Aliganj and Kapoorthala have made Lucknow one of the most competitive digital markets in north India."
+  ],
+  "sectors": [
+    "Government suppliers",
+    "Hospitals & diagnostics",
+    "Chikankari & garments",
+    "Real estate",
+    "Coaching institutes",
+    "Restaurants & hospitality",
+    "IT & startups"
+  ],
+  "areas": [
+    "Hazratganj",
+    "Gomti Nagar",
+    "Aliganj",
+    "Indira Nagar",
+    "Alambagh",
+    "Aminabad",
+    "Chowk",
+    "Jankipuram",
+    "Sushant Golf City"
+  ],
+  "nearby": ["kanpur", "prayagraj", "bareilly", "gorakhpur", "varanasi"],
+  "visit_faq": [
+    "Do you work with Lucknow businesses remotely?",
+    "Yes. Most of our Lucknow projects run over video calls, WhatsApp and shared dashboards, with clear weekly updates. For larger projects we plan in-person workshops or shoots in Lucknow at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "In Lucknow, buyers compare several options on Google before they call, whether they want a chikankari kurta, a diagnostic test in Gomti Nagar or a flat on Sultanpur Road. We build fast websites that rank for those locality searches and turn visits into WhatsApp enquiries: catalogue and ecommerce sites for chikankari makers in Chowk, project microsites for builders, appointment websites for doctors, and credible company sites for firms bidding on government work.",
+      "faq": [
+        "Can a Chowk chikankari business sell to customers outside Lucknow through a website?",
+        "Yes. We build online stores with detailed product photos, fabric and work-type filters, size guides and shipping across India and abroad, so you can sell directly instead of only through wholesalers."
+      ]
+    },
+    "app-development": {
+      "angle": "Lucknow has enough repeat customers and enough competition for apps to pay off. We build apps for coaching institutes in Aliganj and Kapoorthala delivering tests and recorded lectures, for diagnostic labs offering home sample collection, for restaurants and cloud kitchens across Gomti Nagar and Indira Nagar, and for real estate developers who want buyers to track construction and payments.",
+      "faq": [
+        "Can a Lucknow diagnostic lab offer home sample booking through an app?",
+        "Yes. Patients can choose tests, book a collection slot and pay, phlebotomists get routes on their phone, and reports are delivered in the app."
+      ]
+    },
+    "software-development": {
+      "angle": "Many Lucknow firms work with government departments, hospitals or multi-branch operations and outgrow spreadsheets quickly. We build custom software for tender and contract tracking, hospital and lab information systems, distributor and dealer portals, and production and order management for chikankari units that coordinate hundreds of home-based artisans.",
+      "faq": [
+        "Can software track chikankari pieces sent to artisans for embroidery?",
+        "Yes. We build job-work systems that record fabric issued, pieces returned, quality checks and payments for each artisan, so you always know what is with whom."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Lucknow's users expect apps as polished as national brands, but many prefer Hindi and Urdu and use mid-range phones. We design bilingual interfaces with clean layouts and simple flows, run usability tests with real Lucknow users, and help startups in the city's growing IT corridor turn rough prototypes into products people can actually use.",
+      "faq": [
+        "Can you design a bilingual Hindi-English app for Lucknow customers?",
+        "Yes. We design screens that switch cleanly between Hindi and English, and check that Devanagari text fits buttons and menus properly."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Ad competition in Lucknow is high in healthcare, education and real estate. We focus on locality targeting, strong Google Business Profiles for each branch, landing pages for single offers and tracking that shows which campaigns produce patients, admissions or site visits. For chikankari and food brands we run Instagram and search campaigns aimed at buyers across India.",
+      "faq": [
+        "How can a Lucknow clinic get more patients from Google?",
+        "By optimising its Google Business Profile, collecting reviews, and building pages for specific treatments and localities such as Gomti Nagar or Aliganj, so it appears when nearby patients search."
+      ]
+    },
+    "content-creation": {
+      "angle": "Lucknow has a strong visual identity: chikankari craftsmanship, Awadhi food, Hazratganj evenings and the Imambaras. We shoot product content for chikankari and fashion brands, food reels for restaurants, doctor explainer videos in Hindi and Urdu, and faculty and topper videos for coaching institutes, planned around Eid, Diwali, wedding season and exam results.",
+      "faq": [
+        "Can you shoot chikankari products so the embroidery detail shows?",
+        "Yes. We use close-up macro shots, natural light and model shoots so buyers can see the stitch work, fabric and fall of each piece."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Lucknow businesses running ads or online stores, a slow or broken site wastes money straight away. We provide managed hosting with uptime monitoring, backups, security updates and SSL, and make content changes quickly, whether that is a new chikankari collection, updated doctor timings or a new batch schedule.",
+      "faq": [
+        "Can you host our Lucknow online store and keep it secure?",
+        "Yes. We host on secure, fast servers, monitor uptime and payments, apply updates and take daily backups."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Lucknow's private schools, from large CBSE and ICSE schools in Gomti Nagar and Aliganj to neighbourhood schools in Alambagh, handle thousands of parents who expect app updates and online payment. Our school software covers admissions, fees, attendance, timetables, exams, transport and parent communication with separate logins for management, teachers, parents and students.",
+      "faq": [
+        "Can our Lucknow school send report cards through the parent app?",
+        "Yes. Report cards are published to the parent app as soon as marks are approved, and parents can download them as PDFs."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Lucknow's coaching market in Aliganj, Kapoorthala and Indira Nagar covers UPSC, UPPSC, banking, NEET, JEE and law entrance exams. Our academy software manages enquiries, counselling follow-ups, batches, fee instalments, biometric attendance, test analysis and parent SMS, giving owners a view of admissions and dues across every branch.",
+      "faq": [
+        "Can we see which counsellor converts the most enquiries?",
+        "Yes. Each enquiry records its counsellor and source, and reports show conversion rates by counsellor, course and campaign."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Patients come to Lucknow from across eastern and central UP for specialist care, and clinics in Gomti Nagar, Aliganj and near the medical colleges see long queues. Our clinic software manages online and phone appointments, tokens, patient records, prescriptions, lab orders and billing, and lets patients from other districts book before travelling.",
+      "faq": [
+        "Can patients from other districts book a Lucknow specialist in advance?",
+        "Yes. They can book online or by phone and get a confirmed slot and token by SMS before they travel."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Lucknow has many large gyms and fitness studios in Gomti Nagar, Indira Nagar and Aliganj, with multiple trainers, plans and personal training packages. Our gym software tracks memberships, freezes, PT sessions, trainer commissions, QR or biometric attendance and renewals, and shows which plans and trainers bring the most revenue.",
+      "faq": [
+        "Can we manage several Lucknow gym branches from one account?",
+        "Yes. Each branch has its own members and staff, and owners see combined revenue and renewals across branches."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Lucknow's hotels serve government visitors, business travellers, patients' families, tourists exploring the Imambaras and big wedding parties. Our hotel software handles front desk, room inventory, OTA bookings, GST billing, restaurant and banquet orders and housekeeping, which matters for properties in Hazratganj, Gomti Nagar and near Charbagh that mix walk-ins with online bookings.",
+      "faq": [
+        "Can we manage banquets and wedding blocks along with rooms?",
+        "Yes. Banquet bookings, menus and advance payments can be linked to room blocks for wedding parties."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries are a large business in Lucknow, particularly around Aliganj, Kapoorthala and Indira Nagar, where UPSC and UPPSC aspirants pay for reserved seats in shifts. Our library software manages seat allocation, shifts, monthly and quarterly plans, fee reminders, biometric entry and book lending across multiple reading halls.",
+      "faq": [
+        "Can students in Lucknow reserve a library seat online?",
+        "Yes. You can share a link showing available seats by shift, and students can reserve and pay online."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Lucknow is a logistics hub for central UP, linked by the Agra-Lucknow and Purvanchal expressways, and its transporters move goods across the state and beyond. Our transport software tracks vehicles, trips, drivers, fuel, tolls, tyres, maintenance and freight billing, helping fleet owners in Transport Nagar and school bus operators see profit per vehicle.",
+      "faq": [
+        "Can we track expressway tolls and fuel per trip?",
+        "Yes. Each trip records tolls, fuel and driver expenses, and reports show cost and profit by vehicle and route."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Lucknow organisations often have staff across hospital shifts, showrooms, field teams and offices. Our attendance software supports biometric machines, face recognition and geo-tagged mobile attendance, handles shifts, leave and overtime, and exports salary-ready reports, which removes disputes over registers.",
+      "faq": [
+        "Can field staff in Lucknow mark attendance from client locations?",
+        "Yes. Staff mark attendance in the app with GPS and an optional selfie, and managers see where each person checked in."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Lucknow is a main distribution centre for FMCG brands supplying central and eastern UP. Our FMCG software supports multi-godown stock, salesman beat plans, mobile ordering, scheme management, retailer outstanding and delivery tracking, helping distributors in Aminabad, Naka and Transport Nagar handle higher volumes without extra billing staff.",
+      "faq": [
+        "Can we apply different schemes for different brands automatically?",
+        "Yes. Each brand's schemes and price lists are set up once and applied automatically when salesmen take orders."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Lucknow businesses spend heavily on ads, and leads from Facebook, Google, IndiaMART, property portals and walk-ins often wait hours for a call back. Our lead management software captures every lead automatically, assigns it by rules or round robin, reminds staff to follow up and tracks results, which helps coaching institutes, builders and hospitals where speed decides who wins.",
+      "faq": [
+        "Can property portal leads reach our Lucknow sales team instantly?",
+        "Yes. Leads from portals, Facebook and your website appear in the app within seconds, assigned to a salesperson with a reminder."
+      ]
+    }
+  }
+}

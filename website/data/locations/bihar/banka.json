@@ -1,0 +1,151 @@
+{
+  "name": "Banka",
+  "profile": [
+    "Banka lies in south-eastern Bihar along the Jharkhand border, a district of low hills, forests and the Chandan river. Mandar Parvat, a granite hill linked with the churning of the ocean in Hindu mythology and also sacred to Jains, draws pilgrims, and every Shravan, lakhs of Kanwariyas walk through Banka on the route from Sultanganj to Baba Baidyanath Dham in Deoghar.",
+    "Katoria and nearby areas have a tradition of tussar silk rearing and weaving that feeds Bhagalpur's silk industry. Most of the population depends on agriculture, and Banka town, Amarpur and Katoria act as the main markets for the district."
+  ],
+  "sectors": [
+    "Kanwar route services (Shravan)",
+    "Tussar silk",
+    "Agriculture",
+    "Pilgrimage (Mandar)",
+    "Retail",
+    "Schools & clinics"
+  ],
+  "areas": [
+    "Banka town",
+    "Amarpur",
+    "Katoria",
+    "Bausi",
+    "Belhar",
+    "Rajoun",
+    "Shambhuganj",
+    "Chandan"
+  ],
+  "nearby": ["bhagalpur", "munger", "jamui"],
+  "visit_faq": [
+    "Can your team visit Banka?",
+    "Yes. We can visit Banka for meetings, shoots and training when needed. Ongoing work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Banka's busiest month is Shravan, when Kanwariyas pass through on the way to Deoghar and need places to rest, eat and buy supplies. We build websites and Google listings for dharamshalas, food stalls, hotels and shops on the Kanwar route, as well as sites for Katoria tussar producers selling to Bhagalpur and beyond, and local schools and clinics.",
+      "faq": [
+        "Can a Kanwar route business in Banka benefit from a website?",
+        "Yes. Many Kanwariyas search on their phones for rest stops and food along the way. A Google listing and simple website help them find you during Shravan."
+      ]
+    },
+    "app-development": {
+      "angle": "In Banka, apps can help tussar silk groups record cocoon and yarn production, help Kanwar route service providers manage bookings in Shravan, and help schools and clinics stay in touch with families in hilly villages. We build simple Android apps that work on low-cost phones.",
+      "faq": [
+        "Can tussar rearers record cocoon production in an app?",
+        "Yes. Rearers or field staff can record cocoon quantities and sales, which helps groups track production and payments."
+      ]
+    },
+    "software-development": {
+      "angle": "Tussar silk producers, agri traders and wholesalers in Banka need simple ways to track purchases, stock and payments. We build custom software for cocoon and yarn procurement, job work with Bhagalpur weavers, stock and billing, alongside basic systems for schools and clinics.",
+      "faq": [
+        "Can software track yarn we send to Bhagalpur weavers?",
+        "Yes. Yarn issued, fabric received and payments can be tracked for each weaver or unit."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Banka users speak Angika and Hindi, and many are new to smartphones. We design interfaces with icons, large text and short Hindi labels, and keep the number of steps low so first-time users can complete tasks.",
+      "faq": [
+        "Can you design for Angika-speaking users?",
+        "Yes. We can use Angika or Hindi labels depending on what your users understand best."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Banka businesses get a once-a-year surge of potential customers during Shravan, and steady local demand the rest of the year. We set up Google Business Profiles and run location-targeted ads that reach Kanwariyas on the route in Shravan, and local customers in Banka, Amarpur and Katoria throughout the year.",
+      "faq": [
+        "Can we target Kanwariyas with ads during Shravan?",
+        "Yes. Location-based ads can reach people on the Kanwar route, which suits food, rest and supply businesses."
+      ]
+    },
+    "content-creation": {
+      "angle": "Banka's Mandar Parvat, the Kanwar yatra and tussar silk traditions make for powerful content. We create devotional and festival content, product videos for silk producers, and simple promotional photos and reels for local businesses.",
+      "faq": [
+        "Can you create content about the Kanwar yatra?",
+        "Yes. We create respectful festival content suitable for businesses and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Banka businesses need their websites working during the short, busy Shravan season. We provide hosting, backups, SSL and updates, and make sure seasonal information such as opening hours and offers is updated before the yatra begins.",
+      "faq": [
+        "Can you update our website before Shravan?",
+        "Yes. Seasonal updates are part of our maintenance service."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Banka serve children from hilly and rural villages, and Shravan traffic on the Kanwar route can affect school routines. Our school software manages admissions, fees, attendance and exams, and sends SMS updates to parents about changes and closures.",
+      "faq": [
+        "Can we inform parents about route changes during Shravan?",
+        "Yes. Bulk SMS and app notifications can be sent instantly."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching centres in Banka help students prepare for government and competitive exams without moving to Bhagalpur or Patna. Our academy software manages enquiries, batches, fees, attendance and tests, so small centres can operate professionally.",
+      "faq": [
+        "Can a small coaching centre in Banka afford the software?",
+        "Yes. Pricing suits small institutes, and it works on a phone."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Banka treat local patients and, during Shravan, many Kanwariyas with blisters, exhaustion and injuries. Our clinic software manages appointments, records, prescriptions and billing, and handles the sudden surge of walk-in patients during the yatra.",
+      "faq": [
+        "Can we handle walk-in rushes during Shravan?",
+        "Yes. Quick registration and token queues help clinics manage walk-in surges."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Banka town serve young people preparing for recruitment tests and fitness. Our gym software tracks memberships, renewals, payments and attendance, making it easy to run a small gym professionally.",
+      "faq": [
+        "Can we manage the gym on a phone?",
+        "Yes. All features work on mobile."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels, lodges and dharamshalas in Banka are packed in Shravan with Kanwariyas and quiet for much of the year, apart from officials, traders and wedding guests. Our hotel software manages bookings, check-in, ID records, billing and housekeeping, and handles bulk group arrivals during the yatra.",
+      "faq": [
+        "Can a dharamshala manage Kanwariya groups?",
+        "Yes. Group check-ins, bed allocation and donations can be managed together."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries are new in Banka, giving students preparing for exams a quiet place close to home. Our library software manages seats, shifts, fees and attendance so new libraries start organised.",
+      "faq": [
+        "Can we manage a new library from day one?",
+        "Yes. Setup is simple and you can start with a few seats."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Banka carry goods, agricultural produce and passengers, with extra demand during Shravan. Our transport software tracks trips, vehicles, drivers, fuel and billing, and helps operators manage seasonal peaks.",
+      "faq": [
+        "Can we manage extra trips during Shravan?",
+        "Yes. Seasonal trips can be tracked separately for costs and income."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, clinics, shops and silk groups in Banka can replace registers with simple digital attendance. Our software records attendance by mobile or biometric device and produces salary and wage reports.",
+      "faq": [
+        "Can we track seasonal staff for Shravan?",
+        "Yes. Seasonal staff can be added with start and end dates."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors serving Banka supply shops across the district and see demand spike along the Kanwar route in Shravan. Our FMCG software manages stock, orders, beat plans, credit and deliveries, helping distributors prepare for that annual surge.",
+      "faq": [
+        "Can we plan stock for Shravan demand?",
+        "Yes. Past sales data helps you plan stock for the season."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Banka businesses get bursts of enquiries during Shravan and steady local leads during the year. Our lead management software collects enquiries from calls, WhatsApp and ads, assigns follow-ups and tracks results.",
+      "faq": [
+        "Can we handle a sudden rush of enquiries in Shravan?",
+        "Yes. Automatic assignment helps the whole team respond quickly during peak periods."
+      ]
+    }
+  }
+}

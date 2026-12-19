@@ -1,0 +1,151 @@
+{
+  "name": "Jamui",
+  "profile": [
+    "Jamui sits in the hilly, forested south-east of Bihar along the Jharkhand border, a very different landscape from the Gangetic plains. Simultala, once a popular hill retreat for Bengali families, and the Girdhaur and Lachhuar areas, linked with Jain tradition as the birthplace of Lord Mahavira by one account, give the district quiet tourism and pilgrimage traffic.",
+    "Jhajha is an important railway town on the Howrah-Delhi main line, and the district has mineral resources that have drawn national attention. Most residents depend on farming and forest produce, while Jamui town, Jhajha and Sikandra serve as markets for a largely rural, partly tribal population."
+  ],
+  "sectors": [
+    "Agriculture & forest produce",
+    "Railways (Jhajha)",
+    "Mining & minerals",
+    "Retail",
+    "Schools",
+    "Clinics"
+  ],
+  "areas": [
+    "Jamui town",
+    "Jhajha",
+    "Sikandra",
+    "Simultala",
+    "Lakshmipur",
+    "Chakai",
+    "Khaira",
+    "Gidhaur"
+  ],
+  "nearby": ["lakhisarai", "munger", "sheikhpura", "banka", "nawada"],
+  "visit_faq": [
+    "Can your team visit Jamui or Jhajha?",
+    "Yes. We can visit Jamui district for meetings, shoots and training when needed. Day-to-day work continues over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Hardly any Jamui business has a website, so even a simple, well-structured site can make a school in Jhajha, a clinic in Jamui town or a guesthouse in Simultala the obvious choice when someone searches. We build fast, low-cost websites with Hindi content, maps and WhatsApp buttons, and booking pages for Simultala and Jain pilgrimage stays aimed at visitors from Kolkata and Patna.",
+      "faq": [
+        "Can a Simultala guesthouse attract visitors from Kolkata online?",
+        "Yes. A website with photos, rates, directions from Simultala station and WhatsApp booking, plus a Google listing, helps Kolkata families who still remember Simultala as a retreat find your property."
+      ]
+    },
+    "app-development": {
+      "angle": "Jamui's population is spread across hills and forest villages where travel to town takes time. We build Android apps that save trips: school apps that tell parents about attendance and closures, clinic apps for appointments, and order apps that let shopkeepers in Chakai or Khaira reorder stock from Jamui distributors without travelling.",
+      "faq": [
+        "Can shopkeepers in remote Jamui blocks order stock through an app?",
+        "Yes. They can browse your products and place orders, even offline, and you can plan deliveries by route."
+      ]
+    },
+    "software-development": {
+      "angle": "Businesses in Jamui, from forest produce traders and rice mills to contractors working on mining and road projects, still run on registers. We build simple custom software for purchases, stock, labour, billing and party accounts that works on a single laptop and syncs to the cloud when the network allows.",
+      "faq": [
+        "Can software help us track mahua and forest produce purchases?",
+        "Yes. We can record purchases by collector, weight, rate and payment, with stock and sales tracked through to buyers."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "In Jamui many users speak Angika, Magahi, Hindi or Santhali, and some are using a smartphone for the first time. We design screens with pictures, icons, big buttons and very short Hindi text, and test them with local users so a parent or shopkeeper can use the app without anyone helping.",
+      "faq": [
+        "Can you design for first-time smartphone users in tribal areas?",
+        "Yes. We rely on icons, images and voice cues, keep flows to a few taps and test with real users from the area."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Online competition in Jamui is close to zero, which makes Google Business Profile and small Facebook campaigns very cost-effective. We help Jamui and Jhajha schools, clinics, shops and guesthouses get found, and run campaigns that bring Simultala and pilgrimage visitors from Kolkata, Patna and Jharkhand.",
+      "faq": [
+        "Is it worth advertising online in Jamui?",
+        "Yes. Because almost nobody else is advertising, small budgets reach many local people, and results are easy to measure through calls and visits."
+      ]
+    },
+    "content-creation": {
+      "angle": "Jamui's hills, forests, waterfalls and old Simultala bungalows are almost absent from social media. We shoot photos and short videos for local guesthouses, schools, clinics and shops, and scenic content that introduces Jamui to travellers from neighbouring states.",
+      "faq": [
+        "Can you shoot promotional videos of Simultala?",
+        "Yes. We create scenic videos and photos for guesthouses and tourism promotion."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Jamui businesses with no IT staff, hosting and renewals are easy to forget. We handle hosting, domain and SSL renewals, backups and updates, and post changes such as new rates or admission notices when you send them on WhatsApp.",
+      "faq": [
+        "Can we send website changes on WhatsApp?",
+        "Yes. Just send the update on WhatsApp and we will make the change."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Jamui serve children from hill and forest villages, where a sudden closure or exam change is hard to communicate. Our school software manages admissions, fees, attendance and exams, and sends SMS updates that reach even basic phones, so parents in distant blocks always know what is happening.",
+      "faq": [
+        "Can parents without smartphones get school updates?",
+        "Yes. Updates are sent by SMS, which works on any phone, as well as through the app."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Students in Jamui often prepare for railway, police and teacher recruitment exams without moving to Patna, relying on local coaching centres in Jamui town and Jhajha. Our academy software helps these centres manage enquiries, batches, fee instalments, attendance and mock tests in a professional way.",
+      "faq": [
+        "Can our Jhajha coaching centre run railway mock tests on the app?",
+        "Yes. Online mock tests with automatic scoring and rank lists can be run through the app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Jamui see patients from remote villages who may not return easily for follow-ups. Our clinic software keeps proper patient histories, prescriptions and bills, and sends SMS reminders for follow-up visits and medicine refills so treatment does not stop when patients go home.",
+      "faq": [
+        "Can we remind patients in villages about follow-up visits?",
+        "Yes. SMS reminders are sent automatically before follow-up dates."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Young people in Jamui and Jhajha training for army, police and railway physical tests are driving the opening of local gyms. Our gym software tracks memberships, renewals, fees and attendance, and lets trainers record running times and progress for recruitment preparation.",
+      "faq": [
+        "Can trainers record physical test practice like running times?",
+        "Yes. Trainers can log timings and fitness measures for each member."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Guesthouses and lodges in Simultala, Jhajha and Jamui town host holidaymakers from Bengal, railway travellers, officials and Jain pilgrims. Our hotel software handles bookings, check-in, ID records, billing and housekeeping, and suits small properties that are busy in winter and quiet the rest of the year.",
+      "faq": [
+        "Can a small Simultala guesthouse use hotel software?",
+        "Yes. It works on a phone and is priced for small properties."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study halls are opening in Jamui town and Jhajha for students who cannot afford to move to Patna for exam preparation. Our library software manages seat booking by shift, monthly fees, attendance and book issue, making it easy for a new owner to run the library properly from day one.",
+      "faq": [
+        "Can we start a library with just 30 seats?",
+        "Yes. The software works for any number of seats and grows with you."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Jamui move stone, minerals, forest produce and goods over hilly roads into Jharkhand and the rest of Bihar. Our transport software tracks trips, vehicles, drivers, fuel, tyres and permits, so owners can see the real cost of tough routes and bill customers accurately.",
+      "faq": [
+        "Can we track higher fuel use on hilly routes?",
+        "Yes. Fuel per trip and per km is recorded, so you can compare routes and vehicles."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Contractors working on roads and mining sites, schools, clinics and shops in Jamui often have staff spread across remote locations. Our attendance software lets staff mark attendance by phone with location, and calculates wages and leave without anyone collecting registers.",
+      "faq": [
+        "Can workers at remote sites mark attendance?",
+        "Yes. Mobile attendance with location works at remote sites and syncs when there is signal."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Jamui supply small shops scattered across hills and forest villages, where each delivery trip is expensive. Our FMCG software groups orders by route, manages stock and retailer credit, and shows which beats are profitable, so distributors can plan fewer, fuller trips.",
+      "faq": [
+        "Can we combine orders from villages on the same route?",
+        "Yes. Orders are grouped by route so deliveries can be combined."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "As Jamui businesses start using Facebook ads and Google listings, enquiries begin arriving on several phones. Our lead management software collects calls, WhatsApp messages and form enquiries in one place, reminds staff to follow up, and shows which channels bring real customers.",
+      "faq": [
+        "Do small Jamui businesses need lead management?",
+        "Yes, once enquiries start coming from ads. It makes sure every enquiry gets a call back."
+      ]
+    }
+  }
+}

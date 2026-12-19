@@ -1,0 +1,153 @@
+{
+  "name": "Ramgarh",
+  "profile": [
+    "Ramgarh Cantonment is home to the regimental centres of the Sikh Regiment and the Punjab Regiment, giving the town a strong army presence. It is also a mining and industrial district, with Central Coalfields mines, sponge iron and steel units, and the Patratu thermal power plant nearby.",
+    "The Rajrappa temple, dedicated to Goddess Chhinnamasta at the meeting of the Damodar and Bhairavi rivers, draws devotees from across Jharkhand, Bihar and Bengal, and the Patratu valley has become a popular weekend spot for visitors from Ranchi."
+  ],
+  "sectors": [
+    "Army cantonment",
+    "Coal mining",
+    "Sponge iron & steel",
+    "Power",
+    "Temple tourism",
+    "Retail"
+  ],
+  "areas": [
+    "Main Road",
+    "Ramgarh Cantonment",
+    "Bhurkunda",
+    "Patratu",
+    "Gola",
+    "Rajrappa",
+    "Kuju",
+    "Barkakana",
+    "Chitarpur",
+    "Mandu"
+  ],
+  "nearby": ["ranchi", "hazaribagh", "bokaro", "dhanbad"],
+  "visit_faq": [
+    "Do you work with Ramgarh businesses remotely?",
+    "Yes. Ramgarh projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Ramgarh's industrial units, contractors, schools and temple-area businesses need a credible online presence. We build B2B websites for sponge iron and steel units, sites for schools and clinics, and hotel and travel sites for Rajrappa and Patratu visitors.",
+      "faq": [
+        "Can a Ramgarh steel unit get B2B enquiries through its website?",
+        "Yes. A site showing products, capacity and certifications, with RFQ forms and SEO, brings buyer enquiries."
+      ]
+    },
+    "app-development": {
+      "angle": "Ramgarh's industrial units need apps for maintenance and site reports, and families and visitors use apps for school updates and bookings. We build Android and iOS apps with Hindi support.",
+      "faq": [
+        "Can Ramgarh contractors use apps for site attendance?",
+        "Yes. Supervisors can record attendance and work progress from the site, with location."
+      ]
+    },
+    "software-development": {
+      "angle": "Ramgarh's steel units and mining contractors manage production, raw materials, dispatch and labour. We build custom software for these workflows.",
+      "faq": [
+        "Can you build dispatch software for a Ramgarh steel unit?",
+        "Yes. We track orders, dispatch, weighbridge data, invoices and payments."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Ramgarh businesses compete for customers locally and from Ranchi. We run SEO, Google Ads, Meta ads and Google Business Profile management, including campaigns aimed at weekend visitors from Ranchi.",
+      "faq": [
+        "Can Patratu resorts reach Ranchi weekend visitors?",
+        "Yes. Instagram and Google ads targeting Ranchi bring weekend bookings."
+      ]
+    },
+    "content-creation": {
+      "angle": "Ramgarh content can show Patratu valley, Rajrappa temple and local businesses. We shoot reels, resort and temple videos, and testimonials.",
+      "faq": [
+        "Can you shoot drone videos of Patratu valley?",
+        "Yes, where permitted, along with ground footage of resorts and viewpoints."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Ramgarh users include army families, workers and visitors. We design clear, bilingual interfaces.",
+      "faq": [
+        "Do you design bilingual apps?",
+        "Yes. Hindi and English, with simple flows."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Patratu valley resorts need booking pages online before every weekend rush from Ranchi, and Ramgarh steel units need product pages and certificates available when buyers check them. We host and maintain websites with daily backups, SSL, security updates, uptime monitoring and quick changes to offers, photos, prices and documents.",
+      "faq": [
+        "Can you host a Ramgarh resort website?",
+        "Yes. We host it, keep it secure, and update offers and photos."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Ramgarh's schools include Kendriya Vidyalaya and Army Public School for cantonment families, as well as many private schools for local and industrial families in Bhurkunda and Patratu. Army families transfer often, so schools handle many mid-year admissions. Our school software manages admissions, transfers, fees, attendance, exams and buses.",
+      "faq": [
+        "Can Ramgarh schools manage army family transfers?",
+        "Yes. Mid-year admissions, transfer certificates and records are handled easily."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Ramgarh coaching institutes prepare students for defence exams, NEET, JEE, JPSC and SSC, and many young people from the cantonment and nearby villages aim for the army. Our academy software manages enquiries, batches, fees, attendance and tests, and can track physical training for defence aspirants.",
+      "faq": [
+        "Can Ramgarh defence coaching centres track physical training?",
+        "Yes. Running times and fitness tests can be logged along with written test scores."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Ramgarh clinics serve industrial workers, army families and villagers from Gola, Mandu and Chitarpur, plus devotees at Rajrappa. Our clinic software manages appointments, records, prescriptions and billing, with SMS follow-ups.",
+      "faq": [
+        "Can Ramgarh clinics manage patients from nearby villages?",
+        "Yes. Appointments, records and reminders help patients who travel in."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Ramgarh's gyms serve a town with a strong army culture: young people from the cantonment area and villages around Gola, Mandu and Chitarpur train for Sikh and Punjab Regiment recruitment, police and paramilitary forces, alongside staff from steel units, CCL mines and the Patratu power plant. Our gym software manages memberships, renewals, payments and attendance, logs running and fitness test practice, and sends reminders before plans lapse.",
+      "faq": [
+        "Can Ramgarh gyms track fitness progress?",
+        "Yes. Trainers can log progress for each member."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Ramgarh hotels and Patratu resorts host weekend visitors from Ranchi, industrial visitors, army guests and Rajrappa devotees. Our hotel software handles OTA and direct bookings, weekend rates, corporate billing and housekeeping.",
+      "faq": [
+        "Can Patratu resorts set weekend rates?",
+        "Yes. Weekend and holiday rates apply automatically."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls on Main Road and near Ramgarh College serve students preparing for defence services, SSC, banking, railway and JPSC exams, many travelling in from Bhurkunda, Patratu and Gola, and some preferring Ramgarh to the crowded halls of Ranchi. Our library software manages seats by shift, monthly fees by UPI, entry records and book issue, and sends fee reminders automatically.",
+      "faq": [
+        "Can Ramgarh library owners collect fees online?",
+        "Yes. UPI payments and automatic reminders are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Ramgarh transporters carry coal, sponge iron, steel and power plant supplies. Our transport software records trips, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can Ramgarh transporters track profit per truck?",
+        "Yes. Income and expenses per truck are reported."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Ramgarh's steel units and mining contractors run shifts with many contract workers. Our attendance software supports biometric devices, shifts, overtime and contractor-wise reports.",
+      "faq": [
+        "Can Ramgarh units track night shifts?",
+        "Yes. Night shifts and overtime are calculated automatically."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Ramgarh distributors supply kirana shops in the town, cantonment, Bhurkunda, Patratu and Gola. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Ramgarh distributors manage retailer credit?",
+        "Yes. Credit limits and dues are tracked per retailer."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Ramgarh steel units, resorts and schools get enquiries from calls, WhatsApp and websites. Our lead management software organises enquiries, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can Patratu resorts track booking enquiries?",
+        "Yes. Every enquiry is logged and followed up until booked."
+      ]
+    }
+  }
+}

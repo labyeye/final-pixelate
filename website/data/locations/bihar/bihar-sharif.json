@@ -1,0 +1,158 @@
+{
+  "name": "Bihar Sharif",
+  "profile": [
+    "Bihar Sharif is the headquarters of Nalanda district and gave the state of Bihar its name, from the Buddhist viharas that once filled the region. The town is an important Sufi centre, with the dargah of Makhdoom Sharfuddin Ahmad Yahya Maneri drawing devotees from across the subcontinent, and it is the commercial hub for a district rich in history.",
+    "Within a short drive are the ruins of ancient Nalanda Mahavihara, a UNESCO World Heritage Site, the new Nalanda University at Rajgir, Rajgir's hot springs and Vishwa Shanti Stupa, and Pawapuri, where Lord Mahavira attained nirvana. Tourism, education, agriculture, especially potatoes and vegetables, and a growing retail and real estate market drive the local economy."
+  ],
+  "sectors": [
+    "Heritage & pilgrimage tourism",
+    "Hotels & travel (Rajgir circuit)",
+    "Agriculture & vegetables",
+    "Education",
+    "Retail & real estate",
+    "Clinics"
+  ],
+  "areas": [
+    "Bihar Sharif town",
+    "Rajgir",
+    "Nalanda",
+    "Pawapuri",
+    "Hilsa",
+    "Islampur",
+    "Silao",
+    "Harnaut"
+  ],
+  "nearby": [
+    "patna",
+    "nawada",
+    "sheikhpura",
+    "jehanabad",
+    "gaya",
+    "lakhisarai"
+  ],
+  "visit_faq": [
+    "Can your team visit Bihar Sharif or Rajgir?",
+    "Yes. We can visit Nalanda district for meetings, shoots and training when needed. Most work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Nalanda district receives Buddhist pilgrims from Asia, Jain pilgrims headed to Pawapuri, students at Nalanda University and domestic tourists in Rajgir. We build multilingual booking websites for hotels, tour operators and guides on the Rajgir-Nalanda-Pawapuri circuit, and local websites for Bihar Sharif schools, clinics, builders and shops.",
+      "faq": [
+        "Can a Rajgir hotel attract Buddhist pilgrims from abroad through its website?",
+        "Yes. A multilingual website with circuit information, room details and online booking helps international pilgrims plan and book their stay."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Nalanda can guide pilgrims and tourists around the Rajgir-Nalanda circuit, manage tour and vehicle bookings, serve students and parents at schools and coaching centres, and help potato and vegetable traders record purchases. We build apps for each of these needs.",
+      "faq": [
+        "Can tourists book a Rajgir-Nalanda tour through an app?",
+        "Yes. We can build apps for circuit tours, vehicle booking and guide services."
+      ]
+    },
+    "software-development": {
+      "angle": "Tour operators, hotels, cold storages and wholesalers in Nalanda need systems for bookings, stock and billing. We build custom software for tourism operations, potato cold storage management, and wholesale businesses in Bihar Sharif.",
+      "faq": [
+        "Can software manage potato cold storage?",
+        "Yes. Lots, storage periods, rent and releases can be tracked for each farmer or trader."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Nalanda's digital users include international pilgrims, students and local families. We design multilingual, accessible interfaces for tourism, and simple Hindi screens for local businesses.",
+      "faq": [
+        "Can you design for Thai or Japanese visitors?",
+        "Yes. We can design multilingual interfaces with appropriate fonts and layouts."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Nalanda district attracts domestic and international visitors as well as a large local population. We run tourism campaigns targeting pilgrims and travellers, and local SEO and ads for Bihar Sharif schools, clinics, builders and shops.",
+      "faq": [
+        "When should Rajgir businesses advertise?",
+        "Ahead of the winter tourist season and the Rajgir Mahotsav, when visitor numbers peak."
+      ]
+    },
+    "content-creation": {
+      "angle": "Nalanda's ruins, Rajgir's hills and ropeway, Pawapuri's Jal Mandir and Bihar Sharif's dargah offer exceptional content. We create tourism videos, hotel photography and local business content in Hindi and English.",
+      "faq": [
+        "Can you shoot hotel and tour content in Rajgir?",
+        "Yes. We create hotel, tour and destination content for websites and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Tourism and local businesses in Nalanda need fast, secure websites that work well for international visitors. We provide hosting with a global CDN, backups, SSL and regular updates.",
+      "faq": [
+        "Can international visitors load our site quickly?",
+        "Yes. A global CDN ensures fast loading worldwide."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Bihar Sharif and Rajgir serve local families and students from villages across Nalanda. Our school software manages admissions, fees, attendance, exams and transport, with parent updates via app and SMS.",
+      "faq": [
+        "Can we manage school trips to heritage sites?",
+        "Yes. Trips, permissions and fees can be managed."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Bihar Sharif prepare students for engineering, medical and government exams, close enough to Patna to compete with its institutes. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we offer online classes to students across Nalanda?",
+        "Yes. Recorded lectures and tests can be delivered through the app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Bihar Sharif treat patients from across Nalanda district and visitors. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can we treat foreign tourists and keep records?",
+        "Yes. Patient records support international details."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Bihar Sharif serve students, young professionals and recruitment aspirants. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can we run multiple gym branches?",
+        "Yes. Multiple branches can be managed together."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Rajgir and Bihar Sharif host Buddhist and Jain pilgrims, tourists, students and conference visitors. Our hotel software manages bookings, OTA channels, foreign guest records, billing and housekeeping.",
+      "faq": [
+        "Can we register foreign pilgrims as required?",
+        "Yes. Foreign guest details can be recorded and reported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Bihar Sharif serve exam aspirants. Our library software manages seats, shifts, fees and attendance.",
+      "faq": [
+        "Can we manage multiple reading halls?",
+        "Yes. Multiple halls are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transport businesses in Nalanda carry tourists around the Rajgir-Nalanda circuit and potatoes and vegetables to markets. Our transport software tracks trips, vehicles, drivers, fuel and billing.",
+      "faq": [
+        "Can we manage tourist vehicle bookings?",
+        "Yes. Bookings, drivers and trips can be managed."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Hotels, schools, clinics and cold storages in Nalanda need reliable attendance records. Our attendance software records attendance by biometric device or mobile and produces salary reports.",
+      "faq": [
+        "Can we track seasonal hotel staff?",
+        "Yes. Seasonal staff can be added and paid separately."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Bihar Sharif supply retailers across Nalanda. Our FMCG software manages stock, orders, beat plans, credit and deliveries.",
+      "faq": [
+        "Can we track sales by town?",
+        "Yes. Sales reports show performance by town and route."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Nalanda businesses receive enquiries from tourists, pilgrims and local customers. Our lead management software organises them and tracks follow-ups.",
+      "faq": [
+        "Can we track tour enquiries?",
+        "Yes. Tourism leads can be tracked separately."
+      ]
+    }
+  }
+}

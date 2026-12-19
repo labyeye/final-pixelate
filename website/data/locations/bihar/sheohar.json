@@ -1,0 +1,149 @@
+{
+  "name": "Sheohar",
+  "profile": [
+    "Sheohar is Bihar's smallest district, carved out of Sitamarhi in 1994, and lies in the Bagmati river basin between Sitamarhi, Muzaffarpur and East Champaran. The Bagmati floods regularly during the monsoon, shaping farming patterns, road access and the rhythm of the local economy.",
+    "Most people in the district depend on paddy, wheat, maize and sugarcane farming, and many families have members working in Delhi, Punjab and other states. Sheohar town and blocks like Piprahi, Purnahiya and Tariyani have a growing number of private schools, clinics and shops that serve a population which until recently had to travel to Sitamarhi or Muzaffarpur for most needs."
+  ],
+  "sectors": [
+    "Agriculture",
+    "Retail & kirana",
+    "Private schools",
+    "Clinics",
+    "Construction",
+    "Agri inputs"
+  ],
+  "areas": [
+    "Sheohar town",
+    "Piprahi",
+    "Purnahiya",
+    "Tariyani",
+    "Dumri Katsari",
+    "Belsand Road"
+  ],
+  "nearby": ["sitamarhi", "muzaffarpur", "motihari"],
+  "visit_faq": [
+    "Can your team visit Sheohar?",
+    "Yes. Sheohar is close to our Muzaffarpur office, so in-person visits for meetings, shoots and training are easy to arrange."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Very few businesses in Sheohar have any online presence, which means the first school, clinic or dealer with a proper website and Google listing stands out immediately. We build simple, affordable websites for Sheohar businesses that show services, photos and contact details, and help them appear when people from Sheohar search before travelling to Sitamarhi or Muzaffarpur.",
+      "faq": [
+        "Is a website worth it for a small business in Sheohar?",
+        "Yes, because competition online is very low. A basic website and Google Business Profile can bring calls from people who would otherwise go to Sitamarhi or Muzaffarpur."
+      ]
+    },
+    "app-development": {
+      "angle": "In Sheohar, apps are most useful for schools keeping in touch with parents working outside Bihar, and for agri input dealers taking orders from villages cut off during floods. We build lightweight Android apps with offline support that work on basic phones and weak networks.",
+      "faq": [
+        "Can an app help us take orders when roads flood?",
+        "Yes. Retailers can place orders by app or phone, and you can plan deliveries once routes reopen, without losing orders."
+      ]
+    },
+    "software-development": {
+      "angle": "Businesses in Sheohar are mostly small, so software needs to be simple and affordable. We build basic billing, stock and customer ledger systems for agri dealers, wholesalers and clinics, which run on a single computer or phone and replace paper registers.",
+      "faq": [
+        "Can we get simple software without a big budget?",
+        "Yes. We build small, focused systems that cover billing, stock and dues, and can add features later as your business grows."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Many people in Sheohar are new to smartphones and prefer Bajjika or Hindi. We design very simple interfaces with large text, pictures and few steps, so customers, parents and staff can use apps and websites comfortably.",
+      "faq": [
+        "Can apps be designed for older users in Sheohar?",
+        "Yes. We use large fonts, simple words and big buttons, and test designs with older users."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Because few Sheohar businesses advertise online, even modest budgets go a long way. We set up Google Business Profiles and run targeted Facebook and Instagram ads for Sheohar schools, clinics and shops, reaching people within the district and in nearby blocks of Sitamarhi and Muzaffarpur.",
+      "faq": [
+        "How much should a Sheohar business spend on ads?",
+        "Small budgets work here because competition is low. We usually start small, measure calls and enquiries, and increase spending only when it pays off."
+      ]
+    },
+    "content-creation": {
+      "angle": "Sheohar businesses rarely have good photos or videos online. We shoot simple, professional photos and reels of your shop, school or clinic, write Hindi captions, and plan posts around local festivals and admission seasons.",
+      "faq": [
+        "Can you create content for our school's admissions in Sheohar?",
+        "Yes. We shoot classrooms, events and teacher introductions, and create posts and reels for admission campaigns."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For a small Sheohar business, managing hosting and renewals is a hassle. We handle hosting, domain and SSL renewals, backups and updates, so your website keeps working without you having to think about it.",
+      "faq": [
+        "Will you remind us before our domain expires?",
+        "Yes. We manage renewals for you and inform you in advance."
+      ]
+    },
+    "school-management-software": {
+      "angle": "New private schools in Sheohar are growing as parents seek better education close to home, and many fathers work outside Bihar. Our school software manages admissions, fees, attendance, exams and parent communication, giving parents updates by app and SMS.",
+      "faq": [
+        "Is the school software affordable for small schools in Sheohar?",
+        "Yes. Plans are based on student numbers, so small schools pay less."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching centres in Sheohar help students prepare locally for government and school board exams instead of moving away. Our academy software manages enquiries, batches, fees, attendance and tests, making small institutes look professional and organised.",
+      "faq": [
+        "Can a small coaching centre use the software on a phone?",
+        "Yes. The software works on mobile phones, so you do not need a computer to start."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Sheohar save patients long journeys to Sitamarhi or Muzaffarpur. Our clinic software manages appointments, records, prescriptions and billing, helping doctors keep proper histories and follow up with patients.",
+      "faq": [
+        "Can we use the software without fast internet?",
+        "Yes. Key features work on slow connections, and data syncs when the connection improves."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms are new to Sheohar, and owners need simple ways to manage members. Our gym software tracks memberships, renewals, payments and attendance, with reminders, so even a small gym can run professionally.",
+      "faq": [
+        "Is the gym software suitable for a small gym?",
+        "Yes. It is simple to use and priced for small gyms."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Lodges and guesthouses in Sheohar host officials, travellers and wedding guests. Our hotel software manages bookings, check-in, ID records, billing and housekeeping in a simple way that suits small properties.",
+      "faq": [
+        "Can a small lodge manage bookings on a phone?",
+        "Yes. Bookings, check-in and billing can be done entirely from a phone."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries are starting to appear in Sheohar as more students prepare for competitive exams. Our library software manages seats, shifts, fees, attendance and book lending in a simple, affordable way.",
+      "faq": [
+        "Can we start with just one small reading hall?",
+        "Yes. The software works for libraries of any size, and you can add more halls later."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transport operators in Sheohar move farm produce, materials and passengers to Sitamarhi, Muzaffarpur and beyond, with routes affected by monsoon floods. Our transport software tracks trips, vehicles, drivers, fuel and billing, helping owners see costs and profits clearly.",
+      "faq": [
+        "Can we track trips affected by flood diversions?",
+        "Yes. Trips record actual routes and distances, so diversions are reflected in costs and billing."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, clinics and shops in Sheohar can replace attendance registers with simple digital attendance. Our software records attendance by mobile or biometric device, calculates leave and creates salary reports.",
+      "faq": [
+        "Can teachers mark attendance on their own phones?",
+        "Yes. Staff can mark attendance from the app, with location verification if needed."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors serving Sheohar supply small kirana shops spread across villages with difficult access during the monsoon. Our FMCG software manages stock, orders, beat plans, credit and deliveries, helping distributors manage these challenging routes.",
+      "faq": [
+        "Can we plan deliveries around flood-affected areas?",
+        "Yes. Orders can be grouped by route and rescheduled when areas are inaccessible."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "As Sheohar businesses start advertising, they need a way to follow up enquiries properly. Our lead management software collects leads from calls, WhatsApp and ads, assigns follow-ups and tracks results.",
+      "faq": [
+        "Is lead management useful for a small business?",
+        "Yes. Even a few missed enquiries a month can mean lost income, and the software makes sure each one is followed up."
+      ]
+    }
+  }
+}

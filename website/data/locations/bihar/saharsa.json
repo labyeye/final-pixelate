@@ -1,0 +1,158 @@
+{
+  "name": "Saharsa",
+  "profile": [
+    "Saharsa is the headquarters of Kosi division, the flood-prone region shaped by the Kosi river, often called the Sorrow of Bihar. Floods and shifting river channels affect farming, roads and settlements, and much of the district's economy adapts to the monsoon cycle, with fisheries, makhana and maize taking advantage of the wetlands.",
+    "The town is the main commercial, medical and education centre for Saharsa, Supaul and Madhepura, with important temples such as Ugratara at Mahishi and Matsyagandha nearby. Many families depend on income from members working in Delhi, Punjab and other states, which supports demand for schools, healthcare, retail and construction in town."
+  ],
+  "sectors": [
+    "Fisheries & makhana",
+    "Agriculture",
+    "Retail & wholesale",
+    "Schools & coaching",
+    "Hospitals & clinics",
+    "Construction"
+  ],
+  "areas": [
+    "Gangjala",
+    "Bangaon Road",
+    "DB Road",
+    "Simri Bakhtiyarpur",
+    "Mahishi",
+    "Sonbarsa Raj",
+    "Sattar Kataiya",
+    "Kahara"
+  ],
+  "nearby": [
+    "supaul",
+    "madhepura",
+    "khagaria",
+    "darbhanga",
+    "purnia",
+    "madhubani"
+  ],
+  "visit_faq": [
+    "Can your team visit Saharsa?",
+    "Yes. We can visit Saharsa for meetings, shoots and training when needed. Most work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Saharsa businesses serve a wide area across the Kosi region, where people often search online before making a long trip into town. We build websites for Saharsa hospitals, schools, coaching institutes, showrooms and makhana and fish traders, with fast mobile pages, clear directions and WhatsApp enquiry for customers from Supaul and Madhepura.",
+      "faq": [
+        "Can a Saharsa hospital attract patients from Supaul and Madhepura through a website?",
+        "Yes. A website with doctors, departments, timings and directions, plus local SEO for nearby districts, helps patients find you before they travel."
+      ]
+    },
+    "app-development": {
+      "angle": "In the Kosi region, apps are useful where travel is difficult, especially during floods. We build apps for schools to share updates with parents, clinics to offer appointments and reports, distributors to take orders from rural retailers, and fish and makhana traders to record purchases from farmers.",
+      "faq": [
+        "Can our app work during floods when connectivity is poor?",
+        "Yes. We design apps with offline modes that save data and sync when connectivity returns."
+      ]
+    },
+    "software-development": {
+      "angle": "Fish and makhana traders, wholesalers and hospitals in Saharsa handle many transactions across a large region. We build custom software for procurement, stock, credit and billing, and patient and administration systems for hospitals and schools.",
+      "faq": [
+        "Can software track fish purchases from many ponds?",
+        "Yes. Purchases can be recorded by pond, farmer, weight and rate, with payments and stock tracked automatically."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Users in Saharsa speak Maithili and Hindi, and many are first-time smartphone users. We design simple interfaces with clear icons, large buttons and short Hindi text, so patients, parents and traders can use apps and websites easily.",
+      "faq": [
+        "Can you design apps for users with limited reading?",
+        "Yes. We use icons, images and voice prompts where useful, and keep text minimal."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Saharsa businesses draw customers from across Kosi division. We run local SEO, Google Business Profile and targeted ads that reach Supaul, Madhepura and surrounding blocks, helping hospitals, schools, coaching centres and shops attract more customers.",
+      "faq": [
+        "Can we target ads to nearby districts like Supaul?",
+        "Yes. Ads can be targeted by district or radius to reach people who regularly travel to Saharsa."
+      ]
+    },
+    "content-creation": {
+      "angle": "Saharsa and the Kosi region have distinctive stories, from wetland makhana and fisheries to temples like Ugratara and local festivals. We create Hindi and Maithili videos, reels and photography for local businesses, hospitals and schools.",
+      "faq": [
+        "Can you create content in Maithili?",
+        "Yes. We script and caption content in Maithili or Hindi based on your audience."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Saharsa businesses need websites that stay online and current, especially hospitals and schools sharing important notices. We provide hosting, backups, security, SSL and quick content updates.",
+      "faq": [
+        "Can you post urgent notices on our school website?",
+        "Yes. Urgent updates such as closures due to floods can be posted quickly."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Saharsa serve students from the town and villages across the Kosi region, where floods can disrupt classes. Our school software manages admissions, fees, attendance, exams and transport, and lets schools send instant updates about closures and schedule changes.",
+      "faq": [
+        "Can we notify parents quickly about flood closures?",
+        "Yes. Bulk SMS and app notifications can be sent to all parents instantly."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Saharsa prepare students from across Kosi division for medical, engineering and government exams. Our academy software manages enquiries, batches, fees, attendance and tests, and supports online classes when travel is difficult.",
+      "faq": [
+        "Can we switch to online classes during floods?",
+        "Yes. Recorded lectures, live class links and online tests can be shared through the app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Saharsa treat patients from across the Kosi region, often after long journeys. Our clinic software manages appointments, tokens, records, prescriptions and billing, helping clinics reduce waiting time and keep histories for follow-up.",
+      "faq": [
+        "Can patients book appointments before travelling?",
+        "Yes. Patients can book by phone or online and receive a token by SMS."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Saharsa serve students and young people preparing for physical tests and fitness. Our gym software manages memberships, renewals, payments and attendance, with reminders that help keep members regular.",
+      "faq": [
+        "Can we manage memberships paused during monsoon floods?",
+        "Yes. Memberships can be frozen and resumed, with remaining days carried forward."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Saharsa host patients' families, officials, business travellers and wedding guests. Our hotel software manages bookings, check-in, ID records, billing and housekeeping, keeping operations organised.",
+      "faq": [
+        "Can we manage long stays for patients' families?",
+        "Yes. Long-stay bookings with weekly or monthly billing are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Saharsa serve students preparing for exams. Our library software manages seats, shifts, membership fees, attendance and book lending, helping owners run efficient libraries.",
+      "faq": [
+        "Can students renew memberships online?",
+        "Yes. Students can renew and pay online through a payment link."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Saharsa move fish, makhana, produce and goods across the Kosi region, where routes change with floods. Our transport software tracks trips, vehicles, drivers, fuel and billing, helping operators control costs.",
+      "faq": [
+        "Can we track perishable fish deliveries?",
+        "Yes. Trips can record loading and delivery times, so you can monitor delivery speed for perishables."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, hospitals and businesses in Saharsa need reliable attendance records. Our attendance software records attendance by biometric device or mobile, handles leave and shifts, and creates salary reports.",
+      "faq": [
+        "Can staff mark attendance remotely during floods?",
+        "Yes. Mobile attendance with location allows staff to mark attendance from approved locations."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Saharsa distributors supply retailers across the Kosi region, often facing flood-related disruptions. Our FMCG software manages stock, orders, beat plans, credit and deliveries, helping distributors plan around difficult conditions.",
+      "faq": [
+        "Can we stock up before the flood season?",
+        "Yes. Past sales data helps plan stock before monsoon disruptions."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Saharsa businesses get enquiries from across Kosi division through calls, WhatsApp and ads. Our lead management software organises all leads, assigns follow-ups and tracks results.",
+      "faq": [
+        "Can we see which districts our leads come from?",
+        "Yes. Leads can be tagged by district, showing where enquiries originate."
+      ]
+    }
+  }
+}

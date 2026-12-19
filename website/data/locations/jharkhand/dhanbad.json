@@ -1,0 +1,153 @@
+{
+  "name": "Dhanbad",
+  "profile": [
+    "Dhanbad is known as the coal capital of India. It is the headquarters of Bharat Coking Coal Limited, and the Jharia coalfield supplies coking coal to steel plants across the country. The city is also home to IIT (ISM) Dhanbad, one of India's oldest mining and engineering institutes, and the Sindri fertiliser complex nearby.",
+    "Coal, transport and engineering services drive the local economy, and Dhanbad is a key junction on the Grand Chord railway line and the Grand Trunk Road. Bank More, Hirapur and Saraidhela are busy commercial areas, and the city has a large coaching market for JEE and NEET."
+  ],
+  "sectors": [
+    "Coal mining & services",
+    "Transport & logistics",
+    "Coaching & education",
+    "Healthcare",
+    "Engineering",
+    "Retail"
+  ],
+  "areas": [
+    "Bank More",
+    "Hirapur",
+    "Saraidhela",
+    "Jharia",
+    "Sindri",
+    "Govindpur",
+    "Katras",
+    "Nirsa",
+    "Dhaiya",
+    "Police Line"
+  ],
+  "nearby": ["bokaro", "giridih", "deoghar", "ramgarh"],
+  "visit_faq": [
+    "Do you work with Dhanbad businesses remotely?",
+    "Yes. Dhanbad projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Dhanbad's mining contractors, transporters and engineering firms work with BCCL and other large buyers, while Bank More and Saraidhela have many coaching centres, hospitals and retailers. We build websites for contractors with project histories and certifications, coaching sites with results and enquiry forms, and local business sites.",
+      "faq": [
+        "Can a Dhanbad mining contractor get a professional website?",
+        "Yes. We build sites with company profile, machinery, safety records, past projects and certificates, which helps with tenders and client checks."
+      ]
+    },
+    "app-development": {
+      "angle": "Dhanbad's mining sector needs apps for equipment checks, safety reports and fleet tracking, and its coaching students and patients need apps for tests and appointments. We build Android and iOS apps with offline support for mining sites with weak signal.",
+      "faq": [
+        "Can apps work in Dhanbad mining areas with poor network?",
+        "Yes. We build offline-first apps that store data on the phone and sync when the network returns."
+      ]
+    },
+    "software-development": {
+      "angle": "Dhanbad contractors manage machines, fuel, shifts, production and billing across many sites. We build custom software for equipment hours, fuel use, production tracking and contract billing, as well as hospital and coaching systems.",
+      "faq": [
+        "Can you build fuel and equipment-hour software for a Dhanbad contractor?",
+        "Yes. We track machine hours, fuel issued and consumed, breakdowns and production, with reports per site and machine."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Dhanbad's coaching institutes, hospitals and retailers compete for customers from Dhanbad, Bokaro and Giridih. We run local SEO, Google Ads, Meta ads and Google Business Profile management, targeting areas such as Bank More, Hirapur and Saraidhela.",
+      "faq": [
+        "Can digital marketing bring Dhanbad coaching students from nearby districts?",
+        "Yes. Targeted ads, YouTube and Instagram content, and SEO for course searches reach students in Bokaro, Giridih and Dhanbad's towns."
+      ]
+    },
+    "content-creation": {
+      "angle": "Dhanbad content can show IIT (ISM) campus life, coaching results, hospital facilities and local food. We shoot reels, faculty videos, testimonial videos and brand films, and write captions in Hindi and English.",
+      "faq": [
+        "Can you make faculty and result videos for Dhanbad coaching institutes?",
+        "Yes. We shoot faculty introductions, topper interviews and campus tours for social media and YouTube."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Dhanbad users include mining supervisors entering data at sites, students on phones and patients booking care. We design simple, fast interfaces with Hindi and English labels and offline-friendly flows.",
+      "faq": [
+        "Can you design apps for mining supervisors in Dhanbad?",
+        "Yes. We design simple forms with large buttons and photo capture, built for outdoor use and weak network."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Dhanbad coaching institutes and hospitals need websites online during admissions and results. We host and maintain websites with backups, SSL, security updates, uptime monitoring and quick content updates.",
+      "faq": [
+        "Can you keep a Dhanbad coaching website fast during results?",
+        "Yes. We use proper hosting and caching so results and admission pages stay fast when traffic spikes."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Dhanbad schools serve families of BCCL employees, contractors, traders and IIT (ISM) staff, plus children from Jharia, Sindri and Katras. Our school software manages admissions, fees, attendance, exams and bus routes over long distances, and keeps parents informed through an app.",
+      "faq": [
+        "Can Dhanbad schools manage buses from Jharia and Sindri?",
+        "Yes. Routes, stops, fees and student lists are managed, and parents get updates on the app."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Dhanbad has a large coaching industry for JEE, NEET and competitive exams, with students from Bokaro, Giridih, Deoghar and Dhanbad's mining towns. Our academy software manages enquiries, batches, fee instalments, attendance, tests and rankings, and updates parents by SMS and app.",
+      "faq": [
+        "Can a Dhanbad coaching institute share test results with parents?",
+        "Yes. Results, rankings and attendance are shared with parents automatically by SMS or app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Dhanbad clinics treat many patients with respiratory and occupational conditions linked to mining, along with patients from Jharia, Katras and nearby Bengal. Our clinic software manages appointments, histories, prescriptions, lab reports and billing, with follow-up reminders.",
+      "faq": [
+        "Can Dhanbad clinics track long-term patients?",
+        "Yes. Patient histories, test results and prescriptions are stored, and follow-up reminders go by SMS or WhatsApp."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Dhanbad's gyms serve IIT (ISM) students, coaching students, young professionals and mining staff. Our gym software manages memberships, renewals, payments, attendance and trainers, and offers flexible student plans.",
+      "faq": [
+        "Can Dhanbad gyms offer student plans?",
+        "Yes. Plans can be set by duration and type, and renewals and payments are tracked automatically."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Dhanbad hotels host coal company visitors, contractors, IIT (ISM) visitors and wedding guests, as well as travellers on the Grand Chord line. Our hotel software handles corporate bookings, OTA sync, GST billing, restaurant bills and housekeeping.",
+      "faq": [
+        "Can Dhanbad hotels handle corporate and contractor stays?",
+        "Yes. Corporate accounts, long stays, credit billing and GST invoices are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Bank More, Hirapur and Saraidhela serve students preparing for SSC, banking, railway and JPSC exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Dhanbad libraries collect fees by UPI?",
+        "Yes. Fees can be paid by UPI, and owners see dues and send reminders automatically."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Dhanbad transporters carry coal from mines to sidings, power plants and steel plants, plus goods along the GT Road. Our transport software records trips, loads, fuel, tolls, driver advances and freight, and shows profit per vehicle.",
+      "faq": [
+        "Can coal transporters in Dhanbad track trips and loads?",
+        "Yes. Each trip, load weight, fuel and freight is recorded, with reports per truck and client."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Dhanbad mining contractors and service firms employ many workers across shifts and sites. Our attendance software supports biometric devices and phone check-ins with location, handles shifts and overtime, and produces payroll reports.",
+      "faq": [
+        "Can attendance be recorded at remote Dhanbad mine sites?",
+        "Yes. Supervisors can record attendance on a phone with location, even offline, and data syncs later."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Dhanbad distributors supply kirana shops in the city, Jharia, Katras, Sindri, Govindpur and Nirsa. Our FMCG software manages stock, salesman orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Dhanbad distributors see outstanding dues?",
+        "Yes. Outstanding dues for each retailer are shown before salesmen take new orders."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Dhanbad coaching institutes, hospitals, builders and contractors get leads from Google, walk-ins and WhatsApp. Our lead management software organises every enquiry, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can a Dhanbad coaching institute track admission enquiries?",
+        "Yes. Every enquiry is logged, assigned to a counsellor, and followed up until admission."
+      ]
+    }
+  }
+}

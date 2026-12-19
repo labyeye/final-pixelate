@@ -138,7 +138,7 @@ export async function PATCH(
 
       updateFields.workflowSteps = workflowSteps;
       updateFields.flowProgress = flowProgress;
-      updateFields.progress = flowProgress;
+      if (!project.hasMilestones) updateFields.progress = flowProgress;
 
       // Auto-advance project status based on lifecycle progress unless CANCELLED or explicitly provided
       const curStatus = String(project.status || "BACKLOG").toUpperCase();

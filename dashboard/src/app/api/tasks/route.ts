@@ -1,3 +1,4 @@
+import { depositMissing } from "@/lib/project-review";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
@@ -92,6 +93,10 @@ export async function POST(req: NextRequest) {
 
     if (!body.title) {
       return NextResponse.json({ error: "Title is required" }, { status: 400 });
+    }
+
+    if (body.projectId && (await depositMissing(String(body.projectId)))) {
+      return NextResponse.json({ error: "The advance for this project is not received yet." }, { status: 409 });
     }
 
     const newTask: Omit<Task, "id" | "_id"> = {

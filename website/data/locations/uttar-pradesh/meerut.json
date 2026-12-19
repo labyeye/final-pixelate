@@ -1,0 +1,152 @@
+{
+  "name": "Meerut",
+  "profile": [
+    "Meerut, about 70 km north-east of Delhi, is one of India's main sports goods centres, where manufacturers make cricket bats, balls, protective gear and fitness equipment for domestic and international brands. The city is also known for brass band and musical instruments, and Meerut scissors carry a GI tag.",
+    "Meerut is where the 1857 uprising began, and the large cantonment remains an important part of the city. The Delhi-Meerut Expressway and the Namo Bharat rapid rail have brought Delhi within an hour, attracting new housing, schools and businesses, while the surrounding sugarcane belt keeps agriculture and sugar mills central to the regional economy."
+  ],
+  "sectors": [
+    "Sports goods manufacturing",
+    "Musical instruments",
+    "Scissors & metalwork",
+    "Sugar & agriculture",
+    "Education & coaching",
+    "Real estate"
+  ],
+  "areas": [
+    "Sports Goods Complex",
+    "Shastri Nagar",
+    "Pallavpuram",
+    "Begum Bridge",
+    "Abu Lane",
+    "Modipuram",
+    "Ganga Nagar",
+    "Sadar",
+    "Jail Chungi"
+  ],
+  "nearby": ["ghaziabad", "noida", "saharanpur", "moradabad", "aligarh"],
+  "visit_faq": [
+    "Do you work with Meerut businesses remotely?",
+    "Yes. Meerut projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings, factory visits or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Meerut's sports goods and musical instrument makers sell to retailers, academies, brands and importers who increasingly find suppliers online. We build catalogue and ecommerce websites that show bats, balls, kits and instruments in detail, with bulk and OEM enquiry forms, and local websites for Meerut's schools, coaching centres, clinics and shops in Shastri Nagar and Pallavpuram.",
+      "faq": [
+        "Can a Meerut cricket bat maker sell directly to players online?",
+        "Yes. We build stores with bat specifications, willow grades, weight and handle options, and custom orders, so players and academies can buy directly."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Meerut manufacturers take repeat orders from sports shops and academies across India, help schools and coaching centres stay in touch with families, and help sugarcane-linked businesses record supplies. We build Android and iOS apps tailored to each use.",
+      "faq": [
+        "Can sports shops reorder our products through an app?",
+        "Yes. Retailers can browse products, check stock, place orders and track dispatch."
+      ]
+    },
+    "software-development": {
+      "angle": "Sports goods units in Meerut manage raw materials such as willow, leather and cork, many production stages, job workers and seasonal export orders. We build custom production, inventory, job work and order management software for these units, as well as billing and records systems for local businesses.",
+      "faq": [
+        "Can software track bats through each production stage?",
+        "Yes. We build stage-wise tracking from clefts to finished bats, with quality checks and stock at each stage."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Meerut brands need online stores and catalogues that compete with international sports brands, while their dealers need fast ordering tools. We design product-focused stores, configurators for custom equipment, and simple B2B ordering screens.",
+      "faq": [
+        "Can you design a bat customisation tool for our website?",
+        "Yes. We design configurators where buyers choose weight, handle, grip and stickers, with a preview and price."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Meerut sports goods brands can reach players, academies and retailers across India and abroad, and local businesses can capture families moving into new housing along the expressway. We run Google Shopping, search, Instagram and YouTube campaigns for sports brands, and local SEO and ads for Meerut schools, clinics and shops.",
+      "faq": [
+        "Can we market our sports goods to cricket academies across India?",
+        "Yes. Targeted campaigns and outreach to coaches and academies can bring bulk orders."
+      ]
+    },
+    "content-creation": {
+      "angle": "Meerut's workshops, where bats are shaped and balls stitched by hand, make compelling content for buyers. We create manufacturing process videos, product photography, player testimonial content and reels, as well as content for local schools and businesses.",
+      "faq": [
+        "Can you film how our cricket balls are stitched?",
+        "Yes. Process videos showing craftsmanship build trust with buyers and perform well on social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Meerut's online stores and B2B sites must stay fast and secure, especially during cricket season and export order periods. We provide hosting, backups, security, SSL and regular product and price updates.",
+      "faq": [
+        "Can you add new products before the cricket season?",
+        "Yes. Seasonal product updates are included in our maintenance plans."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Meerut's private schools serve families in the city, the cantonment and new expressway townships. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can schools manage sports coaching alongside academics?",
+        "Yes. Sports and activity classes can be added with attendance and fees."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Meerut has coaching institutes for JEE, NEET and government exams, and many cricket and sports academies. Our academy software manages enquiries, batches, fees, attendance and performance tracking for both academic and sports academies.",
+      "faq": [
+        "Can a cricket academy track player performance?",
+        "Yes. Coaches can record skills, fitness and match performance for each player."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Meerut serve patients from the city and surrounding districts, including sports injury cases. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can physiotherapy clinics manage session packages?",
+        "Yes. Session packages and attendance can be tracked."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Meerut's gyms and fitness centres serve a sports-minded population and many recruitment aspirants. Our gym software manages memberships, renewals, training, attendance and payments.",
+      "faq": [
+        "Can we track athletes' training plans?",
+        "Yes. Trainers can record plans and progress for each member."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Meerut hotels host sports goods buyers, business travellers, army visitors and wedding guests. Our hotel software handles bookings, OTA channels, GST billing, banquets and housekeeping.",
+      "faq": [
+        "Can we manage wedding banquets with rooms?",
+        "Yes. Banquets and room blocks can be booked together."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Meerut serve students preparing for competitive exams. Our library software manages seats, shifts, fees, attendance and book lending.",
+      "faq": [
+        "Can we manage seat bookings by shift?",
+        "Yes. Seats are assigned by shift with a visual map."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Meerut's transporters carry sports goods, sugar and agricultural produce across NCR and beyond. Our transport software tracks trips, vehicles, drivers, fuel, tolls and billing.",
+      "faq": [
+        "Can we track trips on the Delhi-Meerut Expressway?",
+        "Yes. Routes, tolls and costs are recorded per trip."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Sports goods and instrument workshops in Meerut employ skilled workers, often paid by piece or by day. Our attendance software records attendance, handles piece-rate and daily wages, shifts and overtime, and produces salary reports.",
+      "faq": [
+        "Can we pay workers by pieces completed?",
+        "Yes. Piece-rate wages can be calculated from recorded output."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Meerut distributors supply retailers across western UP. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries.",
+      "faq": [
+        "Can we manage distribution across several districts?",
+        "Yes. Routes and retailers across districts can be managed."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Meerut businesses receive enquiries from retailers, academies, importers and local customers through many channels. Our lead management software organises them, assigns follow-ups and tracks results.",
+      "faq": [
+        "Can we track OEM enquiries separately?",
+        "Yes. OEM and retail leads can have separate pipelines."
+      ]
+    }
+  }
+}

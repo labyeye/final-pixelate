@@ -13,13 +13,12 @@ export async function GET(request: NextRequest) {
   const secret =
     request.headers.get("x-cron-secret") ||
     request.nextUrl.searchParams.get("secret");
-  if (process.env.CRON_SECRET && secret !== process.env.CRON_SECRET) {
+  if (!process.env.CRON_SECRET || secret !== process.env.CRON_SECRET) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
     const invoicesCol = await svc.getCollection("invoices");
-    const clientsCol = await svc.getCollection("clients");
 
     const now = new Date();
     const expiredInvoices = await invoicesCol
@@ -37,7 +36,11 @@ export async function GET(request: NextRequest) {
       if (processedClients.has(clientId)) continue;
       processedClients.add(clientId);
 
-      const client = await clientsCol.findOne({ _id: (invoice as any).clientId } as any);
+      // renewed since: a paid invoice carries a later renewal date
+      const renewed = await invoicesCol.findOne({ clientId: invoice.clientId, renewalDate: { $gte: now.toISOString() }, status: "PAID" });
+      if (renewed) continue;
+
+      const client = await svc.findById("clients", clientId);
       if (!client || !(client as any).product || (client as any).product === "none") continue;
 
       await syncClientSubscription(clientId, "deactivate");

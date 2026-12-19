@@ -1,0 +1,152 @@
+{
+  "name": "Moradabad",
+  "profile": [
+    "Moradabad is India's Brass City, Peetal Nagri, and one of the country's largest exporters of metal handicrafts. Thousands of units and export houses produce brassware, aluminium, iron and steel decor, kitchenware, lighting and gift items for buyers in the US, Europe and the Middle East, with designs that change every season.",
+    "The industry runs on a dense network of artisans, job workers and finishing units in the old city and along Kanth Road and Delhi Road. Trade fairs, buyer visits and export documentation are part of everyday business, and the city also serves as a commercial centre for surrounding districts in western UP."
+  ],
+  "sectors": [
+    "Metal handicraft exports",
+    "Brassware & decor",
+    "Kitchenware & lighting",
+    "Export houses & buying agents",
+    "Schools & coaching",
+    "Healthcare"
+  ],
+  "areas": [
+    "Civil Lines",
+    "Kanth Road",
+    "Delhi Road",
+    "Ramganga Vihar",
+    "Majhola",
+    "Buddhi Vihar",
+    "Pakbara",
+    "Lajpat Nagar",
+    "Station Road"
+  ],
+  "nearby": ["bareilly", "meerut", "ghaziabad", "saharanpur", "aligarh"],
+  "visit_faq": [
+    "Do you work with Moradabad export houses remotely?",
+    "Yes. Moradabad projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or factory visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Moradabad exporters are judged by overseas buyers on their website and digital catalogue before they visit a fair or request samples. We build export-ready websites with seasonal collections, product codes, materials and finishes, compliance information and RFQ forms, as well as local websites for Moradabad schools, clinics and shops.",
+      "faq": [
+        "Can a Moradabad export house win overseas buyers with its website?",
+        "Yes. A professional site with collections, capabilities, certifications and an RFQ form builds credibility with importers and helps them shortlist you before fairs."
+      ]
+    },
+    "app-development": {
+      "angle": "Moradabad export houses coordinate many job workers, samples and buyer approvals, and need tools that work on the shop floor and on buyer visits. We build sample approval and catalogue apps for buyers, job work tracking apps for production teams, and apps for local schools and clinics.",
+      "faq": [
+        "Can buyers approve samples through an app?",
+        "Yes. Buyers can view sample photos, comment, approve or request changes, and see order status."
+      ]
+    },
+    "software-development": {
+      "angle": "Metal handicraft exports involve design development, sampling, casting, polishing, plating, job work, packing and export documentation, often for hundreds of SKUs per order. We build custom ERP for export houses covering samples, purchase orders, job work, quality, packing lists and shipment documents.",
+      "faq": [
+        "Can software generate packing lists and export documents?",
+        "Yes. We build systems that produce packing lists, invoices and shipment records from order data."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Moradabad exporters need digital catalogues and websites that look as polished as their products to international buyers. We design clean, image-led catalogues, buyer portals and sample approval interfaces, and simple Hindi screens for production staff.",
+      "faq": [
+        "Can you design a digital catalogue for overseas buyers?",
+        "Yes. We design searchable, filterable catalogues with high-quality images and product details."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Moradabad exporters compete globally for importers, retailers and interior brands. We run LinkedIn, search and B2B portal campaigns targeting buyers in the US, Europe and the Middle East, along with local SEO for Moradabad's schools, clinics and shops.",
+      "faq": [
+        "Can we reach importers in Europe online?",
+        "Yes. LinkedIn and search campaigns can target importers and buyers by country and industry."
+      ]
+    },
+    "content-creation": {
+      "angle": "Moradabad's metal craft, from casting and hand engraving to polishing, makes powerful content for buyers. We create product photography, collection lookbooks, factory videos and social content for export houses.",
+      "faq": [
+        "Can you photograph our seasonal collection for buyers?",
+        "Yes. We shoot studio product photos and styled lookbooks for buyer presentations."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Moradabad exporters need websites that load quickly for buyers worldwide and show current collections. We provide hosting with a global CDN, backups, security, SSL and seasonal collection updates.",
+      "faq": [
+        "Can you update our collections each season?",
+        "Yes. Seasonal updates are part of maintenance."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Moradabad's schools serve families across the city and surrounding areas. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can we manage transport across Moradabad?",
+        "Yes. Routes and stops can be managed."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Moradabad coaching institutes prepare students for medical, engineering and government exams. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run online test series?",
+        "Yes. Online tests with rankings are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Moradabad serve patients from the city and surrounding districts, including workers from metal units. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can we manage occupational health records?",
+        "Yes. Health records for workers can be maintained."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Moradabad's gyms serve young people and professionals. Our gym software manages memberships, renewals, attendance and payments.",
+      "faq": [
+        "Can we track trainer sessions?",
+        "Yes. Personal training sessions are tracked."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Moradabad hotels host international buyers, buying agents and exhibition visitors, as well as wedding guests. Our hotel software handles bookings, foreign guest records, corporate billing and housekeeping.",
+      "faq": [
+        "Can we register foreign buyers as required?",
+        "Yes. Foreign guest records and reports are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Moradabad serve students preparing for exams. Our library software manages seats, shifts, fees and attendance.",
+      "faq": [
+        "Can students reserve seats online?",
+        "Yes. Online reservations are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Moradabad transporters carry export cargo to ports and container depots. Our transport software tracks container trips, vehicles, drivers, fuel, tolls and billing.",
+      "faq": [
+        "Can we track container movements to ports?",
+        "Yes. Container trips with documents and timings are supported."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Moradabad's export units employ many workers and job workers. Our attendance software records attendance and output, handles shifts and wages, and produces payroll-ready reports.",
+      "faq": [
+        "Can we track piece-rate artisans?",
+        "Yes. Output-based wages are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Moradabad distributors supply retailers across the district and nearby areas. Our FMCG software manages stock, orders, beat plans, credit and deliveries.",
+      "faq": [
+        "Can we manage multiple godowns?",
+        "Yes. Multi-godown stock is supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Moradabad exporters receive enquiries from trade fairs, portals, LinkedIn and email from buyers worldwide. Our lead management software organises them, assigns follow-ups and tracks samples and orders.",
+      "faq": [
+        "Can we track leads from trade fairs?",
+        "Yes. Fair leads can be entered and tracked to orders."
+      ]
+    }
+  }
+}

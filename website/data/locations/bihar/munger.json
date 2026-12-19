@@ -1,0 +1,158 @@
+{
+  "name": "Munger",
+  "profile": [
+    "Munger, on the south bank of the Ganga in East Bihar, is one of the state's most historic towns, with a fort dating back centuries and a long association with the Bengal Nawab Mir Qasim, who made it his capital. It is internationally known for the Bihar School of Yoga, which draws students from around the world.",
+    "Next door, Jamalpur hosts India's oldest full-fledged railway workshop, set up in 1862, and the Indian Railways Institute of Mechanical and Electrical Engineering (IRIMEE). Munger also has an ITC cigarette factory and a long history of licensed gun-making, and the Shrikrishna Setu rail-road bridge now links it directly to the north bank of the Ganga."
+  ],
+  "sectors": [
+    "Railway workshop (Jamalpur)",
+    "ITC & manufacturing",
+    "Yoga & wellness tourism",
+    "Schools & coaching",
+    "Clinics",
+    "Retail"
+  ],
+  "areas": [
+    "Munger Fort area",
+    "Bekapur",
+    "Purabsarai",
+    "Jamalpur",
+    "Tarapur",
+    "Haveli Kharagpur",
+    "Bariyarpur",
+    "Sangrampur"
+  ],
+  "nearby": [
+    "bhagalpur",
+    "lakhisarai",
+    "khagaria",
+    "begusarai",
+    "jamui",
+    "banka"
+  ],
+  "visit_faq": [
+    "Can your team visit Munger or Jamalpur?",
+    "Yes. We can visit Munger and Jamalpur for meetings, shoots and training when needed. Ongoing work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Munger attracts visitors from around the world for yoga, and many local guesthouses, yoga-related services and shops could serve them better with a proper website. We build multilingual websites for wellness and hospitality businesses, credible sites for suppliers to the Jamalpur workshop and industry, and local websites for Munger schools, clinics and shops.",
+      "faq": [
+        "Can a Munger guesthouse attract foreign yoga students with a website?",
+        "Yes. A website in English with clear room details, location relative to the yoga school and online booking helps international visitors choose and book your stay."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Munger work well for coaching institutes preparing railway aspirants, schools in Munger and Jamalpur, clinics offering appointments, and wellness businesses managing bookings and programmes for visiting students. We build Android and iOS apps tailored to each use.",
+      "faq": [
+        "Can our app handle bookings from international visitors?",
+        "Yes. International payments, multiple time zones and English interfaces can be supported."
+      ]
+    },
+    "software-development": {
+      "angle": "Suppliers and contractors serving the Jamalpur workshop and local manufacturing need systems for purchase orders, deliveries, quality documents and payments. We build custom software for these businesses, as well as hospital, school and wholesale management systems in Munger.",
+      "faq": [
+        "Can software manage supplies to the railway workshop?",
+        "Yes. We build systems that track purchase orders, inspections, deliveries, invoices and payments."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Munger's digital users include international yoga visitors, railway engineers and local families. We design clean, professional interfaces for global audiences and simple Hindi-friendly screens for local users.",
+      "faq": [
+        "Can you design for both international and local users?",
+        "Yes. We create language options and adapt layouts to suit each audience."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Munger businesses can reach international wellness travellers, railway communities and local customers. We run local SEO, Google Business Profile and targeted ads for schools, clinics and shops, and international campaigns for wellness and hospitality businesses.",
+      "faq": [
+        "Can we promote our wellness stay to international visitors?",
+        "Yes. Search and social campaigns can target travellers interested in yoga and wellness in India."
+      ]
+    },
+    "content-creation": {
+      "angle": "Munger's fort, Ganga ghats, yoga heritage and railway history offer distinctive content. We create videos, reels and photos for local businesses, hospitality providers and institutions, in Hindi and English.",
+      "faq": [
+        "Can you create content about Munger's heritage?",
+        "Yes. We produce heritage and tourism content for businesses and institutions."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Munger businesses serving international visitors need websites that load fast globally and stay secure. We provide hosting, backups, security, SSL and regular updates.",
+      "faq": [
+        "Will our website load quickly for visitors abroad?",
+        "Yes. We use fast hosting with a global CDN."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Munger and Jamalpur serve railway families, local residents and students from nearby areas. Our school software manages admissions, fees, attendance, exams and transport, with parent communication via app and SMS.",
+      "faq": [
+        "Can we manage schools in both Munger and Jamalpur?",
+        "Yes. Multiple branches can be managed from one account."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Munger and Jamalpur prepare students for railway apprenticeships, engineering and government exams. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run railway apprenticeship coaching batches?",
+        "Yes. Dedicated batches and tests can be created."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Munger treat patients from the district and nearby areas. Our clinic software manages appointments, records, prescriptions and billing, helping clinics run efficiently.",
+      "faq": [
+        "Can we send prescriptions by WhatsApp?",
+        "Yes. Prescriptions can be sent digitally to patients."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Munger's gyms and wellness centres serve locals and visitors interested in fitness and yoga. Our gym software manages memberships, classes, renewals, payments and attendance.",
+      "faq": [
+        "Can we manage yoga classes alongside gym memberships?",
+        "Yes. Classes and memberships can be managed together."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels and guesthouses in Munger host yoga students, railway officials, business visitors and tourists. Our hotel software manages bookings, check-in, foreign guest records, billing and housekeeping.",
+      "faq": [
+        "Can we manage long stays for yoga students?",
+        "Yes. Long-stay bookings with weekly or monthly billing are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Munger serve students preparing for exams. Our library software manages seats, shifts, fees, attendance and book lending.",
+      "faq": [
+        "Can we offer combined library and coaching plans?",
+        "Yes. Combined plans can be created."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Munger carry goods for industry and trade, now with better connectivity via the Shrikrishna Setu. Our transport software tracks trips, vehicles, drivers, fuel and billing.",
+      "faq": [
+        "Can we track trips across the new bridge to North Bihar?",
+        "Yes. Trips record routes, distances and costs."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Contractors, schools, clinics and businesses in Munger need reliable attendance records. Our attendance software records attendance by biometric device or mobile and produces salary reports.",
+      "faq": [
+        "Can we track contract workers at the workshop?",
+        "Yes. Contract worker attendance can be tracked by site and contractor."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Munger distributors supply retailers across the district and nearby areas. Our FMCG software manages stock, orders, beat plans, credit and deliveries.",
+      "faq": [
+        "Can we manage returns from retailers?",
+        "Yes. Returns and credit notes are handled in the software."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Munger businesses get enquiries from local customers, international visitors and B2B clients. Our lead management software organises them, assigns follow-ups and tracks results.",
+      "faq": [
+        "Can we track international enquiries?",
+        "Yes. Leads can be tagged by country and source."
+      ]
+    }
+  }
+}

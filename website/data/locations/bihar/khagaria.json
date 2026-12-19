@@ -1,0 +1,158 @@
+{
+  "name": "Khagaria",
+  "profile": [
+    "Khagaria is often described as the land of rivers: the Ganga, Kosi, Gandak, Bagmati and their channels all flow through or around the district, making it one of the most flood-affected parts of Bihar. Large parts of the district become islands during the monsoon, and many villages depend on boats for several months each year.",
+    "Despite this, the fertile alluvial soil makes Khagaria a major producer of maize, along with bananas, wheat and pulses, and the district is a significant maize trading centre. Khagaria town, Gogri and Mansi junction are the main markets, and many families also rely on earnings from members working outside Bihar."
+  ],
+  "sectors": [
+    "Maize trade",
+    "Agriculture & bananas",
+    "Retail & wholesale",
+    "Schools & coaching",
+    "Clinics",
+    "Transport"
+  ],
+  "areas": [
+    "Khagaria town",
+    "Gogri",
+    "Mansi",
+    "Parbatta",
+    "Alauli",
+    "Beldaur",
+    "Chautham",
+    "Meghauna"
+  ],
+  "nearby": [
+    "begusarai",
+    "munger",
+    "saharsa",
+    "samastipur",
+    "bhagalpur",
+    "madhepura"
+  ],
+  "visit_faq": [
+    "Can your team visit Khagaria?",
+    "Yes. We can visit Khagaria for meetings, shoots and training when needed. Day-to-day work continues over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Khagaria's maize traders deal with feed and starch companies across India, and a professional website helps them be taken seriously by large buyers. We build B2B websites for maize and agri traders, and local websites for Khagaria schools, clinics and shops that want customers across the district to find them online.",
+      "faq": [
+        "Can a Khagaria maize trader attract feed companies through a website?",
+        "Yes. A website showing your volumes, storage, quality checks and contact details helps feed and starch companies find and trust you."
+      ]
+    },
+    "app-development": {
+      "angle": "In Khagaria, where floods cut off villages every year, apps help businesses stay in touch with customers and suppliers. We build apps for maize procurement records, school-parent communication, clinic appointments and dealer orders, with offline support for flood-hit areas.",
+      "faq": [
+        "Can our app work in villages cut off by floods?",
+        "Yes. Offline modes let users save data and sync later when connectivity returns."
+      ]
+    },
+    "software-development": {
+      "angle": "Maize traders and warehouses in Khagaria handle purchases from many farmers, moisture deductions, storage and dispatch to distant buyers. We build custom software for procurement, quality, warehouse stock and party ledgers, and records systems for schools and clinics.",
+      "faq": [
+        "Can software manage maize storage and dispatch?",
+        "Yes. Stock by lot, quality and location is tracked, along with dispatches and payments."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Many Khagaria users speak Angika, Maithili or Hindi and use basic phones. We design simple, icon-led interfaces with short Hindi text and large buttons, making apps and websites accessible to everyone.",
+      "faq": [
+        "Can you design screens for basic Android phones?",
+        "Yes. We keep designs light and simple so they work smoothly on low-cost phones."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Khagaria businesses have little online competition, so local SEO and modest ad budgets go a long way. We set up Google Business Profiles and run targeted ads for schools, clinics, shops and agri dealers across the district and nearby Begusarai and Saharsa.",
+      "faq": [
+        "Is online marketing effective in Khagaria?",
+        "Yes. Many people use Facebook and YouTube, and low competition makes ads affordable."
+      ]
+    },
+    "content-creation": {
+      "angle": "Khagaria's river landscapes, maize fields and resilient communities provide authentic content. We create Hindi and Angika videos, reels and photos for local businesses, schools and clinics.",
+      "faq": [
+        "Can you create content in Angika?",
+        "Yes. We can script and caption content in Angika or Hindi."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Khagaria businesses need websites that stay online and updated, especially when sharing flood-related notices. We provide hosting, backups, security, SSL and quick updates.",
+      "faq": [
+        "Can you post urgent notices during floods?",
+        "Yes. Urgent notices can be posted quickly on your website."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Khagaria face regular disruptions from floods, making quick communication with parents essential. Our school software manages admissions, fees, attendance, exams and transport, with instant SMS and app notifications.",
+      "faq": [
+        "Can we notify parents about flood closures instantly?",
+        "Yes. Bulk SMS and app notifications reach parents immediately."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Khagaria help students prepare for government and competitive exams locally. Our academy software manages enquiries, batches, fees, attendance and tests, and supports online classes during floods.",
+      "faq": [
+        "Can classes continue online during floods?",
+        "Yes. Recorded lectures and online tests can be shared through the app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Khagaria serve patients from flood-affected villages who often travel by boat. Our clinic software manages appointments, records, prescriptions and billing, helping doctors keep proper histories and follow up.",
+      "faq": [
+        "Can patients book appointments by phone?",
+        "Yes. Reception can book appointments and send SMS confirmations."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Khagaria serve young people focused on fitness and recruitment tests. Our gym software manages memberships, renewals, payments and attendance affordably.",
+      "faq": [
+        "Can we freeze memberships during floods?",
+        "Yes. Memberships can be paused and resumed later."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Lodges and hotels in Khagaria host officials, relief workers, traders and wedding guests. Our hotel software manages bookings, check-in, ID records, billing and housekeeping.",
+      "faq": [
+        "Can we manage bookings from relief agencies?",
+        "Yes. Institutional bookings can be billed to the organisation."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Khagaria give students a quiet place to prepare for exams. Our library software manages seats, shifts, fees, attendance and book lending.",
+      "faq": [
+        "Can students pay library fees by UPI?",
+        "Yes. UPI and other online payments are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Khagaria carry maize, bananas and goods across a river-laced district where routes change with floods. Our transport software tracks trips, vehicles, drivers, fuel and billing.",
+      "faq": [
+        "Can we track trips with changed routes?",
+        "Yes. Actual routes and distances are recorded for accurate costing."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, clinics, warehouses and shops in Khagaria need reliable attendance records. Our attendance software records attendance by biometric device or mobile and produces salary reports.",
+      "faq": [
+        "Can warehouse workers' attendance be tracked?",
+        "Yes. Daily attendance and wages for warehouse workers can be recorded."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors serving Khagaria supply retailers across a flood-prone district. Our FMCG software manages stock, orders, beat plans, credit and deliveries, helping distributors plan around seasonal disruptions.",
+      "faq": [
+        "Can we plan stock before floods?",
+        "Yes. Past sales data helps plan stock ahead of the monsoon."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Khagaria businesses receive enquiries through calls, WhatsApp and ads. Our lead management software organises them, assigns follow-ups and tracks results, so no enquiry is lost.",
+      "faq": [
+        "Can we track enquiries from agricultural buyers?",
+        "Yes. B2B buyer enquiries can be tracked separately from retail leads."
+      ]
+    }
+  }
+}

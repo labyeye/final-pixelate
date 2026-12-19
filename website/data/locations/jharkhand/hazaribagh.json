@@ -1,0 +1,153 @@
+{
+  "name": "Hazaribagh",
+  "profile": [
+    "Hazaribagh sits on the Chota Nagpur plateau and is known for its pleasant climate, Hazaribagh National Park and its lakes. It was a popular hill retreat in colonial times and remains an important administrative and education centre, home to Vinoba Bhave University and a government medical college.",
+    "Coal mining is expanding in the district, including NTPC's Pakri Barwadih and CCL projects, and Hazaribagh lies on NH-20 between Ranchi and the Grand Trunk Road. Education, healthcare, trade and construction are growing alongside mining."
+  ],
+  "sectors": [
+    "Education",
+    "Coal & power",
+    "Healthcare",
+    "Trade & retail",
+    "Tourism",
+    "Construction"
+  ],
+  "areas": [
+    "Main Road",
+    "Canary Hill Road",
+    "Korrah",
+    "Matwari",
+    "Babugaon",
+    "Barhi",
+    "Charhi",
+    "Ichak",
+    "Katkamsandi",
+    "Barkagaon"
+  ],
+  "nearby": ["ramgarh", "ranchi", "giridih", "bokaro"],
+  "visit_faq": [
+    "Do you work with Hazaribagh businesses remotely?",
+    "Yes. Hazaribagh projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Hazaribagh's schools, colleges, clinics, mining contractors and shops increasingly win customers online. We build sites for schools and coaching institutes with admissions and results, hospitals and clinics, mining service firms with project details, and local retailers.",
+      "faq": [
+        "Can Hazaribagh coaching institutes get admissions through their website?",
+        "Yes. A website with results, faculty, batches and enquiry forms, plus local SEO, brings enquiries from Hazaribagh, Chatra and Koderma."
+      ]
+    },
+    "app-development": {
+      "angle": "Hazaribagh's students, patients and customers use apps for learning, appointments and orders. We build Android and iOS apps for schools, coaching institutes, clinics and mining contractors.",
+      "faq": [
+        "Can mining contractors in Hazaribagh use apps for site reports?",
+        "Yes. Supervisors can log production, equipment and safety reports from the site, with photos."
+      ]
+    },
+    "software-development": {
+      "angle": "Hazaribagh's mining contractors working on NTPC and CCL projects track machines, fuel, production and contract billing across sites in Barkagaon and Keredari, while the medical college, private hospitals and residential schools manage records and fees. We build custom software for equipment hours, fuel, production and billing, hospital records and residential school administration.",
+      "faq": [
+        "Can you build software for a Hazaribagh college?",
+        "Yes. We build systems for admissions, fees, exams and records."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Hazaribagh businesses compete for customers across the district and nearby Chatra and Koderma. We run local SEO, Google Ads, Meta ads and Google Business Profile management.",
+      "faq": [
+        "Can digital marketing reach customers in Barhi and Chatra?",
+        "Yes. Location targeting reaches customers across Hazaribagh, Chatra and Koderma."
+      ]
+    },
+    "content-creation": {
+      "angle": "Hazaribagh content can show the national park, Canary Hill, the lakes and local businesses. We shoot reels, testimonials and brand videos.",
+      "faq": [
+        "Can you make tourism content for a Hazaribagh resort?",
+        "Yes. We shoot reels and short videos featuring the resort, nature and nearby attractions."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Hazaribagh users include students, patients and families on everyday phones. We design simple, bilingual, fast interfaces.",
+      "faq": [
+        "Do you test designs on low-end phones?",
+        "Yes. We test on everyday Android phones and slower networks."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Hazaribagh schools and hospitals need reliable websites. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you update notices on a Hazaribagh school website?",
+        "Yes. Notices and results are updated quickly."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Hazaribagh has well-known schools, including St. Xavier's and many residential schools, and attracts students from Chatra, Koderma and Ramgarh. Our school software manages admissions, hostel records, fees, attendance, exams and buses, and keeps parents in other districts informed through an app and SMS.",
+      "faq": [
+        "Can Hazaribagh residential schools manage hostels?",
+        "Yes. Hostel rooms, attendance, fees and parent communication are managed with school records."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Hazaribagh is a growing coaching centre for JPSC, SSC, banking, NEET and JEE, with students from Chatra, Koderma and nearby districts living in lodges. Our academy software manages enquiries, batches, fee instalments, attendance, tests and rankings, and keeps parents informed.",
+      "faq": [
+        "Can Hazaribagh coaching institutes track students living in lodges?",
+        "Yes. Attendance and test results are shared with parents, who can see progress even from far away."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Hazaribagh clinics serve patients from across the district, Chatra and Koderma, and many travel long distances for specialists. Our clinic software manages advance appointments, token queues, records, prescriptions and billing, and sends SMS follow-up reminders.",
+      "faq": [
+        "Can patients from Chatra book in advance at a Hazaribagh clinic?",
+        "Yes. Patients can book in advance, and reminders are sent before the visit."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Hazaribagh's gyms on Main Road, Korrah and Matwari serve Vinoba Bhave University and medical college students, staff from NTPC and CCL projects at Barkagaon and Pakri Barwadih, and young people from Chatra and Koderma preparing for police and army recruitment. Our gym software manages memberships, renewals, payments and attendance from a phone, and sends reminders before plans lapse.",
+      "faq": [
+        "Can Hazaribagh gym owners see dues on a phone?",
+        "Yes. Dues, renewals and attendance are visible on the owner's phone."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hazaribagh hotels host mining and power company visitors, officials, wedding guests and tourists visiting the national park and Canary Hill. Our hotel software handles OTA and direct bookings, corporate accounts, GST billing, restaurant bills and housekeeping.",
+      "faq": [
+        "Can Hazaribagh hotels manage company bookings?",
+        "Yes. Corporate accounts, credit billing and GST invoices are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Hazaribagh are filled with students preparing for JPSC, SSC, banking and railway exams, many from Chatra and Koderma. Our library software manages seats by shift, fees by UPI, entry records and book issue, and sends automatic reminders.",
+      "faq": [
+        "Can Hazaribagh library owners manage several halls?",
+        "Yes. Several halls can be managed from one account."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Hazaribagh transporters carry coal from new mining projects, construction materials and goods along NH-20 and the GT Road. Our transport software records trips, loads, fuel, tolls, driver advances and freight dues.",
+      "faq": [
+        "Can Hazaribagh coal transporters track loads?",
+        "Yes. Each trip's load, fuel and freight is recorded, with reports per truck."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Hazaribagh mining contractors, hospitals and colleges employ shift and contract staff. Our attendance software supports biometric devices and phone check-ins with location, handles shifts and overtime, and produces payroll reports.",
+      "faq": [
+        "Can attendance be recorded at Hazaribagh mine sites?",
+        "Yes. Supervisors record attendance on a phone with location, even offline."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Hazaribagh distributors supply kirana shops in the town and in Barhi, Barkagaon, Ichak, Chatra and Koderma. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Hazaribagh distributors manage orders across districts?",
+        "Yes. Beats, orders and collections are managed across districts."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Hazaribagh builders selling plots and flats along NH-20 and Canary Hill Road, coaching institutes recruiting students from Chatra and Koderma, hospitals and mining contractors all receive enquiries from calls, WhatsApp, JustDial and websites. Our lead management software captures every enquiry, assigns it to the right person, schedules follow-ups and site visits, and shows which sources bring real customers.",
+      "faq": [
+        "Can Hazaribagh schools track admission enquiries?",
+        "Yes. Every enquiry is logged and followed up until admission."
+      ]
+    }
+  }
+}

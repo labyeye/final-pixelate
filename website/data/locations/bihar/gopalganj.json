@@ -1,0 +1,151 @@
+{
+  "name": "Gopalganj",
+  "profile": [
+    "Gopalganj lies in north-western Bihar on the border with Uttar Pradesh, along the Gandak river. It is sugarcane country, with sugar mills in the district buying cane from thousands of farmers each season, and the local economy moves with the crushing calendar from roughly November to April.",
+    "The Thawe Durga temple draws large crowds, especially during Navratri, and the district, like neighbouring Siwan, has many families with members working in the Gulf and other states. Trade across the UP border towards Kushinagar and Gorakhpur, and the NH-27 East-West corridor, also make Gopalganj a busy transit town."
+  ],
+  "sectors": [
+    "Sugar mills & cane",
+    "Agri trade",
+    "Retail & construction",
+    "Schools & coaching",
+    "Hospitals & clinics",
+    "Transport"
+  ],
+  "areas": [
+    "Thawe",
+    "Mirganj",
+    "Hathua",
+    "Barauli",
+    "Bhore",
+    "Kuchaikote",
+    "Station Road",
+    "Mauni Baba Chowk"
+  ],
+  "nearby": ["siwan", "bettiah", "chhapra", "motihari", "muzaffarpur"],
+  "visit_faq": [
+    "Can your team visit Gopalganj?",
+    "Yes. We can visit Gopalganj for meetings, shoots and training when needed. Most updates and reviews happen over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Gopalganj businesses often serve customers on both sides of the Bihar-UP border, yet very few appear properly on Google. We build websites for cane-linked businesses, hardware and building material dealers, schools, clinics and shops in Gopalganj, Mirganj and Hathua, with fast mobile pages and WhatsApp enquiry for customers who travel in from Kushinagar or Siwan.",
+      "faq": [
+        "Will a website help a Gopalganj shop get customers from across the UP border?",
+        "Yes. A website and Google Business Profile that mention the towns you serve help people searching from Kushinagar and nearby UP areas find you."
+      ]
+    },
+    "app-development": {
+      "angle": "In Gopalganj, apps help where there are many repeat transactions with farmers, retailers or parents. We build apps for cane and grain procurement records, dealer ordering, school parent communication and clinic appointments, designed for low-cost Android phones and patchy rural networks.",
+      "faq": [
+        "Can cane suppliers check their weighment and payment details in an app?",
+        "Yes. We can build apps where suppliers see their weighment slips, rates and payment status without visiting the office."
+      ]
+    },
+    "software-development": {
+      "angle": "Businesses linked to the sugar season in Gopalganj, such as cane contractors, transporters and input dealers, handle a burst of transactions over a few months. We build custom software for supplier ledgers, seasonal payments, vehicle trips and stock, plus billing and records systems for schools and hospitals.",
+      "faq": [
+        "Can software manage our cane transport payments for the crushing season?",
+        "Yes. We build systems that record each trip, weight and rate, and calculate payments to farmers and transporters for the season."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Most users in Gopalganj use Hindi and Bhojpuri and are new to apps beyond WhatsApp and YouTube. We design interfaces that feel familiar, using simple lists, large buttons, icons and short Hindi labels, so farmers, retailers and parents can use them without training.",
+      "faq": [
+        "Can you make our app feel as easy as WhatsApp for rural users?",
+        "Yes. We borrow familiar patterns, such as chat-style updates and simple lists, so users understand the app quickly."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Gopalganj businesses can reach customers across the district, neighbouring Siwan and the UP border areas. We run local SEO, Google Business Profile and Meta ads for schools, hospitals, showrooms and dealers, with campaigns timed around Navratri at Thawe, the wedding season and admission months.",
+      "faq": [
+        "Can we run ads around the Thawe Navratri crowd?",
+        "Yes. Location and interest targeting can reach visitors and locals during Navratri, which suits shops, hotels and restaurants near Thawe."
+      ]
+    },
+    "content-creation": {
+      "angle": "Gopalganj has strong local content opportunities: the Thawe temple festivities, sugarcane harvest, wedding shopping and local success stories. We create Hindi and Bhojpuri videos, reels and photos for Gopalganj businesses that want to look professional and connect with local audiences.",
+      "faq": [
+        "Can you create reels for our Gopalganj showroom?",
+        "Yes. We plan and shoot short reels showing your products, offers and staff, ready for Instagram, Facebook and WhatsApp status."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Many Gopalganj business websites were set up cheaply and then abandoned. We provide reliable hosting, backups, security updates, SSL and content changes, so your site stays online and shows current offers, admission notices and contact details.",
+      "faq": [
+        "Our Gopalganj website shows a 'not secure' warning. Can you fix it?",
+        "Yes. We install and maintain an SSL certificate so visitors see a secure padlock instead of a warning."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Private schools in Gopalganj serve students from the town and surrounding villages, many with parents working away from home. Our school software manages admissions, fees, attendance, exams and transport, and lets parents check updates and pay fees from anywhere.",
+      "faq": [
+        "Can the school share notices in Hindi with parents?",
+        "Yes. Notices, homework and results can be sent in Hindi through the parent app or SMS."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Gopalganj prepare students for railways, police, defence and state exams, often with large batches. Our academy software manages enquiries, admissions, batches, fees, attendance and tests, helping institutes handle growth and keep records accurate.",
+      "faq": [
+        "Can we handle large batches of 100 or more students?",
+        "Yes. The software is built for large batches, with bulk attendance, fee reminders and test results."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Gopalganj treat patients from the district and nearby UP villages who might otherwise travel to Gorakhpur or Patna. Our clinic software manages appointments, tokens, patient records, prescriptions and billing, helping clinics run smoothly and keep histories for follow-ups.",
+      "faq": [
+        "Can patients from UP villages book appointments by phone?",
+        "Yes. Reception can book slots by phone and send an SMS token to the patient."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gopalganj's gyms serve young people preparing for police and defence tests, as well as fitness enthusiasts. Our gym software manages memberships, renewals, payments and attendance, with reminders that help keep members regular.",
+      "faq": [
+        "Can we track which members are preparing for physical tests?",
+        "Yes. You can tag members by goal and track their attendance and progress separately."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Gopalganj host travellers on the NH-27 corridor, business visitors to sugar mills, wedding guests and Navratri pilgrims visiting Thawe. Our hotel software handles bookings, check-in, ID records, billing and housekeeping, keeping things organised during busy periods.",
+      "faq": [
+        "Can we manage highway travellers who stay just one night?",
+        "Yes. Quick check-in and check-out with ID capture and instant billing suit short highway stays."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Gopalganj give exam aspirants a quiet place to study. Our library software manages seats, shifts, membership fees, attendance and book lending, making it easier for owners to run organised, profitable libraries.",
+      "faq": [
+        "Can we give students a digital membership card?",
+        "Yes. Each member gets a digital card with a QR code for entry and attendance."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Gopalganj carry sugarcane, sugar, building materials and goods across the Bihar-UP border. Our transport software tracks trips, vehicles, drivers, fuel, permits and freight billing, helping operators control costs and paperwork.",
+      "faq": [
+        "Can we track seasonal cane transport trips?",
+        "Yes. Trips can be recorded by season, mill and farmer, with freight and payments calculated automatically."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, hospitals, mills and shops in Gopalganj need accurate attendance records for salaries. Our attendance software records attendance by biometric device or mobile, handles shifts, leave and overtime, and creates salary reports.",
+      "faq": [
+        "Can we track seasonal workers during crushing season?",
+        "Yes. Seasonal workers are tracked separately, with wages calculated for the season."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Gopalganj distributors supply retailers across the district and border areas, with demand peaking after the cane payment season. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, helping distributors manage these cycles.",
+      "faq": [
+        "Can we plan stock for months when cane payments arrive?",
+        "Yes. Monthly sales reports show demand patterns, helping you plan stock for high-demand months."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Gopalganj businesses receive enquiries from calls, WhatsApp, ads and walk-ins, often across the UP border. Our lead management software organises them in one place, assigns follow-ups and tracks results, so no enquiry is lost.",
+      "faq": [
+        "Can we track enquiries by town?",
+        "Yes. Leads can be tagged by town or district, showing where most enquiries come from."
+      ]
+    }
+  }
+}

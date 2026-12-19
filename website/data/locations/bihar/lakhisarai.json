@@ -1,0 +1,151 @@
+{
+  "name": "Lakhisarai",
+  "profile": [
+    "Lakhisarai, south of the Ganga between Munger and Patna, sits on one of eastern India's key rail corridors, with Kiul Junction connecting the Howrah-Delhi main line with the routes to Gaya and Jhajha. The junction makes the district an important transit point for passengers and freight.",
+    "The district has a rich archaeological past, with Buddhist remains excavated at Lali Pahari and the Ashokdham temple drawing large crowds, especially during Shravan. Agriculture, particularly pulses and paddy in the Tal region, retail and services form the core of the local economy, with Barahiya and Suryagarha as notable market towns."
+  ],
+  "sectors": [
+    "Rail junction (Kiul)",
+    "Agriculture & pulses",
+    "Retail",
+    "Pilgrimage (Ashokdham)",
+    "Schools & coaching",
+    "Clinics"
+  ],
+  "areas": [
+    "Lakhisarai town",
+    "Kiul",
+    "Barahiya",
+    "Suryagarha",
+    "Halsi",
+    "Ramgarh Chowk",
+    "Chanan",
+    "Pipariya"
+  ],
+  "nearby": ["munger", "sheikhpura", "jamui", "begusarai", "bihar-sharif"],
+  "visit_faq": [
+    "Can your team visit Lakhisarai?",
+    "Yes. We can visit Lakhisarai for meetings, shoots and training when needed. Day-to-day work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Lakhisarai businesses have very little online competition, so a well-built website can quickly make a school, clinic or dealer the first choice in local searches. We build websites for Lakhisarai and Barahiya businesses, and for hotels and shops near Kiul and Ashokdham that serve travellers and pilgrims.",
+      "faq": [
+        "Can a shop near Ashokdham benefit from a website?",
+        "Yes. A website and Google listing help pilgrims find your shop, especially during Shravan when visitor numbers peak."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Lakhisarai suit schools and coaching institutes keeping students and parents informed, clinics managing appointments, and dealers taking orders from rural retailers in the Tal area. We build lightweight Android apps with Hindi interfaces.",
+      "faq": [
+        "Can dealers take orders from Tal area villages through an app?",
+        "Yes. Retailers or salesmen can place orders in the app, even offline."
+      ]
+    },
+    "software-development": {
+      "angle": "Pulse traders, wholesalers and agri dealers in Lakhisarai need simple systems for purchase, stock, credit and billing. We build custom software tailored to local businesses, along with administration systems for schools and clinics.",
+      "faq": [
+        "Can software track pulse purchases from farmers?",
+        "Yes. Purchases by farmer, quantity, quality and rate are recorded, with payments tracked."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Users in Lakhisarai mostly speak Magahi and Hindi and use low-cost Android phones. We design simple interfaces with clear Hindi labels, large buttons and few steps, and test them with local shopkeepers, parents and patients before anything is built.",
+      "faq": [
+        "Can your designs work for rural users?",
+        "Yes. We test with local users to make sure designs are easy to use."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "With low online competition, Lakhisarai businesses can stand out quickly through local SEO and targeted ads. We run Google Business Profile and Facebook campaigns for schools, clinics, shops and dealers, timed around Shravan, admissions and festivals.",
+      "faq": [
+        "Can we advertise to pilgrims during Shravan?",
+        "Yes. Location-targeted ads during Shravan can reach visitors to Ashokdham."
+      ]
+    },
+    "content-creation": {
+      "angle": "Lakhisarai's temples, archaeological sites and local markets offer authentic content. We create Hindi and Magahi photos, reels and videos for local businesses, schools and clinics.",
+      "faq": [
+        "Can you create Magahi content?",
+        "Yes. We script and caption content in Magahi or Hindi."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Lakhisarai businesses usually have no one to manage hosting, renewals or updates. We take care of hosting, domain and SSL renewals, backups and security, and update prices, offers, Shravan timings or admission notices whenever you send them to us.",
+      "faq": [
+        "Can you take care of renewals for us?",
+        "Yes. We manage all renewals and inform you in advance."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Private schools in Lakhisarai, Kiul and Barahiya serve children from the town and from villages in the Tal area, where roads flood in the monsoon. Our school software manages admissions, fees, attendance, exams and van routes, and sends instant SMS and app notices when flooding or Shravan crowds near Ashokdham change school timings.",
+      "faq": [
+        "Can we track school van routes?",
+        "Yes. Routes, stops and students on each van can be managed."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Lakhisarai students preparing for railway, police and teacher exams often commute to Patna or Munger. Local coaching centres near Kiul junction and in Barahiya can keep them closer to home with professional management. Our academy software handles enquiries, batches, fee instalments, attendance and mock tests with rankings, and sends parents regular SMS updates.",
+      "faq": [
+        "Can we manage large railway exam batches?",
+        "Yes. Large batches with tests and results are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Lakhisarai treat patients from Barahiya, Suryagarha and Tal-area villages who would otherwise travel to Patna or Munger, and they see crowds during Shravan at Ashokdham. Our clinic software manages appointments, token queues, patient histories, prescriptions and billing, and sends SMS follow-up reminders.",
+      "faq": [
+        "Can we manage a single-doctor clinic easily?",
+        "Yes. The software is simple for small clinics."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Young people around Lakhisarai and Barahiya, a belt known for sending recruits to the army and police, are filling local gyms to prepare for physical tests. Our gym software tracks memberships, fees, renewals and attendance on a phone, and lets trainers record running and strength practice for each aspirant.",
+      "faq": [
+        "Can we track member fees on a phone?",
+        "Yes. All features work on mobile."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Lodges near Kiul junction and in Lakhisarai town host rail passengers waiting for connections, Shravan pilgrims visiting Ashokdham, officials and wedding guests. Our hotel software supports hourly and overnight stays, quick ID capture, room and food billing and housekeeping, and handles the Shravan rush without double bookings.",
+      "faq": [
+        "Can we offer short stays for rail travellers?",
+        "Yes. Short and hourly stays can be configured."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study halls in Lakhisarai and Barahiya give students preparing for railway and state exams a quiet place close to home. Our library software manages seats by shift, monthly fees, entry records and book issue, and sends automatic fee reminders so the owner is not chasing students at month-end.",
+      "faq": [
+        "Can we send fee reminders automatically?",
+        "Yes. SMS and WhatsApp reminders are sent before due dates."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Lakhisarai transporters move pulses and grain from the Tal area to markets and railheads at Kiul, and goods along NH-80 and the Patna-Munger road. Our transport software records trips, loads, fuel, driver advances and freight dues, and shows profit per vehicle and per route, which matters when trips are short and margins thin.",
+      "faq": [
+        "Can we track goods moved to the railway station?",
+        "Yes. Trips to railheads can be recorded with loads and charges."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, clinics, dal mills and shops in Lakhisarai can replace paper registers with digital attendance. Our software records presence by biometric device or phone, handles shifts, leave and overtime, and creates a salary sheet, and it lets owners track seasonal workers hired for the pulse harvest separately.",
+      "faq": [
+        "Can we use biometric machines?",
+        "Yes. Biometric devices and mobile attendance are both supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Lakhisarai supply kirana shops in the town, Kiul, Barahiya and Suryagarha, and in Tal-area villages that are hard to reach during floods. Our FMCG software manages stock, salesman orders, beat plans, schemes and retailer credit limits, and groups orders by route so deliveries can be rescheduled when roads close.",
+      "faq": [
+        "Can we set credit limits for retailers?",
+        "Yes. Credit limits are enforced automatically."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Lakhisarai businesses receive enquiries by phone, WhatsApp and Facebook, with extra traffic during Shravan and the wedding season. Our lead management software collects every enquiry in one place, assigns it to staff, reminds them to follow up and shows which channels bring real customers, all from a mobile app.",
+      "faq": [
+        "Can we manage leads without a computer?",
+        "Yes. The app works fully on mobile."
+      ]
+    }
+  }
+}

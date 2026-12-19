@@ -1,0 +1,152 @@
+{
+  "name": "Nanded",
+  "profile": [
+    "Nanded, on the Godavari in Marathwada, is home to Takht Sachkhand Sri Hazur Sahib, one of the five takhts of Sikhism, where Guru Gobind Singh spent his final days. Sikh pilgrims from Punjab, across India and abroad visit throughout the year, supporting hotels, transport, langar supplies and local trade.",
+    "The city is an education centre for Marathwada, with Swami Ramanand Teerth Marathwada University and medical and engineering colleges, and a commercial hub for surrounding districts near the Telangana border. Bananas, cotton and soybean are important crops, and the city connects to Hyderabad, Mumbai and Punjab by rail."
+  ],
+  "sectors": [
+    "Sikh pilgrimage (Hazur Sahib)",
+    "Hotels & transport",
+    "Education",
+    "Bananas & agri trade",
+    "Healthcare",
+    "Retail"
+  ],
+  "areas": [
+    "Vazirabad",
+    "Shivaji Nagar",
+    "Taroda",
+    "CIDCO Nanded",
+    "Gurudwara area",
+    "Kinwat",
+    "Mukhed",
+    "Degloor",
+    "Bhokar"
+  ],
+  "nearby": ["latur", "aurangabad", "akola", "amravati", "nagpur"],
+  "visit_faq": [
+    "Do you work with Nanded businesses remotely?",
+    "Yes. Nanded projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Many of Nanded's customers are Sikh pilgrims who plan visits to Hazur Sahib from Punjab, Delhi, Canada or the UK, often booking hotels and transport in advance. We build Punjabi, Hindi and English booking websites for hotels and travel services near the gurudwara, and local websites for colleges, coaching centres, clinics and shops.",
+      "faq": [
+        "Can a Nanded hotel near Hazur Sahib attract pilgrims from abroad?",
+        "Yes. A multilingual website with distance to the gurudwara, rooms, online booking and international payment helps pilgrims from Canada, the UK and Punjab book directly."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Nanded hotels and travel operators manage pilgrim bookings, colleges and coaching institutes stay in touch with students, and banana traders record procurement. We build Android and iOS apps with Punjabi, Hindi, Marathi and English options.",
+      "faq": [
+        "Can pilgrims book hotels and taxis through one app?",
+        "Yes. Combined booking apps are supported."
+      ]
+    },
+    "software-development": {
+      "angle": "Nanded's hotels and pilgrim services manage group bookings and seasonal peaks around Gurpurabs, while colleges and traders need management systems. We build custom booking, institute and trading software.",
+      "faq": [
+        "Can software manage large pilgrim group bookings?",
+        "Yes. Group allocation and billing are supported."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Nanded serves Punjabi-speaking pilgrims, Marathi and Telugu-speaking locals and students. We design multilingual interfaces with clear navigation for all of them.",
+      "faq": [
+        "Can you design in Gurmukhi?",
+        "Yes. Punjabi interfaces are supported."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Nanded hotels and travel services can reach Sikh pilgrims in Punjab, Delhi and abroad, especially before Gurpurabs, while local businesses target Marathwada. We run search, Meta and YouTube campaigns in Punjabi, Hindi and Marathi.",
+      "faq": [
+        "Can we target Sikh pilgrims in Canada and the UK?",
+        "Yes. Location and language targeting reach diaspora audiences."
+      ]
+    },
+    "content-creation": {
+      "angle": "Nanded's Hazur Sahib, Godavari ghats and growing city offer meaningful content. We create respectful pilgrimage content, hotel videos and reels for local businesses.",
+      "faq": [
+        "Can you create content for Gurpurab season?",
+        "Yes. Festival content can be planned in advance."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Nanded booking websites face traffic spikes around Gurpurabs. We provide scalable hosting, backups, security, SSL and updates.",
+      "faq": [
+        "Can our site handle Gurpurab traffic?",
+        "Yes. Scalable hosting is used."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Nanded's schools teach in Marathi, English, Urdu and Punjabi media and serve families across the city, the gurudwara area and the district towards the Telangana border. Our school software manages admissions, fees, attendance, exams, transport and multilingual parent communication.",
+      "faq": [
+        "Can notices go in multiple languages?",
+        "Yes. Multilingual notices are supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Nanded coaching institutes prepare Marathwada students for NEET, JEE and MPSC, competing with Latur's famous coaching culture. Our academy software manages enquiries, batches, fee instalments, attendance and mock tests with rankings.",
+      "faq": [
+        "Can we run online test series?",
+        "Yes. Online tests are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Nanded serve patients from Marathwada, from Nizamabad and Adilabad in Telangana, and pilgrims who fall ill during their visit to Hazur Sahib. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can we register patients from Telangana?",
+        "Yes. Any address is supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Nanded's gyms serve students from the university and colleges, young professionals and members of the Sikh community. Our gym software manages memberships, renewals, payments and attendance, with reminders before plans lapse.",
+      "faq": [
+        "Can we send reminders?",
+        "Yes. Automatic reminders are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Nanded's hotels and guesthouses near Hazur Sahib host large numbers of pilgrims, especially around Gurpurabs, plus business travellers. Our hotel software handles group bookings, foreign guest records, billing and housekeeping.",
+      "faq": [
+        "Can we register NRI and foreign pilgrims?",
+        "Yes. Foreign guest records are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Nanded serve students from SRTM University and aspirants preparing for MPSC, banking and police exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can we manage multiple shifts?",
+        "Yes. Multiple shifts are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Nanded's transport businesses run pilgrim taxis and buses between the railway station, Hazur Sahib and other gurudwaras, and goods trucks carrying bananas and cotton. Our transport software manages bookings, trips, fuel and freight.",
+      "faq": [
+        "Can we manage pilgrim taxi bookings?",
+        "Yes. Bookings and trips are supported."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Nanded hotels hire extra staff around Gurpurabs, while colleges and businesses need regular salary sheets. Our attendance software handles seasonal staff, shifts and salaries.",
+      "faq": [
+        "Can we track Gurpurab season staff?",
+        "Yes. Seasonal staff are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Nanded distributors supply kirana shops across the district and into Telangana's border towns. Our FMCG software manages stock, salesman orders, schemes, credit and interstate GST.",
+      "faq": [
+        "Can we bill Telangana retailers?",
+        "Yes. Interstate GST is handled."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Nanded hotels and travel operators get enquiries from Sikh pilgrims in Punjab, Delhi, Canada and the UK, while colleges and shops get local leads. Our lead management software tags leads by country and language and tracks follow-ups to bookings.",
+      "faq": [
+        "Can we track international pilgrim enquiries?",
+        "Yes. Leads can be tagged by country."
+      ]
+    }
+  }
+}

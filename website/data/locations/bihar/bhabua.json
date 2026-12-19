@@ -1,0 +1,151 @@
+{
+  "name": "Bhabua",
+  "profile": [
+    "Bhabua is the headquarters of Kaimur district in south-western Bihar, bordering Uttar Pradesh and close to Varanasi. The district stretches from irrigated rice plains in the north to the Kaimur plateau in the south, with forests, waterfalls such as Telhar Kund and Karkat, and the Kaimur Wildlife Sanctuary.",
+    "Kaimur is home to the Mundeshwari Devi temple, considered one of the oldest functioning Hindu temples in India, which draws devotees especially during Navratri. The canal-irrigated plains make the district a major rice producer, and Mohania, on the Grand Trunk Road and close to Varanasi, is its busiest commercial town."
+  ],
+  "sectors": [
+    "Rice farming & mills",
+    "Highway trade (Mohania)",
+    "Pilgrimage (Mundeshwari)",
+    "Eco-tourism",
+    "Schools",
+    "Clinics"
+  ],
+  "areas": [
+    "Bhabua town",
+    "Mohania",
+    "Chainpur",
+    "Ramgarh",
+    "Kudra",
+    "Durgawati",
+    "Bhagwanpur",
+    "Chand"
+  ],
+  "nearby": ["sasaram", "buxar", "aurangabad", "arrah"],
+  "visit_faq": [
+    "Can your team visit Bhabua or Mohania?",
+    "Yes. We can visit Kaimur district for meetings, shoots and training when needed. Most work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Kaimur's rice millers sell to buyers in Varanasi and across North India, while Mohania's highway businesses serve thousands of travellers on the Grand Trunk Road every day. We build websites for rice mills, highway hotels and dhabas, Mundeshwari pilgrimage services and eco-tourism stays on the plateau, plus local sites for Bhabua schools and clinics.",
+      "faq": [
+        "Can a Mohania highway hotel get more guests through a website?",
+        "Yes. A website and Google listing with photos, parking and rates help GT Road travellers choose you while planning their stop."
+      ]
+    },
+    "app-development": {
+      "angle": "In Kaimur, apps can help rice mills record paddy purchases from farmers, help highway businesses take advance orders and bookings, and help schools and clinics in Bhabua and Mohania communicate with families. We build Android apps with Hindi interfaces suited to local users.",
+      "faq": [
+        "Can rice mills record paddy purchases in an app?",
+        "Yes. Purchases by farmer, weight, moisture and rate can be recorded and synced."
+      ]
+    },
+    "software-development": {
+      "angle": "Rice mills in Kaimur manage paddy procurement, milling, by-products and sales, often including government procurement. We build custom software for these processes, plus billing and stock systems for highway businesses and wholesalers in Mohania.",
+      "faq": [
+        "Can software manage milling for government procurement?",
+        "Yes. We build systems that track paddy received, rice delivered and records required for procurement."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Kaimur users speak Bhojpuri and Hindi, and include farmers, highway travellers and students. We design simple, clear interfaces with Hindi text and large buttons, and fast booking flows for travellers on the move.",
+      "faq": [
+        "Can travellers book quickly on their phones?",
+        "Yes. We design short booking flows that take only a few taps."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Bhabua and Mohania businesses can reach highway travellers, pilgrims heading to Mundeshwari, tourists visiting waterfalls and local customers. We run local SEO, Google Business Profile and targeted ads, including campaigns aimed at visitors from Varanasi.",
+      "faq": [
+        "Can we target visitors from Varanasi?",
+        "Yes. Ads can target Varanasi and nearby UP areas, which suits tourism and highway businesses."
+      ]
+    },
+    "content-creation": {
+      "angle": "Kaimur has striking content opportunities: the ancient Mundeshwari temple, waterfalls on the plateau, rice fields and the busy GT Road. We create photos, reels and videos for tourism, hospitality and local businesses, in Hindi and Bhojpuri.",
+      "faq": [
+        "Can you shoot tourism content at Telhar Kund?",
+        "Yes. We shoot scenic content for tourism businesses and promotions."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Kaimur businesses need reliable websites, especially highway and tourism businesses that depend on online discovery. We provide hosting, backups, SSL and updates, with quick changes to rates and seasonal information.",
+      "faq": [
+        "Can you update our seasonal tourism packages?",
+        "Yes. Package and rate updates are part of maintenance."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Bhabua and Mohania serve students from the town, rice-growing villages and plateau areas. Our school software manages admissions, fees, attendance, exams and transport, with parent updates through the app and SMS.",
+      "faq": [
+        "Can we manage schools in both Bhabua and Mohania?",
+        "Yes. Multiple branches can be managed from one account."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Bhabua and Mohania prepare students for government and competitive exams, competing with Varanasi coaching. Our academy software manages enquiries, batches, fees, attendance and tests, helping local institutes run professionally.",
+      "faq": [
+        "Can we compete with Varanasi coaching institutes?",
+        "Yes. Professional management, online tests and parent communication help local institutes match bigger competitors."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Bhabua and Mohania treat local patients and highway accident cases from the GT Road. Our clinic software manages appointments, records, prescriptions and billing, including emergency registrations.",
+      "faq": [
+        "Can we register emergency patients quickly?",
+        "Yes. Quick registration lets staff record emergency cases in seconds."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Bhabua and Mohania serve young people preparing for recruitment tests and fitness. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can we offer special plans for recruitment aspirants?",
+        "Yes. Custom plans can be created."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Mohania and Bhabua host GT Road travellers, truckers, pilgrims to Mundeshwari, tourists and wedding guests. Our hotel software manages bookings, check-in, ID records, restaurant billing and housekeeping, handling quick highway stays smoothly.",
+      "faq": [
+        "Can we manage dhaba and hotel billing together?",
+        "Yes. Restaurant and room bills can be combined or kept separate."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Bhabua serve students preparing for exams. Our library software manages seats, shifts, fees and attendance.",
+      "faq": [
+        "Can we track seat occupancy?",
+        "Yes. A seat map shows occupancy by shift."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Kaimur's position on the GT Road and near Varanasi makes it a busy transport district, carrying rice, goods and passengers. Our transport software tracks trips, vehicles, drivers, fuel, tolls and billing.",
+      "faq": [
+        "Can we track tolls on GT Road trips?",
+        "Yes. Toll costs are recorded per trip."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Rice mills, highway businesses, schools and clinics in Kaimur need accurate attendance records. Our attendance software records attendance by biometric device or mobile and creates salary reports.",
+      "faq": [
+        "Can we track mill workers on shifts?",
+        "Yes. Shift-based attendance is supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Bhabua and Mohania supply retailers across Kaimur. Our FMCG software manages stock, orders, beat plans, credit and deliveries.",
+      "faq": [
+        "Can we track deliveries to plateau villages?",
+        "Yes. Deliveries can be planned and tracked by route."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Kaimur businesses receive enquiries from travellers, pilgrims, rice buyers and local customers. Our lead management software organises them and tracks follow-ups.",
+      "faq": [
+        "Can we track enquiries from rice buyers?",
+        "Yes. B2B leads can be tracked separately."
+      ]
+    }
+  }
+}

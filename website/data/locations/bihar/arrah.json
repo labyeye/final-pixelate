@@ -1,0 +1,151 @@
+{
+  "name": "Arrah",
+  "profile": [
+    "Arrah is the headquarters of Bhojpur district, about 55 km west of Patna on the south bank of the Ganga. The city is closely associated with Veer Kunwar Singh, the 80-year-old leader of the 1857 uprising from nearby Jagdishpur, and Veer Kunwar Singh University is based here.",
+    "Bhojpur is one of Bihar's most productive rice-growing districts, and Arrah's economy rests on agricultural trade, rice mills, education and retail serving the surrounding blocks. Its rail and road links to Patna and Buxar, and the Koilwar bridge over the Sone, make it a busy market town for the western end of the Bhojpuri-speaking belt."
+  ],
+  "sectors": [
+    "Rice mills & grain trade",
+    "Education & coaching",
+    "Retail & wholesale",
+    "Hospitals & clinics",
+    "Construction & sand",
+    "Transport"
+  ],
+  "areas": [
+    "Station Road",
+    "Nawada",
+    "Mahadeva Road",
+    "Jail Road",
+    "Koilwar",
+    "Jagdishpur",
+    "Piro",
+    "Bihiya"
+  ],
+  "nearby": ["patna", "buxar", "sasaram", "jehanabad", "chhapra"],
+  "visit_faq": [
+    "Can your team visit Arrah?",
+    "Yes. Arrah is close to Patna, and we visit for meetings, shoots and training when needed. Most work happens remotely over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Rice millers and grain traders in Arrah increasingly sell to buyers in other states, and a professional website helps win their trust. We build websites for rice mills and traders, schools and coaching institutes, clinics and shops in Arrah, designed to load fast and bring enquiries from Bhojpur and beyond.",
+      "faq": [
+        "Can a rice mill in Arrah get buyers from other states through a website?",
+        "Yes. A website showing your varieties, capacity, packaging and certifications, with an enquiry form, helps buyers find and trust your mill."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Arrah are useful for coaching institutes, schools, clinics and traders who deal with many repeat customers. We build Android apps with simple Hindi interfaces for student learning, appointments, ordering and payments, suited to users across Bhojpur district.",
+      "faq": [
+        "Can we build an app in Bhojpuri or Hindi?",
+        "Yes. We can design the app in Hindi and add Bhojpuri text where it helps local users."
+      ]
+    },
+    "software-development": {
+      "angle": "Rice mills in Arrah handle paddy purchase, milling, by-products like husk and bran, and sales to many parties. We build custom software for procurement, milling yield, stock and party accounts, and systems for schools, hospitals and distributors in the district.",
+      "faq": [
+        "Can software track paddy to rice yield for our mill?",
+        "Yes. We build systems that record paddy input, rice output and by-products, so you can see yield and profitability per batch."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Many users in Arrah use basic Android phones and prefer Hindi. We design simple interfaces with clear navigation and large buttons, so students, parents, patients and retailers can use apps and websites without help.",
+      "faq": [
+        "Can you make our existing app easier for local users?",
+        "Yes. We review where users get stuck and redesign those screens to be simpler and clearer."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Arrah businesses compete with Patna for students, patients and shoppers from Bhojpur. We run local SEO, Google Business Profile and targeted Meta ads that help Arrah schools, coaching centres, clinics and shops reach customers in the district before they consider going to Patna.",
+      "faq": [
+        "Can we stop losing customers to Patna?",
+        "Local SEO and targeted ads help Bhojpur residents find good options in Arrah, reducing the need to travel to Patna."
+      ]
+    },
+    "content-creation": {
+      "angle": "Arrah's identity, from the Kunwar Singh legacy to Bhojpuri culture and festivals, gives local businesses plenty to connect with audiences. We create Hindi and Bhojpuri reels, videos and photos for schools, coaching institutes, clinics and shops, planned around Chhath, Holi and admission seasons.",
+      "faq": [
+        "Can you create Bhojpuri content for our business?",
+        "Yes. We write and shoot content in Bhojpuri or Hindi, depending on what connects better with your customers."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Many Arrah websites are left without updates once built. We provide hosting, backups, security, SSL and content updates so your website stays online, fast and accurate, with a direct contact for changes.",
+      "faq": [
+        "Can you take over our website from another developer?",
+        "Yes. We can move your website to our hosting and maintain it from there."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Arrah's private schools serve families from the city and nearby blocks, often with transport routes reaching villages. Our school software manages admissions, fees, attendance, exams, transport and parent communication, making school administration simpler.",
+      "faq": [
+        "Can parents receive homework updates?",
+        "Yes. Teachers can share homework and notices through the parent app or SMS."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching for government jobs, police, army and teaching exams is popular in Arrah. Our academy software manages enquiries, batches, fees, attendance and tests, helping institutes grow and track student progress.",
+      "faq": [
+        "Can we manage physical training and written exam batches together?",
+        "Yes. You can create separate batches for written and physical preparation and track attendance for each."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Arrah treat patients from across Bhojpur district. Our clinic software manages appointments, tokens, records, prescriptions and billing, helping clinics serve more patients with less confusion.",
+      "faq": [
+        "Can we manage a small clinic with only one receptionist?",
+        "Yes. The software is simple enough for one person to handle appointments, billing and records."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Arrah attract young people, including many preparing for police and army physical tests. Our gym software tracks memberships, renewals, payments and attendance, with reminders to keep members active.",
+      "faq": [
+        "Can we offer special plans for army and police aspirants?",
+        "Yes. You can create custom plans and track those members separately."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Arrah host business visitors, exam candidates and wedding guests. Our hotel software manages bookings, check-in, billing, restaurant orders and housekeeping, keeping operations smooth during exam days and wedding seasons.",
+      "faq": [
+        "Can we handle bookings for exam candidates arriving in groups?",
+        "Yes. Group bookings can be created with room allocation and billing for each member."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Arrah serve students preparing for government exams. Our library software manages seats, shifts, fees, attendance and book lending, helping owners run their libraries smoothly.",
+      "faq": [
+        "Can we give monthly and quarterly plans?",
+        "Yes. Plans of any duration can be created with automatic renewal reminders."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Arrah's transporters move rice, sand and goods between Bhojpur, Patna and other districts. Our transport software tracks trips, vehicles, drivers, fuel, maintenance and freight billing, helping operators control costs.",
+      "faq": [
+        "Can we track fuel costs per truck?",
+        "Yes. Fuel entries are linked to each vehicle and trip, showing cost per km and per trip."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Rice mills, schools, hospitals and shops in Arrah need reliable attendance records. Our attendance software records attendance by biometric device or mobile, calculates leave and overtime, and creates salary reports.",
+      "faq": [
+        "Can we track seasonal mill workers?",
+        "Yes. Seasonal workers can be added and removed easily, with wages calculated separately."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Arrah distributors supply retailers across Bhojpur district. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, helping distributors serve their markets efficiently.",
+      "faq": [
+        "Can we see which retailers have not ordered recently?",
+        "Yes. Reports show retailers with no recent orders, so salesmen can follow up."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Arrah businesses receive enquiries from calls, WhatsApp, ads and walk-ins. Our lead management software collects them in one place, assigns follow-ups and tracks results, so fewer opportunities are missed.",
+      "faq": [
+        "Can we track walk-in enquiries?",
+        "Yes. Staff can add walk-in enquiries manually, and they are followed up like any other lead."
+      ]
+    }
+  }
+}

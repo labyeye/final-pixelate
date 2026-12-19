@@ -1,0 +1,161 @@
+{
+  "name": "Patna",
+  "profile": [
+    "Patna is Bihar's capital and its largest city, stretched along the south bank of the Ganga from Danapur to Patna City. Government offices, the High Court, state-run corporations and most head offices of Bihar businesses are here, along with the largest concentration of hospitals in the state, including PMCH, IGIMS and AIIMS Patna.",
+    "The city is also India's best-known coaching hub after Kota, with thousands of students in Musallahpur, Ashok Rajpath and Boring Road preparing for UPSC, BPSC, banking, JEE and NEET. Real estate along Bailey Road and the Patna-Gaya corridor, retail on Fraser Road and Boring Road, and a growing startup scene make Patna the most competitive digital market in Bihar."
+  ],
+  "sectors": [
+    "Coaching institutes",
+    "Hospitals & diagnostics",
+    "Real estate",
+    "Government suppliers",
+    "Retail & showrooms",
+    "Hotels & restaurants",
+    "Startups"
+  ],
+  "areas": [
+    "Boring Road",
+    "Kankarbagh",
+    "Bailey Road",
+    "Rajendra Nagar",
+    "Patliputra Colony",
+    "Fraser Road",
+    "Danapur",
+    "Patna City",
+    "Bihta"
+  ],
+  "nearby": [
+    "hajipur",
+    "arrah",
+    "jehanabad",
+    "bihar-sharif",
+    "chhapra",
+    "muzaffarpur",
+    "gaya"
+  ],
+  "visit_faq": [
+    "Do you have staff who can visit our office in Patna?",
+    "Yes. Patna is about two hours from our Muzaffarpur office, and we visit clients in Patna regularly for kick-off meetings, shoots and training. Day-to-day work runs over calls, WhatsApp and shared dashboards."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "In Patna, almost every category already has a dozen competitors on Google, so a basic template site rarely brings enquiries. We build websites that load quickly on Jio and Airtel 4G, rank for locality searches like 'near Boring Road' or 'in Kankarbagh', and route enquiries straight to WhatsApp. Typical projects include admission sites for coaching institutes, project microsites for builders on Bailey Road and the Patna-Gaya road, and appointment websites for specialist doctors.",
+      "faq": [
+        "How can a Patna business compete with bigger brands on Google?",
+        "By targeting specific localities and services rather than broad keywords. A diagnostic centre that ranks for 'thyroid test in Kankarbagh' gets more patients than one chasing 'lab in Patna'. We plan pages around those local searches."
+      ]
+    },
+    "app-development": {
+      "angle": "Patna has enough smartphone users and enough competition that apps can pay off where customers return often. We build apps for coaching institutes delivering recorded lectures and test series to students across Bihar, for diagnostic labs offering home sample collection with live tracking, for restaurants and cloud kitchens in Boring Road and Kankarbagh, and for builders who want buyers to track construction progress and payment milestones.",
+      "faq": [
+        "Can a Patna coaching institute sell courses to students across Bihar through an app?",
+        "Yes. We build apps with video lectures, test series, doubt sections and paid course access, with protection against screen recording and account sharing."
+      ]
+    },
+    "software-development": {
+      "angle": "Patna is where Bihar's larger organisations run their operations: hospital chains, government contractors, distributors and multi-branch schools. We build custom software for tender and project tracking, hospital information systems, dealer and distributor portals, and internal dashboards that pull data from branches in other districts. Most clients come to us after outgrowing Tally add-ons or off-the-shelf tools that do not match how Bihar businesses actually work.",
+      "faq": [
+        "Can you build software that connects our Patna head office with district branches?",
+        "Yes. We build cloud-based systems where each branch enters its own data and the Patna office sees consolidated reports, stock and collections in real time."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Patna has more startups and funded businesses than anywhere else in Bihar, and their users compare them with national apps like Swiggy and Zomato. We design interfaces that meet that standard while still working for Bihar's users: bilingual screens, simple onboarding, and flows that tolerate patchy networks. We run usability tests with real Patna users, including students, shopkeepers and older patients, before handing designs to developers.",
+      "faq": [
+        "Can you redesign our existing Patna app without rebuilding it?",
+        "Yes. We audit the current app, find where users drop off, and redesign those screens so your developers can implement the changes in stages."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Ad costs in Patna are higher than anywhere else in Bihar because coaching institutes, hospitals and builders all bid on the same audience. We focus on getting more enquiries from the same budget: locality-level targeting, Google Business Profile optimisation for each branch, landing pages built for one offer, and lead tracking that shows which campaigns produce admissions or site visits, not just clicks.",
+      "faq": [
+        "Why are our Facebook ads in Patna getting leads but no admissions?",
+        "Usually because the targeting is too broad or the follow-up is slow. We tighten audiences, add qualifying questions to lead forms and connect leads to your team instantly, which typically improves conversion within a few weeks."
+      ]
+    },
+    "content-creation": {
+      "angle": "Patna audiences scroll past generic stock content quickly. We shoot reels and videos that look and sound like Patna: faculty explaining concepts for coaching institutes, doctor explainer videos in Hindi, walkthroughs of flats under construction, and restaurant content shot in Boring Road and Kankarbagh. Content is planned around the city's calendar, including exam results, Chhath, Durga Puja and the wedding season.",
+      "faq": [
+        "Can you create regular content for a Patna coaching institute?",
+        "Yes. We plan monthly calendars with faculty videos, topper interviews, result posts and short concept explainers, and shoot them in batches at your centre."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Patna businesses running paid campaigns, a website that goes down during an admission drive or a property launch wastes money immediately. We provide managed hosting with uptime monitoring, daily backups, security updates and SSL, plus a quick turnaround on content changes like new batch timings, doctor schedules or price lists, with a named contact rather than a support ticket queue.",
+      "faq": [
+        "Can you handle traffic spikes during result days or admission launches?",
+        "Yes. We host on scalable servers and use caching and a CDN, so the site stays up when results or admission forms bring a sudden rush of visitors."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Patna's private schools, from large CBSE schools in Danapur and Bailey Road to neighbourhood schools in Kankarbagh, deal with thousands of parents who expect app updates. Our school software covers admissions, fee collection with UPI, attendance, timetables, exams, transport and parent communication, with separate logins for management, teachers, parents and students.",
+      "faq": [
+        "Can parents in Patna track the school bus?",
+        "Yes. With GPS devices or the driver's phone, parents can see the bus location and get an alert when it is near their stop."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Patna has one of the densest coaching markets in India, with institutes in Musallahpur, Ashok Rajpath and Boring Road running dozens of batches each. Our academy software handles walk-in enquiries, counselling follow-ups, batch allocation, fee instalments, biometric attendance, test analysis and parent SMS, so owners can see admissions and dues across branches on one screen.",
+      "faq": [
+        "Can we track how many enquiries convert to admissions at each Patna branch?",
+        "Yes. The software records every enquiry with its source and counsellor, and reports show conversion by branch, course, counsellor and campaign."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Patients come to Patna from every district of Bihar, often for specialist consultations, and clinics on Boring Road, Kankarbagh and Rajendra Nagar handle long queues every day. Our clinic software manages online and phone appointments, tokens, patient records, prescriptions, lab orders and billing, and lets patients from other districts book before they travel.",
+      "faq": [
+        "Can patients from other districts book appointments with a Patna doctor before travelling?",
+        "Yes. Patients can book online or by phone and get a confirmed slot and token by SMS, which reduces waiting time for patients travelling long distances."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Patna has a growing number of large gyms and fitness studios, especially in Boring Road, Patliputra and Kankarbagh, with multiple trainers, plans and personal training packages. Our gym software tracks memberships, freezes, personal training sessions, trainer commissions, attendance by biometric or QR code and renewals, with reports showing which plans and trainers bring the most revenue.",
+      "faq": [
+        "Can we manage multiple gym branches in Patna from one account?",
+        "Yes. Each branch has its own members and staff, and the owner sees combined revenue, renewals and attendance across all branches."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Patna hotels serve government officials, business travellers, patients' families and wedding guests, with demand that swings sharply between seasons. Our hotel software handles front desk, room inventory, OTA channel bookings, GST billing, restaurant and banquet orders, and housekeeping, which matters for properties near the station, Fraser Road and Bailey Road that juggle walk-ins with online bookings.",
+      "faq": [
+        "Can the software sync with OTAs like MakeMyTrip and Booking.com?",
+        "Yes. Room availability can be synced with major OTAs through a channel manager so rooms are not double-booked across platforms."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries are a big business in Patna, particularly around Musallahpur, Rajendra Nagar and Boring Road, where students preparing for UPSC, BPSC and SSC pay for reserved seats in shifts. Our library software manages seat allocation, shift timings, monthly and quarterly plans, fee reminders, biometric entry and book lending across multiple reading halls.",
+      "faq": [
+        "Can students see seat availability before joining our Patna library?",
+        "Yes. You can share a link showing available seats by shift, and new students can reserve and pay online."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Patna is the logistics hub for South Bihar, with transporters moving goods from Patna to every district and to neighbouring states. Our transport software tracks vehicles, trips, drivers, fuel, tyres, maintenance, freight billing and party balances, and helps transport companies near Transport Nagar and school bus operators see profit per vehicle instead of guessing.",
+      "faq": [
+        "Can we see which of our trucks are making money?",
+        "Yes. Each trip records freight, fuel, tolls and driver expenses, so reports show profit by vehicle, route and customer."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Patna firms often have staff in several locations: hospital shifts, showrooms, field sales teams and project sites. Our attendance software supports biometric machines, face recognition and geo-tagged mobile attendance, handles shifts, leave and overtime, and creates salary reports that can be exported to payroll, which removes disputes over registers.",
+      "faq": [
+        "Can our field sales team in Patna mark attendance from client locations?",
+        "Yes. Staff mark attendance from the app with GPS location and a selfie if needed, and managers see a daily map of where the team checked in."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Patna is the main distribution centre for FMCG brands in Bihar, with super stockists and distributors supplying the whole state. Our FMCG software supports multi-godown stock, salesman beat plans, mobile order taking, scheme management, retailer outstanding and delivery tracking, which helps distributors in the Patna City and Bypass areas handle larger volumes without hiring more billing staff.",
+      "faq": [
+        "Can we manage multiple brands and schemes together?",
+        "Yes. You can set up schemes and price lists for each brand, and the software applies the correct scheme automatically when salesmen take orders."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Patna businesses spend heavily on ads, and leads from Facebook, Google, IndiaMART, 99acres and walk-ins often go unanswered for hours. Our lead management software collects every lead automatically, assigns it by round robin or rules, reminds staff to follow up, and tracks results, which especially helps coaching centres, builders and hospitals where speed of follow-up decides who wins.",
+      "faq": [
+        "How quickly can our Patna team respond to new leads?",
+        "Leads appear in the app within seconds with a notification to the assigned staff member, and managers see who has not called back yet."
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "name": "Varanasi",
+  "profile": [
+    "Varanasi, one of the oldest living cities in the world, is Hinduism's holiest city, with the Kashi Vishwanath temple, now surrounded by the new corridor, and more than eighty ghats along the Ganga. Pilgrims, domestic tourists and international travellers fill the city year round, and nearby Sarnath, where the Buddha gave his first sermon, draws Buddhist visitors from across Asia.",
+    "The city is famous for Banarasi silk sarees, a GI-tagged craft woven by thousands of families in areas such as Madanpura, Lohta and Bajardiha, and the Bhadohi carpet belt is close by. Banaras Hindu University makes Varanasi a major education and medical centre for eastern UP and Bihar, and boat operators, guesthouses, restaurants and ritual services form a large part of the local economy."
+  ],
+  "sectors": [
+    "Pilgrimage & tourism",
+    "Banarasi silk sarees",
+    "Hotels & guesthouses",
+    "Education (BHU)",
+    "Healthcare",
+    "Boats, guides & rituals"
+  ],
+  "areas": [
+    "Godowlia",
+    "Assi",
+    "Lanka",
+    "Sigra",
+    "Cantt",
+    "Bhelupur",
+    "Mahmoorganj",
+    "Sarnath",
+    "Madanpura"
+  ],
+  "nearby": ["prayagraj", "gorakhpur", "lucknow", "kanpur"],
+  "visit_faq": [
+    "Do you work with Varanasi businesses remotely?",
+    "Yes. Varanasi projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots in Varanasi at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Varanasi's customers are often far away: pilgrims planning Ganga aarti and rituals, international travellers booking guesthouses near the ghats, and saree buyers across India and abroad. We build multilingual booking websites for guesthouses, boat operators and puja services, online stores for Banarasi silk weavers and sellers, and local websites for clinics, coaching centres and shops in Lanka, Sigra and Cantt.",
+      "faq": [
+        "Can a Banarasi saree weaver sell directly online through a website?",
+        "Yes. We build online stores with detailed weave and zari photos, authenticity and GI information, secure payments and shipping across India and abroad."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Varanasi can help pilgrims book rituals, boat rides and guides, help saree sellers take orders from boutiques nationwide, and help BHU-area coaching institutes deliver tests and notes. We build Android and iOS apps with Hindi, English and other language options.",
+      "faq": [
+        "Can pilgrims book Ganga aarti boat rides through an app?",
+        "Yes. Pilgrims can choose times, boats and packages, pay online and receive confirmation and directions."
+      ]
+    },
+    "software-development": {
+      "angle": "Banarasi saree production involves yarn, zari, designs, looms spread across homes, finishing and sales, with many weavers working on job basis. We build custom software for job work tracking, design and order management, inventory and payments, as well as booking and operations software for hotels and tour operators.",
+      "faq": [
+        "Can software track saree orders with weavers working from home?",
+        "Yes. We record yarn and zari issued, sarees received, quality checks and payments for each weaver."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Varanasi's digital users include elderly pilgrims, foreign travellers, students and weavers. We design interfaces with multilingual support, large text and simple flows for pilgrims, rich product pages for silk, and simple Hindi tools for weavers and staff.",
+      "faq": [
+        "Can you design product pages that show Banarasi weaving detail?",
+        "Yes. We design zoomable image galleries, weave descriptions and styling guides that help buyers understand the craft."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Varanasi businesses can reach pilgrims and tourists planning trips, saree buyers searching for authentic Banarasi silk, and students and patients across eastern UP and Bihar. We run search, Instagram and Meta campaigns, local SEO and review strategies, timed around Dev Deepawali, Mahashivratri, the wedding season and the winter tourist season.",
+      "faq": [
+        "When should Varanasi hotels advertise for Dev Deepawali?",
+        "Two to three months ahead, when travellers start booking, with budgets increasing closer to the date."
+      ]
+    },
+    "content-creation": {
+      "angle": "Varanasi's ghats, aarti, alleys and looms are endlessly photogenic, but businesses need content that shows their own story. We create guesthouse and boat tour videos, saree weaving process films and product shoots, and reels for restaurants and shops, in Hindi and English.",
+      "faq": [
+        "Can you shoot a saree weaving film in Madanpura?",
+        "Yes. We film looms, weavers and finished sarees respectfully, showing the craft and its makers."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Varanasi's booking and ecommerce websites see traffic spikes during festivals and the winter season, and must stay secure for payments. We provide hosting with a CDN, backups, security, SSL and quick updates to rates, packages and product collections.",
+      "faq": [
+        "Can you handle traffic during Dev Deepawali?",
+        "Yes. Scalable hosting and caching keep your site fast during festival spikes."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Varanasi's schools, from established institutions in Cantt and Sigra to new schools on the city's edges, serve families across a wide area. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can parents get attendance alerts on their phones?",
+        "Yes. Parents receive SMS or app alerts when their child is absent."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Varanasi has a strong coaching culture around BHU and Lanka for medical, engineering, civil services and university entrance exams, as well as music and Sanskrit academies. Our academy software manages enquiries, batches, fees, attendance and tests for all kinds of institutes.",
+      "faq": [
+        "Can a music academy in Varanasi use the software?",
+        "Yes. Classes, teachers, fees and attendance can be configured for music and arts academies."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Varanasi is a medical hub for eastern UP and western Bihar, and clinics in Lanka, Sigra and Mahmoorganj see patients who have travelled long distances. Our clinic software manages appointments, tokens, records, prescriptions, lab orders and billing.",
+      "faq": [
+        "Can patients from Bihar book appointments in advance?",
+        "Yes. Patients can book online or by phone and get a token by SMS."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Varanasi's gyms and yoga studios serve students, professionals and visitors seeking wellness. Our gym software manages memberships, classes, renewals, attendance and payments.",
+      "faq": [
+        "Can we manage drop-in yoga classes for visitors?",
+        "Yes. Drop-in passes and short plans can be sold and tracked."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Varanasi has many hotels and riverside guesthouses that host pilgrims, international backpackers and families for festivals and rituals. Our hotel software handles bookings, OTA channels, foreign guest records, multi-currency payments, restaurant orders and housekeeping.",
+      "faq": [
+        "Can we register foreign guests as required?",
+        "Yes. Foreign guest details can be recorded and reports generated."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries near BHU and Lanka serve students preparing for competitive and university exams. Our library software manages seats, shifts, fees, attendance and book lending.",
+      "faq": [
+        "Can we manage multiple libraries near BHU?",
+        "Yes. Multiple halls can be managed from one account."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Varanasi's transport businesses include tourist taxis and coaches for Sarnath, Prayagraj and Bodh Gaya circuits, and goods transporters carrying sarees, carpets and produce. Our transport software tracks bookings, trips, vehicles, drivers, fuel and billing.",
+      "faq": [
+        "Can we manage Varanasi-Bodh Gaya tour trips?",
+        "Yes. Multi-day trips with vehicles, drivers and costs can be managed."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Hotels, hospitals, schools and saree businesses in Varanasi employ staff on shifts and seasonal contracts. Our attendance software records attendance by biometric device or mobile, handles shifts and leave, and produces salary reports.",
+      "faq": [
+        "Can we track seasonal staff hired for festivals?",
+        "Yes. Seasonal staff are tracked with start and end dates."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Varanasi distributors supply retailers across the city and eastern UP districts. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries.",
+      "faq": [
+        "Can we plan stock for festival demand?",
+        "Yes. Past sales data helps plan stock ahead of festivals."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Varanasi businesses receive enquiries from pilgrims, tourists, saree buyers, students and patients through calls, WhatsApp, ads and portals. Our lead management software organises them, assigns follow-ups and tracks results.",
+      "faq": [
+        "Can we track saree buyer enquiries from other states?",
+        "Yes. Leads can be tagged by location and product."
+      ]
+    }
+  }
+}

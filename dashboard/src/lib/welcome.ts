@@ -50,7 +50,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const appBase = () => (process.env.NEXT_PUBLIC_APP_URL || "").replace(/\/$/, "");
 export const logoUrl = () => `${appBase()}/assets/images/Logo_Color_Name_Large.png`;
 
-export function welcomeHtml(w: { product: string; name: string; company?: string }, cardUrl: string) {
+export function welcomeHtml(w: { product: string; name: string; company?: string; dashboard?: string }, cardUrl: string) {
   const { blue, navy, orange, ink } = BRAND;
   const p = esc(w.product);
   const n = esc(w.name);
@@ -73,6 +73,7 @@ export function welcomeHtml(w: { product: string; name: string; company?: string
 <p style="margin:0 0 18px;font-size:17px;font-weight:bold;color:#ffffff">${n}</p>
 <a href="${cardUrl}" style="display:inline-block;background:${orange};color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:13px 30px;border-radius:5px">Open your card</a>
 </td></tr></table></td></tr>
+${w.dashboard ? `<tr><td align="center" style="padding:0 36px 22px;font-size:14px;line-height:1.7;color:#444">Your dashboard: <a href="${esc(w.dashboard)}" style="color:${blue};font-weight:bold;word-break:break-all">${esc(w.dashboard)}</a></td></tr>` : ""}
 <tr><td style="padding:4px 36px 10px"><p style="margin:0 0 12px;font-size:13px;letter-spacing:1.5px;color:${navy};font-weight:bold">GETTING STARTED</p>
 <table cellpadding="0" cellspacing="0" width="100%">${step(1, "Open your welcome card to see your account details.")}${step(2, `Sign in on the ${p} web app, or install the mobile app from the card.`)}${step(3, "Change your password after your first sign-in.")}</table></td></tr>
 <tr><td style="padding:6px 36px 30px;font-size:13px;line-height:1.7;color:#777">The card link stays valid for 7 days. Need a hand? Simply reply to this email and our team will help you.</td></tr>
@@ -80,14 +81,14 @@ export function welcomeHtml(w: { product: string; name: string; company?: string
 </table></td></tr></table></body></html>`;
 }
 
-async function sendMail(to: string, product: string, name: string, company: string | undefined, cardUrl: string, cert: Buffer, file: string) {
+async function sendMail(to: string, product: string, name: string, company: string | undefined, cardUrl: string, cert: Buffer, file: string, dashboard?: string) {
   const { EMAIL, APP_PASSWORD } = process.env;
   if (!EMAIL || !APP_PASSWORD) throw new Error("EMAIL/APP_PASSWORD not set");
   await nodemailer.createTransport({ service: "gmail", auth: { user: EMAIL, pass: APP_PASSWORD } }).sendMail({
     from: `Pixelate Nest <${EMAIL}>`,
     to,
     subject: `Welcome to ${product} - your account is ready`,
-    html: welcomeHtml({ product, name, company }, cardUrl),
+    html: welcomeHtml({ product, name, company, dashboard }, cardUrl),
     attachments: [{ filename: file, content: cert, contentType: "application/pdf" }],
   });
 }
@@ -137,7 +138,7 @@ async function sendWhatsApp(phone: string, product: string, name: string, cardUr
   });
 }
 
-export async function sendWelcome(a: { productId: string; product: string; name: string; company?: string; email: string; phone: string; password: string; validTill?: string; web?: string }) {
+export async function sendWelcome(a: { productId: string; product: string; name: string; company?: string; email: string; phone: string; password: string; validTill?: string; web?: string; mailOnly?: boolean }) {
   const links = { ...(APP_LINKS[a.productId] ?? {}), ...(a.web ? { web: a.web } : {}) };
   const token = sealWelcome({ product: a.product, name: a.name, company: a.company, phone: a.phone, email: a.email, password: a.password, web: links.web, play: links.play, validTill: a.validTill });
   const cardUrl = `${appBase()}/welcome/${token}`;
@@ -151,8 +152,8 @@ export async function sendWelcome(a: { productId: string; product: string; name:
     return { email: f, whatsapp: f };
   }
   const [email, whatsapp] = await Promise.all([
-    run(() => sendMail(a.email, a.product, a.name, a.company, cardUrl, cert, file)),
-    a.phone?.replace(/\D/g, "") ? run(() => sendWhatsApp(a.phone, a.product, a.name, cardUrl, cert, file)) : Promise.resolve("skipped: no phone"),
+    run(() => sendMail(a.email, a.product, a.name, a.company, cardUrl, cert, file, links.web)),
+    a.mailOnly ? Promise.resolve("skipped") : a.phone?.replace(/\D/g, "") ? run(() => sendWhatsApp(a.phone, a.product, a.name, cardUrl, cert, file)) : Promise.resolve("skipped: no phone"),
   ]);
   return { email, whatsapp };
 }

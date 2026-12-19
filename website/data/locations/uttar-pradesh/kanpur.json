@@ -1,0 +1,153 @@
+{
+  "name": "Kanpur",
+  "profile": [
+    "Kanpur, on the Ganga, is Uttar Pradesh's largest industrial city and was once called the Manchester of the East for its textile mills. Today it is best known for leather: tanneries in Jajmau and leather goods units supply saddlery, footwear, belts and accessories to brands in India and abroad, and the city is also a major wholesale market for FMCG, hosiery and plastics.",
+    "Defence production is another pillar, with ordnance factories and an HAL division, and IIT Kanpur gives the city a strong technology and research base. Kakadeo has long been one of north India's coaching hubs for engineering and medical entrances, and industrial areas at Panki, Dada Nagar and Fazalganj host thousands of small and medium manufacturers."
+  ],
+  "sectors": [
+    "Leather & tanneries",
+    "Manufacturing (Panki, Dada Nagar)",
+    "FMCG wholesale",
+    "Defence suppliers",
+    "Coaching (Kakadeo)",
+    "Hosiery & textiles",
+    "Healthcare"
+  ],
+  "areas": [
+    "Swaroop Nagar",
+    "Civil Lines",
+    "Kakadeo",
+    "Kidwai Nagar",
+    "Govind Nagar",
+    "Panki",
+    "Jajmau",
+    "Kalyanpur",
+    "Naubasta"
+  ],
+  "nearby": ["lucknow", "prayagraj", "agra", "firozabad", "bareilly"],
+  "visit_faq": [
+    "Do you work with Kanpur businesses remotely?",
+    "Yes. Most of our Kanpur projects run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings, factory visits or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Kanpur's leather exporters, manufacturers and wholesalers are often judged by foreign buyers and national distributors on their website before a sample is ever sent. We build export-ready product catalogue sites with compliance and certification details, B2B enquiry forms and multilingual options, plus fast local websites for Kakadeo coaching institutes, clinics in Swaroop Nagar and shops across the city.",
+      "faq": [
+        "Can a Jajmau leather exporter attract international buyers with a website?",
+        "Yes. A professional site with product ranges, materials, certifications, production capacity and an RFQ form helps importers shortlist you and gives buyers confidence before samples."
+      ]
+    },
+    "app-development": {
+      "angle": "Kanpur's wholesale markets, manufacturers and coaching institutes all deal with repeat customers who benefit from apps. We build dealer and retailer ordering apps for FMCG and hosiery wholesalers, sales team apps for manufacturers, and student apps for Kakadeo institutes delivering test series, notes and results.",
+      "faq": [
+        "Can our retailers across UP reorder hosiery through an app?",
+        "Yes. Retailers can browse your catalogue, see stock and schemes, place repeat orders and track dispatch."
+      ]
+    },
+    "software-development": {
+      "angle": "Kanpur's tanneries and leather units manage hides, chemicals, processing stages, quality, compliance and export documents, while engineering and defence suppliers handle work orders and inspections. We build custom ERP and production software for these processes, plus wholesale billing and stock systems for the city's trading houses.",
+      "faq": [
+        "Can software track hides through each tanning stage?",
+        "Yes. We build batch tracking that records hides received, chemicals used, processing stages, yield and quality, so you know costs and output per batch."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Kanpur businesses range from exporters who need to impress overseas buyers to wholesalers whose customers want quick, Hindi-friendly ordering. We design premium B2B catalogues and websites, and simple, fast ordering and field apps that suit retailers and sales staff across UP.",
+      "faq": [
+        "Can you design a catalogue that impresses foreign leather buyers?",
+        "Yes. We design clean, image-led catalogues and websites with detailed product information and professional presentation."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Kanpur companies need very different marketing depending on the business: export lead generation for leather and engineering firms, dealer acquisition for FMCG and hosiery brands, and admissions campaigns for Kakadeo coaching. We run search, LinkedIn, Meta and B2B portal strategies, with tracking that ties spend to enquiries and orders.",
+      "faq": [
+        "Can digital marketing help a Kanpur hosiery brand find distributors?",
+        "Yes. Targeted search and social campaigns with distributor landing pages help you reach retailers and distributors across UP and other states."
+      ]
+    },
+    "content-creation": {
+      "angle": "Kanpur's factories, tanneries and wholesale markets make strong visual stories that buyers rarely see. We shoot factory tours, product photography for leather goods, catalogue shoots, faculty and topper videos for coaching institutes, and reels for Kanpur's food and retail businesses.",
+      "faq": [
+        "Can you photograph our leather products for an export catalogue?",
+        "Yes. We do studio product photography with accurate colour and texture, suitable for catalogues, websites and marketplaces."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Kanpur exporters and manufacturers need their websites to stay fast and secure for buyers checking them from abroad. We provide hosting with a global CDN, backups, security updates, SSL and regular content changes such as new product ranges and certifications.",
+      "faq": [
+        "Will our website load quickly for buyers in Europe?",
+        "Yes. We use fast hosting with a global CDN so overseas buyers get quick page loads."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Kanpur's private schools, from large institutions in Civil Lines and Swaroop Nagar to neighbourhood schools in Kalyanpur and Naubasta, serve families who increasingly expect digital communication. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can teachers in our Kanpur school share homework through the app?",
+        "Yes. Homework, notices and class updates can be posted to the parent app and sent by SMS."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Kakadeo is one of north India's best-known coaching areas for JEE and NEET, with hostels and institutes packed into a few streets, and Kanpur also has strong coaching for government exams. Our academy software manages enquiries, batches, fees, attendance, test series and rankings, helping institutes handle large student numbers and keep parents informed.",
+      "faq": [
+        "Can we manage hostel students and day scholars together?",
+        "Yes. Hostel fees and attendance can be tracked separately while academic records stay in one place."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Kanpur clinics and hospitals see patients from the city and surrounding districts such as Unnao, Kanpur Dehat and Fatehpur. Our clinic software manages appointments, tokens, records, prescriptions, lab orders and billing, helping busy practices reduce waiting times.",
+      "faq": [
+        "Can patients from nearby districts book appointments before travelling?",
+        "Yes. Patients can book online or by phone and receive a token by SMS."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Kanpur's gyms serve students in Kakadeo, professionals in Swaroop Nagar and Civil Lines, and young people across the city. Our gym software manages memberships, renewals, personal training, attendance and payments, with reminders to reduce lapsed members.",
+      "faq": [
+        "Can we offer short plans for coaching students in Kakadeo?",
+        "Yes. Plans of any duration can be created and tracked."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Kanpur hotels host leather buyers, defence and industrial visitors, IIT guests, patients' families and wedding parties. Our hotel software handles bookings, OTA channels, corporate billing, GST invoices, restaurant and banquet orders, and housekeeping.",
+      "faq": [
+        "Can we manage bookings for foreign buyers?",
+        "Yes. Foreign guest records and reports can be maintained along with corporate billing."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Kanpur serve coaching students in Kakadeo and government exam aspirants across the city. Our library software manages seats, shifts, fees, attendance and book lending across multiple halls.",
+      "faq": [
+        "Can we manage several reading halls in Kakadeo?",
+        "Yes. Each hall has its own seat map, with combined reports for the owner."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Kanpur's transporters move leather, FMCG, hosiery and industrial goods across UP and to ports for export. Our transport software tracks trips, vehicles, drivers, fuel, tolls, maintenance and freight billing.",
+      "faq": [
+        "Can we track container trips to ports?",
+        "Yes. Long-haul trips can record container details, routes, tolls and delivery times."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Kanpur's tanneries and factories employ large workforces across shifts, often through contractors. Our attendance software supports biometric devices, shift rosters, contractor-wise reports, overtime and leave, and produces payroll-ready data.",
+      "faq": [
+        "Can we track workers by contractor?",
+        "Yes. Contract workers are grouped by contractor, with separate attendance and wage reports."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Kanpur is one of UP's biggest FMCG wholesale and distribution centres, supplying retailers across central UP. Our FMCG software handles multi-godown stock, beat plans, mobile ordering, schemes, credit and deliveries for high-volume distributors.",
+      "faq": [
+        "Can we handle multiple godowns in Kanpur?",
+        "Yes. Stock is tracked per godown, with transfers and consolidated reports."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Kanpur businesses get leads from IndiaMART, TradeIndia, export portals, Facebook, Google and walk-ins. Our lead management software brings them into one system, assigns them, tracks follow-ups and shows which sources produce orders.",
+      "faq": [
+        "Can we track export enquiries separately?",
+        "Yes. Export and domestic leads can have separate pipelines and follow-up stages."
+      ]
+    }
+  }
+}

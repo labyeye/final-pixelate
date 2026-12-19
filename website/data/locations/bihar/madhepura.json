@@ -1,0 +1,151 @@
+{
+  "name": "Madhepura",
+  "profile": [
+    "Madhepura, in the Kosi region of north-eastern Bihar, is best known nationally for the electric locomotive factory built here with Alstom, which manufactures high-horsepower 12,000 HP electric locomotives for Indian Railways. The factory brought engineers, contractors and suppliers to a district that had been largely agricultural.",
+    "Madhepura is also home to Bhupendra Narayan Mandal University and the Singheshwar Sthan temple, an important Shiva shrine that draws large crowds during Shivratri and Shravan. Agriculture, maize trade, retail and education form the core of the local economy, with Murliganj and Uda Kishunganj as key market towns."
+  ],
+  "sectors": [
+    "Rail locomotive factory & suppliers",
+    "Agriculture & maize",
+    "Education",
+    "Retail",
+    "Clinics",
+    "Pilgrimage (Singheshwar)"
+  ],
+  "areas": [
+    "Madhepura town",
+    "Singheshwar",
+    "Murliganj",
+    "Uda Kishunganj",
+    "Alamnagar",
+    "Bihariganj",
+    "Gwalpara",
+    "Kumarkhand"
+  ],
+  "nearby": ["saharsa", "supaul", "purnia", "araria", "khagaria"],
+  "visit_faq": [
+    "Can your team visit Madhepura?",
+    "Yes. We can visit Madhepura for meetings, shoots and training when needed. Most work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Madhepura's locomotive factory has created opportunities for local suppliers, contractors and service providers who need to look professional to large companies. We build credible websites for these businesses, as well as for schools, colleges, clinics and shops in Madhepura, Murliganj and Singheshwar.",
+      "faq": [
+        "Can a Madhepura supplier impress large companies with a website?",
+        "Yes. A professional website listing services, capabilities and past work helps suppliers get shortlisted by larger firms."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Madhepura are useful for coaching institutes and schools serving students across the Kosi region, for clinics managing appointments, and for suppliers coordinating work with large clients. We build Android apps with simple interfaces and offline support.",
+      "faq": [
+        "Can our contractors submit daily work reports through an app?",
+        "Yes. Supervisors can submit reports with photos and manpower details from the site."
+      ]
+    },
+    "software-development": {
+      "angle": "Suppliers and contractors linked to the locomotive factory, as well as maize traders and wholesalers in Madhepura, need better systems for orders, stock, billing and compliance. We build custom software tailored to these needs.",
+      "faq": [
+        "Can software help us manage purchase orders from large clients?",
+        "Yes. We build systems to track purchase orders, deliveries, invoices and payments for each client."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Users in Madhepura range from engineers at the factory to farmers and students. We design interfaces that are clean and professional for business users and simple and Hindi-friendly for local customers.",
+      "faq": [
+        "Can one app serve both business and local users?",
+        "Yes. We design role-based screens so each type of user sees what they need."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Madhepura businesses can reach customers across the district and nearby Saharsa and Supaul. We run local SEO, Google Business Profile and targeted ads for schools, coaching centres, clinics and shops, timed around admissions, festivals and the Shravan season at Singheshwar.",
+      "faq": [
+        "Can shops near Singheshwar temple benefit from ads during Shravan?",
+        "Yes. Location-targeted ads during Shravan can reach pilgrims and visitors in the area."
+      ]
+    },
+    "content-creation": {
+      "angle": "Madhepura's story combines tradition and industry, from the Singheshwar temple to modern locomotives. We create Hindi videos, reels and photos for local businesses, schools and clinics that want to build trust and visibility.",
+      "faq": [
+        "Can you create content for our college?",
+        "Yes. We shoot campus, events and faculty content for colleges and schools."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Madhepura businesses need websites that stay secure and up to date. We provide hosting, backups, security, SSL and content updates with a direct contact for changes.",
+      "faq": [
+        "Can you host our college website?",
+        "Yes. We host and maintain websites for schools and colleges, including admission and result notices."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Madhepura serve local families, children of engineers and staff connected to the locomotive factory, and students from surrounding villages. Our school software manages admissions, fees, attendance, exams for CBSE or state board, transport and parent updates through an app and SMS.",
+      "faq": [
+        "Can the software handle CBSE and state board schools?",
+        "Yes. Exams and report cards can be configured for either board."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Madhepura prepare students for university, competitive and government exams. Our academy software manages enquiries, batches, fees, attendance and tests, helping institutes grow and track performance.",
+      "faq": [
+        "Can we manage university exam coaching?",
+        "Yes. Batches for university exams can be created and tracked."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Madhepura treat patients from the district and nearby Saharsa and Supaul, plus factory workers who need regular health checks. Our clinic software manages appointments, records, prescriptions and billing, and keeps corporate health check records and certificates for contractors and employers.",
+      "faq": [
+        "Can we manage corporate health checks for factory staff?",
+        "Yes. Health checks and records can be managed for corporate clients."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Madhepura gyms serve students from BN Mandal University, recruitment aspirants and staff from the locomotive factory who work shifts. Our gym software supports flexible plans, tracks memberships, payments, renewals and attendance, and sends renewal reminders automatically.",
+      "faq": [
+        "Can factory staff on shifts use the gym flexibly?",
+        "Yes. Plans without fixed time slots are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Madhepura host engineers and visitors linked to the locomotive factory, officials, pilgrims and wedding guests. Our hotel software manages bookings, check-in, billing and housekeeping, including long stays for project staff.",
+      "faq": [
+        "Can we manage long stays for project engineers?",
+        "Yes. Long-term bookings with monthly billing are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Madhepura's reading halls near BN Mandal University serve students preparing for university exams, BPSC and SSC, often with separate halls for boys and girls. Our library software manages seat maps for each hall, shifts, monthly fees, entry records and book issue, and sends automatic fee reminders.",
+      "faq": [
+        "Can we manage separate halls for boys and girls?",
+        "Yes. Separate halls and seat maps can be created."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Madhepura carry maize and farm produce to Purnia and Saharsa markets, and materials and components linked to the locomotive factory. Our transport software records trips by client, loads, documents, fuel and freight dues, so owners can bill factory-related work accurately and track profit per truck.",
+      "faq": [
+        "Can we track deliveries to the factory?",
+        "Yes. Deliveries can be tracked by client, with documents and payments recorded."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Contractors supplying labour and services around the Madhepura locomotive factory need attendance records their clients will accept, while schools, clinics and shops need simple salary sheets. Our attendance software records presence by biometric device or by phone with location at the site, calculates overtime and produces wage reports by contractor.",
+      "faq": [
+        "Can contractors track workers at the factory site?",
+        "Yes. Site-wise attendance with location verification is supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Madhepura supply kirana shops in the town, Murliganj, Uda Kishunganj and Singheshwar, where demand jumps in Shravan. Our FMCG software manages stock, salesman orders with location, beat plans, schemes and retailer credit, and helps distributors plan stock for the Singheshwar season.",
+      "faq": [
+        "Can we track salesman visits?",
+        "Yes. Salesman visits and orders are recorded with location."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Madhepura businesses get enquiries from factory-related clients, students, patients and local shoppers through calls, WhatsApp, ads and referrals. Our lead management software sorts B2B and retail enquiries, records the referral source, assigns follow-ups and shows which channels actually produce work.",
+      "faq": [
+        "Can we track referral leads?",
+        "Yes. Leads can be tagged by referral source."
+      ]
+    }
+  }
+}

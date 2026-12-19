@@ -103,76 +103,59 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   const appSecret = process.env.WHATSAPP_APP_SECRET;
-  if (appSecret) {
-    const sigHeader = req.headers.get("x-hub-signature-256");
-    if (!sigHeader) {
-      console.warn("[WA Webhook] Missing X-Hub-Signature-256 header.");
-      return new NextResponse("Forbidden", { status: 403 });
-    }
+  if (!appSecret) {
+    console.error("[WA Webhook] WHATSAPP_APP_SECRET is not set; rejecting.");
+    return new NextResponse("Server misconfiguration", { status: 500 });
+  }
+  const sigHeader = req.headers.get("x-hub-signature-256");
+  if (!sigHeader) {
+    console.warn("[WA Webhook] Missing X-Hub-Signature-256 header.");
+    return new NextResponse("Forbidden", { status: 403 });
+  }
 
-    const rawBody = await req.text();
-    const expectedSig =
-      "sha256=" +
-      createHmac("sha256", appSecret).update(rawBody, "utf8").digest("hex");
-
-    const sigBuffer = Buffer.from(sigHeader);
-    const expectedBuffer = Buffer.from(expectedSig);
-    const signaturesMatch =
-      sigBuffer.length === expectedBuffer.length &&
-      timingSafeEqual(sigBuffer, expectedBuffer);
-
-    if (!signaturesMatch) {
-      console.warn(
-        "[WA Webhook] Signature mismatch — possible spoofed request.",
-      );
-      return new NextResponse("Forbidden", { status: 403 });
-    }
-
-    let body: WAWebhookBody;
-    try {
-      body = JSON.parse(rawBody);
-    } catch {
-      return new NextResponse("Bad Request", { status: 400 });
-    }
-    return processWebhookBody(body);
+  const rawBody = await req.text();
+  const expectedSig =
+    "sha256=" + createHmac("sha256", appSecret).update(rawBody, "utf8").digest("hex");
+  const sigBuffer = Buffer.from(sigHeader);
+  const expectedBuffer = Buffer.from(expectedSig);
+  if (sigBuffer.length !== expectedBuffer.length || !timingSafeEqual(sigBuffer, expectedBuffer)) {
+    console.warn("[WA Webhook] Signature mismatch — possible spoofed request.");
+    return new NextResponse("Forbidden", { status: 403 });
   }
 
   let body: WAWebhookBody;
   try {
-    body = await req.json();
+    body = JSON.parse(rawBody);
   } catch {
     return new NextResponse("Bad Request", { status: 400 });
   }
   return processWebhookBody(body);
 }
 
-function processWebhookBody(body: WAWebhookBody): NextResponse | Response {
+async function processWebhookBody(body: WAWebhookBody): Promise<NextResponse> {
   if (body.object !== "whatsapp_business_account") {
     return new NextResponse("Not WhatsApp", { status: 400 });
   }
 
-  for (const entry of body.entry ?? []) {
-    for (const change of entry.changes ?? []) {
-      if (change.field !== "messages") continue;
-
-      const val = change.value;
-
-      for (const status of val.statuses ?? []) {
-        handleStatusUpdate(status);
-      }
-
-      for (const msg of val.messages ?? []) {
-        handleInboundMessage(msg, val.contacts ?? []).catch((e) =>
-          console.error("[WA Webhook] handleInboundMessage error:", e),
-        );
+  // finish the writes before answering, so Meta sends the event again if they fail
+  try {
+    for (const entry of body.entry ?? []) {
+      for (const change of entry.changes ?? []) {
+        if (change.field !== "messages") continue;
+        const val = change.value;
+        for (const status of val.statuses ?? []) await handleStatusUpdate(status);
+        for (const msg of val.messages ?? []) await handleInboundMessage(msg, val.contacts ?? []);
       }
     }
+  } catch (e) {
+    console.error("[WA Webhook] processing failed:", e);
+    return new NextResponse("Retry", { status: 500 });
   }
 
   return new NextResponse("OK", { status: 200 });
 }
 
-function handleStatusUpdate(status: WAStatus) {
+async function handleStatusUpdate(status: WAStatus) {
   const { id: wamid, status: state, recipient_id, timestamp, errors } = status;
   const ts = new Date(Number(timestamp) * 1000).toISOString();
 
@@ -182,7 +165,7 @@ function handleStatusUpdate(status: WAStatus) {
         `[WA Webhook] SENT      — wamid: ${wamid}, to: ${recipient_id}, at: ${ts}`,
       );
 
-      logSentMessage(wamid, recipient_id, ts).catch((e) =>
+      await logSentMessage(wamid, recipient_id, ts).catch((e) =>
         console.error("[WA Webhook] DB insert failed for SENT:", e),
       );
       break;
@@ -192,12 +175,12 @@ function handleStatusUpdate(status: WAStatus) {
         `[WA Webhook] DELIVERED — wamid: ${wamid}, to: ${recipient_id}, at: ${ts}`,
       );
 
-      updateInvoiceWhatsAppStatus(wamid, "delivered", {
+      await updateInvoiceWhatsAppStatus(wamid, "delivered", {
         whatsapp_delivered_at: ts,
       }).catch((e) =>
         console.error("[WA Webhook] DB update failed for DELIVERED:", e),
       );
-      updateTemplateMessageStatus(wamid, "delivered", { deliveredAt: ts }).catch(
+      await updateTemplateMessageStatus(wamid, "delivered", { deliveredAt: ts }).catch(
         (e) => console.error("[WA Webhook] whatsapp_messages update failed for DELIVERED:", e),
       );
       break;
@@ -207,12 +190,12 @@ function handleStatusUpdate(status: WAStatus) {
         `[WA Webhook] READ      — wamid: ${wamid}, to: ${recipient_id}, at: ${ts}`,
       );
 
-      updateInvoiceWhatsAppStatus(wamid, "read", {
+      await updateInvoiceWhatsAppStatus(wamid, "read", {
         whatsapp_read_at: ts,
       }).catch((e) =>
         console.error("[WA Webhook] DB update failed for READ:", e),
       );
-      updateTemplateMessageStatus(wamid, "read", { readAt: ts }).catch(
+      await updateTemplateMessageStatus(wamid, "read", { readAt: ts }).catch(
         (e) => console.error("[WA Webhook] whatsapp_messages update failed for READ:", e),
       );
       break;
@@ -228,14 +211,14 @@ function handleStatusUpdate(status: WAStatus) {
           `  Details:     ${errData ?? "none"}`,
       );
 
-      updateInvoiceWhatsAppStatus(wamid, "failed", {
+      await updateInvoiceWhatsAppStatus(wamid, "failed", {
         whatsapp_failed_at: ts,
         whatsapp_fail_code: errCode,
         whatsapp_fail_reason: errTitle ?? errData ?? "unknown",
       }).catch((e) =>
         console.error("[WA Webhook] DB update failed for FAILED:", e),
       );
-      updateTemplateMessageStatus(wamid, "failed", {
+      await updateTemplateMessageStatus(wamid, "failed", {
         failedAt: ts,
         failCode: errCode,
         failReason: errTitle ?? errData ?? "unknown",
@@ -274,7 +257,7 @@ async function updateInvoiceWhatsAppStatus(
   try {
     const col = await getCollection("invoices");
     await col.updateOne(
-      { whatsapp_message_id: wamid },
+      { whatsapp_message_id: wamid, ...(status === "delivered" && { whatsapp_send_status: { $ne: "read" } }) },
       { $set: { whatsapp_send_status: status, ...extraFields } },
     );
   } catch (e) {
@@ -290,7 +273,7 @@ async function updateTemplateMessageStatus(
   try {
     const col = await getCollection("whatsapp_messages");
     await col.updateOne(
-      { messageId: wamid },
+      { messageId: wamid, ...(status === "delivered" && { status: { $ne: "read" } }) },
       { $set: { status, updatedAt: new Date(), ...extraFields } },
     );
   } catch (e) {
@@ -311,27 +294,26 @@ async function handleInboundMessage(
       `text: ${msg.text?.body ?? "(non-text)"}`,
   );
 
-  try {
-    const col = await getCollection("whatsapp_messages");
-    const incomingMsg = {
-      phone: msg.from,
-      contactName: senderName,
-      messageType: "received" as const,
-      message: inboundText(msg),
-      status: "received",
-      messageId: msg.id,
-      timestamp: new Date(Number(msg.timestamp) * 1000),
-      metadata: msg.type,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-    await col.insertOne(incomingMsg as any);
-    console.info(
-      `[WA Webhook] ✅ Stored incoming message from ${msg.from} (${senderName}) in inbox`,
-    );
-  } catch (e) {
-    console.error("[WA Webhook] Failed to store incoming message:", e);
-  }
+  // upsert by Meta's message id: a retried webhook does not add the message twice
+  const col = await getCollection("whatsapp_messages");
+  await col.updateOne(
+    { messageId: msg.id },
+    {
+      $setOnInsert: {
+        phone: msg.from,
+        contactName: senderName,
+        messageType: "received" as const,
+        message: inboundText(msg),
+        status: "received",
+        messageId: msg.id,
+        timestamp: new Date(Number(msg.timestamp) * 1000),
+        metadata: msg.type,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+    },
+    { upsert: true },
+  );
 
   if (msg.context?.id) {
     await handleQuotationReply(msg.from, inboundText(msg), msg.context.id).catch((e) =>

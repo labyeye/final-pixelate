@@ -1,0 +1,151 @@
+{
+  "name": "Buxar",
+  "profile": [
+    "Buxar sits on the south bank of the Ganga at Bihar's western edge, facing Uttar Pradesh. It is where the Battle of Buxar was fought in 1764, a turning point that established East India Company control over Bengal and Bihar, and it is also revered in the Ramayana tradition, with Ram Rekha Ghat and the ashram of Sage Vishwamitra associated with the town.",
+    "The district is agricultural, with rice and wheat grown on the fertile Gangetic plains, and Dumraon, home of the former Dumraon Raj and birthplace of shehnai maestro Ustad Bismillah Khan, is its other main town. A large thermal power project at Chausa and the town's road and rail links to Varanasi and Patna are bringing new activity."
+  ],
+  "sectors": [
+    "Agriculture",
+    "Power project (Chausa)",
+    "Pilgrimage (Ram Rekha Ghat)",
+    "Retail",
+    "Schools & coaching",
+    "Clinics"
+  ],
+  "areas": [
+    "Buxar town",
+    "Dumraon",
+    "Brahmpur",
+    "Chausa",
+    "Rajpur",
+    "Itarhi",
+    "Simri",
+    "Nawanagar"
+  ],
+  "nearby": ["arrah", "bhabua", "sasaram", "patna"],
+  "visit_faq": [
+    "Can your team visit Buxar or Dumraon?",
+    "Yes. We can visit Buxar district for meetings, shoots and training when needed. Day-to-day work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Buxar draws pilgrims to Ram Rekha Ghat and visitors interested in its history, while the Chausa power project has brought contractors and suppliers. We build websites for hotels, puja services and shops serving visitors, professional sites for project contractors and suppliers, and local websites for schools and clinics in Buxar and Dumraon.",
+      "faq": [
+        "Can a Buxar hotel attract pilgrims and project visitors online?",
+        "Yes. A website with rooms, location and booking, plus a Google listing, helps both pilgrims and business travellers find you."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps in Buxar suit schools and coaching centres communicating with families, clinics managing appointments, and contractors at the power project tracking site work. We build Android apps with Hindi interfaces suited to local users.",
+      "faq": [
+        "Can contractors report daily progress at Chausa through an app?",
+        "Yes. Supervisors can submit reports with photos and manpower counts."
+      ]
+    },
+    "software-development": {
+      "angle": "Contractors, rice traders and wholesalers in Buxar need systems for work orders, stock, billing and credit. We build custom software for these needs, plus administration systems for schools and clinics.",
+      "faq": [
+        "Can software help us manage project billing?",
+        "Yes. Work orders, measurements and bills can be tracked."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Buxar users speak Bhojpuri and Hindi. We design simple, clear Hindi interfaces for local customers and professional dashboards for business users.",
+      "faq": [
+        "Can you design in Bhojpuri?",
+        "Yes. We can use Bhojpuri or Hindi labels as appropriate."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Buxar businesses can reach pilgrims, project workers and local customers, and even shoppers from across the river in UP. We run local SEO, Google Business Profile and targeted ads for hotels, schools, clinics and shops.",
+      "faq": [
+        "Can we target customers from nearby UP towns?",
+        "Yes. Ads can target UP areas across the Ganga."
+      ]
+    },
+    "content-creation": {
+      "angle": "Buxar's Ganga ghats, historic battlefield and Ramayana heritage, plus Dumraon's musical legacy, offer rich content. We create Hindi and Bhojpuri videos, reels and photos for local businesses and institutions.",
+      "faq": [
+        "Can you create heritage content about Buxar?",
+        "Yes. We produce heritage and tourism content for businesses and institutions."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "We provide hosting, backups, SSL and regular updates for Buxar businesses, so their websites stay online and up to date.",
+      "faq": [
+        "Can you renew our domain and SSL?",
+        "Yes. We manage renewals for you."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Buxar and Dumraon serve students from towns and villages across the district. Our school software manages admissions, fees, attendance, exams and transport, with parent updates via app and SMS.",
+      "faq": [
+        "Can we manage schools in Buxar and Dumraon?",
+        "Yes. Multiple branches can be managed together."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching centres in Buxar prepare students for government, railway and defence exams. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run defence exam batches?",
+        "Yes. Dedicated batches and tests can be created."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Buxar treat patients from the district and nearby UP. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can we register patients from UP?",
+        "Yes. Patient records support any address."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Buxar serve young people preparing for defence and police tests. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can we track fitness progress?",
+        "Yes. Trainers can record progress for each member."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Buxar host pilgrims, power project staff, officials and wedding guests. Our hotel software manages bookings, check-in, ID records, billing and housekeeping, including long stays for project staff.",
+      "faq": [
+        "Can we manage long stays for project engineers?",
+        "Yes. Long-term bookings with monthly billing are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Buxar serve exam aspirants. Our library software manages seats, shifts, fees and attendance.",
+      "faq": [
+        "Can we accept online payments?",
+        "Yes. UPI and online payments are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Buxar carry goods between Bihar and UP and materials for the power project. Our transport software tracks trips, vehicles, drivers, fuel, permits and billing.",
+      "faq": [
+        "Can we track interstate trips to UP?",
+        "Yes. Interstate trips record permits, tolls and freight."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Contractors, schools, clinics and shops in Buxar need accurate attendance records. Our attendance software records attendance by biometric device or mobile and produces salary reports.",
+      "faq": [
+        "Can we track contract labour at Chausa?",
+        "Yes. Site-wise attendance is supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Buxar supply retailers across the district. Our FMCG software manages stock, orders, beat plans, credit and deliveries.",
+      "faq": [
+        "Can we track deliveries by route?",
+        "Yes. Deliveries are planned and tracked by route."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Buxar businesses receive enquiries from local customers, pilgrims and project clients. Our lead management software organises them and tracks follow-ups.",
+      "faq": [
+        "Can we track enquiries by source?",
+        "Yes. Each lead records its source for reporting."
+      ]
+    }
+  }
+}

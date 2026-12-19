@@ -1,0 +1,152 @@
+{
+  "name": "Nagpur",
+  "profile": [
+    "Nagpur, the Orange City, sits near the geographic centre of India, marked by the Zero Mile stone, and is the largest city of the Vidarbha region. Its central location has made it a natural logistics hub, with the MIHAN special economic zone and cargo hub near the airport and the Samruddhi Mahamarg expressway connecting it to Mumbai.",
+    "Nagpur is Maharashtra's second capital, hosting the winter session of the state legislature, and a growing education and healthcare centre with AIIMS Nagpur, IIM Nagpur and many colleges. Coal, power and mineral industries in the region, oranges from the surrounding belt, and industrial areas at Hingna and Butibori shape the local economy."
+  ],
+  "sectors": [
+    "Logistics & warehousing (MIHAN)",
+    "Oranges & agri trade",
+    "Coal, power & mining suppliers",
+    "Education & coaching",
+    "Healthcare",
+    "Manufacturing (Hingna, Butibori)"
+  ],
+  "areas": [
+    "Dharampeth",
+    "Sitabuldi",
+    "Sadar",
+    "Civil Lines",
+    "Manish Nagar",
+    "Wardha Road",
+    "MIHAN",
+    "Hingna",
+    "Butibori"
+  ],
+  "nearby": ["amravati", "akola", "nanded", "aurangabad", "jalgaon"],
+  "visit_faq": [
+    "Do you work with Nagpur businesses remotely?",
+    "Yes. Nagpur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or site visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Nagpur's logistics firms, warehouses in MIHAN and Butibori, and suppliers to coal and power companies win business from national clients who check them online first. We build B2B websites that show capacity, locations, fleets and certifications, export and online sales sites for orange and agri businesses, and local websites for hospitals, coaching institutes and shops in Dharampeth and Sitabuldi.",
+      "faq": [
+        "Can a Nagpur warehousing company attract national clients with its website?",
+        "Yes. A website showing warehouse locations, capacity, facilities, technology and service areas helps national brands evaluate you for central India distribution."
+      ]
+    },
+    "app-development": {
+      "angle": "Nagpur's logistics companies need driver, tracking and proof-of-delivery apps; orange traders need procurement apps; hospitals and coaching institutes need patient and student apps. We build Android and iOS apps tailored to central India's businesses.",
+      "faq": [
+        "Can our drivers capture proof of delivery in an app?",
+        "Yes. Drivers record deliveries with photos, signatures and location, and customers are notified."
+      ]
+    },
+    "software-development": {
+      "angle": "Nagpur's warehousing and logistics firms need warehouse management, fleet and billing systems, while mining and power suppliers manage contracts and compliance. We build custom WMS, TMS, contract and project management software, and procurement and grading systems for orange and agri traders.",
+      "faq": [
+        "Can you build a warehouse management system for our MIHAN facility?",
+        "Yes. We build WMS covering inward, putaway, picking, dispatch, client billing and reports."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Nagpur's business users range from warehouse staff and drivers to hospital administrators and students. We design operational interfaces that are fast and clear on the ground, and polished customer-facing websites and apps.",
+      "faq": [
+        "Can you design a simple app for our drivers?",
+        "Yes. We design large-button, minimal-text flows that drivers can use quickly."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Nagpur businesses can reach customers across Vidarbha and central India. We run B2B campaigns for logistics and industrial suppliers, admissions campaigns for colleges and coaching, local SEO for hospitals and clinics, and online sales campaigns for Nagpur oranges and orange products.",
+      "faq": [
+        "Can we sell Nagpur oranges online across India?",
+        "Yes. Seasonal campaigns and an online store can reach buyers in metros during the orange season."
+      ]
+    },
+    "content-creation": {
+      "angle": "Nagpur's warehouses, orange orchards and growing city offer good content. We create logistics capability videos, orchard and product content for orange businesses, hospital and doctor videos, and reels for local brands.",
+      "faq": [
+        "Can you shoot orange orchard content for our brand?",
+        "Yes. We shoot orchards, harvesting and packing for websites and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Nagpur businesses need reliable websites and portals that clients and customers can depend on. We provide hosting, backups, security, SSL and ongoing updates.",
+      "faq": [
+        "Can you host our customer tracking portal?",
+        "Yes. We host and maintain portals with monitoring and backups."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Nagpur's schools serve families across the city and Vidarbha, including many with transport routes to new suburbs along Wardha Road and Hingna. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can parents track school buses?",
+        "Yes. GPS tracking with stop alerts is supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Nagpur is a coaching centre for Vidarbha students preparing for JEE, NEET, MPSC and other exams. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run online tests for students across Vidarbha?",
+        "Yes. Online test series with rankings are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Nagpur is the medical hub for Vidarbha and parts of Madhya Pradesh, Chhattisgarh and Telangana, and clinics see patients from far away. Our clinic software manages appointments, tokens, records, prescriptions, lab orders and billing.",
+      "faq": [
+        "Can patients from other states book appointments?",
+        "Yes. Patients can book online or by phone in advance."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Nagpur's gyms serve students, professionals and a fitness-conscious population in Dharampeth, Manish Nagar and Wardha Road. Our gym software manages memberships, renewals, training, attendance and payments.",
+      "faq": [
+        "Can we run multiple gym branches?",
+        "Yes. Branches are managed together."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Nagpur hotels host business travellers, patients' families, conference visitors and tourists heading to Tadoba tiger reserve. Our hotel software handles bookings, OTA channels, corporate billing, restaurant orders and housekeeping.",
+      "faq": [
+        "Can we offer packages with Tadoba safaris?",
+        "Yes. Packages with safaris can be created and billed together."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Study rooms in Nagpur serve MPSC, UPSC and competitive exam aspirants. Our library software manages seats, shifts, fees and attendance.",
+      "faq": [
+        "Can we manage several study rooms?",
+        "Yes. Multiple locations are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Nagpur's central location makes it a base for trucking companies serving routes across India. Our transport software tracks trips, vehicles, drivers, fuel, tolls, maintenance and freight billing.",
+      "faq": [
+        "Can we track long-haul trips from Nagpur?",
+        "Yes. Long-haul trips record routes, tolls, fuel and timing."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Nagpur's warehouses, factories and hospitals employ large shift-based workforces. Our attendance software supports biometric devices, shift rosters, overtime and leave, and integrates with payroll.",
+      "faq": [
+        "Can we manage warehouse shifts?",
+        "Yes. Rotating shifts and overtime are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Nagpur is a distribution hub for FMCG across Vidarbha and central India. Our FMCG software manages multi-godown stock, beat plans, ordering, schemes, credit and deliveries.",
+      "faq": [
+        "Can we serve distributors in other states from Nagpur?",
+        "Yes. Interstate billing and multi-level distribution are supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Nagpur businesses receive enquiries from national clients, Vidarbha customers and portals. Our lead management software organises them, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can we track B2B logistics enquiries?",
+        "Yes. B2B pipelines with stages are supported."
+      ]
+    }
+  }
+}

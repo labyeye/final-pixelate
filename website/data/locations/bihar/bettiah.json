@@ -1,0 +1,151 @@
+{
+  "name": "Bettiah",
+  "profile": [
+    "Bettiah is the headquarters of West Champaran, Bihar's largest district by area, which borders Nepal to the north and Uttar Pradesh to the west. Champaran is where Mahatma Gandhi began his first Satyagraha in India in 1917, on behalf of indigo farmers, and the district carries that history at sites such as Bhitiharwa Ashram.",
+    "The district includes Valmiki Tiger Reserve, Bihar's only tiger reserve, in the forests along the Nepal border, and its fertile land supports sugarcane, rice and maize, with sugar mills at Narkatiaganj, Bagaha and nearby towns. Bettiah is the main market, education and healthcare centre for the district, with a government medical college and a historic Christian community dating back to the Bettiah Raj era."
+  ],
+  "sectors": [
+    "Sugarcane & sugar mills",
+    "Agri trade",
+    "Eco-tourism (Valmiki Nagar)",
+    "Schools & colleges",
+    "Hospitals & clinics",
+    "Retail"
+  ],
+  "areas": [
+    "Lal Bazar",
+    "Meena Bazar",
+    "Supriya Road",
+    "Narkatiaganj",
+    "Bagaha",
+    "Chanpatia",
+    "Ramnagar",
+    "Lauriya"
+  ],
+  "nearby": ["motihari", "gopalganj", "siwan", "sitamarhi", "muzaffarpur"],
+  "visit_faq": [
+    "Can your team visit Bettiah or Narkatiaganj?",
+    "Yes. We can visit West Champaran for kick-off meetings, shoots and training when needed. Day-to-day work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "West Champaran is large and spread out, so customers in Bagaha or Narkatiaganj usually search online before travelling to Bettiah. We build websites for Bettiah schools, hospitals, showrooms and agri dealers, and booking websites for eco-tourism and stays around Valmiki Nagar that want visitors from Patna, Delhi and Nepal.",
+      "faq": [
+        "Can a Valmiki Nagar homestay take bookings through a website?",
+        "Yes. We build booking websites with room details, safari and trek information, photos and online payment or WhatsApp booking."
+      ]
+    },
+    "app-development": {
+      "angle": "Distances in West Champaran make apps useful for businesses that serve people far from Bettiah. We build apps for agri input dealers taking orders from village retailers, schools sharing updates with parents in remote blocks, clinics offering appointments, and tour operators running Valmiki Tiger Reserve trips.",
+      "faq": [
+        "Can village retailers order agri inputs from our Bettiah shop through an app?",
+        "Yes. Retailers can see products and prices, place orders and track delivery, while you see all orders in one dashboard."
+      ]
+    },
+    "software-development": {
+      "angle": "Sugarcane, seed and fertiliser businesses in West Champaran deal with many farmers, credit sales and seasonal peaks. We build custom software for farmer ledgers, credit and recovery, stock, procurement and delivery, and administration systems for schools and hospitals in Bettiah.",
+      "faq": [
+        "Can software track credit given to farmers until harvest?",
+        "Yes. Each farmer's purchases, credit, interest if any and repayments are tracked, with reports on outstanding amounts by village."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Users in West Champaran speak Bhojpuri, Hindi and Tharu, and many live far from town with limited connectivity. We design light, simple interfaces with icons and short Hindi labels that load quickly on weak networks, so farmers, parents and patients can use them easily.",
+      "faq": [
+        "Can apps work in areas with weak signal near the forest?",
+        "Yes. We design lightweight screens and offline features so key actions work even with weak connectivity."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "West Champaran is large, so targeting matters. We run local SEO and Google Business Profile for Bettiah businesses, ads that reach specific blocks like Bagaha, Narkatiaganj and Ramnagar, and tourism campaigns that bring visitors to Valmiki Nagar from Patna, Delhi, Kolkata and Nepal.",
+      "faq": [
+        "Can we promote Valmiki Nagar tourism to people outside Bihar?",
+        "Yes. We target travellers in major cities interested in wildlife and nature, with seasonal campaigns for the best visiting months."
+      ]
+    },
+    "content-creation": {
+      "angle": "West Champaran offers some of Bihar's best visual material: Valmiki Tiger Reserve, the Gandak, Gandhi heritage sites and rural life. We create tourism videos, product and showroom content, and Hindi and Bhojpuri social media posts for Bettiah businesses that want to stand out.",
+      "faq": [
+        "Can you shoot tourism content in Valmiki Tiger Reserve?",
+        "Yes. We plan shoots with permitted operators and follow reserve rules, producing videos and photos for websites and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Bettiah businesses, especially tourism operators taking online bookings, an offline website means lost customers. We provide hosting, backups, security, SSL and updates for prices, packages and notices, with a direct contact for urgent changes.",
+      "faq": [
+        "Can you update our safari packages each season?",
+        "Yes. Seasonal updates to prices, packages and availability are part of our maintenance plans."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Bettiah's schools, including long-established missionary schools and new private ones, serve students from across a wide district. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents in distant blocks informed through an app and SMS.",
+      "faq": [
+        "Can we manage hostel students along with day scholars?",
+        "Yes. Hostel fees, attendance and records can be managed alongside regular students."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Bettiah serve students from all over West Champaran preparing for medical, engineering and government exams. Our academy software manages enquiries, admissions, batches, fees, attendance and tests, helping institutes handle students who come from far-flung blocks.",
+      "faq": [
+        "Can students in remote blocks attend tests online?",
+        "Yes. Students can take tests on the app, and results are recorded alongside classroom tests."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Bettiah treat patients from across West Champaran and nearby Nepal. Our clinic software manages appointments, tokens, records, prescriptions and billing, helping clinics handle crowds and keep patient histories for follow-up.",
+      "faq": [
+        "Can we register patients coming from Nepal?",
+        "Yes. Patient records can include addresses outside India and any ID details you need."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Bettiah serve young people preparing for defence and police jobs and a growing fitness-conscious population. Our gym software manages memberships, renewals, payments and attendance, with reminders that reduce lapsed memberships.",
+      "faq": [
+        "Can we send renewal reminders by SMS?",
+        "Yes. Members receive SMS or WhatsApp reminders before their plan expires."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels and lodges in Bettiah and Valmiki Nagar host tourists, officials, business visitors and wedding guests. Our hotel software manages bookings, check-in, ID records, billing, restaurant and housekeeping, and supports packages for wildlife visitors.",
+      "faq": [
+        "Can we create safari and stay packages?",
+        "Yes. Packages can include rooms, meals and safari bookings, billed together."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Bettiah give students from across West Champaran a quiet place to prepare for exams. Our library software manages seats, shifts, membership fees, attendance and book lending, helping owners run efficient libraries.",
+      "faq": [
+        "Can students reserve seats before arriving from other blocks?",
+        "Yes. Students can reserve and pay online, so their seat is ready when they arrive."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in West Champaran carry sugarcane, grain and goods over long distances, including across the Nepal and UP borders. Our transport software tracks trips, vehicles, drivers, fuel, permits and freight billing, helping operators control costs.",
+      "faq": [
+        "Can we track trips that cross into Nepal?",
+        "Yes. Trips can include border crossings, with documents, charges and freight recorded."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, hospitals, mills and businesses in Bettiah need reliable attendance for staff who may work in different locations across the district. Our attendance software supports biometric and mobile attendance with location, shifts, leave and salary reports.",
+      "faq": [
+        "Can staff at different branches across the district be tracked together?",
+        "Yes. Attendance from all branches is combined into one report."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Bettiah distributors supply retailers across a large district, often with long delivery routes. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, helping distributors plan routes and keep track of payments.",
+      "faq": [
+        "Can we plan delivery routes for distant villages?",
+        "Yes. Orders can be grouped by route, so deliveries are planned efficiently."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Bettiah businesses get enquiries from calls, WhatsApp, ads and walk-ins across West Champaran and beyond. Our lead management software organises them in one place, assigns follow-ups and tracks results, so no enquiry is forgotten.",
+      "faq": [
+        "Can tourism enquiries be tracked separately?",
+        "Yes. Leads can be tagged by type, such as tourism, local or corporate, each with its own follow-up process."
+      ]
+    }
+  }
+}

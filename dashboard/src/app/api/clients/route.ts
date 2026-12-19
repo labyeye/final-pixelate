@@ -2,6 +2,7 @@
 import { creator } from "@/lib/created-by";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
+import { welcomeNewClient } from "@/lib/client-welcome";
 import { requireAuth } from "@/lib/require-auth";
 
 export async function GET(request: Request) {
@@ -41,25 +42,8 @@ export async function POST(request: Request) {
     const created = await svc.createClient({ ...clientData, ...(await creator(auth)) });
     const clientId = String(created._id ?? created.id);
 
-    if (loginEmail && loginPassword) {
-      const userPayload = {
-        name: clientData.name,
-        email: loginEmail,
-        password: loginPassword,
-        role: "client",
-        clientId,
-      };
-      const createdUser = await svc.createUser(userPayload);
-
-      const userId = String(createdUser._id ?? createdUser.id);
-      await svc.updateById("clients", clientId, { userId, loginEmail });
-      return NextResponse.json(
-        { ...created, userId, loginEmail },
-        { status: 201 },
-      );
-    }
-
-    return NextResponse.json(created, { status: 201 });
+    const welcome = await welcomeNewClient({ ...created, _id: clientId }, loginEmail, loginPassword);
+    return NextResponse.json({ ...created, ...welcome }, { status: 201 });
   } catch (e: any) {
     return NextResponse.json(
       { error: e.message || String(e) },

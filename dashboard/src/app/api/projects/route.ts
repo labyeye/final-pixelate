@@ -19,9 +19,10 @@ export async function GET(request: Request) {
       svc.getCollection("users"),
     ]);
     const [items, clients, teamMembers] = await Promise.all([
-      col.find().sort({ createdAt: -1, _id: -1 }).toArray(),
-      clientCol.find().toArray(),
-      usersCol.find({ jobRole: { $exists: true } }).toArray(),
+      // brandLogo is base64 (MBs per project): the list never shows it, edit loads it via /api/projects/[id]
+      col.find({}, { projection: { brandLogo: 0 } }).sort({ createdAt: -1, _id: -1 }).toArray(),
+      clientCol.find({}, { projection: { name: 1 } }).toArray(),
+      usersCol.find({ jobRole: { $exists: true } }, { projection: { name: 1 } }).toArray(),
     ]);
 
     const enrichedItems = items.map((project) => {
@@ -57,7 +58,12 @@ export async function GET(request: Request) {
     });
 
     const me = auth.decoded as any;
-    const visible = me.role === "client" ? enrichedItems.filter((p: any) => me.clientId && String(p.clientId) === String(me.clientId)) : enrichedItems;
+    const visible = me.role === "client"
+      ? enrichedItems
+          .filter((p: any) => me.clientId && String(p.clientId) === String(me.clientId))
+          // team, payouts and internal notes are not for the client
+          .map(({ assignees, workflowSteps, createdBy, ...p }: any) => p)
+      : enrichedItems;
 
     return NextResponse.json(visible, {
       headers: { "Cache-Control": "private, max-age=30, stale-while-revalidate=60" },

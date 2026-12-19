@@ -1,0 +1,151 @@
+{
+  "name": "Motihari",
+  "profile": [
+    "Motihari is the headquarters of East Champaran, where Mahatma Gandhi's 1917 Champaran Satyagraha began; the Gandhi Memorial and Mahatma Gandhi Central University keep that link alive. The town is also the birthplace of George Orwell, and the district contains the Kesaria Stupa, one of the tallest excavated Buddhist stupas in the world.",
+    "East Champaran's most important commercial point is Raxaul, the main road and rail crossing between India and Nepal, facing Birgunj. A large share of India-Nepal trade passes through here, supporting clearing agents, transporters, warehouses and wholesalers, while Motihari itself serves as the district's market, education and healthcare centre."
+  ],
+  "sectors": [
+    "India-Nepal trade (Raxaul)",
+    "Clearing & forwarding",
+    "Transport & warehousing",
+    "Education & coaching",
+    "Hospitals & clinics",
+    "Agri & sugar"
+  ],
+  "areas": [
+    "Chandmari",
+    "Balua Chowk",
+    "Chhatauni",
+    "Agarwa",
+    "Raxaul",
+    "Chakia",
+    "Kesaria",
+    "Sugauli"
+  ],
+  "nearby": ["bettiah", "sitamarhi", "sheohar", "muzaffarpur", "gopalganj"],
+  "visit_faq": [
+    "Can your team visit Motihari or Raxaul?",
+    "Yes. East Champaran is within reach of our Muzaffarpur office, so we can visit for meetings, shoots and training. Ongoing work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Motihari and Raxaul have businesses that deal with customers in two countries: clearing agents, transporters and wholesalers serving Nepali importers, and shops serving shoppers who cross over from Birgunj. We build websites that explain services clearly to both audiences, with Hindi, English and Nepali content where useful, along with local sites for Motihari schools, hospitals and showrooms.",
+      "faq": [
+        "Can a Raxaul clearing agent get clients through a website?",
+        "Yes. A clear website listing services, documentation support, rates on request and contact details helps importers and exporters on both sides of the border find and trust you."
+      ]
+    },
+    "app-development": {
+      "angle": "Raxaul's cross-border trade involves many shipments, documents and parties, and Motihari's schools and clinics serve a large rural district. We build apps for shipment and document tracking, transporter coordination, wholesale ordering by Nepali buyers, and parent and patient communication for Motihari institutions.",
+      "faq": [
+        "Can importers in Nepal track their consignments through an app?",
+        "Yes. We build tracking apps where clients see shipment status, documents and charges for each consignment passing through Raxaul."
+      ]
+    },
+    "software-development": {
+      "angle": "Clearing and forwarding agents, transporters and warehouses around Raxaul handle shipments, customs paperwork, multiple currencies and many clients. We build custom software for job files, document checklists, billing in INR and NPR, warehouse stock and client ledgers, as well as records systems for Motihari schools and hospitals.",
+      "faq": [
+        "Can software handle billing in both Indian and Nepali rupees?",
+        "Yes. We can build billing that supports both currencies with the exchange rate you set, and reports in either currency."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Users in East Champaran include Bhojpuri and Hindi speakers, Nepali customers across the border and university students. We design interfaces that switch languages easily, use clear icons and work on low-cost phones, so traders, parents and patients can all use them comfortably.",
+      "faq": [
+        "Can you design an app in Nepali as well as Hindi?",
+        "Yes. We can add Nepali language screens, which suit businesses with customers from Birgunj and other parts of Nepal."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Motihari businesses can reach customers across East Champaran and in Nepal's Terai towns like Birgunj. We run local SEO, Google Business Profile and Meta ads targeted by district and across the border, for hospitals, showrooms, schools and wholesalers who serve Nepali buyers.",
+      "faq": [
+        "Can we target Facebook ads to customers in Birgunj?",
+        "Yes. Ads can be targeted to locations in Nepal, which helps Raxaul and Motihari businesses that sell to Nepali customers."
+      ]
+    },
+    "content-creation": {
+      "angle": "East Champaran has strong storytelling material: the Gandhi heritage, Kesaria Stupa, Orwell's birthplace and the busy Raxaul border. We create videos, reels and photos for Motihari businesses and institutions, as well as tourism and heritage content, in Hindi, Bhojpuri, English and Nepali.",
+      "faq": [
+        "Can you create heritage videos about Kesaria or Gandhi sites?",
+        "Yes. We produce short documentary-style videos and reels suitable for tourism, education and institutional use."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Raxaul trade businesses and Motihari institutions, an outdated or broken website loses credibility quickly. We provide hosting, backups, security, SSL and regular updates, and keep rates, services and notices current with quick turnaround.",
+      "faq": [
+        "Can our website be accessed easily from Nepal?",
+        "Yes. We host on fast servers with a CDN, so your website loads quickly for visitors in Nepal."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Motihari's schools serve students from across East Champaran, including families with relatives in Nepal. Our school software manages admissions, fees, attendance, exams, transport and parent communication, making school offices more efficient and keeping parents informed.",
+      "faq": [
+        "Can parents pay fees online from Nepal?",
+        "Yes. Payment links can be shared, and fees can be paid through supported methods, with receipts sent instantly."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Motihari prepare students from across the district for medical, engineering, banking and state exams, and Mahatma Gandhi Central University has added to the student population. Our academy software manages enquiries, batches, fees, attendance and tests efficiently.",
+      "faq": [
+        "Can we manage university entrance coaching batches?",
+        "Yes. You can create batches for CUET and other entrance exams, with tests and results tracked."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Motihari and Raxaul see patients from across East Champaran and from Nepal. Our clinic software manages appointments, tokens, records, prescriptions and billing, helping clinics handle crowds and keep patient histories for follow-up care.",
+      "faq": [
+        "Can we keep records for patients from Nepal?",
+        "Yes. Patient records can include addresses and phone numbers from Nepal, and reports can be shared digitally."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Motihari's gyms serve students, young professionals and defence aspirants. Our gym software manages memberships, renewals, payments and attendance, with automated reminders so owners keep members engaged.",
+      "faq": [
+        "Can we track member payments by cash and UPI?",
+        "Yes. Payments by cash, UPI or card are recorded and shown in daily collection reports."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Motihari and Raxaul host traders, transporters, government officials, tourists visiting Kesaria and travellers crossing into Nepal. Our hotel software manages bookings, check-in, ID records including foreign guests, billing, restaurant and housekeeping.",
+      "faq": [
+        "Can we register guests travelling to Nepal?",
+        "Yes. You can record guest ID and travel details and generate the guest register required by authorities."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Motihari serve university and exam-preparation students. Our library software manages seats, shifts, membership fees, attendance and book lending, so owners can run organised, profitable libraries.",
+      "faq": [
+        "Can we manage late-night shifts for students?",
+        "Yes. You can create any number of shifts, including late-night slots, with separate fees."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Raxaul is one of the busiest freight crossings between India and Nepal, and Motihari's transporters handle long-distance and cross-border trips. Our transport software tracks trips, vehicles, drivers, fuel, permits, border charges and freight billing.",
+      "faq": [
+        "Can we track border waiting time and charges?",
+        "Yes. Trips can record border entry and exit times and charges, helping you understand delays and costs."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Warehouses, transport companies, schools and hospitals in Motihari and Raxaul need reliable attendance for staff across shifts and locations. Our attendance software supports biometric and mobile attendance, shifts, leave and salary reports.",
+      "faq": [
+        "Can we track loaders and warehouse staff daily?",
+        "Yes. Daily attendance and wages for loaders and warehouse staff can be recorded and calculated automatically."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Motihari and Raxaul distributors supply retailers across East Champaran and wholesale buyers from Nepal. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, helping distributors serve both domestic and cross-border markets.",
+      "faq": [
+        "Can we manage sales to Nepali wholesalers?",
+        "Yes. You can manage export customers separately, with their own pricing and documentation."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Motihari and Raxaul businesses receive enquiries from Indian and Nepali customers through calls, WhatsApp, ads and walk-ins. Our lead management software organises them, assigns follow-ups and tracks results, so no enquiry is lost.",
+      "faq": [
+        "Can we record leads from Nepali phone numbers?",
+        "Yes. International numbers are supported, and leads can be tagged by country."
+      ]
+    }
+  }
+}

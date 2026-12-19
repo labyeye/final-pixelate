@@ -1,0 +1,158 @@
+{
+  "name": "Purnia",
+  "profile": [
+    "Purnia is the commercial centre of Seemanchal, the north-eastern corner of Bihar bordering West Bengal and Nepal. Its Gulabbagh mandi is one of the largest maize markets in eastern India, where crops from Purnia, Katihar, Araria and Kishanganj are bought and shipped to feed and starch makers across the country.",
+    "The city has grown quickly as a trading, medical and education hub for the region, with Purnea University, a government medical college and a large number of private hospitals and coaching centres. Banana, makhana, jute and vegetable cultivation also support a busy wholesale and transport economy along the NH-27 and NH-31 corridors."
+  ],
+  "sectors": [
+    "Maize trade (Gulabbagh)",
+    "Agri wholesale",
+    "Hospitals & clinics",
+    "Coaching & schools",
+    "Transport & logistics",
+    "Retail & showrooms"
+  ],
+  "areas": [
+    "Line Bazar",
+    "Gulabbagh",
+    "Bhatta Bazar",
+    "Madhubani (Purnia)",
+    "Khuskibagh",
+    "Kasba",
+    "Banmankhi",
+    "Dhamdaha"
+  ],
+  "nearby": [
+    "katihar",
+    "araria",
+    "kishanganj",
+    "saharsa",
+    "madhepura",
+    "bhagalpur"
+  ],
+  "visit_faq": [
+    "Can your team travel to Purnia for meetings?",
+    "Yes. We visit Purnia for project kick-offs, shoots and training when needed. Most design reviews and updates happen over video calls and WhatsApp, so you get quick responses without waiting for a visit."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Purnia's traders deal with buyers from Kolkata, Siliguri and starch and feed plants across India, and those buyers increasingly check a website before sending large orders. We build B2B websites for maize, makhana and agri traders in Gulabbagh, and local websites for hospitals in Line Bazar, coaching centres and showrooms that want customers from all of Seemanchal to find them on Google.",
+      "faq": [
+        "Can a Gulabbagh maize trader benefit from a website?",
+        "Yes. A simple website with your capacity, grades, storage and contact details builds trust with buyers in other states, and it shows up when they search for maize suppliers in Bihar."
+      ]
+    },
+    "app-development": {
+      "angle": "In Purnia, apps are useful for businesses that deal with many small suppliers or customers spread across Seemanchal. We build apps for agri traders recording purchases from farmers, for hospitals offering appointments and reports, for distributors taking orders from rural retailers, and for coaching institutes serving students from Katihar, Araria and Kishanganj.",
+      "faq": [
+        "Can we record daily maize purchases from farmers in an app?",
+        "Yes. Staff can record weight, moisture, rate and payment for each farmer, and the office sees daily purchase totals immediately."
+      ]
+    },
+    "software-development": {
+      "angle": "Purnia's mandi traders, warehouses and transporters handle large volumes with thin margins, and errors in weight, moisture deductions or payments add up quickly. We build custom software for procurement, warehouse stock, dispatch, party ledgers and freight, plus systems for hospitals and schools that need billing and records built around their workflow.",
+      "faq": [
+        "Can software calculate moisture deductions on maize automatically?",
+        "Yes. We can build rules that apply deductions based on moisture and quality readings, so payments to farmers and suppliers are calculated consistently."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Users in Seemanchal speak Hindi, Bangla and local dialects, and many use basic Android phones. We design apps and websites with clear icons, simple Hindi screens and minimal typing, so farmers, rural retailers and patients can use them easily, while giving business owners clean dashboards to see their numbers.",
+      "faq": [
+        "Can you design screens that farmers with little reading experience can use?",
+        "Yes. We use icons, images, voice prompts where useful and very simple flows, and test them with real users from the area."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Purnia businesses compete for customers across Seemanchal, where people travel from villages and smaller towns for hospitals, coaching and shopping. We run local SEO, Google Business Profile and region-targeted Meta ads for Purnia clinics, schools, showrooms and builders, reaching people in Katihar, Araria, Kishanganj and Madhepura who regularly come into Purnia.",
+      "faq": [
+        "Should a Purnia hospital advertise in nearby districts?",
+        "Yes. Many patients travel from surrounding districts, so we target campaigns at those areas and measure which locations generate calls."
+      ]
+    },
+    "content-creation": {
+      "angle": "Purnia's businesses have stories that local audiences relate to: the busy maize trade at Gulabbagh, family-run hospitals, new showrooms and coaching toppers from small towns. We create reels, photos and videos in Hindi for local businesses, and professional content for agri brands that want to show their scale and quality to buyers outside Bihar.",
+      "faq": [
+        "Can you create Hindi video content for our Purnia business?",
+        "Yes. We script and shoot in Hindi, and add Bangla or English subtitles where your audience needs them."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "As more Purnia businesses go online, many end up with sites that are slow, insecure or out of date. We provide hosting, backups, security updates, SSL and content updates for hospitals, schools, traders and shops in Purnia, so your website keeps working and shows current information.",
+      "faq": [
+        "Can you fix our slow website?",
+        "Yes. We check hosting, images, plugins and code, then move or optimise the site so it loads quickly on mobile networks in Seemanchal."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Purnia's private schools have grown fast as families from across Seemanchal look for better education, with many students using school transport from surrounding villages. Our school software manages admissions, fees, attendance, exams, transport and parent communication, reducing office work and keeping parents informed.",
+      "faq": [
+        "Can the school software manage bus routes from villages around Purnia?",
+        "Yes. You can set up routes, stops and vehicles, assign students to each route and track transport fees."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Purnia has become a coaching centre for students across Seemanchal preparing for medical, engineering, banking and government exams. Our academy software manages enquiries, admissions, batches, fees, attendance and tests, helping institutes grow without losing control of dues and student performance.",
+      "faq": [
+        "Can we manage hostel students and day scholars together?",
+        "Yes. You can tag students by type, track hostel fees separately, and keep academic records in one place."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Purnia is the main medical destination for Seemanchal, and clinics in Line Bazar often see very crowded OPDs. Our clinic software manages appointments, tokens, records, prescriptions, lab orders and billing, helping doctors and staff handle high patient volumes and keep histories for follow-up visits.",
+      "faq": [
+        "Can our Purnia clinic manage token numbers on a display screen?",
+        "Yes. Tokens can be shown on a TV screen in the waiting area, and patients get an SMS when their turn is near."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Purnia are growing as fitness becomes popular among students and young professionals. Our gym software tracks members, plans, renewals, payments, attendance and trainers, and sends reminders automatically, so owners do not lose income from missed renewals.",
+      "faq": [
+        "Can we track gym dues for members who pay in instalments?",
+        "Yes. Instalment plans are supported, with reminders for each due date and a record of payments received."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Purnia host traders, medical visitors, officials and wedding guests from across Seemanchal and nearby Bengal. Our hotel software manages bookings, check-in, ID records, GST billing, restaurant orders and housekeeping, helping hotels run smoothly during peak trade and wedding seasons.",
+      "faq": [
+        "Can we manage banquet bookings along with rooms?",
+        "Yes. Banquet halls can be booked with date, package and advance payment, linked to room bookings for wedding parties."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries are popular in Purnia among students preparing for government exams. Our library software manages seat bookings, shifts, fees, attendance and book lending, helping owners run multiple halls and keep payments up to date.",
+      "faq": [
+        "Can we send fee reminders to library members automatically?",
+        "Yes. Members get SMS or WhatsApp reminders before their monthly fee is due."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Purnia is a transport hub for Seemanchal, with trucks moving maize, bananas and goods to Kolkata, Siliguri and other markets. Our transport software tracks trips, vehicles, drivers, fuel, tyres, maintenance and freight billing, so fleet owners can see profits and costs by vehicle and route.",
+      "faq": [
+        "Can we track truck trips from Purnia to Kolkata and Siliguri?",
+        "Yes. Each trip records route, load, freight and expenses, and reports show profit per trip and per vehicle."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Purnia warehouses, hospitals, schools and showrooms employ staff across shifts, and manual registers cause disputes. Our attendance software records attendance by biometric device or mobile, calculates leave and overtime, and generates salary reports.",
+      "faq": [
+        "Can warehouse labour attendance be recorded daily?",
+        "Yes. Daily labour can be marked present each day, with wages calculated automatically for the week or month."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Purnia is the distribution hub for FMCG goods across Seemanchal, supplying retailers in Katihar, Araria and Kishanganj. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, so distributors can manage a wide territory without losing track of payments.",
+      "faq": [
+        "Can we track retailer credit limits across Seemanchal?",
+        "Yes. Each retailer has a credit limit, and the software alerts salesmen before taking orders from parties who are over the limit."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Purnia hospitals, coaching centres, builders and traders get leads from calls, WhatsApp, Facebook and IndiaMART. Our lead management software collects them in one place, assigns them, tracks follow-ups and shows which sources work, so busy teams respond faster.",
+      "faq": [
+        "Can we capture leads from missed calls?",
+        "Yes. Missed calls can be logged as leads and assigned for call-back, so no enquiry is ignored."
+      ]
+    }
+  }
+}

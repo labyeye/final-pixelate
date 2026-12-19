@@ -1,0 +1,151 @@
+{
+  "name": "Bhagalpur",
+  "profile": [
+    "Bhagalpur, on the south bank of the Ganga in East Bihar, is known as India's Silk City. Weavers in Nathnagar, Champanagar and nearby villages have produced tussar silk for centuries, and Bhagalpuri silk sarees and fabric are sold across India and exported. The district also has GI-tagged Zardalu mangoes and Katarni rice.",
+    "The city is the commercial centre for East Bihar and neighbouring parts of Jharkhand, with Tilka Manjhi Bhagalpur University, JLNMCH and an engineering college attracting students and patients from Banka, Munger, Godda and Sahibganj. The ruins of Vikramshila Mahavihara, one of ancient India's great universities, are nearby."
+  ],
+  "sectors": [
+    "Silk weaving & trade",
+    "Handloom exporters",
+    "Mango & rice trade",
+    "Education & coaching",
+    "Hospitals & clinics",
+    "Retail & wholesale"
+  ],
+  "areas": [
+    "Tilkamanjhi",
+    "Nathnagar",
+    "Champanagar",
+    "Adampur",
+    "Khalifabagh",
+    "Barari",
+    "Mirjanhat",
+    "Sabour"
+  ],
+  "nearby": ["banka", "munger", "khagaria", "katihar", "purnia", "lakhisarai"],
+  "visit_faq": [
+    "Can your team visit our unit or shop in Bhagalpur?",
+    "Yes. We travel to Bhagalpur for project kick-offs, product shoots and training when needed. Most design reviews and updates are handled over video calls and WhatsApp, so work keeps moving between visits."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Bhagalpur's silk weavers and traders mostly sell through middlemen in Kolkata, Surat and Delhi, which keeps margins low. A good website lets them reach boutiques, designers and retail buyers directly. We build catalogue and ecommerce websites for silk and handloom businesses, with product photos, fabric details, wholesale enquiry forms and export-ready pages, as well as local websites for schools, clinics and shops that want Bhagalpur customers to find them.",
+      "faq": [
+        "Can a Bhagalpur silk weaver sell directly to buyers outside Bihar through a website?",
+        "Yes. We build silk catalogue websites with retail checkout and wholesale enquiry, product videos, and shipping options, so buyers in other states and abroad can order directly."
+      ]
+    },
+    "app-development": {
+      "angle": "For Bhagalpur, apps work best where buyers and sellers deal repeatedly: a silk trader taking orders from boutiques across India, a weaving cluster coordinating production with dozens of looms, or a coaching institute serving students from Banka and Munger. We build Android and iOS apps with product catalogues, order tracking, payments and notifications, designed to work on the phones local weavers and buyers already use.",
+      "faq": [
+        "Can boutique buyers reorder Bhagalpuri silk through an app?",
+        "Yes. Buyers can browse new designs, see stock, reorder past items and track dispatch, while you manage orders from one dashboard."
+      ]
+    },
+    "software-development": {
+      "angle": "Silk production in Bhagalpur involves yarn procurement, dyeing, weaving on many looms, finishing and dispatch, often recorded only on paper. We build custom software that tracks yarn issued to weavers, pieces received, quality checks, wages and orders, as well as business software for traders, hospitals and educational institutions that need billing, inventory and reporting tailored to their work.",
+      "faq": [
+        "Can software track yarn given to weavers and the fabric they return?",
+        "Yes. We build job-work tracking that records yarn issued, pieces received, wastage and payments for each weaver, so you can reconcile stock and wages accurately."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Selling Bhagalpuri silk online depends on how well the product is shown: fabric texture, drape, colour and the story of the weave. We design product pages, catalogues and app screens that present silk properly for buyers in metros and abroad, and simple, Hindi-friendly interfaces for weavers and staff in Bhagalpur who will use the system every day.",
+      "faq": [
+        "How do you design an online store for silk products?",
+        "We focus on large zoomable images, fabric and weave details, colour accuracy notes and clear sizing for sarees and dupattas, because buyers cannot touch the fabric."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Bhagalpur's biggest marketing opportunity is national: people across India search for genuine Bhagalpuri silk sarees, tussar fabric and handloom stoles. We run Google Shopping, search and Instagram campaigns for silk brands, and local SEO and Google Business Profile work for Bhagalpur schools, hospitals, showrooms and coaching centres that compete for customers from East Bihar.",
+      "faq": [
+        "Can Instagram ads help sell Bhagalpuri silk sarees?",
+        "Yes. Silk performs well visually on Instagram and Facebook. We create ad campaigns with reels and catalogue ads aimed at buyers interested in handloom and ethnic wear across India."
+      ]
+    },
+    "content-creation": {
+      "angle": "The craft behind Bhagalpur silk, from the looms of Nathnagar and Champanagar to hand dyeing and finishing, is exactly the kind of story buyers want to see. We shoot weaving process videos, product photography, model shoots and reels for silk brands, and local content for Bhagalpur businesses timed around Chhath, Durga Puja, weddings and the Shravani Mela season.",
+      "faq": [
+        "Can you film our looms and weavers in Bhagalpur?",
+        "Yes. We shoot on location at weaving units and homes, with respectful, natural footage that shows the craft and the people behind it."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Bhagalpur silk sellers, the website is often the main sales channel to customers in other states, so downtime or a broken checkout means lost orders. We provide secure hosting, backups, payment gateway monitoring, SSL and updates, and we add new product collections or seasonal sarees for you so your catalogue stays current.",
+      "faq": [
+        "Can you upload our new silk collections regularly?",
+        "Yes. Maintenance plans include adding new products, photos and prices, so you only need to send us the details and images."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Bhagalpur has many established schools and new private schools serving families from the city and surrounding blocks such as Sabour, Nathnagar and Kahalgaon. Our school software manages admissions, fees, attendance, timetables, exams, transport and parent updates in Hindi and English, so school offices can serve more parents with less paperwork.",
+      "faq": [
+        "Can the software send exam results to parents in Bhagalpur?",
+        "Yes. Report cards can be shared through the parent app or a link on WhatsApp as soon as marks are approved."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Bhagalpur draws students from across East Bihar and nearby Jharkhand for coaching in medical, engineering, banking and government exams. Our academy software manages enquiries, admissions, batches, fees, online and offline tests and student progress, so institutes can handle students who commute daily from Banka, Munger or Godda as well as those staying in hostels.",
+      "faq": [
+        "Can students who travel in from nearby districts access tests online?",
+        "Yes. Students can take tests and download notes through the app, and results are stored with their classroom performance."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Bhagalpur is a referral centre for East Bihar and parts of Jharkhand, and clinics near JLNMCH and in Tilkamanjhi and Adampur see patients who have travelled long distances. Our clinic software manages appointments, tokens, records, prescriptions, billing and follow-up reminders, helping practices reduce waiting times and keep patient histories complete.",
+      "faq": [
+        "Can our Bhagalpur clinic send follow-up reminders to patients in other districts?",
+        "Yes. The software sends SMS or WhatsApp reminders for follow-up visits and medicine refills to the patient's phone, wherever they live."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Fitness centres in Bhagalpur are growing in areas like Tilkamanjhi and Adampur, serving students and young professionals. Our gym software manages memberships, renewals, attendance, payments and trainers, and sends automatic reminders, so owners can grow their member base without losing track of who has paid.",
+      "faq": [
+        "Can members check in with a QR code at our Bhagalpur gym?",
+        "Yes. Members can check in by QR code or biometric device, and attendance is recorded automatically against their membership."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Bhagalpur host silk buyers, government and university visitors, patients' families and wedding guests, as well as pilgrims during the Shravani Mela when Kanwariyas pass through the region towards Sultanganj. Our hotel software manages bookings, check-ins, billing, restaurant orders and housekeeping, keeping rooms and payments in order during busy periods.",
+      "faq": [
+        "Can we manage our Bhagalpur hotel's restaurant and rooms together?",
+        "Yes. Restaurant bills can be added to the guest's room account and settled at check-out in one GST invoice."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Bhagalpur's university and college community supports many reading halls and self-study libraries for competitive exam aspirants. Our library software manages seats, shifts, membership fees, attendance and book lending, so owners can run their libraries efficiently and students can reserve seats without arguments over who sits where.",
+      "faq": [
+        "Can we run a university-style book library and a self-study hall in one system?",
+        "Yes. The software supports book cataloguing, issue and return, as well as seat-based memberships for study halls."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Bhagalpur's transport sector moves silk and fabric to railheads, agricultural produce to markets and goods between East Bihar and Jharkhand. Our transport software tracks trips, vehicles, drivers, fuel, maintenance and freight billing, helping fleet owners and school bus operators manage costs and see which routes are profitable.",
+      "faq": [
+        "Can we record parcel dispatches of silk to other cities?",
+        "Yes. Each consignment can be logged with party, destination, freight and delivery status, so you can track dispatches and outstanding payments."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Bhagalpur businesses such as weaving units, hospitals, schools and showrooms often struggle with manual attendance and wage calculations. Our attendance software records staff check-ins by biometric device or mobile, calculates shifts, overtime and leave, and creates salary reports, so wage disputes at the end of the month are reduced.",
+      "faq": [
+        "Can we track piece-rate weavers and salaried staff together?",
+        "Yes. You can keep salaried staff on attendance-based pay and record piece-rate workers separately with output-based wages."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Bhagalpur is the distribution centre for FMCG goods supplied to retailers in Bhagalpur, Banka and parts of Godda and Sahibganj in Jharkhand. Our FMCG software manages stock, salesman orders, beat plans, schemes, retailer credit and deliveries, so distributors can serve a wide area and keep track of outstanding payments across two states.",
+      "faq": [
+        "Can we handle GST for retailers in both Bihar and Jharkhand?",
+        "Yes. The software applies the correct GST type for interstate and intrastate sales automatically when invoices are created."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Silk traders in Bhagalpur get enquiries from IndiaMART, Instagram, WhatsApp and trade contacts all over India, while local schools, clinics and builders get leads from ads and walk-ins. Our lead management software brings these together, assigns them to the right person, and tracks follow-ups and outcomes, so bulk silk enquiries and local leads are not missed.",
+      "faq": [
+        "Can IndiaMART silk enquiries reach our Bhagalpur team automatically?",
+        "Yes. IndiaMART leads are pulled into the software automatically and assigned to a salesperson with a reminder to respond."
+      ]
+    }
+  }
+}

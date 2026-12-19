@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import * as svc from "@/lib/services";
+import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
 import { requireRole } from "@/lib/require-auth";
 import { writeAuditLog } from "@/lib/audit";
 
@@ -13,10 +14,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid reminder date" }, { status: 400 });
   }
   const invoices = await svc.getCollection("invoices");
-  const dueInvoices = await invoices.find({
-    status: { $nin: ["PAID", "CANCELLED", "CANCELED"] },
-    dueDate: { $lte: new Date(now.getTime() + 3 * 86400000) },
-  }).toArray();
+  const open = await invoices.find({ status: { $nin: ["PAID", "CANCELLED", "CANCELED", "DRAFT"] } }).toArray();
+  // dueDate is stored as a string or a Date, so compare here
+  const dueInvoices = open.filter((i: any) => i.dueDate && new Date(i.dueDate).getTime() <= now.getTime() + 3 * 86400000);
   let sent = 0;
   let queued = 0;
   const EMAIL = process.env.EMAIL;
@@ -26,7 +26,9 @@ export async function POST(request: NextRequest) {
     : null;
 
   for (const invoice of dueInvoices) {
-    const balance = Math.max(0, Number(invoice.amount || 0) - Number(invoice.paidAmount || 0) - Number(invoice.creditNoteAmount || 0));
+    const balance = Math.max(0, getInvoicePaymentSummary(invoice as any).due - Number(invoice.creditNoteAmount || 0));
+    // one reminder per invoice per day
+    if ((invoice.reminders || []).some((r: any) => new Date(r.at).toDateString() === now.toDateString())) continue;
     if (balance <= 0) continue;
     let client: any = null;
     if (invoice.clientId) client = await svc.findById("clients", String(invoice.clientId));
@@ -36,19 +38,25 @@ export async function POST(request: NextRequest) {
       balance,
       kind: invoice.dueDate && new Date(invoice.dueDate) < now ? "overdue" : "due-soon",
     };
+    if (transporter && client?.email) {
+      try {
+        await transporter.sendMail({
+          from: `"Pixelate Nest" <${EMAIL}>`,
+          to: client.email,
+          subject: `Payment reminder: ${invoice.invoiceNo || invoice.id}`,
+          text: `Your balance of INR ${balance.toLocaleString("en-IN")} is due. Please make the payment.`,
+        });
+        sent++;
+      } catch (e) {
+        console.error("[invoice-reminders] send failed:", invoice.invoiceNo, e);
+        continue; // not recorded, so the next run tries again
+      }
+    }
     await invoices.updateOne(
       { _id: invoice._id },
       { $push: { reminders: reminder } as any, $set: { updatedAt: now } },
     );
     queued++;
-    if (transporter && client?.email) {
-      await transporter.sendMail({
-        from: `"Pixelate Nest" <${EMAIL}>`,
-        to: client.email,
-        subject: `Payment reminder: ${invoice.invoiceNo || invoice.id}`,
-        text: `Your balance of INR ${balance.toLocaleString("en-IN")} is due. Please make the payment.`,
-      }).then(() => sent++);
-    }
   }
   await writeAuditLog({
     actorId: String((auth.decoded as any).id),

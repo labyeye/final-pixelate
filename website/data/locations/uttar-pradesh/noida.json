@@ -1,0 +1,153 @@
+{
+  "name": "Noida",
+  "profile": [
+    "Noida, in Gautam Buddh Nagar district, is one of India's main IT, electronics and startup hubs. IT and ITES companies fill Sectors 62, 63 and the offices along the Noida-Greater Noida Expressway, and the city has become a centre of mobile and electronics manufacturing, including one of the world's largest smartphone factories.",
+    "Planned sectors, high-rise housing in Noida Extension and Greater Noida, malls around Sector 18 and the upcoming Noida International Airport at Jewar keep real estate, retail and services growing quickly. Noida's customers are young, digital-first and used to comparing many options online, which makes it a demanding market for any business."
+  ],
+  "sectors": [
+    "IT & ITES",
+    "Electronics manufacturing",
+    "Startups & SaaS",
+    "Real estate",
+    "Schools & coaching",
+    "Healthcare",
+    "Retail & F&B"
+  ],
+  "areas": [
+    "Sector 18",
+    "Sector 62",
+    "Sector 63",
+    "Noida Extension",
+    "Sector 50",
+    "Sector 137",
+    "Greater Noida",
+    "Sector 76",
+    "Expressway sectors"
+  ],
+  "nearby": ["ghaziabad", "meerut", "aligarh", "agra", "mathura"],
+  "visit_faq": [
+    "Do you work with Noida companies remotely?",
+    "Yes. Our Noida clients mostly work with us over video calls, shared project boards and WhatsApp, with sprint demos every week or two. For larger engagements we plan in-person workshops in Noida or Delhi NCR."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Noida buyers judge a business by its website before anything else, whether it is a SaaS startup in Sector 62, a builder in Noida Extension or a clinic in Sector 50. We build fast, SEO-ready websites and web apps with clean design, strong Core Web Vitals, lead forms connected to your CRM and analytics from day one, for companies that need to compete with well-funded rivals.",
+      "faq": [
+        "Can you build a website for a Noida SaaS startup that converts trial sign-ups?",
+        "Yes. We build product websites with clear positioning, pricing pages, demo and trial flows, and analytics that show where visitors drop off, so you can improve sign-up rates."
+      ]
+    },
+    "app-development": {
+      "angle": "Noida has a large population of tech-savvy residents and many startups building app-first products. We build Android, iOS and cross-platform apps for startups shipping MVPs, residential societies managing visitors and maintenance, clinics and diagnostic chains, and real estate developers keeping buyers updated on construction in Noida Extension and along the Expressway.",
+      "faq": [
+        "Can you build an MVP for our Noida startup quickly?",
+        "Yes. We scope the smallest useful version, build it in short sprints with weekly demos, and set up analytics so you can test with real users and raise funding with evidence."
+      ]
+    },
+    "software-development": {
+      "angle": "Noida's electronics manufacturers, IT services firms and growing companies often need software that off-the-shelf tools do not cover. We build custom ERPs, production and quality tracking for manufacturing units in Phase 2 and Sector 63, internal tools and dashboards for IT companies, and SaaS platforms for startups, with clean code, documentation and handover.",
+      "faq": [
+        "Can you integrate our custom software with existing tools like Tally or Zoho?",
+        "Yes. We build integrations with accounting, CRM and HR tools through their APIs, so data flows without manual re-entry."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Noida's startups compete for users who already use the best apps in the world. We provide UX research, wireframes, design systems and high-fidelity prototypes, run usability tests with real users, and work closely with your developers in Figma, so products launched from Noida look and feel world class.",
+      "faq": [
+        "Can you create a design system for our Noida product team?",
+        "Yes. We build Figma design systems with components, tokens and documentation that your designers and developers can use consistently."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Noida marketing ranges from B2B lead generation for IT and SaaS companies to local campaigns for clinics, gyms, restaurants and real estate in specific sectors. We run search, LinkedIn and Meta campaigns, SEO and content, and set up proper conversion tracking, so you can see cost per qualified lead rather than just clicks.",
+      "faq": [
+        "Can you generate B2B leads for a Noida IT services company?",
+        "Yes. We combine LinkedIn campaigns, search ads, SEO content and landing pages for specific services, and track leads through to qualified opportunities."
+      ]
+    },
+    "content-creation": {
+      "angle": "Noida audiences respond to polished, authentic content. We produce product demos and explainer videos for startups, office and culture content for hiring, sample flat walkthroughs for real estate, and reels for restaurants, gyms and salons around Sector 18 and the big malls.",
+      "faq": [
+        "Can you make an explainer video for our Noida SaaS product?",
+        "Yes. We script, design and animate explainer videos that show your product clearly, suitable for your website, ads and sales decks."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Noida companies, downtime affects sales, sign-ups and reputation immediately. We provide cloud hosting on AWS or similar platforms, uptime monitoring, backups, security patches, SSL and CDN, along with ongoing content and feature updates under a clear support agreement.",
+      "faq": [
+        "Can you host our web app on AWS and handle scaling?",
+        "Yes. We set up AWS hosting with autoscaling, monitoring, backups and security, and manage it so your team can focus on the product."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Noida's private schools serve parents who expect app-based communication, online payments and transparency. Our school software manages admissions, fees, attendance, timetables, exams, transport with GPS, and parent communication, and suits large schools in sectors like 44, 50 and 132 as well as newer schools in Noida Extension.",
+      "faq": [
+        "Can Noida parents track the school bus live?",
+        "Yes. With GPS devices or driver phones, parents see the bus location and get alerts near their stop."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Noida has a large coaching and skilling market, from JEE and NEET institutes to coding bootcamps and professional certification courses for IT workers. Our academy software manages enquiries, batches, fees, online and offline classes, tests and certificates, with student and parent apps.",
+      "faq": [
+        "Can we run online and classroom batches together?",
+        "Yes. Batches can be online, offline or hybrid, with attendance, tests and fees managed in one system."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Noida serve busy professionals who expect online booking, short waits and digital prescriptions. Our clinic software manages appointments, patient records, e-prescriptions, lab orders, billing and teleconsultations, suiting clinics and polyclinics across sectors and in Noida Extension's growing residential areas.",
+      "faq": [
+        "Can our Noida clinic offer video consultations?",
+        "Yes. Patients can book and pay for video consultations, and prescriptions are sent digitally after the call."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Noida's gyms, fitness studios and yoga centres compete for members in dense residential sectors and inside large societies. Our gym software handles memberships, class bookings, personal training, QR check-ins, renewals and payments, with a member app that matches what Noida residents expect.",
+      "faq": [
+        "Can members book group classes from an app?",
+        "Yes. Members can see class schedules, book or cancel slots, and get reminders before class."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels and serviced apartments in Noida host corporate travellers, consultants on long projects, visitors to the Expo Centre and wedding guests. Our hotel software handles corporate accounts, long stays, OTA channels, GST billing, restaurant orders and housekeeping.",
+      "faq": [
+        "Can we bill corporate clients monthly?",
+        "Yes. Stays can be billed to company accounts with consolidated monthly GST invoices."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries and co-study spaces in Noida serve UPSC aspirants, competitive exam students and remote workers who need quiet space. Our library software manages seat bookings, shifts, memberships, payments, access control and amenities such as lockers and Wi-Fi.",
+      "faq": [
+        "Can we manage lockers along with seats?",
+        "Yes. Lockers can be assigned and billed alongside seat memberships."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Noida's factories, warehouses and IT companies depend on goods transport and employee transport. Our transport software tracks vehicles, trips, drivers, fuel, maintenance and billing, and can manage employee cab routes and corporate transport contracts.",
+      "faq": [
+        "Can we manage employee cab routes for a Noida IT company?",
+        "Yes. Routes, pickups, vehicles and drivers can be planned and tracked, with trip reports for billing."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Noida's factories run multiple shifts with large workforces, while IT companies have hybrid teams. Our attendance software supports biometric and face recognition terminals, mobile and geo-fenced attendance, shift rosters, overtime and leave, and integrates with payroll.",
+      "faq": [
+        "Can we manage hybrid work attendance?",
+        "Yes. Employees can mark office or remote attendance, with rules and reports for each."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "FMCG distributors in Noida supply modern retail, kirana stores and housing society shops across a dense, fast-growing area. Our FMCG software handles beat plans, mobile ordering, multi-godown stock, schemes, retailer credit and delivery tracking.",
+      "faq": [
+        "Can we supply both modern trade and kirana stores?",
+        "Yes. Separate price lists, schemes and order flows can be set for each channel."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Noida businesses get leads from Google, Meta, LinkedIn, property portals, IndiaMART and websites, and the fastest response often wins. Our lead management software captures leads from all sources, assigns them automatically, tracks follow-ups and pipeline stages, and integrates with your existing tools.",
+      "faq": [
+        "Can the lead software integrate with our website forms and ads?",
+        "Yes. Website forms, Facebook and Google lead ads, and portals can all push leads into the software automatically."
+      ]
+    }
+  }
+}

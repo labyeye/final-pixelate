@@ -1,0 +1,152 @@
+{
+  "name": "Bareilly",
+  "profile": [
+    "Bareilly, in the Rohilkhand region of western UP, is known for zari-zardozi embroidery, cane and bamboo furniture, surma and the manja used in kite flying. It is also home to the Dargah Ala Hazrat, an important centre of the Barelvi movement whose annual Urs draws large numbers of visitors.",
+    "The city hosts the Indian Veterinary Research Institute at Izatnagar, a large army cantonment and MJP Rohilkhand University, and serves as the commercial centre for Pilibhit, Badaun, Shahjahanpur and the Uttarakhand foothills. Agriculture, sugar, food processing and wholesale trade form the backbone of its economy."
+  ],
+  "sectors": [
+    "Zari-zardozi embroidery",
+    "Cane & bamboo furniture",
+    "Wholesale trade",
+    "Education & coaching",
+    "Healthcare",
+    "Food processing"
+  ],
+  "areas": [
+    "Civil Lines",
+    "Rajendra Nagar",
+    "Izatnagar",
+    "Subhash Nagar",
+    "Kutubkhana",
+    "DD Puram",
+    "Pilibhit Bypass Road",
+    "Prem Nagar",
+    "Cantt"
+  ],
+  "nearby": ["moradabad", "lucknow", "aligarh", "saharanpur"],
+  "visit_faq": [
+    "Do you work with Bareilly businesses remotely?",
+    "Yes. Bareilly projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Bareilly's zari-zardozi workshops and cane furniture makers mostly sell through middlemen, while boutiques, wedding designers and home decor buyers increasingly look for makers online. We build catalogue and ecommerce websites for embroidery and furniture businesses, and local websites for Bareilly schools, coaching centres, clinics and shops in Civil Lines and Rajendra Nagar.",
+      "faq": [
+        "Can a Bareilly zardozi workshop sell directly to designers through a website?",
+        "Yes. We build portfolio and catalogue sites showing embroidery work, customisation options and enquiry forms, so boutiques and designers can contact you directly."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Bareilly businesses manage repeat orders from retailers across Rohilkhand and Uttarakhand, coordinate home-based embroidery workers, and keep coaching students and school parents informed. We build Android and iOS apps tailored to each use.",
+      "faq": [
+        "Can boutiques order custom zardozi work through an app?",
+        "Yes. Boutiques can share designs, choose materials, approve samples and track orders."
+      ]
+    },
+    "software-development": {
+      "angle": "Zari-zardozi production involves fabric, threads, beads and many artisans working on job basis, while cane furniture makers manage raw material, orders and finishing. We build custom software for job work, materials, orders and payments, as well as wholesale billing and inventory for Bareilly traders.",
+      "faq": [
+        "Can software track embroidery pieces with artisans?",
+        "Yes. We record materials issued, pieces completed, quality checks and payments for each artisan."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Bareilly's crafts need online presentation that shows detail and craftsmanship, while local users prefer simple Hindi and Urdu interfaces. We design image-rich catalogues and stores, and easy-to-use apps for local customers.",
+      "faq": [
+        "Can you design product pages for embroidered garments?",
+        "Yes. Close-up galleries and detailed descriptions help buyers appreciate the work."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Bareilly businesses can reach customers across Rohilkhand and the Uttarakhand foothills, and craft businesses can reach buyers nationwide. We run local SEO, Google Business Profile and ads for schools, clinics and shops, and Instagram and search campaigns for zardozi and furniture brands.",
+      "faq": [
+        "Can we target customers in Pilibhit and Badaun?",
+        "Yes. Ads can target nearby districts where customers travel to Bareilly."
+      ]
+    },
+    "content-creation": {
+      "angle": "Bareilly's zardozi artisans and cane furniture workshops offer beautiful craft content. We create process videos, product photography and reels for craft businesses, and content for local schools, clinics and shops.",
+      "faq": [
+        "Can you film zardozi embroidery up close?",
+        "Yes. Macro shots of embroidery work make compelling content."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Bareilly businesses need reliable websites that stay updated. We provide hosting, backups, security, SSL and regular content updates.",
+      "faq": [
+        "Can you update our product catalogue?",
+        "Yes. Catalogue updates are included."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Bareilly's schools serve families in the city, the cantonment and surrounding districts. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can we send notices in Hindi and Urdu?",
+        "Yes. Multilingual notices are supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Bareilly coaching institutes prepare students from Rohilkhand and the Uttarakhand foothills for NEET, JEE, NDA, CDS, UP Police and other exams. Our academy software manages enquiries, batches, fee instalments, attendance and mock tests with rankings, and sends parents SMS updates.",
+      "faq": [
+        "Can we run defence exam coaching batches?",
+        "Yes. Dedicated batches and tests can be created."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Bareilly is a medical centre for Rohilkhand, and clinics see patients from Pilibhit, Badaun, Shahjahanpur and Uttarakhand. Our clinic software manages appointments, tokens, records, prescriptions and billing.",
+      "faq": [
+        "Can patients from other districts book appointments?",
+        "Yes. Patients can book by phone or online."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Bareilly's gyms serve students from Rohilkhand University and coaching centres, young people preparing for army and police recruitment near the cantonment, and professionals in Civil Lines and DD Puram. Our gym software tracks memberships, renewals, payments and attendance, and lets trainers log physical test practice.",
+      "faq": [
+        "Can we send renewal reminders?",
+        "Yes. Reminders are sent automatically."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Bareilly hotels host traders from Pilibhit, Badaun and Uttarakhand, army visitors, IVRI guests, travellers heading to Nainital, crowds during the Urs at Dargah Ala Hazrat and wedding parties. Our hotel software handles group and advance bookings, ID capture, banquets, billing and housekeeping.",
+      "faq": [
+        "Can we manage bookings during the Urs?",
+        "Yes. Group and advance bookings are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls near Rohilkhand University and in Rajendra Nagar serve students preparing for UPSSSC, UP Police, teacher and banking exams. Our library software manages seat allocation by shift, monthly fees, entry records and book issue across multiple halls, with automatic fee reminders.",
+      "faq": [
+        "Can we manage multiple shifts?",
+        "Yes. Any number of shifts can be set."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Bareilly transporters move goods between western UP and Uttarakhand through Haldwani and Rudrapur, with permits and hill routes to manage. Our transport software records trips, permits, tolls, fuel, driver advances and freight dues, and reminds owners about document renewals.",
+      "faq": [
+        "Can we track trips into Uttarakhand?",
+        "Yes. Interstate trips with permits are supported."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Zardozi workshops in Bareilly pay artisans by piece, while food processing units, schools and clinics need monthly salaries. Our attendance software records attendance and output, calculates piece-rate and salaried wages, and produces clear reports.",
+      "faq": [
+        "Can we track artisan output?",
+        "Yes. Output-based wages can be calculated."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Bareilly is a distribution centre for Rohilkhand, supplying retailers in Pilibhit, Badaun, Shahjahanpur and the Uttarakhand foothills. Our FMCG software manages multi-district beats, salesman orders, schemes, credit limits and deliveries, and handles interstate GST for Uttarakhand retailers.",
+      "faq": [
+        "Can we manage distribution to several districts?",
+        "Yes. Routes across districts are supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Bareilly businesses receive enquiries from boutiques and wedding designers for zardozi work, from furniture buyers, from patients in nearby districts and from local customers. Our lead management software sorts B2B and retail enquiries, assigns them, reminds staff to follow up and tracks results.",
+      "faq": [
+        "Can we track boutique enquiries?",
+        "Yes. B2B leads can be tracked separately."
+      ]
+    }
+  }
+}

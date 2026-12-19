@@ -1,0 +1,151 @@
+{
+  "name": "Madhubani",
+  "profile": [
+    "Madhubani gives its name to Madhubani or Mithila painting, the GI-tagged folk art traditionally painted by women on walls and now on paper, cloth and products sold worldwide. Villages such as Jitwarpur and Ranti are home to many celebrated artists, including several Padma Shri awardees, and the art is visible across the town, even on Madhubani railway station.",
+    "The district borders Nepal at Jaynagar, where a rail line now runs to Janakpur, and its ponds produce a large share of Mithila makhana. Agriculture, makhana, handicrafts and remittances from family members working elsewhere form the backbone of the economy, with Madhubani town and Jhanjharpur serving as the main markets."
+  ],
+  "sectors": [
+    "Mithila painting & handicrafts",
+    "Makhana",
+    "Agriculture",
+    "Border trade (Jaynagar)",
+    "Schools & coaching",
+    "Retail"
+  ],
+  "areas": [
+    "Madhubani town",
+    "Jitwarpur",
+    "Ranti",
+    "Jaynagar",
+    "Jhanjharpur",
+    "Benipatti",
+    "Rajnagar",
+    "Pandaul"
+  ],
+  "nearby": ["darbhanga", "sitamarhi", "supaul", "samastipur", "saharsa"],
+  "visit_faq": [
+    "Can your team visit Madhubani or the painting villages?",
+    "Yes. We visit Madhubani for meetings and shoots, including artists' villages like Jitwarpur and Ranti. Ongoing work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Madhubani's artists and craft businesses can sell directly to buyers in India and abroad instead of depending on middlemen and exhibitions. We build online stores and portfolio websites for Mithila painting artists, craft collectives and makhana businesses, with high-quality artwork galleries, artist stories, secure payments and international shipping, as well as local websites for Madhubani schools and clinics.",
+      "faq": [
+        "Can a Madhubani painting artist sell artwork internationally through a website?",
+        "Yes. We build artist websites with galleries, prices, artist profiles and international payment and shipping options, so collectors abroad can buy directly."
+      ]
+    },
+    "app-development": {
+      "angle": "Madhubani's craft sector has many artists working from home in different villages, and buyers who want custom pieces. We build apps for artist collectives to manage commissions and orders, for makhana traders to record purchases, and for schools and clinics to communicate with families across the district.",
+      "faq": [
+        "Can buyers commission custom Madhubani paintings through an app?",
+        "Yes. Buyers can choose size, theme and colours, pay an advance and track progress, while artists receive and manage commissions in the app."
+      ]
+    },
+    "software-development": {
+      "angle": "Craft collectives and NGOs in Madhubani work with hundreds of artists, tracking materials issued, pieces completed, quality checks and payments. We build custom software for artist registers, job work, inventory, orders and fair payments, and systems for makhana processors and local institutions.",
+      "faq": [
+        "Can software help us pay artists fairly and on time?",
+        "Yes. We build systems that record each artist's completed work and calculate payments automatically, with clear statements for every artist."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Madhubani's visual heritage deserves digital design that respects it. We design online stores, catalogues and brand identities that use Mithila art thoughtfully and present it to global buyers, along with simple Hindi and Maithili interfaces for artists and local users.",
+      "faq": [
+        "Can you design a website that reflects Mithila art without looking cluttered?",
+        "Yes. We use the art as a focal point with clean layouts, so the paintings stand out and the site stays easy to use."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "People around the world search for authentic Madhubani paintings, sarees and gifts, but much of what they find is mass-printed copies. We run Instagram, Google Shopping and search campaigns that help genuine Madhubani artists and businesses reach collectors, interior designers and gift buyers, along with local marketing for Madhubani schools, clinics and shops.",
+      "faq": [
+        "How can genuine Madhubani artists stand out from printed copies online?",
+        "By showing the artist, the process and the GI authenticity clearly. We create campaigns and content that highlight originality, which buyers value."
+      ]
+    },
+    "content-creation": {
+      "angle": "The process of Madhubani painting, from natural colours to bamboo-stick brushes and the stories in each motif, is fascinating to audiences everywhere. We create artist profile videos, process reels, product photography and storytelling content for artists, collectives and craft brands, plus local content for Madhubani businesses.",
+      "faq": [
+        "Can you film artists painting in their homes in Jitwarpur?",
+        "Yes. We shoot respectfully on location, capturing the process and the artist's story for websites and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Madhubani artists and craft businesses, a broken online store or payment page means lost international orders. We provide secure hosting, payment monitoring, backups, SSL and regular updates, and add new artworks and collections so your store stays fresh.",
+      "faq": [
+        "Can you upload new paintings to our store regularly?",
+        "Yes. Send us photos and details, and we will add them to your store as part of maintenance."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Madhubani serve students from the town and villages across the district, many with parents working elsewhere. Our school software manages admissions, fees, attendance, exams and transport, keeping parents updated through an app and SMS.",
+      "faq": [
+        "Can we run art or activity clubs alongside regular classes?",
+        "Yes. Activities and clubs can be added, with attendance and fees managed separately."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Madhubani's academies include exam coaching institutes and art training centres teaching Mithila painting to students, including foreign learners. Our academy software manages enquiries, batches, fees, attendance and progress for both academic and art courses.",
+      "faq": [
+        "Can we manage Mithila painting workshops for visiting students?",
+        "Yes. Short workshops can be created with bookings, fees and attendance, alongside regular courses."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Madhubani serve patients from across the district and nearby Nepal. Our clinic software manages appointments, tokens, records, prescriptions and billing, helping clinics reduce waiting times and keep proper patient histories.",
+      "faq": [
+        "Can patients receive reminders for follow-up visits?",
+        "Yes. SMS or WhatsApp reminders are sent automatically before follow-up dates."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Madhubani serve a young population focused on fitness and recruitment tests. Our gym software manages memberships, renewals, payments and attendance, with reminders that help reduce lapsed memberships.",
+      "faq": [
+        "Can we see daily gym collections?",
+        "Yes. Daily reports show collections by payment method and plan."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Madhubani host art buyers, researchers, tourists visiting painting villages, officials and wedding guests. Our hotel software manages bookings, check-in, ID records including foreign guests, billing and housekeeping, helping hotels serve diverse visitors.",
+      "faq": [
+        "Can we offer art village tours as add-ons to stays?",
+        "Yes. Tours and experiences can be added to bookings and billed together."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Madhubani give exam aspirants a quiet space to prepare. Our library software manages seats, shifts, membership fees, attendance and book lending, helping owners run organised libraries.",
+      "faq": [
+        "Can we restrict entry to paid members?",
+        "Yes. QR or biometric entry allows only members with active plans."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Madhubani carry makhana, produce and goods, including trade through Jaynagar to Nepal. Our transport software tracks trips, vehicles, drivers, fuel, permits and billing, helping operators control costs.",
+      "faq": [
+        "Can we track goods moving through Jaynagar to Nepal?",
+        "Yes. Cross-border trips can record documents, charges and delivery details."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Schools, clinics, craft centres and shops in Madhubani need reliable attendance for staff. Our attendance software records attendance by biometric device or mobile, calculates leave and overtime, and produces salary reports.",
+      "faq": [
+        "Can artists working from home log their work hours?",
+        "Yes. Artists can log work or output through the app, which suits home-based workers."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Madhubani distributors supply retailers across the district and border areas. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, helping distributors manage large rural territories.",
+      "faq": [
+        "Can we see which products sell best in each area?",
+        "Yes. Sales reports by area and product show what sells where."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Madhubani artists and businesses get enquiries from Instagram, WhatsApp, exhibitions and international buyers, as well as local customers. Our lead management software organises all enquiries, assigns follow-ups and tracks results, so valuable orders are not missed.",
+      "faq": [
+        "Can we track enquiries from international art buyers?",
+        "Yes. Leads can be tagged by country and source, so international enquiries get timely follow-up."
+      ]
+    }
+  }
+}

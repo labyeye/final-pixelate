@@ -5,7 +5,9 @@ const reelSound = (function () {
   let ctx = null;
   let buf = null; // /assets/sounds/reel-next.mp3 if it exists, else the synthesized tick below
   let on = true;
-  try { on = localStorage.getItem("reelsSound") !== "off"; } catch (e) {}
+  try {
+    on = localStorage.getItem("reelsSound") !== "off";
+  } catch (e) {}
   function unlock() {
     if (!ctx) {
       const A = window.AudioContext || window.webkitAudioContext;
@@ -25,11 +27,18 @@ const reelSound = (function () {
     addEventListener(ev, unlock, { passive: true }),
   );
   return {
-    get on() { return on; },
+    get on() {
+      return on;
+    },
     set(v) {
       on = v;
-      try { localStorage.setItem("reelsSound", v ? "on" : "off"); } catch (e) {}
-      if (v) { unlock(); this.tick(); }
+      try {
+        localStorage.setItem("reelsSound", v ? "on" : "off");
+      } catch (e) {}
+      if (v) {
+        unlock();
+        this.tick();
+      }
     },
     tick() {
       if (!on || !ctx || ctx.state !== "running") return;
@@ -110,7 +119,9 @@ function renderReels(reels) {
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
   const playing = new IntersectionObserver((list) =>
     list.forEach(({ target, isIntersecting }) =>
-      isIntersecting ? target.play().catch(() => {}) : target.pause()));
+      isIntersecting ? target.play().catch(() => {}) : target.pause(),
+    ),
+  );
   const cards = items.map((it) => {
     const a = document.createElement(it.link ? "a" : "div");
     a.className = "arc-card";
@@ -120,7 +131,8 @@ function renderReels(reels) {
       a.rel = "noopener";
     }
     // muted preview at /assets/reels/<instagram code>.mp4; no file = thumbnail stays
-    const code = (it.link.match(/instagram\.com\/(?:p|reel|reels)\/([\w-]+)/) || [])[1];
+    const code = (it.link.match(/instagram\.com\/(?:p|reel|reels)\/([\w-]+)/) ||
+      [])[1];
     const media = document.createElement(code ? "video" : "img");
     if (code) {
       media.muted = media.loop = media.playsInline = true;
@@ -136,7 +148,10 @@ function renderReels(reels) {
     a.appendChild(media);
     if (it.link) {
       const via = reelPlatform(it.link);
-      a.setAttribute("aria-label", "Watch " + it.name + " reel" + (via ? " on " + via : ""));
+      a.setAttribute(
+        "aria-label",
+        "Watch " + it.name + " reel" + (via ? " on " + via : ""),
+      );
       const ov = document.createElement("span");
       ov.className = "arc-play";
       ov.setAttribute("aria-hidden", "true");
@@ -170,12 +185,16 @@ function renderReels(reels) {
       ch = cards[0].offsetHeight;
     const R = Math.min(600, (w - ch) / 2);
     arc.style.height = R + ch + "px";
-    let best = 1e9, bestI = 0;
+    let best = 1e9,
+      bestI = 0;
     cards.forEach((c, i) => {
       // angle from the top of the wheel, wrapped to [-total/2, total/2)
       const d =
         ((((i * STEP + turn + total / 2) % total) + total) % total) - total / 2;
-      if (Math.abs(d) < best) { best = Math.abs(d); bestI = i; }
+      if (Math.abs(d) < best) {
+        best = Math.abs(d);
+        bestI = i;
+      }
       const rad = (d * Math.PI) / 180;
       c.style.visibility = Math.abs(d) > 105 ? "hidden" : "";
       c.style.transform =
@@ -195,7 +214,10 @@ function renderReels(reels) {
     last = t;
     if (goal !== null && !mobile.matches) {
       turn += (goal - turn) * Math.min(1, dt * 0.012);
-      if (Math.abs(goal - turn) < 0.05) { turn = goal; goal = null; }
+      if (Math.abs(goal - turn) < 0.05) {
+        turn = goal;
+        goal = null;
+      }
       const top = place();
       if (top !== topIdx) {
         if (topIdx !== -1) reelSound.tick();
@@ -233,7 +255,10 @@ function renderReels(reels) {
       return;
     }
     const base = goal !== null ? goal : turn;
-    goal = (dir > 0 ? Math.floor(base / STEP + 1e-6) + 1 : Math.ceil(base / STEP - 1e-6) - 1) * STEP;
+    goal =
+      (dir > 0
+        ? Math.floor(base / STEP + 1e-6) + 1
+        : Math.ceil(base / STEP - 1e-6) - 1) * STEP;
   }
   arc.querySelector(".reel-next").addEventListener("click", () => step(1));
   arc.querySelector(".reel-prev").addEventListener("click", () => step(-1));

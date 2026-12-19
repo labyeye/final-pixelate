@@ -1,9 +1,9 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/services/route.js")
-R.c("server/chunks/node_modules_next_6eae9417._.js")
-R.c("server/chunks/node_modules_@opentelemetry_api_build_esm_7e8f41ca._.js")
-R.c("server/chunks/node_modules_nodemailer_f0e2e4c8._.js")
-R.c("server/chunks/node_modules_851ac2f1._.js")
-R.c("server/chunks/[root-of-the-server]__e2dfd922._.js")
-R.c("server/chunks/_next-internal_server_app_api_services_route_actions_0dc2c8f6.js")
-R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/services/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
-module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/services/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports
+R.c("server/chunks/c729b_next_866843dd._.js")
+R.c("server/chunks/c729b_@opentelemetry_api_build_esm_d11d4e71._.js")
+R.c("server/chunks/c729b_nodemailer_0295dcf2._.js")
+R.c("server/chunks/c729b_61e79a2d._.js")
+R.c("server/chunks/[root-of-the-server]__859d00ba._.js")
+R.c("server/chunks/09130_dashboard__next-internal_server_app_api_services_route_actions_7da9ec69.js")
+R.m("[project]/Desktop/Projects/final-pixelate/dashboard/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/Desktop/Projects/final-pixelate/dashboard/src/app/api/services/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/Desktop/Projects/final-pixelate/dashboard/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/Desktop/Projects/final-pixelate/dashboard/src/app/api/services/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

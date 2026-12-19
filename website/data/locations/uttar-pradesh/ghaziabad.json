@@ -1,0 +1,152 @@
+{
+  "name": "Ghaziabad",
+  "profile": [
+    "Ghaziabad is the eastern gateway to Delhi and one of UP's biggest industrial cities, with manufacturing clusters in Sahibabad, Meerut Road, Loni and Kavi Nagar producing engineering goods, steel products, electricals and packaged foods. Its location on the Delhi border makes it a natural base for distributors and warehouses serving NCR.",
+    "Large residential townships such as Indirapuram, Vaishali, Raj Nagar Extension and Crossings Republik house hundreds of thousands of families, many commuting to Delhi and Noida. The Namo Bharat rapid rail to Meerut, the Delhi-Meerut Expressway and metro links have strengthened Ghaziabad's position as a place to live, shop and run a business in NCR."
+  ],
+  "sectors": [
+    "Manufacturing (Sahibabad, Meerut Road)",
+    "Warehousing & distribution",
+    "Real estate & townships",
+    "Schools & coaching",
+    "Healthcare",
+    "Retail"
+  ],
+  "areas": [
+    "Indirapuram",
+    "Vaishali",
+    "Raj Nagar",
+    "Raj Nagar Extension",
+    "Kaushambi",
+    "Sahibabad",
+    "Crossings Republik",
+    "Kavi Nagar",
+    "Loni"
+  ],
+  "nearby": ["noida", "meerut", "aligarh", "moradabad", "saharanpur"],
+  "visit_faq": [
+    "Do you work with Ghaziabad businesses remotely?",
+    "Yes. Our Ghaziabad projects run mostly over video calls, WhatsApp and shared dashboards. For larger projects we schedule in-person meetings or shoots in Delhi NCR at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Ghaziabad manufacturers in Sahibabad and Meerut Road increasingly win buyers through search and B2B portals, while businesses in Indirapuram and Raj Nagar Extension compete for local families searching on their phones. We build product catalogue websites with enquiry forms for industrial units, and fast local websites for schools, clinics, salons and restaurants that need to rank for searches in their township.",
+      "faq": [
+        "Can a Sahibabad manufacturer get export or B2B enquiries through a website?",
+        "Yes. A well-structured website with product specifications, certifications, plant photos and an enquiry form ranks for industrial searches and gives buyers confidence before they contact you."
+      ]
+    },
+    "app-development": {
+      "angle": "Ghaziabad's large townships create demand for apps that serve residents, while manufacturers and distributors need apps for dealers and field staff. We build society management and visitor apps, dealer ordering apps for manufacturers, delivery and service apps for local businesses, and student apps for coaching institutes.",
+      "faq": [
+        "Can you build a visitor and maintenance app for a Ghaziabad society?",
+        "Yes. We build apps for visitor approvals, maintenance billing, complaints and notices, used by residents, guards and the management committee."
+      ]
+    },
+    "software-development": {
+      "angle": "Manufacturing units in Ghaziabad need to track raw materials, work orders, production, quality, inventory and dispatch, and many still rely on spreadsheets. We build custom ERP and production software for engineering and fabrication units, warehouse systems for distributors on the Delhi border, and billing and records tools for clinics and schools.",
+      "faq": [
+        "Can software track work orders and production on our shop floor?",
+        "Yes. We build systems where supervisors update work order progress, machine usage and output, and managers see real-time production status."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Ghaziabad's residents use the same apps as Delhi and Noida and expect similar quality from local businesses, while factory staff need simple, practical tools. We design consumer apps and websites with clean, modern layouts, and shop-floor and dealer interfaces with large buttons and minimal typing.",
+      "faq": [
+        "Can you design a dealer ordering app that is quick to use?",
+        "Yes. We design reorder flows with favourites, recent orders and simple quantity entry, so dealers can order in a few taps."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Ghaziabad businesses compete with Delhi and Noida for customer attention. We run hyperlocal Google and Meta campaigns targeting specific townships such as Indirapuram, Vaishali and Raj Nagar Extension, local SEO for each branch, and B2B search and LinkedIn campaigns for manufacturers looking for distributors and buyers.",
+      "faq": [
+        "Can we target ads only to Indirapuram and Vaishali residents?",
+        "Yes. Ads can be targeted to specific localities and radii, so you reach residents near your business without wasting budget elsewhere in NCR."
+      ]
+    },
+    "content-creation": {
+      "angle": "Ghaziabad businesses need content that stands out in crowded NCR feeds. We shoot factory and product videos for manufacturers, sample flat and amenity tours for township developers, and reels and photos for restaurants, gyms, salons and schools in Indirapuram, Vaishali and Raj Nagar.",
+      "faq": [
+        "Can you create a factory video for our Ghaziabad unit?",
+        "Yes. We shoot your production process, quality checks and team to create company videos for buyers, exhibitions and your website."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Ghaziabad businesses that rely on online enquiries cannot afford slow or broken websites. We provide hosting, monitoring, backups, security updates, SSL and ongoing changes such as new products, offers and admission notices, with a direct point of contact.",
+      "faq": [
+        "Can you speed up our existing website?",
+        "Yes. We optimise images, code and hosting, and set up caching and a CDN, so pages load fast on mobile networks."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Ghaziabad's townships have many large private schools with thousands of students and busy transport networks. Our school software manages admissions, fees, attendance, exams, GPS transport tracking and parent communication, and handles the volume and expectations of Indirapuram, Vaishali and Raj Nagar Extension parents.",
+      "faq": [
+        "Can parents in Raj Nagar Extension pay fees online and get receipts?",
+        "Yes. Parents pay through UPI, cards or net banking, and receipts and balances update automatically."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Ghaziabad has a large coaching market for JEE, NEET, CUET and government exams, concentrated in Raj Nagar, Indirapuram and Vaishali. Our academy software manages enquiries, batches, fees, attendance, tests and parent updates, helping institutes compete with Delhi's big coaching brands.",
+      "faq": [
+        "Can we run online test series for our Ghaziabad students?",
+        "Yes. Students take tests in the app with instant scoring, rankings and topic-wise analysis."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics and polyclinics in Ghaziabad serve dense townships where patients expect online booking and short waits. Our clinic software manages appointments, patient records, e-prescriptions, lab orders, billing and teleconsultations.",
+      "faq": [
+        "Can patients book appointments online for our Indirapuram clinic?",
+        "Yes. Patients can book through a link, website or app, and get reminders before their appointment."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Ghaziabad has many gyms and fitness studios competing within the same townships. Our gym software handles memberships, renewals, class bookings, personal training, QR check-ins and payments, and gives members an app to manage their plans.",
+      "faq": [
+        "Can our Vaishali gym run referral offers?",
+        "Yes. Referral codes and rewards can be tracked so members are credited when friends join."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Ghaziabad host business visitors to industrial areas, travellers on the Delhi-Meerut corridor and wedding guests at banquet halls along NH-9. Our hotel software handles bookings, OTA channels, GST billing, banquets, restaurant orders and housekeeping.",
+      "faq": [
+        "Can we manage banquet hall bookings with rooms?",
+        "Yes. Banquets and room blocks can be booked together with packages and advance payments."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Ghaziabad serve students preparing for competitive exams and professionals studying after work. Our library software manages seats, shifts, memberships, payments and access control.",
+      "faq": [
+        "Can we offer evening-only memberships for working professionals?",
+        "Yes. Shift-based plans, including evening-only, can be created and priced separately."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Ghaziabad is a logistics base for NCR, with transporters and warehouses near the Delhi border and along the Eastern Peripheral Expressway. Our transport software tracks vehicles, trips, drivers, fuel, tolls, maintenance and freight billing.",
+      "faq": [
+        "Can we track delivery trips across NCR?",
+        "Yes. Trips record routes, stops, deliveries and costs, with reports by vehicle and customer."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Ghaziabad factories employ large workforces across shifts, often including contract labour. Our attendance software supports biometric and face recognition, shift rosters, contractor-wise reporting, overtime and leave, and integrates with payroll.",
+      "faq": [
+        "Can we track contract labour separately from permanent staff?",
+        "Yes. Workers are tagged by contractor, and attendance and wage reports are generated for each."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Ghaziabad distributors supply kirana stores, modern trade and township shops across the city and into Delhi. Our FMCG software handles beat plans, mobile ordering, stock, schemes, credit and deliveries.",
+      "faq": [
+        "Can we manage deliveries to both Ghaziabad and Delhi retailers?",
+        "Yes. Routes and deliveries can be planned across areas, with stock and orders tracked centrally."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Ghaziabad businesses get leads from Google, Facebook, IndiaMART, property portals and walk-ins. Our lead management software captures them automatically, assigns them, tracks follow-ups and shows which sources and staff convert best.",
+      "faq": [
+        "Can IndiaMART leads reach our Ghaziabad factory's sales team?",
+        "Yes. IndiaMART leads are pulled in automatically and assigned to salespeople with follow-up reminders."
+      ]
+    }
+  }
+}

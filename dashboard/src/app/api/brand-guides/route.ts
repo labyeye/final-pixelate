@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/require-auth";
 import { NextRequest, NextResponse } from "next/server";
 import getDb from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
@@ -34,6 +35,8 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const auth = requireAuth(req);
+  if (auth.error) return auth.error;
   try {
     const db = await getDb();
     const body = await req.json();

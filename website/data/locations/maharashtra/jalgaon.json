@@ -1,0 +1,151 @@
+{
+  "name": "Jalgaon",
+  "profile": [
+    "Jalgaon in north Maharashtra is India's banana capital: the district grows a large share of the country's bananas, Jalgaon banana carries a GI tag, and the fruit is shipped across India and exported. Drip irrigation pioneered here has made Jalgaon a centre of micro-irrigation and PVC pipe manufacturing.",
+    "The city is also known for its gold market, with jewellers whose reputation for purity draws buyers from across Maharashtra and beyond. Bhusawal, a major railway junction, is in the district, and the Ajanta caves lie just to the south. Cotton, pulses and dal mills add to the agricultural economy."
+  ],
+  "sectors": [
+    "Bananas & agri exports",
+    "Drip irrigation & pipes",
+    "Gold jewellery",
+    "Dal mills & cotton",
+    "Railways (Bhusawal)",
+    "Education"
+  ],
+  "areas": [
+    "Navi Peth",
+    "Jalgaon MIDC",
+    "Ring Road",
+    "Bhusawal",
+    "Jamner",
+    "Raver",
+    "Pachora",
+    "Chalisgaon"
+  ],
+  "nearby": ["aurangabad", "nashik", "akola", "amravati", "nagpur"],
+  "visit_faq": [
+    "Do you work with Jalgaon businesses remotely?",
+    "Yes. Jalgaon projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Jalgaon's banana exporters, irrigation companies and gold jewellers all serve customers beyond the district. We build export websites for banana packhouses, product catalogues for pipe and irrigation manufacturers, jewellery showcase sites with live gold rates and collections, and local websites for schools and clinics.",
+      "faq": [
+        "Can a Jalgaon jeweller show live gold rates on the website?",
+        "Yes. We build jewellery websites with daily rates, collections and appointment booking."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Jalgaon banana traders record procurement from farmers, irrigation companies manage dealers and installations, and jewellers run savings schemes. We build Android and iOS apps in Marathi and English.",
+      "faq": [
+        "Can customers track a jewellery savings scheme in an app?",
+        "Yes. Instalments, balances and maturity are shown."
+      ]
+    },
+    "software-development": {
+      "angle": "Jalgaon's banana packhouses manage farmer procurement, ripening and export packing, irrigation firms manage dealers and projects, and jewellers manage gold stock and karigars. We build custom software for each.",
+      "faq": [
+        "Can software manage gold issued to karigars?",
+        "Yes. Gold issued, returned, wastage and making charges are tracked."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Jalgaon's users include farmers, dealers and jewellery customers. We design Marathi-friendly tools for farmers and staff, and elegant jewellery and product sites for buyers.",
+      "faq": [
+        "Can you design a jewellery website that builds trust?",
+        "Yes. Hallmark details, clear pricing and quality photos are emphasised."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Jalgaon businesses can reach banana buyers nationally and abroad, irrigation buyers across India, and jewellery customers across Maharashtra. We run B2B, export and local campaigns timed to wedding seasons for jewellers.",
+      "faq": [
+        "When should Jalgaon jewellers advertise?",
+        "Before Akshaya Tritiya, Diwali and the wedding season."
+      ]
+    },
+    "content-creation": {
+      "angle": "Jalgaon's banana plantations, irrigation projects and jewellery collections make good content. We create farm and export videos, product photography and jewellery shoots.",
+      "faq": [
+        "Can you photograph our jewellery collection?",
+        "Yes. Macro jewellery photography is supported."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Jalgaon businesses need reliable websites with up-to-date rates and catalogues. We provide hosting, backups, security, SSL and updates.",
+      "faq": [
+        "Can gold rates update daily?",
+        "Yes. Daily updates are supported."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Jalgaon's schools serve families across the city, Bhusawal and rural district. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can we manage schools in Bhusawal too?",
+        "Yes. Branches are supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Jalgaon coaching institutes prepare students for JEE, NEET, MPSC and railway exams. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run railway exam tests?",
+        "Yes. Online tests are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Jalgaon serve patients from across north Maharashtra and nearby Madhya Pradesh. Our clinic software manages appointments, records, prescriptions and billing, and sends SMS follow-up reminders.",
+      "faq": [
+        "Can patients receive reminders?",
+        "Yes. SMS reminders are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Jalgaon's gyms on Jilha Peth, MJ College Road and Ring Road serve students, jewellery traders, banana exporters and young people from Bhusawal's railway colonies preparing for police and RPF recruitment. Our gym software manages memberships, renewals, payments and attendance, logs running and fitness test practice, and sends reminders before plans lapse.",
+      "faq": [
+        "Can we send renewal reminders?",
+        "Yes. Automatic reminders are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Jalgaon hotels host banana buyers, irrigation dealers, gold jewellery customers from other districts, railway travellers via Bhusawal and tourists heading to the Ajanta caves. Our hotel software handles bookings, Ajanta packages, billing and housekeeping.",
+      "faq": [
+        "Can we offer Ajanta tour packages?",
+        "Yes. Packages can be created."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Jalgaon and Bhusawal serve students preparing for MPSC, railway, banking and police exams. Our library software manages seats by shift, monthly fees, entry records and book issue, and sends fee reminders automatically.",
+      "faq": [
+        "Can we manage multiple shifts?",
+        "Yes. Multiple shifts are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Jalgaon transporters carry bananas to north India in large volumes during harvest, along with PVC pipes, drip irrigation equipment and pulses. Our transport software records consignments, trips, fuel, tolls and freight dues, and shows profit per vehicle and route.",
+      "faq": [
+        "Can we track banana shipments to north India?",
+        "Yes. Long-haul trips are supported."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Banana packhouses hire seasonal workers, pipe factories run shifts, and jewellery workshops pay karigars by piece. Our attendance software handles seasonal staff, shifts, piece-rate and monthly wages in one system.",
+      "faq": [
+        "Can we track seasonal packhouse workers?",
+        "Yes. Seasonal staff are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Jalgaon distributors supply kirana shops in Jalgaon, Bhusawal, Chalisgaon, Pachora and Raver. Our FMCG software manages stock, salesman orders, schemes and retailer credit across talukas.",
+      "faq": [
+        "Can we manage several talukas?",
+        "Yes. Multi-area routes are supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Jalgaon businesses get enquiries from banana buyers across India, irrigation dealers and farmers, and jewellery customers before weddings and festivals. Our lead management software tags enquiries by product and source, assigns them and tracks follow-ups.",
+      "faq": [
+        "Can we track dealer enquiries?",
+        "Yes. Dealer pipelines are supported."
+      ]
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "name": "Katihar",
+  "profile": [
+    "Katihar is one of the most important railway junctions in eastern India and the headquarters of a division of the Northeast Frontier Railway, linking Bihar with Bengal, Assam and the North-East. Lines to Barauni, Malda, Siliguri and Jogbani meet here, and the railway is a major employer.",
+    "The district was historically known for jute mills, and it remains a significant producer of makhana, maize and bananas. Manihari on the Ganga, Barsoi and Kursela are busy market towns, and Katihar's medical college and hospitals serve patients from across Seemanchal and nearby Bengal."
+  ],
+  "sectors": [
+    "Railways (NFR division)",
+    "Jute & makhana",
+    "Maize & banana trade",
+    "Medical college & clinics",
+    "Schools & coaching",
+    "Wholesale"
+  ],
+  "areas": [
+    "Katihar town",
+    "Manihari",
+    "Barsoi",
+    "Kursela",
+    "Kadwa",
+    "Pranpur",
+    "Mirchaibari",
+    "Binodpur"
+  ],
+  "nearby": ["purnia", "bhagalpur", "kishanganj", "araria", "khagaria"],
+  "visit_faq": [
+    "Can your team visit Katihar?",
+    "Yes. We can visit Katihar for meetings, shoots and training when needed. Most work runs over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Katihar's makhana and maize traders sell to buyers across eastern India, and railway contractors bid for work with a large division. Both benefit from a professional website. We build B2B websites for agri traders and contractors, and local websites for Katihar clinics near the medical college, schools, coaching centres and shops.",
+      "faq": [
+        "Can a Katihar makhana trader find buyers through a website?",
+        "Yes. A website listing grades, capacity, packing and contact details helps buyers in Kolkata, Delhi and elsewhere find and trust you."
+      ]
+    },
+    "app-development": {
+      "angle": "Katihar's railway families, students and agri traders are all good candidates for apps. We build apps for coaching institutes and schools, clinic appointment and report sharing, makhana and maize procurement records, and dealer ordering across Seemanchal.",
+      "faq": [
+        "Can we record makhana purchases from farmers in an app?",
+        "Yes. Purchases with weight, grade and payment are recorded and synced to your office."
+      ]
+    },
+    "software-development": {
+      "angle": "Railway contractors, makhana processors and wholesalers in Katihar manage tenders, work orders, procurement, stock and payments. We build custom software for these workflows, as well as hospital and school management systems.",
+      "faq": [
+        "Can software help us manage railway contract work?",
+        "Yes. We build project systems that track work orders, measurements, labour, materials and bills."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Katihar users speak Hindi, Bangla and Surjapuri, and range from railway staff used to apps to farmers who mostly use WhatsApp. We design interfaces with language options, clear icons and short flows, so both groups can use the same app comfortably.",
+      "faq": [
+        "Can our app have Bangla language support?",
+        "Yes. We can add Bangla screens for users who prefer it."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Katihar businesses serve the district, nearby Purnia and parts of West Bengal. We run local SEO, Google Business Profile and targeted ads for clinics, schools, coaching institutes and shops, and B2B campaigns for makhana and agri traders.",
+      "faq": [
+        "Can we target patients from West Bengal?",
+        "Yes. Ads can target nearby areas of West Bengal where patients travel to Katihar."
+      ]
+    },
+    "content-creation": {
+      "angle": "Katihar's railway heritage, makhana ponds and river towns offer authentic material. We create Hindi and Bangla reels, videos and photos for local businesses, clinics and schools, and product content for agri brands.",
+      "faq": [
+        "Can you create product photos for our makhana brand?",
+        "Yes. We shoot packaging and product photos suitable for websites and online marketplaces."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Katihar business websites are often hacked or abandoned after the first year. We clean and restore affected sites, then host and maintain them with backups, security updates, SSL and quick content changes, so clinics, schools and traders always show current information.",
+      "faq": [
+        "Can you fix our hacked website?",
+        "Yes. We can clean, restore and secure your website, then maintain it to prevent future problems."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Katihar schools serve railway families who transfer in and out mid-year, local families and students from villages along the rail lines. Our school software handles admissions and transfer certificates at any time of year, along with fees, attendance, exams, transport and parent updates by app and SMS.",
+      "faq": [
+        "Can we handle transfers of railway employees' children mid-year?",
+        "Yes. Admissions and transfer certificates can be processed at any time of year."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes in Katihar specialise in railway recruitment, alongside medical, engineering and banking exams, and many students are children of railway staff. Our academy software manages enquiries, batches, fee instalments, attendance and RRB-style mock tests with rankings, and keeps parents informed by SMS.",
+      "faq": [
+        "Can we run railway recruitment mock tests?",
+        "Yes. Mock tests for RRB exams can be scheduled, with results and rankings."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics around Katihar Medical College and in the town treat patients from Seemanchal and nearby Bengal, often in heavy OPD crowds. Our clinic software runs a separate token queue for each doctor, keeps patient histories and prescriptions, handles billing and lab orders, and sends SMS alerts when a patient's turn is near.",
+      "faq": [
+        "Can we manage OPD tokens for multiple doctors?",
+        "Yes. Each doctor has a separate queue with tokens and timings."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Katihar gyms serve railway employees on rotating shifts, students and young people preparing for recruitment tests. Our gym software supports flexible plans without fixed slots, tracks memberships, payments, renewals and attendance by QR or biometric check-in, and sends reminders before plans expire so members working odd railway hours do not quietly drop off.",
+      "faq": [
+        "Can railway staff on shifts use flexible plans?",
+        "Yes. Flexible plans are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Katihar's hotels host railway officials, passengers changing trains at the junction, patients' families visiting the medical college and makhana buyers. Our hotel software supports hourly and short stays for transit passengers, longer stays for families, ID capture, room and restaurant billing and housekeeping.",
+      "faq": [
+        "Can we offer hourly or short stays for train passengers?",
+        "Yes. Short-stay and hourly bookings can be configured."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Katihar's reading halls are full of students preparing for RRB, SSC and state exams, many from railway families. Our library software manages seat allocation by shift, weekday and weekend plans, UPI fee collection, entry records and book issue, so owners can run several halls and see vacant seats at a glance.",
+      "faq": [
+        "Can we offer weekend-only plans?",
+        "Yes. Custom plans including weekend-only options can be created."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Katihar transporters carry makhana, maize and bananas to Kolkata, Siliguri and the North-East, often perishable and time-sensitive. Our transport software records loads, routes, loading and delivery times, fuel, tolls and freight dues, and reminds owners about permit and insurance renewals for interstate trucks.",
+      "faq": [
+        "Can we track banana shipments to Kolkata?",
+        "Yes. Trips record load, destination and delivery times, helping you manage perishable shipments."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Railway contractors, makhana units, clinics and schools in Katihar employ staff across sites and shifts. Our attendance software records presence by biometric device or by phone with location at railway work sites, calculates overtime, advances and leave, and produces wage and salary reports for each contractor or department.",
+      "faq": [
+        "Can contractors track workers at railway sites?",
+        "Yes. Site-wise attendance with location is supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Katihar distributors supply kirana shops in the town, Manihari, Barsoi and Kursela, and towards the Bengal border. Our FMCG software manages stock, salesman orders, beat plans, schemes, retailer credit and collections, and shows each salesman's orders and cash collected every evening, which reduces leakage on long rural beats.",
+      "faq": [
+        "Can we track collections by salesman?",
+        "Yes. Collections are recorded by salesman and shown in daily reports."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Katihar businesses get enquiries from railway families, patients from Seemanchal and Bengal, and makhana and maize buyers from other states. Our lead management software separates B2B and retail enquiries into their own pipelines, assigns them to the right staff, reminds them to follow up and shows which sources produce orders or admissions.",
+      "faq": [
+        "Can we track enquiries from B2B buyers separately?",
+        "Yes. B2B and retail leads can have separate pipelines."
+      ]
+    }
+  }
+}

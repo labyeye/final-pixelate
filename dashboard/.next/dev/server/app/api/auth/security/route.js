@@ -1,9 +1,9 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/auth/security/route.js")
-R.c("server/chunks/node_modules_next_8c73fedc._.js")
-R.c("server/chunks/node_modules_@opentelemetry_api_build_esm_7e8f41ca._.js")
-R.c("server/chunks/node_modules_nodemailer_f0e2e4c8._.js")
-R.c("server/chunks/node_modules_672e9837._.js")
-R.c("server/chunks/[root-of-the-server]__b19b7de7._.js")
-R.c("server/chunks/_next-internal_server_app_api_auth_security_route_actions_e233883c.js")
-R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/auth/security/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
-module.exports=R.m("[project]/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/src/app/api/auth/security/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports
+R.c("server/chunks/c729b_next_9cba1ad3._.js")
+R.c("server/chunks/c729b_@opentelemetry_api_build_esm_d11d4e71._.js")
+R.c("server/chunks/c729b_nodemailer_0295dcf2._.js")
+R.c("server/chunks/c729b_32435dbf._.js")
+R.c("server/chunks/[root-of-the-server]__ac164c48._.js")
+R.c("server/chunks/09130_dashboard__next-internal_server_app_api_auth_security_route_actions_d9f87adc.js")
+R.m("[project]/Desktop/Projects/final-pixelate/dashboard/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/Desktop/Projects/final-pixelate/dashboard/src/app/api/auth/security/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)")
+module.exports=R.m("[project]/Desktop/Projects/final-pixelate/dashboard/node_modules/next/dist/esm/build/templates/app-route.js { INNER_APP_ROUTE => \"[project]/Desktop/Projects/final-pixelate/dashboard/src/app/api/auth/security/route.ts [app-route] (ecmascript)\" } [app-route] (ecmascript)").exports

@@ -1,0 +1,151 @@
+{
+  "name": "Hajipur",
+  "profile": [
+    "Hajipur, headquarters of Vaishali district, sits across the Ganga from Patna at the northern end of the Mahatma Gandhi Setu, with the newer JP Setu and six-lane bridge works adding more links. That position has made it one of Bihar's main industrial and warehousing locations, with a large BIADA industrial area hosting food processing, packaging, pharma and manufacturing units.",
+    "Hajipur is also the headquarters of the East Central Railway zone, and the district is famous for its bananas, especially the small Chiniya variety. Nearby Vaishali, one of the world's earliest republics and the birthplace of Lord Mahavira, and the Sonepur cattle fair across the Gandak bring visitors throughout the year."
+  ],
+  "sectors": [
+    "BIADA industrial units",
+    "Warehousing & logistics",
+    "Banana & agri trade",
+    "Railway & contractors",
+    "Schools & coaching",
+    "Retail"
+  ],
+  "areas": [
+    "Industrial Area",
+    "Jadhua",
+    "Ramashish Chowk",
+    "Anwarpur",
+    "Station Road",
+    "Lalganj",
+    "Mahua",
+    "Bidupur"
+  ],
+  "nearby": ["patna", "muzaffarpur", "chhapra", "samastipur", "arrah"],
+  "visit_faq": [
+    "Can your team visit our unit in Hajipur?",
+    "Yes. Hajipur is on the way between our Muzaffarpur office and Patna, so visits for meetings, shoots and training are easy to arrange. Regular updates happen over WhatsApp and video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Hajipur's industrial area has dozens of manufacturers and processors who sell to distributors and companies across eastern India, yet many have no proper website to show their products and capacity. We build B2B websites with product catalogues, certifications, plant photos and enquiry forms, plus local sites for Hajipur schools, clinics and shops serving customers from Vaishali district.",
+      "faq": [
+        "Can a Hajipur manufacturer find distributors through a website?",
+        "Yes. A website with clear product details, packaging, MOQ and a distributor enquiry form helps you get found by distributors searching for suppliers in Bihar and eastern India."
+      ]
+    },
+    "app-development": {
+      "angle": "Businesses in Hajipur often manage dealers, delivery vehicles and field staff spread across North Bihar. We build apps for dealer ordering, delivery tracking, field sales reporting and warehouse operations, as well as customer apps for schools and clinics in Vaishali district.",
+      "faq": [
+        "Can our dealers place orders through an app?",
+        "Yes. Dealers can see your product list, prices and schemes, place orders and track delivery, while you manage everything from one dashboard."
+      ]
+    },
+    "software-development": {
+      "angle": "Units in Hajipur's industrial area need to track raw materials, production, packing, quality and dispatch, often for multiple brands or clients. We build custom software for production planning, inventory, batch tracking and dispatch, and for warehouses that handle stock for several companies.",
+      "faq": [
+        "Can software manage stock for several clients in one Hajipur warehouse?",
+        "Yes. We build warehouse systems that keep each client's stock separate, track inward and outward movements and generate client-wise reports."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Hajipur companies selling to distributors and retailers need clean, professional product presentation, while their own staff need simple tools on the shop floor. We design B2B websites, dealer apps and internal dashboards that are easy to use for owners, warehouse staff and dealers alike.",
+      "faq": [
+        "Can you redesign our dealer portal to make ordering easier?",
+        "Yes. We study how dealers currently order, remove unnecessary steps and design a clearer catalogue and checkout."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Hajipur businesses can reach customers in Patna, just across the river, as well as across Vaishali and North Bihar. We run local SEO, Google Business Profile and ads for schools, clinics and showrooms, and B2B search and LinkedIn campaigns for manufacturers who want distributors and institutional buyers.",
+      "faq": [
+        "Can a Hajipur business target customers in Patna?",
+        "Yes. Ads and local pages can target Patna areas close to the bridges, where people regularly travel to Hajipur for work, shopping and services."
+      ]
+    },
+    "content-creation": {
+      "angle": "Hajipur's factories, banana orchards and the heritage around Vaishali offer strong visual material. We create factory and product videos for manufacturers, photography for packaged goods, and social content for local schools, clinics and shops, timed around festivals like Chhath on the Gandak and the Sonepur Mela.",
+      "faq": [
+        "Can you shoot product photos for our packaged goods made in Hajipur?",
+        "Yes. We do studio-style and on-site product photography suitable for websites, Amazon and dealer catalogues."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Hajipur manufacturers, an outdated product catalogue or an expired website can cost a distributor deal. We provide hosting, backups, security, SSL and regular updates to products and prices, so your website stays accurate and online.",
+      "faq": [
+        "Can you update our product catalogue when prices change?",
+        "Yes. Price and product updates are included in our maintenance plans."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Hajipur's private schools serve families from the town, railway colonies and nearby villages, many of them using school transport. Our school software manages admissions, fees, attendance, exams, transport and parent communication in one system.",
+      "faq": [
+        "Can the software track transport fees for each route?",
+        "Yes. Transport fees are linked to routes and stops, and dues appear with the student's regular fees."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Many students in Hajipur prepare for exams locally instead of moving to Patna, and coaching centres here are growing. Our academy software manages enquiries, batches, fees, attendance and tests, helping institutes run professionally and compete with Patna coaching.",
+      "faq": [
+        "Can we offer online classes to students who commute from villages?",
+        "Yes. Students can access recorded lectures, notes and tests through the app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Hajipur treat patients from across Vaishali district who would otherwise travel to Patna. Our clinic software manages appointments, tokens, records, prescriptions and billing, making clinics more organised and reducing waiting time.",
+      "faq": [
+        "Can patients see their prescription history?",
+        "Yes. Patients can receive prescriptions by SMS or WhatsApp, and records are stored for future visits."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Hajipur serve young residents, railway staff and industrial workers. Our gym software manages memberships, renewals, payments, attendance and trainers, with reminders that help reduce dropouts.",
+      "faq": [
+        "Can we give corporate discounts to staff from nearby companies?",
+        "Yes. You can create corporate plans and track members by company."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Hotels in Hajipur host business visitors to the industrial area, railway officials, visitors to Vaishali and guests for the Sonepur Mela. Our hotel software manages bookings, check-in, ID records, billing, restaurant orders and housekeeping, helping hotels handle both business stays and seasonal crowds.",
+      "faq": [
+        "Can we manage the rush during the Sonepur Mela?",
+        "Yes. Advance bookings, deposits and room allocation are managed in the system, avoiding double bookings during the fair."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Hajipur serve students preparing for government exams who prefer studying close to home. Our library software manages seats, shifts, fees, attendance and book lending, making it easy to run and grow a library.",
+      "faq": [
+        "Can we track which seats are vacant?",
+        "Yes. A seat map shows occupied and vacant seats by shift."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Hajipur is a logistics hub for goods moving between Patna and North Bihar, with many warehouses and fleet operators. Our transport software tracks trips, vehicles, drivers, fuel, maintenance and freight billing, so operators can see profit by vehicle and customer.",
+      "faq": [
+        "Can we manage deliveries from our Hajipur warehouse to multiple districts?",
+        "Yes. You can plan trips, assign vehicles and track deliveries and freight for each district."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Units in Hajipur's industrial area employ many workers across shifts, and accurate attendance is essential for wages and compliance. Our attendance software supports biometric and mobile attendance, shifts, overtime and leave, and creates salary-ready reports.",
+      "faq": [
+        "Can we manage contract labour attendance separately?",
+        "Yes. Contract workers can be tracked by contractor, with separate attendance and wage reports."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Many FMCG distributors and super stockists use Hajipur's warehouses to supply North Bihar. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries, helping distributors serve large territories efficiently.",
+      "faq": [
+        "Can we handle super stockist and distributor billing in one system?",
+        "Yes. The software supports multiple levels of distribution with separate price lists and schemes."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Hajipur businesses get leads from distributors, B2B portals, ads and walk-ins. Our lead management software organises all enquiries, assigns them and tracks follow-ups, so manufacturers and local businesses do not lose opportunities.",
+      "faq": [
+        "Can we track dealer enquiries from IndiaMART?",
+        "Yes. IndiaMART leads flow into the software automatically and are assigned to your sales team."
+      ]
+    }
+  }
+}

@@ -44,7 +44,7 @@ export default function ClientProjectPage() {
 
   return (
     <div className="space-y-5 font-headline max-w-3xl">
-      <Link className="text-sm font-bold underline" href="/client-portal">← All projects</Link>
+      <Link className="text-sm font-bold underline" href="/client/projects">← All projects</Link>
       <h1 className="text-3xl font-black tracking-tighter">{project.title}</h1>
 
       <ol className="grid grid-cols-4 gap-1 text-center text-xs font-bold">
