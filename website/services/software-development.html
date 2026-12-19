@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <!-- Google tag (gtag.js) -->
@@ -744,15 +744,19 @@
               >
             </div>
             <div class="nh-hs-right slide-right in-view">
-              <!-- HERO IMAGE: swap src for a transparent PNG cut-out and drop the "is-card" class -->
               <img
-                src="../assets/images/services/software.webp"
-                alt="Software development"
-                class="nh-hs-person is-card"
+                src="../assets/images/services/software-development/hero-software-dev-1088.webp"
+                srcset="
+                  ../assets/images/services/software-development/hero-software-dev-544.webp   544w,
+                  ../assets/images/services/software-development/hero-software-dev-1088.webp 1088w
+                "
+                sizes="(max-width: 860px) 100vw, 544px"
+                alt="Software Developer"
+                class="nh-hs-person"
                 loading="eager"
                 fetchpriority="high"
                 width="720"
-                height="405"
+                height="540"
               />
             </div>
           </div>
@@ -2877,6 +2881,43 @@
       })();
     </script>
     <script src="/js/activity-tracker.js" defer></script>
+    <script>
+      (function () {
+        var els = document.querySelectorAll(
+          ".slide-up, .slide-left, .slide-right, .section-animate",
+        );
+        if (!els.length) return;
+        if (
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          !("IntersectionObserver" in window)
+        ) {
+          els.forEach(function (el) {
+            el.classList.add("in-view");
+          });
+          return;
+        }
+        var obs = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("in-view");
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -20px 0px" },
+        );
+        els.forEach(function (el) {
+          if (el.classList.contains("in-view")) return;
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.96 && r.bottom > 0) {
+            el.classList.add("in-view");
+          } else {
+            obs.observe(el);
+          }
+        });
+      })();
+    </script>
     <script src="https://www.pixelatenest.com/js/slide-in.js" defer></script>
     <script src="../js/brand-strip.js" defer></script>
   </body>
