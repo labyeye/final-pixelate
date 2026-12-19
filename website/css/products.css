@@ -980,6 +980,13 @@ details.faq-item[open] .faq-answer {
   max-width: 420px;
 }
 
+.nh-hs-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
 .nh-hs-cta {
   display: inline-block;
   background: #fff;
@@ -1000,6 +1007,26 @@ details.faq-item[open] .faq-answer {
   background: #fa731b;
   color: #fff;
   transform: translateY(-2px);
+}
+
+.nh-hs-cta-signup {
+  background: #fa731b;
+  color: #fff;
+}
+
+.nh-hs-cta-signup:hover {
+  background: #e05a00;
+  color: #fff;
+}
+
+.nh-hs-cta-manual {
+  background: #024bab;
+  color: #fff;
+}
+
+.nh-hs-cta-manual:hover {
+  background: #033b88;
+  color: #fff;
 }
 
 .nh-hs-right {
@@ -1995,6 +2022,14 @@ details.faq-item[open] .faq-answer {
   line-height: 1.4;
 }
 
+.nh-cta-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
 .nh-cta-btn {
   display: inline-block;
   background: #fa731b;
@@ -2012,6 +2047,17 @@ details.faq-item[open] .faq-answer {
 .nh-cta-btn:hover {
   background: #e05a00;
   transform: translateY(-2px);
+}
+
+.nh-cta-btn-secondary {
+  background: #fff;
+  color: #044bab;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.nh-cta-btn-secondary:hover {
+  background: #eaf2ff;
+  color: #044bab;
 }
 
 .nsf-section {

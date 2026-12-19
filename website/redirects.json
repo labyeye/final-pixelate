@@ -36,6 +36,36 @@
       "permanent": true
     },
     {
+      "source": "/products/attendance-management-software.html",
+      "destination": "/products/attendance-payroll-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/attendance-management-software",
+      "destination": "/products/attendance-payroll-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/lead-management-software",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/fmcg-retail-software.html",
+      "destination": "/products/fmcg-retail-and-wholesale-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/products/school-management-software.html",
+      "destination": "/products/school-management-system.html",
+      "permanent": true
+    },
+    {
       "source": "/locations/bihar/araria/products/lead-management-software-in-araria.html",
       "destination": "/products/lead-generation-software.html",
       "permanent": true
@@ -117,6 +147,11 @@
     },
     {
       "source": "/locations/bihar/supaul/products/lead-management-software-in-supaul.html",
+      "destination": "/products/lead-generation-software.html",
+      "permanent": true
+    },
+    {
+      "source": "/locations/bihar/:city(araria|aurangabad|banka|bettiah|bhabua|gopalganj|jamui|khagaria|kishanganj|lakhisarai|madhepura|madhubani|nawada|saharsa|sheikhpura|sheohar|supaul)/lead-management-software.html",
       "destination": "/products/lead-generation-software.html",
       "permanent": true
     },

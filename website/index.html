@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -2497,46 +2497,463 @@
         </div>
       </section>
 
-      <section class="home-team-section" aria-labelledby="home-team-title">
-        <div class="container">
-          <div class="home-section-heading">
-            <span class="home-section-eyebrow">The People Behind the Work</span>
-            <h2 class="site-section-title" id="home-team-title">
-              Meet the team
-            </h2>
-            <p>
-              A collaborative team spanning leadership, engineering, creative,
-              and growth.
-            </p>
+      <link rel="stylesheet" href="css/blocks/hanging-team.css" />
+      <section
+        class="home-team-section ht-section"
+        aria-labelledby="home-team-title"
+      >
+        <div class="ht-container">
+          <div class="ht-header">
+            <div class="ht-header-main">
+              <span class="ht-eyebrow">Our Studio &middot; The People</span>
+              <h2 class="site-section-title ht-title" id="home-team-title">
+                Meet the team
+                <span class="ht-title-accent">behind the work.</span>
+              </h2>
+            </div>
+            <div class="ht-header-side">
+              <p>
+                Different minds, shared curiosity. A collaborative team spanning
+                leadership, engineering, creative, and growth.
+              </p>
+              <span class="ht-count-label" id="ht-count-label">
+                04 Teams, One Crew
+              </span>
+            </div>
           </div>
-          <div class="home-team-grid" id="home-team-grid">
-            <article class="home-team-card">
-              <h3>Leadership Office</h3>
-              <p>
-                Guides client relationships, delivery priorities, and the
-                direction of each engagement.
-              </p>
-            </article>
-            <article class="home-team-card">
-              <h3>Engineering Leads</h3>
-              <p>
-                Shapes technical plans and supports reliable, maintainable
-                software delivery.
-              </p>
-            </article>
-            <article class="home-team-card">
-              <h3>Creative &amp; Growth Team</h3>
-              <p>
-                Brings design, content, and digital growth work together to
-                support each brand.
-              </p>
-            </article>
+
+          <div class="ht-stage" id="ht-stage">
+            <svg
+              class="ht-rope-svg"
+              aria-hidden="true"
+              preserveAspectRatio="none"
+            ></svg>
+            <div class="ht-cards-row" id="home-team-grid">
+              <div
+                class="ht-slot ht-tone-0"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                aria-label="Leadership Office. Hover or tap to flip card."
+                style="
+                  --ht-cord: 44px;
+                  --ht-tilt: -3.2deg;
+                  --ht-sway-amp: 1.15deg;
+                  --ht-sway-dur: 5.4s;
+                  --ht-sway-delay: -0.4s;
+                "
+              >
+                <div class="ht-pivot">
+                  <span class="ht-string" aria-hidden="true"></span>
+                  <span class="ht-clip" aria-hidden="true">
+                    <span class="ht-clip-ring"></span>
+                    <span class="ht-clip-body"></span>
+                  </span>
+                  <div class="ht-card-inner">
+                    <article class="ht-face ht-face-front">
+                      <div class="ht-front-meta">
+                        <span class="ht-front-dept"
+                          >TEAM &middot; LEADERSHIP</span
+                        >
+                        <span class="ht-front-num">#01</span>
+                      </div>
+                      <div class="ht-photo-frame">
+                        <span class="ht-avatar-fallback" aria-hidden="true"
+                          >LO</span
+                        >
+                      </div>
+                      <div class="ht-front-info">
+                        <h3 class="ht-front-name">Leadership Office</h3>
+                        <p class="ht-front-role">
+                          Strategy &amp; Client Direction
+                        </p>
+                      </div>
+                      <div class="ht-front-footer">
+                        <span>Hover to flip</span>
+                        <span class="ht-front-action-dot" aria-hidden="true"
+                          >&nearr;</span
+                        >
+                      </div>
+                    </article>
+                    <article class="ht-face ht-face-back">
+                      <div class="ht-back-top">
+                        <span>PROFILE / 01</span>
+                        <span aria-hidden="true">&#10022;</span>
+                      </div>
+                      <div class="ht-back-profile">
+                        <div class="ht-back-avatar">
+                          <span aria-hidden="true">LO</span>
+                        </div>
+                        <div class="ht-back-identity">
+                          <h3 class="ht-back-name">Leadership Office</h3>
+                          <p class="ht-back-role">
+                            Strategy &amp; Client Direction
+                          </p>
+                        </div>
+                      </div>
+                      <span class="ht-back-loc"
+                        ><span class="ht-back-loc-dot" aria-hidden="true"></span
+                        >Leadership &middot; Pixelate Nest</span
+                      >
+                      <p class="ht-back-bio">
+                        Guides client relationships, delivery priorities, and
+                        the direction of each engagement.
+                      </p>
+                      <div class="ht-back-links">
+                        <span class="ht-back-label">Explore</span>
+                        <div class="ht-social-list">
+                          <a
+                            class="ht-social-item"
+                            href="./pages/team-leadership.html"
+                            >Team &amp; Leadership
+                            <span aria-hidden="true">&nearr;</span></a
+                          >
+                          <a class="ht-social-item" href="./pages/contact.html"
+                            >Start a project
+                            <span aria-hidden="true">&nearr;</span></a
+                          >
+                        </div>
+                      </div>
+                      <div class="ht-back-bottom">
+                        <div class="ht-back-cta">
+                          <small>Let's connect</small>
+                          <a href="./pages/team-leadership.html"
+                            >pixelatenest.com</a
+                          >
+                        </div>
+                        <a
+                          class="ht-holo-badge"
+                          href="./pages/team-leadership.html"
+                          aria-label="View Leadership Office"
+                          >PN &nearr;</a
+                        >
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="ht-slot ht-tone-1"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                aria-label="Engineering Leads. Hover or tap to flip card."
+                style="
+                  --ht-cord: 68px;
+                  --ht-tilt: 2.2deg;
+                  --ht-sway-amp: 1.3deg;
+                  --ht-sway-dur: 6.1s;
+                  --ht-sway-delay: -2.1s;
+                "
+              >
+                <div class="ht-pivot">
+                  <span class="ht-string" aria-hidden="true"></span>
+                  <span class="ht-clip" aria-hidden="true">
+                    <span class="ht-clip-ring"></span>
+                    <span class="ht-clip-body"></span>
+                  </span>
+                  <div class="ht-card-inner">
+                    <article class="ht-face ht-face-front">
+                      <div class="ht-front-meta">
+                        <span class="ht-front-dept"
+                          >TEAM &middot; ENGINEERING</span
+                        >
+                        <span class="ht-front-num">#02</span>
+                      </div>
+                      <div class="ht-photo-frame">
+                        <span class="ht-avatar-fallback" aria-hidden="true"
+                          >EL</span
+                        >
+                      </div>
+                      <div class="ht-front-info">
+                        <h3 class="ht-front-name">Engineering Leads</h3>
+                        <p class="ht-front-role">
+                          Architecture &amp; Software Delivery
+                        </p>
+                      </div>
+                      <div class="ht-front-footer">
+                        <span>Hover to flip</span>
+                        <span class="ht-front-action-dot" aria-hidden="true"
+                          >&nearr;</span
+                        >
+                      </div>
+                    </article>
+                    <article class="ht-face ht-face-back">
+                      <div class="ht-back-top">
+                        <span>PROFILE / 02</span>
+                        <span aria-hidden="true">&#10022;</span>
+                      </div>
+                      <div class="ht-back-profile">
+                        <div class="ht-back-avatar">
+                          <span aria-hidden="true">EL</span>
+                        </div>
+                        <div class="ht-back-identity">
+                          <h3 class="ht-back-name">Engineering Leads</h3>
+                          <p class="ht-back-role">
+                            Architecture &amp; Delivery
+                          </p>
+                        </div>
+                      </div>
+                      <span class="ht-back-loc"
+                        ><span class="ht-back-loc-dot" aria-hidden="true"></span
+                        >Engineering &middot; Pixelate Nest</span
+                      >
+                      <p class="ht-back-bio">
+                        Shapes technical plans and supports reliable,
+                        maintainable software delivery across web and mobile.
+                      </p>
+                      <div class="ht-back-links">
+                        <span class="ht-back-label">Explore</span>
+                        <div class="ht-social-list">
+                          <a class="ht-social-item" href="./pages/about.html"
+                            >Meet full team
+                            <span aria-hidden="true">&nearr;</span></a
+                          >
+                          <a
+                            class="ht-social-item"
+                            href="./pages/technologies.html"
+                            >Our tech stack
+                            <span aria-hidden="true">&nearr;</span></a
+                          >
+                        </div>
+                      </div>
+                      <div class="ht-back-bottom">
+                        <div class="ht-back-cta">
+                          <small>Let's connect</small>
+                          <a href="./pages/team-leadership.html"
+                            >pixelatenest.com</a
+                          >
+                        </div>
+                        <a
+                          class="ht-holo-badge"
+                          href="./pages/team-leadership.html"
+                          aria-label="View Engineering Leads"
+                          >PN &nearr;</a
+                        >
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="ht-slot ht-tone-2"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                aria-label="Creative Team. Hover or tap to flip card."
+                style="
+                  --ht-cord: 46px;
+                  --ht-tilt: -1.8deg;
+                  --ht-sway-amp: 1.05deg;
+                  --ht-sway-dur: 5.7s;
+                  --ht-sway-delay: -1.3s;
+                "
+              >
+                <div class="ht-pivot">
+                  <span class="ht-string" aria-hidden="true"></span>
+                  <span class="ht-clip" aria-hidden="true">
+                    <span class="ht-clip-ring"></span>
+                    <span class="ht-clip-body"></span>
+                  </span>
+                  <div class="ht-card-inner">
+                    <article class="ht-face ht-face-front">
+                      <div class="ht-front-meta">
+                        <span class="ht-front-dept"
+                          >TEAM &middot; CREATIVE</span
+                        >
+                        <span class="ht-front-num">#03</span>
+                      </div>
+                      <div class="ht-photo-frame">
+                        <span class="ht-avatar-fallback" aria-hidden="true"
+                          >CT</span
+                        >
+                      </div>
+                      <div class="ht-front-info">
+                        <h3 class="ht-front-name">Creative &amp; Design</h3>
+                        <p class="ht-front-role">
+                          Brand, UI &amp; Visual Craft
+                        </p>
+                      </div>
+                      <div class="ht-front-footer">
+                        <span>Hover to flip</span>
+                        <span class="ht-front-action-dot" aria-hidden="true"
+                          >&nearr;</span
+                        >
+                      </div>
+                    </article>
+                    <article class="ht-face ht-face-back">
+                      <div class="ht-back-top">
+                        <span>PROFILE / 03</span>
+                        <span aria-hidden="true">&#10022;</span>
+                      </div>
+                      <div class="ht-back-profile">
+                        <div class="ht-back-avatar">
+                          <span aria-hidden="true">CT</span>
+                        </div>
+                        <div class="ht-back-identity">
+                          <h3 class="ht-back-name">Creative &amp; Design</h3>
+                          <p class="ht-back-role">
+                            Brand, UI &amp; Visual Craft
+                          </p>
+                        </div>
+                      </div>
+                      <span class="ht-back-loc"
+                        ><span class="ht-back-loc-dot" aria-hidden="true"></span
+                        >Creative &middot; Pixelate Nest</span
+                      >
+                      <p class="ht-back-bio">
+                        Brings design systems, motion, and brand storytelling
+                        together so every product feels memorable.
+                      </p>
+                      <div class="ht-back-links">
+                        <span class="ht-back-label">Explore</span>
+                        <div class="ht-social-list">
+                          <a class="ht-social-item" href="./pages/about.html"
+                            >Meet full team
+                            <span aria-hidden="true">&nearr;</span></a
+                          >
+                          <a
+                            class="ht-social-item"
+                            href="./services/content-creation.html"
+                            >Creative work
+                            <span aria-hidden="true">&nearr;</span></a
+                          >
+                        </div>
+                      </div>
+                      <div class="ht-back-bottom">
+                        <div class="ht-back-cta">
+                          <small>Let's connect</small>
+                          <a href="./pages/team-leadership.html"
+                            >pixelatenest.com</a
+                          >
+                        </div>
+                        <a
+                          class="ht-holo-badge"
+                          href="./pages/team-leadership.html"
+                          aria-label="View Creative &amp; Design"
+                          >PN &nearr;</a
+                        >
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="ht-slot ht-tone-3"
+                role="button"
+                tabindex="0"
+                aria-pressed="false"
+                aria-label="Growth Team. Hover or tap to flip card."
+                style="
+                  --ht-cord: 62px;
+                  --ht-tilt: 3.1deg;
+                  --ht-sway-amp: 1.25deg;
+                  --ht-sway-dur: 6.3s;
+                  --ht-sway-delay: -3s;
+                "
+              >
+                <div class="ht-pivot">
+                  <span class="ht-string" aria-hidden="true"></span>
+                  <span class="ht-clip" aria-hidden="true">
+                    <span class="ht-clip-ring"></span>
+                    <span class="ht-clip-body"></span>
+                  </span>
+                  <div class="ht-card-inner">
+                    <article class="ht-face ht-face-front">
+                      <div class="ht-front-meta">
+                        <span class="ht-front-dept">TEAM &middot; GROWTH</span>
+                        <span class="ht-front-num">#04</span>
+                      </div>
+                      <div class="ht-photo-frame">
+                        <span class="ht-avatar-fallback" aria-hidden="true"
+                          >GT</span
+                        >
+                      </div>
+                      <div class="ht-front-info">
+                        <h3 class="ht-front-name">Growth &amp; Content</h3>
+                        <p class="ht-front-role">
+                          SEO, Campaigns &amp; Performance
+                        </p>
+                      </div>
+                      <div class="ht-front-footer">
+                        <span>Hover to flip</span>
+                        <span class="ht-front-action-dot" aria-hidden="true"
+                          >&nearr;</span
+                        >
+                      </div>
+                    </article>
+                    <article class="ht-face ht-face-back">
+                      <div class="ht-back-top">
+                        <span>PROFILE / 04</span>
+                        <span aria-hidden="true">&#10022;</span>
+                      </div>
+                      <div class="ht-back-profile">
+                        <div class="ht-back-avatar">
+                          <span aria-hidden="true">GT</span>
+                        </div>
+                        <div class="ht-back-identity">
+                          <h3 class="ht-back-name">Growth &amp; Content</h3>
+                          <p class="ht-back-role">SEO &amp; Campaigns</p>
+                        </div>
+                      </div>
+                      <span class="ht-back-loc"
+                        ><span class="ht-back-loc-dot" aria-hidden="true"></span
+                        >Growth &middot; Pixelate Nest</span
+                      >
+                      <p class="ht-back-bio">
+                        Connects brands with real audiences through sharp
+                        content, search strategy, and measurable growth.
+                      </p>
+                      <div class="ht-back-links">
+                        <span class="ht-back-label">Explore</span>
+                        <div class="ht-social-list">
+                          <a class="ht-social-item" href="./pages/about.html"
+                            >Meet full team
+                            <span aria-hidden="true">&nearr;</span></a
+                          >
+                          <a
+                            class="ht-social-item"
+                            href="./services/digital-marketing.html"
+                            >Growth services
+                            <span aria-hidden="true">&nearr;</span></a
+                          >
+                        </div>
+                      </div>
+                      <div class="ht-back-bottom">
+                        <div class="ht-back-cta">
+                          <small>Let's connect</small>
+                          <a href="./pages/team-leadership.html"
+                            >pixelatenest.com</a
+                          >
+                        </div>
+                        <a
+                          class="ht-holo-badge"
+                          href="./pages/team-leadership.html"
+                          aria-label="View Growth &amp; Content"
+                          >PN &nearr;</a
+                        >
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <a class="home-team-link" href="./pages/team-leadership.html">
-            Meet our team <span aria-hidden="true">&rarr;</span>
-          </a>
+
+          <div class="ht-footer-bar">
+            <span class="ht-footer-caption">
+              The people make the work &middot; Hover to flip &amp; shimmer
+            </span>
+            <a class="ht-footer-link" href="./pages/team-leadership.html">
+              Meet our full team <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
       </section>
+      <script src="js/hanging-team.js" defer></script>
       <script>
         (() => {
           const carousel = document.getElementById("home-products-carousel");
@@ -2615,53 +3032,6 @@
             showSlide(0);
             startAutoplay();
           }
-
-          const teamGrid = document.getElementById("home-team-grid");
-          if (!teamGrid) return;
-
-          const escapeHtml = (value) =>
-            String(value || "").replace(
-              /[&<>"']/g,
-              (character) => `&#${character.charCodeAt(0)};`,
-            );
-          const resolvePhotoUrl = (value) => {
-            const url = typeof value === "string" ? value.trim() : "";
-            if (/^https?:\/\//i.test(url)) return url;
-            if (url.startsWith("/"))
-              return `https://backend.pixelatenest.com${url}`;
-            return url
-              ? new URL(
-                  url.replace(/^\.?\//, ""),
-                  "https://www.pixelatenest.com/",
-                ).href
-              : "";
-          };
-
-          fetch("https://backend.pixelatenest.com/api/public/about-team")
-            .then((response) => {
-              if (!response.ok) throw new Error("Team request failed");
-              return response.json();
-            })
-            .then((members) => {
-              if (!Array.isArray(members) || !members.length) return;
-              teamGrid.innerHTML = members
-                .slice(0, 3)
-                .map((member) => {
-                  const name = escapeHtml(member.name || "Team Member");
-                  const imageUrl = resolvePhotoUrl(member.imageUrl);
-                  const photo = imageUrl
-                    ? `<img src="${escapeHtml(imageUrl)}" alt="${name}" loading="lazy">`
-                    : `<div class="home-team-placeholder" aria-hidden="true">${name.charAt(0)}</div>`;
-                  const role = escapeHtml(
-                    member.designation || member.department || "Team Member",
-                  );
-                  return `<article class="home-team-card home-team-member-card">${photo}<div class="home-team-member-content"><h3>${name}</h3><p>${role}</p></div></article>`;
-                })
-                .join("");
-            })
-            .catch((error) =>
-              console.error("Unable to load homepage team:", error),
-            );
         })();
       </script>
 

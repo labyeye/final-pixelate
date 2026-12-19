@@ -105,27 +105,52 @@ RewriteRule ^inner-pages/(.*)$ / [R=301,L]
 RewriteRule ^checkout$ /pages/contact [R=301,L]
 RewriteRule ^api/(.*)$ - [R=410,L]
 
+# Fix legacy product & page 404s (Google Search Console)
+RewriteRule ^products\.html$ /pages/product.html [R=301,L]
+RewriteRule ^locations\.html$ /pages/locations.html [R=301,L]
+RewriteRule ^team-leadership\.html$ /pages/team-leadership.html [R=301,L]
+RewriteRule ^hosting-maintenance\.html$ /services/hosting-maintenance.html [R=301,L]
+RewriteRule ^video-ed\.html\.html$ /services/content-creation.html [R=301,L]
+RewriteRule ^industry-counter\.html$ /products/counter-billing-software.html [NC,R=301,L]
+RewriteRule ^products/attendance-management-software(\.html)?$ /products/attendance-payroll-software.html [R=301,L]
+RewriteRule ^products/kirana-store-billing-software(\.html)?$ /products/fmcg-retail-and-wholesale-software.html [R=301,L]
+RewriteRule ^products/lead-management-software(\.html)?$ /products/lead-generation-software.html [R=301,L]
+RewriteRule ^products/fmcg-retail-software(\.html)?$ /products/fmcg-retail-and-wholesale-software.html [R=301,L]
+RewriteRule ^products/school-management-software(\.html)?$ /products/school-management-system.html [R=301,L]
+RewriteRule ^products/sports-management-software(\.html)?$ /products/academy-management-software.html [R=301,L]
+
 # Doorway page consolidation/redirection
 RewriteRule ^factory-management-bihar$ /pages/locations.html [R=301,L]
 RewriteRule ^factory-management-bihar/(.+)$ /locations/factory-management-bihar/$1 [R=301,L]
 RewriteRule ^counter-billing-bihar\.html$ /pages/locations.html [R=301,L]
 RewriteRule ^counter-billing-bihar$ /pages/locations.html [R=301,L]
-# Special case: sharif vs bihar-sharif filename mismatch
-RewriteRule ^counter-billing-bihar/counter-billing-sharif$ /locations/counter-billing-bihar/counter-billing-bihar-sharif.html [R=301,L]
-RewriteRule ^counter-billing-bihar/counter-billing-sharif\.html$ /locations/counter-billing-bihar/counter-billing-bihar-sharif.html [R=301,L]
-RewriteRule ^counter-billing-bihar/(.+)$ /locations/counter-billing-bihar/$1 [R=301,L]
+# Special case: legacy Bihar counter-billing URLs -> canonical fmcg-retail city pages
+RewriteRule ^counter-billing-bihar/counter-billing-chapra(\.html)?$ /locations/bihar/chhapra/products/fmcg-retail-software-in-chhapra.html [R=301,L]
+RewriteRule ^counter-billing-bihar/counter-billing-ara(\.html)?$ /locations/bihar/arrah/products/fmcg-retail-software-in-arrah.html [R=301,L]
+RewriteRule ^counter-billing-bihar/counter-billing-sharif(\.html)?$ /locations/bihar/bihar-sharif/products/fmcg-retail-software-in-bihar-sharif.html [R=301,L]
+RewriteRule ^counter-billing-bihar/counter-billing-([a-z-]+)(\.html)?$ /locations/bihar/$1/products/fmcg-retail-software-in-$1.html [R=301,L]
 RewriteRule ^school-crm-bihar$ /pages/locations.html [R=301,L]
 RewriteRule ^school-crm-bihar/(.+)$ /locations/school-crm-bihar/$1 [R=301,L]
 RewriteRule ^school-crm-muzaffarpur$ /locations/school-crm-muzaffarpur.html [R=301,L]
 
-# === BIHAR LOCATION RESTRUCTURE REDIRECTS (old slug-first -> new city-first) ===
-RewriteRule ^locations/bihar/attendance-payroll-bihar/(.+)\.html$ /locations/bihar/$1/attendance-payroll-software.html [R=301,L]
-RewriteRule ^locations/bihar/attendance-payroll-bihar/(.+)$ /locations/bihar/$1/attendance-payroll-software.html [R=301,L]
-RewriteRule ^locations/bihar/lead-manage-bihar/(.+)\.html$ /locations/bihar/$1/lead-management-software.html [R=301,L]
-RewriteRule ^locations/bihar/lead-manage-bihar/(.+)$ /locations/bihar/$1/lead-management-software.html [R=301,L]
-# Also cover the folder names as they exist on disk
-RewriteRule ^locations/bihar/attendance-management-software/(.+)\.html$ /locations/bihar/$1/attendance-payroll-software.html [R=301,L]
-RewriteRule ^locations/bihar/lead-management-software/(.+)\.html$ /locations/bihar/$1/lead-management-software.html [R=301,L]
+# Pruned Bihar lead-management cities -> main product page (1 hop)
+RewriteRule ^locations/bihar/(araria|aurangabad|banka|bettiah|bhabua|gopalganj|jamui|khagaria|kishanganj|lakhisarai|madhepura|madhubani|nawada|saharsa|sheikhpura|sheohar|supaul)/(?:products/)?lead-management-software(?:-in-[a-z-]+)?\.html$ /products/lead-generation-software.html [R=301,L]
+
+# === LOCATION RESTRUCTURE REDIRECTS (old city-root / flat -> new /products/<slug>-in-<city>.html) ===
+RewriteRule ^locations/bihar/attendance-payroll-bihar/([a-z-]+)(\.html)?$ /locations/bihar/$1/products/attendance-management-software-in-$1.html [R=301,L]
+RewriteRule ^locations/bihar/lead-manage-bihar/([a-z-]+)(\.html)?$ /locations/bihar/$1/products/lead-management-software-in-$1.html [R=301,L]
+RewriteRule ^locations/bihar/attendance-management-software/([a-z-]+)(\.html)?$ /locations/bihar/$1/products/attendance-management-software-in-$1.html [R=301,L]
+RewriteRule ^locations/bihar/lead-management-software/([a-z-]+)(\.html)?$ /locations/bihar/$1/products/lead-management-software-in-$1.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(attendance-management-software|fmcg-retail-software|hotel-management-software|lead-management-software|library-management-software|school-management-software|academy-management-software|transport-management-software|gym-management-software|clinic-management-software)\.html$ /locations/$1/$2/products/$3-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/attendance-payroll-software\.html$ /locations/$1/$2/products/attendance-management-software-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/kirana-store-billing-software\.html$ /locations/$1/$2/products/fmcg-retail-software-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/sports-management-software\.html$ /locations/$1/$2/products/academy-management-software-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/products/(attendance-management-software|fmcg-retail-software|hotel-management-software|lead-management-software|library-management-software|school-management-software|academy-management-software|transport-management-software|gym-management-software|clinic-management-software)\.html$ /locations/$1/$2/products/$3-in-$2.html [R=301,L]
+RewriteRule ^locations/?$ /pages/locations.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/?$ /pages/locations.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/?$ /pages/locations.html [R=301,L]
+RewriteRule ^states/?$ /pages/locations.html [R=301,L]
+RewriteRule ^states/([a-z-]+)/?$ /pages/locations.html [R=301,L]
 
 # State with city query string — redirect to locations hub
 RewriteCond %{QUERY_STRING} city= [NC]

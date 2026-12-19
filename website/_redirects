@@ -427,9 +427,12 @@
 /services/detailed/software-development/  /services/software-development.html  301
 # Pixelate Nest — Netlify Redirects (301)
 
-# Location pages — old root-level paths → /locations/ subdirectory
-/counter-billing-bihar/counter-billing-sharif.html  /locations/counter-billing-bihar/counter-billing-bihar-sharif.html  301
-/counter-billing-bihar/*                             /locations/counter-billing-bihar/:splat                             301
+# Location pages — old root-level paths → canonical /locations/ paths
+/counter-billing-bihar/counter-billing-chapra.html   /locations/bihar/chhapra/products/fmcg-retail-software-in-chhapra.html       301
+/counter-billing-bihar/counter-billing-ara.html      /locations/bihar/arrah/products/fmcg-retail-software-in-arrah.html           301
+/counter-billing-bihar/counter-billing-sharif.html   /locations/bihar/bihar-sharif/products/fmcg-retail-software-in-bihar-sharif.html  301
+/counter-billing-bihar/counter-billing-:city.html    /locations/bihar/:city/products/fmcg-retail-software-in-:city.html           301
+/counter-billing-bihar/*                             /pages/locations.html                                                          301
 /counter-billing-bihar                               /pages/locations.html                                               301
 /counter-billing-bihar.html                          /pages/locations.html                                               301
 /school-crm-bihar/*                                  /locations/school-crm-bihar/:splat                                  301
@@ -538,8 +541,78 @@
 # Search template URL (schema artifact)
 /search  /  301
 
-# 404 fallback
-/*  /404.html  404
+# Missing legacy pages & products (Google Search Console 404 fixes)
+/products.html  /pages/product.html  301
+/products/attendance-management-software.html  /products/attendance-payroll-software.html  301
+/products/attendance-management-software  /products/attendance-payroll-software.html  301
+/products/kirana-store-billing-software.html  /products/fmcg-retail-and-wholesale-software.html  301
+/products/lead-management-software.html  /products/lead-generation-software.html  301
+/products/lead-management-software  /products/lead-generation-software.html  301
+/products/fmcg-retail-software.html  /products/fmcg-retail-and-wholesale-software.html  301
+/products/school-management-software.html  /products/school-management-system.html  301
+/hosting-maintenance.html  /services/hosting-maintenance.html  301
+/video-ed.html.html  /services/content-creation.html  301
+/industry-Counter.html  /products/counter-billing-software.html  301
+/industry-counter.html  /products/counter-billing-software.html  301
+
+# Pruned Bihar lead-management cities -> main product page (1 hop)
+/locations/bihar/araria/products/lead-management-software-in-araria.html  /products/lead-generation-software.html  301
+/locations/bihar/aurangabad/products/lead-management-software-in-aurangabad.html  /products/lead-generation-software.html  301
+/locations/bihar/banka/products/lead-management-software-in-banka.html  /products/lead-generation-software.html  301
+/locations/bihar/bettiah/products/lead-management-software-in-bettiah.html  /products/lead-generation-software.html  301
+/locations/bihar/bhabua/products/lead-management-software-in-bhabua.html  /products/lead-generation-software.html  301
+/locations/bihar/gopalganj/products/lead-management-software-in-gopalganj.html  /products/lead-generation-software.html  301
+/locations/bihar/jamui/products/lead-management-software-in-jamui.html  /products/lead-generation-software.html  301
+/locations/bihar/khagaria/products/lead-management-software-in-khagaria.html  /products/lead-generation-software.html  301
+/locations/bihar/kishanganj/products/lead-management-software-in-kishanganj.html  /products/lead-generation-software.html  301
+/locations/bihar/lakhisarai/products/lead-management-software-in-lakhisarai.html  /products/lead-generation-software.html  301
+/locations/bihar/madhepura/products/lead-management-software-in-madhepura.html  /products/lead-generation-software.html  301
+/locations/bihar/madhubani/products/lead-management-software-in-madhubani.html  /products/lead-generation-software.html  301
+/locations/bihar/nawada/products/lead-management-software-in-nawada.html  /products/lead-generation-software.html  301
+/locations/bihar/saharsa/products/lead-management-software-in-saharsa.html  /products/lead-generation-software.html  301
+/locations/bihar/sheikhpura/products/lead-management-software-in-sheikhpura.html  /products/lead-generation-software.html  301
+/locations/bihar/sheohar/products/lead-management-software-in-sheohar.html  /products/lead-generation-software.html  301
+/locations/bihar/supaul/products/lead-management-software-in-supaul.html  /products/lead-generation-software.html  301
+/locations/bihar/araria/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/aurangabad/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/banka/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/bettiah/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/bhabua/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/gopalganj/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/jamui/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/khagaria/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/kishanganj/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/lakhisarai/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/madhepura/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/madhubani/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/nawada/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/saharsa/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/sheikhpura/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/sheohar/lead-management-software.html  /products/lead-generation-software.html  301
+/locations/bihar/supaul/lead-management-software.html  /products/lead-generation-software.html  301
+
+# City-root legacy product URLs -> /products/<slug>-in-<city>.html
+/locations/:state/:city/attendance-management-software.html  /locations/:state/:city/products/attendance-management-software-in-:city.html  301
+/locations/:state/:city/attendance-payroll-software.html  /locations/:state/:city/products/attendance-management-software-in-:city.html  301
+/locations/:state/:city/fmcg-retail-software.html  /locations/:state/:city/products/fmcg-retail-software-in-:city.html  301
+/locations/:state/:city/lead-management-software.html  /locations/:state/:city/products/lead-management-software-in-:city.html  301
+/locations/:state/:city/hotel-management-software.html  /locations/:state/:city/products/hotel-management-software-in-:city.html  301
+/locations/:state/:city/library-management-software.html  /locations/:state/:city/products/library-management-software-in-:city.html  301
+/locations/:state/:city/school-management-software.html  /locations/:state/:city/products/school-management-software-in-:city.html  301
+/locations/:state/:city/transport-management-software.html  /locations/:state/:city/products/transport-management-software-in-:city.html  301
+/locations/:state/:city/academy-management-software.html  /locations/:state/:city/products/academy-management-software-in-:city.html  301
+/locations/:state/:city/gym-management-software.html  /locations/:state/:city/products/gym-management-software-in-:city.html  301
+/locations/:state/:city/clinic-management-software.html  /locations/:state/:city/products/clinic-management-software-in-:city.html  301
+
+# Directory & state hubs
+/locations/:state/:city/  /pages/locations.html  301
+/locations/:state/:city  /pages/locations.html  301
+/locations/:state/  /pages/locations.html  301
+/locations/:state  /pages/locations.html  301
+/states/  /pages/locations.html  301
+/states  /pages/locations.html  301
+/states/:state/  /pages/locations.html  301
+/states/:state  /pages/locations.html  301
 
 # City service pages renamed to <service>-in-<city>.html
 /locations/:state/:city/services/web-development.html  /locations/:state/:city/services/website-development-in-:city.html  301
@@ -561,3 +634,6 @@
 /locations/:state/:city/products/sports-management-software.html  /locations/:state/:city/products/academy-management-software-in-:city.html  301
 /industry/education/sports-management-software-for-education-business.html  /industry/education/academy-management-software-for-education-business.html  301
 /locations/:state/:city/products/transport-management-software.html  /locations/:state/:city/products/transport-management-software-in-:city.html  301
+
+# 404 fallback (must stay LAST)
+/*  /404.html  404
