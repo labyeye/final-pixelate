@@ -26,6 +26,121 @@
       "statusCode": 301
     },
     {
+      "source": "/services/detailed/video-editing",
+      "destination": "/services/content-creation.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/video-editing/index.html",
+      "destination": "/services/content-creation.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/content-creation/",
+      "destination": "/services/content-creation.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/content-creation",
+      "destination": "/services/content-creation.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/content-creation/index.html",
+      "destination": "/services/content-creation.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/software-development/",
+      "destination": "/services/software-development.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/software-development",
+      "destination": "/services/software-development.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/software-development/index.html",
+      "destination": "/services/software-development.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/web-development/",
+      "destination": "/services/web-development.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/web-development",
+      "destination": "/services/web-development.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/web-development/index.html",
+      "destination": "/services/web-development.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/app-development/",
+      "destination": "/services/app-development.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/app-development",
+      "destination": "/services/app-development.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/app-development/index.html",
+      "destination": "/services/app-development.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/digital-marketing/",
+      "destination": "/services/digital-marketing.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/digital-marketing",
+      "destination": "/services/digital-marketing.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/digital-marketing/index.html",
+      "destination": "/services/digital-marketing.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/uiux-branding/",
+      "destination": "/services/uiux-branding.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/uiux-branding",
+      "destination": "/services/uiux-branding.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/uiux-branding/index.html",
+      "destination": "/services/uiux-branding.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/hosting-maintenance/",
+      "destination": "/services/hosting-maintenance.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/hosting-maintenance",
+      "destination": "/services/hosting-maintenance.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/detailed/hosting-maintenance/index.html",
+      "destination": "/services/hosting-maintenance.html",
+      "statusCode": 301
+    },
+    {
       "source": "/products.html",
       "destination": "/pages/product.html",
       "permanent": true

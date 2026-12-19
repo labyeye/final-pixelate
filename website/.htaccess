@@ -32,6 +32,14 @@ RewriteRule ^detailed-services/app-development/?$ /services/app-development.html
 RewriteRule ^detailed-services/web-development/?$ /services/web-development.html [R=301,L]
 RewriteRule ^detailed-services/software-development/?$ /services/software-development.html [R=301,L]
 RewriteRule ^detailed-services/(.*)$ /services/index.html [R=301,L]
+RewriteRule ^services/detailed/video-editing(/index\.html|/)?$ /services/content-creation.html [R=301,L]
+RewriteRule ^services/detailed/content-creation(/index\.html|/)?$ /services/content-creation.html [R=301,L]
+RewriteRule ^services/detailed/app-development(/index\.html|/)?$ /services/app-development.html [R=301,L]
+RewriteRule ^services/detailed/web-development(/index\.html|/)?$ /services/web-development.html [R=301,L]
+RewriteRule ^services/detailed/software-development(/index\.html|/)?$ /services/software-development.html [R=301,L]
+RewriteRule ^services/detailed/digital-marketing(/index\.html|/)?$ /services/digital-marketing.html [R=301,L]
+RewriteRule ^services/detailed/uiux-branding(/index\.html|/)?$ /services/uiux-branding.html [R=301,L]
+RewriteRule ^services/detailed/hosting-maintenance(/index\.html|/)?$ /services/hosting-maintenance.html [R=301,L]
 
 # Legacy query-based service URLs — redirect to correct service pages
 RewriteCond %{QUERY_STRING} (^|&)service=web-development(&|$) [NC]

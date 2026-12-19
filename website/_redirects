@@ -421,10 +421,29 @@
 /services/video-editing-services-for-utilities-business  /services/content-creation-services-for-utilities-business.html  301
 /services/video-editing  /services/content-creation.html  301
 /services/detailed/video-editing/  /services/content-creation.html  301
+/services/detailed/video-editing  /services/content-creation.html  301
+/services/detailed/video-editing/index.html  /services/content-creation.html  301
 /services/detailed/content-creation/  /services/content-creation.html  301
+/services/detailed/content-creation  /services/content-creation.html  301
+/services/detailed/content-creation/index.html  /services/content-creation.html  301
 /services/detailed/app-development/  /services/app-development.html  301
+/services/detailed/app-development  /services/app-development.html  301
+/services/detailed/app-development/index.html  /services/app-development.html  301
 /services/detailed/web-development/  /services/web-development.html  301
+/services/detailed/web-development  /services/web-development.html  301
+/services/detailed/web-development/index.html  /services/web-development.html  301
 /services/detailed/software-development/  /services/software-development.html  301
+/services/detailed/software-development  /services/software-development.html  301
+/services/detailed/software-development/index.html  /services/software-development.html  301
+/services/detailed/digital-marketing/  /services/digital-marketing.html  301
+/services/detailed/digital-marketing  /services/digital-marketing.html  301
+/services/detailed/digital-marketing/index.html  /services/digital-marketing.html  301
+/services/detailed/uiux-branding/  /services/uiux-branding.html  301
+/services/detailed/uiux-branding  /services/uiux-branding.html  301
+/services/detailed/uiux-branding/index.html  /services/uiux-branding.html  301
+/services/detailed/hosting-maintenance/  /services/hosting-maintenance.html  301
+/services/detailed/hosting-maintenance  /services/hosting-maintenance.html  301
+/services/detailed/hosting-maintenance/index.html  /services/hosting-maintenance.html  301
 # Pixelate Nest — Netlify Redirects (301)
 
 # Location pages — old root-level paths → canonical /locations/ paths
