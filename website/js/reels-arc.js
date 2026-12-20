@@ -275,12 +275,57 @@ function renderReels(reels) {
   requestAnimationFrame(frame);
 }
 
+// Shared cached fetch with timeout so reels don't spin forever or refetch on every page.
+window.PNReelsFetch = (function () {
+  var URL = "https://backend.pixelatenest.com/api/reels";
+  var KEY = "pn_reels_v1";
+  var TTL = 10 * 60 * 1000;
+  var inflight = null;
+
+  return function fetchReelsCached() {
+    try {
+      var cached = JSON.parse(sessionStorage.getItem(KEY) || "null");
+      if (cached && Date.now() - cached.t < TTL && Array.isArray(cached.d)) {
+        return Promise.resolve(cached.d);
+      }
+    } catch (e) {}
+    if (inflight) return inflight;
+    var ctl =
+      typeof AbortController === "function" ? new AbortController() : null;
+    var tm = ctl
+      ? setTimeout(function () {
+          ctl.abort();
+        }, 10000)
+      : null;
+    inflight = fetch(URL, ctl ? { signal: ctl.signal } : undefined)
+      .then(function (r) {
+        if (!r.ok) throw new Error("Reels fetch failed: " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        var list = Array.isArray(data) ? data : [];
+        try {
+          sessionStorage.setItem(
+            KEY,
+            JSON.stringify({ t: Date.now(), d: list }),
+          );
+        } catch (e) {}
+        return list;
+      })
+      .finally(function () {
+        if (tm) clearTimeout(tm);
+        inflight = null;
+      });
+    return inflight;
+  };
+})();
+
 // pages without their own loader: <div id="reels-slider-container" data-auto>
 (function () {
   const box = document.querySelector("#reels-slider-container[data-auto]");
   if (!box) return;
-  fetch("https://backend.pixelatenest.com/api/reels")
-    .then((r) => (r.ok ? r.json() : []))
+  window
+    .PNReelsFetch()
     .then((all) =>
       renderReels(
         all.filter(
@@ -291,5 +336,7 @@ function renderReels(reels) {
         ),
       ),
     )
-    .catch(() => {});
+    .catch(() => {
+      box.innerHTML = "";
+    });
 })();

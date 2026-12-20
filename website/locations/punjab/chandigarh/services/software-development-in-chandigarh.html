@@ -794,10 +794,10 @@
             </div>
             <div class="nh-hs-right slide-right">
               <img
-                src="../../../../assets/images/services/software-development/hero-software-dev-1088.webp"
+                src="../../../../assets/images/services/software-development/hero-software-dev-1088.webp?v=hoodie1"
                 srcset="
-                  ../../../../assets/images/services/software-development/hero-software-dev-544.webp   544w,
-                  ../../../../assets/images/services/software-development/hero-software-dev-1088.webp 1088w
+                  ../../../../assets/images/services/software-development/hero-software-dev-544.webp?v=hoodie1   544w,
+                  ../../../../assets/images/services/software-development/hero-software-dev-1088.webp?v=hoodie1 1088w
                 "
                 sizes="(max-width: 860px) 100vw, 544px"
                 alt="Software Developer"
@@ -1505,54 +1505,76 @@
         </div>
       </section>
 
-          <link rel="stylesheet" href="../../../../css/blocks/pn-process-video.css?v=2" />
-    <section class="pn-proc-sec" id="pn-section" data-pn-proc-video="general-process.webm">
-      <div class="pn-proc-inner">
-        <span class="pn-proc-eyebrow">OUR PROCESS</span>
-        <h2 class="pn-proc-title">How We Build Your Vision</h2>
-        <p class="pn-proc-sub">From discovery and design to launch and ongoing support — a clear, step-by-step build process.</p>
-        <div class="pn-proc-frame">
-          <video
-            class="pn-proc-video"
-            src="../../../../assets/videos/general-process.webm"
-            width="2172"
-            height="724"
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="metadata"
-            aria-label="How We Build Your Vision"
-          ></video>
+      <link
+        rel="stylesheet"
+        href="../../../../css/blocks/pn-process-video.css?v=2"
+      />
+      <section
+        class="pn-proc-sec"
+        id="pn-section"
+        data-pn-proc-video="general-process.webm"
+      >
+        <div class="pn-proc-inner">
+          <span class="pn-proc-eyebrow">OUR PROCESS</span>
+          <h2 class="pn-proc-title">How We Build Your Vision</h2>
+          <p class="pn-proc-sub">
+            From discovery and design to launch and ongoing support — a clear,
+            step-by-step build process.
+          </p>
+          <div class="pn-proc-frame">
+            <video
+              class="pn-proc-video"
+              src="../../../../assets/videos/general-process.webm"
+              width="2172"
+              height="724"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="How We Build Your Vision"
+            ></video>
+          </div>
+          <div class="pn-proc-steps">
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">Discovery &amp; Planning</h3>
+              <p class="pn-proc-step-desc">
+                Align on goals, scope, and timeline before building.
+              </p>
+            </div>
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">UI / UX Design</h3>
+              <p class="pn-proc-step-desc">
+                Clean wireframes and layouts built for your users.
+              </p>
+            </div>
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">Development</h3>
+              <p class="pn-proc-step-desc">
+                Fast, scalable code across web, mobile, and backend.
+              </p>
+            </div>
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">QA &amp; Testing</h3>
+              <p class="pn-proc-step-desc">
+                Thorough testing to keep every flow smooth and bug-free.
+              </p>
+            </div>
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">Launch &amp; Deployment</h3>
+              <p class="pn-proc-step-desc">
+                Smooth go-live with hosting, domain, and setup.
+              </p>
+            </div>
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">Support &amp; Updates</h3>
+              <p class="pn-proc-step-desc">
+                Ongoing fixes, maintenance, and growth updates.
+              </p>
+            </div>
+          </div>
         </div>
-        <div class="pn-proc-steps">
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">Discovery &amp; Planning</h3>
-            <p class="pn-proc-step-desc">Align on goals, scope, and timeline before building.</p>
-          </div>
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">UI / UX Design</h3>
-            <p class="pn-proc-step-desc">Clean wireframes and layouts built for your users.</p>
-          </div>
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">Development</h3>
-            <p class="pn-proc-step-desc">Fast, scalable code across web, mobile, and backend.</p>
-          </div>
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">QA &amp; Testing</h3>
-            <p class="pn-proc-step-desc">Thorough testing to keep every flow smooth and bug-free.</p>
-          </div>
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">Launch &amp; Deployment</h3>
-            <p class="pn-proc-step-desc">Smooth go-live with hosting, domain, and setup.</p>
-          </div>
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">Support &amp; Updates</h3>
-            <p class="pn-proc-step-desc">Ongoing fixes, maintenance, and growth updates.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
       <section class="portfolio-works">
         <div class="container">
@@ -2933,9 +2955,11 @@
         });
       })();
     </script>
-<script>
+    <script>
       (function () {
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
         var style = document.createElement("style");
         style.textContent =
           ".sd-anim{opacity:0;transform:translate3d(0,28px,0);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}" +
@@ -3018,7 +3042,9 @@
         }
 
         if (document.readyState === "loading") {
-          document.addEventListener("DOMContentLoaded", initAnimations, { once: true });
+          document.addEventListener("DOMContentLoaded", initAnimations, {
+            once: true,
+          });
         } else {
           initAnimations();
         }

@@ -169,7 +169,7 @@
     const len = track.children.length;
     if (!len) return;
     if (loop && (idx + d >= len || idx + d < 0)) {
-      idx = ((idx - n) % n + n) % n + n;
+      idx = ((((idx - n) % n) + n) % n) + n;
       place(false);
       void track.offsetWidth;
     }
@@ -183,11 +183,21 @@
   function dedupeReviews(list) {
     const best = new Map();
     for (const r of list) {
-      const name = String(r.name || "").trim().toLowerCase().replace(/\s+/g, " ");
-      const brandFirst = String(r.brand || "").trim().toLowerCase().split(/\s+/)[0] || "";
+      const name = String(r.name || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+      const brandFirst =
+        String(r.brand || "")
+          .trim()
+          .toLowerCase()
+          .split(/\s+/)[0] || "";
       const key = name ? `${name}|${brandFirst}` : `raw|${Math.random()}`;
       const prev = best.get(key);
-      if (!prev || String(r.message || "").length > String(prev.message || "").length) {
+      if (
+        !prev ||
+        String(r.message || "").length > String(prev.message || "").length
+      ) {
         best.set(key, r);
       }
     }

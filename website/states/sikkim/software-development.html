@@ -731,10 +731,10 @@
             </div>
             <div class="nh-hs-right slide-right">
               <img
-                src="../../assets/images/services/software-development/hero-software-dev-1088.webp"
+                src="../../assets/images/services/software-development/hero-software-dev-1088.webp?v=hoodie1"
                 srcset="
-                  ../../assets/images/services/software-development/hero-software-dev-544.webp   544w,
-                  ../../assets/images/services/software-development/hero-software-dev-1088.webp 1088w
+                  ../../assets/images/services/software-development/hero-software-dev-544.webp?v=hoodie1   544w,
+                  ../../assets/images/services/software-development/hero-software-dev-1088.webp?v=hoodie1 1088w
                 "
                 sizes="(max-width: 860px) 100vw, 544px"
                 alt="Software Developer"
@@ -1919,7 +1919,9 @@
       (function () {
         if (window.__pnsoftwaredevelopmentAnim) return;
         window.__pnsoftwaredevelopmentAnim = true;
-        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var reduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
         var style = document.createElement("style");
         style.textContent =
           ".sd-anim{opacity:0;transform:translate3d(0,28px,0);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);will-change:transform,opacity}" +
@@ -1927,30 +1929,47 @@
           "@media(prefers-reduced-motion:reduce){.sd-anim,.slide-up,.slide-left,.slide-right,.section-animate{opacity:1!important;transform:none!important;transition:none!important}}";
         document.head.appendChild(style);
         function init() {
-          [".crm-card", ".pn-tech-grid li", ".nh-proof-card", ".faq-item"].forEach(function (sel) {
+          [
+            ".crm-card",
+            ".pn-tech-grid li",
+            ".nh-proof-card",
+            ".faq-item",
+          ].forEach(function (sel) {
             document.querySelectorAll(sel).forEach(function (el, i) {
               el.classList.add("sd-anim");
               el.style.transitionDelay = Math.min(i * 45, 360) + "ms";
             });
           });
-          var targets = document.querySelectorAll(".sd-anim, .slide-up, .slide-left, .slide-right, .section-animate");
+          var targets = document.querySelectorAll(
+            ".sd-anim, .slide-up, .slide-left, .slide-right, .section-animate",
+          );
           if (reduced || !("IntersectionObserver" in window)) {
-            targets.forEach(function (el) { el.classList.add("in-view"); });
+            targets.forEach(function (el) {
+              el.classList.add("in-view");
+            });
             return;
           }
-          var io = new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-              if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); }
-            });
-          }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+          var io = new IntersectionObserver(
+            function (es) {
+              es.forEach(function (e) {
+                if (e.isIntersecting) {
+                  e.target.classList.add("in-view");
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.05, rootMargin: "0px 0px -20px 0px" },
+          );
           targets.forEach(function (el) {
             if (el.classList.contains("in-view")) return;
             var r = el.getBoundingClientRect();
-            if (r.top < window.innerHeight * 0.96 && r.bottom > 0) el.classList.add("in-view");
+            if (r.top < window.innerHeight * 0.96 && r.bottom > 0)
+              el.classList.add("in-view");
             else io.observe(el);
           });
         }
-        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+        if (document.readyState === "loading")
+          document.addEventListener("DOMContentLoaded", init, { once: true });
         else init();
       })();
     </script>

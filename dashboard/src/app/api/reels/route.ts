@@ -16,7 +16,12 @@ export async function GET() {
   try {
     const col = await svc.getCollection("reels");
     const items = await col.find().sort({ createdAt: -1 }).toArray();
-    return NextResponse.json(items, { headers: CORS });
+    return NextResponse.json(items, {
+      headers: {
+        ...CORS,
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+      },
+    });
   } catch (e: any) {
     return NextResponse.json(
       { error: e.message || String(e) },

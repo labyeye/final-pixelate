@@ -1971,54 +1971,73 @@
         });
       </script>
 
-          <link rel="stylesheet" href="../css/blocks/pn-process-video.css?v=2" />
-    <section class="pn-proc-sec" id="pn-section" data-pn-proc-video="content-creation-process.webm">
-      <div class="pn-proc-inner">
-        <span class="pn-proc-eyebrow">OUR PROCESS</span>
-        <h2 class="pn-proc-title">How We Create Content for You</h2>
-        <p class="pn-proc-sub">From the first creative brief and shoot plan to editing, revisions, and published reels.</p>
-        <div class="pn-proc-frame">
-          <video
-            class="pn-proc-video"
-            src="../assets/videos/content-creation-process.webm"
-            width="2172"
-            height="724"
-            autoplay
-            loop
-            muted
-            playsinline
-            preload="metadata"
-            aria-label="How We Create Content for You"
-          ></video>
+      <link rel="stylesheet" href="../css/blocks/pn-process-video.css?v=2" />
+      <section
+        class="pn-proc-sec"
+        id="pn-section"
+        data-pn-proc-video="content-creation-process.webm"
+      >
+        <div class="pn-proc-inner">
+          <span class="pn-proc-eyebrow">OUR PROCESS</span>
+          <h2 class="pn-proc-title">How We Create Content for You</h2>
+          <p class="pn-proc-sub">
+            From the first creative brief and shoot plan to editing, revisions,
+            and published reels.
+          </p>
+          <div class="pn-proc-frame">
+            <video
+              class="pn-proc-video"
+              src="../assets/videos/content-creation-process.webm"
+              width="2172"
+              height="724"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="How We Create Content for You"
+            ></video>
+          </div>
+          <div class="pn-proc-steps">
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">Concept &amp; Script</h3>
+              <p class="pn-proc-step-desc">
+                Hooks, scripts, and ideas matched to your brand.
+              </p>
+            </div>
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">Shoot Planning</h3>
+              <p class="pn-proc-step-desc">
+                Schedule, shot list, and direction locked in.
+              </p>
+            </div>
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">Video Shoot</h3>
+              <p class="pn-proc-step-desc">
+                Crisp studio or on-location filming for reels.
+              </p>
+            </div>
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">Editing &amp; Color</h3>
+              <p class="pn-proc-step-desc">
+                Tight cuts, captions, motion, and color grading.
+              </p>
+            </div>
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">Publishing</h3>
+              <p class="pn-proc-step-desc">
+                Formatted for Instagram, YouTube, and LinkedIn.
+              </p>
+            </div>
+            <div class="pn-proc-step">
+              <h3 class="pn-proc-step-title">Performance Review</h3>
+              <p class="pn-proc-step-desc">
+                Track views and reach to sharpen every batch.
+              </p>
+            </div>
+          </div>
         </div>
-        <div class="pn-proc-steps">
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">Concept &amp; Script</h3>
-            <p class="pn-proc-step-desc">Hooks, scripts, and ideas matched to your brand.</p>
-          </div>
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">Shoot Planning</h3>
-            <p class="pn-proc-step-desc">Schedule, shot list, and direction locked in.</p>
-          </div>
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">Video Shoot</h3>
-            <p class="pn-proc-step-desc">Crisp studio or on-location filming for reels.</p>
-          </div>
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">Editing &amp; Color</h3>
-            <p class="pn-proc-step-desc">Tight cuts, captions, motion, and color grading.</p>
-          </div>
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">Publishing</h3>
-            <p class="pn-proc-step-desc">Formatted for Instagram, YouTube, and LinkedIn.</p>
-          </div>
-          <div class="pn-proc-step">
-            <h3 class="pn-proc-step-title">Performance Review</h3>
-            <p class="pn-proc-step-desc">Track views and reach to sharpen every batch.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
 
       <section class="faq-section" aria-labelledby="video-faq-headline">
         <div class="faq-container">
@@ -2624,12 +2643,28 @@
 
         async function loadReels() {
           try {
-            const res = await fetch(
-              "https://backend.pixelatenest.com/api/reels",
-            );
-            if (!res.ok) return;
-
-            const allItems = await res.json();
+            const allItems =
+              typeof window.PNReelsFetch === "function"
+                ? await window.PNReelsFetch()
+                : await (async () => {
+                    const ctl =
+                      typeof AbortController === "function"
+                        ? new AbortController()
+                        : null;
+                    const tm = ctl
+                      ? setTimeout(() => ctl.abort(), 10000)
+                      : null;
+                    try {
+                      const res = await fetch(
+                        "https://backend.pixelatenest.com/api/reels",
+                        ctl ? { signal: ctl.signal } : undefined,
+                      );
+                      if (!res.ok) throw new Error("Reels fetch failed");
+                      return await res.json();
+                    } finally {
+                      if (tm) clearTimeout(tm);
+                    }
+                  })();
 
             const reels = allItems.filter(
               (r) =>
@@ -2696,6 +2731,8 @@
             }
           } catch (e) {
             console.error("loadReels error", e);
+            const box = document.getElementById("reels-slider-container");
+            if (box && box.querySelector(".pn-ldr")) box.innerHTML = "";
           }
         }
 
@@ -2993,7 +3030,7 @@
     </script>
     <script src="https://www.pixelatenest.com/js/slide-in.js" defer></script>
     <script src="../js/brand-strip.js" defer></script>
-    <script src="../js/reels-arc.js?v=r4"></script>
+    <script src="../js/reels-arc.js?v=r5"></script>
     <script src="../js/location-webdev.js" defer></script>
   </body>
 </html>
