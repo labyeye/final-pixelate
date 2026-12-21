@@ -27,13 +27,14 @@ export async function POST(request: Request) {
     }
     const col = await svc.getCollection("fixedExpenses");
     const doc = {
-      title: body.title,
+      title: String(body.title).trim(),
       amount: Number(body.amount || 0),
       category: body.category || "miscellaneous",
       vendor: body.vendor || "",
       paymentMethod: body.paymentMethod || "",
       note: body.note || "",
-      active: true,
+      logo: typeof body.logo === "string" ? body.logo : "",
+      active: body.active !== false,
       payments: [],
       createdAt: new Date(),
       updatedAt: new Date(),

@@ -3,6 +3,13 @@ import { writeFile, mkdir, access } from "fs/promises";
 import { join } from "path";
 import { requireAuth } from "@/lib/require-auth";
 
+const ALLOWED_TYPES: Record<string, string> = {
+  "application/pdf": "pdf",
+  "image/png": "png",
+  "image/jpeg": "jpg",
+  "image/webp": "webp",
+};
+
 export async function POST(request: Request) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
@@ -15,9 +22,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    if (file.type !== "application/pdf") {
+    const ext = ALLOWED_TYPES[file.type];
+    if (!ext) {
       return NextResponse.json(
-        { error: "Only PDF files are allowed" },
+        { error: "Only PDF, PNG, JPG, or WEBP files are allowed" },
         { status: 400 },
       );
     }
@@ -33,8 +41,13 @@ export async function POST(request: Request) {
     const buffer = Buffer.from(bytes);
 
     const timestamp = Date.now();
-    const originalName = file.name.replace(/\s+/g, "-").toLowerCase();
-    const filename = `${timestamp}-${originalName}`;
+    const baseName = file.name
+      .replace(/\.[^.]+$/, "")
+      .replace(/[^a-zA-Z0-9_-]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .toLowerCase()
+      .slice(0, 60) || "invoice";
+    const filename = `${timestamp}-${baseName}.${ext}`;
 
     // Save inside the dashboard app's own public/ dir so it's served from
     // the same origin (backend.pixelatenest.com) that generated it — the

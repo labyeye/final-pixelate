@@ -1,12 +1,9 @@
 {
   "version": 1,
   "functions": {
-    "/api/agreements/[id]/pdf": {},
     "/api/brand-guides/file/[id]": {},
+    "/api/agreements/[id]/pdf": {},
     "/api/bills/analyze": {},
-    "/api/cron/deactivate-expired-subscriptions": {
-      "maxDuration": 300
-    },
     "/api/cron/task-alerts": {
       "maxDuration": 300
     },
@@ -16,12 +13,15 @@
     },
     "/api/send-brand-guide-email": {},
     "/api/tasks/upload": {},
+    "/api/upload-brand-guide-pdf": {},
     "/api/upload-whatsapp-media": {
       "maxDuration": 120
     },
-    "/api/upload-brand-guide-pdf": {},
-    "/uploads/expense-bills/[name]": {},
+    "/api/cron/deactivate-expired-subscriptions": {
+      "maxDuration": 300
+    },
     "/uploads/tasks/[name]": {},
+    "/uploads/expense-bills/[name]": {},
     "/_middleware": {
       "runtime": "nodejs",
       "matchers": [

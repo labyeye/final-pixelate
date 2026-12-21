@@ -446,21 +446,49 @@ export default function ExpensesPage() {
 
       {}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <div className="flex flex-wrap gap-3 mt-4">
-          <div className="relative flex-1 min-w-[200px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search by title, vendor, reference..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 border-2 border-black"
-            />
+        <div className="flex flex-wrap items-center gap-3 mt-4">
+          <div className="inline-flex border-2 border-black bg-white">
+            <button
+              type="button"
+              onClick={() => setActiveTab("all")}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-black transition-colors ${
+                activeTab !== "fixed"
+                  ? "bg-[#024BAB] text-white"
+                  : "text-black hover:bg-muted"
+              }`}
+            >
+              <LayoutGrid className="h-4 w-4" />
+              All Expenses
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("fixed")}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-black border-l-2 border-black transition-colors ${
+                activeTab === "fixed"
+                  ? "bg-[#024BAB] text-white"
+                  : "text-black hover:bg-muted"
+              }`}
+            >
+              <Repeat className="h-4 w-4" />
+              Fixed Expenses
+            </button>
           </div>
+          {activeTab !== "fixed" && (
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search by title, vendor, reference, txn ID..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-9 border-2 border-black"
+              />
+            </div>
+          )}
         </div>
 
         {}
         <TabsContent value="fixed" className="mt-4">
-          <FixedExpensesSection />
+          <FixedExpensesSection onChanged={load} />
         </TabsContent>
 
         {}
@@ -539,8 +567,26 @@ export default function ExpensesPage() {
                                   <div className="flex items-center gap-3">
                                     <ExpenseThumb expense={e} team={team} />
                                     <div>
-                                      <div className="font-bold">{e.title}</div>
+                                      <div className="flex items-center gap-1.5 flex-wrap">
+                                        <span className="font-bold">{e.title}</span>
+                                        {(e.isFixedExpense || e.fixedExpenseId) && (
+                                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-black uppercase bg-blue-50 text-[#024BAB] border border-blue-200">
+                                            <Repeat className="h-2.5 w-2.5" />
+                                            Fixed
+                                          </span>
+                                        )}
+                                      </div>
                                       {e.staffName && <div className="text-xs text-muted-foreground">{e.staffName}</div>}
+                                      {(e.invoiceNumber || e.transactionId) && (
+                                        <div className="text-[11px] text-muted-foreground font-mono">
+                                          {[
+                                            e.invoiceNumber ? `Inv: ${e.invoiceNumber}` : "",
+                                            e.transactionId ? `Txn: ${e.transactionId}` : "",
+                                          ]
+                                            .filter(Boolean)
+                                            .join(" · ")}
+                                        </div>
+                                      )}
                                     </div>
                                   </div>
                                 </TableCell>

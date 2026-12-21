@@ -27,9 +27,34 @@ export async function PUT(request: Request, { params }: RouteContext) {
   try {
     const { id } = await params;
     const body = await request.json();
-    const update: any = { ...body, updatedAt: new Date() };
-    delete update.payments;
+    const update: Record<string, any> = { updatedAt: new Date() };
+    const allowed = [
+      "title",
+      "amount",
+      "category",
+      "vendor",
+      "paymentMethod",
+      "note",
+      "logo",
+      "active",
+    ];
+    for (const key of allowed) {
+      if (key in body) {
+        update[key] = key === "amount" ? Number(body[key] || 0) : body[key];
+      }
+    }
     const updated = await svc.updateById("fixedExpenses", id, update);
+    if (!updated) {
+      return NextResponse.json({ error: "Not found" }, { status: 404 });
+    }
+    // Keep linked expense entries' logo in sync when logo is updated on the template
+    if ("logo" in update && typeof update.logo === "string") {
+      const expensesCol = await svc.getCollection("expenses");
+      await expensesCol.updateMany(
+        { fixedExpenseId: String(id) },
+        { $set: { photo: update.logo, updatedAt: new Date() } },
+      );
+    }
     return NextResponse.json(updated);
   } catch (e: any) {
     return NextResponse.json(

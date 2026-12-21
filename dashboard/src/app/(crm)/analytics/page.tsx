@@ -36,6 +36,7 @@ import { formatCurrencyWeb } from "@/lib/currency";
 import { formatDate } from "@/lib/format-date";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import { PageHeader } from "@/components/layout/page-header";
+import { ExpenseFeasibilitySection } from "@/components/analytics/expense-feasibility-section";
 
 const MONTH_NAMES = [
   "Jan",
@@ -59,6 +60,7 @@ export default function AnalyticsPage() {
   const [team, setTeam] = useState<any[]>([]);
   const [servicesList, setServicesList] = useState<any[]>([]);
   const [expenses, setExpenses] = useState<any[]>([]);
+  const [fixedExpenses, setFixedExpenses] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
@@ -76,8 +78,9 @@ export default function AnalyticsPage() {
           apiFetch("/api/team-members"),
           apiFetch("/api/services"),
           apiFetch("/api/expenses"),
+          apiFetch("/api/fixed-expenses"),
         ]);
-        const failedResponse = responses.find((response) => !response.ok);
+        const failedResponse = responses.slice(0, 6).find((response) => !response.ok);
         if (failedResponse) {
           const payload = await failedResponse.json();
           throw new Error(
@@ -86,19 +89,20 @@ export default function AnalyticsPage() {
           );
         }
         const datasets = await Promise.all(
-          responses.map((response) => response.json()),
+          responses.map((response) => (response.ok ? response.json() : [])),
         );
         if (!mounted) return;
-        if (!datasets.every(Array.isArray)) {
+        if (!datasets.slice(0, 6).every(Array.isArray)) {
           throw new Error("Analytics data response was not a list.");
         }
-        const [pJson, iJson, cJson, tJson, sJson, eJson] = datasets;
+        const [pJson, iJson, cJson, tJson, sJson, eJson, fJson] = datasets;
         setProjects(pJson);
         setInvoices(iJson);
         setClients(cJson);
         setTeam(tJson);
         setServicesList(sJson);
         setExpenses(eJson);
+        setFixedExpenses(Array.isArray(fJson) ? fJson : []);
       } catch (error) {
         console.error("Failed to load analytics data", error);
         if (mounted) {
@@ -145,10 +149,9 @@ export default function AnalyticsPage() {
       0,
     );
 
-  const totalExpenses = expenses.reduce(
-    (s, ex) => s + Number(ex.amount || 0),
-    0,
-  );
+  const totalExpenses = expenses
+    .filter((ex) => !ex?.status || ex.status === "paid")
+    .reduce((s, ex) => s + Number(ex.amount || 0), 0);
   const expensesByCategory = expenses.reduce(
     (acc: Record<string, number>, ex) => {
       const cat = ex.category || "Uncategorized";
@@ -542,7 +545,7 @@ export default function AnalyticsPage() {
         <Card className="border-2 border-black">
           <CardHeader>
             <CardTitle>Total Expenses</CardTitle>
-            <CardDescription>Sum of recorded expenses</CardDescription>
+            <CardDescription>Sum of paid recorded expenses</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="text-4xl font-black">
@@ -550,119 +553,15 @@ export default function AnalyticsPage() {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-2 border-black lg:col-span-3">
-          <CardHeader>
-            <CardTitle className="text-2xl font-black">
-              Monthly Expenses (12 months)
-            </CardTitle>
-            <CardDescription>Shows expenses by month</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {comparableExpenseMonths >= 2 ? (
-              <div style={{ height: 320 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={monthlyExpenses}
-                  margin={{ top: 10, right: 20, left: 0, bottom: 5 }}
-                >
-                  <defs>
-                    <linearGradient
-                      id="gradExpense"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop offset="0%" stopColor="#f87171" stopOpacity={0.9} />
-                      <stop
-                        offset="100%"
-                        stopColor="#fb7185"
-                        stopOpacity={0.3}
-                      />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
-                  <XAxis dataKey="month" />
-                  <YAxis
-                    tickFormatter={(value) =>
-                      formatCurrencyWeb(value, "summary")
-                    }
-                  />
-                  <Tooltip
-                    formatter={(value: number) => formatCurrencyWeb(value)}
-                  />
-                  <Bar
-                    dataKey="expense"
-                    name="Expenses"
-                    fill="url(#gradExpense)"
-                    isAnimationActive
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-              </div>
-            ) : (
-              <div className="py-8">
-                <p className="text-2xl tabular-nums">
-                  {formatCurrencyWeb(expensePeriodTotal, "summary")}
-                </p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {expensePeriodTotal > 0
-                    ? "Expenses in fewer than two months; no trend chart shown."
-                    : "No expenses recorded in the last 12 months."}
-                </p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-        <Card className="border-2 border-black">
-          <CardHeader>
-            <CardTitle>Expenses</CardTitle>
-            <CardDescription>
-              Recent expenses recorded in the system
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Title</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
-                  <TableHead className="text-right">Date</TableHead>
-                  <TableHead>Note</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {(expenses || []).map((ex) => (
-                  <TableRow key={ex._id ?? ex.id}>
-                    <TableCell className="font-bold">
-                      {ex.title || "N/A"}
-                    </TableCell>
-                    <TableCell>{ex.category || "Uncategorized"}</TableCell>
-                    <TableCell className="text-right">
-                      {formatCurrencyWeb(Number(ex.amount || 0))}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      {formatDate(ex.createdAt)}
-                    </TableCell>
-                    <TableCell className="text-sm">{ex.note || "-"}</TableCell>
-                  </TableRow>
-                ))}
-                {expenses.length === 0 && (
-                  <TableRow>
-                    <TableCell
-                      colSpan={5}
-                      className="py-6 text-center text-sm text-muted-foreground"
-                    >
-                      No expenses recorded yet. Add an expense to see it here.
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
       </div>
+
+      <ExpenseFeasibilitySection
+        expenses={expenses}
+        fixedExpenses={fixedExpenses}
+        monthlyRevenue={monthlyRevenue}
+        totalCollected={collected}
+      />
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <Card className="lg:col-span-2 border-2 border-black">
           <CardHeader>
