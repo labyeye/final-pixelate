@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { requireAuth } from "@/lib/require-auth";
+import { logger, withApiLogging } from "@/lib/logger";
 
-export async function GET(request: Request) {
+export const GET = withApiLogging("fixed-expenses", async function GET(request: Request) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
   try {
@@ -10,14 +11,15 @@ export async function GET(request: Request) {
     const items = await col.find().sort({ createdAt: -1 }).toArray();
     return NextResponse.json(items);
   } catch (e: any) {
+    logger.error("fixed-expenses", "list_failed", { error: e });
     return NextResponse.json(
       { error: e.message || String(e) },
       { status: 500 },
     );
   }
-}
+});
 
-export async function POST(request: Request) {
+export const POST = withApiLogging("fixed-expenses", async function POST(request: Request) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
   try {
@@ -40,14 +42,19 @@ export async function POST(request: Request) {
       updatedAt: new Date(),
     };
     const res = await col.insertOne(doc);
+    logger.info("fixed-expenses", "created", {
+      userId: String((auth.decoded as any)?.id || (auth.decoded as any)?.sub || ""),
+      meta: { id: res.insertedId.toString(), title: doc.title, amount: doc.amount, hasLogo: Boolean(doc.logo) },
+    });
     return NextResponse.json(
       { ...doc, _id: res.insertedId },
       { status: 201 },
     );
   } catch (e: any) {
+    logger.error("fixed-expenses", "create_failed", { error: e });
     return NextResponse.json(
       { error: e.message || String(e) },
       { status: 500 },
     );
   }
-}
+});

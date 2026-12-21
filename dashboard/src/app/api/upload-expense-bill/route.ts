@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { writeFile, mkdir, access } from "fs/promises";
 import { join } from "path";
 import { requireAuth } from "@/lib/require-auth";
+import { logger, withApiLogging } from "@/lib/logger";
 
 const ALLOWED_TYPES: Record<string, string> = {
   "application/pdf": "pdf",
@@ -10,7 +11,7 @@ const ALLOWED_TYPES: Record<string, string> = {
   "image/webp": "webp",
 };
 
-export async function POST(request: Request) {
+export const POST = withApiLogging("upload-expense-bill", async function POST(request: Request) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
 
@@ -69,13 +70,17 @@ export async function POST(request: Request) {
 
     // Served from this app's own origin (e.g. backend.pixelatenest.com/uploads/expense-bills/...)
     const url = `/uploads/expense-bills/${filename}`;
+    logger.info("upload-expense-bill", "uploaded", {
+      userId: String((auth.decoded as any)?.id || (auth.decoded as any)?.sub || ""),
+      meta: { filename, size: file.size, type: file.type },
+    });
 
     return NextResponse.json({ success: true, url, filename, filePath });
   } catch (error: any) {
-    console.error("Expense bill upload error:", error);
+    logger.error("upload-expense-bill", "upload_failed", { error });
     return NextResponse.json(
       { error: error.message || "Failed to upload file" },
       { status: 500 },
     );
   }
-}
+});

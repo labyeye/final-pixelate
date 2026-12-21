@@ -47,6 +47,10 @@ import {
   CreditCard,
 } from "lucide-react";
 import { EXPENSE_CATEGORIES, PAYMENT_METHODS } from "./add-expense-dialog";
+import { buildIndexMap } from "@/lib/dsa";
+
+const CATEGORY_MAP = buildIndexMap(EXPENSE_CATEGORIES, (c) => c.value);
+const PAYMENT_METHOD_MAP = buildIndexMap(PAYMENT_METHODS, (p) => p.value);
 
 function currentMonth() {
   const d = new Date();
@@ -78,12 +82,12 @@ function monthOptions(count = 36) {
 
 function paymentMethodLabel(value?: string) {
   if (!value) return "";
-  return PAYMENT_METHODS.find((p) => p.value === value)?.label || value;
+  return PAYMENT_METHOD_MAP.get(value)?.label || value;
 }
 
 function categoryLabel(value?: string) {
   if (!value) return "Miscellaneous";
-  return EXPENSE_CATEGORIES.find((c) => c.value === value)?.label || value;
+  return CATEGORY_MAP.get(value)?.label || value;
 }
 
 function billHref(url: string) {
@@ -939,8 +943,18 @@ export function FixedExpensesSection({
 
   const months = useMemo(() => monthOptions(36), []);
 
+  // O(1) lookup of payment record by (itemId -> month -> payment)
+  const paymentMaps = useMemo(() => {
+    const outer = new Map<string, Map<string, any>>();
+    for (const item of items) {
+      const id = String(item._id ?? item.id);
+      outer.set(id, buildIndexMap(item.payments || [], (p: any) => String(p.month || "")));
+    }
+    return outer;
+  }, [items]);
+
   const getPayment = (item: any, m: string) =>
-    (item.payments || []).find((p: any) => p.month === m);
+    paymentMaps.get(String(item._id ?? item.id))?.get(m);
 
   const summary = useMemo(() => {
     let baseline = 0;
@@ -951,7 +965,7 @@ export function FixedExpensesSection({
     for (const item of items) {
       const base = Number(item.amount || 0);
       baseline += base;
-      const p = (item.payments || []).find((x: any) => x.month === month);
+      const p = paymentMaps.get(String(item._id ?? item.id))?.get(month);
       if (p?.status === "paid") {
         paidAmt += Number(p.amount ?? base);
         paidCount += 1;

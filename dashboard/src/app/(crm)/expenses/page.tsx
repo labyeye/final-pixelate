@@ -4,6 +4,7 @@ import { Label } from "@/components/ui/label";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { exportExcel, exportPdf } from "@/lib/expense-export";
+import { buildIndexMap } from "@/lib/dsa";
 import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState, useMemo, useCallback } from "react";
@@ -74,13 +75,16 @@ const STATUS_CONFIG: Record<
   },
 };
 
+const CATEGORY_MAP = buildIndexMap(EXPENSE_CATEGORIES, (c) => c.value);
+const PAYMENT_METHOD_MAP = buildIndexMap(PAYMENT_METHODS, (p) => p.value);
+
 function getCategoryLabel(value: string) {
-  return EXPENSE_CATEGORIES.find((c) => c.value === value)?.label || value;
+  return CATEGORY_MAP.get(value)?.label || value;
 }
 
 function getPaymentLabel(value: string | undefined) {
   if (!value) return null;
-  return PAYMENT_METHODS.find((p) => p.value === value)?.label || value;
+  return PAYMENT_METHOD_MAP.get(value)?.label || value;
 }
 
 function billHref(url: string) {
@@ -118,10 +122,10 @@ function PdfButton({ expense }: { expense: any }) {
   );
 }
 
-const categoryName = (value: string) => EXPENSE_CATEGORIES.find((c) => c.value === value)?.label ?? value;
+const categoryName = (value: string) => CATEGORY_MAP.get(value)?.label ?? value;
 
 function CategoryCell({ category }: { category: string }) {
-  const known = EXPENSE_CATEGORIES.find((c) => c.value === category);
+  const known = CATEGORY_MAP.get(category);
   if (known)
     return (
       <span className="inline-flex items-center gap-1.5 text-sm">
@@ -150,13 +154,13 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-/** Uploaded photo, else the staff member's picture for salary, else the title's initial. */
-function ExpenseThumb({ expense, team }: { expense: any; team: any[] }) {
-  const member = expense.staffMemberId ? team.find((m) => String(m._id || m.id) === expense.staffMemberId) : null;
+/** Uploaded photo, else the staff member's picture for salary, else the title's initial. O(1) lookup via Map. */
+function ExpenseThumb({ expense, teamById }: { expense: any; teamById: Map<string, any> }) {
+  const member = expense.staffMemberId ? teamById.get(String(expense.staffMemberId)) : null;
   const src = expense.photo || member?.avatar || member?.avatarUrl || "";
   return (
     <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-[#024BAB] text-sm font-bold text-white">
-      {src ? <img src={src} alt="" className="h-full w-full bg-white object-cover" /> : (expense.staffName || expense.title || "?")[0].toUpperCase()}
+      {src ? <img src={src} alt="" className="h-full w-full bg-white object-contain" /> : (expense.staffName || expense.title || "?")[0].toUpperCase()}
     </span>
   );
 }
@@ -172,6 +176,10 @@ export default function ExpensesPage() {
   const [adding, setAdding] = useState(false);
   const [importing, setImporting] = useState(false);
   const [team, setTeam] = useState<any[]>([]);
+  const teamById = useMemo(
+    () => buildIndexMap(team, (m) => String(m._id || m.id)),
+    [team],
+  );
   useEffect(() => {
     apiFetch("/api/team-members")
       .then((r) => (r.ok ? r.json() : []))
@@ -565,7 +573,7 @@ export default function ExpensesPage() {
                               >
                                 <TableCell>
                                   <div className="flex items-center gap-3">
-                                    <ExpenseThumb expense={e} team={team} />
+                                    <ExpenseThumb expense={e} teamById={teamById} />
                                     <div>
                                       <div className="flex items-center gap-1.5 flex-wrap">
                                         <span className="font-bold">{e.title}</span>
@@ -635,7 +643,7 @@ export default function ExpensesPage() {
                                           href={billHref(e.billUrl)}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          title="Download invoice PDF"
+                                          title="View attached document (PDF / Photo)"
                                         >
                                           <Button
                                             variant="ghost"

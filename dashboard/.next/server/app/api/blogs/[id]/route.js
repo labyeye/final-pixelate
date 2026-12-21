@@ -1,8 +1,9 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/blogs/[id]/route.js")
-R.c("server/chunks/[root-of-the-server]__d156fe78._.js")
-R.c("server/chunks/c729b_next_5a619c93._.js")
+R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_cba2d219._.js")
+R.c("server/chunks/[root-of-the-server]__838eebf5._.js")
 R.c("server/chunks/[root-of-the-server]__7747d922._.js")
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_9c96537f._.js")
+R.c("server/chunks/c729b_next_5a619c93._.js")
 R.c("server/chunks/09130_dashboard__next-internal_server_app_api_blogs_[id]_route_actions_093b10d4.js")
 R.m(780648)
 module.exports=R.m(780648).exports

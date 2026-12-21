@@ -1,6 +1,7 @@
 import { requireAuth } from "@/lib/require-auth";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
+import { logger, withApiLogging } from "@/lib/logger";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -12,7 +13,7 @@ export async function OPTIONS() {
   return new NextResponse(null, { headers: CORS });
 }
 
-export async function GET() {
+export const GET = withApiLogging("reels", async function GET() {
   try {
     const col = await svc.getCollection("reels");
     const items = await col.find().sort({ createdAt: -1 }).toArray();
@@ -23,12 +24,13 @@ export async function GET() {
       },
     });
   } catch (e: any) {
+    logger.error("reels", "list_failed", { error: e });
     return NextResponse.json(
       { error: e.message || String(e) },
       { status: 500, headers: CORS },
     );
   }
-}
+});
 
 export async function POST(request: Request) {
   const auth = requireAuth(request);

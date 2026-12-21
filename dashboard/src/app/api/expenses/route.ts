@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { creator } from "@/lib/created-by";
 import * as svc from "@/lib/services";
 import { requireAuth } from "@/lib/require-auth";
+import { logger, withApiLogging } from "@/lib/logger";
 
-export async function GET(request: NextRequest) {
+export const GET = withApiLogging("expenses", async function GET(request: NextRequest) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
   try {
@@ -11,15 +12,15 @@ export async function GET(request: NextRequest) {
     const items = await col.find().sort({ date: -1, createdAt: -1 }).toArray();
     return NextResponse.json(items);
   } catch (e: any) {
-    console.error("Error fetching expenses", e);
+    logger.error("expenses", "list_failed", { error: e });
     return NextResponse.json(
       { error: e.message || "Failed to fetch expenses" },
       { status: 500 },
     );
   }
-}
+});
 
-export async function POST(request: NextRequest) {
+export const POST = withApiLogging("expenses", async function POST(request: NextRequest) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
   try {
@@ -33,12 +34,16 @@ export async function POST(request: NextRequest) {
       ...(await creator(auth)),
     };
     const res = await col.insertOne(doc);
+    logger.info("expenses", "created", {
+      userId: String((auth.decoded as any)?.id || (auth.decoded as any)?.sub || ""),
+      meta: { id: res.insertedId.toString(), category: doc.category, amount: doc.amount },
+    });
     return NextResponse.json({ ...doc, _id: res.insertedId }, { status: 201 });
   } catch (e: any) {
-    console.error("Error creating expense", e);
+    logger.error("expenses", "create_failed", { error: e });
     return NextResponse.json(
       { error: e.message || "Failed to create expense" },
       { status: 500 },
     );
   }
-}
+});

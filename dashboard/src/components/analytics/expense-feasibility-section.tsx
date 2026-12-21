@@ -42,6 +42,10 @@ import {
 import { formatCurrencyWeb } from "@/lib/currency";
 import { formatDate } from "@/lib/format-date";
 import { EXPENSE_CATEGORIES, PAYMENT_METHODS } from "@/components/expenses/add-expense-dialog";
+import { buildIndexMap, topK } from "@/lib/dsa";
+
+const CATEGORY_MAP = buildIndexMap(EXPENSE_CATEGORIES, (c) => c.value);
+const PAYMENT_METHOD_MAP = buildIndexMap(PAYMENT_METHODS, (p) => p.value);
 
 const MONTH_NAMES = [
   "Jan",
@@ -71,12 +75,12 @@ const PIE_COLORS = [
 
 function categoryLabel(value?: string) {
   if (!value) return "Uncategorized";
-  return EXPENSE_CATEGORIES.find((c) => c.value === value)?.label || value;
+  return CATEGORY_MAP.get(value)?.label || value;
 }
 
 function paymentMethodLabel(value?: string) {
   if (!value) return "";
-  return PAYMENT_METHODS.find((p) => p.value === value)?.label || value;
+  return PAYMENT_METHOD_MAP.get(value)?.label || value;
 }
 
 function billHref(url: string) {
@@ -113,30 +117,39 @@ export function ExpenseFeasibilitySection({
   monthlyRevenue: { month: string; invoiced: number; collected: number }[];
   totalCollected: number;
 }) {
-  const paidExpenses = useMemo(
-    () => (expenses || []).filter(isPaidExpense),
-    [expenses],
-  );
-  const pendingExpenses = useMemo(
-    () => (expenses || []).filter((e) => e?.status === "pending"),
-    [expenses],
-  );
+  // Single O(n) pass over expenses instead of 4 separate filter/reduce passes
+  const expenseAgg = useMemo(() => {
+    const paid: any[] = [];
+    const byCat = new Map<string, number>();
+    let totalPaid = 0;
+    let totalFixedPaid = 0;
+    let totalPending = 0;
+    let pendingCount = 0;
+    const withTs: { ex: any; ts: number }[] = [];
 
-  const totalPaidExpenses = useMemo(
-    () => paidExpenses.reduce((s, e) => s + Number(e.amount || 0), 0),
-    [paidExpenses],
-  );
-  const totalFixedPaid = useMemo(
-    () =>
-      paidExpenses
-        .filter(isFixedEntry)
-        .reduce((s, e) => s + Number(e.amount || 0), 0),
-    [paidExpenses],
-  );
-  const totalPendingExpenses = useMemo(
-    () => pendingExpenses.reduce((s, e) => s + Number(e.amount || 0), 0),
-    [pendingExpenses],
-  );
+    for (const ex of expenses || []) {
+      const amt = Number(ex?.amount || 0);
+      withTs.push({ ex, ts: parseExpenseDate(ex)?.getTime() || 0 });
+      if (isPaidExpense(ex)) {
+        paid.push(ex);
+        totalPaid += amt;
+        if (isFixedEntry(ex)) totalFixedPaid += amt;
+        const cat = ex.category || "miscellaneous";
+        byCat.set(cat, (byCat.get(cat) || 0) + amt);
+      } else if (ex?.status === "pending") {
+        totalPending += amt;
+        pendingCount += 1;
+      }
+    }
+
+    return { paid, byCat, totalPaid, totalFixedPaid, totalPending, pendingCount, withTs };
+  }, [expenses]);
+
+  const paidExpenses = expenseAgg.paid;
+  const totalPaidExpenses = expenseAgg.totalPaid;
+  const totalFixedPaid = expenseAgg.totalFixedPaid;
+  const totalPendingExpenses = expenseAgg.totalPending;
+  const pendingCount = expenseAgg.pendingCount;
 
   const activeFixedTemplates = useMemo(
     () => (fixedExpenses || []).filter((f) => f.active !== false),
@@ -147,14 +160,15 @@ export function ExpenseFeasibilitySection({
     [activeFixedTemplates],
   );
 
-  // Build 12-month combined Income vs Fixed vs Variable breakdown
+  // Build 12-month combined Income vs Fixed vs Variable breakdown (O(1) month lookups)
   const monthlyPnL = useMemo(() => {
+    const revByMonth = buildIndexMap(monthlyRevenue, (r) => r.month);
     const now = new Date();
     const rows = [];
     for (let i = 11; i >= 0; i--) {
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
       const label = `${MONTH_NAMES[d.getMonth()]} ${String(d.getFullYear()).slice(-2)}`;
-      const revRow = monthlyRevenue.find((r) => r.month === label);
+      const revRow = revByMonth.get(label);
       rows.push({
         month: label,
         revenue: Number(revRow?.collected || 0),
@@ -208,20 +222,13 @@ export function ExpenseFeasibilitySection({
       : null;
 
   const categoryBreakdown = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const ex of paidExpenses) {
-      const cat = ex.category || "miscellaneous";
-      map[cat] = (map[cat] || 0) + Number(ex.amount || 0);
-    }
-    return Object.entries(map)
-      .map(([key, amount]) => ({
-        key,
-        name: categoryLabel(key),
-        amount,
-        share: totalPaidExpenses > 0 ? (amount / totalPaidExpenses) * 100 : 0,
-      }))
-      .sort((a, b) => b.amount - a.amount);
-  }, [paidExpenses, totalPaidExpenses]);
+    return Array.from(expenseAgg.byCat.entries(), ([key, amount]) => ({
+      key,
+      name: categoryLabel(key),
+      amount,
+      share: totalPaidExpenses > 0 ? (amount / totalPaidExpenses) * 100 : 0,
+    })).sort((a, b) => b.amount - a.amount);
+  }, [expenseAgg.byCat, totalPaidExpenses]);
 
   const fixedBreakdown = useMemo(() => {
     const totalBaseline = monthlyFixedBaseline;
@@ -316,16 +323,11 @@ export function ExpenseFeasibilitySection({
           ? "border-red-700 bg-red-50 text-red-950"
           : "border-black bg-muted/40 text-black";
 
-  const recentExpenses = useMemo(() => {
-    return (expenses || [])
-      .slice()
-      .sort((a, b) => {
-        const ta = parseExpenseDate(a)?.getTime() || 0;
-        const tb = parseExpenseDate(b)?.getTime() || 0;
-        return tb - ta;
-      })
-      .slice(0, 15);
-  }, [expenses]);
+  // O(n log 15) min-heap Top-K instead of full O(n log n) sort
+  const recentExpenses = useMemo(
+    () => topK(expenseAgg.withTs, 15, (x) => x.ts).map((x) => x.ex),
+    [expenseAgg.withTs],
+  );
 
   const monthlyTableRows = useMemo(
     () =>
@@ -472,7 +474,7 @@ export function ExpenseFeasibilitySection({
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
-            {pendingExpenses.length} unpaid entries
+            {pendingCount} unpaid entries
           </CardContent>
         </Card>
       </div>

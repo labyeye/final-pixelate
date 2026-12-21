@@ -184,6 +184,7 @@
   "/api/invoices/route": "app/api/invoices/route.js",
   "/api/leads/[id]/route": "app/api/leads/[id]/route.js",
   "/api/leads/route": "app/api/leads/route.js",
+  "/api/logs/route": "app/api/logs/route.js",
   "/api/me/route": "app/api/me/route.js",
   "/api/meetings/[id]/route": "app/api/meetings/[id]/route.js",
   "/api/meetings/route": "app/api/meetings/route.js",

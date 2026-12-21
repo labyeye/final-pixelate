@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import * as svc from "@/lib/services";
 import { requireAuth } from "@/lib/require-auth";
+import { logger, withApiLogging } from "@/lib/logger";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
-export async function POST(request: Request, { params }: RouteContext) {
+export const POST = withApiLogging("fixed-expenses:payment", async function POST(request: Request, { params }: RouteContext) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
   try {
@@ -162,17 +163,21 @@ export async function POST(request: Request, { params }: RouteContext) {
     );
 
     const updated = await svc.findById("fixedExpenses", id);
+    logger.info("fixed-expenses:payment", "saved", {
+      userId: String((auth.decoded as any)?.id || (auth.decoded as any)?.sub || ""),
+      meta: { id, month, status, amount, hasInvoice: Boolean(invoiceUrl), hasTxn: Boolean(transactionId) },
+    });
     return NextResponse.json(updated);
   } catch (e: any) {
-    console.error("Failed to update fixed expense payment", e);
+    logger.error("fixed-expenses:payment", "save_failed", { error: e });
     return NextResponse.json(
       { error: e.message || String(e) },
       { status: 500 },
     );
   }
-}
+});
 
-export async function DELETE(request: Request, { params }: RouteContext) {
+export const DELETE = withApiLogging("fixed-expenses:payment", async function DELETE(request: Request, { params }: RouteContext) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
   try {
@@ -207,12 +212,16 @@ export async function DELETE(request: Request, { params }: RouteContext) {
     );
 
     const updated = await svc.findById("fixedExpenses", id);
+    logger.info("fixed-expenses:payment", "deleted", {
+      userId: String((auth.decoded as any)?.id || (auth.decoded as any)?.sub || ""),
+      meta: { id, month },
+    });
     return NextResponse.json(updated);
   } catch (e: any) {
-    console.error("Failed to delete fixed expense payment", e);
+    logger.error("fixed-expenses:payment", "delete_failed", { error: e });
     return NextResponse.json(
       { error: e.message || String(e) },
       { status: 500 },
     );
   }
-}
+});

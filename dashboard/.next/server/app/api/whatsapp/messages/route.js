@@ -2,9 +2,9 @@ var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/whats
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_e821ad0b._.js")
 R.c("server/chunks/c729b_next_5a619c93._.js")
 R.c("server/chunks/[root-of-the-server]__7563d1eb._.js")
-R.c("server/chunks/[root-of-the-server]__7747d922._.js")
-R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_9c96537f._.js")
 R.c("server/chunks/c729b_nodemailer_lib_178487d1._.js")
+R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_9c96537f._.js")
+R.c("server/chunks/[root-of-the-server]__7747d922._.js")
 R.c("server/chunks/333bf__next-internal_server_app_api_whatsapp_messages_route_actions_466f6f64.js")
 R.m(498244)
 module.exports=R.m(498244).exports

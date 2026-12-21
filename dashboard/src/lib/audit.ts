@@ -1,4 +1,5 @@
 import { getDb } from "@/lib/mongodb";
+import { logger } from "@/lib/logger";
 
 export async function writeAuditLog(input: {
   actorId?: string;
@@ -19,5 +20,9 @@ export async function writeAuditLog(input: {
     after: input.after ?? null,
     ip: input.ip || null,
     at: new Date(),
+  });
+  logger.info("audit", input.action, {
+    userId: input.actorId,
+    meta: { entityType: input.entityType, entityId: input.entityId, ip: input.ip || null },
   });
 }

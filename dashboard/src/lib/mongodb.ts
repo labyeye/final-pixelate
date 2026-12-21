@@ -1,4 +1,6 @@
 import { MongoClient, Db } from "mongodb";
+import { ensureDbIndexes } from "@/lib/db-indexes";
+import { logger } from "@/lib/logger";
 
 const uri = process.env.MONGODB_URI || process.env.MONGO_URI || "";
 const defaultDbFromEnv = process.env.MONGODB_DB || process.env.MONGO_DB;
@@ -59,11 +61,14 @@ export async function getDb(dbName?: string): Promise<Db> {
 
   const dbFromUri = parseDbNameFromUri(uri);
   const name = dbName || defaultDbFromEnv || dbFromUri || "admin";
-  return conn.db(name);
+  const db = conn.db(name);
+  ensureDbIndexes(db);
+  return db;
 }
 
 export async function closeMongoClient(): Promise<void> {
   if (!client) return;
+  logger.info("mongodb", "closing_client");
   try {
     await client.close();
   } finally {

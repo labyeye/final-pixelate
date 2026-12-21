@@ -37,6 +37,7 @@ import { formatDate } from "@/lib/format-date";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import { PageHeader } from "@/components/layout/page-header";
 import { ExpenseFeasibilitySection } from "@/components/analytics/expense-feasibility-section";
+import { buildIndexMap, topK } from "@/lib/dsa";
 
 const MONTH_NAMES = [
   "Jan",
@@ -168,17 +169,24 @@ export default function AnalyticsPage() {
     0,
   );
 
+  // O(n) hash indexes built once -> O(1) lookups in every chart/table below (removes O(n²) .find() loops)
+  const clientsById = useMemo(
+    () => buildIndexMap(clients, (c) => String(c._id ?? c.id)),
+    [clients],
+  );
+  const teamById = useMemo(
+    () => buildIndexMap(team, (m) => String(m._id ?? m.id)),
+    [team],
+  );
+
   const devEditorEarnings = useMemo(() => {
     const earnings: { developers: number; editors: number } = {
       developers: 0,
       editors: 0,
     };
-    const byId: Record<string, any> = {};
-    for (const member of team || [])
-      byId[String(member._id ?? member.id)] = member;
     for (const p of projects || []) {
       for (const a of p.assignees || []) {
-        const member = byId[String(a.id)];
+        const member = teamById.get(String(a.id));
         const payout = Number(a.payout || 0);
         if (!member) continue;
         const role = (member.role || "").toLowerCase();
@@ -187,7 +195,7 @@ export default function AnalyticsPage() {
       }
     }
     return earnings;
-  }, [projects, team]);
+  }, [projects, teamById]);
   const monthlyRevenue = useMemo(() => {
     const now = new Date();
     const months: { month: string; invoiced: number; collected: number }[] = [];
@@ -294,20 +302,19 @@ export default function AnalyticsPage() {
   }, [projects]);
 
   const topClients = useMemo(() => {
-    const map: Record<string, number> = {};
+    const map = new Map<string, number>();
     for (const inv of invoices || []) {
-      const id = inv.clientId ?? inv.client ?? inv.clientName ?? "Unknown";
-      map[id] =
-        (map[id] || 0) + getInvoicePaymentSummary(inv).paid;
+      const id = String(inv.clientId ?? inv.client ?? inv.clientName ?? "Unknown");
+      map.set(id, (map.get(id) || 0) + getInvoicePaymentSummary(inv).paid);
     }
-    const rows = Object.entries(map).map(([id, amt]) => ({
+    const rows = Array.from(map.entries(), ([id, amt]) => ({
       id,
       amt,
-      name:
-        clients.find((c) => String(c._id ?? c.id) === String(id))?.name || id,
+      name: clientsById.get(id)?.name || id,
     }));
-    return rows.sort((a, b) => b.amt - a.amt).slice(0, 10);
-  }, [invoices, clients]);
+    // O(n log 10) min-heap Top-K instead of O(n log n) full sort
+    return topK(rows, 10, (r) => r.amt);
+  }, [invoices, clientsById]);
 
   const recentPayments = useMemo(() => {
     const latestPaymentTimestamp = (invoice: any) => {
@@ -321,29 +328,32 @@ export default function AnalyticsPage() {
       const createdAt = new Date(invoice.createdAt || 0).getTime();
       return Number.isFinite(createdAt) ? createdAt : 0;
     };
-    return (invoices || [])
-      .filter((invoice) => getInvoicePaymentSummary(invoice).paid > 0)
-      .slice()
-      .sort((a, b) => latestPaymentTimestamp(b) - latestPaymentTimestamp(a))
-      .slice(0, 8);
+    const paidWithTs: { inv: any; ts: number }[] = [];
+    for (const invoice of invoices || []) {
+      if (getInvoicePaymentSummary(invoice).paid > 0) {
+        paidWithTs.push({ inv: invoice, ts: latestPaymentTimestamp(invoice) });
+      }
+    }
+    // O(n log 8) min-heap Top-K
+    return topK(paidWithTs, 8, (x) => x.ts).map((x) => x.inv);
   }, [invoices]);
   const earningsByStaff = useMemo(() => {
-    const byId: Record<string, any> = {};
+    const byId = new Map<string, any>();
     for (const m of team || []) {
       const id = String(m._id ?? m.id);
-      byId[id] = {
+      byId.set(id, {
         id,
         name: m.name || id,
         role: m.role || "",
         total: 0,
         clients: {} as Record<string, number>,
-      };
+      });
     }
 
     const getClientName = (proj: any) => {
-      const cid = proj.clientId ?? proj.client ?? proj.clientName ?? "";
+      const cid = String(proj.clientId ?? proj.client ?? proj.clientName ?? "");
       return (
-        clients.find((c) => String(c._id ?? c.id) === String(cid))?.name ||
+        clientsById.get(cid)?.name ||
         proj.clientName ||
         proj.client ||
         "Unknown"
@@ -355,23 +365,24 @@ export default function AnalyticsPage() {
       for (const a of p.assignees || []) {
         const mid = String(a.id ?? "unknown");
         const payout = Number(a.payout || 0);
-        if (!byId[mid]) {
-          byId[mid] = {
+        let row = byId.get(mid);
+        if (!row) {
+          row = {
             id: mid,
-            name: String(mid),
+            name: mid,
             role: "",
             total: 0,
             clients: {} as Record<string, number>,
           };
+          byId.set(mid, row);
         }
-        byId[mid].total += payout;
-        byId[mid].clients[clientName] =
-          (byId[mid].clients[clientName] || 0) + payout;
+        row.total += payout;
+        row.clients[clientName] = (row.clients[clientName] || 0) + payout;
       }
     }
 
-    return Object.values(byId).sort((a, b) => b.total - a.total);
-  }, [projects, team, clients]);
+    return Array.from(byId.values()).sort((a, b) => b.total - a.total);
+  }, [projects, team, clientsById]);
 
   const colors = [
     "#8884d8",
@@ -772,9 +783,7 @@ export default function AnalyticsPage() {
                     <TableCell>
                       {inv.clientName ||
                         inv.client ||
-                        clients.find(
-                          (c) => String(c._id ?? c.id) === String(inv.clientId),
-                        )?.name ||
+                        clientsById.get(String(inv.clientId))?.name ||
                         "-"}
                     </TableCell>
                     <TableCell className="text-right">
@@ -882,10 +891,7 @@ export default function AnalyticsPage() {
                       <TableCell>
                         {inv.clientName ||
                           inv.client ||
-                          clients.find(
-                            (c) =>
-                              String(c._id ?? c.id) === String(inv.clientId),
-                          )?.name ||
+                          clientsById.get(String(inv.clientId))?.name ||
                           "-"}
                       </TableCell>
                       <TableCell className="text-right">

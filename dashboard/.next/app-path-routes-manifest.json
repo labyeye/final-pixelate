@@ -184,6 +184,7 @@
   "/api/invoices/route": "/api/invoices",
   "/api/leads/[id]/route": "/api/leads/[id]",
   "/api/leads/route": "/api/leads",
+  "/api/logs/route": "/api/logs",
   "/api/me/route": "/api/me",
   "/api/meetings/[id]/route": "/api/meetings/[id]",
   "/api/meetings/route": "/api/meetings",

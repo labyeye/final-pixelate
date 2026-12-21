@@ -1015,6 +1015,12 @@
       "namedRegex": "^/api/leads(?:/)?$"
     },
     {
+      "page": "/api/logs",
+      "regex": "^/api/logs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/logs(?:/)?$"
+    },
+    {
       "page": "/api/me",
       "regex": "^/api/me(?:/)?$",
       "routeKeys": {},
