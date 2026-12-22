@@ -12,27 +12,29 @@ RewriteRule ^index\.html$ / [R=301,L]
 # .html is the canonical form (canonical tags + sitemap use it): do NOT strip it.
 # Extensionless URLs still work via the internal rewrite at the end of this block.
 
-# video-editing -> content-creation
-RewriteRule ^(.*services/(?:detailed/)?)video-editing(-in-[a-z0-9-]+|-services-for-[a-z-]+-business)?(\.html|/)?$ /$1content-creation$2$3 [R=301,L]
+# video-editing -> content-creation (exact 1-hop canonical rules; no 404 or 2-hop chains)
+RewriteRule ^services/detailed/video-editing(/index\.html|/)?$ /services/content-creation.html [R=301,L]
+RewriteRule ^services/video-editing-services-for-([a-z-]+)-business\.html$ /services/content-creation-services-for-$1-business.html [R=301,L]
+RewriteRule ^services/video-editing(\.html|/)?$ /services/content-creation.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/services/video-editing(?:-in-[a-z0-9-]+)?\.html$ /locations/$1/$2/services/content-creation-in-$2.html [R=301,L]
 
-# === LEGACY REDIRECTS ===
-RewriteRule ^videoediting$ /services/content-creation [R=301,L]
-RewriteRule ^video-editing$ /services/content-creation [R=301,L]
-RewriteRule ^video-ed$ /services/content-creation [R=301,L]
-RewriteRule ^appdev$ /services/app-development [R=301,L]
-RewriteRule ^app-dev$ /services/app-development [R=301,L]
-RewriteRule ^webdev$ /services/web-development [R=301,L]
-RewriteRule ^software-dev$ /services/software-development [R=301,L]
-RewriteRule ^hosting-maintenance$ /services/hosting-maintenance [R=301,L]
-RewriteRule ^detailed-services-digital$ /services/digital-marketing [R=301,L]
-RewriteRule ^detailed-services-uiux$ /services/uiux-branding [R=301,L]
+# === LEGACY REDIRECTS (1-hop directly to canonical .html / /blog/) ===
+RewriteRule ^videoediting$ /services/content-creation.html [R=301,L]
+RewriteRule ^video-editing$ /services/content-creation.html [R=301,L]
+RewriteRule ^video-ed$ /services/content-creation.html [R=301,L]
+RewriteRule ^appdev$ /services/app-development.html [R=301,L]
+RewriteRule ^app-dev$ /services/app-development.html [R=301,L]
+RewriteRule ^webdev$ /services/web-development.html [R=301,L]
+RewriteRule ^software-dev$ /services/software-development.html [R=301,L]
+RewriteRule ^hosting-maintenance$ /services/hosting-maintenance.html [R=301,L]
+RewriteRule ^detailed-services-digital$ /services/digital-marketing.html [R=301,L]
+RewriteRule ^detailed-services-uiux$ /services/uiux-branding.html [R=301,L]
 RewriteRule ^detailed-services$ /services/index.html [R=301,L]
 RewriteRule ^detailed-services/video-editing/?$ /services/content-creation.html [R=301,L]
 RewriteRule ^detailed-services/app-development/?$ /services/app-development.html [R=301,L]
 RewriteRule ^detailed-services/web-development/?$ /services/web-development.html [R=301,L]
 RewriteRule ^detailed-services/software-development/?$ /services/software-development.html [R=301,L]
 RewriteRule ^detailed-services/(.*)$ /services/index.html [R=301,L]
-RewriteRule ^services/detailed/video-editing(/index\.html|/)?$ /services/content-creation.html [R=301,L]
 RewriteRule ^services/detailed/content-creation(/index\.html|/)?$ /services/content-creation.html [R=301,L]
 RewriteRule ^services/detailed/app-development(/index\.html|/)?$ /services/app-development.html [R=301,L]
 RewriteRule ^services/detailed/web-development(/index\.html|/)?$ /services/web-development.html [R=301,L]
@@ -60,62 +62,63 @@ RewriteRule ^detailed-services(\.html)?$ /services/digital-marketing.html? [R=30
 RewriteCond %{QUERY_STRING} (^|&)service=uiux(&|$) [NC]
 RewriteRule ^detailed-services(\.html)?$ /services/uiux-branding.html? [R=301,L]
 
-# Redirect old page URLs to new locations
-RewriteRule ^about$ /pages/about [R=301,L]
-RewriteRule ^contact$ /pages/contact [R=301,L]
-RewriteRule ^careers$ /pages/careers [R=301,L]
-RewriteRule ^pricing$ /pages/pricing [R=301,L]
-RewriteRule ^technologies$ /pages/technologies [R=301,L]
-RewriteRule ^team-leadership$ /pages/team-leadership [R=301,L]
-RewriteRule ^photography$ /pages/photography [R=301,L]
-RewriteRule ^locations$ /pages/locations [R=301,L]
-RewriteRule ^location$ /pages/locations [R=301,L]
-RewriteRule ^state$ /pages/locations [R=301,L]
-RewriteRule ^portfolio-details$ /pages/portfolio-details [R=301,L]
-RewriteRule ^product$ /pages/product [R=301,L]
+# Redirect old page URLs to canonical .html targets (1 hop)
+RewriteRule ^about$ /pages/about.html [R=301,L]
+RewriteRule ^contact$ /pages/contact.html [R=301,L]
+RewriteRule ^careers$ /pages/careers.html [R=301,L]
+RewriteRule ^pricing$ /pages/pricing.html [R=301,L]
+RewriteRule ^technologies$ /pages/technologies.html [R=301,L]
+RewriteRule ^team-leadership$ /pages/team-leadership.html [R=301,L]
+RewriteRule ^photography$ /pages/photography.html [R=301,L]
+RewriteRule ^locations$ /pages/locations.html [R=301,L]
+RewriteRule ^location$ /pages/locations.html [R=301,L]
+RewriteRule ^state$ /pages/locations.html [R=301,L]
+RewriteRule ^portfolio-details$ /pages/portfolio-details.html [R=301,L]
+RewriteRule ^product$ /pages/product.html [R=301,L]
 
 # Blog index.html → /blog/ (canonical is /blog/)
 RewriteRule ^blog/index\.html$ /blog/ [R=301,L]
 
-# Redirect old blog URLs
+# Redirect old blog URLs directly to /blog/ (1 hop)
 RewriteRule ^blog$ /blog/ [R=301,L]
-RewriteRule ^blogs$ /blog/ [R=301,L]
-RewriteRule ^blog-post$ /blog/ [R=301,L]
+RewriteRule ^blogs(\.html)?$ /blog/ [R=301,L]
+RewriteRule ^blog-post(\.html)?$ /blog/ [R=301,L]
 
-# Redirect old industry URLs
-RewriteRule ^industry-ecommerce$ /industries/ecommerce [R=301,L]
-RewriteRule ^industry-education$ /industries/education [R=301,L]
-RewriteRule ^industry-logistics$ /industries/logistics [R=301,L]
-RewriteRule ^industry-manufacturing$ /industries/manufacturing [R=301,L]
-RewriteRule ^industry-realestate$ /industries/real-estate [R=301,L]
-RewriteRule ^industry-retail$ /industries/ecommerce [R=301,L]
-RewriteRule ^industry-travel$ /industries/travel [R=301,L]
-RewriteRule ^industry-utilities$ /industries/utilities [R=301,L]
-RewriteRule ^industry-healthcare$ /industries/education [R=301,L]
+# Redirect old industry URLs to canonical .html targets (1 hop)
+RewriteRule ^industry-ecommerce$ /industries/ecommerce.html [R=301,L]
+RewriteRule ^industry-education$ /industries/education.html [R=301,L]
+RewriteRule ^industry-logistics$ /industries/logistics.html [R=301,L]
+RewriteRule ^industry-manufacturing$ /industries/manufacturing.html [R=301,L]
+RewriteRule ^industry-realestate$ /industries/real-estate.html [R=301,L]
+RewriteRule ^industry-retail$ /industries/ecommerce.html [R=301,L]
+RewriteRule ^industry-travel$ /industries/travel.html [R=301,L]
+RewriteRule ^industry-utilities$ /industries/utilities.html [R=301,L]
+RewriteRule ^industry-healthcare$ /industries/education.html [R=301,L]
 RewriteRule ^industry-finance$ / [R=301,L]
 RewriteRule ^industry-media$ / [R=301,L]
 
 # Search and other cleanup
 RewriteRule ^search$ / [R=301,L]
 
-# Redirect old legal URLs
-RewriteRule ^cookie-policy$ /legal/cookie-policy [R=301,L]
-RewriteRule ^privacy-policy$ /legal/privacy-policy [R=301,L]
-RewriteRule ^refund-policy$ /legal/refund-policy [R=301,L]
-RewriteRule ^terms-of-service$ /legal/terms-of-service [R=301,L]
+# Redirect old legal URLs to canonical .html targets (1 hop)
+RewriteRule ^cookie-policy$ /legal/cookie-policy.html [R=301,L]
+RewriteRule ^privacy-policy$ /legal/privacy-policy.html [R=301,L]
+RewriteRule ^refund-policy$ /legal/refund-policy.html [R=301,L]
+RewriteRule ^terms-of-service$ /legal/terms-of-service.html [R=301,L]
 
 # Other legacy redirects
-RewriteRule ^works$ /pages/pricing [R=301,L]
-RewriteRule ^features$ /pages/about [R=301,L]
-RewriteRule ^team-members/(.*)$ /pages/about [R=301,L]
-RewriteRule ^inner-pages/career$ /pages/careers [R=301,L]
+RewriteRule ^works$ /pages/pricing.html [R=301,L]
+RewriteRule ^features$ /pages/about.html [R=301,L]
+RewriteRule ^team-members/(.*)$ /pages/about.html [R=301,L]
+RewriteRule ^inner-pages/career$ /pages/careers.html [R=301,L]
 RewriteRule ^inner-pages/(.*)$ / [R=301,L]
-RewriteRule ^checkout$ /pages/contact [R=301,L]
+RewriteRule ^checkout$ /pages/contact.html [R=301,L]
 RewriteRule ^api/(.*)$ - [R=410,L]
 
 # Fix legacy product & page 404s (Google Search Console)
 RewriteRule ^products\.html$ /pages/product.html [R=301,L]
 RewriteRule ^locations\.html$ /pages/locations.html [R=301,L]
+RewriteRule ^technologies\.html$ /pages/technologies.html [R=301,L]
 RewriteRule ^team-leadership\.html$ /pages/team-leadership.html [R=301,L]
 RewriteRule ^hosting-maintenance\.html$ /services/hosting-maintenance.html [R=301,L]
 RewriteRule ^video-ed\.html\.html$ /services/content-creation.html [R=301,L]
@@ -127,33 +130,45 @@ RewriteRule ^products/fmcg-retail-software(\.html)?$ /products/fmcg-retail-and-w
 RewriteRule ^products/school-management-software(\.html)?$ /products/school-management-system.html [R=301,L]
 RewriteRule ^products/sports-management-software(\.html)?$ /products/academy-management-software.html [R=301,L]
 
-# Doorway page consolidation/redirection
-RewriteRule ^factory-management-bihar$ /pages/locations.html [R=301,L]
-RewriteRule ^factory-management-bihar/(.+)$ /locations/factory-management-bihar/$1 [R=301,L]
-RewriteRule ^counter-billing-bihar\.html$ /pages/locations.html [R=301,L]
-RewriteRule ^counter-billing-bihar$ /pages/locations.html [R=301,L]
-# Special case: legacy Bihar counter-billing URLs -> canonical fmcg-retail city pages
-RewriteRule ^counter-billing-bihar/counter-billing-chapra(\.html)?$ /locations/bihar/chhapra/products/fmcg-retail-software-in-chhapra.html [R=301,L]
-RewriteRule ^counter-billing-bihar/counter-billing-ara(\.html)?$ /locations/bihar/arrah/products/fmcg-retail-software-in-arrah.html [R=301,L]
-RewriteRule ^counter-billing-bihar/counter-billing-sharif(\.html)?$ /locations/bihar/bihar-sharif/products/fmcg-retail-software-in-bihar-sharif.html [R=301,L]
-RewriteRule ^counter-billing-bihar/counter-billing-([a-z-]+)(\.html)?$ /locations/bihar/$1/products/fmcg-retail-software-in-$1.html [R=301,L]
-RewriteRule ^school-crm-bihar$ /pages/locations.html [R=301,L]
-RewriteRule ^school-crm-bihar/(.+)$ /locations/school-crm-bihar/$1 [R=301,L]
-RewriteRule ^school-crm-muzaffarpur$ /locations/school-crm-muzaffarpur.html [R=301,L]
+# Doorway page consolidation/redirection (1-hop directly to canonical city pages)
+RewriteRule ^(?:locations/)?factory-management-bihar/factory-management-chapra(\.html)?$ /locations/bihar/chhapra/services/software-development-in-chhapra.html [R=301,L]
+RewriteRule ^(?:locations/)?factory-management-bihar/factory-management-ara(\.html)?$ /locations/bihar/arrah/services/software-development-in-arrah.html [R=301,L]
+RewriteRule ^(?:locations/)?factory-management-bihar/factory-management-(?:bihar-)?sharif(\.html)?$ /locations/bihar/bihar-sharif/services/software-development-in-bihar-sharif.html [R=301,L]
+RewriteRule ^(?:locations/)?factory-management-bihar/factory-management-([a-z-]+)(\.html)?$ /locations/bihar/$1/services/software-development-in-$1.html [R=301,L]
+RewriteRule ^(?:locations/)?factory-management-bihar(?:/.*)?$ /pages/locations.html [R=301,L]
+RewriteRule ^(?:locations/)?counter-billing-bihar/counter-billing-chapra(\.html)?$ /locations/bihar/chhapra/products/fmcg-retail-software-in-chhapra.html [R=301,L]
+RewriteRule ^(?:locations/)?counter-billing-bihar/counter-billing-ara(\.html)?$ /locations/bihar/arrah/products/fmcg-retail-software-in-arrah.html [R=301,L]
+RewriteRule ^(?:locations/)?counter-billing-bihar/counter-billing-(?:bihar-)?sharif(\.html)?$ /locations/bihar/bihar-sharif/products/fmcg-retail-software-in-bihar-sharif.html [R=301,L]
+RewriteRule ^(?:locations/)?counter-billing-bihar/counter-billing-([a-z-]+)(\.html)?$ /locations/bihar/$1/products/fmcg-retail-software-in-$1.html [R=301,L]
+RewriteRule ^(?:locations/)?counter-billing-bihar(?:\.html|/.*)?$ /pages/locations.html [R=301,L]
+RewriteRule ^(?:locations/)?school-crm-bihar/school-crm-chapra(\.html)?$ /locations/bihar/chhapra/products/school-management-software-in-chhapra.html [R=301,L]
+RewriteRule ^(?:locations/)?school-crm-bihar/school-crm-ara(\.html)?$ /locations/bihar/arrah/products/school-management-software-in-arrah.html [R=301,L]
+RewriteRule ^(?:locations/)?school-crm-bihar/school-crm-(?:bihar-)?sharif(\.html)?$ /locations/bihar/bihar-sharif/products/school-management-software-in-bihar-sharif.html [R=301,L]
+RewriteRule ^(?:locations/)?school-crm-bihar/school-crm-([a-z-]+)(\.html)?$ /locations/bihar/$1/products/school-management-software-in-$1.html [R=301,L]
+RewriteRule ^(?:locations/)?school-crm-bihar(?:/.*)?$ /pages/locations.html [R=301,L]
+RewriteRule ^school-crm-muzaffarpur$ /locations/bihar/muzaffarpur/products/school-management-software-in-muzaffarpur.html [R=301,L]
+RewriteRule ^locations/school-crm-muzaffarpur\.html$ /locations/bihar/muzaffarpur/products/school-management-software-in-muzaffarpur.html [R=301,L]
 
-# Pruned Bihar lead-management cities -> main product page (1 hop)
+# Pruned Bihar lead-management cities -> main product page (MUST run before generic city rules — 1 hop)
+RewriteRule ^locations/bihar/(?:lead-manage-bihar|lead-management-software)/(araria|aurangabad|banka|bettiah|bhabua|gopalganj|jamui|khagaria|kishanganj|lakhisarai|madhepura|madhubani|nawada|saharsa|sheikhpura|sheohar|supaul)(\.html)?$ /products/lead-generation-software.html [R=301,L]
 RewriteRule ^locations/bihar/(araria|aurangabad|banka|bettiah|bhabua|gopalganj|jamui|khagaria|kishanganj|lakhisarai|madhepura|madhubani|nawada|saharsa|sheikhpura|sheohar|supaul)/(?:products/)?lead-management-software(?:-in-[a-z-]+)?\.html$ /products/lead-generation-software.html [R=301,L]
 
-# === LOCATION RESTRUCTURE REDIRECTS (old city-root / flat -> new /products/<slug>-in-<city>.html) ===
+# === LOCATION RESTRUCTURE REDIRECTS (1-hop directly to canonical -in-<city>.html) ===
 RewriteRule ^locations/bihar/attendance-payroll-bihar/([a-z-]+)(\.html)?$ /locations/bihar/$1/products/attendance-management-software-in-$1.html [R=301,L]
 RewriteRule ^locations/bihar/lead-manage-bihar/([a-z-]+)(\.html)?$ /locations/bihar/$1/products/lead-management-software-in-$1.html [R=301,L]
 RewriteRule ^locations/bihar/attendance-management-software/([a-z-]+)(\.html)?$ /locations/bihar/$1/products/attendance-management-software-in-$1.html [R=301,L]
 RewriteRule ^locations/bihar/lead-management-software/([a-z-]+)(\.html)?$ /locations/bihar/$1/products/lead-management-software-in-$1.html [R=301,L]
-RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(attendance-management-software|fmcg-retail-software|hotel-management-software|lead-management-software|library-management-software|school-management-software|academy-management-software|transport-management-software|gym-management-software|clinic-management-software)\.html$ /locations/$1/$2/products/$3-in-$2.html [R=301,L]
-RewriteRule ^locations/([a-z-]+)/([a-z-]+)/attendance-payroll-software\.html$ /locations/$1/$2/products/attendance-management-software-in-$2.html [R=301,L]
-RewriteRule ^locations/([a-z-]+)/([a-z-]+)/kirana-store-billing-software\.html$ /locations/$1/$2/products/fmcg-retail-software-in-$2.html [R=301,L]
-RewriteRule ^locations/([a-z-]+)/([a-z-]+)/sports-management-software\.html$ /locations/$1/$2/products/academy-management-software-in-$2.html [R=301,L]
-RewriteRule ^locations/([a-z-]+)/([a-z-]+)/products/(attendance-management-software|fmcg-retail-software|hotel-management-software|lead-management-software|library-management-software|school-management-software|academy-management-software|transport-management-software|gym-management-software|clinic-management-software)\.html$ /locations/$1/$2/products/$3-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(?:products/)?(attendance-management-software|fmcg-retail-software|hotel-management-software|lead-management-software|library-management-software|school-management-software|academy-management-software|transport-management-software|gym-management-software|clinic-management-software)\.html$ /locations/$1/$2/products/$3-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(?:products/)?attendance-payroll-software\.html$ /locations/$1/$2/products/attendance-management-software-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(?:products/)?kirana-store-billing-software(?:-in-[a-z-]+)?\.html$ /locations/$1/$2/products/fmcg-retail-software-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(?:products/)?sports-management-software(?:-in-[a-z-]+)?\.html$ /locations/$1/$2/products/academy-management-software-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(?:services/)?web-development\.html$ /locations/$1/$2/services/website-development-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(?:services/)?app-development\.html$ /locations/$1/$2/services/app-development-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(?:services/)?software-development\.html$ /locations/$1/$2/services/software-development-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(?:services/)?digital-marketing\.html$ /locations/$1/$2/services/digital-marketing-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(?:services/)?uiux-branding\.html$ /locations/$1/$2/services/ui-ux-design-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/(?:services/)?hosting-maintenance\.html$ /locations/$1/$2/services/website-hosting-maintenance-in-$2.html [R=301,L]
+RewriteRule ^locations/([a-z-]+)/([a-z-]+)/video-editing\.html$ /locations/$1/$2/services/content-creation-in-$2.html [R=301,L]
 RewriteRule ^locations/?$ /pages/locations.html [R=301,L]
 RewriteRule ^locations/([a-z-]+)/?$ /pages/locations.html [R=301,L]
 RewriteRule ^locations/([a-z-]+)/([a-z-]+)/?$ /pages/locations.html [R=301,L]
@@ -164,9 +179,9 @@ RewriteRule ^states/([a-z-]+)/?$ /pages/locations.html [R=301,L]
 RewriteCond %{QUERY_STRING} city= [NC]
 RewriteRule ^state(\.html)?$ /pages/locations.html? [R=301,L]
 
-# Fix double slashes
-RewriteCond %{THE_REQUEST} //
-RewriteRule ^.*$ /$0 [R=301,L,NE]
+# Collapse double slashes safely (prevents redirect loop)
+RewriteCond %{THE_REQUEST} \s([^\s?]*?)//+([^\s?]*)
+RewriteRule ^ %1/%2 [R=301,L,NE]
 
 # Extensionless URL handling — try appending .html
 RewriteCond %{REQUEST_FILENAME} !-f

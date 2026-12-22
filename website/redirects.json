@@ -1,6 +1,346 @@
 {
   "redirects": [
     {
+      "source": "/locations/bihar/lead-manage-bihar/araria",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/araria.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/araria",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/araria.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/aurangabad",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/aurangabad.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/aurangabad",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/aurangabad.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/banka",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/banka.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/banka",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/banka.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/bettiah",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/bettiah.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/bettiah",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/bettiah.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/bhabua",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/bhabua.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/bhabua",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/bhabua.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/gopalganj",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/gopalganj.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/gopalganj",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/gopalganj.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/jamui",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/jamui.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/jamui",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/jamui.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/khagaria",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/khagaria.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/khagaria",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/khagaria.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/kishanganj",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/kishanganj.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/kishanganj",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/kishanganj.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/lakhisarai",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/lakhisarai.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/lakhisarai",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/lakhisarai.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/madhepura",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/madhepura.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/madhepura",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/madhepura.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/madhubani",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/madhubani.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/madhubani",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/madhubani.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/nawada",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/nawada.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/nawada",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/nawada.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/saharsa",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/saharsa.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/saharsa",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/saharsa.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/sheikhpura",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/sheikhpura.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/sheikhpura",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/sheikhpura.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/sheohar",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/sheohar.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/sheohar",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/sheohar.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/supaul",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-manage-bihar/supaul.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/supaul",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lead-management-software/supaul.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
       "source": "/locations/:state/:city/services/video-editing-in-:slug.html",
       "destination": "/locations/:state/:city/services/content-creation-in-:slug.html",
       "statusCode": 301
@@ -143,237 +483,412 @@
     {
       "source": "/products.html",
       "destination": "/pages/product.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/products/kirana-store-billing-software.html",
       "destination": "/products/fmcg-retail-and-wholesale-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/products/attendance-management-software.html",
       "destination": "/products/attendance-payroll-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/products/attendance-management-software",
       "destination": "/products/attendance-payroll-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/products/lead-management-software.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/products/lead-management-software",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/products/fmcg-retail-software.html",
       "destination": "/products/fmcg-retail-and-wholesale-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/products/school-management-software.html",
       "destination": "/products/school-management-system.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/araria/products/lead-management-software-in-araria.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/aurangabad/products/lead-management-software-in-aurangabad.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/banka/products/lead-management-software-in-banka.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/bettiah/products/lead-management-software-in-bettiah.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/bhabua/products/lead-management-software-in-bhabua.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/gopalganj/products/lead-management-software-in-gopalganj.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/jamui/products/lead-management-software-in-jamui.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/khagaria/products/lead-management-software-in-khagaria.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/kishanganj/products/lead-management-software-in-kishanganj.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/lakhisarai/products/lead-management-software-in-lakhisarai.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/madhepura/products/lead-management-software-in-madhepura.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/madhubani/products/lead-management-software-in-madhubani.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/nawada/products/lead-management-software-in-nawada.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/saharsa/products/lead-management-software-in-saharsa.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/sheikhpura/products/lead-management-software-in-sheikhpura.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/sheohar/products/lead-management-software-in-sheohar.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/supaul/products/lead-management-software-in-supaul.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/bihar/:city(araria|aurangabad|banka|bettiah|bhabua|gopalganj|jamui|khagaria|kishanganj|lakhisarai|madhepura|madhubani|nawada|saharsa|sheikhpura|sheohar|supaul)/lead-management-software.html",
       "destination": "/products/lead-generation-software.html",
-      "permanent": true
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/:city(araria|aurangabad|banka|bettiah|bhabua|gopalganj|jamui|khagaria|kishanganj|lakhisarai|madhepura|madhubani|nawada|saharsa|sheikhpura|sheohar|supaul)/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/araria/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/araria/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/aurangabad/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/aurangabad/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/banka/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/banka/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/bettiah/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/bettiah/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/bhabua/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/bhabua/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/gopalganj/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/gopalganj/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/jamui/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/jamui/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/khagaria/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/khagaria/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/kishanganj/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/kishanganj/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lakhisarai/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/lakhisarai/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/madhepura/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/madhepura/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/madhubani/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/madhubani/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/nawada/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/nawada/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/saharsa/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/saharsa/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/sheikhpura/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/sheikhpura/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/sheohar/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/sheohar/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/supaul/products/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/bihar/supaul/lead-management-software.html",
+      "destination": "/products/lead-generation-software.html",
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/products/kirana-store-billing-software.html",
       "destination": "/locations/:state/:city/products/fmcg-retail-software-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/products/kirana-store-billing-software-in-:city.html",
       "destination": "/locations/:state/:city/products/fmcg-retail-software-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/products/sports-management-software.html",
       "destination": "/products/academy-management-software.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/products/sports-management-software-in-:city.html",
       "destination": "/locations/:state/:city/products/academy-management-software-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/products/sports-management-software.html",
       "destination": "/locations/:state/:city/products/academy-management-software-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/industry/education/sports-management-software-for-education-business.html",
       "destination": "/industry/education/academy-management-software-for-education-business.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/locations/:state/:city/products/:p(attendance-management-software|fmcg-retail-software|hotel-management-software|lead-management-software|library-management-software|school-management-software|academy-management-software|transport-management-software).html",
+      "source": "/locations/:state/:city/products/:p(attendance-management-software|fmcg-retail-software|hotel-management-software|lead-management-software|library-management-software|school-management-software|academy-management-software|transport-management-software|gym-management-software|clinic-management-software).html",
       "destination": "/locations/:state/:city/products/:p-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services/website-development-services-for-ecommerce-business.html",
       "destination": "/industry/ecommerce/website-development-services-for-ecommerce-business.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services/website-development-services-for-education-business.html",
       "destination": "/industry/education/website-development-services-for-education-business.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services/website-development-services-for-logistics-business.html",
       "destination": "/industry/logistics/website-development-services-for-logistics-business.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services/website-development-services-for-manufacturing-business.html",
       "destination": "/industry/manufacturing/website-development-services-for-manufacturing-business.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services/website-development-services-for-real-estate-business.html",
       "destination": "/industry/real-estate/website-development-services-for-real-estate-business.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services/website-development-services-for-travel-business.html",
       "destination": "/industry/travel/website-development-services-for-travel-business.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/services/website-development-services-for-utilities-business.html",
       "destination": "/industry/utilities/website-development-services-for-utilities-business.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/services/web-development.html",
       "destination": "/locations/:state/:city/services/website-development-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/services/app-development.html",
       "destination": "/locations/:state/:city/services/app-development-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/services/software-development.html",
       "destination": "/locations/:state/:city/services/software-development-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/services/digital-marketing.html",
       "destination": "/locations/:state/:city/services/digital-marketing-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/services/video-editing.html",
       "destination": "/locations/:state/:city/services/content-creation-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/services/uiux-branding.html",
       "destination": "/locations/:state/:city/services/ui-ux-design-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/locations/:state/:city/services/hosting-maintenance.html",
       "destination": "/locations/:state/:city/services/website-hosting-maintenance-in-:city.html",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/school-crm-bihar/school-crm-chapra.html",
@@ -657,22 +1172,22 @@
     },
     {
       "source": "/blogs.html",
-      "destination": "/blog/index.html",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
       "source": "/blogs",
-      "destination": "/blog/index.html",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
       "source": "/blog-post",
-      "destination": "/blog/index.html",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
       "source": "/blog-post.html",
-      "destination": "/blog/index.html",
+      "destination": "/blog/",
       "statusCode": 301
     },
     {
@@ -1016,13 +1531,53 @@
       "statusCode": 301
     },
     {
-      "source": "/locations/:state/:city/:page([^/]+-software)\\.html",
-      "destination": "/locations/:state/:city/products/:page.html",
+      "source": "/locations/:state/:city/gym-management-software.html",
+      "destination": "/locations/:state/:city/products/gym-management-software-in-:city.html",
       "statusCode": 301
     },
     {
-      "source": "/locations/:state/:city/:page(app-development|digital-marketing|hosting-maintenance|software-development|uiux-branding|video-editing|web-development)\\.html",
-      "destination": "/locations/:state/:city/services/:page.html",
+      "source": "/locations/:state/:city/clinic-management-software.html",
+      "destination": "/locations/:state/:city/products/clinic-management-software-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/:page([^/]+-software)\\.html",
+      "destination": "/locations/:state/:city/products/:page-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/app-development.html",
+      "destination": "/locations/:state/:city/services/app-development-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/digital-marketing.html",
+      "destination": "/locations/:state/:city/services/digital-marketing-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/hosting-maintenance.html",
+      "destination": "/locations/:state/:city/services/website-hosting-maintenance-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/software-development.html",
+      "destination": "/locations/:state/:city/services/software-development-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/uiux-branding.html",
+      "destination": "/locations/:state/:city/services/ui-ux-design-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/video-editing.html",
+      "destination": "/locations/:state/:city/services/content-creation-in-:city.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:state/:city/web-development.html",
+      "destination": "/locations/:state/:city/services/website-development-in-:city.html",
       "statusCode": 301
     },
     {

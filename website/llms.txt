@@ -1,6 +1,6 @@
 # Pixelate Nest
 
-> Pixelate Nest (Kalahanu Tech Studios LLP) is a creative digital agency based in Muzaffarpur, Bihar, India offering web development, mobile app development, software development, video editing, and digital marketing services.
+> Pixelate Nest (Kalahanu Tech Studios LLP) is a creative digital agency based in Muzaffarpur, Bihar, India offering web development, mobile app development, software development, content creation, and digital marketing services.
 
 ## Company Information
 
@@ -26,8 +26,8 @@ URL: https://www.pixelatenest.com/services/app-development.html
 Enterprise software, SaaS platforms, CRM systems, ERP solutions, factory management, school management, billing systems, and cloud applications.
 URL: https://www.pixelatenest.com/services/software-development.html
 
-### Video Editing & Content Creation
-Professional video editing, motion graphics, color grading, sound design, YouTube content, social media videos, and corporate video production.
+### Content creation
+Professional content creation, motion graphics, color grading, sound design, YouTube content, social media videos, and corporate video production.
 URL: https://www.pixelatenest.com/services/content-creation.html
 
 ### Digital Marketing

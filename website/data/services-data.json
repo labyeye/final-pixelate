@@ -92,16 +92,16 @@
       }
     },
     {
-      "id": "video-editing",
-      "name": "Video Editing",
-      "slug": "video-editing",
+      "id": "content-creation",
+      "name": "Content Creation",
+      "slug": "content-creation",
       "icon": "🎬",
       "tagline": "Professional Video Production & Post-Production",
-      "shortDescription": "High-quality video editing services for corporate videos, promotional content, social media, and YouTube channels.",
-      "longDescription": "Transform your raw footage into compelling visual stories with our professional video editing services. We handle everything from color grading to motion graphics, delivering broadcast-quality videos that engage your audience.",
+      "shortDescription": "High-quality content creation services for corporate videos, promotional content, social media, and YouTube channels.",
+      "longDescription": "Transform your raw footage into compelling visual stories with our professional content creation services. We handle everything from color grading to motion graphics, delivering broadcast-quality videos that engage your audience.",
       "mainPage": "https://www.pixelatenest.com/video-ed.html",
       "features": [
-        "Corporate Video Editing",
+        "Corporate Content Creation",
         "Promotional Videos",
         "Social Media Content",
         "YouTube Video Production",
@@ -128,7 +128,7 @@
         },
         {
           "name": "Corporate / Commercial Editing",
-          "description": "Brand films, commercials and corporate video editing for professional presentations.",
+          "description": "Brand films, commercials and corporate content creation for professional presentations.",
           "icon": "💼"
         },
         {
@@ -137,7 +137,7 @@
           "icon": "📱"
         },
         {
-          "name": "Music Video Editing",
+          "name": "Music Content Creation",
           "description": "Rhythmic cutting, stylized effects and pacing tuned to musical tracks.",
           "icon": "🎵"
         },
@@ -167,7 +167,7 @@
           "icon": "✨"
         },
         {
-          "name": "Educational / Tutorial Video Editing",
+          "name": "Educational / Tutorial Content Creation",
           "description": "Clear, instructional edits with callouts, captions and step-by-step structure.",
           "icon": "🎓"
         }
