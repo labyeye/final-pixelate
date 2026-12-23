@@ -1,29 +1,35 @@
 import React, {
   createContext,
-  useContext,
-  useState,
-  useEffect,
   ReactNode,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
 } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useQueryClient } from '@tanstack/react-query';
 import { authAPI } from '../api';
+import { setSignedOutHandler } from '../api/client';
 
 export interface AuthUser {
   id: string;
   name: string;
   email: string;
-  role: 'admin' | 'staff' | 'client';
+  role: string;
+  phone?: string;
   allowedPages?: string[];
   clientId?: string;
   profilePicture?: string;
   avatar?: string;
+  avatarUrl?: string;
 }
 
 interface AuthContextType {
   user: AuthUser | null;
   token: string | null;
   loading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  /** Stores the token and user the server returned after a successful sign-in. */
+  signIn: (token: string, user: any) => Promise<void>;
   logout: () => Promise<void>;
   isAdmin: boolean;
   isStaff: boolean;
@@ -33,10 +39,43 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+const clean = (u: any): AuthUser => ({
+  ...u,
+  id: String(u.id ?? u._id),
+  role: String(u.role || '').toLowerCase(),
+});
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const qc = useQueryClient();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+
+  const logout = useCallback(async () => {
+    setToken(null);
+    setUser(null);
+    // The next person on this phone must not see this person's data.
+    qc.clear();
+    await AsyncStorage.multiRemove(['auth_token', 'user']);
+  }, [qc]);
+
+  useEffect(() => setSignedOutHandler(logout), [logout]);
+
+  const save = useCallback((u: AuthUser) => {
+    setUser(u);
+    return AsyncStorage.setItem('user', JSON.stringify(u));
+  }, []);
+
+  // Role and allowed pages can change on the dashboard, so ask again on start.
+  const refresh = useCallback(async () => {
+    try {
+      const { data } = await authAPI.me();
+      if (!data || !(await AsyncStorage.getItem('auth_token'))) return;
+      await save(clean({ ...data, id: data._id ?? data.id }));
+    } catch {
+      // Offline: keep what is stored. An ended session signs out by itself.
+    }
+  }, [save]);
 
   useEffect(() => {
     (async () => {
@@ -45,36 +84,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         const u = await AsyncStorage.getItem('user');
         if (t && u) {
           setToken(t);
-          setUser(JSON.parse(u));
+          setUser(clean(JSON.parse(u)));
+          refresh();
         }
       } catch {
       } finally {
         setLoading(false);
       }
     })();
-  }, []);
+  }, [refresh]);
 
-  const login = async (email: string, password: string) => {
-    const res = await authAPI.login(email, password);
-    const { token: t, user: u } = res.data;
+  const signIn = async (t: string, u: any) => {
     await AsyncStorage.setItem('auth_token', t);
-    await AsyncStorage.setItem('user', JSON.stringify(u));
     setToken(t);
-    setUser(u);
-  };
-
-  const logout = async () => {
-    await AsyncStorage.removeItem('auth_token');
-    await AsyncStorage.removeItem('user');
-    setToken(null);
-    setUser(null);
+    await save(clean(u));
+    refresh();
   };
 
   const updateUser = (updates: Partial<AuthUser>) => {
-    if (!user) return;
-    const updated = { ...user, ...updates };
-    setUser(updated);
-    AsyncStorage.setItem('user', JSON.stringify(updated));
+    if (user) save({ ...user, ...updates });
   };
 
   return (
@@ -83,7 +111,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         user,
         token,
         loading,
-        login,
+        signIn,
         logout,
         isAdmin: user?.role === 'admin',
         isStaff: user?.role === 'staff',

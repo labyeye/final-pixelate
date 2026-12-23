@@ -191,7 +191,7 @@ export default function CareersPage() {
               <TableRow key={job._id}>
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    {job.imageUrl && <img src={job.imageUrl} alt="" className="h-10 w-10 border-2 border-black object-cover" />}
+                    {job.imageUrl && <img loading="lazy" decoding="async" src={job.imageUrl} alt="" className="h-10 w-10 border-2 border-black object-cover" />}
                     <div className="min-w-0">
                       <p className="text-sm font-bold">{job.title}</p>
                       <p className="text-xs capitalize text-muted-foreground">{[job.department, job.location].filter(Boolean).join(" · ")}</p>

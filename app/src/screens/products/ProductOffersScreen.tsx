@@ -136,8 +136,21 @@ const ProductOffersScreen = () => {
   const toggle = useMutation({
     mutationFn: (o: any) =>
       productsAPI.updateOffer(product, o._id, { isActive: !o.isActive }),
-    onSuccess: refresh,
-    onError,
+    // flip the switch now; put it back if the server refuses
+    onMutate: async (o: any) => {
+      await qc.cancelQueries({ queryKey: key });
+      const flip = (isActive: boolean) =>
+        qc.setQueryData<any[]>(key, list =>
+          list?.map(x => (x._id === o._id ? { ...x, isActive } : x)),
+        );
+      flip(!o.isActive);
+      return { undo: () => flip(o.isActive) };
+    },
+    onError: (e, _o, ctx) => {
+      ctx?.undo();
+      onError(e);
+    },
+    onSettled: refresh,
   });
 
   const remove = useMutation({
@@ -191,7 +204,7 @@ const ProductOffersScreen = () => {
         keyExtractor={o => o._id}
         contentContainerStyle={styles.content}
         refreshing={isRefetching}
-        onRefresh={refetch}
+        onRefresh={() => void refetch()}
         ListHeaderComponent={
           <>
             <View style={styles.grid}>
@@ -381,7 +394,7 @@ const styles = StyleSheet.create({
   modalHeader: {
     padding: Spacing.base,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+    borderBottomColor: Colors.divider,
     backgroundColor: Colors.card,
   },
   modalTitle: {

@@ -2,6 +2,7 @@
 
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticPatch } from "@/lib/optimistic";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -200,29 +201,33 @@ export default function SupportPage() {
     ticketId: string,
     newStatus: TicketStatus,
   ) => {
+    const before = selectedTicket;
+    const isTicket = (t: Ticket | null) => !!t && (t._id || t.id) === ticketId;
+    setSelectedTicket((t) => (t && isTicket(t) ? { ...t, status: newStatus } : t));
     try {
-      const res = await apiFetch(`/api/support-tickets/${ticketId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          status: newStatus,
-          activity: {
-            type: "status_change",
-            user: "Admin",
-            message: `Status changed to ${newStatus.replace("_", " ")}`,
-            timestamp: new Date(),
-            oldValue: selectedTicket?.status,
-            newValue: newStatus,
-          },
+      const res = await optimisticPatch(setTickets, isTicket, { status: newStatus }, () =>
+        apiFetch(`/api/support-tickets/${ticketId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: newStatus,
+            activity: {
+              type: "status_change",
+              user: "Admin",
+              message: `Status changed to ${newStatus.replace("_", " ")}`,
+              timestamp: new Date(),
+              oldValue: before?.status,
+              newValue: newStatus,
+            },
+          }),
         }),
-      });
-      if (res.ok) {
-        toast({ title: "Updated", description: "Ticket status updated." });
-        const updated = await res.json();
-        setSelectedTicket(updated);
-        await fetchTickets();
-      }
+      );
+      toast({ title: "Updated", description: "Ticket status updated." });
+      const updated = await res.json();
+      setSelectedTicket((t) => (isTicket(t) ? updated : t));
+      setTickets((prev) => prev.map((t) => (isTicket(t) ? updated : t)));
     } catch (error) {
+      setSelectedTicket((t) => (isTicket(t) ? before : t));
       console.error(error);
       toast({
         title: "Error",

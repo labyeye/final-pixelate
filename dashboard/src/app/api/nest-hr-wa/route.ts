@@ -71,26 +71,41 @@ export async function GET(req: NextRequest) {
       .sort({ createdAt: -1 })
       .limit(50)
       .toArray();
+    if (!list.length) return NextResponse.json({ campaigns: [] });
+
+    // Two queries for the whole list: message counts per campaign, and each phone's latest reply.
+    const oldest = list[list.length - 1].createdAt; // list is sorted newest first
+    const [counts, replies] = await Promise.all([
+      db
+        .collection(MSGS)
+        .aggregate([
+          { $match: { campaignId: { $in: list.map((c) => String(c._id)) } } },
+          { $group: { _id: { campaign: "$campaignId", status: "$status" }, n: { $sum: 1 } } },
+        ])
+        .toArray(),
+      db
+        .collection(MSGS)
+        .aggregate([
+          {
+            $match: {
+              messageType: "received",
+              timestamp: { $gte: oldest },
+              phone: { $in: [...new Set(list.flatMap((c) => (c.phones ?? []).map(full)))] },
+            },
+          },
+          { $group: { _id: "$phone", last: { $max: "$timestamp" } } },
+        ])
+        .toArray(),
+    ]);
+    const lastReply = new Map(replies.map((r) => [r._id, r.last]));
+
     const out = [];
     for (const c of list) {
       const id = String(c._id);
       const by: Record<string, number> = {};
-      for (const g of await db
-        .collection(MSGS)
-        .aggregate([
-          { $match: { campaignId: id } },
-          { $group: { _id: "$status", n: { $sum: 1 } } },
-        ])
-        .toArray())
-        by[g._id] = g.n;
-      const replied = (
-        await db
-          .collection(MSGS)
-          .distinct("phone", {
-            messageType: "received",
-            timestamp: { $gte: c.createdAt },
-            phone: { $in: (c.phones ?? []).map(full) },
-          })
+      for (const g of counts) if (g._id.campaign === id) by[g._id.status] = g.n;
+      const replied = [...new Set<string>((c.phones ?? []).map(full))].filter(
+        (phone) => lastReply.has(phone) && lastReply.get(phone) >= c.createdAt,
       ).length;
       out.push({
         id,

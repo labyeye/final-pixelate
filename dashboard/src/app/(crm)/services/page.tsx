@@ -1,6 +1,7 @@
 "use client";
 
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticRemove } from "@/lib/optimistic";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -151,9 +152,9 @@ export default function ServicesPage() {
   const deleteService = async (s: Service) => {
     try {
       const id = s._id ?? s.id;
-      const res = await apiFetch(`/api/services/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error(`Failed to delete service: ${res.status}`);
-      setServices((prev) => prev.filter((x) => (x._id ?? x.id) !== id));
+      await optimisticRemove(setServices, (x) => (x._id ?? x.id) === id, () =>
+        apiFetch(`/api/services/${id}`, { method: "DELETE" }),
+      );
       showSuccess("Service deleted!");
     } catch (err) {
       console.error("Failed to delete service", err);

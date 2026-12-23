@@ -1,109 +1,66 @@
-import React from 'react';
-import { View, Text, StyleSheet, FlatList } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useQuery } from '@tanstack/react-query';
+import React, { useState } from 'react';
+import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, Text } from 'react-native';
 import { newsletterAPI } from '../../api';
-import {
-  Card,
-  Row,
-  SectionHeader,
-  EmptyState,
-  LoadingSpinner,
-} from '../../components/common';
-import { Colors, Typography, Spacing } from '../../theme';
-import { format } from 'date-fns';
+import { Button, Input } from '../../components/common';
+import { pickImage } from '../../components/ui';
+import { Colors } from '../../theme';
+import { confirm, showError } from '../../utils';
 
 const NewsletterScreen = () => {
-  const { data: subscribers = [], isLoading } = useQuery({
-    queryKey: ['newsletter'],
-    queryFn: () => newsletterAPI.getAll().then(r => r.data),
-  });
-
-  if (isLoading) return <LoadingSpinner />;
-  const items = Array.isArray(subscribers) ? subscribers : [];
-
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [banner, setBanner] = useState<any>(null);
+  const [busy, setBusy] = useState(false);
+  const send = async () => {
+    setBusy(true);
+    try {
+      const form = new FormData();
+      form.append('subject', subject.trim());
+      form.append('message', message.trim());
+      if (banner) form.append('banner', { uri: banner.uri, type: banner.type, name: banner.name } as any);
+      const { data } = await newsletterAPI.send(form);
+      Alert.alert('Newsletter sent', data?.sent != null ? `Sent to ${data.sent} people.` : undefined);
+      setSubject('');
+      setMessage('');
+      setBanner(null);
+    } catch (e) {
+      showError(e, 'Not sent');
+    } finally {
+      setBusy(false);
+    }
+  };
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <View style={styles.container}>
-        <Card style={styles.statsCard}>
-          <Text style={styles.statsValue}>{items.length}</Text>
-          <Text style={styles.statsLabel}>SUBSCRIBERS</Text>
-        </Card>
-        <SectionHeader title="SUBSCRIBER LIST" />
-        <FlatList
-          style={{ flex: 1 }}
-          data={items}
-          keyExtractor={(item, i) => String(item._id || item.email || i)}
-          ListEmptyComponent={
-            <EmptyState
-              title="No Subscribers"
-              subtitle="Newsletter subscribers will appear here"
-            />
-          }
-          renderItem={({ item }) => (
-            <Card style={styles.card} shadow="sm">
-              <Row justify="space-between" align="center">
-                <View>
-                  <Text style={styles.email}>{item.email}</Text>
-                  {item.name ? (
-                    <Text style={styles.name}>{item.name}</Text>
-                  ) : null}
-                </View>
-                {item.createdAt ? (
-                  <Text style={styles.date}>
-                    {format(new Date(item.createdAt), 'dd MMM yy')}
-                  </Text>
-                ) : null}
-              </Row>
-            </Card>
-          )}
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={90}>
+      <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+        <Text style={{ fontSize: 13, color: Colors.mutedForeground, marginBottom: 14 }}>
+          This email goes to every newsletter subscriber.
+        </Text>
+        <Input label="Subject *" value={subject} onChangeText={setSubject} />
+        <Input label="Message *" multiline value={message} onChangeText={setMessage} style={{ minHeight: 180, textAlignVertical: 'top' }} />
+        {banner && (
+          <Image
+            source={{ uri: banner.uri }}
+            style={{ width: '100%', height: 150, marginBottom: 10 }}
+            resizeMode="contain"
+            accessibilityLabel="Chosen banner"
+          />
+        )}
+        <Button
+          label={banner ? 'Remove banner' : 'Add a banner picture'}
+          variant="outline"
+          style={{ marginBottom: 12 }}
+          onPress={async () => setBanner(banner ? null : await pickImage(1400))}
         />
-      </View>
-    </SafeAreaView>
+        <Button
+          label="Send newsletter"
+          size="lg"
+          loading={busy}
+          disabled={!subject.trim() || !message.trim()}
+          onPress={() => confirm('Send to all subscribers?', subject.trim(), 'Send', send, false)}
+        />
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 };
-
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
-  container: { flex: 1, padding: Spacing.base, paddingBottom: 0 },
-  statsCard: {
-    padding: Spacing.xl,
-    marginBottom: Spacing.base,
-    backgroundColor: Colors.primary,
-    borderColor: Colors.border,
-    alignItems: 'center',
-  },
-  statsValue: {
-    fontSize: Typography['5xl'],
-    fontWeight: Typography.black,
-    color: Colors.white,
-    letterSpacing: -2,
-  },
-  statsLabel: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.black,
-    color: Colors.white,
-    opacity: 0.8,
-    letterSpacing: 0.3,
-    marginTop: 4,
-  },
-  card: { marginBottom: Spacing.sm, padding: Spacing.md },
-  email: {
-    fontSize: Typography.base,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-  },
-  name: {
-    fontSize: Typography.sm,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-    marginTop: 2,
-  },
-  date: {
-    fontSize: Typography.xs,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-  },
-});
 
 export default NewsletterScreen;

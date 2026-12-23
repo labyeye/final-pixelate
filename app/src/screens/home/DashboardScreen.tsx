@@ -1,521 +1,264 @@
-import React, { useState, useCallback, useMemo } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  RefreshControl,
-  Alert,
-  useWindowDimensions,
-} from 'react-native';
-import Svg, { Path, Line, Rect, Text as SvgText, Defs, LinearGradient, Stop } from 'react-native-svg';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useMemo } from 'react';
+import { RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useAuth } from '../../context/AuthContext';
+import { useQueries } from '@tanstack/react-query';
 import {
-  Card,
-  StatCard,
-  SectionHeader,
-  Divider,
-} from '../../components/common';
-import { Colors, Typography, Spacing, Shadows, Border } from '../../theme';
+  Briefcase,
+  CheckSquare,
+  ChevronRight,
+  Clock,
+  FileText,
+  IndianRupee,
+  Receipt,
+  TrendingDown,
+  TrendingUp,
+  Users,
+} from 'lucide-react-native';
 import {
-  projectsAPI,
-  invoicesAPI,
-  tasksAPI,
   clientsAPI,
   expensesAPI,
+  invoicesAPI,
+  projectsAPI,
   quotationsAPI,
+  tasksAPI,
 } from '../../api';
-import { HomeStackParams } from '../../navigation/types';
-import { useQuery } from '@tanstack/react-query';
+import { Card, SectionHeader, StatCard, StatusBadge } from '../../components/common';
+import { ErrorState } from '../../components/ui';
+import { Columns } from '../../components/ui/charts';
+import { HomeHeader } from '../../components/ui/menu';
+import { useAuth } from '../../context/AuthContext';
+import { canOpen, visibleGroups } from '../../navigation/nav-config';
+import type { AppStackParams } from '../../navigation/types';
+import { useOpen } from '../../navigation/useOpen';
+import { Box, Colors } from '../../theme';
 import {
-  Activity,
-  FileText,
-  User,
-  Users,
-  Briefcase,
-  ClipboardList,
-  IndianRupee,
-  TrendingDown,
-  ChevronRight,
-} from 'lucide-react-native';
-type Nav = NativeStackNavigationProp<HomeStackParams>;
+  asList,
+  fmtDate,
+  idOf,
+  invoiceDue,
+  invoicePaid,
+  invoiceTotal,
+  isBilled,
+  money,
+  normStatus,
+  shortMoney,
+} from '../../utils';
 
-const QUICK_ACTIONS = [
-  {
-    label: 'Analytics',
-    icon: Activity,
-    color: Colors.secondary,
-    route: 'Analytics',
-  },
-  { label: 'Reports', icon: FileText, color: Colors.primary, route: 'Reports' },
-  { label: 'Profile', icon: User, color: Colors.gray800, route: 'Profile' },
-];
-
-const CHART_HEIGHT = 160;
-
-const TrendAreaChart = ({ data, labels }: { data: number[]; labels: string[] }) => {
-  const { width: screenWidth } = useWindowDimensions();
-  const width = screenWidth - Spacing.base * 2 - Spacing.md * 2;
-  const max = Math.max(...data, 1);
-  const stepX = width / (data.length - 1 || 1);
-  const points = data.map((v, i) => ({
-    x: i * stepX,
-    y: CHART_HEIGHT - (v / max) * (CHART_HEIGHT - 20),
-  }));
-  const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x},${p.y}`).join(' ');
-  const areaPath = `${linePath} L${points[points.length - 1].x},${CHART_HEIGHT} L0,${CHART_HEIGHT} Z`;
-
-  return (
-    <Svg width={width} height={CHART_HEIGHT + 20}>
-      <Defs>
-        <LinearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-          <Stop offset="0%" stopColor={Colors.primary} stopOpacity={0.5} />
-          <Stop offset="100%" stopColor={Colors.primary} stopOpacity={0} />
-        </LinearGradient>
-      </Defs>
-      <Path d={areaPath} fill="url(#revGrad)" />
-      <Path d={linePath} stroke={Colors.primary} strokeWidth={2.5} fill="none" />
-      {labels.map((l, i) => (
-        <SvgText
-          key={l + i}
-          x={points[i].x}
-          y={CHART_HEIGHT + 16}
-          fontSize={10}
-          fill={Colors.mutedForeground}
-          textAnchor="middle"
-        >
-          {l}
-        </SvgText>
-      ))}
-    </Svg>
-  );
-};
-
-const TrendBarChart = ({ data, labels }: { data: number[]; labels: string[] }) => {
-  const { width: screenWidth } = useWindowDimensions();
-  const width = screenWidth - Spacing.base * 2 - Spacing.md * 2;
-  const max = Math.max(...data, 1);
-  const slot = width / data.length;
-  const barWidth = Math.min(28, slot * 0.5);
-
-  return (
-    <Svg width={width} height={CHART_HEIGHT + 20}>
-      <Line x1={0} y1={CHART_HEIGHT} x2={width} y2={CHART_HEIGHT} stroke={Colors.border} strokeWidth={1} />
-      {data.map((v, i) => {
-        const barHeight = (v / max) * (CHART_HEIGHT - 20);
-        const x = i * slot + (slot - barWidth) / 2;
-        return (
-          <Rect
-            key={i}
-            x={x}
-            y={CHART_HEIGHT - barHeight}
-            width={barWidth}
-            height={barHeight}
-            fill={Colors.secondary}
-            rx={4}
-          />
-        );
-      })}
-      {labels.map((l, i) => (
-        <SvgText
-          key={l + i}
-          x={i * slot + slot / 2}
-          y={CHART_HEIGHT + 16}
-          fontSize={10}
-          fill={Colors.mutedForeground}
-          textAnchor="middle"
-        >
-          {l}
-        </SvgText>
-      ))}
-    </Svg>
-  );
-};
+const DONE = ['completed', 'archived'];
 
 const DashboardScreen = () => {
-  const navigation = useNavigation<Nav>();
-  const { user, logout } = useAuth();
-  const [refreshing, setRefreshing] = useState(false);
+  const navigation = useNavigation<any>();
+  const open = useOpen();
+  const { user, isAdmin } = useAuth();
+  const see = (route: keyof AppStackParams) => canOpen(user, route);
 
-  const { data: projects = [], refetch: refetchProjects } = useQuery({
-    queryKey: ['projects'],
-    queryFn: () => projectsAPI.getAll().then(r => r.data),
+  // Only ask for what this person may see.
+  const sources = [
+    { key: 'clients', on: see('Clients'), fn: clientsAPI.getAll },
+    { key: 'projects', on: see('Projects'), fn: projectsAPI.getAll },
+    { key: 'tasks', on: true, fn: tasksAPI.getAll },
+    { key: 'invoices', on: isAdmin, fn: invoicesAPI.getAll },
+    { key: 'expenses', on: isAdmin, fn: expensesAPI.getAll },
+    { key: 'quotations', on: see('Quotations'), fn: quotationsAPI.getAll },
+  ];
+  const results = useQueries({
+    queries: sources.map(x => ({
+      queryKey: [x.key],
+      queryFn: () => x.fn().then(r => r.data),
+      enabled: x.on,
+    })),
   });
+  const [clients, projects, allTasks, invoices, expenses, quotations] = results.map(r =>
+    asList(r.data),
+  );
+  const failed = results.find(r => r.isError && !r.data);
+  const reload = () => results.forEach((r, i) => sources[i].on && r.refetch());
+  const ready = (i: number) => results[i].isSuccess;
 
-  const { data: invoices = [], refetch: refetchInvoices } = useQuery({
-    queryKey: ['invoices'],
-    queryFn: () => invoicesAPI.getAll().then(r => r.data),
-  });
+  const tasks = isAdmin
+    ? allTasks
+    : allTasks.filter(t => String(t.assigneeId) === String(user?.id));
+  const openTasks = tasks.filter(t => !DONE.includes(normStatus(t.status)));
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const lateTasks = openTasks.filter(t => t.dueDate && new Date(t.dueDate) < today);
 
-  const { data: tasks = [], refetch: refetchTasks } = useQuery({
-    queryKey: ['tasks'],
-    queryFn: () => tasksAPI.getAll().then(r => r.data),
-  });
+  const billed = invoices.filter(isBilled);
+  const received = invoices.reduce((n, i) => n + invoicePaid(i), 0);
+  const spent = expenses.reduce((n, e) => n + Number(e.amount || 0), 0);
+  const dueInvoices = billed
+    .filter(i => invoiceDue(i) > 0)
+    .sort((x, y) => String(x.dueDate || '9').localeCompare(String(y.dueDate || '9')));
+  const due = dueInvoices.reduce((n, i) => n + invoiceDue(i), 0);
 
-  const { data: clients = [], refetch: refetchClients } = useQuery({
-    queryKey: ['clients'],
-    queryFn: () => clientsAPI.getAll().then(r => r.data),
-  });
+  const months = useMemo(
+    () =>
+      Array.from({ length: 6 }, (_, i) => {
+        const d = new Date();
+        d.setDate(1);
+        d.setMonth(d.getMonth() - 5 + i);
+        const same = (v: any) => {
+          const x = new Date(v);
+          return x.getMonth() === d.getMonth() && x.getFullYear() === d.getFullYear();
+        };
+        return {
+          name: d.toLocaleDateString('en-IN', { month: 'short' }),
+          received: billed
+            .filter(x => same(x.createdAt))
+            .reduce((n, x) => n + invoiceTotal(x), 0),
+          clients: clients.filter(x => same(x.createdAt)).length,
+        };
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [results[0].data, results[3].data],
+  );
 
-  const { data: expenses = [], refetch: refetchExpenses } = useQuery({
-    queryKey: ['expenses'],
-    queryFn: () => expensesAPI.getAll().then(r => r.data),
-  });
+  const quick = visibleGroups(user)
+    .flatMap(g => g.items.map(i => ({ ...i, color: g.color })))
+    .filter(i => i.route !== 'Dashboard' && i.route !== 'AccountSecurity')
+    .slice(0, 8);
 
-  const { data: quotations = [], refetch: refetchQuotations } = useQuery({
-    queryKey: ['quotations'],
-    queryFn: () => quotationsAPI.getAll().then(r => r.data),
-  });
-
-  const onRefresh = useCallback(async () => {
-    setRefreshing(true);
-    await Promise.all([
-      refetchProjects(),
-      refetchInvoices(),
-      refetchTasks(),
-      refetchClients(),
-      refetchExpenses(),
-      refetchQuotations(),
-    ]);
-    setRefreshing(false);
-  }, [
-    refetchProjects,
-    refetchInvoices,
-    refetchTasks,
-    refetchClients,
-    refetchExpenses,
-    refetchQuotations,
-  ]);
-
-  const totalRevenue = Array.isArray(invoices)
-    ? invoices.reduce((s: number, i: any) => s + (i.total || i.amount || 0), 0)
-    : 0;
-
-  const totalExpense = Array.isArray(expenses)
-    ? expenses.reduce((s: number, e: any) => s + (e.amount || 0), 0)
-    : 0;
-
-  const netProfit = totalRevenue - totalExpense;
-
-  const openQuotes = Array.isArray(quotations)
-    ? quotations.filter((q: any) => q.status !== 'approved' && q.status !== 'rejected').length
-    : 0;
-
-  const paidInvoicesCount = Array.isArray(invoices)
-    ? invoices.filter((i: any) => i.status === 'paid').length
-    : 0;
-
-  const pendingTasks = Array.isArray(tasks)
-    ? tasks.filter((t: any) => t.status !== 'completed').length
-    : 0;
-
-  const activeProjects = Array.isArray(projects)
-    ? projects.filter(
-        (p: any) => p.status === 'active' || p.status === 'in progress',
-      ).length
-    : 0;
-
-  const monthlyTrend = useMemo(() => {
-    const months: { name: string; year: number; month: number; revenue: number; newClients: number }[] = [];
-    const now = new Date();
-    for (let i = 5; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      months.push({
-        name: d.toLocaleString('default', { month: 'short' }),
-        year: d.getFullYear(),
-        month: d.getMonth(),
-        revenue: 0,
-        newClients: 0,
-      });
-    }
-    if (Array.isArray(invoices)) {
-      invoices.forEach((inv: any) => {
-        const d = new Date(inv.createdAt);
-        if (isNaN(d.getTime())) return;
-        const m = months.find(x => x.year === d.getFullYear() && x.month === d.getMonth());
-        if (m) m.revenue += Number(inv.total || inv.amount || 0);
-      });
-    }
-    if (Array.isArray(clients)) {
-      clients.forEach((c: any) => {
-        const d = new Date(c.createdAt);
-        if (isNaN(d.getTime())) return;
-        const m = months.find(x => x.year === d.getFullYear() && x.month === d.getMonth());
-        if (m) m.newClients += 1;
-      });
-    }
-    return months;
-  }, [invoices, clients]);
+  const num = (i: number, v: number | string) => (ready(i) ? v : '—');
+  const stats = [
+    see('Clients') && (
+      <StatCard key="c" label="Clients" value={num(0, clients.length)} icon={<Users />} onPress={() => navigation.navigate('Clients')} />
+    ),
+    see('Projects') && (
+      <StatCard key="p" label="Active projects" value={num(1, projects.filter(p => normStatus(p.status) === 'in progress').length)} sub={ready(1) ? `${projects.length} in all` : undefined} accent={Colors.secondary} icon={<Briefcase />} onPress={() => navigation.navigate('Projects')} />
+    ),
+    isAdmin && (
+      <StatCard key="r" label="Received" value={num(3, shortMoney(received))} accent={Colors.success} icon={<IndianRupee />} onPress={() => navigation.navigate('Invoicing')} />
+    ),
+    isAdmin && (
+      <StatCard key="d" label="Payment due" value={num(3, shortMoney(due))} sub={ready(3) ? `${dueInvoices.length} invoices` : undefined} accent={Colors.warning} icon={<Receipt />} onPress={() => navigation.navigate('Payments')} />
+    ),
+    isAdmin && (
+      <StatCard key="e" label="Expenses" value={num(4, shortMoney(spent))} accent={Colors.destructive} icon={<TrendingDown />} onPress={() => navigation.navigate('Expenses')} />
+    ),
+    isAdmin && (
+      <StatCard key="n" label="Net profit" value={ready(3) && ready(4) ? shortMoney(received - spent) : '—'} icon={<TrendingUp />} />
+    ),
+    <StatCard key="t" label={isAdmin ? 'Open tasks' : 'My open tasks'} value={num(2, openTasks.length)} sub={lateTasks.length ? `${lateTasks.length} overdue` : undefined} accent="#7C3AED" icon={<CheckSquare />} onPress={see('Tasks') ? () => navigation.navigate('Tasks') : undefined} />,
+    see('Quotations') && (
+      <StatCard key="q" label="Open quotations" value={num(5, quotations.filter(q => ['draft', 'pending', 'sent'].includes(normStatus(q.status || 'draft'))).length)} accent="#DB2777" icon={<FileText />} onPress={() => navigation.navigate('Quotations')} />
+    ),
+  ].filter(Boolean);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
+    <View style={s.screen}>
+      <HomeHeader title="Dashboard" />
       <ScrollView
-        style={styles.scroll}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={s.content}
         refreshControl={
           <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
+            refreshing={results.some(r => r.isRefetching)}
+            onRefresh={reload}
             tintColor={Colors.primary}
           />
         }
       >
-        {}
-        <View style={styles.header}>
-          <View style={styles.headerLeft}>
-            <View style={styles.roleBadge}>
-              <Text style={styles.roleBadgeText}>
-                {(user?.role || 'USER').toUpperCase()}
-              </Text>
+        {failed && <ErrorState error={failed.error} onRetry={reload} />}
+        <View style={s.grid}>
+          {stats.map((card, i) => (
+            <View key={i} style={s.cell}>
+              {card}
             </View>
-            <Text style={styles.greeting}>Good day,</Text>
-            <Text style={styles.userName}>
-              {user?.name?.split(' ')[0] || 'User'}
-            </Text>
-          </View>
-          <TouchableOpacity
-            style={styles.avatarBox}
-            onPress={() => navigation.navigate('Profile')}
-          >
-            <Text style={styles.avatarText}>
-              {(user?.name || 'U').charAt(0).toUpperCase()}
-            </Text>
-          </TouchableOpacity>
+          ))}
         </View>
 
-        {}
-        <SectionHeader title="OVERVIEW" style={{ marginTop: Spacing.lg }} />
-        <View style={styles.statsGrid}>
-          <StatCard
-            label="CLIENTS"
-            value={Array.isArray(clients) ? clients.length : 0}
-            sub="+1.1%"
-            accent={Colors.primary}
-            icon={<Users size={18} color={Colors.white} />}
-          />
-          <StatCard
-            label="PROJECTS"
-            value={Array.isArray(projects) ? projects.length : 0}
-            sub="+2.4%"
-            accent={Colors.secondary}
-            icon={<Briefcase size={18} color={Colors.white} />}
-          />
-        </View>
-        <View style={[styles.statsGrid, { marginTop: Spacing.sm }]}>
-          <StatCard
-            label="REVENUE"
-            value={`₹${totalRevenue.toLocaleString('en-IN')}`}
-            sub="+4.2%"
-            accent={Colors.primary}
-            icon={<IndianRupee size={18} color={Colors.white} />}
-          />
-          <StatCard
-            label="EXPENSE"
-            value={`₹${totalExpense.toLocaleString('en-IN')}`}
-            sub="-0.8%"
-            accent={Colors.secondary}
-            icon={<TrendingDown size={18} color={Colors.white} />}
-          />
-        </View>
-        <View style={[styles.statsGrid, { marginTop: Spacing.sm }]}>
-          <StatCard
-            label="ACTIVE PROJECTS"
-            value={activeProjects}
-            sub="in progress"
-            accent={Colors.primary}
-            icon={<Activity size={18} color={Colors.white} />}
-          />
-          <StatCard
-            label="NET PROFIT"
-            value={`₹${netProfit.toLocaleString('en-IN')}`}
-            sub={netProfit >= 0 ? 'surplus' : 'deficit'}
-            accent={Colors.secondary}
-            icon={<IndianRupee size={18} color={Colors.white} />}
-          />
-        </View>
-        <View style={[styles.statsGrid, { marginTop: Spacing.sm }]}>
-          <StatCard
-            label="OPEN QUOTES"
-            value={openQuotes}
-            sub={`${paidInvoicesCount} paid invoices`}
-            accent={Colors.primary}
-            icon={<FileText size={18} color={Colors.white} />}
-          />
-          <StatCard
-            label="PENDING TASKS"
-            value={pendingTasks}
-            accent={Colors.secondary}
-            icon={<ClipboardList size={18} color={Colors.white} />}
-          />
+        <SectionHeader title="Quick open" style={s.section} />
+        <View style={s.quickGrid}>
+          {quick.map(i => (
+            <TouchableOpacity key={i.href} style={s.quick} onPress={() => open(i)} activeOpacity={0.7}>
+              <View style={s.quickIcon}>
+                <i.icon size={22} color={i.color} />
+              </View>
+              <Text style={s.quickLabel} numberOfLines={2}>
+                {i.label}
+              </Text>
+            </TouchableOpacity>
+          ))}
         </View>
 
-        <Divider style={{ marginVertical: Spacing.lg }} />
+        {isAdmin && ready(3) && (
+          <>
+            <SectionHeader title="Last 6 months" style={s.section} />
+            <Columns title="Billed" data={months.map(m => [m.name, m.received])} format={shortMoney} />
+            <Columns title="New clients" data={months.map(m => [m.name, m.clients])} color={Colors.secondary} />
+          </>
+        )}
 
-        {}
-        <SectionHeader title="INVOICING TREND" />
-        <Card style={styles.chartCard} shadow="sm">
-          <Text style={styles.chartSubtitle}>
-            Revenue generated over the last 6 months
-          </Text>
-          <TrendAreaChart data={monthlyTrend.map(m => m.revenue)} labels={monthlyTrend.map(m => m.name)} />
-        </Card>
+        {isAdmin && dueInvoices.length > 0 && (
+          <>
+            <SectionHeader
+              title="Payments to collect"
+              style={s.section}
+              action={{ label: 'View all', onPress: () => navigation.navigate('Invoicing') }}
+            />
+            <Card padding={0}>
+              {dueInvoices.slice(0, 5).map((i, n) => (
+                <TouchableOpacity
+                  key={idOf(i)}
+                  style={[s.row, n > 0 && s.rowLine]}
+                  onPress={() => navigation.navigate('InvoiceDetail', { id: idOf(i) })}
+                >
+                  <View style={s.flex}>
+                    <Text style={s.rowTitle} numberOfLines={1}>
+                      {i.clientName || i.title || i.invoiceNo}
+                    </Text>
+                    <Text style={s.rowSub}>
+                      {i.invoiceNo} · due {fmtDate(i.dueDate)}
+                    </Text>
+                  </View>
+                  <Text style={s.rowTitle}>{money(invoiceDue(i))}</Text>
+                  <ChevronRight size={16} color={Colors.mutedForeground} />
+                </TouchableOpacity>
+              ))}
+            </Card>
+          </>
+        )}
 
-        <SectionHeader title="CLIENT TREND" style={{ marginTop: Spacing.lg }} />
-        <Card style={styles.chartCard} shadow="sm">
-          <Text style={styles.chartSubtitle}>
-            New clients acquired over the last 6 months
-          </Text>
-          <TrendBarChart data={monthlyTrend.map(m => m.newClients)} labels={monthlyTrend.map(m => m.name)} />
-        </Card>
-
-        <Divider style={{ marginVertical: Spacing.lg }} />
-
-        {}
-        <SectionHeader title="QUICK ACTIONS" />
-        <View style={styles.quickActions}>
-          {QUICK_ACTIONS.map(action => {
-            const Icon = action.icon;
-            return (
-              <TouchableOpacity
-                key={action.route}
-                style={[styles.quickAction, { backgroundColor: action.color }]}
-                onPress={() => navigation.navigate(action.route as any)}
-                activeOpacity={0.8}
-              >
-                <Icon size={26} color={Colors.white} />
-                <Text style={styles.quickActionLabel}>{action.label}</Text>
-                <ChevronRight
-                  size={16}
-                  color={Colors.white}
-                  style={styles.quickActionArrow}
-                />
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        {}
-        <TouchableOpacity
-          style={styles.logoutBtn}
-          onPress={() =>
-            Alert.alert('Logout', 'Are you sure?', [
-              { text: 'Cancel', style: 'cancel' },
-              { text: 'Logout', style: 'destructive', onPress: logout },
-            ])
-          }
-        >
-          <Text style={styles.logoutText}>SIGN OUT</Text>
-        </TouchableOpacity>
+        {openTasks.length > 0 && (
+          <>
+            <SectionHeader title={isAdmin ? 'Tasks to do' : 'My tasks'} style={s.section} />
+            <Card padding={0}>
+              {[...lateTasks, ...openTasks.filter(t => !lateTasks.includes(t))].slice(0, 5).map((t, n) => (
+                <View key={idOf(t)} style={[s.row, n > 0 && s.rowLine]}>
+                  <Clock size={16} color={lateTasks.includes(t) ? Colors.destructive : Colors.mutedForeground} />
+                  <View style={s.flex}>
+                    <Text style={s.rowTitle} numberOfLines={1}>
+                      {t.title}
+                    </Text>
+                    <Text style={s.rowSub}>
+                      {t.assigneeName || 'Unassigned'} · due {fmtDate(t.dueDate)}
+                    </Text>
+                  </View>
+                  <StatusBadge status={t.status} />
+                </View>
+              ))}
+            </Card>
+          </>
+        )}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
-  scroll: { flex: 1 },
-  content: { padding: Spacing.base, paddingBottom: 24 },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    paddingTop: Spacing.sm,
-  },
-  headerLeft: { flex: 1 },
-  roleBadge: {
-    alignSelf: 'flex-start',
-    backgroundColor: Colors.secondary,
-    borderWidth: Border.width,
-    borderColor: Colors.border,
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    marginBottom: 6,
-  },
-  roleBadgeText: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.white,
-    letterSpacing: 0.3,
-  },
-  greeting: {
-    fontSize: Typography.base,
-    fontWeight: Typography.medium,
-    color: Colors.mutedForeground,
-  },
-  userName: {
-    fontSize: Typography['3xl'],
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    letterSpacing: -1,
-  },
-  avatarBox: {
-    width: 52,
-    height: 52,
-    backgroundColor: Colors.primary,
-    borderWidth: Border.widthBold,
-    borderColor: Colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-    ...Shadows.md,
-  },
-  avatarText: {
-    fontSize: Typography.xl,
-    fontWeight: Typography.black,
-    color: Colors.white,
-  },
-  statsGrid: {
-    flexDirection: 'row',
-    gap: Spacing.sm,
-  },
-  quickActions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Spacing.sm,
-  },
-  quickAction: {
-    flex: 1,
-    minWidth: '45%',
-    borderWidth: Border.widthBold,
-    borderColor: Colors.border,
-    padding: Spacing.base,
-    alignItems: 'center',
-    gap: 6,
-  },
-  quickActionArrow: {
-    position: 'absolute',
-    top: 8,
-    right: 8,
-  },
-  quickActionLabel: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.black,
-    color: Colors.white,
-    letterSpacing: 0.3,
-  },
-  chartCard: { padding: Spacing.md },
-  chartSubtitle: {
-    fontSize: Typography.sm,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-    marginBottom: Spacing.sm,
-  },
-  logoutBtn: {
-    marginTop: Spacing['2xl'],
-    borderWidth: Border.widthBold,
-    borderColor: Colors.destructive,
-    padding: Spacing.md,
-    alignItems: 'center',
-  },
-  logoutText: {
-    color: Colors.destructive,
-    fontWeight: Typography.black,
-    fontSize: Typography.sm,
-    letterSpacing: 0.3,
-  },
+const s = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: Colors.background },
+  flex: { flex: 1 },
+  content: { padding: 16, paddingTop: 4, paddingBottom: 60 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', margin: -5 },
+  cell: { width: '50%', padding: 5 },
+  section: { marginTop: 24 },
+  quickGrid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14 },
+  quick: { width: '25%', alignItems: 'center', gap: 6, paddingHorizontal: 4 },
+  quickIcon: { ...Box, width: 54, height: 54, alignItems: 'center', justifyContent: 'center' },
+  quickLabel: { fontSize: 11, color: Colors.black, textAlign: 'center' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12 },
+  rowLine: { borderTopWidth: 1, borderTopColor: Colors.divider },
+  rowTitle: { fontSize: 14, color: Colors.black },
+  rowSub: { fontSize: 12, color: Colors.mutedForeground, marginTop: 2 },
 });
 
 export default DashboardScreen;

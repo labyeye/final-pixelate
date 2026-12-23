@@ -1,25 +1,28 @@
-// Clean, neutral UI: hairline gray borders, soft shadows, compact type scale.
-// Most screens read these tokens, so tuning here restyles the whole app.
+// Same look as the NestHR app: white surfaces, 2px black borders with a thicker
+// right/bottom edge, regular-weight type. Most screens read these tokens.
 export const Colors = {
-  primary: '#0A3E91',
+  primary: '#044bab',
   primaryLight: '#1A5AC8',
-  secondary: '#F76B10',
+  secondary: '#FA731A',
   secondaryLight: '#FF8A40',
   accent: '#5B87C5',
-  background: '#F7F8FA',
-  foreground: '#111827',
+  background: '#ffffff',
+  foreground: '#000000',
   card: '#ffffff',
-  cardForeground: '#111827',
+  cardForeground: '#000000',
   muted: '#F1F3F5',
   mutedForeground: '#6B7280',
-  border: '#E5E7EB',
-  destructive: '#DC2626',
-  destructiveLight: '#EF4444',
-  success: '#16A34A',
-  successLight: '#22C55E',
-  warning: '#D97706',
+  border: '#000000',
+  destructive: '#EF4444',
+  destructiveLight: '#F87171',
+  success: '#00A878',
+  successLight: '#00C48C',
+  warning: '#F59E0B',
+  divider: '#E5E7EB',
+  edge: '#0A0A0A',
+  yellow: '#FFDE00',
   white: '#ffffff',
-  black: '#111827',
+  black: '#000000',
   gray100: '#F3F4F6',
   gray200: '#E5E7EB',
   gray300: '#D1D5DB',
@@ -38,20 +41,20 @@ export const Colors = {
   statusCallBack: '#F97316',
 
   tabBarBackground: '#ffffff',
-  tabBarActive: '#0A3E91',
-  tabBarInactive: '#9CA3AF',
+  tabBarActive: '#044bab',
+  tabBarInactive: '#6B7280',
 };
 
 export const Typography = {
   fontFamily: 'System',
 
-  black: '700' as const,
-  bold: '600' as const,
-  semiBold: '600' as const,
-  medium: '500' as const,
+  black: '500' as const,
+  bold: '400' as const,
+  semiBold: '400' as const,
+  medium: '400' as const,
   regular: '400' as const,
 
-  xs: 10,
+  xs: 11,
   sm: 12,
   base: 14,
   md: 15,
@@ -100,22 +103,25 @@ export const Spacing = {
 };
 
 export const Border = {
-  width: 1,
-  widthHeavy: 1,
-  widthBold: 1,
+  width: 2,
+  widthHeavy: 2,
+  widthBold: 2,
   radius: 8,
   'no-radius': 0,
   'radius-sm': 4,
   'radius-md': 8,
-  'radius-lg': 12,
+  'radius-lg': 8,
   'radius-large': 50,
 };
 
-// Shared by every native stack so headers stay consistent.
-export const stackScreenOptions = {
-  headerStyle: { backgroundColor: Colors.card },
-  headerTintColor: Colors.foreground,
-  headerTitleStyle: { fontWeight: Typography.bold, fontSize: Typography.lg },
-  headerShadowVisible: true,
-  contentStyle: { backgroundColor: Colors.background },
-};
+// The NestHR box: spread into any bordered surface.
+export const Box = {
+  borderWidth: 2,
+  borderRadius: 8,
+  borderRightWidth: 4,
+  borderBottomWidth: 4,
+  borderColor: Colors.black,
+  borderRightColor: Colors.edge,
+  borderBottomColor: Colors.edge,
+  backgroundColor: Colors.white,
+} as const;

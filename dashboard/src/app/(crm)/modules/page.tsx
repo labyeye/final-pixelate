@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticRemove } from "@/lib/optimistic";
 import { toast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,6 +45,15 @@ export default function ModulesPage() {
       toast({ title: "Could not save", variant: "destructive" });
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function remove(m: Module) {
+    try {
+      await optimisticRemove(setModules, (x) => x._id === m._id, () => apiFetch(`/api/modules/${m._id}`, { method: "DELETE" }));
+      if (editId === m._id) reset();
+    } catch {
+      toast({ title: "Could not delete", variant: "destructive" });
     }
   }
 
@@ -98,7 +108,7 @@ export default function ModulesPage() {
                   <button type="button" title="Edit" className="p-1.5 border-2 border-transparent hover:border-black" onClick={() => { setEditId(m._id); setName(m.name); setDescription(m.description || ""); }}>
                     <Pencil className="w-3.5 h-3.5" />
                   </button>
-                  <button type="button" title="Delete" className="p-1.5 border-2 border-transparent hover:border-black" onClick={() => confirm(`Delete "${m.name}"?`) && send(`/api/modules/${m._id}`, "DELETE")}>
+                  <button type="button" title="Delete" className="p-1.5 border-2 border-transparent hover:border-black" onClick={() => confirm(`Delete "${m.name}"?`) && remove(m)}>
                     <Trash2 className="w-3.5 h-3.5 text-red-600" />
                   </button>
                 </div>

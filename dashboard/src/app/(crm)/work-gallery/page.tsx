@@ -409,7 +409,7 @@ export default function WorkGalleryPage() {
           <TableBody>
             {items.map((it) => (
               <TableRow key={it._id ?? it.id}>
-                <TableCell>{it.thumbnailBase64 ? <img src={it.thumbnailBase64} alt={it.title} style={{ width: 80, height: 60, objectFit: "cover" }} /> : <div className="w-20 h-12 bg-gray-100 flex items-center justify-center">No image</div>}</TableCell>
+                <TableCell>{it.thumbnailBase64 ? <img loading="lazy" decoding="async" src={it.thumbnailBase64} alt={it.title} style={{ width: 80, height: 60, objectFit: "cover" }} /> : <div className="w-20 h-12 bg-gray-100 flex items-center justify-center">No image</div>}</TableCell>
                 <TableCell className="font-bold">{it.title}</TableCell>
                 <TableCell>{it.brand || "-"}</TableCell>
                 <TableCell>{it.tech}</TableCell>
@@ -438,7 +438,7 @@ export default function WorkGalleryPage() {
           <div key={it._id ?? it.id} className="border-2 border-black bg-white">
             <div className="divide-y divide-gray-100">
               <div className="px-3 py-3 flex items-center gap-3">
-                {it.thumbnailBase64 ? <img src={it.thumbnailBase64} alt={it.title} className="w-20 h-14 object-cover shrink-0 border border-gray-200" /> : <div className="w-20 h-14 bg-gray-100 flex items-center justify-center text-xs text-muted-foreground shrink-0">No image</div>}
+                {it.thumbnailBase64 ? <img loading="lazy" decoding="async" src={it.thumbnailBase64} alt={it.title} className="w-20 h-14 object-cover shrink-0 border border-gray-200" /> : <div className="w-20 h-14 bg-gray-100 flex items-center justify-center text-xs text-muted-foreground shrink-0">No image</div>}
                 <div>
                   <div className="font-black text-base">{it.title}</div>
                   {it.brand && <div className="text-xs text-muted-foreground">{it.brand}</div>}

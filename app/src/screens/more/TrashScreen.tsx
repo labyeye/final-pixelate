@@ -121,7 +121,7 @@ const TrashScreen = () => {
           onChangeText={setSearch}
           placeholder="Search trash..."
         />
-        <Text style={styles.count}>{list.length} ITEMS IN TRASH</Text>
+        <Text style={styles.count}>{list.length} in trash</Text>
         <FlatList
           style={{ flex: 1 }}
           data={list}
@@ -139,7 +139,6 @@ const TrashScreen = () => {
               <Card
                 style={[
                   styles.card,
-                  { borderLeftColor: color, borderLeftWidth: 4 },
                 ]}
                 shadow="sm"
               >
@@ -199,8 +198,6 @@ const styles = StyleSheet.create({
   warningBanner: {
     padding: Spacing.md,
     marginBottom: Spacing.sm,
-    borderLeftColor: Colors.warning,
-    borderLeftWidth: 4,
   },
   warningText: {
     fontSize: Typography.sm,

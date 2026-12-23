@@ -1,468 +1,181 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { modulesAPI, quotationsAPI } from '../../api';
+import { Button, LoadingSpinner, SectionHeader } from '../../components/common';
 import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  Alert,
-  TouchableOpacity,
-  TextInput,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { RouteProp, useRoute, useNavigation } from '@react-navigation/native';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { quotationsAPI, clientsAPI } from '../../api';
+  Field,
+  FormFields,
+  emptyForm,
+  formProblem,
+  fromForm,
+  toForm,
+} from '../../components/ui';
 import {
-  Input,
-  Button,
-  Row,
-  Card,
-  LoadingSpinner,
-  Divider,
-} from '../../components/common';
-import { Colors, Typography, Spacing, Border, Shadows } from '../../theme';
-import { FinanceStackParams } from '../../navigation/types';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-
-type Route = RouteProp<FinanceStackParams, 'QuotationForm'>;
-type Nav = NativeStackNavigationProp<FinanceStackParams>;
-
-interface LineItem {
-  name: string;
-  price: number;
-  quantity: number;
-}
-
-const STATUS_OPTIONS = ['draft', 'sent', 'accepted', 'rejected'];
+  Line,
+  LineItems,
+  emptyLine,
+  lineAmount,
+  linesProblem,
+} from '../../components/ui/LineItems';
+import { AppStackParams } from '../../navigation/types';
+import { Colors } from '../../theme';
+import { asList, errorText, isoDay, money, quotationRows } from '../../utils';
+import { useClients } from '../../utils/lookups';
 
 const QuotationFormScreen = () => {
-  const { params } = useRoute<Route>();
-  const navigation = useNavigation<Nav>();
+  const id = useRoute<RouteProp<AppStackParams, 'QuotationForm'>>().params?.id;
+  const navigation = useNavigation<any>();
   const qc = useQueryClient();
-  const isEdit = !!params?.id;
-
-  const [clientName, setClientName] = useState('');
-  const [clientId, setClientId] = useState('');
-  const [quotationNumber, setQuotationNumber] = useState('');
-  const [status, setStatus] = useState('draft');
-  const [notes, setNotes] = useState('');
-  const [items, setItems] = useState<LineItem[]>([{ name: '', price: 0, quantity: 1 }]);
-
-  const [showClientPicker, setShowClientPicker] = useState(false);
-
-  // Fetch clients
-  const { data: clients = [], isLoading: loadingClients } = useQuery({
-    queryKey: ['clients-lookup'],
-    queryFn: () => clientsAPI.getAll().then(r => r.data),
+  const clients = useClients();
+  const { data: moduleList } = useQuery({
+    queryKey: ['modules'],
+    queryFn: () => modulesAPI.getAll().then(r => r.data),
   });
+  const modules = asList(moduleList);
 
-  // If edit, fetch quotation details
-  const { data: quote, isLoading: loadingQuote } = useQuery({
-    queryKey: ['quotation-form-edit', params?.id],
-    queryFn: () => quotationsAPI.getById(params.id!).then(r => r.data),
-    enabled: isEdit,
-  });
-
-  useEffect(() => {
-    if (quote && isEdit) {
-      setClientName(quote.clientName || '');
-      setClientId(quote.clientId || '');
-      setQuotationNumber(quote.quotationNumber ? String(quote.quotationNumber) : '');
-      setStatus(quote.status || 'draft');
-      setNotes(quote.notes || '');
-      if (quote.items && quote.items.length > 0) {
-        setItems(
-          quote.items.map((i: any) => ({
-            name: i.name || i.description || '',
-            price: Number(i.price || i.amount || 0),
-            quantity: Number(i.quantity || 1),
-          }))
-        );
-      }
-    }
-  }, [quote, isEdit]);
-
-  const saveMutation = useMutation({
-    mutationFn: (data: any) =>
-      isEdit
-        ? quotationsAPI.update(params.id!, data)
-        : quotationsAPI.create(data),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['quotations'] });
-      if (isEdit) {
-        qc.invalidateQueries({ queryKey: ['quotation', params.id] });
-      }
-      Alert.alert('Success', `Quotation ${isEdit ? 'updated' : 'created'} successfully!`);
-      navigation.goBack();
+  const top: Field[] = [
+    { name: 'clientId', label: 'Client', type: 'select', options: clients.options, required: true },
+    { name: 'title', label: 'Title', required: true },
+    { name: 'subtitle', label: 'Subtitle' },
+    { name: 'date', label: 'Date', type: 'date', required: true },
+  ];
+  const rest: Field[] = [
+    { name: 'objective', label: 'Objective', type: 'multiline' },
+    { name: 'purpose', label: 'Purpose', type: 'multiline' },
+    { name: 'scope', label: 'Scope (one per line)', type: 'lines' },
+    { name: 'deliverables', label: 'Deliverables (one per line)', type: 'lines' },
+    {
+      name: 'timelineText',
+      label: 'Timeline (one per line)',
+      type: 'lines',
+      placeholder: 'Design | Wireframes and UI | 2 weeks',
+      hint: 'Phase | description | duration',
     },
-    onError: () => Alert.alert('Error', 'Failed to save quotation'),
+    {
+      name: 'moduleNames',
+      label: 'Modules',
+      type: 'multiselect',
+      options: modules.filter(m => m.name).map(m => ({ value: m.name, label: m.name })),
+    },
+    { name: 'paymentTerms', label: 'Payment terms', type: 'multiline' },
+    { name: 'notes', label: 'Notes', type: 'multiline' },
+  ];
+  const fields = [...top, ...rest];
+
+  const [form, setForm] = useState<any>({ ...emptyForm(fields), date: isoDay(new Date()) });
+  const [lines, setLines] = useState<Line[]>([emptyLine()]);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const { data: old, isLoading } = useQuery({
+    queryKey: ['quotation', id],
+    queryFn: () => quotationsAPI.getById(id!).then(r => r.data),
+    enabled: !!id,
   });
+  useEffect(() => {
+    if (!old) return;
+    setForm({
+      ...toForm(fields, old),
+      timelineText: asList(old.timeline)
+        .map(t => [t.phase, t.description, t.duration].map(x => x || '').join(' | '))
+        .filter(t => t.replace(/[|\s]/g, ''))
+        .join('\n'),
+      moduleNames: asList(old.modules).map(m => m.moduleName).filter(Boolean),
+    });
+    const priced = asList(old.lineItems).filter(l => l.name || l.total);
+    setLines(
+      priced.length
+        ? priced.map(l => ({
+            ...emptyLine(),
+            name: l.name || '',
+            qty: String(l.qty ?? 1),
+            rate: String(l.unitPrice ?? 0),
+            tax: String(l.tax ?? 0),
+          }))
+        : quotationRows(old).length
+        ? quotationRows(old).map(r => ({ ...emptyLine(), name: r.name, rate: String(r.amount) }))
+        : [emptyLine()],
+    );
+    // Fill once, when the quotation arrives.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [old]);
 
-  const handleAddItem = () => {
-    setItems([...items, { name: '', price: 0, quantity: 1 }]);
-  };
-
-  const handleRemoveItem = (index: number) => {
-    if (items.length === 1) return;
-    setItems(items.filter((_, i) => i !== index));
-  };
-
-  const handleUpdateItem = (index: number, field: keyof LineItem, val: any) => {
-    const next = [...items];
-    if (field === 'price') {
-      next[index].price = isNaN(Number(val)) ? 0 : Number(val);
-    } else if (field === 'quantity') {
-      next[index].quantity = isNaN(Number(val)) ? 1 : Number(val);
-    } else {
-      next[index].name = val;
+  const save = async () => {
+    const problem = formProblem(fields, form) || linesProblem(lines);
+    if (problem) return setError(problem);
+    setBusy(true);
+    setError('');
+    try {
+      const { timelineText, moduleNames, ...values } = fromForm(fields, form);
+      const known = asList(old?.modules);
+      const data = {
+        ...values,
+        timeline: timelineText.map((t: string) => {
+          const [phase = '', description = '', duration = ''] = t.split('|').map(x => x.trim());
+          return { phase, description, duration };
+        }),
+        modules: moduleNames.map(
+          (name: string) =>
+            known.find(m => m.moduleName === name) || {
+              moduleName: name,
+              description: modules.find(m => m.name === name)?.description || '',
+              status: 'Planned',
+            },
+        ),
+        lineItems: lines
+          .filter(l => l.name.trim())
+          .map(l => ({
+            name: l.name.trim(),
+            qty: Number(l.qty || 1),
+            unitPrice: Number(l.rate || 0),
+            tax: Number(l.tax || 0),
+            total: lineAmount(l),
+          })),
+      };
+      const { data: saved } = id
+        ? await quotationsAPI.update(id, data)
+        : await quotationsAPI.create({ ...data, services: [], status: 'DRAFT' });
+      await qc.invalidateQueries({ queryKey: ['quotations'] });
+      if (id) {
+        qc.invalidateQueries({ queryKey: ['quotation', id] });
+        navigation.goBack();
+      } else navigation.replace('QuotationDetail', { id: String(saved._id || saved.id) });
+    } catch (e) {
+      setError(errorText(e, 'The quotation was not saved.'));
+    } finally {
+      setBusy(false);
     }
-    setItems(next);
   };
 
-  const calculateTotal = () => {
-    return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  };
-
-  const handleSave = () => {
-    if (!clientName.trim()) {
-      Alert.alert('Error', 'Client name is required');
-      return;
-    }
-    if (items.some(i => !i.name.trim())) {
-      Alert.alert('Error', 'Please enter a name for all line items');
-      return;
-    }
-
-    const payload = {
-      clientName,
-      clientId: clientId || undefined,
-      quotationNumber: quotationNumber ? Number(quotationNumber) : undefined,
-      status,
-      notes,
-      items: items.map(i => ({
-        name: i.name,
-        price: i.price,
-        quantity: i.quantity,
-        total: i.price * i.quantity,
-      })),
-      total: calculateTotal(),
-    };
-
-    saveMutation.mutate(payload);
-  };
-
-  if (isEdit && loadingQuote) return <LoadingSpinner />;
-
+  if (id && isLoading) return <LoadingSpinner />;
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{isEdit ? 'EDIT QUOTATION' : 'NEW QUOTATION'}</Text>
-        <Divider style={{ marginVertical: Spacing.sm }} />
-
-        <Text style={styles.sectionLabel}>CLIENT DETAILS *</Text>
-        <Row justify="space-between" align="center" style={styles.pickerTrigger}>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.pickerLabel}>
-              {clientName || 'Choose Client...'}
-            </Text>
-          </View>
-          <Button
-            label={showClientPicker ? 'HIDE' : 'SELECT'}
-            size="sm"
-            variant="outline"
-            onPress={() => setShowClientPicker(!showClientPicker)}
-          />
-        </Row>
-
-        {showClientPicker && (
-          <Card style={styles.pickerCard}>
-            <ScrollView style={{ maxHeight: 150 }} nestedScrollEnabled>
-              {loadingClients ? (
-                <LoadingSpinner size="small" />
-              ) : clients.length === 0 ? (
-                <Text style={styles.pickerItemText}>No clients found</Text>
-              ) : (
-                clients.map((c: any) => (
-                  <TouchableOpacity
-                    key={c._id || c.id}
-                    style={styles.pickerItem}
-                    onPress={() => {
-                      setClientName(c.name);
-                      setClientId(c._id || c.id);
-                      setShowClientPicker(false);
-                    }}
-                  >
-                    <Text style={styles.pickerItemText}>{c.name}</Text>
-                  </TouchableOpacity>
-                ))
-              )}
-            </ScrollView>
-          </Card>
-        )}
-
-        <Input
-          label="MANUAL CLIENT NAME"
-          value={clientName}
-          onChangeText={setClientName}
-          placeholder="Client / Company Name"
-        />
-
-        <Input
-          label="QUOTATION NUMBER"
-          value={quotationNumber}
-          onChangeText={setQuotationNumber}
-          placeholder="e.g. 504"
-          keyboardType="numeric"
-        />
-
-        <Text style={styles.sectionLabel}>LINE ITEMS *</Text>
-        {items.map((item, idx) => (
-          <Card key={idx} style={styles.itemCard} shadow="sm">
-            <Row justify="space-between" align="center" style={{ marginBottom: 8 }}>
-              <Text style={styles.itemNumber}>ITEM #{idx + 1}</Text>
-              {items.length > 1 && (
-                <TouchableOpacity onPress={() => handleRemoveItem(idx)}>
-                  <Text style={styles.removeBtn}>✕ REMOVE</Text>
-                </TouchableOpacity>
-              )}
-            </Row>
-
-            <Input
-              value={item.name}
-              onChangeText={val => handleUpdateItem(idx, 'name', val)}
-              placeholder="Item Name / Service Description"
-            />
-
-            <Row gap={12}>
-              <View style={{ flex: 2 }}>
-                <Text style={styles.inputLabel}>PRICE (₹)</Text>
-                <TextInput
-                  style={styles.numericInput}
-                  value={String(item.price)}
-                  onChangeText={val => handleUpdateItem(idx, 'price', val)}
-                  keyboardType="numeric"
-                  placeholder="0"
-                />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.inputLabel}>QTY</Text>
-                <TextInput
-                  style={styles.numericInput}
-                  value={String(item.quantity)}
-                  onChangeText={val => handleUpdateItem(idx, 'quantity', val)}
-                  keyboardType="numeric"
-                  placeholder="1"
-                />
-              </View>
-              <View style={{ flex: 1.5, alignItems: 'flex-end', justifyContent: 'center' }}>
-                <Text style={styles.itemTotalLabel}>TOTAL</Text>
-                <Text style={styles.itemTotalVal}>
-                  ₹{(item.price * item.quantity).toLocaleString('en-IN')}
-                </Text>
-              </View>
-            </Row>
-          </Card>
-        ))}
-
-        <Button
-          label="+ ADD LINE ITEM"
-          variant="outline"
-          onPress={handleAddItem}
-          style={{ marginBottom: Spacing.md }}
-        />
-
-        <Card style={styles.summaryCard}>
-          <Row justify="space-between">
-            <Text style={styles.sumLabel}>GRAND TOTAL:</Text>
-            <Text style={styles.sumValue}>
-              ₹{calculateTotal().toLocaleString('en-IN')}
-            </Text>
-          </Row>
-        </Card>
-
-        <Text style={styles.label}>STATUS</Text>
-        <Row gap={8} style={{ marginBottom: Spacing.md }}>
-          {STATUS_OPTIONS.map(opt => (
-            <TouchableOpacity
-              key={opt}
-              style={[
-                styles.statusChip,
-                status === opt && styles.statusChipActive,
-              ]}
-              onPress={() => setStatus(opt)}
-            >
-              <Text
-                style={[
-                  styles.statusChipText,
-                  status === opt && styles.statusChipTextActive,
-                ]}
-              >
-                {opt.toUpperCase()}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </Row>
-
-        <Input
-          label="QUOTATION NOTES"
-          value={notes}
-          onChangeText={setNotes}
-          placeholder="Validity, Payment Terms, Project Scope..."
-          multiline
-          numberOfLines={4}
-          style={{ height: 80, textAlignVertical: 'top' }}
-        />
-
-        <Button
-          label={saveMutation.isPending ? 'SAVING...' : 'SAVE QUOTATION'}
-          onPress={handleSave}
-          loading={saveMutation.isPending}
-          fullWidth
-          size="lg"
-          style={{ marginTop: Spacing.md, marginBottom: 20 }}
-        />
+    <KeyboardAvoidingView
+      style={{ flex: 1 }}
+      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      keyboardVerticalOffset={90}
+    >
+      <ScrollView
+        contentContainerStyle={{ padding: 16, paddingBottom: 60 }}
+        keyboardShouldPersistTaps="handled"
+      >
+        <FormFields fields={top} form={form} onChange={setForm} />
+        <SectionHeader title="Price" />
+        <LineItems lines={lines} onChange={setLines} tax />
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 20 }}>
+          <Text style={{ fontSize: 16, color: Colors.black }}>Total</Text>
+          <Text style={{ fontSize: 16, color: Colors.black }}>
+            {money(lines.reduce((n, l) => n + lineAmount(l), 0))}
+          </Text>
+        </View>
+        <SectionHeader title="Details" />
+        <FormFields fields={rest} form={form} onChange={setForm} />
+        {!!error && <Text style={{ color: Colors.destructive, marginBottom: 10 }}>{error}</Text>}
+        <Button label={id ? 'Save changes' : 'Create quotation'} size="lg" loading={busy} onPress={save} />
       </ScrollView>
-    </SafeAreaView>
+    </KeyboardAvoidingView>
   );
 };
-
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
-  content: { padding: Spacing.base, paddingBottom: 40 },
-  title: {
-    fontSize: Typography['2xl'],
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    letterSpacing: -0.5,
-  },
-  sectionLabel: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-    letterSpacing: 0.3,
-    marginBottom: Spacing.sm,
-    marginTop: Spacing.xs,
-  },
-  pickerTrigger: {
-    borderWidth: Border.widthHeavy,
-    borderColor: Colors.border,
-    borderRadius: Border.radius,
-    backgroundColor: Colors.white,
-    padding: Spacing.sm,
-    marginBottom: Spacing.md,
-    ...Shadows.sm,
-  },
-  pickerLabel: {
-    fontSize: Typography.base,
-    fontWeight: Typography.bold,
-    color: Colors.foreground,
-  },
-  pickerCard: {
-    backgroundColor: Colors.white,
-    marginBottom: Spacing.md,
-    borderWidth: Border.width,
-    borderColor: Colors.border,
-    padding: Spacing.sm,
-  },
-  pickerItem: {
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.gray200,
-  },
-  pickerItemText: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.bold,
-    color: Colors.foreground,
-  },
-  itemCard: {
-    backgroundColor: Colors.white,
-    padding: Spacing.md,
-    marginBottom: Spacing.md,
-    borderColor: Colors.border,
-  },
-  itemNumber: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-  },
-  removeBtn: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.destructive,
-  },
-  inputLabel: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.bold,
-    color: Colors.foreground,
-    marginBottom: 4,
-  },
-  numericInput: {
-    borderWidth: Border.width,
-    borderColor: Colors.border,
-    borderRadius: Border.radius,
-    backgroundColor: Colors.background,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    fontSize: Typography.base,
-    color: Colors.foreground,
-    fontWeight: Typography.bold,
-  },
-  itemTotalLabel: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.bold,
-    color: Colors.mutedForeground,
-  },
-  itemTotalVal: {
-    fontSize: Typography.base,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    marginTop: 2,
-  },
-  summaryCard: {
-    backgroundColor: Colors.white,
-    padding: Spacing.md,
-    borderColor: Colors.border,
-    borderLeftColor: Colors.accent,
-    borderLeftWidth: 4,
-    marginBottom: Spacing.lg,
-  },
-  sumLabel: {
-    fontSize: Typography.base,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-  },
-  sumValue: {
-    fontSize: Typography.xl,
-    fontWeight: Typography.black,
-    color: Colors.accent,
-  },
-  label: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.semiBold,
-    color: Colors.foreground,
-    marginBottom: 6,
-    letterSpacing: 0.3,
-  },
-  statusChip: {
-    flex: 1,
-    paddingVertical: 8,
-    borderWidth: Border.width,
-    borderColor: Colors.border,
-    alignItems: 'center',
-    backgroundColor: Colors.white,
-  },
-  statusChipActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
-  },
-  statusChipText: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.bold,
-    color: Colors.foreground,
-  },
-  statusChipTextActive: {
-    color: Colors.white,
-  },
-});
 
 export default QuotationFormScreen;

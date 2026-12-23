@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/popover";
 import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticPatch } from "@/lib/optimistic";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -200,8 +201,9 @@ export default function ProjectsPage() {
 
   const changeStatus = async (id: string, status: string) => {
     try {
-      const res = await apiFetch(`/api/projects/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
-      if (!res.ok) throw new Error("Failed");
+      const res = await optimisticPatch<any>(setProjects as any, (p) => String(p._id ?? p.id) === id, { status }, () =>
+        apiFetch(`/api/projects/${id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) }),
+      );
       const updated = await res.json();
       setProjects((prev) => prev.map((p) => (String(p._id ?? p.id) === id ? updated : p)));
       loadActionLogs();

@@ -1,383 +1,191 @@
 import React, { useState } from 'react';
+import { ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { invoicesAPI, paymentsAPI } from '../../api';
 import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Alert,
-  Modal,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { RouteProp, useRoute, useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { invoicesAPI } from '../../api';
-import {
-  Card,
-  Row,
-  StatusBadge,
   Button,
-  Divider,
+  Card,
   LoadingSpinner,
-  Input,
+  RowActions,
+  StatusBadge,
 } from '../../components/common';
-import { Colors, Typography, Spacing, Border } from '../../theme';
-import { FinanceStackParams } from '../../navigation/types';
-import { format } from 'date-fns';
+import { ErrorState, InfoRow } from '../../components/ui';
+import { useAuth } from '../../context/AuthContext';
+import { AppStackParams } from '../../navigation/types';
+import { Colors } from '../../theme';
+import {
+  asList,
+  confirm,
+  fmtDate,
+  invoiceDue,
+  invoicePaid,
+  invoiceTotal,
+  money,
+  showError,
+} from '../../utils';
+import { PaymentSheet } from './PaymentSheet';
 
-type Route = RouteProp<FinanceStackParams, 'InvoiceDetail'>;
-type Nav = NativeStackNavigationProp<FinanceStackParams>;
+export const shareInvoice = (i: any) =>
+  Share.share({
+    message: [
+      `Invoice ${i.invoiceNo || ''}`.trim(),
+      i.clientName && `For: ${i.clientName}`,
+      ...asList(i.lineItems).map(l => `• ${l.description || l.name}: ${money(l.amount)}`),
+      `Total: ${money(invoiceTotal(i))}`,
+      `Paid: ${money(invoicePaid(i))}`,
+      `Due: ${money(invoiceDue(i))}${i.dueDate ? ` by ${fmtDate(i.dueDate)}` : ''}`,
+    ]
+      .filter(Boolean)
+      .join('\n'),
+  }).catch(() => {});
+
+export const InvoiceLines = ({ i }: { i: any }) => (
+  <Card style={s.card} padding={14}>
+    <Text style={s.head}>Items</Text>
+    {asList(i.lineItems).map((l, n) => (
+      <View key={n} style={s.line}>
+        <Text style={s.lineName}>
+          {l.description || l.name}
+          {Number(l.quantity) > 1 ? ` × ${l.quantity}` : ''}
+        </Text>
+        <Text style={s.lineName2}>{money(l.amount ?? Number(l.price) * Number(l.quantity || 1))}</Text>
+      </View>
+    ))}
+    <View style={s.rule} />
+    {Number(i.discount) > 0 && <InfoRow label="Discount" value={`− ${money(i.discount)}`} />}
+    <InfoRow
+      label={i.gstPercent ? `GST ${i.gstPercent}%` : 'Tax'}
+      value={money(invoiceTotal(i) - Math.max(0, Number(i.amount || 0) - Number(i.discount || 0)))}
+    />
+    <InfoRow label="Total" value={money(invoiceTotal(i))} />
+    <InfoRow label="Paid" value={money(invoicePaid(i))} />
+    <InfoRow label="Due" value={money(invoiceDue(i))} />
+  </Card>
+);
 
 const InvoiceDetailScreen = () => {
-  const { params } = useRoute<Route>();
-  const navigation = useNavigation<Nav>();
+  const { id } = useRoute<RouteProp<AppStackParams, 'InvoiceDetail'>>().params;
+  const navigation = useNavigation<any>();
   const qc = useQueryClient();
-  const [showPayment, setShowPayment] = useState(false);
-  const [paymentAmount, setPaymentAmount] = useState('');
-  const [paymentDate, setPaymentDate] = useState('');
-  const [paymentMode, setPaymentMode] = useState('Bank Transfer');
-
-  const { data: invoice, isLoading } = useQuery({
-    queryKey: ['invoice', params.id],
-    queryFn: () => invoicesAPI.getById(params.id).then(r => r.data),
+  const { isAdmin, user } = useAuth();
+  const manage = isAdmin || user?.role === 'finance';
+  const [paying, setPaying] = useState(false);
+  const [edit, setEdit] = useState<any>(null);
+  const { data: i, isLoading, error, refetch } = useQuery({
+    queryKey: ['invoice', id],
+    queryFn: () => invoicesAPI.getById(id).then(r => r.data),
   });
-
-  const paymentMutation = useMutation({
-    mutationFn: (data: any) => invoicesAPI.recordPayment(params.id, data),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['invoices'] });
-      qc.invalidateQueries({ queryKey: ['invoice', params.id] });
-      setShowPayment(false);
-    },
-    onError: () => Alert.alert('Error', 'Failed to record payment'),
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: () => invoicesAPI.delete(params.id),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['invoices'] });
-      navigation.goBack();
-    },
-    onError: () => Alert.alert('Error', 'Failed to delete invoice'),
-  });
-
-  const confirmDelete = () => {
-    Alert.alert('Delete Invoice', `Remove INV-${invoice?.invoiceNumber || ''}?`, [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => deleteMutation.mutate() },
-    ]);
-  };
-
   if (isLoading) return <LoadingSpinner />;
-  if (!invoice)
-    return (
-      <View style={styles.center}>
-        <Text>Invoice not found</Text>
-      </View>
-    );
-
-  const total = invoice.total || invoice.amount || 0;
-  const paid = invoice.paidAmount || 0;
-  const balance = total - paid;
+  if (!i) return <ErrorState error={error} onRetry={refetch} />;
+  const refresh = () =>
+    ['invoice', 'invoices'].forEach(k => qc.invalidateQueries({ queryKey: [k] }));
+  const payments = asList(i.paymentHistory);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Card
-          style={[
-            styles.heroCard,
-            {
-              borderLeftColor:
-                invoice.status === 'paid' ? Colors.success : Colors.destructive,
-              borderLeftWidth: 3,
-            },
-          ]}
-          shadow="lg"
-        >
-          <Row justify="space-between" align="flex-start">
-            <View>
-              {invoice.invoiceNumber ? (
-                <Text style={styles.invoiceNo}>
-                  INV-{invoice.invoiceNumber}
-                </Text>
-              ) : null}
-              <Text style={styles.clientName}>{invoice.clientName}</Text>
-              {invoice.createdAt ? (
-                <Text style={styles.date}>
-                  {format(new Date(invoice.createdAt), 'dd MMM yyyy')}
-                </Text>
-              ) : null}
-            </View>
-            <StatusBadge status={invoice.status || 'unpaid'} />
-          </Row>
-        </Card>
-
-        <Card style={styles.amountCard}>
-          <Row justify="space-between" align="center">
-            <View>
-              <Text style={styles.amountLabel}>TOTAL</Text>
-              <Text style={styles.amountValue}>
-                ₹{total.toLocaleString('en-IN')}
-              </Text>
-            </View>
-            <View style={styles.vertDivider} />
-            <View>
-              <Text style={styles.amountLabel}>PAID</Text>
-              <Text style={[styles.amountValue, { color: Colors.success }]}>
-                ₹{paid.toLocaleString('en-IN')}
-              </Text>
-            </View>
-            <View style={styles.vertDivider} />
-            <View>
-              <Text style={styles.amountLabel}>BALANCE</Text>
-              <Text
-                style={[
-                  styles.amountValue,
-                  { color: balance > 0 ? Colors.destructive : Colors.success },
-                ]}
-              >
-                ₹{balance.toLocaleString('en-IN')}
-              </Text>
-            </View>
-          </Row>
-        </Card>
-
-        {invoice.description ? (
-          <Card style={styles.detailCard}>
-            <Text style={styles.sectionTitle}>DESCRIPTION</Text>
-            <Divider style={{ marginVertical: Spacing.sm }} />
-            <Text style={styles.description}>{invoice.description}</Text>
-          </Card>
-        ) : null}
-
-        {invoice.status !== 'paid' && (
-          <Card style={styles.actionsCard}>
-            <Text style={styles.sectionTitle}>ACTIONS</Text>
-            <Divider style={{ marginVertical: Spacing.sm }} />
-            <Button
-              label="RECORD PAYMENT"
-              onPress={() => setShowPayment(true)}
-              fullWidth
-              style={{ marginBottom: Spacing.sm }}
-            />
-            <Button
-              label="MARK AS PAID"
-              variant="success"
-              onPress={() => {
-                Alert.alert('Mark Paid', 'Mark this invoice as fully paid?', [
-                  { text: 'Cancel', style: 'cancel' },
-                  {
-                    text: 'Mark Paid',
-                    onPress: () =>
-                      paymentMutation.mutate({
-                        status: 'paid',
-                        paidAmount: total,
-                      }),
-                  },
-                ]);
-              }}
-              fullWidth
-            />
-          </Card>
-        )}
-
-        <Row gap={Spacing.sm} style={{ marginTop: Spacing.sm }}>
-          <Button
-            label="EDIT INVOICE"
-            variant="outline"
-            onPress={() => navigation.navigate('InvoiceForm', { id: params.id })}
-            style={{ flex: 1 }}
-          />
-          <Button
-            label="DELETE INVOICE"
-            variant="destructive"
-            onPress={confirmDelete}
-            loading={deleteMutation.isPending}
-            style={{ flex: 1 }}
-          />
-        </Row>
-      </ScrollView>
-
-      <Modal
-        visible={showPayment}
-        animationType="slide"
-        presentationStyle="pageSheet"
-      >
-        <SafeAreaView style={styles.modal}>
-          <Row
-            justify="space-between"
-            align="center"
-            style={styles.modalHeader}
-          >
-            <Text style={styles.modalTitle}>RECORD PAYMENT</Text>
-            <TouchableOpacity onPress={() => setShowPayment(false)}>
-              <Text style={styles.modalClose}>✕</Text>
-            </TouchableOpacity>
-          </Row>
-          <View style={styles.modalContent}>
-            <Input
-              label="AMOUNT (₹) *"
-              value={paymentAmount}
-              onChangeText={setPaymentAmount}
-              keyboardType="numeric"
-              placeholder={String(balance)}
-            />
-            <Input
-              label="DATE (YYYY-MM-DD)"
-              value={paymentDate}
-              onChangeText={setPaymentDate}
-              placeholder="2025-02-01"
-            />
-            <Text style={styles.pickLabel}>PAYMENT MODE</Text>
-            <View style={styles.modeRow}>
-              {['Bank Transfer', 'UPI', 'Cash', 'Cheque', 'Card'].map(m => (
-                <TouchableOpacity
-                  key={m}
-                  style={[
-                    styles.modeChip,
-                    paymentMode === m && styles.modeChipActive,
-                  ]}
-                  onPress={() => setPaymentMode(m)}
-                >
-                  <Text
-                    style={[
-                      styles.modeChipText,
-                      paymentMode === m && styles.modeChipTextActive,
-                    ]}
-                  >
-                    {m}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-            <Button
-              label={paymentMutation.isPending ? 'SAVING...' : 'RECORD PAYMENT'}
-              onPress={() => {
-                if (!paymentAmount) {
-                  Alert.alert('Error', 'Amount required');
-                  return;
-                }
-                paymentMutation.mutate({
-                  paidAmount: paid + Number(paymentAmount),
-                  paymentDate,
-                  paymentMode,
-                  status:
-                    paid + Number(paymentAmount) >= total ? 'paid' : 'partial',
-                });
-              }}
-              loading={paymentMutation.isPending}
-              fullWidth
-              size="lg"
-              style={{ marginTop: Spacing.base }}
-            />
+    <>
+      <ScrollView contentContainerStyle={s.content}>
+        <Card style={s.card}>
+          <View style={s.top}>
+            <Text style={s.title}>{i.clientName || i.title || 'Invoice'}</Text>
+            <StatusBadge status={i.status || 'DUE'} />
           </View>
-        </SafeAreaView>
-      </Modal>
-    </SafeAreaView>
+          <InfoRow label="Invoice no." value={i.invoiceNo} />
+          <InfoRow label="Project" value={i.projectTitle} />
+          <InfoRow label="Issued" value={fmtDate(i.issueDate || i.createdAt)} />
+          <InfoRow label="Due date" value={i.dueDate ? fmtDate(i.dueDate) : null} />
+          <InfoRow label="Renewal" value={i.renewalDate ? fmtDate(i.renewalDate) : null} />
+          <InfoRow label="GST no." value={i.clientGst} />
+        </Card>
+        <InvoiceLines i={i} />
+
+        <Card style={s.card} padding={14}>
+          <Text style={s.head}>Payments</Text>
+          {!payments.length && <Text style={s.muted}>Nothing received yet.</Text>}
+          {payments.map((p, index) => (
+            <View key={index} style={s.line}>
+              <View style={{ flex: 1 }}>
+                <Text style={s.lineName2}>{money(p.amount)}</Text>
+                <Text style={s.muted}>
+                  {[fmtDate(p.date), p.mode, p.remarks].filter(Boolean).join(' · ')}
+                </Text>
+              </View>
+              {manage && (
+                <RowActions
+                  onEdit={() => setEdit({ invoiceId: id, index, payment: p })}
+                  onDelete={() =>
+                    confirm(
+                      'Delete this payment?',
+                      `${money(p.amount)} will be taken off the paid amount.`,
+                      'Delete',
+                      () =>
+                        paymentsAPI
+                          .delete(id, index)
+                          .then(refresh)
+                          .catch(e => showError(e, 'Not deleted')),
+                    )
+                  }
+                />
+              )}
+            </View>
+          ))}
+        </Card>
+
+        <View style={{ gap: 10 }}>
+          {manage && invoiceDue(i) > 0 && (
+            <Button label="Record payment" variant="success" onPress={() => setPaying(true)} />
+          )}
+          <Button label="Share details" variant="outline" onPress={() => shareInvoice(i)} />
+          {manage && (
+            <>
+              <Button
+                label="Edit"
+                variant="outline"
+                onPress={() => navigation.navigate('InvoiceForm', { id })}
+              />
+              <Button
+                label="Delete"
+                variant="destructive"
+                onPress={() =>
+                  confirm('Delete invoice?', 'It moves to Trash.', 'Delete', () =>
+                    invoicesAPI
+                      .delete(id)
+                      .then(() => {
+                        qc.invalidateQueries({ queryKey: ['invoices'] });
+                        navigation.goBack();
+                      })
+                      .catch(e => showError(e, 'Not deleted')),
+                  )
+                }
+              />
+            </>
+          )}
+        </View>
+      </ScrollView>
+      <PaymentSheet
+        visible={paying || !!edit}
+        invoice={i}
+        edit={edit}
+        onClose={() => {
+          setPaying(false);
+          setEdit(null);
+        }}
+      />
+    </>
   );
 };
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  content: { padding: Spacing.base, paddingBottom: 24 },
-  heroCard: { padding: Spacing.lg, marginBottom: Spacing.sm },
-  invoiceNo: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-    letterSpacing: 0.3,
-  },
-  clientName: {
-    fontSize: Typography['2xl'],
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    letterSpacing: -0.5,
-  },
-  date: {
-    fontSize: Typography.sm,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-    marginTop: 4,
-  },
-  amountCard: { padding: Spacing.lg, marginBottom: Spacing.sm },
-  amountLabel: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-    letterSpacing: 0.3,
-    textAlign: 'center',
-  },
-  amountValue: {
-    fontSize: Typography.xl,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    textAlign: 'center',
-    marginTop: 4,
-  },
-  vertDivider: { width: 2, height: 50, backgroundColor: Colors.border },
-  detailCard: { padding: Spacing.md, marginBottom: Spacing.sm },
-  actionsCard: { padding: Spacing.md },
-  sectionTitle: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-    letterSpacing: 0.3,
-  },
-  description: {
-    fontSize: Typography.sm,
-    color: Colors.foreground,
-    fontWeight: Typography.medium,
-    lineHeight: 20,
-  },
-  modal: { flex: 1, backgroundColor: Colors.background },
-  modalHeader: {
-    padding: Spacing.base,
-    borderBottomWidth: Border.widthBold,
-    borderBottomColor: Colors.border,
-  },
-  modalTitle: {
-    fontSize: Typography.xl,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    letterSpacing: 0.3,
-  },
-  modalClose: {
-    fontSize: Typography.xl,
-    fontWeight: Typography.black,
-    color: Colors.destructive,
-  },
-  modalContent: { padding: Spacing.base },
-  pickLabel: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    letterSpacing: 0.5,
-    marginBottom: 8,
-  },
-  modeRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginBottom: Spacing.base,
-  },
-  modeChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderWidth: Border.width,
-    borderColor: Colors.border,
-  },
-  modeChipActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
-  },
-  modeChipText: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.bold,
-    color: Colors.foreground,
-  },
-  modeChipTextActive: { color: Colors.white },
+const s = StyleSheet.create({
+  content: { padding: 16, paddingBottom: 60 },
+  card: { marginBottom: 12 },
+  top: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', marginBottom: 8 },
+  title: { flex: 1, fontSize: 18, color: Colors.black },
+  head: { fontSize: 13, fontWeight: '700', color: Colors.black, marginBottom: 8 },
+  line: { flexDirection: 'row', gap: 12, paddingVertical: 6, alignItems: 'center' },
+  lineName: { flex: 1, fontSize: 14, color: Colors.gray700 },
+  lineName2: { fontSize: 14, color: Colors.black },
+  rule: { height: 1, backgroundColor: Colors.divider, marginVertical: 8 },
+  muted: { fontSize: 12, color: Colors.mutedForeground },
 });
 
 export default InvoiceDetailScreen;

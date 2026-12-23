@@ -118,6 +118,11 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
   };
 
   const changeStatus = async (ticket: Ticket, status: Status) => {
+    const show = (s: Status) => {
+      setTickets((prev) => prev.map((t) => (t._id === ticket._id ? { ...t, status: s } : t)));
+      setSelected((t) => (t && t._id === ticket._id ? { ...t, status: s } : t));
+    };
+    show(status); // at once; put back below if the server refuses
     try {
       await patch(ticket, {
         status,
@@ -132,6 +137,7 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
       });
       toast({ title: "Status updated", description: `${productName} will see this update.` });
     } catch {
+      show(ticket.status);
       toast({ title: "Failed to update status", variant: "destructive" });
     }
   };

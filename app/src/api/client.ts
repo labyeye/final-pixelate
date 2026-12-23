@@ -1,9 +1,20 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Constants from 'expo-constants';
 
-const BASE_URL = __DEV__
-  ? 'http://192.168.1.131:9002/api'
-  : 'https://backend.pixelatenest.com/api';
+// In development the dashboard runs on the same computer as Expo, so its address is
+// already known. Set EXPO_PUBLIC_API_URL (for example in .env.local) to use another server.
+const devHost = Constants.expoConfig?.hostUri?.split(':')[0] || 'localhost';
+
+export const BASE_URL =
+  process.env.EXPO_PUBLIC_API_URL ||
+  (__DEV__ ? `http://${devHost}:9002/api` : 'https://backend.pixelatenest.com/api');
+
+// AuthContext registers itself here so an ended session returns to the login screen.
+let onSignedOut: () => void = () => {};
+export const setSignedOutHandler = (fn: () => void) => {
+  onSignedOut = fn;
+};
 
 const apiClient = axios.create({
   baseURL: BASE_URL,
@@ -22,9 +33,12 @@ apiClient.interceptors.request.use(async config => {
 apiClient.interceptors.response.use(
   res => res,
   async error => {
-    if (error.response?.status === 401) {
-      await AsyncStorage.removeItem('auth_token');
-      await AsyncStorage.removeItem('user');
+    // Only an ended session answers "unauthorized"; a wrong password is also a 401.
+    if (
+      error.response?.status === 401 &&
+      error.response.data?.error === 'unauthorized'
+    ) {
+      onSignedOut();
     }
     return Promise.reject(error);
   },

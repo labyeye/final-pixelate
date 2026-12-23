@@ -25,7 +25,7 @@ export function ClientLogo({ client, onSave }: { client: any; onSave: (logo: str
       onClick={(e) => e.stopPropagation()}
       className="group relative w-9 h-9 shrink-0 rounded-full border border-black overflow-hidden flex items-center justify-center text-sm font-bold cursor-pointer bg-[#024BAB] text-white"
     >
-      {client.logo ? <img src={client.logo} alt="" className="w-full h-full object-contain bg-white" /> : client.name?.[0]?.toUpperCase()}
+      {client.logo ? <img loading="lazy" decoding="async" src={client.logo} alt="" className="w-full h-full object-contain bg-white" /> : client.name?.[0]?.toUpperCase()}
       <span className={`absolute inset-0 flex items-center justify-center bg-black/60 text-white ${busy ? "opacity-100 animate-pulse" : "opacity-0 group-hover:opacity-100 group-focus-within:opacity-100"}`}>
         <Camera className="w-4 h-4" />
       </span>

@@ -16,7 +16,7 @@ import {
   StyleProp,
 } from 'react-native';
 import { Search, Edit2, Trash2, ChevronDown, Check } from 'lucide-react-native';
-import { Colors, Typography, Shadows, Spacing, Border } from '../../theme';
+import { Colors, Typography, Shadows, Spacing, Border, Box } from '../../theme';
 
 // Fades + rises on mount, and springs down slightly on press. Shared by
 // Card/StatCard so every screen using them gets it for free.
@@ -88,16 +88,26 @@ export const Card = ({
   const { scale, onPressIn, onPressOut } = usePressScale();
 
   const inner = (
-    <View style={[styles.card, { borderColor, padding }, shadowStyle, style]}>
+    <View style={[styles.card, borderColor !== Colors.border && { borderColor }, { padding }, shadowStyle, style, animateIn && styles.fill]}>
       {children}
     </View>
   );
 
-  // mountStyle only carries opacity/transform; without re-applying the
-  // caller's layout style here too, this wrapper (the actual flex child in
-  // the parent row) has no flex/width and sizes to content instead of
-  // stretching evenly like its sibling cards.
-  const wrapperStyle = animateIn ? [style, mountStyle] : undefined;
+  // The wrapper is the flex child of the row, so it takes the caller's size and
+  // margins; the look (border, colour) stays on the card, which fills it.
+  const flat: ViewStyle = StyleSheet.flatten(style) || {};
+  const wrapperStyle = animateIn
+    ? [
+        {
+          flex: flat.flex,
+          width: flat.width,
+          minWidth: flat.minWidth,
+          margin: flat.margin,
+          marginBottom: flat.marginBottom,
+        },
+        mountStyle,
+      ]
+    : undefined;
 
   if (onPress) {
     return (
@@ -107,7 +117,7 @@ export const Card = ({
           onPressIn={onPressIn}
           onPressOut={onPressOut}
           activeOpacity={0.9}
-          style={{ transform: [{ scale }] }}
+          style={[animateIn && styles.grow, { transform: [{ scale }] }]}
         >
           {inner}
         </AnimatedTouchable>
@@ -183,8 +193,7 @@ export const Button = ({
         styles.button,
         {
           backgroundColor: disabled ? Colors.gray300 : bg,
-          borderColor: variant === 'outline' ? Colors.border : 'transparent',
-          borderWidth: variant === 'outline' ? Border.width : 0,
+          ...(variant === 'ghost' ? { borderColor: 'transparent', borderRightColor: 'transparent', borderBottomColor: 'transparent' } : null),
           paddingVertical: padV,
           paddingHorizontal: padH,
           width: fullWidth ? '100%' : undefined,
@@ -280,12 +289,27 @@ const statusColors: Record<string, { bg: string; text: string }> = {
   paid: { bg: Colors.success, text: '#ffffff' },
   approved: { bg: Colors.success, text: '#ffffff' },
   resolved: { bg: Colors.success, text: '#ffffff' },
+  accepted: { bg: Colors.success, text: '#ffffff' },
+  confirmed: { bg: Colors.success, text: '#ffffff' },
+  converted: { bg: Colors.success, text: '#ffffff' },
+  healthy: { bg: Colors.success, text: '#ffffff' },
+  published: { bg: Colors.success, text: '#ffffff' },
 
   'in progress': { bg: Colors.accent, text: '#ffffff' },
   called: { bg: Colors.accent, text: '#ffffff' },
   open: { bg: Colors.accent, text: '#ffffff' },
 
   pending: { bg: Colors.warning, text: '#ffffff' },
+  due: { bg: Colors.warning, text: '#ffffff' },
+  submitted: { bg: Colors.warning, text: '#ffffff' },
+  revision: { bg: Colors.secondary, text: '#ffffff' },
+  'needs attention': { bg: Colors.warning, text: '#ffffff' },
+  testing: { bg: Colors.accent, text: '#ffffff' },
+  sent: { bg: Colors.accent, text: '#ffffff' },
+  scheduled: { bg: Colors.accent, text: '#ffffff' },
+  issues: { bg: Colors.destructive, text: '#ffffff' },
+  failed: { bg: Colors.destructive, text: '#ffffff' },
+  suspended: { bg: Colors.destructive, text: '#ffffff' },
   partial: { bg: Colors.secondary, text: '#ffffff' },
   'not called': { bg: Colors.warning, text: '#ffffff' },
   'call back later': { bg: Colors.secondary, text: '#ffffff' },
@@ -309,14 +333,14 @@ const statusColors: Record<string, { bg: string; text: string }> = {
 };
 
 export const StatusBadge = ({ status }: { status: string }) => {
-  const s = (status || '').toLowerCase();
+  const s = (status || '').toLowerCase().replace(/[_-]+/g, ' ');
   const mapped = statusColors[s];
   const colors = mapped || { bg: Colors.muted, text: Colors.gray700 };
   // Tinted pill: 12% of the status colour behind text in the full colour.
   const tinted = !!mapped && colors.bg.startsWith('#') && colors.bg.length === 7;
   return (
     <Badge
-      label={status}
+      label={s || '—'}
       color={tinted ? `${colors.bg}1F` : colors.bg}
       textColor={tinted ? colors.bg : colors.text}
     />
@@ -364,7 +388,9 @@ interface SectionHeaderProps {
 
 export const SectionHeader = ({ title, action, style }: SectionHeaderProps) => (
   <View style={[styles.sectionHeader, style]}>
+    <View style={styles.sectionBar} />
     <Text style={styles.sectionHeaderTitle}>{title}</Text>
+    <View style={styles.sectionLine} />
     {action ? (
       <TouchableOpacity onPress={action.onPress}>
         <Text style={styles.sectionHeaderAction}>{action.label}</Text>
@@ -406,11 +432,11 @@ export const StatCard = ({
           <View
             style={[
               styles.statCardIconChip,
-              { backgroundColor: tint, borderColor: accent },
+              { backgroundColor: isHex ? accent : tint },
             ]}
           >
             {isValidElement(icon)
-              ? cloneElement(icon as ReactElement<any>, { color: accent })
+              ? cloneElement(icon as ReactElement<any>, { color: Colors.white, size: 15 })
               : icon}
           </View>
         )}
@@ -590,14 +616,14 @@ export const SortButton = ({ options, value, onChange }: SortButtonProps) => {
         <Text style={styles.sortBtnText}>{current?.label || 'Sort'}</Text>
         <ChevronDown size={14} color={Colors.foreground} />
       </TouchableOpacity>
-      <Modal visible={open} transparent animationType="fade">
+      <Modal visible={open} transparent statusBarTranslucent navigationBarTranslucent animationType="fade">
         <TouchableOpacity
           style={styles.sortOverlay}
           activeOpacity={1}
           onPress={() => setOpen(false)}
         >
           <View style={styles.sortSheet}>
-            <Text style={styles.sortSheetTitle}>SORT BY</Text>
+            <Text style={styles.sortSheetTitle}>Sort by</Text>
             {options.map(opt => {
               const active = opt.value === value;
               return (
@@ -630,17 +656,8 @@ export const SortButton = ({ options, value, onChange }: SortButtonProps) => {
 };
 
 const styles = StyleSheet.create({
-  card: {
-    backgroundColor: Colors.card,
-    borderWidth: Border.width,
-    borderRadius: Border['radius-lg'],
-  },
-  button: {
-    borderRadius: Border['radius-md'],
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: Border.width,
-  },
+  card: { ...Box },
+  button: { ...Box, alignItems: 'center', justifyContent: 'center' },
   buttonInner: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -650,7 +667,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontWeight: Typography.bold,
   },
-  inputContainer: { marginBottom: Spacing.md, borderRadius: 50 },
+  inputContainer: { marginBottom: Spacing.md },
   inputLabel: {
     fontSize: Typography.sm,
     fontWeight: Typography.semiBold,
@@ -661,10 +678,7 @@ const styles = StyleSheet.create({
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: Border.widthHeavy,
-    borderColor: Colors.border,
-    borderRadius: Border['radius-lg'],
-    backgroundColor: Colors.card,
+    ...Box,
     paddingHorizontal: Spacing.md,
   },
   inputIcon: { marginRight: Spacing.sm },
@@ -676,7 +690,11 @@ const styles = StyleSheet.create({
     color: Colors.foreground,
     fontWeight: Typography.medium,
   },
-  inputError: { borderColor: Colors.destructive },
+  inputError: {
+    borderColor: Colors.destructive,
+    borderRightColor: Colors.destructive,
+    borderBottomColor: Colors.destructive,
+  },
   inputErrorText: {
     color: Colors.destructive,
     fontSize: Typography.xs,
@@ -686,7 +704,7 @@ const styles = StyleSheet.create({
   badge: {
     paddingHorizontal: 8,
     paddingVertical: 3,
-    borderRadius: 999,
+    borderRadius: 4,
     alignSelf: 'flex-start',
   },
   badgeText: {
@@ -721,42 +739,39 @@ const styles = StyleSheet.create({
   },
   sectionHeader: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
+    gap: 8,
     marginBottom: Spacing.md,
   },
   sectionHeaderTitle: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-    textTransform: 'uppercase',
-    letterSpacing: 0.8,
+    fontSize: 13,
+    fontWeight: '700',
+    color: Colors.black,
+    letterSpacing: 0.3,
   },
+  sectionBar: { width: 4, height: 16, borderRadius: 2, backgroundColor: Colors.primary },
+  sectionLine: { flex: 1, height: 1, backgroundColor: Colors.divider },
   sectionHeaderAction: {
     fontSize: Typography.sm,
     fontWeight: Typography.bold,
     color: Colors.primary,
   },
+  grow: { flexGrow: 1 },
+  fill: { flex: 0, flexGrow: 1, flexBasis: 'auto', width: 'auto', minWidth: 0, margin: 0, marginBottom: 0 },
   statCard: {
     flex: 1,
     minWidth: 140,
-    borderWidth: 2,
-    borderColor: '#0A0A0A',
-    borderRadius: 8,
     borderRightWidth: 5,
     borderBottomWidth: 5,
-    borderRightColor: '#0A0A0A',
-    borderBottomColor: '#0A0A0A',
   },
-  statCardRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  statCardBody: { flex: 1, minWidth: 0 },
+  statCardRow: { alignItems: 'center', gap: 6 },
+  statCardBody: { alignItems: 'center', alignSelf: 'stretch' },
   statCardIconChip: {
-    width: 38,
-    height: 38,
+    width: 30,
+    height: 30,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: 2,
-    borderRadius: 8,
+    borderRadius: 15,
   },
   statCardValue: {
     fontSize: Typography['2xl'],
@@ -765,11 +780,9 @@ const styles = StyleSheet.create({
     letterSpacing: -0.5,
   },
   statCardLabel: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.bold,
+    fontSize: Typography.sm,
     color: Colors.mutedForeground,
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
+    textAlign: 'center',
   },
   statCardSub: {
     fontSize: Typography.xs,
@@ -779,7 +792,7 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: Colors.border,
+    backgroundColor: Colors.gray300,
     marginVertical: Spacing.md,
   },
   screenTitle: { marginBottom: Spacing.base },
@@ -798,10 +811,7 @@ const styles = StyleSheet.create({
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    borderWidth: Border.widthHeavy,
-    borderColor: Colors.border,
-    borderRadius: Border['radius-lg'],
-    backgroundColor: Colors.card,
+    ...Box,
     marginBottom: Spacing.base,
     paddingHorizontal: Spacing.md,
   },
@@ -842,7 +852,6 @@ const styles = StyleSheet.create({
   },
   filterChipActive: {
     backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
   },
   filterChipText: {
     fontSize: Typography.sm,

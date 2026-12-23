@@ -81,13 +81,13 @@ const ERPConsoleScreen = () => {
               <Text
                 style={[styles.chipText, filter === t && styles.chipTextActive]}
               >
-                {t === 'all' ? 'ALL' : t.replace(/_/g, ' ').toUpperCase()}
+                {t === 'all' ? 'All' : t.replace(/_/g, ' ')}
               </Text>
             </TouchableOpacity>
           ))}
         </View>
 
-        <Text style={styles.count}>{filtered.length} EVENTS</Text>
+        <Text style={styles.count}>{filtered.length} events</Text>
 
         {isLoading ? (
           <LoadingSpinner />
@@ -97,7 +97,7 @@ const ERPConsoleScreen = () => {
             data={filtered}
             keyExtractor={(item, i) => String(item._id || i)}
             refreshControl={
-              <RefreshControl refreshing={isFetching} onRefresh={refetch} />
+              <RefreshControl refreshing={isFetching} onRefresh={() => void refetch()} />
             }
             ListEmptyComponent={
               <EmptyState
@@ -111,7 +111,6 @@ const ERPConsoleScreen = () => {
                 <Card
                   style={[
                     styles.card,
-                    { borderLeftColor: color, borderLeftWidth: 4 },
                   ]}
                   shadow="sm"
                 >
@@ -165,8 +164,6 @@ const styles = StyleSheet.create({
   consoleBanner: {
     padding: Spacing.md,
     marginBottom: Spacing.sm,
-    borderLeftColor: Colors.primary,
-    borderLeftWidth: 3,
   },
   dot: {
     width: 8,

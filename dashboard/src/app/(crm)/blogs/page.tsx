@@ -355,7 +355,7 @@ export default function BlogsAdminPage() {
                   className="p-3 bg-background rounded-md flex items-center justify-between"
                 >
                   <div className="flex items-center gap-3">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={p.image || "/favicon.ico"}
                       alt=""
                       className="w-16 h-12 object-cover"

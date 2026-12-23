@@ -323,7 +323,7 @@ export default function DevelopersAndEditorsPage() {
               <div className="divide-y divide-gray-100">
                 <div className="px-3 py-3 flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full border-2 border-black bg-primary/20 flex items-center justify-center overflow-hidden shrink-0">
-                    {avatarSrc ? <img src={avatarSrc} alt={member.name} className="w-full h-full object-cover" /> : <span className="text-lg font-black text-primary">{member.name?.charAt(0).toUpperCase()}</span>}
+                    {avatarSrc ? <img loading="lazy" decoding="async" src={avatarSrc} alt={member.name} className="w-full h-full object-cover" /> : <span className="text-lg font-black text-primary">{member.name?.charAt(0).toUpperCase()}</span>}
                   </div>
                   <div>
                     <div className="font-black text-base">{member.name}</div>

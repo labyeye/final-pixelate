@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -495,13 +496,13 @@ export default function NestLeadsOffersPage() {
   async function toggleActive(offer: Offer) {
     setTogglingId(offer._id);
     try {
-      const res = await apiFetch(`/api/nestleads-offers/${offer._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ isActive: !offer.isActive }),
-      });
-      if (!res.ok) throw new Error("Failed");
-      await fetchOffers();
+      await optimisticPatch(setOffers, (o) => o._id === offer._id, { isActive: !offer.isActive }, () =>
+        apiFetch(`/api/nestleads-offers/${offer._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ isActive: !offer.isActive }),
+        }),
+      );
       toast({ title: `Offer ${offer.isActive ? "deactivated" : "activated"}` });
     } catch {
       toast({ title: "Failed to update", variant: "destructive" });
@@ -512,12 +513,12 @@ export default function NestLeadsOffersPage() {
 
   async function deleteOffer() {
     if (!deleteId) return;
+    setDeleteId(null);
     try {
-      const res = await apiFetch(`/api/nestleads-offers/${deleteId}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Failed");
+      await optimisticRemove(setOffers, (o) => o._id === deleteId, () =>
+        apiFetch(`/api/nestleads-offers/${deleteId}`, { method: "DELETE" }),
+      );
       toast({ title: "Offer deleted" });
-      setDeleteId(null);
-      await fetchOffers();
     } catch {
       toast({ title: "Failed to delete", variant: "destructive" });
     }

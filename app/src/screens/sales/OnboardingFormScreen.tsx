@@ -141,11 +141,11 @@ const OnboardingFormScreen = () => {
   return (
     <SafeAreaView style={styles.safe} edges={['bottom']}>
       <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>{isEdit ? 'EDIT ONBOARDING' : 'NEW ONBOARDING'}</Text>
+        <Text style={styles.title}>{isEdit ? 'Edit onboarding' : 'New onboarding'}</Text>
         <Divider style={{ marginVertical: Spacing.sm }} />
 
         {/* Client Picker */}
-        <Text style={styles.sectionLabel}>CLIENT DETAILS *</Text>
+        <Text style={styles.sectionLabel}>Client details *</Text>
         <Row justify="space-between" align="center" style={styles.pickerTrigger}>
           <View style={{ flex: 1 }}>
             <Text style={styles.pickerLabel}>
@@ -187,21 +187,21 @@ const OnboardingFormScreen = () => {
         )}
 
         <Input
-          label="MANUAL CLIENT NAME"
+          label="Manual client name"
           value={clientName}
           onChangeText={setClientName}
           placeholder="Client / Company Name"
         />
 
         <Input
-          label="COMPANY"
+          label="Company"
           value={company}
           onChangeText={setCompany}
           placeholder="Company Name"
         />
 
         <Input
-          label="CLIENT EMAIL"
+          label="Client email"
           value={email}
           onChangeText={setEmail}
           placeholder="email@client.com"
@@ -209,31 +209,31 @@ const OnboardingFormScreen = () => {
         />
 
         <Input
-          label="CLIENT PHONE"
+          label="Client phone"
           value={phone}
           onChangeText={setPhone}
           placeholder="+91..."
         />
 
         <Divider style={{ marginVertical: Spacing.sm }} />
-        <Text style={styles.sectionLabel}>PROJECT SCOPE & TIMELINE</Text>
+        <Text style={styles.sectionLabel}>Project scope & timeline</Text>
 
         <Input
-          label="PROJECT TITLE *"
+          label="Project title *"
           value={projectTitle}
           onChangeText={setProjectTitle}
           placeholder="e.g. Website Redesign"
         />
 
         <Input
-          label="PROJECT TYPE"
+          label="Project type"
           value={projectType}
           onChangeText={setProjectType}
           placeholder="e.g. Website, Mobile App, Branding"
         />
 
         <Input
-          label="ESTIMATED BUDGET"
+          label="Estimated budget"
           value={budget}
           onChangeText={setBudget}
           placeholder="e.g. 80000"
@@ -241,14 +241,14 @@ const OnboardingFormScreen = () => {
         />
 
         <Input
-          label="START DATE (YYYY-MM-DD)"
+          label="Start date (yyyy-mm-dd)"
           value={startDate}
           onChangeText={setStartDate}
           placeholder="2025-04-01"
         />
 
         <Input
-          label="TARGET DELIVERY (YYYY-MM-DD)"
+          label="Target delivery (yyyy-mm-dd)"
           value={deadline}
           onChangeText={setDeadline}
           placeholder="2025-06-01"
@@ -281,7 +281,7 @@ const OnboardingFormScreen = () => {
           style={{ height: 80, textAlignVertical: 'top' }}
         />
 
-        <Text style={styles.label}>STATUS</Text>
+        <Text style={styles.label}>Status</Text>
         <Row gap={8} style={{ marginBottom: Spacing.md }}>
           {['pending', 'active', 'completed'].map(opt => (
             <TouchableOpacity
@@ -298,14 +298,14 @@ const OnboardingFormScreen = () => {
                   status === opt && styles.statusChipTextActive,
                 ]}
               >
-                {opt.toUpperCase()}
+                {opt[0].toUpperCase() + opt.slice(1)}
               </Text>
             </TouchableOpacity>
           ))}
         </Row>
 
         <Button
-          label={saveMutation.isPending ? 'SAVING...' : 'SAVE ONBOARDING'}
+          label={saveMutation.isPending ? 'Saving...' : 'Save onboarding'}
           onPress={handleSave}
           loading={saveMutation.isPending}
           fullWidth

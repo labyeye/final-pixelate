@@ -1,197 +1,96 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  TouchableOpacity,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useQuery } from '@tanstack/react-query';
+import { FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { whatsappAPI } from '../../api';
-import {
-  Card,
-  Row,
-  SearchBar,
-  EmptyState,
-  LoadingSpinner,
-} from '../../components/common';
-import { Colors, Typography, Spacing, Border } from '../../theme';
-import { format } from 'date-fns';
+import { Badge, Card, EmptyState, LoadingSpinner, SearchBar } from '../../components/common';
+import { ErrorState } from '../../components/ui';
+import { Chat } from '../../components/ui/Chat';
+import { Colors } from '../../theme';
+import { asList, fmtDateTime } from '../../utils';
 
 const WhatsAppInboxScreen = () => {
+  const qc = useQueryClient();
+  const [active, setActive] = useState<any>(null);
   const [search, setSearch] = useState('');
-  const { data: messages = [], isLoading } = useQuery({
-    queryKey: ['whatsapp-inbox'],
+  const list = useQuery({
+    queryKey: ['wa-inbox'],
     queryFn: () => whatsappAPI.getInbox().then(r => r.data),
+    refetchInterval: 15000,
   });
-
-  if (isLoading) return <LoadingSpinner />;
-
-  const items = Array.isArray(messages) ? messages : [];
-  const filtered = items.filter(
-    (m: any) =>
-      !search ||
-      m.from?.toLowerCase().includes(search.toLowerCase()) ||
-      m.name?.toLowerCase().includes(search.toLowerCase()),
-  );
-
-  const conversations = filtered.reduce(
-    (acc: Record<string, any[]>, msg: any) => {
-      const key = msg.from || msg.phone || 'unknown';
-      if (!acc[key]) acc[key] = [];
-      acc[key].push(msg);
-      return acc;
-    },
-    {},
-  );
-
-  const convList = Object.entries(conversations).map(([phone, msgs]) => ({
-    phone,
-    name: msgs[0]?.name || msgs[0]?.profileName || phone,
-    lastMsg: msgs[msgs.length - 1],
-    count: msgs.length,
-  }));
-
+  const thread = useQuery({
+    queryKey: ['wa-inbox', active?.phone],
+    queryFn: () => whatsappAPI.getThread(active.phone).then(r => r.data),
+    enabled: !!active,
+    refetchInterval: 10000,
+  });
+  const refresh = () => qc.invalidateQueries({ queryKey: ['wa-inbox'] });
+  if (list.isLoading) return <LoadingSpinner />;
+  if (list.error && !list.data) return <ErrorState error={list.error} onRetry={list.refetch} />;
+  if (active)
+    return (
+      <Chat
+        name={active.contactName}
+        phone={String(active.phone)}
+        windowOpen={thread.data ? !!thread.data.windowOpen : true}
+        messages={asList(thread.data?.messages).map((m, i) => ({
+          id: String(m._id ?? i),
+          mine: m.messageType === 'sent',
+          text: m.message,
+          at: m.timestamp,
+          status: m.status,
+        }))}
+        onBack={() => setActive(null)}
+        onSend={text =>
+          whatsappAPI.reply({ phone: active.phone, contactName: active.contactName, text }).then(refresh)
+        }
+      />
+    );
+  const q = search.trim().toLowerCase();
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <View style={styles.container}>
-        <View style={styles.header}>
-          <View style={styles.whatsappBadge}>
-            <Text style={styles.whatsappBadgeText}>💬 WHATSAPP INBOX</Text>
-          </View>
+    <FlatList
+      data={asList(list.data?.conversations).filter(
+        c => !q || `${c.contactName} ${c.phone}`.toLowerCase().includes(q),
+      )}
+      keyExtractor={c => String(c.phone)}
+      contentContainerStyle={{ padding: 16, paddingBottom: 60 }}
+      refreshControl={<RefreshControl refreshing={list.isRefetching} onRefresh={() => void list.refetch()} />}
+      ListHeaderComponent={
+        <View style={{ marginBottom: 12 }}>
+          <SearchBar value={search} onChangeText={setSearch} placeholder="Name or number" />
         </View>
-        <SearchBar
-          value={search}
-          onChangeText={setSearch}
-          placeholder="Search conversations..."
-        />
-        <Text style={styles.count}>{convList.length} CONVERSATIONS</Text>
-        <FlatList
-          style={{ flex: 1 }}
-          data={convList}
-          keyExtractor={item => item.phone}
-          ListEmptyComponent={
-            <EmptyState
-              title="No Messages"
-              subtitle="WhatsApp messages will appear here"
-            />
-          }
-          renderItem={({ item }) => (
-            <Card style={styles.card} shadow="sm">
-              <Row align="center" gap={Spacing.md}>
-                <View style={styles.avatar}>
-                  <Text style={styles.avatarText}>
-                    {(item.name || 'W').charAt(0).toUpperCase()}
-                  </Text>
-                </View>
-                <View style={styles.convInfo}>
-                  <Row justify="space-between" align="center">
-                    <Text style={styles.convName}>{item.name}</Text>
-                    {item.lastMsg?.timestamp ? (
-                      <Text style={styles.convTime}>
-                        {format(
-                          new Date(
-                            item.lastMsg.timestamp * 1000 ||
-                              item.lastMsg.timestamp,
-                          ),
-                          'HH:mm',
-                        )}
-                      </Text>
-                    ) : null}
-                  </Row>
-                  <Text style={styles.lastMsg} numberOfLines={1}>
-                    {item.lastMsg?.text?.body ||
-                      item.lastMsg?.body ||
-                      item.lastMsg?.message ||
-                      '...'}
-                  </Text>
-                </View>
-                {item.count > 1 ? (
-                  <View style={styles.countBadge}>
-                    <Text style={styles.countText}>{item.count}</Text>
-                  </View>
-                ) : null}
-              </Row>
-            </Card>
-          )}
-        />
-      </View>
-    </SafeAreaView>
+      }
+      ListEmptyComponent={<EmptyState title="No conversations" subtitle="WhatsApp messages from people show up here." />}
+      renderItem={({ item: c }) => {
+        const unread = Number(c.unreadCount ?? 0);
+        return (
+          <Card
+            style={{ marginBottom: 12 }}
+            padding={14}
+            onPress={() => {
+              setActive(c);
+              if (unread) whatsappAPI.markRead(c.phone).then(refresh, () => {});
+            }}
+          >
+            <View style={s.row}>
+              <Text style={s.title}>{c.contactName || c.phone}</Text>
+              {unread > 0 && <Badge label={String(unread)} />}
+            </View>
+            <Text style={s.sub} numberOfLines={2}>
+              {c.lastMessage}
+            </Text>
+            <Text style={s.when}>{fmtDateTime(c.lastTimestamp)}</Text>
+          </Card>
+        );
+      }}
+    />
   );
 };
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
-  container: { flex: 1, padding: Spacing.base, paddingBottom: 0 },
-  header: { marginBottom: Spacing.base },
-  whatsappBadge: {
-    backgroundColor: '#25D366',
-    borderWidth: Border.widthBold,
-    borderColor: Colors.border,
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    alignSelf: 'flex-start',
-  },
-  whatsappBadgeText: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.black,
-    color: Colors.white,
-    letterSpacing: 0.3,
-  },
-  count: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-    letterSpacing: 0.5,
-    marginBottom: Spacing.sm,
-  },
-  card: { marginBottom: Spacing.sm, padding: Spacing.md },
-  avatar: {
-    width: 44,
-    height: 44,
-    backgroundColor: '#25D366',
-    borderWidth: Border.width,
-    borderColor: Colors.border,
-    borderRadius: 22,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  avatarText: {
-    fontSize: Typography.xl,
-    fontWeight: Typography.black,
-    color: Colors.white,
-  },
-  convInfo: { flex: 1 },
-  convName: {
-    fontSize: Typography.base,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-  },
-  convTime: {
-    fontSize: Typography.xs,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-  },
-  lastMsg: {
-    fontSize: Typography.sm,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-    marginTop: 2,
-  },
-  countBadge: {
-    backgroundColor: '#25D366',
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  countText: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.white,
-  },
+const s = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  title: { flex: 1, fontSize: 15, color: Colors.black },
+  sub: { fontSize: 13, color: Colors.gray700, marginTop: 3 },
+  when: { fontSize: 11, color: Colors.mutedForeground, marginTop: 4 },
 });
 
 export default WhatsAppInboxScreen;

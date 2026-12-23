@@ -9,11 +9,11 @@ import { useAuth } from '../context/AuthContext';
 import { RootStackParams } from './types';
 import AuthStack from './AuthStack';
 import MainTabs from './MainTabs';
-import { LoadingSpinner } from '../components/common';
+import AnimatedSplashScreen from '../screens/AnimatedSplashScreen';
 
 const Stack = createNativeStackNavigator<RootStackParams>();
 
-const navRef = createNavigationContainerRef();
+const navRef = createNavigationContainerRef<RootStackParams>();
 const trackCurrent = () => trackScreen(navRef.getCurrentRoute()?.name);
 
 const RootNavigator = () => {
@@ -21,7 +21,9 @@ const RootNavigator = () => {
 
   React.useEffect(() => setTelemetryUser(user?.id), [user?.id]);
 
-  if (loading) return <LoadingSpinner />;
+  const [splashDone, setSplashDone] = React.useState(false);
+  if (loading || !splashDone)
+    return <AnimatedSplashScreen onDone={() => setSplashDone(true)} />;
 
   return (
     <NavigationContainer

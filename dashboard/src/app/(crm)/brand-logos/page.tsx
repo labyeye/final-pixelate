@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, Pencil, Plus, Trash2, Upload } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticRemove } from "@/lib/optimistic";
 import { useToast } from "@/hooks/use-toast";
 import { BRAND_LOGO_CATEGORIES } from "@/lib/brand-logo-categories";
 import { LogoCropper } from "@/components/logo-cropper";
@@ -197,11 +198,14 @@ export default function BrandLogosPage() {
 
   const remove = async (l: Logo) => {
     if (!confirm(`Delete "${l.name}" from the logo strip?`)) return;
-    const res = await apiFetch(`/api/brand-logos/${l._id}`, { method: "DELETE" });
-    if (res.ok) {
-      setLogos((all) => all.filter((x) => x._id !== l._id));
+    try {
+      await optimisticRemove(setLogos, (x) => x._id === l._id, () =>
+        apiFetch(`/api/brand-logos/${l._id}`, { method: "DELETE" }),
+      );
       toast({ title: "Logo deleted" });
-    } else toast({ title: "Failed to delete", variant: "destructive" });
+    } catch {
+      toast({ title: "Failed to delete", variant: "destructive" });
+    }
   };
 
   const importDefaults = async () => {
@@ -293,7 +297,7 @@ export default function BrandLogosPage() {
                 <div key={l._id} className={`rounded-lg border p-3 ${l.active === false ? "opacity-60" : ""}`}>
                   <div className="flex h-24 items-center justify-center rounded bg-muted/40">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={l.image} alt={l.name} className="max-h-20 max-w-full object-contain" />
+                    <img loading="lazy" decoding="async" src={l.image} alt={l.name} className="max-h-20 max-w-full object-contain" />
                   </div>
                   <div className="mt-2 font-medium">{l.name}</div>
                   <div className="mt-1 flex flex-wrap gap-1">

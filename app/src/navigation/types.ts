@@ -7,92 +7,115 @@ export type RootStackParams = {
 
 export type AuthStackParams = {
   Login: undefined;
+  ForgotPassword: { email?: string } | undefined;
 };
 
-export type BottomTabParams = {
-  HomeTab: undefined;
-  CRMTab: undefined;
-  OperationsTab: undefined;
-  FinanceTab: undefined;
-  MoreTab: undefined;
-};
+export type ComposeMode =
+  | 'lifecycle'
+  | 'engagement'
+  | 'announcements'
+  | 'custom'
+  | 'single';
 
-export type HomeStackParams = {
+/** Every tab holds a stack with all of these, so any screen can open any other. */
+export type AppStackParams = {
   Dashboard: undefined;
+  Hub: { group: string };
+  MoreHome: undefined;
+  Notifications: undefined;
+  Profile: undefined;
+  AccountSecurity: undefined;
   Analytics: undefined;
   Reports: undefined;
-  UserActivity: undefined;
-  Profile: undefined;
-};
 
-export type CRMStackParams = {
-  CRMHome: undefined;
   Clients: undefined;
   ClientDetail: { id: string };
   Enquiries: undefined;
-  Reviews: undefined;
-};
-
-export type OperationsStackParams = {
-  OperationsHome: undefined;
-  Projects: undefined;
-  ProjectDetail: { id: string };
-  Tasks: undefined;
-  Journey: undefined;
-  Inventory: undefined;
-  Services: undefined;
-  Timeline: undefined;
-};
-
-export type FinanceStackParams = {
-  FinanceHome: undefined;
-  Invoicing: undefined;
-  InvoiceDetail: { id: string };
-  InvoiceForm: { id?: string };
-  Payments: undefined;
-  Expenses: undefined;
-  EMITracker: undefined;
   Quotations: undefined;
   QuotationDetail: { id: string };
   QuotationForm: { id?: string };
   Onboarding: undefined;
   OnboardingForm: { id?: string };
   NDAApproval: undefined;
-  NDAForm: { id?: string };
-};
+  Agreements: undefined;
+  BrandGuide: undefined;
 
-export type MoreStackParams = {
-  MoreHome: undefined;
+  Invoicing: undefined;
+  InvoiceDetail: { id: string };
+  InvoiceForm: { id?: string; projectId?: string };
+  Payments: undefined;
+  Expenses: undefined;
+  EMITracker: undefined;
+  Trash: undefined;
+
+  Projects: undefined;
+  ProjectDetail: { id: string };
+  MyWork: undefined;
+  Tasks: undefined;
+  Meetings: undefined;
+  Bookings: undefined;
+  BookingForm: undefined;
+  Portal: undefined;
+  Services: undefined;
+  Modules: undefined;
+  Inventory: undefined;
+  Timeline: undefined;
+
+  Reviews: undefined;
+  Newsletter: undefined;
+  Announcements: undefined;
+  Blogs: undefined;
+  BlogDetail: { id: string };
+  WorkGallery: undefined;
+  BrandLogos: undefined;
+  Photos: undefined;
+  Reels: undefined;
+
   WhatsAppInbox: undefined;
+  WhatsAppSend: undefined;
   BulkMessaging: undefined;
   Campaigns: undefined;
   WhatsAppTemplates: undefined;
   WhatsAppWebhook: undefined;
-  SocialMediaPlanner: undefined;
-  SocialMediaCalendar: undefined;
-  Blogs: undefined;
-  BlogDetail: { id: string };
-  Newsletter: undefined;
-  Announcements: undefined;
-  Support: undefined;
-  SupportDetail: { id: string };
-  Settings: undefined;
-  Profile: undefined;
+
+  AboutTeam: undefined;
   Careers: undefined;
   CareerDetail: { id: string };
-  AboutTeam: undefined;
   Developers: undefined;
-  WorkGallery: undefined;
-  Photos: undefined;
-  Reels: undefined;
-  Trash: undefined;
-  ERPConsole: undefined;
+  Support: undefined;
+  SupportDetail: { id: string };
+
+  LoginAudit: undefined;
+  ProductHealth: undefined;
+  ChangeLog: undefined;
+  DbManager: undefined;
   Users: undefined;
-  ClientPortal: undefined;
-  BrandGuide: undefined;
-  WhatsAppSend: undefined;
-  ProductSubscriptions: { product: 'hr' | 'leads' };
+  Settings: undefined;
+  ERPConsole: undefined;
+
+  ProductInsights: { product: Product };
+  ProductAccounts: { product: Product };
+  ProductAccountDetail: { product: Product; id: string; name: string };
+  ProductMetrics: { product: Product };
   ProductInvoices: { product: Product };
   ProductOffers: { product: Product };
-  ProductSupport: { product: 'hr' | 'leads' };
+  ProductSupport: { product: Product };
+  CreditBills: undefined;
+  NestHrCompose: { mode: ComposeMode };
+  NestHrInbox: undefined;
+  NestHrCampaigns: undefined;
+
+  ClientHome: undefined;
+  ClientProjects: undefined;
+  ClientProject: { id: string };
+  ClientProgress: undefined;
+  ClientInvoices: undefined;
+  ClientQuotations: undefined;
+  ClientSupport: undefined;
 };
+
+export type HomeStackParams = AppStackParams;
+export type CRMStackParams = AppStackParams;
+export type OperationsStackParams = AppStackParams;
+export type FinanceStackParams = AppStackParams;
+export type MoreStackParams = AppStackParams;

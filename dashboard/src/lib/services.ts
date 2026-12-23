@@ -1,5 +1,6 @@
 import { getDb } from "@/lib/mongodb";
 import { hashPassword } from "@/lib/auth";
+import { getServiceList, invalidateCached } from "@/lib/cached-data";
 import { ObjectId } from "mongodb";
 
 export function getFinancialYear(date: Date = new Date()): string {
@@ -29,13 +30,13 @@ export async function createClient(client: any) {
 }
 
 export async function getServices() {
-  const col = await getCollection("services");
-  return col.find().collation({ locale: "en", strength: 2 }).sort({ name: 1 }).toArray();
+  return getServiceList();
 }
 
 export async function createService(service: any) {
   const col = await getCollection("services");
   const res = await col.insertOne({ ...service, createdAt: new Date() });
+  invalidateCached("services");
   return { ...service, _id: res.insertedId };
 }
 
@@ -174,6 +175,7 @@ export async function softDeleteById(
   });
 
   const res = await col.deleteOne(filter);
+  invalidateCached(collectionName);
   return res.deletedCount === 1;
 }
 
@@ -233,6 +235,7 @@ export async function restoreFromTrash(trashId: string): Promise<boolean> {
   }
 
   await trash.deleteOne({ _id: trashDoc._id });
+  invalidateCached(trashDoc.originalCollection);
   return true;
 }
 
@@ -376,6 +379,7 @@ export async function updateById(
   const hex24 = typeof id === "string" && /^[a-fA-F0-9]{24}$/.test(id);
   if (hex24) {
     await col.updateOne({ _id: new ObjectId(id) }, { $set: updateDoc });
+    invalidateCached(collectionName);
     return findById(collectionName, id);
   }
 
@@ -387,6 +391,7 @@ export async function updateById(
     }
   }
   await col.updateOne({ id: id }, { $set: updateDoc });
+  invalidateCached(collectionName);
   return findById(collectionName, id);
 }
 
@@ -402,7 +407,7 @@ export async function getInvoices() {
 export async function renumberInvoices(_financialYear?: string) {
   const col = await getCollection("invoices");
 
-  const invoices = await col.find({}).sort({ createdAt: 1 }).toArray();
+  const invoices = await col.find({}, { projection: { _id: 1 } }).sort({ createdAt: 1 }).toArray();
   if (!invoices || !invoices.length) return { updated: 0 };
 
   const settingsCol = await getCollection("agencySettings");
@@ -411,12 +416,14 @@ export async function renumberInvoices(_financialYear?: string) {
   const startNum = settings?.invoiceStartNumber ?? 1;
 
   let counter = startNum;
-  for (const inv of invoices) {
-    const padded = String(counter).padStart(4, "0");
-    const invoiceNo = `${prefix}${padded}`;
-    await col.updateOne({ _id: inv._id }, { $set: { invoiceNo } });
-    counter++;
-  }
+  await col.bulkWrite(
+    invoices.map((inv) => ({
+      updateOne: {
+        filter: { _id: inv._id },
+        update: { $set: { invoiceNo: `${prefix}${String(counter++).padStart(4, "0")}` } },
+      },
+    })),
+  );
   await (await getDb()).collection("counters").updateOne(
     { _id: "invoice" } as any,
     { $set: { seq: counter - 1 } },

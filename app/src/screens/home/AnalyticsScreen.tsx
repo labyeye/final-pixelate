@@ -1,306 +1,140 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
+import { clientsAPI, expensesAPI, invoicesAPI, projectsAPI, teamAPI } from '../../api';
+import { LoadingSpinner, SectionHeader, StatCard } from '../../components/common';
+import { ErrorState } from '../../components/ui';
+import { Bars, Columns } from '../../components/ui/charts';
+import { useAuth } from '../../context/AuthContext';
+import { Colors } from '../../theme';
 import {
-  leadsAPI,
-  clientsAPI,
-  projectsAPI,
-  invoicesAPI,
-  expensesAPI,
-  servicesAPI,
-  teamAPI,
-} from '../../api';
-import {
-  Card,
-  StatCard,
-  SectionHeader,
-  Row,
-  Divider,
-  StatusBadge,
-} from '../../components/common';
-import { Colors, Typography, Spacing, Border } from '../../theme';
+  asList,
+  invoiceDue,
+  invoicePaid,
+  invoiceTotal,
+  money,
+  normStatus,
+  shortMoney,
+  titleCase,
+} from '../../utils';
+
+const live = (i: any) => !/^cancel/.test(normStatus(i.status));
+const add = (m: Record<string, number>, k: string, v: number) => {
+  m[k] = (m[k] || 0) + v;
+};
+const top = (m: Record<string, number>, n = 6): [string, number][] =>
+  Object.entries(m)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, n);
+const lastMonths = Array.from({ length: 6 }, (_, i) => i - 5);
+const sameMonth = (d: any, offset: number) => {
+  const now = new Date();
+  const m = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+  const x = new Date(d);
+  return x.getFullYear() === m.getFullYear() && x.getMonth() === m.getMonth();
+};
+const monthName = (offset: number) => {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth() + offset, 1).toLocaleDateString('en-IN', { month: 'short' });
+};
+
+const useAll = (key: string, fn: () => Promise<any>, enabled = true) =>
+  useQuery({ queryKey: [key], queryFn: () => fn().then(r => r.data), enabled });
 
 const AnalyticsScreen = () => {
-  const { data: leads = [] } = useQuery({
-    queryKey: ['leads'],
-    queryFn: () => leadsAPI.getAll().then(r => r.data),
-  });
-  const { data: clients = [] } = useQuery({
-    queryKey: ['clients'],
-    queryFn: () => clientsAPI.getAll().then(r => r.data),
-  });
-  const { data: projects = [] } = useQuery({
-    queryKey: ['projects'],
-    queryFn: () => projectsAPI.getAll().then(r => r.data),
-  });
-  const { data: invoices = [] } = useQuery({
-    queryKey: ['invoices'],
-    queryFn: () => invoicesAPI.getAll().then(r => r.data),
-  });
-  const { data: expenses = [] } = useQuery({
-    queryKey: ['expenses'],
-    queryFn: () => expensesAPI.getAll().then(r => r.data),
-  });
-  const { data: services = [] } = useQuery({
-    queryKey: ['services'],
-    queryFn: () => servicesAPI.getAll().then(r => r.data),
-  });
-  const { data: team = [] } = useQuery({
-    queryKey: ['team-members'],
-    queryFn: () => teamAPI.getAll().then(r => r.data),
-  });
+  const { isAdmin } = useAuth();
+  const projects = useAll('projects', projectsAPI.getAll);
+  const clients = useAll('clients', clientsAPI.getAll);
+  const invoices = useAll('invoices', invoicesAPI.getAll, isAdmin);
+  const expenses = useAll('expenses', expensesAPI.getAll, isAdmin);
+  const team = useAll('team', teamAPI.getAll, isAdmin);
+  if (projects.isLoading) return <LoadingSpinner />;
+  if (projects.error && !projects.data)
+    return <ErrorState error={projects.error} onRetry={projects.refetch} />;
 
-  const totalRevenue = Array.isArray(invoices)
-    ? invoices.reduce((s: number, i: any) => s + (i.total || i.amount || 0), 0)
-    : 0;
-  const collectedRevenue = Array.isArray(invoices)
-    ? invoices.reduce(
-        (s: number, i: any) =>
-          s +
-          (Number(
-            i.paidAmount ?? (i.status === 'PAID' || i.status === 'paid' ? i.total || i.amount : 0),
-          ) || 0),
-        0,
-      )
-    : 0;
-  const pendingRevenue = Math.max(0, totalRevenue - collectedRevenue);
+  const bills = asList(invoices.data).filter(live);
+  const spent = asList(expenses.data).filter(e => !e.status || e.status === 'paid');
+  const sum = (xs: any[], f: (x: any) => number) => xs.reduce((n, x) => n + f(x), 0);
+  const cost = (e: any) => Number(e.amount || 0);
+  const payments = bills.flatMap(i => asList(i.paymentHistory));
 
-  const totalExpenses = Array.isArray(expenses)
-    ? expenses.reduce((s: number, e: any) => s + (Number(e.amount) || 0), 0)
-    : 0;
+  const byStatus: Record<string, number> = {};
+  asList(projects.data).forEach(p => add(byStatus, titleCase(normStatus(p.status || 'backlog')), 1));
+  const byClient: Record<string, number> = {};
+  bills.forEach(i => {
+    const name =
+      asList(clients.data).find(c => String(c._id ?? c.id) === String(i.clientId))?.name ||
+      i.clientName ||
+      'Not set';
+    add(byClient, name, invoiceTotal(i));
+  });
+  const byCategory: Record<string, number> = {};
+  spent.forEach(e => add(byCategory, titleCase(e.category || 'other'), cost(e)));
+  const byPerson: Record<string, number> = {};
+  asList(projects.data).forEach(p =>
+    asList(p.assignees).forEach(a => {
+      const who = asList(team.data).find(m => String(m._id ?? m.id) === String(a?.id));
+      if (who && Number(a.payout)) add(byPerson, who.name, Number(a.payout));
+    }),
+  );
 
-  const devEditorEarnings = React.useMemo(() => {
-    const earnings = { developers: 0, editors: 0 };
-    const byId: Record<string, any> = {};
-    for (const m of Array.isArray(team) ? team : [])
-      byId[String(m._id ?? m.id)] = m;
-    for (const p of Array.isArray(projects) ? projects : []) {
-      for (const a of p.assignees || []) {
-        const member = byId[String(a.id)];
-        if (!member) continue;
-        const role = (member.role || '').toLowerCase();
-        const payout = Number(a.payout || 0);
-        if (role.includes('developer')) earnings.developers += payout;
-        if (role.includes('editor')) earnings.editors += payout;
-      }
-    }
-    return earnings;
-  }, [projects, team]);
-
-  const topClients = React.useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const inv of Array.isArray(invoices) ? invoices : []) {
-      const id = inv.clientId ?? inv.client ?? inv.clientName ?? 'Unknown';
-      map[id] = (map[id] || 0) + (Number(inv.total || inv.amount) || 0);
-    }
-    const rows = Object.entries(map).map(([id, amt]) => ({
-      id,
-      amt,
-      name:
-        (Array.isArray(clients) ? clients : []).find(
-          (c: any) => String(c._id ?? c.id) === String(id),
-        )?.name || id,
-    }));
-    return rows.sort((a, b) => b.amt - a.amt).slice(0, 5);
-  }, [invoices, clients]);
-
-  const leadsByStatus = Array.isArray(leads)
-    ? leads.reduce((acc: Record<string, number>, l: any) => {
-        const s = l.status || 'not called';
-        acc[s] = (acc[s] || 0) + 1;
-        return acc;
-      }, {})
-    : {};
-
-  const projectsByStatus = Array.isArray(projects)
-    ? projects.reduce((acc: Record<string, number>, p: any) => {
-        const s = p.status || 'active';
-        acc[s] = (acc[s] || 0) + 1;
-        return acc;
-      }, {})
-    : {};
-
+  const all = [projects, clients, ...(isAdmin ? [invoices, expenses, team] : [])];
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <SectionHeader title="KEY METRICS" />
-        <View style={styles.grid}>
-          <StatCard
-            label="TOTAL LEADS"
-            value={Array.isArray(leads) ? leads.length : 0}
-            accent={Colors.secondary}
+    <ScrollView
+      contentContainerStyle={{ padding: 16, paddingBottom: 60 }}
+      refreshControl={
+        <RefreshControl refreshing={all.some(q => q.isRefetching)} onRefresh={() => all.forEach(q => q.refetch())} />
+      }
+    >
+      <View style={s.grid}>
+        <StatCard label="Clients" value={asList(clients.data).length} />
+        <StatCard label="Projects" value={asList(projects.data).length} />
+        {isAdmin && (
+          <>
+            <StatCard label="Billed" value={shortMoney(sum(bills, invoiceTotal))} sub={`${bills.length} invoices`} />
+            <StatCard label="Received" value={shortMoney(sum(bills, invoicePaid))} accent={Colors.success} />
+            <StatCard label="Still due" value={shortMoney(sum(bills, invoiceDue))} accent={Colors.warning} />
+            <StatCard label="Spent" value={shortMoney(sum(spent, cost))} accent={Colors.destructive} />
+          </>
+        )}
+      </View>
+      {isAdmin && (
+        <>
+          <SectionHeader title="Last six months" />
+          <Columns
+            title="Received"
+            format={shortMoney}
+            color={Colors.success}
+            data={lastMonths.map(m => [
+              monthName(m),
+              sum(payments.filter(p => sameMonth(p.date, m)), p => Number(p.amount || 0)),
+            ])}
           />
-          <StatCard
-            label="TOTAL CLIENTS"
-            value={Array.isArray(clients) ? clients.length : 0}
-            accent={Colors.primary}
+          <Columns
+            title="Spent"
+            format={shortMoney}
+            color={Colors.destructive}
+            data={lastMonths.map(m => [
+              monthName(m),
+              sum(spent.filter(e => sameMonth(e.date || e.createdAt, m)), cost),
+            ])}
           />
-        </View>
-        <View style={[styles.grid, { marginTop: Spacing.sm }]}>
-          <StatCard
-            label="TOTAL PROJECTS"
-            value={Array.isArray(projects) ? projects.length : 0}
-            accent={Colors.accent}
-          />
-          <StatCard
-            label="TOTAL INVOICES"
-            value={Array.isArray(invoices) ? invoices.length : 0}
-            accent={Colors.warning}
-          />
-        </View>
-        <View style={[styles.grid, { marginTop: Spacing.sm }]}>
-          <StatCard
-            label="SERVICE CATEGORIES"
-            value={Array.isArray(services) ? services.length : 0}
-            accent={Colors.secondary}
-          />
-          <StatCard
-            label="TOTAL EXPENSES"
-            value={`₹${totalExpenses.toLocaleString('en-IN')}`}
-            accent={Colors.destructive}
-          />
-        </View>
-
-        <Divider style={{ marginVertical: Spacing.lg }} />
-
-        <SectionHeader title="REVENUE" />
-        <Card style={styles.revenueCard}>
-          <Row justify="space-between" align="center">
-            <View>
-              <Text style={styles.revenueLabel}>COLLECTED</Text>
-              <Text style={[styles.revenueValue, { color: Colors.success }]}>
-                ₹{collectedRevenue.toLocaleString('en-IN')}
-              </Text>
-            </View>
-            <View style={styles.revenueDivider} />
-            <View>
-              <Text style={styles.revenueLabel}>PENDING</Text>
-              <Text
-                style={[styles.revenueValue, { color: Colors.destructive }]}
-              >
-                ₹{pendingRevenue.toLocaleString('en-IN')}
-              </Text>
-            </View>
-          </Row>
-          <Text style={styles.revenueTotal}>
-            GENERATED: ₹{totalRevenue.toLocaleString('en-IN')}
-          </Text>
-        </Card>
-
-        <Divider style={{ marginVertical: Spacing.lg }} />
-
-        <SectionHeader title="DEV / EDITOR EARNINGS" />
-        <Card style={styles.revenueCard}>
-          <Row justify="space-between" align="center">
-            <View>
-              <Text style={styles.revenueLabel}>DEVELOPERS</Text>
-              <Text style={styles.revenueValue}>
-                ₹{devEditorEarnings.developers.toLocaleString('en-IN')}
-              </Text>
-            </View>
-            <View style={styles.revenueDivider} />
-            <View>
-              <Text style={styles.revenueLabel}>EDITORS</Text>
-              <Text style={styles.revenueValue}>
-                ₹{devEditorEarnings.editors.toLocaleString('en-IN')}
-              </Text>
-            </View>
-          </Row>
-        </Card>
-
-        <Divider style={{ marginVertical: Spacing.lg }} />
-
-        <SectionHeader title="TOP CLIENTS (BY INVOICE AMOUNT)" />
-        {topClients.map(c => (
-          <Card key={c.id} style={styles.barCard}>
-            <Row justify="space-between" align="center">
-              <Text style={styles.clientName}>{c.name}</Text>
-              <Text style={styles.barCount}>
-                ₹{c.amt.toLocaleString('en-IN')}
-              </Text>
-            </Row>
-          </Card>
-        ))}
-
-        <Divider style={{ marginVertical: Spacing.lg }} />
-
-        <SectionHeader title="LEADS BY STATUS" />
-        {Object.entries(leadsByStatus).map(([status, count]) => (
-          <Card key={status} style={styles.barCard}>
-            <Row justify="space-between" align="center">
-              <StatusBadge status={status} />
-              <Text style={styles.barCount}>{count as number}</Text>
-            </Row>
-            <View style={styles.barTrack}>
-              <View
-                style={[
-                  styles.barFill,
-                  {
-                    width: `${Math.min(100, ((count as number) / (Array.isArray(leads) ? leads.length : 1)) * 100)}%`,
-                    backgroundColor: Colors.primary,
-                  },
-                ]}
-              />
-            </View>
-          </Card>
-        ))}
-
-        <Divider style={{ marginVertical: Spacing.lg }} />
-
-        <SectionHeader title="PROJECTS BY STATUS" />
-        {Object.entries(projectsByStatus).map(([status, count]) => (
-          <Card key={status} style={styles.barCard}>
-            <Row justify="space-between" align="center">
-              <StatusBadge status={status} />
-              <Text style={styles.barCount}>{count as number}</Text>
-            </Row>
-          </Card>
-        ))}
-      </ScrollView>
-    </SafeAreaView>
+        </>
+      )}
+      <Bars title="Projects by stage" rows={top(byStatus)} />
+      {isAdmin && (
+        <>
+          <Bars title="Top clients by billing" rows={top(byClient)} format={money} />
+          <Bars title="Spending by category" rows={top(byCategory, 10)} format={money} />
+          <Bars title="Team payouts on projects" rows={top(byPerson, 10)} format={money} />
+        </>
+      )}
+    </ScrollView>
   );
 };
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
-  content: { padding: Spacing.base, paddingBottom: 24 },
-  grid: { flexDirection: 'row', gap: Spacing.sm },
-  revenueCard: { padding: Spacing.lg },
-  revenueLabel: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-    letterSpacing: 0.3,
-  },
-  revenueValue: {
-    fontSize: Typography['3xl'],
-    fontWeight: Typography.black,
-    letterSpacing: -1,
-    marginTop: 4,
-  },
-  revenueDivider: { width: 2, height: 60, backgroundColor: Colors.border },
-  revenueTotal: {
-    marginTop: Spacing.md,
-    fontSize: Typography.sm,
-    fontWeight: Typography.bold,
-    color: Colors.mutedForeground,
-  },
-  clientName: { fontSize: Typography.base, fontWeight: Typography.bold, flexShrink: 1 },
-  barCard: { marginBottom: Spacing.sm, padding: Spacing.md },
-  barCount: {
-    fontSize: Typography.xl,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-  },
-  barTrack: {
-    height: 6,
-    backgroundColor: Colors.gray200,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    marginTop: Spacing.sm,
-  },
-  barFill: { height: '100%' },
+const s = StyleSheet.create({
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 16 },
 });
 
 export default AnalyticsScreen;

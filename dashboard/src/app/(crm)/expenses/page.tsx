@@ -160,7 +160,7 @@ function ExpenseThumb({ expense, teamById }: { expense: any; teamById: Map<strin
   const src = expense.photo || member?.avatar || member?.avatarUrl || "";
   return (
     <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-[#024BAB] text-sm font-bold text-white">
-      {src ? <img src={src} alt="" className="h-full w-full bg-white object-contain" /> : (expense.staffName || expense.title || "?")[0].toUpperCase()}
+      {src ? <img loading="lazy" decoding="async" src={src} alt="" className="h-full w-full bg-white object-contain" /> : (expense.staffName || expense.title || "?")[0].toUpperCase()}
     </span>
   );
 }

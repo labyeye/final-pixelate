@@ -539,7 +539,7 @@ export default function PhotoGalleriesPage() {
                     >
                       {}
                       <div className="aspect-square overflow-hidden bg-muted">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={getImageUrl(photo)}
                           alt={photo.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -602,7 +602,7 @@ export default function PhotoGalleriesPage() {
                       >
                         {}
                         <div className="w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden bg-muted">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={getImageUrl(photo)}
                             alt={photo.title}
                             className="w-full h-full object-cover"
@@ -851,7 +851,7 @@ export default function PhotoGalleriesPage() {
                       onClick={() => setEditCategory({ ...editCategory, ids: on ? editCategory.ids.filter((id) => id !== p._id) : [...editCategory.ids, p._id] })}
                       className={`relative aspect-square overflow-hidden border-2 ${on ? "border-[#024BAB]" : "border-transparent opacity-50"}`}
                     >
-                      <img src={getImageUrl(p)} alt={p.title} className="h-full w-full object-cover" />
+                      <img loading="lazy" decoding="async" src={getImageUrl(p)} alt={p.title} className="h-full w-full object-cover" />
                       {on && <span className="absolute right-0 top-0 bg-[#024BAB] px-1 text-xs font-bold text-white">✓</span>}
                     </button>
                   );

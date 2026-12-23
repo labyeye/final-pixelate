@@ -1,6 +1,7 @@
 "use client";
 
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
 import { useState, useEffect } from "react";
 import {
   Table,
@@ -90,16 +91,12 @@ export default function ReviewsPage() {
 
   const handleApprove = async (review: Review) => {
     try {
-      const res = await apiFetch(`/api/reviews/${review._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ approved: true }),
-      });
-
-      if (!res.ok) throw new Error("Failed to approve review");
-
-      setReviews((prev) =>
-        prev.map((r) => (r._id === review._id ? { ...r, approved: true } : r)),
+      await optimisticPatch(setReviews, (r) => r._id === review._id, { approved: true }, () =>
+        apiFetch(`/api/reviews/${review._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ approved: true }),
+        }),
       );
 
       showSuccess("Review approved!");
@@ -119,16 +116,12 @@ export default function ReviewsPage() {
 
   const handleReject = async (review: Review) => {
     try {
-      const res = await apiFetch(`/api/reviews/${review._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ approved: false }),
-      });
-
-      if (!res.ok) throw new Error("Failed to reject review");
-
-      setReviews((prev) =>
-        prev.map((r) => (r._id === review._id ? { ...r, approved: false } : r)),
+      await optimisticPatch(setReviews, (r) => r._id === review._id, { approved: false }, () =>
+        apiFetch(`/api/reviews/${review._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ approved: false }),
+        }),
       );
 
       showSuccess("Review updated!");
@@ -251,13 +244,9 @@ export default function ReviewsPage() {
     }
 
     try {
-      const res = await apiFetch(`/api/reviews/${review._id}`, {
-        method: "DELETE",
-      });
-
-      if (!res.ok) throw new Error("Failed to delete review");
-
-      setReviews((prev) => prev.filter((r) => r._id !== review._id));
+      await optimisticRemove(setReviews, (r) => r._id === review._id, () =>
+        apiFetch(`/api/reviews/${review._id}`, { method: "DELETE" }),
+      );
 
       showSuccess("Review deleted!");
       toast({
@@ -359,7 +348,7 @@ export default function ReviewsPage() {
                   <TableCell>
                     <div className="flex items-center gap-3">
                       {review.photo && (
-                        <img src={review.photo} alt="" className="h-10 w-10 rounded-md object-cover" />
+                        <img loading="lazy" decoding="async" src={review.photo} alt="" className="h-10 w-10 rounded-md object-cover" />
                       )}
                       <div>
                         <div className="font-medium">{review.name}</div>
@@ -438,7 +427,7 @@ export default function ReviewsPage() {
             <div className="divide-y divide-gray-100">
               <div className="px-3 py-2">
                 {review.photo && (
-                  <img src={review.photo} alt="" className="mb-2 h-12 w-12 rounded-md object-cover" />
+                  <img loading="lazy" decoding="async" src={review.photo} alt="" className="mb-2 h-12 w-12 rounded-md object-cover" />
                 )}
                 <div className="font-bold text-base">{review.name}</div>
                 <div className="text-xs text-muted-foreground">{review.email}</div>

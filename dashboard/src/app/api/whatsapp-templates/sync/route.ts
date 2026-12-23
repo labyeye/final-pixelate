@@ -51,10 +51,8 @@ export async function GET(req: Request) {
   }
 
   const db = await getDb();
-  let upserted = 0;
-  let skipped = 0;
 
-  for (const t of metaTemplates) {
+  const ops = metaTemplates.map((t: any) => {
     const headerComp = (t.components ?? []).find(
       (c: any) => c.type === "HEADER",
     );
@@ -81,25 +79,28 @@ export async function GET(req: Request) {
       updatedAt: new Date(),
     };
 
-    const result = await db.collection(COLLECTION).updateOne(
-      { name: t.name },
-      {
-        $set: update,
-        $setOnInsert: {
-          variables: [],
-          notes: null,
-          submittedAt: null,
-          approvedAt: null,
-          rejectedReason: null,
-          createdAt: new Date(),
+    return {
+      updateOne: {
+        filter: { name: t.name },
+        update: {
+          $set: update,
+          $setOnInsert: {
+            variables: [],
+            notes: null,
+            submittedAt: null,
+            approvedAt: null,
+            rejectedReason: null,
+            createdAt: new Date(),
+          },
         },
+        upsert: true,
       },
-      { upsert: true },
-    );
+    };
+  });
 
-    if (result.upsertedCount > 0 || result.modifiedCount > 0) upserted++;
-    else skipped++;
-  }
+  const result = ops.length ? await db.collection(COLLECTION).bulkWrite(ops) : null;
+  const upserted = (result?.upsertedCount ?? 0) + (result?.modifiedCount ?? 0);
+  const skipped = ops.length - upserted;
 
   return NextResponse.json({
     success: true,

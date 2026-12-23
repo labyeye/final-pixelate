@@ -1,6 +1,7 @@
 "use client";
 
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticPatch } from "@/lib/optimistic";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -78,18 +79,16 @@ export default function ApplicationsPage() {
 
   const updateApplicationStatus = async (appId: string, status: string) => {
     try {
-      await apiFetch(`/api/applications/${appId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status }),
-      });
-
-      setApplications(
-        applications.map((app) =>
-          app._id === appId
-            ? { ...app, status: status as Application["status"] }
-            : app,
-        ),
+      await optimisticPatch(
+        setApplications,
+        (app) => app._id === appId,
+        { status: status as Application["status"] },
+        () =>
+          apiFetch(`/api/applications/${appId}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status }),
+          }),
       );
     } catch (error) {
       console.error("Error updating status:", error);
