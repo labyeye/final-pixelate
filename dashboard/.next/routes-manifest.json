@@ -955,6 +955,12 @@
       "namedRegex": "^/api/hrms\\-offers(?:/)?$"
     },
     {
+      "page": "/api/infrastructure",
+      "regex": "^/api/infrastructure(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/infrastructure(?:/)?$"
+    },
+    {
       "page": "/api/inventory",
       "regex": "^/api/inventory(?:/)?$",
       "routeKeys": {},
@@ -1625,6 +1631,12 @@
       "regex": "^/expenses(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/expenses(?:/)?$"
+    },
+    {
+      "page": "/infrastructure",
+      "regex": "^/infrastructure(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/infrastructure(?:/)?$"
     },
     {
       "page": "/inventory",

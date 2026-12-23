@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
-import { requireAuth } from "@/lib/require-auth";
+import { requireAuth, requireRole } from "@/lib/require-auth";
 import { productConfig, backendRoot } from "@/lib/product-config";
 
 // GET /api/product-metrics?product=hrms|leads|play|gym|care&platform=web|app
+// &view=insights reads behaviour / retention / marketing instead (Nest HR only; platform may also be "all").
 export async function GET(request: NextRequest) {
-  const auth = requireAuth(request);
+  // insights carries customer contact details
+  const auth = new URL(request.url).searchParams.get("view") === "insights" ? requireRole(request, ["admin"]) : requireAuth(request);
   if (auth.error) return auth.error;
 
   const { searchParams } = new URL(request.url);
@@ -15,12 +17,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ success: false, error: `Not configured: add ${p.envHint} to .env` }, { status: 503 });
 
   try {
-    const qs = new URLSearchParams({ platform });
-    for (const k of ["range", "window", "liveMin", "type", "country", "region", "city", "isp", "browser", "os", "device", "ip", "tenantId", "userId", "role", "version", "path"]) {
+    const insights = searchParams.get("view") === "insights";
+    const qs = new URLSearchParams({ platform: insights && searchParams.get("platform") === "all" ? "all" : platform });
+    for (const k of ["range", "window", "liveMin", "type", "country", "region", "city", "isp", "browser", "os", "device", "ip", "tenantId", "tenantName", "userId", "userName", "role", "version", "path"]) {
       const v = searchParams.get(k);
       if (v) qs.set(k, v);
     }
-    const res = await fetch(`${backendRoot(p.url)}/api/crm/metrics?${qs}`, {
+    const res = await fetch(`${backendRoot(p.url)}/api/crm/${insights ? "insights" : "metrics"}?${qs}`, {
       headers: { "x-api-key": p.secret },
       cache: "no-store",
     });

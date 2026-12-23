@@ -4,9 +4,9 @@
     "/api/cron/task-alerts": {
       "maxDuration": 300
     },
+    "/api/bills/analyze": {},
     "/api/brand-guides/file/[id]": {},
     "/api/agreements/[id]/pdf": {},
-    "/api/bills/analyze": {},
     "/api/cron/deactivate-expired-subscriptions": {
       "maxDuration": 300
     },

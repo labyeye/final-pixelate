@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
+import { UsageInsights } from "@/components/usage-insights";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -40,6 +41,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
   const [liveMin, setLiveMin] = useState("10");
   // Nest HR has one custom window (any number of minutes / hours / days) instead of the two preset rows.
   const single = product === "hrms";
+  const [view, setView] = useState<"live" | "insights">("live"); // insights: Nest HR only so far
   const [amount, setAmount] = useState("24");
   const [unit, setUnit] = useState("60"); // minutes per unit
   const windowMin = Math.max(1, Math.round((Number(amount) || 1) * Number(unit)));
@@ -66,11 +68,12 @@ export function ProductMetrics({ product, title }: { product: string; title: str
   }, [product, platform, range, liveMin, filters, single, windowMin]);
 
   useEffect(() => {
+    if (view !== "live") return;
     setLoading(true);
     load();
     const t = setInterval(load, REFRESH_MS);
     return () => clearInterval(t);
-  }, [load]);
+  }, [load, view]);
 
   const hourly: { hour: string; views: number; crashes: number }[] = data?.hourly ?? [];
   const maxViews = Math.max(1, ...hourly.map((h) => h.views));
@@ -88,8 +91,19 @@ export function ProductMetrics({ product, title }: { product: string; title: str
             Usage, errors and performance · refreshes every 30 s{data ? ` · updated ${new Date(data.generatedAt).toLocaleTimeString("en-IN")}` : ""}
           </p>
         </div>
-        <Button variant="outline" size="sm" onClick={load} className="border-2 border-black font-bold w-fit"><RefreshCw className="w-4 h-4 mr-1" /> Refresh</Button>
+        {view === "live" && <Button variant="outline" size="sm" onClick={load} className="border-2 border-black font-bold w-fit"><RefreshCw className="w-4 h-4 mr-1" /> Refresh</Button>}
       </div>
+
+      {single && (
+        <div className="flex border-2 border-black w-fit">
+          {([["live", "Live"], ["insights", "Behaviour, retention & marketing"]] as const).map(([k, label]) => (
+            <button key={k} onClick={() => setView(k)} aria-pressed={view === k} className={`px-4 py-2 text-sm font-black ${view === k ? "bg-black text-white" : "bg-white"}`}>{label}</button>
+          ))}
+        </div>
+      )}
+      {view === "insights" && <UsageInsights product={product} />}
+
+      {view === "live" && (<>
 
       <div className="flex flex-wrap gap-3">
         <div className="flex border-2 border-black">
@@ -312,8 +326,8 @@ export function ProductMetrics({ product, title }: { product: string; title: str
                   {data.events.map((e: any) => (
                     <TableRow key={e._id} className="text-xs">
                       <TableCell className="whitespace-nowrap">{new Date(e.ts).toLocaleString("en-IN")}</TableCell>
-                      <TableCell className={e.type === "page" ? "" : "text-red-600 font-black"}>{e.type}</TableCell>
-                      <TableCell className="font-bold">{e.path}</TableCell>
+                      <TableCell className={e.type === "crash" || e.type === "error" ? "text-red-600 font-black" : ""}>{e.type}</TableCell>
+                      <TableCell className="font-bold">{[e.path, e.label].filter(Boolean).join(" · ")}</TableCell>
                       <TableCell>{e.userName ?? e.userId ?? "—"}</TableCell>
                       <TableCell>{e.tenantName ?? e.tenantId ?? "—"}</TableCell>
                       <TableCell>{e.role ?? "—"}</TableCell>
@@ -367,6 +381,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
           )}
         </>
       )}
+      </>)}
     </div>
   );
 }

@@ -547,6 +547,12 @@ export const navGroups = [
         icon: Lock,
       },
       {
+        href: "/infrastructure",
+        label: "Servers & VPS",
+        adminOnly: true,
+        icon: BoxIcon,
+      },
+      {
         href: "/db-manager",
         label: "Database Manager",
         adminOnly: true,

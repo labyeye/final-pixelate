@@ -85,6 +85,8 @@ __turbopack_context__.s([
     ()=>listScheduled,
     "preview",
     ()=>preview,
+    "productDb",
+    ()=>productDb,
     "purgeDue",
     ()=>purgeDue,
     "restore",
@@ -151,7 +153,8 @@ const deletable = (product)=>product in SPECS;
 const URI_ENV = {
     hrms: "NESTHR_MONGO_URI",
     leads: "NESTLEADS_MONGO_URI",
-    gym: "NESTGYM_MONGO_URI"
+    gym: "NESTGYM_MONGO_URI",
+    play: "NESTPLAY_MONGO_URI"
 };
 const productDb = async (product, _oid)=>{
     const uri = process.env[URI_ENV[product]];
