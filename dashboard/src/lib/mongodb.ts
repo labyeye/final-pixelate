@@ -40,8 +40,24 @@ function ensureClientInitialized(): Promise<MongoClient> {
       return Promise.reject(new Error("MONGODB_URI is not defined."));
     }
 
-    client = new MongoClient(uri);
-    clientPromise = client.connect();
+    // Without these limits a dead connection keeps every request waiting forever.
+    const c = new MongoClient(uri, {
+      serverSelectionTimeoutMS: 8000,
+      connectTimeoutMS: 10000,
+      socketTimeoutMS: 45000,
+    });
+    client = c;
+    clientPromise = c.connect().catch((e) => {
+      // Forget the failed client so the next request connects again.
+      if (client === c) {
+        client = undefined;
+        clientPromise = undefined;
+        (global as any)._mongoClient = undefined;
+        (global as any)._mongoClientPromise = undefined;
+      }
+      c.close().catch(() => {});
+      throw e;
+    });
 
     try {
       (global as any)._mongoClient = client;

@@ -1,26 +1,7 @@
-[00:00:01.394] Server  LOG     — Checking connected product backends —
-[00:00:01.395] Server  LOG     ⚠️  Nest HR not configured — missing backend URL or secret
-[00:00:01.395] Server  LOG     ⚠️  Nest Academy not configured — missing backend URL or secret
-[00:00:01.395] Server  LOG     ⚠️  Nest Leads not configured — missing backend URL or secret
-[00:00:01.412] Server  LOG      ✓ Ready in 1121ms
-[00:00:10.374] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:01:42.572] Server  LOG        Reload env: .env
-[00:01:42.738] Server  LOG      ✓ Compiled in 74ms
-[00:01:44.557] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:02:52.558] Browser ERROR   Failed to load NestHR dashboard data {}
-[00:02:52.558] Browser ERROR   Failed to load NestHR dashboard data {}
-[00:03:28.619] Server  LOG      ✓ Compiled in 13ms
-[00:03:52.827] Browser ERROR   Failed to load NestHR dashboard data {}
-[00:03:53.004] Browser ERROR   Failed to load NestHR dashboard data {}
-[00:11:11.814] Server  LOG      ✓ Compiled in 0ms
-[00:39:05.851] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:40:15.563] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:51:22.822] Server  LOG      ✓ Compiled in 198ms
-[00:51:39.849] Browser ERROR   A component is changing an uncontrolled input to be controlled. This is likely caused by the value changing from undefined to a defined value, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components
-[00:52:13.257] Browser ERROR   A component is changing a controlled input to be uncontrolled. This is likely caused by the value changing from a defined to undefined, which should not happen. Decide between using a controlled or uncontrolled input element for the lifetime of the component. More info: https://react.dev/link/controlled-components
-[02:09:31.709] Server  LOG      ✓ Compiled in 58ms
-[02:09:37.775] Server  LOG      ✓ Compiled in 55ms
-[02:11:42.216] Server  LOG      ✓ Compiled in 36ms
-[02:12:54.818] Server  LOG      ✓ Compiled in 143ms
-[02:13:00.316] Server  LOG      ✓ Compiled in 74ms
-[02:13:06.670] Server  LOG      ✓ Compiled in 45ms
+[00:00:06.049] Server  LOG     — Checking connected product backends —
+[00:00:06.049] Server  LOG     ⚠️  Nest HR not configured — missing backend URL or secret
+[00:00:06.049] Server  LOG     ⚠️  Nest Academy not configured — missing backend URL or secret
+[00:00:06.049] Server  LOG     ⚠️  Nest Leads not configured — missing backend URL or secret
+[00:00:06.064] Server  LOG      ✓ Ready in 5.7s
+[00:00:52.292] Server  LOG     [2026-12-23T20:49:21.808Z] [INFO] [db-indexes] ensure_complete (2566ms) {"total":84}
+[11:15:59.114] Server  LOG      ✓ Compiled in 254ms

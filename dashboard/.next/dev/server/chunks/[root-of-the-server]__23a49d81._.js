@@ -1,0 +1,1707 @@
+module.exports = [
+"[externals]/next/dist/server/app-render/work-async-storage.external.js [external] (next/dist/server/app-render/work-async-storage.external.js, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("next/dist/server/app-render/work-async-storage.external.js", () => require("next/dist/server/app-render/work-async-storage.external.js"));
+
+module.exports = mod;
+}),
+"[externals]/next/dist/server/app-render/work-unit-async-storage.external.js [external] (next/dist/server/app-render/work-unit-async-storage.external.js, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("next/dist/server/app-render/work-unit-async-storage.external.js", () => require("next/dist/server/app-render/work-unit-async-storage.external.js"));
+
+module.exports = mod;
+}),
+"[externals]/next/dist/server/lib/incremental-cache/tags-manifest.external.js [external] (next/dist/server/lib/incremental-cache/tags-manifest.external.js, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("next/dist/server/lib/incremental-cache/tags-manifest.external.js", () => require("next/dist/server/lib/incremental-cache/tags-manifest.external.js"));
+
+module.exports = mod;
+}),
+"[externals]/next/dist/server/app-render/after-task-async-storage.external.js [external] (next/dist/server/app-render/after-task-async-storage.external.js, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("next/dist/server/app-render/after-task-async-storage.external.js", () => require("next/dist/server/app-render/after-task-async-storage.external.js"));
+
+module.exports = mod;
+}),
+"[externals]/node:async_hooks [external] (node:async_hooks, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("node:async_hooks", () => require("node:async_hooks"));
+
+module.exports = mod;
+}),
+"[externals]/next/dist/compiled/next-server/app-page-turbo.runtime.dev.js [external] (next/dist/compiled/next-server/app-page-turbo.runtime.dev.js, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("next/dist/compiled/next-server/app-page-turbo.runtime.dev.js", () => require("next/dist/compiled/next-server/app-page-turbo.runtime.dev.js"));
+
+module.exports = mod;
+}),
+"[externals]/mongodb [external] (mongodb, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("mongodb", () => require("mongodb"));
+
+module.exports = mod;
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/dsa.ts [middleware] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+/**
+ * Core DSA helpers for dashboard hot paths.
+ *
+ * Complexity notes:
+ * - Hash map indexing (`buildIndexMap`, `groupByMap`): O(n) build, O(1) lookup.
+ * - Binary search helpers (`lowerBound`, `upperBound`, `binarySearchBy`): O(log n) on sorted arrays.
+ * - Range slice (`rangeSliceByNumber`): O(log n + k) where k is number of matching items.
+ * - `RingBuffer`: O(1) push/evict circular buffer (avoids O(n) Array.shift()).
+ * - `topK`: O(n log k) binary min-heap extraction (beats O(n log n) full sort for small k).
+ * - `LruCache`: O(1) get/set with TTL eviction via Map insertion order.
+ */ __turbopack_context__.s([
+    "LruCache",
+    ()=>LruCache,
+    "RingBuffer",
+    ()=>RingBuffer,
+    "binarySearchBy",
+    ()=>binarySearchBy,
+    "buildIndexMap",
+    ()=>buildIndexMap,
+    "groupByMap",
+    ()=>groupByMap,
+    "lowerBound",
+    ()=>lowerBound,
+    "rangeSliceByNumber",
+    ()=>rangeSliceByNumber,
+    "topK",
+    ()=>topK,
+    "upperBound",
+    ()=>upperBound
+]);
+function buildIndexMap(items, getKey) {
+    const map = new Map();
+    if (!items) return map;
+    for(let i = 0; i < items.length; i++){
+        const item = items[i];
+        const key = getKey(item);
+        if (key !== null && key !== undefined && key !== "") {
+            map.set(key, item);
+        }
+    }
+    return map;
+}
+function groupByMap(items, getKey) {
+    const map = new Map();
+    if (!items) return map;
+    for(let i = 0; i < items.length; i++){
+        const item = items[i];
+        const key = getKey(item);
+        const bucket = map.get(key);
+        if (bucket) bucket.push(item);
+        else map.set(key, [
+            item
+        ]);
+    }
+    return map;
+}
+function lowerBound(sorted, target, keyFn) {
+    let lo = 0;
+    let hi = sorted.length;
+    while(lo < hi){
+        const mid = lo + hi >>> 1;
+        if (keyFn(sorted[mid]) < target) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
+function upperBound(sorted, target, keyFn) {
+    let lo = 0;
+    let hi = sorted.length;
+    while(lo < hi){
+        const mid = lo + hi >>> 1;
+        if (keyFn(sorted[mid]) <= target) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
+function binarySearchBy(sorted, target, keyFn) {
+    const idx = lowerBound(sorted, target, keyFn);
+    if (idx < sorted.length && keyFn(sorted[idx]) === target) return idx;
+    return -1;
+}
+function rangeSliceByNumber(sorted, min, max, keyFn) {
+    const start = lowerBound(sorted, min, keyFn);
+    const end = upperBound(sorted, max, keyFn);
+    return start < end ? sorted.slice(start, end) : [];
+}
+class RingBuffer {
+    maxSize;
+    buf;
+    head;
+    count;
+    constructor(maxSize){
+        this.maxSize = maxSize;
+        this.head = 0; // next write slot
+        this.count = 0;
+        if (maxSize < 1) throw new Error("RingBuffer maxSize must be >= 1");
+        this.buf = new Array(maxSize);
+    }
+    push(item) {
+        this.buf[this.head] = item;
+        this.head = (this.head + 1) % this.maxSize;
+        if (this.count < this.maxSize) this.count++;
+    }
+    get size() {
+        return this.count;
+    }
+    /** Returns up to `limit` newest items in newest-first order. O(min(limit, size)). */ toArrayNewestFirst(limit = this.count) {
+        const take = Math.max(0, Math.min(limit, this.count));
+        const out = new Array(take);
+        for(let i = 0; i < take; i++){
+            const idx = (this.head - 1 - i + this.maxSize) % this.maxSize;
+            out[i] = this.buf[idx];
+        }
+        return out;
+    }
+    clear() {
+        this.buf.fill(undefined);
+        this.head = 0;
+        this.count = 0;
+    }
+}
+function topK(items, k, scoreFn) {
+    if (!items || items.length === 0 || k <= 0) return [];
+    if (k >= items.length) {
+        return items.slice().sort((a, b)=>scoreFn(b) - scoreFn(a));
+    }
+    const heap = [];
+    const siftUp = (i)=>{
+        while(i > 0){
+            const p = i - 1 >>> 1;
+            if (heap[p].score <= heap[i].score) break;
+            const tmp = heap[p];
+            heap[p] = heap[i];
+            heap[i] = tmp;
+            i = p;
+        }
+    };
+    const siftDown = (i)=>{
+        const n = heap.length;
+        while(true){
+            let smallest = i;
+            const l = (i << 1) + 1;
+            const r = l + 1;
+            if (l < n && heap[l].score < heap[smallest].score) smallest = l;
+            if (r < n && heap[r].score < heap[smallest].score) smallest = r;
+            if (smallest === i) break;
+            const tmp = heap[smallest];
+            heap[smallest] = heap[i];
+            heap[i] = tmp;
+            i = smallest;
+        }
+    };
+    for(let i = 0; i < items.length; i++){
+        const item = items[i];
+        const score = scoreFn(item);
+        if (heap.length < k) {
+            heap.push({
+                item,
+                score
+            });
+            siftUp(heap.length - 1);
+        } else if (score > heap[0].score) {
+            heap[0] = {
+                item,
+                score
+            };
+            siftDown(0);
+        }
+    }
+    return heap.sort((a, b)=>b.score - a.score).map((e)=>e.item);
+}
+class LruCache {
+    maxEntries;
+    ttlMs;
+    store;
+    constructor(maxEntries, ttlMs = 0){
+        this.maxEntries = maxEntries;
+        this.ttlMs = ttlMs;
+        this.store = new Map();
+    }
+    get(key) {
+        const hit = this.store.get(key);
+        if (!hit) return undefined;
+        if (this.ttlMs > 0 && Date.now() > hit.expiresAt) {
+            this.store.delete(key);
+            return undefined;
+        }
+        // Refresh recency in O(1)
+        this.store.delete(key);
+        this.store.set(key, hit);
+        return hit.value;
+    }
+    set(key, value) {
+        if (this.store.has(key)) this.store.delete(key);
+        else if (this.store.size >= this.maxEntries) {
+            const oldest = this.store.keys().next().value;
+            if (oldest !== undefined) this.store.delete(oldest);
+        }
+        this.store.set(key, {
+            value,
+            expiresAt: this.ttlMs > 0 ? Date.now() + this.ttlMs : Infinity
+        });
+    }
+    delete(key) {
+        this.store.delete(key);
+    }
+    clear() {
+        this.store.clear();
+    }
+}
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/logger.ts [middleware] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "createRequestId",
+    ()=>createRequestId,
+    "getRecentLogs",
+    ()=>getRecentLogs,
+    "logger",
+    ()=>logger,
+    "withApiLogging",
+    ()=>withApiLogging
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$dsa$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/dsa.ts [middleware] (ecmascript)");
+;
+const LEVEL_WEIGHT = {
+    debug: 10,
+    info: 20,
+    warn: 30,
+    error: 40
+};
+const REDACT_KEYS = new Set([
+    "password",
+    "pass",
+    "token",
+    "authorization",
+    "secret",
+    "apikey",
+    "api_key",
+    "cookie",
+    "otp",
+    "hash",
+    "pin",
+    "creditcard",
+    "cvv",
+    "logo",
+    "photo",
+    "thumbnailbase64"
+]);
+function getMinLevel() {
+    const env = (process.env.LOG_LEVEL || "").toLowerCase();
+    if (env === "debug" || env === "info" || env === "warn" || env === "error") {
+        return env;
+    }
+    return ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : "debug";
+}
+function sanitize(value, depth = 0) {
+    if (depth > 4) return "[truncated]";
+    if (value === null || value === undefined) return value;
+    if (typeof value === "string") {
+        return value.length > 500 ? `${value.slice(0, 500)}…` : value;
+    }
+    if (typeof value !== "object") return value;
+    if (Array.isArray(value)) {
+        return value.slice(0, 20).map((v)=>sanitize(v, depth + 1));
+    }
+    const out = {};
+    for (const [k, v] of Object.entries(value)){
+        if (REDACT_KEYS.has(k.toLowerCase())) {
+            out[k] = "[redacted]";
+        } else {
+            out[k] = sanitize(v, depth + 1);
+        }
+    }
+    return out;
+}
+function serializeError(err) {
+    if (!err) return undefined;
+    if (err instanceof Error) {
+        return {
+            name: err.name,
+            message: err.message,
+            stack: ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : err.stack
+        };
+    }
+    return {
+        message: String(err)
+    };
+}
+// Keep last 500 entries in an O(1) circular buffer (survives Next.js dev hot reload via globalThis).
+const g = globalThis;
+const logRing = g.__pnLogRing ??= new __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$dsa$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["RingBuffer"](500);
+function write(level, scope, event, fields) {
+    if (LEVEL_WEIGHT[level] < LEVEL_WEIGHT[getMinLevel()]) return;
+    const entry = {
+        timestamp: new Date().toISOString(),
+        level,
+        scope,
+        event,
+        ...fields?.requestId ? {
+            requestId: fields.requestId
+        } : {},
+        ...fields?.method ? {
+            method: fields.method
+        } : {},
+        ...fields?.path ? {
+            path: fields.path
+        } : {},
+        ...fields?.status !== undefined ? {
+            status: fields.status
+        } : {},
+        ...fields?.durationMs !== undefined ? {
+            durationMs: fields.durationMs
+        } : {},
+        ...fields?.userId ? {
+            userId: fields.userId
+        } : {},
+        ...fields?.meta ? {
+            meta: sanitize(fields.meta)
+        } : {},
+        ...fields?.error ? {
+            error: serializeError(fields.error)
+        } : {}
+    };
+    logRing.push(entry);
+    const line = ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : `[${entry.timestamp}] [${level.toUpperCase()}] [${scope}] ${event}${entry.method ? ` ${entry.method} ${entry.path || ""}` : ""}${entry.status !== undefined ? ` -> ${entry.status}` : ""}${entry.durationMs !== undefined ? ` (${entry.durationMs}ms)` : ""}${entry.meta ? ` ${JSON.stringify(entry.meta)}` : ""}${entry.error ? ` | ERR: ${entry.error.message}` : ""}`;
+    if (level === "error") console.error(line);
+    else if (level === "warn") console.warn(line);
+    else console.log(line);
+}
+const logger = {
+    debug: (scope, event, fields)=>write("debug", scope, event, fields),
+    info: (scope, event, fields)=>write("info", scope, event, fields),
+    warn: (scope, event, fields)=>write("warn", scope, event, fields),
+    error: (scope, event, fields)=>write("error", scope, event, fields)
+};
+function getRecentLogs(opts) {
+    const limit = Math.max(1, Math.min(opts?.limit ?? 100, 500));
+    const raw = logRing.toArrayNewestFirst(500);
+    if (!opts?.level && !opts?.scope) return raw.slice(0, limit);
+    const scopeFilter = opts.scope?.toLowerCase();
+    const minWeight = opts.level ? LEVEL_WEIGHT[opts.level] : 0;
+    const out = [];
+    for(let i = 0; i < raw.length && out.length < limit; i++){
+        const e = raw[i];
+        if (minWeight && LEVEL_WEIGHT[e.level] < minWeight) continue;
+        if (scopeFilter && !e.scope.toLowerCase().includes(scopeFilter)) continue;
+        out.push(e);
+    }
+    return out;
+}
+function createRequestId() {
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+function withApiLogging(scope, handler) {
+    return async (...args)=>{
+        const req = args[0];
+        const start = Date.now();
+        const requestId = req.headers.get("x-request-id") || createRequestId();
+        let path = "/";
+        try {
+            path = new URL(req.url).pathname;
+        } catch  {}
+        const method = req.method;
+        try {
+            const res = await handler(...args);
+            const durationMs = Date.now() - start;
+            const status = res.status;
+            const level = status >= 500 ? "error" : status >= 400 ? "warn" : "info";
+            write(level, scope, "request_complete", {
+                requestId,
+                method,
+                path,
+                status,
+                durationMs
+            });
+            res.headers.set("x-request-id", requestId);
+            return res;
+        } catch (error) {
+            const durationMs = Date.now() - start;
+            write("error", scope, "request_error", {
+                requestId,
+                method,
+                path,
+                status: 500,
+                durationMs,
+                error
+            });
+            throw error;
+        }
+    };
+}
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/db-indexes.ts [middleware] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "ensureDbIndexes",
+    ()=>ensureDbIndexes
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/logger.ts [middleware] (ecmascript)");
+;
+const g = globalThis;
+function ensureDbIndexes(db) {
+    if (g.__pnIndexesEnsured) return;
+    g.__pnIndexesEnsured = true;
+    const start = Date.now();
+    const specs = [
+        // Expenses & Fixed Expenses
+        {
+            collection: "expenses",
+            index: {
+                date: -1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "expenses",
+            index: {
+                category: 1,
+                date: -1
+            }
+        },
+        {
+            collection: "expenses",
+            index: {
+                status: 1,
+                date: -1
+            }
+        },
+        {
+            collection: "expenses",
+            index: {
+                fixedExpenseId: 1,
+                fixedExpenseMonth: 1
+            }
+        },
+        {
+            collection: "fixedExpenses",
+            index: {
+                active: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "fixedExpenses",
+            index: {
+                "payments.month": 1
+            }
+        },
+        // Invoices, Projects, Clients
+        {
+            collection: "invoices",
+            index: {
+                createdAt: -1,
+                _id: -1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                status: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                invoiceNo: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                projectId: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                quotationId: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                retainerId: 1,
+                billingPeriod: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                renewalDate: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                whatsapp_message_id: 1
+            }
+        },
+        {
+            collection: "projects",
+            index: {
+                status: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "projects",
+            index: {
+                clientId: 1
+            }
+        },
+        {
+            collection: "projects",
+            index: {
+                createdAt: -1,
+                _id: -1
+            }
+        },
+        {
+            collection: "projects",
+            index: {
+                quotationId: 1
+            }
+        },
+        {
+            collection: "projects",
+            index: {
+                "assignees.id": 1
+            }
+        },
+        {
+            collection: "clients",
+            index: {
+                name: 1
+            }
+        },
+        // Users & Audit Logs
+        {
+            collection: "users",
+            index: {
+                email: 1
+            }
+        },
+        {
+            collection: "users",
+            index: {
+                jobRole: 1,
+                name: 1
+            }
+        },
+        {
+            collection: "audit_logs",
+            index: {
+                at: -1
+            }
+        },
+        {
+            collection: "audit_logs",
+            index: {
+                entityType: 1,
+                entityId: 1
+            }
+        },
+        // Reels & Work Gallery
+        {
+            collection: "reels",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "workGallery",
+            index: {
+                showOn: 1,
+                createdAt: -1
+            }
+        },
+        // Tasks, milestones and other project records
+        {
+            collection: "tasks",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "tasks",
+            index: {
+                assigneeId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "tasks",
+            index: {
+                projectId: 1
+            }
+        },
+        {
+            collection: "milestones",
+            index: {
+                projectId: 1,
+                dueDate: 1
+            }
+        },
+        {
+            collection: "milestones",
+            index: {
+                ownerId: 1,
+                dueDate: 1
+            }
+        },
+        {
+            collection: "deliverables",
+            index: {
+                projectId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "deliverables",
+            index: {
+                createdBy: 1,
+                updatedAt: -1
+            }
+        },
+        {
+            collection: "time_entries",
+            index: {
+                employeeId: 1,
+                date: -1
+            }
+        },
+        {
+            collection: "time_entries",
+            index: {
+                projectId: 1,
+                date: -1
+            }
+        },
+        {
+            collection: "project_action_logs",
+            index: {
+                projectId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "project_action_logs",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "journey_events",
+            index: {
+                "metadata.projectId": 1,
+                type: 1
+            }
+        },
+        {
+            collection: "journey_events",
+            index: {
+                "metadata.quotationId": 1
+            }
+        },
+        // Quotations, onboarding, approvals (looked up by `clientId` or the older `client`)
+        {
+            collection: "quotations",
+            index: {
+                createdAt: -1,
+                _id: -1
+            }
+        },
+        {
+            collection: "quotations",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "quotations",
+            index: {
+                client: 1
+            }
+        },
+        {
+            collection: "quotations",
+            index: {
+                projectId: 1
+            }
+        },
+        {
+            collection: "onboardings",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "onboardings",
+            index: {
+                client: 1
+            }
+        },
+        {
+            collection: "nda_approvals",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "nda_approvals",
+            index: {
+                client: 1
+            }
+        },
+        {
+            collection: "brand_guides",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        // Sales and support
+        {
+            collection: "leads",
+            index: {
+                stage: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "leads",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "deals",
+            index: {
+                stage: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "deals",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "activities",
+            index: {
+                entityType: 1,
+                entityId: 1,
+                at: -1
+            }
+        },
+        {
+            collection: "enquiries",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                source: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                hrmsTicketId: 1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                nestleadsTicketId: 1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                nestgymTicketId: 1
+            }
+        },
+        {
+            collection: "reviews",
+            index: {
+                approved: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "reviews",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "bookings",
+            index: {
+                createdAt: -1
+            }
+        },
+        // Payments
+        {
+            collection: "payments",
+            index: {
+                receivedAt: -1
+            }
+        },
+        {
+            collection: "payment_links",
+            index: {
+                token: 1
+            }
+        },
+        {
+            collection: "payment_proofs",
+            index: {
+                invoiceId: 1,
+                status: 1
+            }
+        },
+        {
+            collection: "retainers",
+            index: {
+                status: 1,
+                billingDay: 1
+            }
+        },
+        {
+            collection: "portal_passes",
+            index: {
+                codeHash: 1
+            }
+        },
+        // WhatsApp: the webhook looks up every message by its id
+        {
+            collection: "whatsapp_messages",
+            index: {
+                messageId: 1
+            }
+        },
+        {
+            collection: "whatsapp_messages",
+            index: {
+                phone: 1,
+                timestamp: 1
+            }
+        },
+        {
+            collection: "whatsapp_messages",
+            index: {
+                timestamp: -1
+            }
+        },
+        {
+            collection: "whatsapp_messages",
+            index: {
+                campaignId: 1,
+                status: 1
+            }
+        },
+        {
+            collection: "whatsapp_templates",
+            index: {
+                name: 1
+            }
+        },
+        // Sessions, notifications and logs
+        {
+            collection: "auth_sessions",
+            index: {
+                userId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "auth_sessions",
+            index: {
+                revoked: 1,
+                exp: 1
+            }
+        },
+        {
+            collection: "notifications",
+            index: {
+                userId: 1,
+                readAt: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "erp_events",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "data_changes",
+            index: {
+                at: -1
+            }
+        },
+        {
+            collection: "data_changes",
+            index: {
+                entity: 1,
+                at: -1
+            }
+        },
+        // Careers and media
+        {
+            collection: "applications",
+            index: {
+                jobId: 1,
+                appliedAt: -1
+            }
+        },
+        {
+            collection: "photos",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "meetings",
+            index: {
+                startAt: -1
+            }
+        },
+        {
+            collection: "content_items",
+            index: {
+                clientId: 1,
+                scheduledAt: 1
+            }
+        }
+    ];
+    Promise.allSettled(specs.map((s)=>db.collection(s.collection).createIndex(s.index, {
+            background: true,
+            ...s.unique ? {
+                unique: true
+            } : {}
+        }))).then((results)=>{
+        const failed = results.filter((r)=>r.status === "rejected");
+        if (failed.length > 0) {
+            __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["logger"].warn("db-indexes", "ensure_partial", {
+                durationMs: Date.now() - start,
+                meta: {
+                    total: specs.length,
+                    failed: failed.length
+                }
+            });
+        } else {
+            __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["logger"].info("db-indexes", "ensure_complete", {
+                durationMs: Date.now() - start,
+                meta: {
+                    total: specs.length
+                }
+            });
+        }
+    }).catch((error)=>{
+        __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["logger"].error("db-indexes", "ensure_failed", {
+            error
+        });
+    });
+}
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/mongodb.ts [middleware] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "closeMongoClient",
+    ()=>closeMongoClient,
+    "default",
+    ()=>__TURBOPACK__default__export__,
+    "getDb",
+    ()=>getDb,
+    "getMongoClient",
+    ()=>getMongoClient
+]);
+var __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__ = __turbopack_context__.i("[externals]/mongodb [external] (mongodb, cjs)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$db$2d$indexes$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/db-indexes.ts [middleware] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/logger.ts [middleware] (ecmascript)");
+;
+;
+;
+const uri = process.env.MONGODB_URI || process.env.MONGO_URI || "";
+const defaultDbFromEnv = process.env.MONGODB_DB || process.env.MONGO_DB;
+if (!uri) {
+    console.warn("MONGODB_URI is not set. MongoDB operations will fail until it's provided.");
+}
+let client = global._mongoClient;
+let clientPromise = global._mongoClientPromise;
+function parseDbNameFromUri(connectionString) {
+    if (!connectionString) return undefined;
+    const withoutQuery = connectionString.split("?")[0];
+    const lastSlash = withoutQuery.lastIndexOf("/");
+    if (lastSlash === -1) return undefined;
+    const db = withoutQuery.substring(lastSlash + 1);
+    return db || undefined;
+}
+function ensureClientInitialized() {
+    if (!client) {
+        if (!uri) {
+            return Promise.reject(new Error("MONGODB_URI is not defined."));
+        }
+        // Without these limits a dead connection keeps every request waiting forever.
+        const c = new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["MongoClient"](uri, {
+            serverSelectionTimeoutMS: 8000,
+            connectTimeoutMS: 10000,
+            socketTimeoutMS: 45000
+        });
+        client = c;
+        clientPromise = c.connect().catch((e)=>{
+            // Forget the failed client so the next request connects again.
+            if (client === c) {
+                client = undefined;
+                clientPromise = undefined;
+                global._mongoClient = undefined;
+                global._mongoClientPromise = undefined;
+            }
+            c.close().catch(()=>{});
+            throw e;
+        });
+        try {
+            global._mongoClient = client;
+            global._mongoClientPromise = clientPromise;
+        } catch (e) {}
+    }
+    return clientPromise;
+}
+async function getMongoClient() {
+    return ensureClientInitialized();
+}
+async function getDb(dbName) {
+    const conn = await ensureClientInitialized();
+    const dbFromUri = parseDbNameFromUri(uri);
+    const name = dbName || defaultDbFromEnv || dbFromUri || "admin";
+    const db = conn.db(name);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$db$2d$indexes$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["ensureDbIndexes"])(db);
+    return db;
+}
+async function closeMongoClient() {
+    if (!client) return;
+    __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["logger"].info("mongodb", "closing_client");
+    try {
+        await client.close();
+    } finally{
+        client = undefined;
+        clientPromise = undefined;
+        try {
+            global._mongoClient = undefined;
+            global._mongoClientPromise = undefined;
+        } catch (e) {}
+    }
+}
+const __TURBOPACK__default__export__ = getDb;
+}),
+"[externals]/crypto [external] (crypto, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("crypto", () => require("crypto"));
+
+module.exports = mod;
+}),
+"[externals]/buffer [external] (buffer, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("buffer", () => require("buffer"));
+
+module.exports = mod;
+}),
+"[externals]/stream [external] (stream, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("stream", () => require("stream"));
+
+module.exports = mod;
+}),
+"[externals]/util [external] (util, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("util", () => require("util"));
+
+module.exports = mod;
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/auth.ts [middleware] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "default",
+    ()=>__TURBOPACK__default__export__,
+    "hashPassword",
+    ()=>hashPassword,
+    "signToken",
+    ()=>signToken,
+    "verifyPassword",
+    ()=>verifyPassword,
+    "verifyPasswordAsync",
+    ()=>verifyPasswordAsync,
+    "verifyToken",
+    ()=>verifyToken
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$bcryptjs$2f$index$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/node_modules/bcryptjs/index.js [middleware] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$jsonwebtoken$2f$index$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/node_modules/jsonwebtoken/index.js [middleware] (ecmascript)");
+;
+;
+function getJwtSecret() {
+    const secret = process.env.JWT_SECRET?.trim();
+    if (!secret) {
+        throw new Error("JWT_SECRET is not configured");
+    }
+    return secret;
+}
+function hashPassword(password) {
+    return __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$bcryptjs$2f$index$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__["default"].hashSync(password, 10);
+}
+function verifyPassword(password, hash) {
+    return __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$bcryptjs$2f$index$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__["default"].compareSync(password, hash);
+}
+async function verifyPasswordAsync(password, hash) {
+    return __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$bcryptjs$2f$index$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__["default"].compare(password, hash);
+}
+function signToken(payload, opts = {}) {
+    return __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$jsonwebtoken$2f$index$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__["default"].sign(payload, getJwtSecret(), {
+        expiresIn: "7d",
+        ...opts
+    });
+}
+function verifyToken(token) {
+    try {
+        return __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$jsonwebtoken$2f$index$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__["default"].verify(token, getJwtSecret());
+    } catch (e) {
+        return null;
+    }
+}
+const __TURBOPACK__default__export__ = {
+    hashPassword,
+    verifyPassword,
+    signToken,
+    verifyToken
+};
+}),
+"[externals]/events [external] (events, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("events", () => require("events"));
+
+module.exports = mod;
+}),
+"[externals]/url [external] (url, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("url", () => require("url"));
+
+module.exports = mod;
+}),
+"[externals]/fs [external] (fs, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("fs", () => require("fs"));
+
+module.exports = mod;
+}),
+"[externals]/http [external] (http, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("http", () => require("http"));
+
+module.exports = mod;
+}),
+"[externals]/https [external] (https, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("https", () => require("https"));
+
+module.exports = mod;
+}),
+"[externals]/zlib [external] (zlib, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("zlib", () => require("zlib"));
+
+module.exports = mod;
+}),
+"[externals]/net [external] (net, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("net", () => require("net"));
+
+module.exports = mod;
+}),
+"[externals]/dns [external] (dns, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("dns", () => require("dns"));
+
+module.exports = mod;
+}),
+"[externals]/os [external] (os, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("os", () => require("os"));
+
+module.exports = mod;
+}),
+"[externals]/path [external] (path, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("path", () => require("path"));
+
+module.exports = mod;
+}),
+"[externals]/tls [external] (tls, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("tls", () => require("tls"));
+
+module.exports = mod;
+}),
+"[externals]/child_process [external] (child_process, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("child_process", () => require("child_process"));
+
+module.exports = mod;
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/security.ts [middleware] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "LOCK_MS",
+    ()=>LOCK_MS,
+    "MAX_FAILS",
+    ()=>MAX_FAILS,
+    "audit",
+    ()=>audit,
+    "clientInfo",
+    ()=>clientInfo,
+    "findUserById",
+    ()=>findUserById,
+    "hashBackup",
+    ()=>hashBackup,
+    "hashOtp",
+    ()=>hashOtp,
+    "isRevoked",
+    ()=>isRevoked,
+    "issueLogin",
+    ()=>issueLogin,
+    "newBackupCodes",
+    ()=>newBackupCodes,
+    "newOtp",
+    ()=>newOtp,
+    "newSecret",
+    ()=>newSecret,
+    "normCode",
+    ()=>normCode,
+    "otpauthUrl",
+    ()=>otpauthUrl,
+    "passwordProblem",
+    ()=>passwordProblem,
+    "revokeSessions",
+    ()=>revokeSessions,
+    "seal",
+    ()=>seal,
+    "sendOtpMail",
+    ()=>sendOtpMail,
+    "unseal",
+    ()=>unseal,
+    "usersCol",
+    ()=>usersCol,
+    "verifyTotp",
+    ()=>verifyTotp
+]);
+var __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__ = __turbopack_context__.i("[externals]/crypto [external] (crypto, cjs)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$nodemailer$2f$lib$2f$nodemailer$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/node_modules/nodemailer/lib/nodemailer.js [middleware] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__ = __turbopack_context__.i("[externals]/mongodb [external] (mongodb, cjs)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/mongodb.ts [middleware] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$auth$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/auth.ts [middleware] (ecmascript)");
+;
+;
+;
+;
+;
+const MAX_FAILS = 3;
+const LOCK_MS = 15 * 60 * 1000;
+// ---- TOTP (RFC 6238, SHA-1, 6 digits, 30s) -----------------------------------------------------------
+const B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+function newSecret() {
+    let bits = "", out = "";
+    for (const x of __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].randomBytes(20))bits += x.toString(2).padStart(8, "0");
+    for(let i = 0; i < 160; i += 5)out += B32[parseInt(bits.slice(i, i + 5), 2)];
+    return out;
+}
+const b32dec = (s)=>{
+    let bits = "";
+    for (const c of s)bits += B32.indexOf(c).toString(2).padStart(5, "0");
+    const out = [];
+    for(let i = 0; i + 8 <= bits.length; i += 8)out.push(parseInt(bits.slice(i, i + 8), 2));
+    return Buffer.from(out);
+};
+function hotp(secret, counter) {
+    const buf = Buffer.alloc(8);
+    buf.writeBigUInt64BE(BigInt(counter));
+    const h = __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].createHmac("sha1", b32dec(secret)).update(buf).digest();
+    const o = h[19] & 15;
+    const n = (h[o] & 0x7f) << 24 | h[o + 1] << 16 | h[o + 2] << 8 | h[o + 3];
+    return String(n % 1_000_000).padStart(6, "0");
+}
+function verifyTotp(secret, code) {
+    const s = String(code).replace(/\s/g, "");
+    if (!/^\d{6}$/.test(s)) return false;
+    const c = Math.floor(Date.now() / 30000);
+    return [
+        -1,
+        0,
+        1
+    ].some((d)=>hotp(secret, c + d) === s); // one step of clock drift either way
+}
+const otpauthUrl = (secret, email)=>`otpauth://totp/${encodeURIComponent("Pixelate Nest CRM:" + email)}?secret=${secret}&issuer=${encodeURIComponent("Pixelate Nest CRM")}`;
+// ---- secrets at rest (AES-256-GCM, key derived from JWT_SECRET) ----------------------------------------
+const KEY = ()=>{
+    const secret = process.env.JWT_SECRET?.trim();
+    if (!secret) throw new Error("JWT_SECRET is not configured");
+    return __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].createHash("sha256").update("totp:" + secret).digest();
+};
+function seal(text) {
+    const iv = __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].randomBytes(12);
+    const c = __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].createCipheriv("aes-256-gcm", KEY(), iv);
+    const enc = Buffer.concat([
+        c.update(text, "utf8"),
+        c.final()
+    ]);
+    return Buffer.concat([
+        iv,
+        c.getAuthTag(),
+        enc
+    ]).toString("base64url");
+}
+function unseal(token) {
+    const b = Buffer.from(token, "base64url");
+    const d = __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].createDecipheriv("aes-256-gcm", KEY(), b.subarray(0, 12));
+    d.setAuthTag(b.subarray(12, 28));
+    return Buffer.concat([
+        d.update(b.subarray(28)),
+        d.final()
+    ]).toString("utf8");
+}
+// ---- backup codes ----------------------------------------------------------------------------------------
+const sha = (s)=>__TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].createHash("sha256").update(s).digest("hex");
+const normCode = (s)=>String(s).toLowerCase().replace(/[^a-f0-9]/g, "");
+function newBackupCodes() {
+    const codes = Array.from({
+        length: 8
+    }, ()=>__TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].randomBytes(4).toString("hex"));
+    return {
+        plain: codes.map((c)=>`${c.slice(0, 4)}-${c.slice(4)}`),
+        hashes: codes.map(sha)
+    };
+}
+const hashBackup = (s)=>sha(normCode(s));
+async function usersCol() {
+    return (await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["getDb"])()).collection("users");
+}
+async function findUserById(id) {
+    const ids = [
+        String(id)
+    ];
+    if (__TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"].isValid(String(id))) ids.push(new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"](String(id)));
+    return (await usersCol()).findOne({
+        _id: {
+            $in: ids
+        }
+    });
+}
+const newOtp = ()=>String(__TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].randomInt(0, 1_000_000)).padStart(6, "0");
+const hashOtp = (otp)=>sha("otp:" + otp);
+async function sendOtpMail(to, name, otp) {
+    const { EMAIL, APP_PASSWORD } = process.env;
+    if (!EMAIL || !APP_PASSWORD) throw new Error("EMAIL/APP_PASSWORD not set");
+    await __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$nodemailer$2f$lib$2f$nodemailer$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__["default"].createTransport({
+        service: "gmail",
+        auth: {
+            user: EMAIL,
+            pass: APP_PASSWORD
+        }
+    }).sendMail({
+        from: `Pixelate Nest <${EMAIL}>`,
+        to,
+        subject: "Your Pixelate Nest unlock code",
+        html: `<p>Hi ${String(name || "there").replace(/[<>&]/g, "")},</p><p>Your code to unlock your CRM account is <b style="font-size:20px;letter-spacing:3px">${otp}</b>. It is valid for 10 minutes.</p><p>If you did not try to sign in, ignore this email and consider changing your password.</p>`
+    });
+}
+function passwordProblem(p) {
+    if (typeof p !== "string" || p.length < 8) return "Use at least 8 characters";
+    if (!/[a-z]/.test(p) || !/[A-Z]/.test(p)) return "Use both upper and lower case letters";
+    if (!/\d/.test(p)) return "Add at least one number";
+    return null;
+}
+async function audit(type, email, message, extra = {}) {
+    try {
+        await (await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["getDb"])()).collection("erp_events").insertOne({
+            type,
+            email,
+            details: {
+                message,
+                ...extra
+            },
+            createdAt: new Date()
+        });
+    } catch  {}
+}
+const clientInfo = (req)=>({
+        ip: (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || req.headers.get("x-real-ip") || "",
+        ua: (req.headers.get("user-agent") || "").slice(0, 200)
+    });
+const revoked = ()=>global._revokedSids ??= new Set();
+async function loadRevoked() {
+    if (global._revokedLoaded) return;
+    global._revokedLoaded = true;
+    try {
+        const rows = await (await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["getDb"])()).collection("auth_sessions").find({
+            revoked: true,
+            exp: {
+                $gt: new Date()
+            }
+        }, {
+            projection: {
+                sid: 1
+            }
+        }).toArray();
+        rows.forEach((r)=>revoked().add(r.sid));
+    } catch  {
+        global._revokedLoaded = false;
+    }
+}
+loadRevoked();
+const isRevoked = (sid)=>!!sid && revoked().has(sid);
+async function revokeSessions(userId, opts = {}) {
+    const col = (await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["getDb"])()).collection("auth_sessions");
+    const q = {
+        userId: String(userId),
+        revoked: {
+            $ne: true
+        },
+        exp: {
+            $gt: new Date()
+        }
+    };
+    if (opts.sid) q.sid = opts.sid;
+    if (opts.exceptSid) q.sid = {
+        $ne: opts.exceptSid
+    };
+    const rows = await col.find(q, {
+        projection: {
+            sid: 1
+        }
+    }).toArray();
+    rows.forEach((r)=>revoked().add(r.sid));
+    await col.updateMany(q, {
+        $set: {
+            revoked: true,
+            revokedAt: new Date()
+        }
+    });
+    return rows.length;
+}
+async function issueLogin(u, req, method) {
+    const sid = __TURBOPACK__imported__module__$5b$externals$5d2f$crypto__$5b$external$5d$__$28$crypto$2c$__cjs$29$__["default"].randomUUID();
+    const { ip, ua } = clientInfo(req);
+    const db = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["getDb"])();
+    await db.collection("auth_sessions").insertOne({
+        sid,
+        userId: String(u._id),
+        email: u.email,
+        ip,
+        ua,
+        method,
+        createdAt: new Date(),
+        exp: new Date(Date.now() + 7 * 864e5)
+    });
+    await db.collection("users").updateOne({
+        _id: u._id
+    }, {
+        $set: {
+            loginFailed: 0
+        },
+        $unset: {
+            loginLockUntil: "",
+            unlockOtp: "",
+            loginOtp: ""
+        }
+    });
+    await audit("login", u.email, method === "passkey" ? "User logged in (passkey)" : method === "2fa" ? "User logged in (2FA)" : method === "trusted-device" ? "User logged in (trusted device)" : method === "otp" ? "User logged in (WhatsApp OTP)" : "User logged in", {
+        ip,
+        ua,
+        userId: u._id,
+        adminName: u.name
+    });
+    const token = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$auth$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["signToken"])({
+        id: u._id,
+        email: u.email,
+        role: u.role,
+        clientId: u.clientId,
+        sid
+    });
+    return {
+        token,
+        user: {
+            id: u._id,
+            email: u.email,
+            name: u.name,
+            role: u.role,
+            allowedPages: u.allowedPages,
+            clientId: u.clientId
+        }
+    };
+}
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/change-log.ts [middleware] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "recordChange",
+    ()=>recordChange,
+    "redact",
+    ()=>redact
+]);
+var __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__ = __turbopack_context__.i("[externals]/mongodb [external] (mongodb, cjs)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/mongodb.ts [middleware] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$auth$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/auth.ts [middleware] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$security$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/security.ts [middleware] (ecmascript)");
+;
+;
+;
+;
+// Sign-ins have their own audit; the rest is machine traffic, not a person editing data.
+const SKIP = /^\/api\/(auth|telemetry|whatsapp-webhook|cron|ai|db-manager)(\/|$)/;
+const SECRET = /pass|token|secret|otp|api_?key|credential|^(code|pin)$/i;
+function redact(value, depth = 0) {
+    if (typeof value === "string") return value.length > 300 ? `${value.slice(0, 80)}… (${value.length} chars)` : value;
+    if (!value || typeof value !== "object") return value;
+    if (value instanceof Date) return value.toISOString();
+    if (typeof value.toHexString === "function") return value.toHexString();
+    if (depth > 3) return "…";
+    if (Array.isArray(value)) return value.slice(0, 50).map((v)=>redact(v, depth + 1));
+    return Object.fromEntries(Object.entries(value).map(([k, v])=>[
+            k,
+            SECRET.test(k) ? "[hidden]" : redact(v, depth + 1)
+        ]));
+}
+async function recordChange(request) {
+    const { method } = request;
+    if (![
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE"
+    ].includes(method)) return;
+    const url = new URL(request.url);
+    if (SKIP.test(url.pathname)) return;
+    try {
+        const db = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["getDb"])();
+        const parts = url.pathname.split("/").slice(2);
+        const entity = parts[0] || "api";
+        const recordId = parts.find((p)=>p.length === 24 && __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"].isValid(p)) || url.searchParams.get("id") || "";
+        const isId = recordId.length === 24 && __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"].isValid(recordId);
+        const token = (request.headers.get("authorization") || "").replace("Bearer ", "");
+        const who = token ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$auth$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["verifyToken"])(token) : null;
+        const userId = String(who?.id || "");
+        const user = userId.length === 24 && __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"].isValid(userId) ? await db.collection("users").findOne({
+            _id: new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"](userId)
+        }, {
+            projection: {
+                name: 1,
+                email: 1
+            }
+        }) : null;
+        let body = null;
+        if ((request.headers.get("content-type") || "").includes("application/json")) body = await request.clone().json().catch(()=>null);
+        const before = isId ? await db.collection(entity.replace(/-/g, "_")).findOne({
+            _id: new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"](recordId)
+        }) : null;
+        // for an edit keep only the fields that really changed: old value -> new value
+        const changes = before && body && method !== "DELETE" ? Object.keys(body).filter((k)=>k !== "_id" && JSON.stringify(redact(before[k]) ?? null) !== JSON.stringify(redact(body[k]) ?? null)).map((k)=>({
+                field: k,
+                from: SECRET.test(k) ? "[hidden]" : redact(before[k]) ?? null,
+                to: SECRET.test(k) ? "[hidden]" : redact(body[k])
+            })) : [];
+        await db.collection("data_changes").insertOne({
+            at: new Date(),
+            userId,
+            userName: user?.name || user?.email || who?.email || "Not signed in",
+            role: who?.role || "",
+            ...(0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$security$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["clientInfo"])(request),
+            method,
+            path: url.pathname,
+            entity,
+            recordId,
+            label: String(before?.title || before?.name || before?.invoiceNo || body?.title || body?.name || body?.invoiceNo || ""),
+            changes,
+            data: method === "DELETE" ? redact(before) : before ? null : redact(body)
+        });
+    } catch (e) {
+        // logging must never stop the actual request
+        console.error("[change-log]", e);
+    }
+}
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/proxy.ts [middleware] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "config",
+    ()=>config,
+    "proxy",
+    ()=>proxy
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$next$2f$server$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/node_modules/next/server.js [middleware] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$change$2d$log$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/change-log.ts [middleware] (ecmascript)");
+;
+;
+async function proxy(request) {
+    if (request.nextUrl.pathname.startsWith("/api/public/")) {
+        const response = __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$next$2f$server$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__["NextResponse"].next();
+        response.headers.set("Access-Control-Allow-Origin", "*");
+        response.headers.set("Access-Control-Allow-Methods", "GET, OPTIONS");
+        response.headers.set("Access-Control-Allow-Headers", "Content-Type");
+        response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=600");
+        return response;
+    }
+    // Runs before the route handler, so the record is still in its old state here.
+    await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$change$2d$log$2e$ts__$5b$middleware$5d$__$28$ecmascript$29$__["recordChange"])(request);
+    return __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$next$2f$server$2e$js__$5b$middleware$5d$__$28$ecmascript$29$__["NextResponse"].next();
+}
+const config = {
+    matcher: [
+        "/api/:path*"
+    ]
+};
+}),
+];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__23a49d81._.js.map

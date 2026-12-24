@@ -1825,7 +1825,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "https://backend.pixelatenest.com/api/work-gallery",
+                "http://localhost:9002/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2049,7 +2049,7 @@
           async function fetchAndRender(grid, isBackground = false) {
             try {
               const res = await fetch(
-                "https://backend.pixelatenest.com/api/work-gallery",
+                "http://localhost:9002/api/work-gallery",
                 {
                   cache: "no-cache",
                 },
@@ -3133,7 +3133,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "https://backend.pixelatenest.com";
+              : "http://localhost:9002";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

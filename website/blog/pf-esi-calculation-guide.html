@@ -69,7 +69,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.google.com https://www.gstatic.com https://ajax.googleapis.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://d3e54v103j8qbb.cloudfront.net https://cdn.prod.website-files.com https://www.pixelatenest.com blob: https://www.pixelatenest.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://www.pixelatenest.com; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://www.pixelatenest.com https://www.pixelatenest.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.prod.website-files.com data:; img-src 'self' data: https:; connect-src 'self' https://leads-backend.pixelatenest.com https://backend.pixelatenest.com https://www.google-analytics.com https://www.google.com https://www.facebook.com https://connect.facebook.net https://pagead2.googlesyndication.com; frame-src 'self' https://www.google.com https://www.googletagmanager.com https://www.facebook.com https://facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com https://facebook.com;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.google.com https://www.gstatic.com https://ajax.googleapis.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://ad.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://d3e54v103j8qbb.cloudfront.net https://cdn.prod.website-files.com https://www.pixelatenest.com blob: https://www.pixelatenest.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://www.pixelatenest.com; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://www.pixelatenest.com https://www.pixelatenest.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com https://cdn.prod.website-files.com data:; img-src 'self' data: https:; connect-src 'self' https://leads-backend.pixelatenest.com http://localhost:9002 https://www.google-analytics.com https://www.google.com https://www.facebook.com https://connect.facebook.net https://pagead2.googlesyndication.com; frame-src 'self' https://www.google.com https://www.googletagmanager.com https://www.facebook.com https://facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com https://facebook.com;"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -99,7 +99,7 @@
       (async function loadAnnouncement() {
         try {
           const res = await fetch(
-            "https://backend.pixelatenest.com/api/announcement",
+            "http://localhost:9002/api/announcement",
             {
               cache: "no-store",
             },
@@ -1576,7 +1576,7 @@
             "/index.html",
           ];
           const domains = [
-            "https://backend.pixelatenest.com",
+            "http://localhost:9002",
             "https://fonts.googleapis.com",
             "https://fonts.gstatic.com",
             "https://cdn.prod.website-files.com",
@@ -1607,7 +1607,7 @@
                 mode: "no-cors",
                 cache: "no-cache",
               }).catch(() => {});
-              fetch("https://backend.pixelatenest.com", {
+              fetch("http://localhost:9002", {
                 method: "GET",
                 mode: "no-cors",
               }).catch(() => {});
@@ -1777,7 +1777,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "https://backend.pixelatenest.com" || "";
+          var API_BASE = "http://localhost:9002" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

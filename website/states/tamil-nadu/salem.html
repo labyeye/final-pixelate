@@ -69,7 +69,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.google.com https://www.google.co.in https://www.gstatic.com https://ajax.googleapis.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://d3e54v103j8qbb.cloudfront.net https://cdn.prod.website-files.com https://www.pixelatenest.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://www.pixelatenest.com; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://www.pixelatenest.com; font-src 'self' https://fonts.gstatic.com https://cdn.prod.website-files.com https://cdnjs.cloudflare.com data:; img-src 'self' data: https:; connect-src 'self' https://leads-backend.pixelatenest.com https://www.facebook.com https://facebook.com https://connect.facebook.net https://www.google-analytics.com https://*.google.com https://*.google.co.in https://backend.pixelatenest.com https://cdn.prod.website-files.com https://overbridgenet.com https://ap.stape.info https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; frame-src 'self' https://www.google.com https://www.googletagmanager.com https://www.facebook.com https://facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com https://facebook.com;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.google.com https://www.google.co.in https://www.gstatic.com https://ajax.googleapis.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://connect.facebook.net https://d3e54v103j8qbb.cloudfront.net https://cdn.prod.website-files.com https://www.pixelatenest.com blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://www.pixelatenest.com; style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://www.pixelatenest.com; font-src 'self' https://fonts.gstatic.com https://cdn.prod.website-files.com https://cdnjs.cloudflare.com data:; img-src 'self' data: https:; connect-src 'self' https://leads-backend.pixelatenest.com https://www.facebook.com https://facebook.com https://connect.facebook.net https://www.google-analytics.com https://*.google.com https://*.google.co.in http://localhost:9002 https://cdn.prod.website-files.com https://overbridgenet.com https://ap.stape.info https://googleads.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com; frame-src 'self' https://www.google.com https://www.googletagmanager.com https://www.facebook.com https://facebook.com; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com https://facebook.com;"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -118,11 +118,11 @@
     />
     <link href="../../css/pages/state.css" rel="stylesheet" type="text/css" />
     <link
-      href="https://backend.pixelatenest.com"
+      href="http://localhost:9002"
       rel="preconnect"
       crossorigin
     />
-    <link href="https://backend.pixelatenest.com" rel="dns-prefetch" />
+    <link href="http://localhost:9002" rel="dns-prefetch" />
     <script
       src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js"
       type="text/javascript"
@@ -4248,7 +4248,7 @@
           const ctl = new AbortController();
           const tm = setTimeout(() => ctl.abort(), 8000);
           const res = await fetch(
-            "https://backend.pixelatenest.com/api/work-gallery",
+            "http://localhost:9002/api/work-gallery",
             { signal: ctl.signal },
           ).finally(() => clearTimeout(tm));
           if (!res.ok) throw new Error("Failed to fetch gallery");

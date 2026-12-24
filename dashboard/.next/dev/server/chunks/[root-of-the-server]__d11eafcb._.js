@@ -1,0 +1,1463 @@
+module.exports = [
+"[externals]/mongodb [external] (mongodb, cjs)", ((__turbopack_context__, module, exports) => {
+
+const mod = __turbopack_context__.x("mongodb", () => require("mongodb"));
+
+module.exports = mod;
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/dsa.ts [instrumentation] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+/**
+ * Core DSA helpers for dashboard hot paths.
+ *
+ * Complexity notes:
+ * - Hash map indexing (`buildIndexMap`, `groupByMap`): O(n) build, O(1) lookup.
+ * - Binary search helpers (`lowerBound`, `upperBound`, `binarySearchBy`): O(log n) on sorted arrays.
+ * - Range slice (`rangeSliceByNumber`): O(log n + k) where k is number of matching items.
+ * - `RingBuffer`: O(1) push/evict circular buffer (avoids O(n) Array.shift()).
+ * - `topK`: O(n log k) binary min-heap extraction (beats O(n log n) full sort for small k).
+ * - `LruCache`: O(1) get/set with TTL eviction via Map insertion order.
+ */ __turbopack_context__.s([
+    "LruCache",
+    ()=>LruCache,
+    "RingBuffer",
+    ()=>RingBuffer,
+    "binarySearchBy",
+    ()=>binarySearchBy,
+    "buildIndexMap",
+    ()=>buildIndexMap,
+    "groupByMap",
+    ()=>groupByMap,
+    "lowerBound",
+    ()=>lowerBound,
+    "rangeSliceByNumber",
+    ()=>rangeSliceByNumber,
+    "topK",
+    ()=>topK,
+    "upperBound",
+    ()=>upperBound
+]);
+function buildIndexMap(items, getKey) {
+    const map = new Map();
+    if (!items) return map;
+    for(let i = 0; i < items.length; i++){
+        const item = items[i];
+        const key = getKey(item);
+        if (key !== null && key !== undefined && key !== "") {
+            map.set(key, item);
+        }
+    }
+    return map;
+}
+function groupByMap(items, getKey) {
+    const map = new Map();
+    if (!items) return map;
+    for(let i = 0; i < items.length; i++){
+        const item = items[i];
+        const key = getKey(item);
+        const bucket = map.get(key);
+        if (bucket) bucket.push(item);
+        else map.set(key, [
+            item
+        ]);
+    }
+    return map;
+}
+function lowerBound(sorted, target, keyFn) {
+    let lo = 0;
+    let hi = sorted.length;
+    while(lo < hi){
+        const mid = lo + hi >>> 1;
+        if (keyFn(sorted[mid]) < target) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
+function upperBound(sorted, target, keyFn) {
+    let lo = 0;
+    let hi = sorted.length;
+    while(lo < hi){
+        const mid = lo + hi >>> 1;
+        if (keyFn(sorted[mid]) <= target) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
+function binarySearchBy(sorted, target, keyFn) {
+    const idx = lowerBound(sorted, target, keyFn);
+    if (idx < sorted.length && keyFn(sorted[idx]) === target) return idx;
+    return -1;
+}
+function rangeSliceByNumber(sorted, min, max, keyFn) {
+    const start = lowerBound(sorted, min, keyFn);
+    const end = upperBound(sorted, max, keyFn);
+    return start < end ? sorted.slice(start, end) : [];
+}
+class RingBuffer {
+    maxSize;
+    buf;
+    head;
+    count;
+    constructor(maxSize){
+        this.maxSize = maxSize;
+        this.head = 0; // next write slot
+        this.count = 0;
+        if (maxSize < 1) throw new Error("RingBuffer maxSize must be >= 1");
+        this.buf = new Array(maxSize);
+    }
+    push(item) {
+        this.buf[this.head] = item;
+        this.head = (this.head + 1) % this.maxSize;
+        if (this.count < this.maxSize) this.count++;
+    }
+    get size() {
+        return this.count;
+    }
+    /** Returns up to `limit` newest items in newest-first order. O(min(limit, size)). */ toArrayNewestFirst(limit = this.count) {
+        const take = Math.max(0, Math.min(limit, this.count));
+        const out = new Array(take);
+        for(let i = 0; i < take; i++){
+            const idx = (this.head - 1 - i + this.maxSize) % this.maxSize;
+            out[i] = this.buf[idx];
+        }
+        return out;
+    }
+    clear() {
+        this.buf.fill(undefined);
+        this.head = 0;
+        this.count = 0;
+    }
+}
+function topK(items, k, scoreFn) {
+    if (!items || items.length === 0 || k <= 0) return [];
+    if (k >= items.length) {
+        return items.slice().sort((a, b)=>scoreFn(b) - scoreFn(a));
+    }
+    const heap = [];
+    const siftUp = (i)=>{
+        while(i > 0){
+            const p = i - 1 >>> 1;
+            if (heap[p].score <= heap[i].score) break;
+            const tmp = heap[p];
+            heap[p] = heap[i];
+            heap[i] = tmp;
+            i = p;
+        }
+    };
+    const siftDown = (i)=>{
+        const n = heap.length;
+        while(true){
+            let smallest = i;
+            const l = (i << 1) + 1;
+            const r = l + 1;
+            if (l < n && heap[l].score < heap[smallest].score) smallest = l;
+            if (r < n && heap[r].score < heap[smallest].score) smallest = r;
+            if (smallest === i) break;
+            const tmp = heap[smallest];
+            heap[smallest] = heap[i];
+            heap[i] = tmp;
+            i = smallest;
+        }
+    };
+    for(let i = 0; i < items.length; i++){
+        const item = items[i];
+        const score = scoreFn(item);
+        if (heap.length < k) {
+            heap.push({
+                item,
+                score
+            });
+            siftUp(heap.length - 1);
+        } else if (score > heap[0].score) {
+            heap[0] = {
+                item,
+                score
+            };
+            siftDown(0);
+        }
+    }
+    return heap.sort((a, b)=>b.score - a.score).map((e)=>e.item);
+}
+class LruCache {
+    maxEntries;
+    ttlMs;
+    store;
+    constructor(maxEntries, ttlMs = 0){
+        this.maxEntries = maxEntries;
+        this.ttlMs = ttlMs;
+        this.store = new Map();
+    }
+    get(key) {
+        const hit = this.store.get(key);
+        if (!hit) return undefined;
+        if (this.ttlMs > 0 && Date.now() > hit.expiresAt) {
+            this.store.delete(key);
+            return undefined;
+        }
+        // Refresh recency in O(1)
+        this.store.delete(key);
+        this.store.set(key, hit);
+        return hit.value;
+    }
+    set(key, value) {
+        if (this.store.has(key)) this.store.delete(key);
+        else if (this.store.size >= this.maxEntries) {
+            const oldest = this.store.keys().next().value;
+            if (oldest !== undefined) this.store.delete(oldest);
+        }
+        this.store.set(key, {
+            value,
+            expiresAt: this.ttlMs > 0 ? Date.now() + this.ttlMs : Infinity
+        });
+    }
+    delete(key) {
+        this.store.delete(key);
+    }
+    clear() {
+        this.store.clear();
+    }
+}
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/logger.ts [instrumentation] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "createRequestId",
+    ()=>createRequestId,
+    "getRecentLogs",
+    ()=>getRecentLogs,
+    "logger",
+    ()=>logger,
+    "withApiLogging",
+    ()=>withApiLogging
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$dsa$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/dsa.ts [instrumentation] (ecmascript)");
+;
+const LEVEL_WEIGHT = {
+    debug: 10,
+    info: 20,
+    warn: 30,
+    error: 40
+};
+const REDACT_KEYS = new Set([
+    "password",
+    "pass",
+    "token",
+    "authorization",
+    "secret",
+    "apikey",
+    "api_key",
+    "cookie",
+    "otp",
+    "hash",
+    "pin",
+    "creditcard",
+    "cvv",
+    "logo",
+    "photo",
+    "thumbnailbase64"
+]);
+function getMinLevel() {
+    const env = (process.env.LOG_LEVEL || "").toLowerCase();
+    if (env === "debug" || env === "info" || env === "warn" || env === "error") {
+        return env;
+    }
+    return ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : "debug";
+}
+function sanitize(value, depth = 0) {
+    if (depth > 4) return "[truncated]";
+    if (value === null || value === undefined) return value;
+    if (typeof value === "string") {
+        return value.length > 500 ? `${value.slice(0, 500)}…` : value;
+    }
+    if (typeof value !== "object") return value;
+    if (Array.isArray(value)) {
+        return value.slice(0, 20).map((v)=>sanitize(v, depth + 1));
+    }
+    const out = {};
+    for (const [k, v] of Object.entries(value)){
+        if (REDACT_KEYS.has(k.toLowerCase())) {
+            out[k] = "[redacted]";
+        } else {
+            out[k] = sanitize(v, depth + 1);
+        }
+    }
+    return out;
+}
+function serializeError(err) {
+    if (!err) return undefined;
+    if (err instanceof Error) {
+        return {
+            name: err.name,
+            message: err.message,
+            stack: ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : err.stack
+        };
+    }
+    return {
+        message: String(err)
+    };
+}
+// Keep last 500 entries in an O(1) circular buffer (survives Next.js dev hot reload via globalThis).
+const g = globalThis;
+const logRing = g.__pnLogRing ??= new __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$dsa$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["RingBuffer"](500);
+function write(level, scope, event, fields) {
+    if (LEVEL_WEIGHT[level] < LEVEL_WEIGHT[getMinLevel()]) return;
+    const entry = {
+        timestamp: new Date().toISOString(),
+        level,
+        scope,
+        event,
+        ...fields?.requestId ? {
+            requestId: fields.requestId
+        } : {},
+        ...fields?.method ? {
+            method: fields.method
+        } : {},
+        ...fields?.path ? {
+            path: fields.path
+        } : {},
+        ...fields?.status !== undefined ? {
+            status: fields.status
+        } : {},
+        ...fields?.durationMs !== undefined ? {
+            durationMs: fields.durationMs
+        } : {},
+        ...fields?.userId ? {
+            userId: fields.userId
+        } : {},
+        ...fields?.meta ? {
+            meta: sanitize(fields.meta)
+        } : {},
+        ...fields?.error ? {
+            error: serializeError(fields.error)
+        } : {}
+    };
+    logRing.push(entry);
+    const line = ("TURBOPACK compile-time falsy", 0) ? "TURBOPACK unreachable" : `[${entry.timestamp}] [${level.toUpperCase()}] [${scope}] ${event}${entry.method ? ` ${entry.method} ${entry.path || ""}` : ""}${entry.status !== undefined ? ` -> ${entry.status}` : ""}${entry.durationMs !== undefined ? ` (${entry.durationMs}ms)` : ""}${entry.meta ? ` ${JSON.stringify(entry.meta)}` : ""}${entry.error ? ` | ERR: ${entry.error.message}` : ""}`;
+    if (level === "error") console.error(line);
+    else if (level === "warn") console.warn(line);
+    else console.log(line);
+}
+const logger = {
+    debug: (scope, event, fields)=>write("debug", scope, event, fields),
+    info: (scope, event, fields)=>write("info", scope, event, fields),
+    warn: (scope, event, fields)=>write("warn", scope, event, fields),
+    error: (scope, event, fields)=>write("error", scope, event, fields)
+};
+function getRecentLogs(opts) {
+    const limit = Math.max(1, Math.min(opts?.limit ?? 100, 500));
+    const raw = logRing.toArrayNewestFirst(500);
+    if (!opts?.level && !opts?.scope) return raw.slice(0, limit);
+    const scopeFilter = opts.scope?.toLowerCase();
+    const minWeight = opts.level ? LEVEL_WEIGHT[opts.level] : 0;
+    const out = [];
+    for(let i = 0; i < raw.length && out.length < limit; i++){
+        const e = raw[i];
+        if (minWeight && LEVEL_WEIGHT[e.level] < minWeight) continue;
+        if (scopeFilter && !e.scope.toLowerCase().includes(scopeFilter)) continue;
+        out.push(e);
+    }
+    return out;
+}
+function createRequestId() {
+    return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+function withApiLogging(scope, handler) {
+    return async (...args)=>{
+        const req = args[0];
+        const start = Date.now();
+        const requestId = req.headers.get("x-request-id") || createRequestId();
+        let path = "/";
+        try {
+            path = new URL(req.url).pathname;
+        } catch  {}
+        const method = req.method;
+        try {
+            const res = await handler(...args);
+            const durationMs = Date.now() - start;
+            const status = res.status;
+            const level = status >= 500 ? "error" : status >= 400 ? "warn" : "info";
+            write(level, scope, "request_complete", {
+                requestId,
+                method,
+                path,
+                status,
+                durationMs
+            });
+            res.headers.set("x-request-id", requestId);
+            return res;
+        } catch (error) {
+            const durationMs = Date.now() - start;
+            write("error", scope, "request_error", {
+                requestId,
+                method,
+                path,
+                status: 500,
+                durationMs,
+                error
+            });
+            throw error;
+        }
+    };
+}
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/db-indexes.ts [instrumentation] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "ensureDbIndexes",
+    ()=>ensureDbIndexes
+]);
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/logger.ts [instrumentation] (ecmascript)");
+;
+const g = globalThis;
+function ensureDbIndexes(db) {
+    if (g.__pnIndexesEnsured) return;
+    g.__pnIndexesEnsured = true;
+    const start = Date.now();
+    const specs = [
+        // Expenses & Fixed Expenses
+        {
+            collection: "expenses",
+            index: {
+                date: -1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "expenses",
+            index: {
+                category: 1,
+                date: -1
+            }
+        },
+        {
+            collection: "expenses",
+            index: {
+                status: 1,
+                date: -1
+            }
+        },
+        {
+            collection: "expenses",
+            index: {
+                fixedExpenseId: 1,
+                fixedExpenseMonth: 1
+            }
+        },
+        {
+            collection: "fixedExpenses",
+            index: {
+                active: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "fixedExpenses",
+            index: {
+                "payments.month": 1
+            }
+        },
+        // Invoices, Projects, Clients
+        {
+            collection: "invoices",
+            index: {
+                createdAt: -1,
+                _id: -1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                status: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                invoiceNo: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                projectId: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                quotationId: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                retainerId: 1,
+                billingPeriod: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                renewalDate: 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                whatsapp_message_id: 1
+            }
+        },
+        {
+            collection: "projects",
+            index: {
+                status: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "projects",
+            index: {
+                clientId: 1
+            }
+        },
+        {
+            collection: "projects",
+            index: {
+                createdAt: -1,
+                _id: -1
+            }
+        },
+        {
+            collection: "projects",
+            index: {
+                quotationId: 1
+            }
+        },
+        {
+            collection: "projects",
+            index: {
+                "assignees.id": 1
+            }
+        },
+        {
+            collection: "clients",
+            index: {
+                name: 1
+            }
+        },
+        // Users & Audit Logs
+        {
+            collection: "users",
+            index: {
+                email: 1
+            }
+        },
+        {
+            collection: "users",
+            index: {
+                jobRole: 1,
+                name: 1
+            }
+        },
+        {
+            collection: "audit_logs",
+            index: {
+                at: -1
+            }
+        },
+        {
+            collection: "audit_logs",
+            index: {
+                entityType: 1,
+                entityId: 1
+            }
+        },
+        // Reels & Work Gallery
+        {
+            collection: "reels",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "workGallery",
+            index: {
+                showOn: 1,
+                createdAt: -1
+            }
+        },
+        // Tasks, milestones and other project records
+        {
+            collection: "tasks",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "tasks",
+            index: {
+                assigneeId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "tasks",
+            index: {
+                projectId: 1
+            }
+        },
+        {
+            collection: "milestones",
+            index: {
+                projectId: 1,
+                dueDate: 1
+            }
+        },
+        {
+            collection: "milestones",
+            index: {
+                ownerId: 1,
+                dueDate: 1
+            }
+        },
+        {
+            collection: "deliverables",
+            index: {
+                projectId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "deliverables",
+            index: {
+                createdBy: 1,
+                updatedAt: -1
+            }
+        },
+        {
+            collection: "time_entries",
+            index: {
+                employeeId: 1,
+                date: -1
+            }
+        },
+        {
+            collection: "time_entries",
+            index: {
+                projectId: 1,
+                date: -1
+            }
+        },
+        {
+            collection: "project_action_logs",
+            index: {
+                projectId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "project_action_logs",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "journey_events",
+            index: {
+                "metadata.projectId": 1,
+                type: 1
+            }
+        },
+        {
+            collection: "journey_events",
+            index: {
+                "metadata.quotationId": 1
+            }
+        },
+        // Quotations, onboarding, approvals (looked up by `clientId` or the older `client`)
+        {
+            collection: "quotations",
+            index: {
+                createdAt: -1,
+                _id: -1
+            }
+        },
+        {
+            collection: "quotations",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "quotations",
+            index: {
+                client: 1
+            }
+        },
+        {
+            collection: "quotations",
+            index: {
+                projectId: 1
+            }
+        },
+        {
+            collection: "onboardings",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "onboardings",
+            index: {
+                client: 1
+            }
+        },
+        {
+            collection: "nda_approvals",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "nda_approvals",
+            index: {
+                client: 1
+            }
+        },
+        {
+            collection: "brand_guides",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        // Sales and support
+        {
+            collection: "leads",
+            index: {
+                stage: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "leads",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "deals",
+            index: {
+                stage: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "deals",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "activities",
+            index: {
+                entityType: 1,
+                entityId: 1,
+                at: -1
+            }
+        },
+        {
+            collection: "enquiries",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                source: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                hrmsTicketId: 1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                nestleadsTicketId: 1
+            }
+        },
+        {
+            collection: "supportTickets",
+            index: {
+                nestgymTicketId: 1
+            }
+        },
+        {
+            collection: "reviews",
+            index: {
+                approved: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "reviews",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "bookings",
+            index: {
+                createdAt: -1
+            }
+        },
+        // Payments
+        {
+            collection: "payments",
+            index: {
+                receivedAt: -1
+            }
+        },
+        {
+            collection: "payment_links",
+            index: {
+                token: 1
+            }
+        },
+        {
+            collection: "payment_proofs",
+            index: {
+                invoiceId: 1,
+                status: 1
+            }
+        },
+        {
+            collection: "retainers",
+            index: {
+                status: 1,
+                billingDay: 1
+            }
+        },
+        {
+            collection: "portal_passes",
+            index: {
+                codeHash: 1
+            }
+        },
+        // WhatsApp: the webhook looks up every message by its id
+        {
+            collection: "whatsapp_messages",
+            index: {
+                messageId: 1
+            }
+        },
+        {
+            collection: "whatsapp_messages",
+            index: {
+                phone: 1,
+                timestamp: 1
+            }
+        },
+        {
+            collection: "whatsapp_messages",
+            index: {
+                timestamp: -1
+            }
+        },
+        {
+            collection: "whatsapp_messages",
+            index: {
+                campaignId: 1,
+                status: 1
+            }
+        },
+        {
+            collection: "whatsapp_templates",
+            index: {
+                name: 1
+            }
+        },
+        // Sessions, notifications and logs
+        {
+            collection: "auth_sessions",
+            index: {
+                userId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "auth_sessions",
+            index: {
+                revoked: 1,
+                exp: 1
+            }
+        },
+        {
+            collection: "notifications",
+            index: {
+                userId: 1,
+                readAt: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "erp_events",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "data_changes",
+            index: {
+                at: -1
+            }
+        },
+        {
+            collection: "data_changes",
+            index: {
+                entity: 1,
+                at: -1
+            }
+        },
+        // Careers and media
+        {
+            collection: "applications",
+            index: {
+                jobId: 1,
+                appliedAt: -1
+            }
+        },
+        {
+            collection: "photos",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "meetings",
+            index: {
+                startAt: -1
+            }
+        },
+        {
+            collection: "content_items",
+            index: {
+                clientId: 1,
+                scheduledAt: 1
+            }
+        }
+    ];
+    Promise.allSettled(specs.map((s)=>db.collection(s.collection).createIndex(s.index, {
+            background: true,
+            ...s.unique ? {
+                unique: true
+            } : {}
+        }))).then((results)=>{
+        const failed = results.filter((r)=>r.status === "rejected");
+        if (failed.length > 0) {
+            __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["logger"].warn("db-indexes", "ensure_partial", {
+                durationMs: Date.now() - start,
+                meta: {
+                    total: specs.length,
+                    failed: failed.length
+                }
+            });
+        } else {
+            __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["logger"].info("db-indexes", "ensure_complete", {
+                durationMs: Date.now() - start,
+                meta: {
+                    total: specs.length
+                }
+            });
+        }
+    }).catch((error)=>{
+        __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["logger"].error("db-indexes", "ensure_failed", {
+            error
+        });
+    });
+}
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/mongodb.ts [instrumentation] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "closeMongoClient",
+    ()=>closeMongoClient,
+    "default",
+    ()=>__TURBOPACK__default__export__,
+    "getDb",
+    ()=>getDb,
+    "getMongoClient",
+    ()=>getMongoClient
+]);
+var __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__ = __turbopack_context__.i("[externals]/mongodb [external] (mongodb, cjs)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$db$2d$indexes$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/db-indexes.ts [instrumentation] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/logger.ts [instrumentation] (ecmascript)");
+;
+;
+;
+const uri = process.env.MONGODB_URI || process.env.MONGO_URI || "";
+const defaultDbFromEnv = process.env.MONGODB_DB || process.env.MONGO_DB;
+if (!uri) {
+    console.warn("MONGODB_URI is not set. MongoDB operations will fail until it's provided.");
+}
+let client = global._mongoClient;
+let clientPromise = global._mongoClientPromise;
+function parseDbNameFromUri(connectionString) {
+    if (!connectionString) return undefined;
+    const withoutQuery = connectionString.split("?")[0];
+    const lastSlash = withoutQuery.lastIndexOf("/");
+    if (lastSlash === -1) return undefined;
+    const db = withoutQuery.substring(lastSlash + 1);
+    return db || undefined;
+}
+function ensureClientInitialized() {
+    if (!client) {
+        if (!uri) {
+            return Promise.reject(new Error("MONGODB_URI is not defined."));
+        }
+        client = new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["MongoClient"](uri);
+        clientPromise = client.connect();
+        try {
+            global._mongoClient = client;
+            global._mongoClientPromise = clientPromise;
+        } catch (e) {}
+    }
+    return clientPromise;
+}
+async function getMongoClient() {
+    return ensureClientInitialized();
+}
+async function getDb(dbName) {
+    const conn = await ensureClientInitialized();
+    const dbFromUri = parseDbNameFromUri(uri);
+    const name = dbName || defaultDbFromEnv || dbFromUri || "admin";
+    const db = conn.db(name);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$db$2d$indexes$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["ensureDbIndexes"])(db);
+    return db;
+}
+async function closeMongoClient() {
+    if (!client) return;
+    __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$logger$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["logger"].info("mongodb", "closing_client");
+    try {
+        await client.close();
+    } finally{
+        client = undefined;
+        clientPromise = undefined;
+        try {
+            global._mongoClient = undefined;
+            global._mongoClientPromise = undefined;
+        } catch (e) {}
+    }
+}
+const __TURBOPACK__default__export__ = getDb;
+}),
+"[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/account-delete.ts [instrumentation] (ecmascript)", ((__turbopack_context__) => {
+"use strict";
+
+__turbopack_context__.s([
+    "deletable",
+    ()=>deletable,
+    "hardDelete",
+    ()=>hardDelete,
+    "listScheduled",
+    ()=>listScheduled,
+    "preview",
+    ()=>preview,
+    "productDb",
+    ()=>productDb,
+    "purgeDue",
+    ()=>purgeDue,
+    "restore",
+    ()=>restore,
+    "softDelete",
+    ()=>softDelete
+]);
+var __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__ = __turbopack_context__.i("[externals]/mongodb [external] (mongodb, cjs)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/Desktop/Projects/final-pixelate/dashboard/src/lib/mongodb.ts [instrumentation] (ecmascript)");
+;
+;
+const SPECS = {
+    hrms: {
+        company: "companies",
+        users: "users",
+        tenantFields: [
+            "company",
+            "companyId"
+        ],
+        userFields: [
+            "user",
+            "userId"
+        ],
+        inactive: "inactive",
+        employees: {
+            col: "employees",
+            fields: [
+                "employee",
+                "employeeId"
+            ]
+        }
+    },
+    leads: {
+        company: "tenants",
+        users: "users",
+        tenantFields: [
+            "tenantId",
+            "tenant",
+            "ownerId"
+        ],
+        userFields: [
+            "user",
+            "userId"
+        ],
+        inactive: "suspended"
+    },
+    gym: {
+        company: "tenants",
+        users: "users",
+        tenantFields: [
+            "tenantId",
+            "tenant",
+            "ownerId"
+        ],
+        userFields: [
+            "user",
+            "userId"
+        ],
+        inactive: "suspended"
+    }
+};
+const deletable = (product)=>product in SPECS;
+// Each product connects with its own URI (the same one its backend uses); the database is the one named in that URI.
+const URI_ENV = {
+    hrms: "NESTHR_MONGO_URI",
+    leads: "NESTLEADS_MONGO_URI",
+    gym: "NESTGYM_MONGO_URI",
+    play: "NESTPLAY_MONGO_URI"
+};
+const productDb = async (product, _oid)=>{
+    const uri = process.env[URI_ENV[product]];
+    if (!uri) throw new Error(`Not configured: add ${URI_ENV[product]} to the dashboard .env`);
+    const clients = global._acctDelClients ??= {};
+    try {
+        return (await (clients[product] ??= new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["MongoClient"](uri, {
+            serverSelectionTimeoutMS: 8000
+        }).connect())).db();
+    } catch (e) {
+        delete clients[product]; // don't cache a failed connect, or it stays broken after the network is fixed
+        throw e;
+    }
+};
+const oidOf = (id)=>{
+    if (!/^[a-f0-9]{24}$/.test(id)) throw new Error("Invalid account id");
+    return new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"](id);
+};
+const anyOf = (fields, ids)=>fields.map((f)=>({
+            [f]: {
+                $in: ids
+            }
+        }));
+// Every collection row that belongs to this tenant: by its tenant field, or by one of its employees/logins.
+async function scope(db, product, oid) {
+    const spec = SPECS[product];
+    const ids = [
+        oid,
+        String(oid)
+    ];
+    const employees = spec.employees ? (await db.collection(spec.employees.col).find({
+        $or: anyOf(spec.tenantFields, ids)
+    }, {
+        projection: {
+            _id: 1
+        }
+    }).toArray()).map((d)=>d._id) : [];
+    const users = await db.collection(spec.users).find({
+        $or: anyOf(spec.tenantFields, ids)
+    }, {
+        projection: {
+            _id: 1,
+            status: 1
+        }
+    }).toArray();
+    const userIds = users.map((u)=>u._id);
+    const or = anyOf(spec.tenantFields, ids);
+    if (employees.length && spec.employees) or.push(...anyOf(spec.employees.fields, employees));
+    if (userIds.length) or.push(...anyOf(spec.userFields, userIds));
+    const cols = (await db.listCollections({}, {
+        nameOnly: true
+    }).toArray()).map((x)=>x.name).filter((n)=>!n.startsWith("system.") && n !== spec.company);
+    return {
+        filter: {
+            $or: or
+        },
+        cols,
+        users,
+        employees: employees.length
+    };
+}
+async function preview(product, id) {
+    const oid = oidOf(id);
+    const db = await productDb(product, oid);
+    const company = await db.collection(SPECS[product].company).findOne({
+        _id: oid
+    }, {
+        projection: {
+            name: 1,
+            email: 1,
+            status: 1
+        }
+    });
+    if (!company) throw new Error("Account not found");
+    const s = await scope(db, product, oid);
+    const counts = [];
+    for (const c of s.cols){
+        const n = await db.collection(c).countDocuments(s.filter);
+        if (n) counts.push({
+            collection: c,
+            count: n
+        });
+    }
+    return {
+        name: company.name,
+        email: company.email,
+        logins: s.users.length,
+        employees: s.employees,
+        counts
+    };
+}
+const audit = async (entry, by)=>(await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["getDb"])()).collection("account_delete_audit").insertOne({
+        at: new Date(),
+        by,
+        ...entry
+    });
+async function hardDelete(product, id, confirmName, by) {
+    const oid = oidOf(id);
+    const db = await productDb(product, oid);
+    const spec = SPECS[product];
+    const company = await db.collection(spec.company).findOne({
+        _id: oid
+    }, {
+        projection: {
+            name: 1,
+            email: 1
+        }
+    });
+    if (!company) throw new Error("Account not found");
+    if (confirmName.trim() !== String(company.name).trim()) throw new Error("Confirmation name does not match");
+    const s = await scope(db, product, oid);
+    const deleted = {};
+    for (const c of s.cols){
+        const r = await db.collection(c).deleteMany(s.filter);
+        if (r.deletedCount) deleted[c] = r.deletedCount;
+    }
+    await db.collection(spec.company).deleteOne({
+        _id: oid
+    });
+    await (await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["getDb"])()).collection("account_deletions").updateMany({
+        product,
+        accountId: id,
+        state: "scheduled"
+    }, {
+        $set: {
+            state: "purged",
+            purgedAt: new Date()
+        }
+    });
+    await audit({
+        op: "hard-delete",
+        product,
+        accountId: id,
+        name: company.name,
+        email: company.email,
+        deleted
+    }, by);
+    return {
+        deleted
+    };
+}
+async function softDelete(product, id, confirmName, by) {
+    const oid = oidOf(id);
+    const db = await productDb(product, oid);
+    const spec = SPECS[product];
+    const company = await db.collection(spec.company).findOne({
+        _id: oid
+    });
+    if (!company) throw new Error("Account not found");
+    if (confirmName.trim() !== String(company.name).trim()) throw new Error("Confirmation name does not match");
+    const rec = (await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["getDb"])()).collection("account_deletions");
+    if (await rec.findOne({
+        product,
+        accountId: id,
+        state: "scheduled"
+    })) throw new Error("Already scheduled for deletion");
+    const ids = [
+        oid,
+        String(oid)
+    ];
+    const userQ = {
+        $or: anyOf(spec.tenantFields, ids)
+    };
+    const users = await db.collection(spec.users).find(userQ, {
+        projection: {
+            _id: 1,
+            status: 1
+        }
+    }).toArray();
+    const activeUserIds = users.filter((u)=>u.status !== "inactive").map((u)=>String(u._id));
+    const purgeAt = new Date(Date.now() + 30 * 864e5);
+    await rec.insertOne({
+        product,
+        accountId: id,
+        name: company.name,
+        email: company.email,
+        state: "scheduled",
+        requestedAt: new Date(),
+        purgeAt,
+        by,
+        prev: {
+            companyStatus: company.status,
+            activeUserIds
+        }
+    });
+    await db.collection(spec.users).updateMany(userQ, {
+        $set: {
+            status: "inactive"
+        }
+    });
+    await db.collection(spec.company).updateOne({
+        _id: oid
+    }, {
+        $set: {
+            status: spec.inactive
+        }
+    });
+    await audit({
+        op: "soft-delete",
+        product,
+        accountId: id,
+        name: company.name,
+        purgeAt
+    }, by);
+    return {
+        purgeAt
+    };
+}
+async function restore(product, id, by) {
+    const oid = oidOf(id);
+    const rec = (await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["getDb"])()).collection("account_deletions");
+    const r = await rec.findOne({
+        product,
+        accountId: id,
+        state: "scheduled"
+    });
+    if (!r) throw new Error("No scheduled deletion for this account");
+    const db = await productDb(product, oid);
+    const spec = SPECS[product];
+    const prev = r.prev;
+    if (prev.activeUserIds.length) await db.collection(spec.users).updateMany({
+        _id: {
+            $in: prev.activeUserIds.map((x)=>new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"](x))
+        }
+    }, {
+        $set: {
+            status: "active"
+        }
+    });
+    await db.collection(spec.company).updateOne({
+        _id: oid
+    }, {
+        $set: {
+            status: prev.companyStatus ?? "active"
+        }
+    });
+    await rec.updateOne({
+        _id: r._id
+    }, {
+        $set: {
+            state: "restored",
+            restoredAt: new Date()
+        }
+    });
+    await audit({
+        op: "restore",
+        product,
+        accountId: id,
+        name: r.name
+    }, by);
+}
+async function listScheduled(product) {
+    const q = {
+        state: "scheduled"
+    };
+    if (product) q.product = product;
+    return (await (await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["getDb"])()).collection("account_deletions").find(q).sort({
+        purgeAt: 1
+    }).toArray()).map((d)=>({
+            product: d.product,
+            id: d.accountId,
+            name: d.name,
+            email: d.email,
+            requestedAt: d.requestedAt,
+            purgeAt: d.purgeAt,
+            by: d.by
+        }));
+}
+async function purgeDue() {
+    const rec = (await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$instrumentation$5d$__$28$ecmascript$29$__["getDb"])()).collection("account_deletions");
+    const due = await rec.find({
+        state: "scheduled",
+        purgeAt: {
+            $lte: new Date()
+        }
+    }).toArray();
+    for (const d of due){
+        try {
+            await hardDelete(d.product, d.accountId, String(d.name), "auto-purge (30 days)");
+        } catch (e) {
+            await rec.updateOne({
+                _id: d._id
+            }, {
+                $set: {
+                    lastError: e.message,
+                    lastErrorAt: new Date()
+                }
+            });
+        }
+    }
+    return due.length;
+}
+}),
+];
+
+//# sourceMappingURL=%5Broot-of-the-server%5D__d11eafcb._.js.map
