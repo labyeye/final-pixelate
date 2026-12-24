@@ -1,3 +1,4 @@
+import { mediaChanged } from "@/lib/media-cache";
 import { requireAuth } from "@/lib/require-auth";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
@@ -50,6 +51,7 @@ export async function PUT(
         { error: "update failed" },
         { status: 500, headers: CORS },
       );
+    mediaChanged("reels");
     const updated = await col.findOne({ _id: new ObjectId(id) });
     return NextResponse.json(updated, { headers: CORS });
   } catch (e: any) {
@@ -74,6 +76,7 @@ export async function DELETE(
         { error: "delete failed" },
         { status: 500, headers: CORS },
       );
+    mediaChanged("reels");
     return NextResponse.json({ success: true }, { headers: CORS });
   } catch (e: any) {
     return NextResponse.json(

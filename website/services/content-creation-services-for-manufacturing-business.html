@@ -72,7 +72,8 @@
       type="text/javascript"
     ></script>
     <script type="text/javascript">
-      WebFont.load({ google: { families: ["Great Vibes:400"] } });
+      WebFontConfig = { google: { families: ["Great Vibes:400"] } };
+      if (window.WebFont) WebFont.load(WebFontConfig);
     </script>
     <script type="text/javascript">
       !(function (o, c) {
@@ -3022,7 +3023,7 @@
     </script>
     <script src="https://www.pixelatenest.com/js/slide-in.js" defer></script>
     <script src="../js/brand-strip.js" defer></script>
-    <script src="../js/reels-arc.js?v=r5"></script>
+    <script src="../js/reels-arc.js?v=r6"></script>
     <script src="../js/location-webdev.js" defer></script>
   </body>
 </html>

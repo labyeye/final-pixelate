@@ -1,3 +1,4 @@
+import { mediaChanged, mediaListResponse } from "@/lib/media-cache";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { requireRole } from "@/lib/require-auth";
@@ -12,11 +13,9 @@ export async function OPTIONS() {
   return new NextResponse(null, { headers: CORS_HEADERS });
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const col = await svc.getCollection("blogs");
-    const items = await col.find().sort({ createdAt: -1 }).toArray();
-    return NextResponse.json(items, { headers: CORS_HEADERS });
+    return await mediaListResponse(request, "blogs", CORS_HEADERS);
   } catch (e: any) {
     return NextResponse.json(
       { error: e.message || String(e) },
@@ -32,6 +31,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const col = await svc.getCollection("blogs");
     const res = await col.insertOne({ ...body, createdAt: new Date() });
+    mediaChanged("blogs");
     return NextResponse.json(
       { ...body, _id: res.insertedId },
       { status: 201, headers: CORS_HEADERS },

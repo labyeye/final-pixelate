@@ -1,3 +1,4 @@
+import { mediaChanged } from "@/lib/media-cache";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 
@@ -38,6 +39,7 @@ export async function PUT(
       ...body,
       updatedAt: new Date(),
     });
+    mediaChanged("blogs");
     return NextResponse.json(updated, { headers: CORS_HEADERS });
   } catch (e: any) {
     return NextResponse.json(
@@ -68,6 +70,7 @@ export async function DELETE(
         headers: CORS_HEADERS,
       });
     const ok = await svc.deleteById("blogs", id);
+    mediaChanged("blogs");
     return NextResponse.json({ ok }, { headers: CORS_HEADERS });
   } catch (e: any) {
     return NextResponse.json(

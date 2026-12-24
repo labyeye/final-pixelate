@@ -1,0 +1,3 @@
+{
+  "/api/media/[collection]/[id]/[...path]/route": "app/api/media/[collection]/[id]/[...path]/route.js"
+}

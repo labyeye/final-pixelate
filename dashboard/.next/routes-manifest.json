@@ -224,6 +224,16 @@
       "namedRegex": "^/api/leads/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/media/[collection]/[id]/[...path]",
+      "regex": "^/api/media/([^/]+?)/([^/]+?)/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcollection": "nxtPcollection",
+        "nxtPid": "nxtPid",
+        "nxtPpath": "nxtPpath"
+      },
+      "namedRegex": "^/api/media/(?<nxtPcollection>[^/]+?)/(?<nxtPid>[^/]+?)/(?<nxtPpath>.+?)(?:/)?$"
+    },
+    {
       "page": "/api/meetings/[id]",
       "regex": "^/api/meetings/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -367,6 +377,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/projects/(?<nxtPid>[^/]+?)/review(?:/)?$"
+    },
+    {
+      "page": "/api/public/media/[collection]",
+      "regex": "^/api/public/media/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPcollection": "nxtPcollection"
+      },
+      "namedRegex": "^/api/public/media/(?<nxtPcollection>[^/]+?)(?:/)?$"
     },
     {
       "page": "/api/public/team-images/[id]",

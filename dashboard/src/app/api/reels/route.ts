@@ -1,3 +1,4 @@
+import { mediaChanged, mediaListResponse } from "@/lib/media-cache";
 import { requireAuth } from "@/lib/require-auth";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
@@ -13,16 +14,9 @@ export async function OPTIONS() {
   return new NextResponse(null, { headers: CORS });
 }
 
-export const GET = withApiLogging("reels", async function GET() {
+export const GET = withApiLogging("reels", async function GET(request: Request) {
   try {
-    const col = await svc.getCollection("reels");
-    const items = await col.find().sort({ createdAt: -1 }).toArray();
-    return NextResponse.json(items, {
-      headers: {
-        ...CORS,
-        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
-      },
-    });
+    return await mediaListResponse(request, "reels", CORS);
   } catch (e: any) {
     logger.error("reels", "list_failed", { error: e });
     return NextResponse.json(
@@ -40,6 +34,7 @@ export async function POST(request: Request) {
     const col = await svc.getCollection("reels");
     const toInsert = { ...body, createdAt: new Date() };
     const res = await col.insertOne(toInsert);
+    mediaChanged("reels");
     return NextResponse.json(
       { ...toInsert, _id: res.insertedId },
       { status: 201, headers: CORS },

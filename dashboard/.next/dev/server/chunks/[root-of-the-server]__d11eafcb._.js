@@ -1047,8 +1047,24 @@ function ensureClientInitialized() {
         if (!uri) {
             return Promise.reject(new Error("MONGODB_URI is not defined."));
         }
-        client = new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["MongoClient"](uri);
-        clientPromise = client.connect();
+        // Without these limits a dead connection keeps every request waiting forever.
+        const c = new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["MongoClient"](uri, {
+            serverSelectionTimeoutMS: 8000,
+            connectTimeoutMS: 10000,
+            socketTimeoutMS: 45000
+        });
+        client = c;
+        clientPromise = c.connect().catch((e)=>{
+            // Forget the failed client so the next request connects again.
+            if (client === c) {
+                client = undefined;
+                clientPromise = undefined;
+                global._mongoClient = undefined;
+                global._mongoClientPromise = undefined;
+            }
+            c.close().catch(()=>{});
+            throw e;
+        });
         try {
             global._mongoClient = client;
             global._mongoClientPromise = clientPromise;

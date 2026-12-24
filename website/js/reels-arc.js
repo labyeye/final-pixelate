@@ -275,12 +275,24 @@ function renderReels(reels) {
   requestAnimationFrame(frame);
 }
 
-// Shared cached fetch with timeout so reels don't spin forever or refetch on every page.
+// Reels come from the backend; if it is slow or down, from the copy in /assets/reels.
 window.PNReelsFetch = (function () {
-  var URL = "https://backend.pixelatenest.com/api/reels";
-  var KEY = "pn_reels_v1";
+  var LIVE = "https://backend.pixelatenest.com/api/public/media/reels";
+  var SAVED = "/assets/reels/reels.json";
+  var KEY = "pn_reels_v2";
   var TTL = 10 * 60 * 1000;
+  var WAIT = 2500;
   var inflight = null;
+
+  function getList(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("Reels fetch failed: " + r.status);
+      return r.json().then(function (d) {
+        if (!Array.isArray(d) || !d.length) throw new Error("No reels");
+        return d;
+      });
+    });
+  }
 
   return function fetchReelsCached() {
     try {
@@ -290,30 +302,25 @@ window.PNReelsFetch = (function () {
       }
     } catch (e) {}
     if (inflight) return inflight;
-    var ctl =
-      typeof AbortController === "function" ? new AbortController() : null;
-    var tm = ctl
-      ? setTimeout(function () {
-          ctl.abort();
-        }, 10000)
-      : null;
-    inflight = fetch(URL, ctl ? { signal: ctl.signal } : undefined)
-      .then(function (r) {
-        if (!r.ok) throw new Error("Reels fetch failed: " + r.status);
-        return r.json();
-      })
-      .then(function (data) {
-        var list = Array.isArray(data) ? data : [];
-        try {
-          sessionStorage.setItem(
-            KEY,
-            JSON.stringify({ t: Date.now(), d: list }),
-          );
-        } catch (e) {}
-        return list;
+    // A late answer is still kept for the next page.
+    var live = getList(LIVE).then(function (d) {
+      try {
+        sessionStorage.setItem(KEY, JSON.stringify({ t: Date.now(), d: d }));
+      } catch (e) {}
+      return d;
+    });
+    var tooSlow = new Promise(function (_, reject) {
+      setTimeout(function () {
+        reject(new Error("Reels are slow"));
+      }, WAIT);
+    });
+    inflight = Promise.race([live, tooSlow])
+      .catch(function () {
+        return getList(SAVED).catch(function () {
+          return live;
+        });
       })
       .finally(function () {
-        if (tm) clearTimeout(tm);
         inflight = null;
       });
     return inflight;

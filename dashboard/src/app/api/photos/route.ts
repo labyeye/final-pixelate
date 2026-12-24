@@ -1,3 +1,4 @@
+import { mediaChanged, mediaListResponse } from "@/lib/media-cache";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { creator } from "@/lib/created-by";
@@ -15,11 +16,7 @@ export async function OPTIONS() {
 
 export async function GET(request: Request) {
   try {
-    const col = await svc.getCollection("photos");
-    const items = await col.find().sort({ createdAt: -1 }).toArray();
-    // staff names are for the dashboard only; the website reads this without a login
-    const staff = !requireRole(request, ["admin", "staff"]).error;
-    return NextResponse.json(staff ? items : items.map(({ createdBy, createdByName, ...p }) => p), { headers: CORS });
+    return await mediaListResponse(request, "photos", CORS);
   } catch (e: any) {
     return NextResponse.json(
       { error: e.message || String(e) },
@@ -48,6 +45,7 @@ export async function POST(request: Request) {
     };
     const col = await svc.getCollection("photos");
     const res = await col.insertOne(doc);
+    mediaChanged("photos");
     return NextResponse.json(
       { ...doc, _id: res.insertedId },
       { status: 201, headers: CORS },
