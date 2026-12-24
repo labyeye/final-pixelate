@@ -2,18 +2,17 @@
   "version": 1,
   "functions": {
     "/api/agreements/[id]/pdf": {},
-    "/api/bills/analyze": {},
-    "/api/brand-guides/file/[id]": {},
-    "/api/cron/task-alerts": {
-      "maxDuration": 300
-    },
-    "/api/generate-quotation-pdf": {},
     "/api/cron/deactivate-expired-subscriptions": {
       "maxDuration": 300
     },
+    "/api/cron/task-alerts": {
+      "maxDuration": 300
+    },
+    "/api/brand-guides/file/[id]": {},
     "/api/parse-brand-guide-pdf": {
       "maxDuration": 120
     },
+    "/api/generate-quotation-pdf": {},
     "/api/send-brand-guide-email": {},
     "/api/tasks/upload": {},
     "/api/upload-brand-guide-pdf": {},
@@ -21,6 +20,7 @@
       "maxDuration": 120
     },
     "/uploads/expense-bills/[name]": {},
+    "/api/bills/analyze": {},
     "/uploads/tasks/[name]": {},
     "/_middleware": {
       "runtime": "nodejs",

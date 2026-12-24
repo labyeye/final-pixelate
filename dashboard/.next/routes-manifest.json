@@ -1231,6 +1231,12 @@
       "namedRegex": "^/api/portal\\-passes(?:/)?$"
     },
     {
+      "page": "/api/product-adoption",
+      "regex": "^/api/product\\-adoption(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/product\\-adoption(?:/)?$"
+    },
+    {
       "page": "/api/product-health",
       "regex": "^/api/product\\-health(?:/)?$",
       "routeKeys": {},

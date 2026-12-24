@@ -231,6 +231,7 @@
   "/api/portal-passes/route": "app/api/portal-passes/route.js",
   "/api/portal/route": "app/api/portal/route.js",
   "/api/product-accounts/[product]/[[...path]]/route": "app/api/product-accounts/[product]/[[...path]]/route.js",
+  "/api/product-adoption/route": "app/api/product-adoption/route.js",
   "/api/product-health/route": "app/api/product-health/route.js",
   "/api/product-metrics/route": "app/api/product-metrics/route.js",
   "/api/project-logs/route": "app/api/project-logs/route.js",
