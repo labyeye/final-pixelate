@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useRef, useState } from "react";
 import { LayoutGrid, Trophy } from "lucide-react";
 import { control, Filter, Summary } from "@/components/product-adoption";
@@ -114,7 +115,7 @@ export function ProductFeatures({ title }: { title: string }) {
       </div>
 
       {error && <div className="border-2 border-red-400 bg-red-50 p-4 text-sm font-bold text-red-700">{error}</div>}
-      {loading && !data && <p className="text-sm font-bold">Loading…</p>}
+      {loading && !data && <DashboardSkeleton />}
 
       {data && open && (
         <div className={`space-y-6 ${loading ? "opacity-60" : ""}`} aria-busy={loading}>

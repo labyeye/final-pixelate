@@ -1,5 +1,6 @@
 "use client";
 
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { optimisticRemove } from "@/lib/optimistic";
 import { useEffect, useState } from "react";
@@ -57,6 +58,7 @@ const EMPTY_DEFAULTS: FormValues = {
 
 export default function ReelsPage() {
   const [items, setItems] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [editingId, setEditingId] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const { toast } = useToast();
@@ -98,6 +100,8 @@ export default function ReelsPage() {
         if (mounted) setItems(json || []);
       } catch (e) {
         console.error(e);
+      } finally {
+        if (mounted) setReady(true);
       }
     })();
     return () => {
@@ -386,7 +390,7 @@ export default function ReelsPage() {
                     className="mt-1"
                   />
                   {watchedLogo && (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={watchedLogo}
                       alt="Brand logo preview"
                       className="mt-2 h-16 object-contain rounded border"
@@ -425,7 +429,7 @@ export default function ReelsPage() {
                             }
                           />
                           {watchedReelEntries?.[idx]?.thumbnailBase64 && (
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={watchedReelEntries[idx].thumbnailBase64}
                               alt={`Thumbnail ${idx + 1}`}
                               className="h-16 w-28 object-cover rounded border"
@@ -542,7 +546,7 @@ export default function ReelsPage() {
                             />
                             {watchedCinematicEntries?.[idx]
                               ?.thumbnailBase64 && (
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={
                                   watchedCinematicEntries[idx].thumbnailBase64
                                 }
@@ -600,7 +604,9 @@ export default function ReelsPage() {
             <PlusCircle className="h-4 w-4" /> Add Company
           </Button>
         </div>
-        {marketingItems.length === 0 ? (
+        {!ready ? (
+          <CardListSkeleton />
+        ) : marketingItems.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             No reels yet. They show in &quot;See Our Work in Action&quot; on
             the Digital Marketing page.

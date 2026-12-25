@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton, ListSkeleton } from "@/components/ui/skeletons";
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Button } from "@/components/ui/button";
@@ -129,7 +130,7 @@ export function AccountsAdmin({ product, title }: { product: string; title: stri
               </TableRow>
             ))}
             {!loading && accounts.length === 0 && <TableRow><TableCell colSpan={9} className="text-center py-10 text-muted-foreground font-semibold">No accounts found</TableCell></TableRow>}
-            {loading && accounts.length === 0 && <TableRow><TableCell colSpan={8} className="text-center py-10">Loading…</TableCell></TableRow>}
+            {loading && accounts.length === 0 && <TableRowsSkeleton cols={8} />}
           </TableBody>
         </Table>
       </div>
@@ -283,7 +284,7 @@ function ManageDialog({ id, product, call, onClose, onChanged }: { id: string; p
       <DialogContent className="border-2 border-black max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader><DialogTitle className="font-black">{acc.name ?? "Account"}</DialogTitle></DialogHeader>
         {msg && <p className={`text-sm font-bold break-all ${msg.ok ? "text-green-700" : "text-red-600"}`}>{msg.text}</p>}
-        {!d ? <p className="text-sm">Loading…</p> : (
+        {!d ? <ListSkeleton /> : (
           <div className="space-y-4">
             <Heading>{m.accountLabel}</Heading>
             <div className="grid grid-cols-2 gap-3">

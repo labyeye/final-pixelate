@@ -1,5 +1,6 @@
 "use client";
 
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
@@ -430,7 +431,7 @@ function UsagesModal({
           </DialogTitle>
         </DialogHeader>
         {loading ? (
-          <div className="py-8 text-center text-gray-500">Loading…</div>
+          <ListSkeleton />
         ) : usages.length === 0 ? (
           <div className="py-8 text-center text-gray-500">No usages yet.</div>
         ) : (
@@ -552,9 +553,9 @@ export default function OffersPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Total Offers" value={totalOffers} icon={Tag} />
-        <StatCard label="Active Offers" value={totalActive} icon={CheckCircle2} />
-        <StatCard label="Total Codes Used" value={totalUsed} icon={Gift} />
+        <StatCard loading={loading} label="Total Offers" value={totalOffers} icon={Tag} />
+        <StatCard loading={loading} label="Active Offers" value={totalActive} icon={CheckCircle2} />
+        <StatCard loading={loading} label="Total Codes Used" value={totalUsed} icon={Gift} />
       </div>
 
       {/* Table */}
@@ -564,7 +565,7 @@ export default function OffersPage() {
         </CardHeader>
         <CardContent className="p-0">
           {loading ? (
-            <div className="py-16 text-center text-gray-500">Loading offers…</div>
+            <ListSkeleton count={6} />
           ) : offers.length === 0 ? (
             <div className="py-16 text-center text-gray-500">No offers found. Create one to get started.</div>
           ) : (

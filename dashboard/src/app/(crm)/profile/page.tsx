@@ -1,5 +1,6 @@
 "use client";
 
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
@@ -176,7 +177,7 @@ export default function ProfilePage() {
     setPwSaving(false);
   }
 
-  if (loading) return <div className="flex items-center gap-2 p-6"><Loader2 className="animate-spin w-4 h-4" /> Loading...</div>;
+  if (loading) return <PageSkeleton form />;
   if (!profile) return <div className="p-6">No profile loaded</div>;
 
   return (

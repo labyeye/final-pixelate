@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
@@ -59,6 +61,7 @@ export default function WorkGalleryPage() {
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
   const [items, setItems] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [editingId, setEditingId] = useState<string | null>(null);
   const [openModal, setOpenModal] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -91,6 +94,8 @@ export default function WorkGalleryPage() {
         if (mounted) setItems(json || []);
       } catch (e) {
         console.error("Failed to load gallery", e);
+      } finally {
+        if (mounted) setReady(true);
       }
     })();
     return () => {
@@ -171,22 +176,8 @@ export default function WorkGalleryPage() {
         typeof window !== "undefined" ? localStorage.getItem("auth_token") : "";
       const headers: Record<string, string> = {};
       if (token) headers["Authorization"] = `Bearer ${token}`;
-      const res = await apiFetch(`/api/work-gallery/${id}`, {
-        method: "DELETE",
-        headers,
-      });
-      const body = await res.json();
-      if (!res.ok) {
-        console.error("Delete failed:", res.status, body);
-        toast({
-          title: "Delete Failed",
-          description: body.error || "Unknown error",
-          variant: "destructive",
-        });
-        return;
-      }
-      setItems((prev) =>
-        prev.filter((x) => String(x._id ?? x.id) !== String(id)),
+      await optimisticRemove(setItems, (x) => String(x._id ?? x.id) === String(id), () =>
+        apiFetch(`/api/work-gallery/${id}`, { method: "DELETE", headers }),
       );
       toast({
         title: "Deleted",
@@ -337,7 +328,7 @@ export default function WorkGalleryPage() {
                     <p className="text-xs text-muted-foreground mb-1">
                       Current image:
                     </p>
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={form.watch("thumbnailBase64")}
                       alt="Current thumbnail"
                       style={{
@@ -407,6 +398,7 @@ export default function WorkGalleryPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {!ready && <TableRowsSkeleton cols={10} />}
             {items.map((it) => (
               <TableRow key={it._id ?? it.id}>
                 <TableCell>{it.thumbnailBase64 ? <img loading="lazy" decoding="async" src={it.thumbnailBase64} alt={it.title} style={{ width: 80, height: 60, objectFit: "cover" }} /> : <div className="w-20 h-12 bg-gray-100 flex items-center justify-center">No image</div>}</TableCell>
@@ -433,7 +425,8 @@ export default function WorkGalleryPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {items.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No gallery items yet.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && items.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No gallery items yet.</div>}
         {items.map((it) => (
           <div key={it._id ?? it.id} className="border-2 border-black bg-white">
             <div className="divide-y divide-gray-100">

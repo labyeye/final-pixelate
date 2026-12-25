@@ -1,5 +1,8 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { buildIndexMap } from "@/lib/dsa";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { ProjectBoard, ProjectCalendar, ProjectCards } from "@/components/projects/project-views";
 import {
   Input,
@@ -21,8 +24,8 @@ import {
 } from "@/components/ui/popover";
 import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
-import { optimisticPatch } from "@/lib/optimistic";
-import { useState, useEffect, useCallback } from "react";
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import AddProjectForm from "@/components/projects/add-project-form";
@@ -71,6 +74,7 @@ import {
 export default function ProjectsPage() {
   const router = useRouter();
   const [projects, setProjects] = useState<Project[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [editing, setEditing] = useState<Project | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [clients, setClients] = useState<any[]>([]);
@@ -160,6 +164,8 @@ export default function ProjectsPage() {
         if (mounted) setProjects(items as Project[]);
       } catch (err) {
         console.error("Failed to load projects", err);
+      } finally {
+        if (mounted) setReady(true);
       }
     })();
     return () => {
@@ -174,18 +180,9 @@ export default function ProjectsPage() {
     CANCELLED: "bg-red-100 text-red-800 border border-red-300",
   };
 
-  const getClientName = (clientId: string | any, project?: any): string => {
-    if (project?.clientName) return project.clientName;
-
-    if (!clientId) return "—";
-    const clientIdStr = String(clientId);
-
-    const found = clients.find((c) => {
-      const cId = String(c._id || c.id || "");
-      return cId === clientIdStr;
-    });
-    return found?.name || "—";
-  };
+  const clientsById = useMemo(() => buildIndexMap(clients, (c) => String(c._id || c.id || "")), [clients]);
+  const getClientName = (clientId: string | any, project?: any): string =>
+    project?.clientName || (clientId && clientsById.get(String(clientId))?.name) || "—";
 
   const openEdit = async (project: Project) => {
     try {
@@ -212,11 +209,49 @@ export default function ProjectsPage() {
     }
   };
 
-  const query = search.trim().toLowerCase();
-  const shownProjects = projects.filter(
-    (p: any) =>
-      (statusFilter === "all" || (p.status || "BACKLOG") === statusFilter) &&
-      (!query || `${p.title} ${getClientName(p.client, p)}`.toLowerCase().includes(query)),
+  const isProject = (id: unknown) => (p: any) => String(p._id ?? p.id) === String(id);
+
+  const completeProject = async (project: any) => {
+    const id = project._id ?? project.id;
+    try {
+      const res = await optimisticPatch<any>(setProjects as any, isProject(id), { status: "COMPLETED" }, () =>
+        apiFetch(`/api/projects/${id}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status: "COMPLETED" }),
+        }),
+      );
+      const updated = await res.json();
+      setProjects((prev) => prev.map((p) => (isProject(id)(p) ? updated : p)));
+      loadActionLogs();
+      showSuccess("Project completed!");
+      const invoices = await apiFetch("/api/invoices").then((r) => (r.ok ? r.json() : [])).catch(() => []);
+      window.dispatchEvent(new CustomEvent("data:changed", { detail: { type: "invoices", invoices } }));
+    } catch (err) {
+      console.error(err);
+      toast({ title: "Could not complete project", variant: "destructive" });
+    }
+  };
+
+  const deleteProject = async (project: any) => {
+    if (!window.confirm("Delete this project?")) return;
+    const id = project._id ?? project.id;
+    try {
+      await optimisticRemove(setProjects, isProject(id), () => apiFetch(`/api/projects/${id}`, { method: "DELETE" }));
+      loadActionLogs();
+      showSuccess("Project deleted!");
+    } catch (err) {
+      console.error(err);
+      toast({ title: "Delete Failed", description: "Could not delete project.", variant: "destructive" });
+    }
+  };
+
+  const foundProjects = useSearch(projects, (p: any) => `${p.title} ${getClientName(p.client, p)}`, search, [clientsById]);
+  const shownProjects = foundProjects.filter((p: any) => statusFilter === "all" || (p.status || "BACKLOG") === statusFilter);
+  const shownLogs = useSearch(
+    actionLogs,
+    (l) => searchText(l.projectTitle, l.clientName, l.action, l.stepLabel, l.actorName, l.details, l.note),
+    logSearch,
   );
 
   return (
@@ -236,7 +271,7 @@ export default function ProjectsPage() {
           { icon: Clock, label: "Backlog", value: projects.filter((p: any) => (p.status ?? "BACKLOG") === "BACKLOG").length, sub: "pending" },
           { icon: CheckCircle2, label: "Completed", value: projects.filter((p: any) => p.status === "COMPLETED").length, sub: "done" },
         ].map(({ icon, label, value, sub }, i) => (
-          <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
+          <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!ready} />
         ))}
       </div>
 
@@ -393,7 +428,8 @@ export default function ProjectsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {shownProjects.length === 0 && (
+              {!ready && <TableRowsSkeleton cols={8} />}
+              {ready && shownProjects.length === 0 && (
                 <TableRow>
                   <TableCell colSpan={8} className="py-16 text-center">
                     <div className="flex flex-col items-center gap-3 text-muted-foreground">
@@ -533,48 +569,7 @@ export default function ProjectsPage() {
                           variant="outline"
                           className="h-8 w-8 p-0 border-2 border-green-600 text-green-600 hover:bg-green-600 hover:text-white"
                           title="Mark as Complete"
-                          onClick={async () => {
-                            try {
-                              const id = project._id ?? project.id;
-                              const res = await apiFetch(
-                                `/api/projects/${id}`,
-                                {
-                                  method: "PUT",
-                                  body: JSON.stringify({ status: "COMPLETED" }),
-                                  headers: {
-                                    "Content-Type": "application/json",
-                                  },
-                                },
-                              );
-                              if (!res.ok)
-                                throw new Error("Failed to mark complete");
-                              const updated = await res.json();
-                              setProjects((prev) =>
-                                prev.map((p) =>
-                                  (p._id ?? p.id) === id ? updated : p,
-                                ),
-                              );
-                              loadActionLogs();
-                              showSuccess("Project completed!");
-                              try {
-                                const invoicesRes =
-                                  await apiFetch("/api/invoices");
-                                const invoicesData = invoicesRes.ok
-                                  ? await invoicesRes.json()
-                                  : [];
-                                window.dispatchEvent(
-                                  new CustomEvent("data:changed", {
-                                    detail: {
-                                      type: "invoices",
-                                      invoices: invoicesData,
-                                    },
-                                  }),
-                                );
-                              } catch (e) {}
-                            } catch (err) {
-                              console.error(err);
-                            }
-                          }}
+                          onClick={() => completeProject(project)}
                         >
                           <CheckCheck className="h-3.5 w-3.5" />
                         </Button>
@@ -586,33 +581,7 @@ export default function ProjectsPage() {
                         variant="destructive"
                         className="h-8 w-8 p-0"
                         title="Delete"
-                        onClick={async () => {
-                          if (!window.confirm("Delete this project?")) return;
-                          try {
-                            const id = project._id ?? project.id;
-                            const res = await apiFetch(`/api/projects/${id}`, {
-                              method: "DELETE",
-                            });
-                            if (!res.ok) throw new Error("Delete failed");
-                            setProjects((prev) =>
-                              prev.filter((p) => (p._id ?? p.id) !== id),
-                            );
-                            loadActionLogs();
-                            showSuccess("Project deleted!");
-                            toast({
-                              title: "Project Deleted",
-                              description:
-                                "Project has been removed successfully.",
-                            });
-                          } catch (err) {
-                            console.error(err);
-                            toast({
-                              title: "Delete Failed",
-                              description: "Could not delete project.",
-                              variant: "destructive",
-                            });
-                          }
-                        }}
+                        onClick={() => deleteProject(project)}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
@@ -627,7 +596,8 @@ export default function ProjectsPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {shownProjects.length === 0 && (
+        {!ready && <CardListSkeleton />}
+        {ready && shownProjects.length === 0 && (
           <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No projects to show.</div>
         )}
         {shownProjects.map((project) => {
@@ -695,32 +665,12 @@ export default function ProjectsPage() {
                 </Button>
                 {project.status !== "COMPLETED" && (
                   <Button size="sm" variant="outline" className="h-8 px-3 border-2 border-green-600 text-green-600 hover:bg-green-600 hover:text-white text-xs font-bold"
-                    onClick={async () => {
-                      try {
-                        const id = project._id ?? project.id;
-                        const res = await apiFetch(`/api/projects/${id}`, { method: "PUT", body: JSON.stringify({ status: "COMPLETED" }), headers: { "Content-Type": "application/json" } });
-                        if (!res.ok) throw new Error("Failed");
-                        const updated = await res.json();
-                        setProjects((prev) => prev.map((p) => (p._id ?? p.id) === id ? updated : p));
-                        loadActionLogs();
-                        showSuccess("Project completed!");
-                      } catch (err) { console.error(err); }
-                    }}>
+                    onClick={() => completeProject(project)}>
                     <CheckCheck className="h-3 w-3 mr-1" /> Complete
                   </Button>
                 )}
                 <Button size="sm" variant="destructive" className="h-8 px-3 text-xs font-bold ml-auto"
-                  onClick={async () => {
-                    if (!window.confirm("Delete this project?")) return;
-                    try {
-                      const id = project._id ?? project.id;
-                      const res = await apiFetch(`/api/projects/${id}`, { method: "DELETE" });
-                      if (!res.ok) throw new Error("Delete failed");
-                      setProjects((prev) => prev.filter((p) => (p._id ?? p.id) !== id));
-                      loadActionLogs();
-                      showSuccess("Project deleted!");
-                    } catch (err) { console.error(err); }
-                  }}>
+                  onClick={() => deleteProject(project)}>
                   <Trash2 className="h-3 w-3 mr-1" /> Delete
                 </Button>
               </div>
@@ -748,24 +698,17 @@ export default function ProjectsPage() {
                 </TableHeader>
                 <TableBody>
                   {(() => {
-                    const q = logSearch.trim().toLowerCase();
-                    const filtered = q
-                      ? actionLogs.filter((l) =>
-                          [l.projectTitle, l.clientName, l.action, l.stepLabel, l.actorName, l.details, l.note]
-                            .filter(Boolean)
-                            .some((v) => String(v).toLowerCase().includes(q)),
-                        )
-                      : actionLogs;
-                    if (filtered.length === 0) {
+                    if (loadingLogs && actionLogs.length === 0) return <TableRowsSkeleton cols={6} />;
+                    if (shownLogs.length === 0) {
                       return (
                         <TableRow>
                           <TableCell colSpan={6} className="py-12 text-center text-sm text-muted-foreground">
-                            {loadingLogs ? "Loading backend action logs..." : "No backend action logs recorded yet."}
+                            No backend action logs recorded yet.
                           </TableCell>
                         </TableRow>
                       );
                     }
-                    return filtered.map((log) => (
+                    return shownLogs.map((log) => (
                       <TableRow key={log._id} className="border-b border-black/10 align-top">
                         <TableCell className="py-2.5 text-xs whitespace-nowrap text-muted-foreground">
                           {log.createdAt ? new Date(log.createdAt).toLocaleString() : "—"}

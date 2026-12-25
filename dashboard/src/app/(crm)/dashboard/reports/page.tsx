@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useRef, useEffect } from "react";
@@ -537,6 +538,8 @@ export default function ReportsPage() {
           </CardContent>
         </Card>
       )}
+
+      {loading && !reportData && <DashboardSkeleton charts={false} />}
 
       {!reportData && !loading && !error && (
         <Card className="border-2 border-black print:hidden">

@@ -1,5 +1,8 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { Skeleton } from "@/components/ui/skeleton";
+import { CardListSkeleton, TableRowsSkeleton } from "@/components/ui/skeletons";
 import { FilterMenu } from "@/components/ui/toolbar-menus";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
@@ -293,12 +296,12 @@ export default function PaymentsPage() {
     }
     apiFetch("/api/clients")
       .then((res) => res.json())
-      .then((data) => setClients(data))
+      .then((data) => setClients(Array.isArray(data) ? data : []))
       .catch(console.error);
 
     apiFetch("/api/settings")
-      .then((res) => res.json())
-      .then((data) => setSettings(data))
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => data && setSettings(data))
       .catch(console.error);
   }, [user, isClient, myClientId]);
 
@@ -644,12 +647,11 @@ export default function PaymentsPage() {
     }
   };
 
-  const query = search.trim().toLowerCase();
-  const shownPayments = !query
-    ? allPayments
-    : allPayments.filter((p: any) =>
-        [p.receiptNo, p.clientName, p.invoiceNo, p.projectTitle, p.mode, p.remarks].some((v) => String(v || "").toLowerCase().includes(query)),
-      );
+  const shownPayments = useSearch(
+    allPayments,
+    (p: any) => searchText(p.receiptNo, p.clientName, p.invoiceNo, p.projectTitle, p.mode, p.remarks),
+    search,
+  );
 
   const formatCurrency = (amount: number) =>
     new Intl.NumberFormat("en-IN", {
@@ -702,10 +704,10 @@ export default function PaymentsPage() {
 
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <StatCard icon={Receipt} label="Total Billed" value={formatCurrency(clientSummary.billed)} sub={`${visibleInvoices.length} invoices`} iconVariant="primary" />
-          <StatCard icon={CheckCircle2} label="Received This Month" value={formatCurrency(receivedThisMonth)} sub="recorded this month" iconVariant="secondary" />
-          <StatCard icon={AlertCircle} label="Outstanding" value={formatCurrency(outstanding)} sub="balance still due" iconVariant="primary" />
-          <StatCard icon={DollarSign} label="Received to Date" value={formatCurrency(clientSummary.received)} sub={`${paidInvoiceCount} paid invoices`} iconVariant="secondary" />
+          <StatCard loading={loading} icon={Receipt} label="Total Billed" value={formatCurrency(clientSummary.billed)} sub={`${visibleInvoices.length} invoices`} iconVariant="primary" />
+          <StatCard loading={loading} icon={CheckCircle2} label="Received This Month" value={formatCurrency(receivedThisMonth)} sub="recorded this month" iconVariant="secondary" />
+          <StatCard loading={loading} icon={AlertCircle} label="Outstanding" value={formatCurrency(outstanding)} sub="balance still due" iconVariant="primary" />
+          <StatCard loading={loading} icon={DollarSign} label="Received to Date" value={formatCurrency(clientSummary.received)} sub={`${paidInvoiceCount} paid invoices`} iconVariant="secondary" />
         </div>
       )}
 
@@ -717,7 +719,9 @@ export default function PaymentsPage() {
               <CardDescription>Payments received over the last six months</CardDescription>
             </CardHeader>
             <CardContent>
-              {allPayments.length === 0 ? (
+              {loading ? (
+                <Skeleton className="h-48 w-full" />
+              ) : allPayments.length === 0 ? (
                 <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
                   No payment history to chart yet.
                 </div>
@@ -745,7 +749,9 @@ export default function PaymentsPage() {
               <CardDescription>Received amounts by method this month</CardDescription>
             </CardHeader>
             <CardContent>
-              {paymentMethodsThisMonth.length === 0 ? (
+              {loading ? (
+                <Skeleton className="h-48 w-full" />
+              ) : paymentMethodsThisMonth.length === 0 ? (
                 <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
                   No payments received this month.
                 </div>
@@ -832,7 +838,8 @@ export default function PaymentsPage() {
                         </tr>
                       </thead>
                       <tbody>
-                        {shownPayments.length === 0 && (
+                        {loading && <TableRowsSkeleton cols={8} />}
+                        {!loading && shownPayments.length === 0 && (
                           <tr>
                             <td colSpan={8} className="px-4 py-10 text-center text-sm text-neutral-500">
                               No payments match.
@@ -956,9 +963,7 @@ export default function PaymentsPage() {
               </div>
 
               {loading ? (
-                <div className="flex justify-center p-12">
-                  <Loader2 className="animate-spin w-10 h-10 text-neutral-400" />
-                </div>
+                <CardListSkeleton />
               ) : visibleInvoices.length === 0 ? (
                 <div className="p-12 text-center border-2 border-dashed border-neutral-300 rounded-xl">
                   <p className="text-neutral-400 font-semibold">

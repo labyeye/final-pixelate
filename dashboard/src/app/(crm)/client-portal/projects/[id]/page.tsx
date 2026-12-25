@@ -1,4 +1,5 @@
 "use client";
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -27,7 +28,7 @@ export default function ClientProjectPage() {
     })().catch(() => setData({ invoices: [] }));
   }, [id]);
 
-  if (!data) return <p className="text-muted-foreground">Loading...</p>;
+  if (!data) return <PageSkeleton />;
   const { project, invoices, quote } = data;
   if (!project) return <p>Project not found. <Link className="underline" href="/client-portal">Back</Link></p>;
 

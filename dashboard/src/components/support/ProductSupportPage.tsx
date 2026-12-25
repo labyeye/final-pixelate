@@ -1,5 +1,7 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Badge } from "@/components/ui/badge";
@@ -91,12 +93,8 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
     load();
   }, [source]);
 
-  const filtered = tickets.filter((t) => {
-    if (statusFilter !== "all" && t.status !== statusFilter) return false;
-    if (!search) return true;
-    const q = search.toLowerCase();
-    return [t.title, t.client, t.ticketNumber].some((v) => (v || "").toLowerCase().includes(q));
-  });
+  const found = useSearch(tickets, (t) => searchText(t.title, t.client, t.ticketNumber), search);
+  const filtered = statusFilter === "all" ? found : found.filter((t) => t.status === statusFilter);
 
   const counts = {
     new: tickets.filter((t) => t.status === "new").length,
@@ -176,9 +174,9 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="New" value={counts.new} icon={AlertCircle} />
-        <StatCard label="In Progress" value={counts.in_progress} icon={Clock} />
-        <StatCard label="Resolved" value={counts.resolved} icon={CheckCircle2} />
+        <StatCard loading={loading} label="New" value={counts.new} icon={AlertCircle} />
+        <StatCard loading={loading} label="In Progress" value={counts.in_progress} icon={Clock} />
+        <StatCard loading={loading} label="Resolved" value={counts.resolved} icon={CheckCircle2} />
       </div>
 
       <div className="flex flex-wrap gap-3">
@@ -203,7 +201,7 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
 
       <div className="border rounded-lg divide-y">
         {loading ? (
-          <p className="p-6 text-sm text-muted-foreground text-center">Loading…</p>
+          <ListSkeleton count={6} />
         ) : filtered.length === 0 ? (
           <p className="p-6 text-sm text-muted-foreground text-center">
             {tickets.length ? "No tickets match your filters." : `No ${productName} tickets yet.`}

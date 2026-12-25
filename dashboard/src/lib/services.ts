@@ -270,25 +270,33 @@ async function adjustInventoryQuantities(
   direction: "decrement" | "increment",
 ) {
   if (!Array.isArray(items) || items.length === 0) return;
-  const col = await getCollection("inventory");
+  // Total change per item first, then one bulk write. The new quantity is worked out inside the database, so two
+  // bookings saved at the same moment cannot overwrite each other.
+  const changes = new Map<string, number>();
   for (const it of items) {
-    try {
-      const id = it.inventoryId || it._id || it.id;
-      const qty = Number(it.quantity || 0);
-      if (!id || qty === 0) continue;
-      const hex24 = typeof id === "string" && /^[a-fA-F0-9]{24}$/.test(id);
-      const filter = hex24 ? { _id: new ObjectId(id) } : { id };
-      const doc = await col.findOne(filter);
-      if (!doc) continue;
-      const current = Number(doc.quantityAvailable || 0);
-      const next = direction === "decrement" ? current - qty : current + qty;
-      const status = next > 0 ? "Available" : "Booked";
-      await col.updateOne(filter, {
-        $set: { quantityAvailable: next, status, updatedAt: new Date() },
-      });
-    } catch (e) {
-      console.error("Error adjusting inventory", e);
-    }
+    const id = it.inventoryId || it._id || it.id;
+    const qty = Number(it.quantity || 0);
+    if (!id || !qty) continue;
+    changes.set(String(id), (changes.get(String(id)) ?? 0) + (direction === "decrement" ? -qty : qty));
+  }
+  if (!changes.size) return;
+  try {
+    const col = await getCollection("inventory");
+    const current = { $convert: { input: "$quantityAvailable", to: "double", onError: 0, onNull: 0 } };
+    await col.bulkWrite(
+      [...changes].map(([id, change]) => ({
+        updateOne: {
+          filter: (/^[a-fA-F0-9]{24}$/.test(id) ? { _id: new ObjectId(id) } : { id }) as any,
+          update: [
+            { $set: { quantityAvailable: { $add: [current, change] }, updatedAt: new Date() } },
+            { $set: { status: { $cond: [{ $gt: ["$quantityAvailable", 0] }, "Available", "Booked"] } } },
+          ],
+        },
+      })),
+      { ordered: false },
+    );
+  } catch (e) {
+    console.error("Error adjusting inventory", e);
   }
 }
 
@@ -360,6 +368,21 @@ export async function findById(collectionName: string, id: string) {
 
   const byCustomId = await col.findOne({ id: id });
   return byCustomId;
+}
+
+/** findById for many ids in one query, keyed by the id that was asked for. */
+export async function findManyByIds(collectionName: string, ids: string[]): Promise<Map<string, any>> {
+  const wanted = [...new Set(ids.filter(Boolean).map(String))];
+  if (!wanted.length) return new Map();
+  const hex = wanted.filter((id) => /^[a-fA-F0-9]{24}$/.test(id));
+  const col = await getCollection(collectionName);
+  const docs = await col
+    .find({ $or: [{ _id: { $in: [...wanted, ...hex.map((id) => new ObjectId(id))] } }, { id: { $in: wanted } }] } as any)
+    .toArray();
+  const byId = new Map<string, any>();
+  for (const doc of docs as any[]) if (doc.id !== undefined) byId.set(String(doc.id), doc);
+  for (const doc of docs as any[]) byId.set(String(doc._id), doc); // _id wins, as in findById
+  return byId;
 }
 
 export async function updateById(

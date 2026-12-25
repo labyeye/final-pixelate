@@ -1,5 +1,7 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
@@ -31,6 +33,7 @@ const VIEWS: { id: View; label: string; icon: typeof Columns3 }[] = [
 export default function TasksPage() {
   const { user } = useAuth();
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [search, setSearch] = useState("");
   const [priority, setPriority] = useState("all");
   const [status, setStatus] = useState("all");
@@ -49,6 +52,8 @@ export default function TasksPage() {
       if (res.ok) setTasks(await res.json());
     } catch (e) {
       console.error("Failed to fetch tasks", e);
+    } finally {
+      setReady(true);
     }
   };
 
@@ -91,15 +96,17 @@ export default function TasksPage() {
   }, [tasks]);
 
   const live = tasks.filter((t) => t.status !== "archived");
-  const shown = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return live.filter(
-      (t) =>
-        (!q || [t.title, t.projectTitle, t.assigneeName, ...(t.tags || [])].some((x) => x?.toLowerCase().includes(q))) &&
-        (priority === "all" || (t.priority || "medium") === priority) &&
-        (status === "all" || t.status === status),
-    );
-  }, [live, search, priority, status]);
+  const found = useSearch(tasks, (t) => searchText(t.title, t.projectTitle, t.assigneeName, ...(t.tags || [])), search);
+  const shown = useMemo(
+    () =>
+      found.filter(
+        (t) =>
+          t.status !== "archived" &&
+          (priority === "all" || (t.priority || "medium") === priority) &&
+          (status === "all" || t.status === status),
+      ),
+    [found, priority, status],
+  );
 
   const open = (t: Task) => {
     setSelected(t);
@@ -134,10 +141,10 @@ export default function TasksPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard icon={ListTodo} label="TOTAL TASKS" value={live.length} sub={`${shown.length} matching`} iconVariant="primary" />
-        <StatCard icon={Activity} label="IN PROGRESS" value={count("in-progress")} sub="active" iconVariant="primary" />
-        <StatCard icon={CheckCircle2} label="COMPLETED" value={count("completed")} sub={`${count("done")} awaiting review`} color="#16A34A" />
-        <StatCard icon={AlertTriangle} label="OVERDUE" value={live.filter(isOverdue).length} sub="need attention" color="#DC2626" />
+        <StatCard loading={!ready} icon={ListTodo} label="TOTAL TASKS" value={live.length} sub={`${shown.length} matching`} iconVariant="primary" />
+        <StatCard loading={!ready} icon={Activity} label="IN PROGRESS" value={count("in-progress")} sub="active" iconVariant="primary" />
+        <StatCard loading={!ready} icon={CheckCircle2} label="COMPLETED" value={count("completed")} sub={`${count("done")} awaiting review`} color="#16A34A" />
+        <StatCard loading={!ready} icon={AlertTriangle} label="OVERDUE" value={live.filter(isOverdue).length} sub="need attention" color="#DC2626" />
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-3">
@@ -193,7 +200,8 @@ export default function TasksPage() {
                   </div>
                   <div className="flex flex-col gap-2">
                     {col.map((t) => <TaskCard key={taskId(t)} task={t} onOpen={open} />)}
-                    {col.length === 0 && <div className="border-2 border-dashed border-black/30 p-4 text-center text-xs text-muted-foreground">No tasks</div>}
+                    {!ready && <CardListSkeleton count={2} />}
+                    {ready && col.length === 0 && <div className="border-2 border-dashed border-black/30 p-4 text-center text-xs text-muted-foreground">No tasks</div>}
                   </div>
                 </div>
               );
@@ -209,7 +217,8 @@ export default function TasksPage() {
               <tr>{["Task", "Status", "Priority", "Assignee", "Project", "Due"].map((h) => <th key={h} className="px-3 py-2">{h}</th>)}</tr>
             </thead>
             <tbody>
-              {shown.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-muted-foreground">No tasks match.</td></tr>}
+              {!ready && <TableRowsSkeleton cols={6} />}
+              {ready && shown.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-muted-foreground">No tasks match.</td></tr>}
               {shown.map((t) => (
                 <tr key={taskId(t)} onClick={() => open(t)} className="cursor-pointer border-b border-black/10 transition-colors hover:bg-muted/50">
                   <td className="px-3 py-2 font-bold">

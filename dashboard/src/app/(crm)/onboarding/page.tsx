@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useState, useEffect } from "react";
@@ -43,6 +45,7 @@ export default function OnboardingPage() {
   const [loading, setLoading] = useState(false);
   const [clients, setClients] = useState<any[]>([]);
   const [onboardings, setOnboardings] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingOnboardingId, setEditingOnboardingId] = useState<string | null>(
@@ -184,6 +187,8 @@ export default function OnboardingPage() {
       }
     } catch (error) {
       console.error("Failed to fetch onboardings", error);
+    } finally {
+      setReady(true);
     }
   };
 
@@ -329,16 +334,9 @@ export default function OnboardingPage() {
     );
     if (!confirmed) return;
 
-    setLoading(true);
     try {
-      const res = await apiFetch(`/api/onboarding/${id}`, { method: "DELETE" });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || "Delete failed");
-      }
-
-      setOnboardings((prev) =>
-        prev.filter((onb) => String(onb._id ?? onb.id) !== id),
+      await optimisticRemove(setOnboardings, (onb: any) => String(onb._id ?? onb.id) === id, () =>
+        apiFetch(`/api/onboarding/${id}`, { method: "DELETE" }),
       );
       if (editingOnboardingId === id) {
         setIsModalOpen(false);
@@ -354,8 +352,6 @@ export default function OnboardingPage() {
         description: e?.message || "Failed to delete onboarding record.",
         variant: "destructive",
       });
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -391,7 +387,9 @@ export default function OnboardingPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {onboardings.length === 0 ? (
+            {!ready ? (
+              <TableRowsSkeleton cols={5} />
+            ) : onboardings.length === 0 ? (
               <TableRow><TableCell colSpan={5} className="text-center h-24 text-muted-foreground">No onboarding history found.</TableCell></TableRow>
             ) : (
               onboardings.map((onb) => (
@@ -420,7 +418,8 @@ export default function OnboardingPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {onboardings.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No onboarding history found.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && onboardings.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No onboarding history found.</div>}
         {onboardings.map((onb) => (
           <div key={onb._id ?? onb.id} className="border-2 border-black bg-white">
             <div className="divide-y divide-gray-100">

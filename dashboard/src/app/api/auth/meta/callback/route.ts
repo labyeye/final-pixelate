@@ -78,13 +78,12 @@ export async function GET(request: NextRequest) {
       );
 
       let upserted = 0;
+      const writes: any[] = [];
 
       for (const page of enrichedPages) {
         const igId = page.instagram_business_account?.id ?? null;
 
-        await accountsCol.updateOne(
-          { clientId, platform: "Facebook", platformAccountId: page.id },
-          {
+        writes.push({ updateOne: { filter: { clientId, platform: "Facebook", platformAccountId: page.id }, update: {
             $set: {
               clientId,
               platform: "Facebook",
@@ -97,15 +96,11 @@ export async function GET(request: NextRequest) {
               updatedAt: new Date(),
             },
             $setOnInsert: { createdAt: new Date() },
-          },
-          { upsert: true },
-        );
+          }, upsert: true } });
         upserted++;
 
         if (igId) {
-          await accountsCol.updateOne(
-            { clientId, platform: "Instagram", igAccountId: igId },
-            {
+          writes.push({ updateOne: { filter: { clientId, platform: "Instagram", igAccountId: igId }, update: {
               $set: {
                 clientId,
                 platform: "Instagram",
@@ -118,12 +113,11 @@ export async function GET(request: NextRequest) {
                 updatedAt: new Date(),
               },
               $setOnInsert: { createdAt: new Date() },
-            },
-            { upsert: true },
-          );
+            }, upsert: true } });
           upserted++;
         }
       }
+      if (writes.length) await accountsCol.bulkWrite(writes);
 
       return NextResponse.redirect(
         `${returnUrl}&meta_connected=${upserted}&pages=${enrichedPages.length}`,
@@ -136,16 +130,17 @@ export async function GET(request: NextRequest) {
       triggerAccount = await col.findOne({ _id: new ObjectId(accountId!) });
     } catch {}
 
+    const query: any = { platform: { $in: ["Facebook", "Instagram"] } };
+    if (triggerAccount?.clientId) query.clientId = triggerAccount.clientId;
+
+    const candidates = await col.find(query).toArray();
+    const writes: any[] = [];
     let connectedCount = 0;
 
     for (const page of enrichedPages) {
       const pageLink = (page.link || "").toLowerCase();
       const pageUsername = (page.username || "").toLowerCase();
 
-      const query: any = { platform: { $in: ["Facebook", "Instagram"] } };
-      if (triggerAccount?.clientId) query.clientId = triggerAccount.clientId;
-
-      const candidates = await col.find(query).toArray();
       for (const acc of candidates) {
         const handle = (acc.handle || "").toLowerCase();
         const matches =
@@ -154,9 +149,7 @@ export async function GET(request: NextRequest) {
           handle.includes(page.id);
 
         if (matches) {
-          await col.updateOne(
-            { _id: acc._id },
-            {
+          writes.push({ updateOne: { filter: { _id: acc._id }, update: {
               $set: {
                 accessToken: page.access_token,
                 platformAccountId: page.id,
@@ -164,12 +157,13 @@ export async function GET(request: NextRequest) {
                 connectedPageName: page.name,
                 updatedAt: new Date(),
               },
-            },
-          );
+            } } });
           connectedCount++;
         }
       }
     }
+
+    if (writes.length) await col.bulkWrite(writes);
 
     if (connectedCount === 0 && triggerAccount) {
       const firstPage = enrichedPages[0];

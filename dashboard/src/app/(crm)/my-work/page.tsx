@@ -1,5 +1,6 @@
 "use client";
 
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { MilestoneCard } from "@/components/projects/milestone-card";
@@ -18,7 +19,7 @@ export default function MyWorkPage() {
   return (
     <div className="space-y-4 text-sm">
       <h1 className="text-2xl font-black">My Work</h1>
-      {!items && <p>Loading...</p>}
+      {!items && <CardListSkeleton />}
       {items && !open.length && <p className="text-muted-foreground">Nothing pending.</p>}
       {open.map(card)}
       {done.length > 0 && <h2 className="font-black pt-4">Approved</h2>}

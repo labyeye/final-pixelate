@@ -1,5 +1,8 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { useSearch } from "@/hooks/use-search";
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { FilterMenu } from "@/components/ui/toolbar-menus";
@@ -56,9 +59,11 @@ export default function CareersPage() {
     try {
       const response = await apiFetch("/api/careers");
       const data = await response.json();
+      if (!response.ok || !Array.isArray(data)) throw new Error(data?.error || "Please try again.");
       setJobs(data);
     } catch (error) {
       console.error("Error fetching jobs:", error);
+      toast({ title: "Could not load jobs", description: error instanceof Error ? error.message : undefined, variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -76,22 +81,9 @@ export default function CareersPage() {
       };
       if (token) headers["Authorization"] = `Bearer ${token}`;
 
-      const response = await apiFetch(`/api/careers/${id}`, {
-        method: "DELETE",
-        headers,
-      });
-      const data = await response.json();
-
-      if (!response.ok) {
-        toast({
-          title: "Delete Failed",
-          description: data.error || "Unknown error",
-          variant: "destructive",
-        });
-        return;
-      }
-
-      setJobs(jobs.filter((job) => job._id !== id));
+      await optimisticRemove(setJobs, (job) => job._id === id, () =>
+        apiFetch(`/api/careers/${id}`, { method: "DELETE", headers }),
+      );
       showSuccess("Job posting deleted!");
       toast({
         title: "Job Deleted",
@@ -107,9 +99,9 @@ export default function CareersPage() {
     }
   };
 
-  const query = search.trim().toLowerCase();
-  const filteredJobs = jobs
-    .filter((job) => (filter === "all" || job.status === filter) && (!query || `${job.title} ${job.department} ${job.location}`.toLowerCase().includes(query)))
+  const foundJobs = useSearch(jobs, (job) => `${job.title} ${job.department} ${job.location}`, search);
+  const filteredJobs = foundJobs
+    .filter((job) => filter === "all" || job.status === filter)
     // ObjectIds start with their creation time, so this is latest first
     .sort((x, y) => y._id.localeCompare(x._id));
 
@@ -143,10 +135,10 @@ export default function CareersPage() {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard icon={FileText} label="TOTAL JOBS" value={stats.total} sub="all postings" iconVariant="primary" />
-        <StatCard icon={CheckCircle2} label="ACTIVE" value={stats.active} sub="open roles" iconVariant="secondary" />
-        <StatCard icon={Eye} label="CLOSED" value={stats.closed} sub="filled/closed" iconVariant="primary" />
-        <StatCard icon={Users} label="APPLICATIONS" value={stats.totalApplications} sub="total received" iconVariant="secondary" />
+        <StatCard loading={loading} icon={FileText} label="TOTAL JOBS" value={stats.total} sub="all postings" iconVariant="primary" />
+        <StatCard loading={loading} icon={CheckCircle2} label="ACTIVE" value={stats.active} sub="open roles" iconVariant="secondary" />
+        <StatCard loading={loading} icon={Eye} label="CLOSED" value={stats.closed} sub="filled/closed" iconVariant="primary" />
+        <StatCard loading={loading} icon={Users} label="APPLICATIONS" value={stats.totalApplications} sub="total received" iconVariant="secondary" />
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -180,10 +172,11 @@ export default function CareersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filteredJobs.length === 0 && (
+            {loading && filteredJobs.length === 0 && <TableRowsSkeleton cols={7} />}
+            {!loading && filteredJobs.length === 0 && (
               <TableRow>
                 <TableCell colSpan={7} className="py-12 text-center text-muted-foreground">
-                  {loading ? "Loading..." : "No job postings found."}
+                  No job postings found.
                 </TableCell>
               </TableRow>
             )}

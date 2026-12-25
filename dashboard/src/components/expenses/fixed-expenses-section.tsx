@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { PhotoField } from "@/components/ui/photo-field";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -117,7 +119,7 @@ function FixedExpenseLogo({
       className={`flex ${cls} shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-[#024BAB] font-black text-white`}
     >
       {logo ? (
-        <img
+        <img loading="lazy" decoding="async"
           src={logo}
           alt={title || "Expense logo"}
           className="h-full w-full bg-white object-contain p-0.5"
@@ -1008,11 +1010,7 @@ export function FixedExpensesSection({
   const handleDelete = async (item: any) => {
     try {
       const id = item._id ?? item.id;
-      const res = await apiFetch(`/api/fixed-expenses/${id}`, {
-        method: "DELETE",
-      });
-      if (!res.ok) throw new Error("Failed");
-      setItems((prev) => prev.filter((i) => (i._id ?? i.id) !== id));
+      await optimisticRemove(setItems, (i: any) => (i._id ?? i.id) === id, () => apiFetch(`/api/fixed-expenses/${id}`, { method: "DELETE" }));
       onChanged?.();
     } catch (e) {
       console.error(e);
@@ -1103,9 +1101,7 @@ export function FixedExpensesSection({
       )}
 
       {loading ? (
-        <div className="flex items-center justify-center h-32 text-muted-foreground">
-          Loading...
-        </div>
+        <CardListSkeleton count={3} />
       ) : items.length === 0 ? (
         <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">
           No fixed expenses yet. Add rent, hosting, subscriptions, etc. with

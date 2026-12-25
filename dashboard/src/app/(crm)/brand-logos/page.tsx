@@ -1,5 +1,7 @@
 "use client";
 
+import { Skeleton } from "@/components/ui/skeleton";
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, Pencil, Plus, Trash2, Upload } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
@@ -274,7 +276,7 @@ export default function BrandLogosPage() {
               </optgroup>
             ))}
           </select>
-          <StripPreview logos={previewLogos} />
+          {loading ? <Skeleton className="h-20 w-full" /> : <StripPreview logos={previewLogos} />}
         </CardContent>
       </Card>
 
@@ -284,9 +286,7 @@ export default function BrandLogosPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="flex justify-center py-10">
-              <Loader2 className="h-6 w-6 animate-spin" />
-            </div>
+            <ListSkeleton />
           ) : logos.length === 0 ? (
             <p className="py-6 text-center text-sm text-muted-foreground">
               No logos yet. Add one, or import the current website logos.

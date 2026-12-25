@@ -1,27 +1,27 @@
 {
   "version": 1,
   "functions": {
-    "/api/agreements/[id]/pdf": {},
-    "/api/cron/deactivate-expired-subscriptions": {
-      "maxDuration": 300
-    },
     "/api/cron/task-alerts": {
       "maxDuration": 300
     },
+    "/api/cron/deactivate-expired-subscriptions": {
+      "maxDuration": 300
+    },
+    "/api/agreements/[id]/pdf": {},
     "/api/brand-guides/file/[id]": {},
+    "/api/generate-quotation-pdf": {},
     "/api/parse-brand-guide-pdf": {
       "maxDuration": 120
     },
-    "/api/generate-quotation-pdf": {},
     "/api/send-brand-guide-email": {},
+    "/api/bills/analyze": {},
     "/api/tasks/upload": {},
-    "/api/upload-brand-guide-pdf": {},
     "/api/upload-whatsapp-media": {
       "maxDuration": 120
     },
-    "/uploads/expense-bills/[name]": {},
-    "/api/bills/analyze": {},
+    "/api/upload-brand-guide-pdf": {},
     "/uploads/tasks/[name]": {},
+    "/uploads/expense-bills/[name]": {},
     "/_middleware": {
       "runtime": "nodejs",
       "matchers": [

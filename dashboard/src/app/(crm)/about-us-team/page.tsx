@@ -1,5 +1,6 @@
 "use client";
 
+import { TableSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -659,7 +660,7 @@ export default function AboutUsTeamPage() {
           </Dialog>
         </header>
           {fetching && !members.length ? (
-            <div className="text-center py-10">Loading...</div>
+            <TableSkeleton />
           ) : (
             <>
               {/* Desktop table */}

@@ -646,7 +646,7 @@ export function ExpenseFeasibilitySection({
                   >
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-[#024BAB] text-sm font-black text-white">
                       {f.logo ? (
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={f.logo}
                           alt={f.title}
                           className="h-full w-full bg-white object-contain p-0.5"
@@ -814,7 +814,7 @@ export function ExpenseFeasibilitySection({
                       <div className="flex items-center gap-2.5">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden border border-black bg-[#024BAB] text-xs font-black text-white">
                           {ex.photo ? (
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={ex.photo}
                               alt=""
                               className="h-full w-full bg-white object-contain p-0.5"

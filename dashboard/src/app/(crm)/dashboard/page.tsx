@@ -1,4 +1,6 @@
 "use client";
+import { Skeleton } from "@/components/ui/skeleton";
+import { DashboardSkeleton, ListSkeleton, StatCardsSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { useRef } from "react";
@@ -1308,7 +1310,7 @@ export default function DashboardPage() {
 
   if (isStaff) {
     if (loading) {
-      return <p className="text-sm text-muted-foreground">Loading dashboard…</p>;
+      return <DashboardSkeleton />;
     }
     if (dashboardError) {
       return <DashboardLoadError message={dashboardError} onRetry={retry} />;
@@ -1325,7 +1327,7 @@ export default function DashboardPage() {
   }
 
   if (loading) {
-    return <p className="text-sm text-muted-foreground">Loading dashboard…</p>;
+    return <DashboardSkeleton />;
   }
   if (dashboardError) {
     return <DashboardLoadError message={dashboardError} onRetry={retry} />;
@@ -1448,7 +1450,7 @@ export default function DashboardPage() {
             <div className="space-y-2">
               <h3 className="text-sm">Subscriptions expiring</h3>
               {nesthrLoading ? (
-                <p className="text-sm text-muted-foreground">Loading…</p>
+                <ListSkeleton count={3} className="p-0" />
               ) : nesthrError ? (
                 <div className="space-y-2">
                   <p className="text-sm text-red-700">
@@ -1492,7 +1494,7 @@ export default function DashboardPage() {
         aria-label="Financial summary"
         className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >
-        <StatCard
+        <StatCard loading={loading}
           icon={IndianRupee}
           label="Revenue"
           value={formatCurrencyWeb(paidRevenue, "summary")}
@@ -1500,21 +1502,21 @@ export default function DashboardPage() {
           color="#024BAB"
           className="bg-blue-50"
         />
-        <StatCard
+        <StatCard loading={loading}
           icon={TrendingDown}
           label="Expense"
           value={formatCurrencyWeb(totalExpense, "summary")}
           sub="Recorded expenses"
           color="#FA731C"
         />
-        <StatCard
+        <StatCard loading={loading}
           icon={DollarSign}
           label="Net Profit"
           value={formatCurrencyWeb(netProfit, "summary")}
           sub="Received revenue less expenses"
           valueClassName={netProfit < 0 ? "text-red-600" : "text-green-700"}
         />
-        <StatCard
+        <StatCard loading={loading}
           icon={CreditCard}
           label="Due"
           value={formatCurrencyWeb(totalDue, "summary")}
@@ -1539,7 +1541,7 @@ export default function DashboardPage() {
             <p className="text-xs tracking-wide text-muted-foreground">
               {item.label}
             </p>
-            <p className="mt-1 text-xl tabular-nums">{formatCount(item.value)}</p>
+            <div className="mt-1 text-xl tabular-nums">{loading ? <Skeleton className="h-7 w-12" /> : formatCount(item.value)}</div>
           </div>
         ))}
       </section>
@@ -1561,7 +1563,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       ) : nesthrLoading ? (
-        <p className="text-sm text-muted-foreground">Loading NestHR overview…</p>
+        <StatCardsSkeleton />
       ) : nesthrStats ? (
         <section className="space-y-3">
           <h2 className="text-xl tracking-tight">NestHR overview</h2>

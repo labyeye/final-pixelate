@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearch } from "@/hooks/use-search";
+import { FormSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { Fragment, useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
@@ -146,11 +148,11 @@ function StaffPermissions() {
       perm === "view" && !value ? { view: false, add: false, edit: false, delete: false } : { ...old, [perm]: value, view: perm === "view" ? value : old.view || value },
     );
 
+  const listed = useSearch(staffUsers, (u) => `${u.name} ${u.email}`, query);
+
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-16">
-        <Loader2 className="w-7 h-7 animate-spin text-muted-foreground" />
-      </div>
+      <FormSkeleton />
     );
   }
 
@@ -164,8 +166,6 @@ function StaffPermissions() {
 
   const groups = navGroups.filter((g) => g.items.length > 0 && g.title !== "Nest HR");
   const pageCount = (u: ManagedUser) => Object.values(u.pagePermissions || {}).filter((p) => Object.values(p).some(Boolean)).length;
-  const q = query.trim().toLowerCase();
-  const listed = staffUsers.filter((u) => `${u.name} ${u.email}`.toLowerCase().includes(q));
   const staff = staffUsers.find((u) => u.id === selectedId) ?? staffUsers[0];
   const allHrefs = groups.flatMap((g) => g.items.map((i) => i.href));
 
@@ -328,9 +328,7 @@ function ClientPermissions() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-16">
-        <Loader2 className="w-7 h-7 animate-spin text-muted-foreground" />
-      </div>
+      <FormSkeleton />
     );
   }
 
@@ -430,9 +428,7 @@ function DocumentSettings() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-16">
-        <Loader2 className="w-7 h-7 animate-spin text-muted-foreground" />
-      </div>
+      <FormSkeleton />
     );
   }
 

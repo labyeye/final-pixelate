@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { CardGridSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { PhotoField } from "@/components/ui/photo-field";
 import { useEffect, useRef, useState } from "react";
@@ -443,13 +445,10 @@ export default function BrandGuidePage() {
     const id = String(guide._id ?? guide.id ?? "");
     if (!confirm(`Delete brand guide for "${guide.brandName}"?`)) return;
     try {
-      const res = await apiFetch(`/api/brand-guides/${id}`, { method: "DELETE" });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error((err as any)?.error || `Server returned ${res.status}`);
-      }
+      await optimisticRemove(setGuides, (g) => String(g._id ?? g.id ?? "") === id, () =>
+        apiFetch(`/api/brand-guides/${id}`, { method: "DELETE" }),
+      );
       toast({ title: "Deleted", description: "Brand guide removed." });
-      fetchAll();
     } catch (err: any) {
       toast({ title: "Error", description: err.message || "Failed to delete.", variant: "destructive" });
     }
@@ -662,9 +661,7 @@ export default function BrandGuidePage() {
 
       {/* Guides list */}
       {loading ? (
-        <div className="flex items-center justify-center h-40">
-          <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
-        </div>
+        <CardGridSkeleton />
       ) : filtered.length === 0 ? (
         <Card className="border-2 border-dashed border-black/30">
           <CardContent className="p-12 flex flex-col items-center gap-3 text-center">

@@ -25,13 +25,14 @@ export async function POST(request: NextRequest) {
     ? nodemailer.createTransport({ service: "gmail", auth: { user: EMAIL, pass: APP_PASSWORD } })
     : null;
 
+  const clientsById = await svc.findManyByIds("clients", dueInvoices.map((i: any) => String(i.clientId || "")));
+
   for (const invoice of dueInvoices) {
     const balance = Math.max(0, getInvoicePaymentSummary(invoice as any).due - Number(invoice.creditNoteAmount || 0));
     // one reminder per invoice per day
     if ((invoice.reminders || []).some((r: any) => new Date(r.at).toDateString() === now.toDateString())) continue;
     if (balance <= 0) continue;
-    let client: any = null;
-    if (invoice.clientId) client = await svc.findById("clients", String(invoice.clientId));
+    const client: any = clientsById.get(String(invoice.clientId)) ?? null;
     const reminder = {
       at: now,
       dueDate: invoice.dueDate,
@@ -52,6 +53,7 @@ export async function POST(request: NextRequest) {
         continue; // not recorded, so the next run tries again
       }
     }
+    // Saved right after each mail, so a crash halfway never mails the same person twice.
     await invoices.updateOne(
       { _id: invoice._id },
       { $push: { reminders: reminder } as any, $set: { updatedAt: now } },

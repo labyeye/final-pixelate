@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { ArrowRight, ChartLine, X } from "lucide-react";
 import { BLUE, ORANGE, TrendChart, type Series } from "@/components/trend-chart";
@@ -154,7 +155,7 @@ export function ProductAdoption({ title }: { title: string }) {
       </div>
 
       {error && <div className="border-2 border-red-400 bg-red-50 p-4 text-sm font-bold text-red-700">{error}</div>}
-      {loading && !data && <p className="text-sm font-bold">Loading…</p>}
+      {loading && !data && <DashboardSkeleton />}
 
       {data && now && (
         <div className={`space-y-6 ${loading ? "opacity-60" : ""}`} aria-busy={loading}>

@@ -345,7 +345,7 @@ function MultiImageUpload({ images, onChange }: { images: GalleryImage[]; onChan
         <div className="flex flex-wrap gap-3">
           {images.map((img, i) => (
             <div key={i} className="relative w-32">
-              <img src={img.url} alt={img.caption} className="w-32 h-24 object-cover rounded border" />
+              <img loading="lazy" decoding="async" src={img.url} alt={img.caption} className="w-32 h-24 object-cover rounded border" />
               <button type="button" onClick={() => onChange(images.filter((_, j) => j !== i))}
                 className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">×</button>
               <input
@@ -573,7 +573,7 @@ export default function WorkGalleryForm({ mode, initialData, itemId }: Props) {
           <FieldGroup label="Hero / Thumbnail Image">
             {data.thumbnailBase64 && (
               <div className="mb-2 relative w-fit">
-                <img src={data.thumbnailBase64} alt="Thumbnail" className="w-32 h-24 object-cover rounded border" />
+                <img loading="lazy" decoding="async" src={data.thumbnailBase64} alt="Thumbnail" className="w-32 h-24 object-cover rounded border" />
                 <button type="button" onClick={() => set("thumbnailBase64", "")}
                   className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">×</button>
               </div>

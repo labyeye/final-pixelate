@@ -1,3 +1,4 @@
+import { getAgencySettings } from "@/lib/cached-data";
 import { NextRequest, NextResponse } from "next/server";
 import { creator } from "@/lib/created-by";
 import * as svc from "@/lib/services";
@@ -51,8 +52,7 @@ export async function POST(request: NextRequest) {
 
     if (!quotationData.quoteId) {
       const lastQuote = await col.findOne({}, { sort: { createdAt: -1 } });
-      const settingsCol = await svc.getCollection("agencySettings");
-      const settings = await settingsCol.findOne({});
+      const settings = await getAgencySettings();
       const prefix =
         settings?.quotationPrefix ?? `PXL-${new Date().getFullYear()}-`;
       const startNumber = settings?.quotationStartNumber ?? 1;

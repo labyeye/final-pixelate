@@ -1,5 +1,7 @@
 "use client";
 
+import { Skeleton } from "@/components/ui/skeleton";
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { useCallback, useEffect, useState } from "react";
 import { Loader2, Plus, RefreshCw, Video } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
@@ -244,7 +246,7 @@ export default function MeetingsPage() {
         <div>
           <h1 className="text-2xl font-bold">Meetings</h1>
           <p className="text-sm text-muted-foreground">
-            {google?.connected ? `Invites are sent from ${google.email || "the connected Google account"}` : "Google Meet is not connected yet"}
+            {!google ? "Team and client meetings" : google.connected ? `Invites are sent from ${google.email || "the connected Google account"}` : "Google Meet is not connected yet"}
           </p>
         </div>
         <div className="flex gap-2">
@@ -272,7 +274,7 @@ export default function MeetingsPage() {
       )}
 
       {loading ? (
-        <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin" /></div>
+        <CardListSkeleton />
       ) : (
         [["Upcoming", upcoming], ["Past and closed", past]].map(([title, items]) => (
           <Card key={title as string}>

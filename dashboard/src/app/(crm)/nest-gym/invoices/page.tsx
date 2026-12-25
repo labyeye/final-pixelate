@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ExportMenu, FilterMenu } from "@/components/ui/toolbar-menus";
@@ -187,7 +188,7 @@ export default function NestGymInvoicesPage() {
             variant: "secondary" as const,
           },
         ].map(({ icon, label, value, sub, variant }) => (
-          <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} />
+          <StatCard loading={loading} key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} />
         ))}
       </div>
 
@@ -208,11 +209,7 @@ export default function NestGymInvoicesPage() {
           </TableHeader>
           <TableBody>
             {loading && (
-              <TableRow>
-                <TableCell colSpan={8} className="text-center py-10 text-muted-foreground font-bold">
-                  Loading invoices…
-                </TableCell>
-              </TableRow>
+              <TableRowsSkeleton cols={8} />
             )}
             {!loading && invoices.length === 0 && (
               <TableRow>
@@ -259,9 +256,7 @@ export default function NestGymInvoicesPage() {
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
         {loading && (
-          <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">
-            Loading invoices…
-          </div>
+          <CardListSkeleton />
         )}
         {!loading && invoices.length === 0 && (
           <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">

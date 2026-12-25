@@ -1,5 +1,7 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import { optimisticPatch } from "@/lib/optimistic";
@@ -84,6 +86,7 @@ export default function SupportPage() {
   const myClientName = (user as any)?.name ?? (user as any)?.email ?? "Client";
 
   const [tickets, setTickets] = useState<Ticket[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [clients, setClients] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -124,6 +127,8 @@ export default function SupportPage() {
       }
     } catch (error) {
       console.error("Failed to fetch tickets", error);
+    } finally {
+      setReady(true);
     }
   };
 
@@ -132,11 +137,11 @@ export default function SupportPage() {
     if (!isClient) {
       apiFetch("/api/clients")
         .then((r) => r.json())
-        .then(setClients)
+        .then((d) => setClients(Array.isArray(d) ? d : []))
         .catch(console.error);
       apiFetch("/api/users/directory")
         .then((r) => r.json())
-        .then(setUsers)
+        .then((d) => setUsers(Array.isArray(d) ? d : []))
         .catch(console.error);
     }
   }, [isClient, myClientId]);
@@ -316,14 +321,8 @@ export default function SupportPage() {
       .toUpperCase()
       .slice(0, 2);
 
-  const filteredTickets = tickets.filter((ticket) => {
-    const matchesSearch =
-      ticket.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      ticket.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      ticket.client?.toLowerCase().includes(searchQuery.toLowerCase());
-    if (activeTab === "all") return matchesSearch;
-    return matchesSearch && ticket.status === activeTab;
-  });
+  const foundTickets = useSearch(tickets, (t) => searchText(t.title, t.description, t.client), searchQuery);
+  const filteredTickets = activeTab === "all" ? foundTickets : foundTickets.filter((t) => t.status === activeTab);
 
   const getTicketsByStatus = (status: TicketStatus) =>
     filteredTickets.filter((t) => t.status === status);
@@ -563,6 +562,7 @@ export default function SupportPage() {
                 label={getStatusLabel(s).toUpperCase()}
                 value={getTicketsByStatus(s).length}
                 sub="tickets"
+                loading={!ready}
                 iconVariant={i % 2 === 0 ? "primary" : "secondary"}
                 className={activeTab === s ? "ring-2 ring-black" : ""}
               />
@@ -600,7 +600,9 @@ export default function SupportPage() {
 
         {}
         <div className="space-y-3">
-          {filteredTickets.length === 0 ? (
+          {!ready ? (
+            <CardListSkeleton />
+          ) : filteredTickets.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center border-2 border-dashed border-gray-200 rounded-xl">
               <Headphones className="h-12 w-12 text-gray-300 mb-4" />
               <p className="text-gray-500 font-medium">No tickets found</p>
@@ -943,7 +945,8 @@ export default function SupportPage() {
                   {getTicketsByStatus(status).map((ticket) => (
                     <TicketCard key={ticket._id || ticket.id} ticket={ticket} />
                   ))}
-                  {getTicketsByStatus(status).length === 0 && (
+                  {!ready && <CardListSkeleton count={2} />}
+                  {ready && getTicketsByStatus(status).length === 0 && (
                     <div className="text-center py-8 text-gray-400 text-sm">
                       No {getStatusLabel(status).toLowerCase()} tickets
                     </div>

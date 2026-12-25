@@ -1,5 +1,6 @@
 "use client";
 
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect } from "react";
 import {
@@ -78,6 +79,7 @@ export default function TimelinePage() {
 
   const [isBrowser, setIsBrowser] = useState(false);
   const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
 
   useEffect(() => {
     let mounted = true;
@@ -103,6 +105,8 @@ export default function TimelinePage() {
         setTeamMembers(members as TeamMember[]);
       } catch (err) {
         console.error("Failed to load timeline data", err);
+      } finally {
+        if (mounted) setReady(true);
       }
     })();
     setIsBrowser(true);
@@ -215,6 +219,7 @@ export default function TimelinePage() {
                       {status}
                     </h2>
                     <div className="space-y-4 h-full min-h-[200px]">
+                      {!ready && <CardListSkeleton count={3} />}
                       {projectData[status]
                         .filter((p) => p.id != null)
                         .map((project, index) => (

@@ -1,5 +1,6 @@
 "use client";
 
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { priceRows, quotationTotal } from "@/lib/quotation-total";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
@@ -133,11 +134,7 @@ export default function QuotationViewPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-lg font-black tracking-widest uppercase">
-          Loading quotation...
-        </div>
-      </div>
+      <PageSkeleton />
     );
   }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ const TYPES: Record<string, { label: string; cls: string }> = {
 
 export default function LoginAuditPage() {
   const [rows, setRows] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [type, setType] = useState("");
   const [email, setEmail] = useState("");
   const [err, setErr] = useState("");
@@ -30,7 +32,8 @@ export default function LoginAuditPage() {
     apiFetch(`/api/auth/audit?${qs}`, { headers: t ? { Authorization: `Bearer ${t}` } : {} })
       .then(async (r) => (r.ok ? r.json() : Promise.reject((await r.json()).error)))
       .then((d) => { setRows(d.events); setErr(""); })
-      .catch((e) => setErr(String(e)));
+      .catch((e) => setErr(String(e)))
+      .finally(() => setReady(true));
   }, [type, email]);
 
   return (
@@ -61,7 +64,8 @@ export default function LoginAuditPage() {
                 <TableCell className="max-w-[240px] truncate" title={r.ua}>{r.ua || "-"}</TableCell>
               </TableRow>
             ))}
-            {rows.length === 0 && !err && <TableRow><TableCell colSpan={6} className="py-8 text-center text-muted-foreground">No events yet.</TableCell></TableRow>}
+            {!ready && <TableRowsSkeleton cols={6} />}
+            {ready && rows.length === 0 && !err && <TableRow><TableCell colSpan={6} className="py-8 text-center text-muted-foreground">No events yet.</TableCell></TableRow>}
           </TableBody>
         </Table>
       </div>

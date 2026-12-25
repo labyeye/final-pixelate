@@ -1,5 +1,8 @@
 "use client";
 
+import { useToast } from "@/hooks/use-toast";
+import { optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import {
@@ -26,6 +29,7 @@ import { SuccessModal } from "@/components/ui/success-modal";
 
 export default function DevelopersAndEditorsPage() {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [users, setUsers] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -127,12 +131,11 @@ export default function DevelopersAndEditorsPage() {
   const handleDeleteUser = async (u: any) => {
     try {
       const id = u._id ?? u.id;
-      const res = await apiFetch(`/api/users/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error(`Failed to delete user: ${res.status}`);
-      setUsers((prev) => prev.filter((x) => (x._id ?? x.id) !== id));
+      await optimisticRemove(setUsers, (x) => (x._id ?? (x as any).id) === id, () => apiFetch(`/api/users/${id}`, { method: "DELETE" }));
       showSuccess("Member deleted!");
     } catch (err) {
       console.error("Failed to delete user", err);
+      toast({ title: "Member not deleted", description: err instanceof Error ? err.message : undefined, variant: "destructive" });
     }
   };
 
@@ -202,9 +205,6 @@ export default function DevelopersAndEditorsPage() {
       <div className="hidden md:block border-2 border-black">
         <div className="p-4 flex items-center justify-between">
           <div>
-            {loading ? (
-              <div className="text-sm text-muted-foreground">Loading…</div>
-            ) : null}
             {error ? (
               <div className="text-sm text-destructive">{error}</div>
             ) : null}
@@ -227,6 +227,7 @@ export default function DevelopersAndEditorsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {loading && users.length === 0 && <TableRowsSkeleton cols={9} />}
             {users.map((member) => (
               <TableRow
                 key={member._id ?? member.id}
@@ -238,7 +239,7 @@ export default function DevelopersAndEditorsPage() {
                     member.profileImage ||
                     member.image ||
                     member.avatarUrl ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={
                           member.avatar ||
                           member.profileImage ||
@@ -314,7 +315,8 @@ export default function DevelopersAndEditorsPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {users.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No team members found.</div>}
+        {loading && users.length === 0 && <CardListSkeleton />}
+        {!loading && users.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No team members found.</div>}
         {users.map((member) => {
           const mid = member._id ?? member.id;
           const avatarSrc = member.avatar || member.profileImage || member.image || member.avatarUrl;

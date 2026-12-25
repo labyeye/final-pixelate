@@ -1,5 +1,6 @@
 "use client";
 
+import { ListSkeleton, TableSkeleton } from "@/components/ui/skeletons";
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Button } from "@/components/ui/button";
@@ -30,6 +31,7 @@ async function call(url: string, init?: RequestInit) {
 
 export default function DbManagerPage() {
   const [dbs, setDbs] = useState<{ name: string }[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [db, setDb] = useState("");
   const [cols, setCols] = useState<{ name: string; count: number }[]>([]);
   const [col, setCol] = useState("");
@@ -43,7 +45,7 @@ export default function DbManagerPage() {
 
   const guard = async (fn: () => Promise<void>) => { setErr(""); try { await fn(); } catch (e: any) { setErr(e.message); } };
 
-  useEffect(() => { guard(async () => setDbs((await call("/api/db-manager")).databases)); }, []);
+  useEffect(() => { guard(async () => setDbs((await call("/api/db-manager")).databases)).finally(() => setReady(true)); }, []);
 
   const pickDb = (name: string) => guard(async () => {
     setDb(name); setCol(""); setData(null); setSkip(0);
@@ -83,6 +85,7 @@ export default function DbManagerPage() {
 
       <div className="grid gap-4 md:grid-cols-[240px_1fr]">
         <div className="border-2 border-black bg-white p-2 space-y-1 max-h-[75vh] overflow-auto">
+          {!ready && <ListSkeleton count={5} />}
           {dbs.map((d) => (
             <div key={d.name}>
               <button onClick={() => pickDb(d.name)} className={`w-full text-left px-2 py-1 text-sm font-bold flex items-center gap-2 ${db === d.name ? "bg-yellow-300" : "hover:bg-gray-100"}`}>
@@ -109,6 +112,7 @@ export default function DbManagerPage() {
                 <Button size="sm" variant="outline" onClick={() => setEditor({ text: "{\n  \n}" })}><Plus className="h-4 w-4 mr-1" />Insert</Button>
               </div>
 
+              {!data && !err && <TableSkeleton />}
               {data && (
                 <>
                   <div className="border-2 border-black bg-white overflow-auto">

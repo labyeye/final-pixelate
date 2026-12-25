@@ -1,5 +1,6 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -11,12 +12,14 @@ import {
   defaultStaffAllowed,
   clientSpecificNavItems,
 } from "@/lib/nav-config";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, LifeBuoy, Search } from "lucide-react";
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { Button } from "../ui/button";
 
 const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar-1");
+
+const NAV_ITEMS = navGroups.flatMap((group) => group.items.map((item) => ({ item, group })));
 
 export function Sidebar() {
   const pathname = usePathname();
@@ -24,6 +27,8 @@ export function Sidebar() {
 
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [q, setQ] = useState("");
+  const foundItems = useSearch(NAV_ITEMS, (n) => searchText(n.item.label, n.group.title), q);
+  const shownItems = useMemo(() => new Set(foundItems.map((n) => n.item)), [foundItems]);
   useEffect(() => {
     try { setOpen(JSON.parse(localStorage.getItem("nav_open") || "{}")); } catch {}
   }, []);
@@ -103,9 +108,9 @@ export function Sidebar() {
             </div>
             {navGroups.map((group, gi) => {
               if (isStaff && group.title === "Nest HR") return null;
-              const term = q.trim().toLowerCase();
+              const term = q.trim();
               const filteredItems = group.items.filter((item) => {
-                if (term && !item.label.toLowerCase().includes(term) && !group.title.toLowerCase().includes(term)) return false;
+                if (!shownItems.has(item)) return false;
                 if (isStaff) return userAllowedPages.includes(item.href);
                 return !(item.adminOnly && !isAdmin);
               });

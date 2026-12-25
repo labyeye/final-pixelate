@@ -1,5 +1,7 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState, useMemo } from "react";
 import { useAuth } from "@/hooks/use-auth";
@@ -67,6 +69,11 @@ const COLLECTION_META: Record<
     label: "Quotation",
     colour: "bg-purple-100 text-purple-800",
     summary: (d) => d.quotationNo ?? d.id ?? "—",
+  },
+  social_plans: {
+    label: "Social Plan",
+    colour: "bg-orange-100 text-orange-800",
+    summary: (d) => [d.planId, d.title].filter(Boolean).join(" · ") || "—",
   },
   projects: {
     label: "Project",
@@ -197,24 +204,15 @@ export default function TrashPage() {
     return cols;
   }, [items]);
 
-  const filtered = useMemo(() => {
-    let list = items;
-    if (filterCol !== "all")
-      list = list.filter((i) => i.originalCollection === filterCol);
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      list = list.filter((i) => {
-        const meta = getMeta(i.originalCollection);
-        const summary = meta.summary(i.document).toLowerCase();
-        return (
-          summary.includes(q) ||
-          i.collectionLabel.toLowerCase().includes(q) ||
-          i.originalCollection.toLowerCase().includes(q)
-        );
-      });
-    }
-    return list;
-  }, [items, filterCol, search]);
+  const found = useSearch(
+    items,
+    (i) => searchText(getMeta(i.originalCollection).summary(i.document), i.collectionLabel, i.originalCollection),
+    search,
+  );
+  const filtered = useMemo(
+    () => (filterCol === "all" ? found : found.filter((i) => i.originalCollection === filterCol)),
+    [found, filterCol],
+  );
 
   const handleRestore = async (item: TrashItem) => {
     const id = String(item._id);
@@ -416,9 +414,7 @@ export default function TrashPage() {
 
       {}
       {loading ? (
-        <div className="py-20 text-center text-muted-foreground font-semibold animate-pulse">
-          Loading trash…
-        </div>
+        <CardListSkeleton count={6} />
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4 border-2 border-dashed border-black/20 rounded-xl">
           <Inbox className="w-14 h-14 text-muted-foreground/40" />

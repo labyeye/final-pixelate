@@ -1,3 +1,4 @@
+import { invalidateCached } from "@/lib/cached-data";
 import { requireAuth } from "@/lib/require-auth";
 import { NextResponse } from "next/server";
 import getDb from "@/lib/mongodb";
@@ -99,6 +100,7 @@ export async function GET(req: Request) {
   });
 
   const result = ops.length ? await db.collection(COLLECTION).bulkWrite(ops) : null;
+  invalidateCached(COLLECTION);
   const upserted = (result?.upsertedCount ?? 0) + (result?.modifiedCount ?? 0);
   const skipped = ops.length - upserted;
 

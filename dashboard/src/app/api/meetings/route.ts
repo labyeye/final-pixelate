@@ -14,16 +14,18 @@ export async function GET(request: Request) {
   const mine = all.filter((m) => canSee(m, me));
   let syncError = "";
   if (new URL(request.url).searchParams.get("sync") === "1") {
+    const updates: any[] = [];
     for (const m of mine.filter((x) => x.status === "scheduled").slice(0, 30)) {
       try {
         const attendees = attendeesOf(await getEvent(m.googleEventId), m.attendees.map((a: any) => a.email));
-        await col.updateOne({ _id: m._id }, { $set: { attendees } });
+        updates.push({ updateOne: { filter: { _id: m._id }, update: { $set: { attendees } } } });
         m.attendees = attendees;
       } catch (e: any) {
         syncError = e.message;
         break;
       }
     }
+    if (updates.length) await col.bulkWrite(updates);
   }
   return NextResponse.json({ meetings: mine, syncError });
 }

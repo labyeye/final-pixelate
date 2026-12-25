@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticPatch } from "@/lib/optimistic";
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { Combobox } from "@/components/ui/combobox";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -352,15 +354,13 @@ export default function BookingsPage() {
   const updateStatus = async (booking: Booking, status: string) => {
     setBusyBookingId(booking._id);
     try {
-      const response = await apiFetch(`/api/bookings/${booking._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(result.error || "Booking status could not be updated.");
-      }
+      await optimisticPatch<any>(setBookings as any, (b) => b._id === booking._id, { status }, () =>
+        apiFetch(`/api/bookings/${booking._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        }),
+      );
       toast({ title: "Booking updated", description: `Status: ${status.replaceAll("_", " ")}.` });
       await loadData();
     } catch (error) {
@@ -431,21 +431,21 @@ export default function BookingsPage() {
       </header>
 
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard
+        <StatCard loading={loading}
           icon={CalendarDays}
           label="Total bookings"
           value={bookings.length}
           sub="All booking records"
           iconVariant="primary"
         />
-        <StatCard
+        <StatCard loading={loading}
           icon={Clock3}
           label="Upcoming"
           value={upcomingCount}
           sub="Not cancelled"
           iconVariant="secondary"
         />
-        <StatCard
+        <StatCard loading={loading}
           icon={AlertCircle}
           label="Invoice retry needed"
           value={pendingInvoices}
@@ -493,11 +493,7 @@ export default function BookingsPage() {
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="py-12 text-center text-muted-foreground">
-                    Loading bookings…
-                  </TableCell>
-                </TableRow>
+                <TableRowsSkeleton cols={6} />
               ) : bookings.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={6} className="py-14 text-center">

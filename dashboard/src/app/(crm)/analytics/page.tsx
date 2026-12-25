@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useMemo, useState } from "react";
 import { useRef } from "react";
@@ -429,7 +430,7 @@ export default function AnalyticsPage() {
   const animatedTotalExpenses = useCountUp(totalExpenses, 1000);
 
   if (loading) {
-    return <p className="text-sm text-muted-foreground">Loading analytics…</p>;
+    return <DashboardSkeleton />;
   }
   if (loadError) {
     return (

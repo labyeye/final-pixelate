@@ -1,5 +1,8 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { searchText, useSearch } from "@/hooks/use-search";
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { Label } from "@/components/ui/label";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -207,9 +210,7 @@ export default function ExpensesPage() {
 
   const handleDelete = async (id: string) => {
     try {
-      const res = await apiFetch(`/api/expenses/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Failed to delete");
-      await load();
+      await optimisticRemove(setExpenses, (e: any) => String(e._id ?? e.id) === String(id), () => apiFetch(`/api/expenses/${id}`, { method: "DELETE" }));
     } catch (e) {
       console.error(e);
       alert("Failed to delete expense");
@@ -267,13 +268,9 @@ export default function ExpensesPage() {
     return Array.from(set).sort().reverse();
   }, [expenses]);
 
+  const found = useSearch(expenses, (e) => searchText(e.title, e.vendor, e.reference), search);
   const filtered = useMemo(() => {
-    return expenses.filter((e) => {
-      const matchSearch =
-        !search ||
-        e.title?.toLowerCase().includes(search.toLowerCase()) ||
-        e.vendor?.toLowerCase().includes(search.toLowerCase()) ||
-        e.reference?.toLowerCase().includes(search.toLowerCase());
+    return found.filter((e) => {
       const matchCat =
         filterCategory === "all" || e.category === filterCategory;
       const matchStatus = filterStatus === "all" || e.status === filterStatus;
@@ -287,9 +284,9 @@ export default function ExpensesPage() {
           );
         })();
       const matchTab = activeTab === "all" || e.category === activeTab;
-      return matchSearch && matchCat && matchStatus && matchMonth && matchTab;
+      return matchCat && matchStatus && matchMonth && matchTab;
     });
-  }, [expenses, search, filterCategory, filterStatus, filterMonth, activeTab]);
+  }, [found, filterCategory, filterStatus, filterMonth, activeTab]);
 
   const filteredTotal = useMemo(
     () =>
@@ -411,28 +408,28 @@ export default function ExpensesPage() {
 
       {}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard
+        <StatCard loading={loading}
           icon={Wallet}
           label="Total Paid"
           value={`₹${stats.total.toLocaleString()}`}
           sub={`${stats.count} entries`}
           iconVariant="primary"
         />
-        <StatCard
+        <StatCard loading={loading}
           icon={CalendarDays}
           label="This Month"
           value={`₹${stats.thisMonthTotal.toLocaleString()}`}
           sub="paid expenses"
           iconVariant="secondary"
         />
-        <StatCard
+        <StatCard loading={loading}
           icon={AlertCircle}
           label="Pending"
           value={`₹${stats.pendingTotal.toLocaleString()}`}
           sub="to be paid"
           iconVariant="primary"
         />
-        <StatCard
+        <StatCard loading={loading}
           icon={TrendingUp}
           label="Top Category"
           value={
@@ -521,9 +518,7 @@ export default function ExpensesPage() {
                 </CardHeader>
                 <CardContent className="p-0">
                   {loading ? (
-                    <div className="flex items-center justify-center h-40 text-muted-foreground">
-                      Loading expenses...
-                    </div>
+                    <ListSkeleton count={6} />
                   ) : filtered.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-40 text-muted-foreground gap-2">
                       <TrendingDown className="h-10 w-10 opacity-30" />

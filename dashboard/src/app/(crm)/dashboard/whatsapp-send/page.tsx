@@ -1,5 +1,7 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect, useMemo } from "react";
 import {
@@ -120,29 +122,9 @@ export default function WhatsAppSendPage() {
       .finally(() => setLoadingClients(false));
   }, []);
 
-  const filteredClients = useMemo(() => {
-    const q = clientSearch.toLowerCase();
-    if (!q) return clients.slice(0, 10);
-    return clients
-      .filter(
-        (c) =>
-          c.name?.toLowerCase().includes(q) ||
-          c.phone?.includes(q) ||
-          c.company?.toLowerCase().includes(q),
-      )
-      .slice(0, 10);
-  }, [clients, clientSearch]);
-
-  const filteredTemplates = useMemo(() => {
-    const q = templateSearch.toLowerCase();
-    if (!q) return templates;
-    return templates.filter(
-      (t) =>
-        t.name.toLowerCase().includes(q) ||
-        t.category.toLowerCase().includes(q) ||
-        t.body.toLowerCase().includes(q),
-    );
-  }, [templates, templateSearch]);
+  const foundClients = useSearch(clients, (c) => searchText(c.name, c.phone, c.company), clientSearch);
+  const filteredClients = foundClients.slice(0, 10);
+  const filteredTemplates = useSearch(templates, (t) => searchText(t.name, t.category, t.body), templateSearch);
 
   function selectClient(c: Client) {
     setSelectedClient(c);
@@ -342,9 +324,7 @@ export default function WhatsAppSendPage() {
                 {showClientDropdown && clientSearch && !selectedClient && (
                   <div className="absolute z-20 mt-1 w-full bg-white border border-gray-200 rounded-xl shadow-lg max-h-52 overflow-y-auto">
                     {loadingClients ? (
-                      <div className="p-3 text-sm text-gray-500 flex items-center gap-2">
-                        <Loader2 className="w-4 h-4 animate-spin" /> Loading…
-                      </div>
+                      <ListSkeleton count={3} />
                     ) : filteredClients.length === 0 ? (
                       <div className="p-3 text-sm text-gray-400">No clients found</div>
                     ) : (
@@ -414,10 +394,7 @@ export default function WhatsAppSendPage() {
               </div>
 
               {loadingTemplates ? (
-                <div className="flex items-center justify-center py-12 gap-2 text-gray-400">
-                  <Loader2 className="w-5 h-5 animate-spin" />
-                  <span className="text-sm">Loading templates…</span>
-                </div>
+                <ListSkeleton />
               ) : filteredTemplates.length === 0 ? (
                 <div className="text-center py-10 text-gray-400">
                   <WhatsAppIcon className="w-8 h-8 mx-auto mb-2 opacity-40" />

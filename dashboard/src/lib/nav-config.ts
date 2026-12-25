@@ -52,6 +52,7 @@ export const defaultStaffAllowed = [
   "/reviews",
   "/quotations",
   "/quotations/create",
+  "/social-plans",
 ];
 
 export const navGroups = [
@@ -92,6 +93,12 @@ export const navGroups = [
         label: "Quotations",
         adminOnly: false,
         icon: FileText,
+      },
+      {
+        href: "/social-plans",
+        label: "Social Plans",
+        adminOnly: false,
+        icon: Megaphone,
       },
       {
         href: "/onboarding",

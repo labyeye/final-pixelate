@@ -1,3 +1,4 @@
+import { getAgencySettings } from "@/lib/cached-data";
 import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { requireAuth } from "@/lib/require-auth";
@@ -39,7 +40,7 @@ export async function POST(request: NextRequest) {
     }
 
     const settings =
-      (await db.collection("agencySettings").findOne({})) ||
+      (await getAgencySettings()) ||
       (await db.collection("settings").findOne({}));
 
     const pdfBytes = await generateQuotationPdfBytes(quotation, client, settings);

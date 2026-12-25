@@ -108,6 +108,31 @@ export function ensureDbIndexes(db: Db): void {
     { collection: "photos", index: { createdAt: -1 } },
     { collection: "meetings", index: { startAt: -1 } },
     { collection: "content_items", index: { clientId: 1, scheduledAt: 1 } },
+    // Older records are looked up by their own `id`
+    ...["clients", "users", "projects", "invoices", "quotations", "supportTickets", "inventory", "tasks", "services"].map((collection) => ({
+      collection,
+      index: { id: 1 } as Record<string, 1 | -1>,
+    })),
+    { collection: "inventory", index: { itemName: 1 } },
+    { collection: "erp_events", index: { type: 1, createdAt: -1 } },
+    { collection: "invoices", index: { "paymentHistory.receiptNo": 1 } },
+    { collection: "invoices", index: { whatsapp_sent_at: -1 } },
+    { collection: "payment_proofs", index: { createdAt: -1 } },
+    { collection: "retainers", index: { clientId: 1, createdAt: -1 } },
+    { collection: "milestones", index: { projectId: 1, kind: 1, order: 1 } },
+    { collection: "users", index: { "passkeys.id": 1 } },
+    { collection: "socialMediaAccounts", index: { clientId: 1, platform: 1 } },
+    { collection: "ad_campaigns", index: { clientId: 1, createdAt: -1 } },
+    { collection: "account_deletions", index: { product: 1, state: 1, purgeAt: 1 } },
+    { collection: "agreements", index: { seq: -1 } },
+    { collection: "aboutTeam", index: { order: 1 } },
+    { collection: "brandLogos", index: { order: 1, createdAt: 1 } },
+    { collection: "goals", index: { period: 1, createdAt: -1 } },
+    { collection: "sops", index: { updatedAt: -1 } },
+    { collection: "_trash", index: { deletedAt: -1 } },
+    ...["campaigns", "emi", "social_plans", "photoGalleries", "portal_assets", "portal_passes", "onboardings", "nda_approvals", "brand_guides", "whatsapp_templates"].map(
+      (collection) => ({ collection, index: { createdAt: -1 } as Record<string, 1 | -1> }),
+    ),
   ];
 
   Promise.allSettled(

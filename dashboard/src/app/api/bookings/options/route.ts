@@ -1,3 +1,4 @@
+import { getServiceList } from "@/lib/cached-data";
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { requireRole } from "@/lib/require-auth";
@@ -39,13 +40,7 @@ export async function GET(request: Request) {
           )
           .sort({ itemName: 1 })
           .toArray(),
-        db.collection("services")
-          .find(
-            {},
-            { projection: { name: 1, hsnCode: 1, price: 1, basePrice: 1 } },
-          )
-          .sort({ name: 1 })
-          .toArray(),
+        getServiceList(),
       ]);
 
     return NextResponse.json({

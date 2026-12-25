@@ -1,5 +1,6 @@
 "use client";
 
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -144,8 +145,8 @@ export default function ClientPortalPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 gap-4">
-          <StatCard icon={Briefcase} label="TOTAL PROJECTS" value={projects.length} sub="assigned to you" iconVariant="primary" />
-          <StatCard icon={FileText} label="TOTAL INVOICES" value={invoices.length} sub="all invoices" iconVariant="secondary" />
+          <StatCard loading={loading} icon={Briefcase} label="TOTAL PROJECTS" value={projects.length} sub="assigned to you" iconVariant="primary" />
+          <StatCard loading={loading} icon={FileText} label="TOTAL INVOICES" value={invoices.length} sub="all invoices" iconVariant="secondary" />
         </div>
 
         {/* Projects */}
@@ -154,7 +155,7 @@ export default function ClientPortalPage() {
             <Briefcase className="w-5 h-5" /> Projects
           </h3>
           {loading ? (
-            <p className="text-muted-foreground">Loading...</p>
+            <CardListSkeleton count={3} />
           ) : projects.length === 0 ? (
             <Card className="border-2 border-black">
               <CardContent className="py-8 text-center text-muted-foreground">
@@ -213,7 +214,7 @@ export default function ClientPortalPage() {
             <FileText className="w-5 h-5" /> Invoices
           </h3>
           {loading ? (
-            <p className="text-muted-foreground">Loading...</p>
+            <CardListSkeleton count={3} />
           ) : invoices.length === 0 ? (
             <Card className="border-2 border-black">
               <CardContent className="py-8 text-center text-muted-foreground">

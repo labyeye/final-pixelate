@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
@@ -26,6 +28,7 @@ export default function BlogsAdminPage() {
   const [imagePreview, setImagePreview] = useState<string>("");
   const [importText, setImportText] = useState<string>("");
   const [serverPosts, setServerPosts] = useState<BlogPost[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
 
   useEffect(() => {
     const raw = localStorage.getItem("pn_posts");
@@ -43,6 +46,7 @@ export default function BlogsAdminPage() {
           setServerPosts(Array.isArray(data) ? data : []);
         }
       } catch (e) {}
+      setReady(true);
     })();
   }, []);
 
@@ -290,6 +294,7 @@ export default function BlogsAdminPage() {
                   </tr>
                 </thead>
                 <tbody>
+                  {!ready && <TableRowsSkeleton cols={4} />}
                   {serverPosts.map((sp) => (
                     <tr key={(sp as any)._id || sp.id} className="border-t">
                       <td className="px-2 py-2">{sp.title}</td>
@@ -318,20 +323,11 @@ export default function BlogsAdminPage() {
                             <Button
                               onClick={() => {
                                 if (window.confirm("Delete server post?"))
-                                  fetch(
-                                    "/api/blogs/" + ((sp as any)._id || sp.id),
-                                    { method: "DELETE" },
-                                  ).then(
-                                    (r) =>
-                                      r.ok &&
-                                      setServerPosts((s) =>
-                                        s.filter(
-                                          (x) =>
-                                            ((x as any)._id || x.id) !==
-                                            ((sp as any)._id || sp.id),
-                                        ),
-                                      ),
-                                  );
+                                  optimisticRemove(
+                                    setServerPosts,
+                                    (x) => ((x as any)._id || x.id) === ((sp as any)._id || sp.id),
+                                    () => apiFetch("/api/blogs/" + ((sp as any)._id || sp.id), { method: "DELETE" }),
+                                  ).catch((e) => toast({ title: "Post not deleted", description: e.message, variant: "destructive" }));
                               }}
                             >
                               Delete

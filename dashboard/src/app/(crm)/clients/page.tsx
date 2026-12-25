@@ -1,5 +1,9 @@
 "use client";
 
+import { useToast } from "@/hooks/use-toast";
+import { optimisticRemove } from "@/lib/optimistic";
+import { searchText, useSearch } from "@/hooks/use-search";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ExportMenu, FilterMenu } from "@/components/ui/toolbar-menus";
@@ -74,7 +78,9 @@ function SuccessModal({ message }: { message: string }) {
 export default function ClientsPage() {
   const { user } = useAuth();
   const router = useRouter();
+  const { toast } = useToast();
   const [clients, setClients] = useState<Client[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingClient, setEditingClient] = useState<Client | null>(null);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -99,6 +105,8 @@ export default function ClientsPage() {
         if (mounted) setClients(items as Client[]);
       } catch (err) {
         console.error("Failed to load clients", err);
+      } finally {
+        if (mounted) setReady(true);
       }
     })();
     return () => {
@@ -112,25 +120,14 @@ export default function ClientsPage() {
     return Array.from(tagSet).sort();
   }, [clients]);
 
-  const filtered = useMemo(() => {
-    return clients.filter((c) => {
-      if (search) {
-        const q = search.toLowerCase();
-        const match = [
-          c.name,
-          c.email,
-          c.phone,
-          c.city,
-          c.state,
-          c.gstNumber,
-        ].some((f) => f && String(f).toLowerCase().includes(q));
-        if (!match) return false;
-      }
-      if (statusFilter && (c.status || "active") !== statusFilter) return false;
-      if (tagFilter && !(c.tags || []).includes(tagFilter)) return false;
-      return true;
-    });
-  }, [clients, search, statusFilter, tagFilter]);
+  const found = useSearch(clients, (c) => searchText(c.name, c.email, c.phone, c.city, c.state, c.gstNumber), search);
+  const filtered = useMemo(
+    () =>
+      found.filter(
+        (c) => (!statusFilter || (c.status || "active") === statusFilter) && (!tagFilter || (c.tags || []).includes(tagFilter)),
+      ),
+    [found, statusFilter, tagFilter],
+  );
 
   const active = clients.filter(
     (c) => (c.status || "active") === "active",
@@ -160,11 +157,10 @@ export default function ClientsPage() {
     if (!window.confirm(`Delete "${client.name}"?`)) return;
     try {
       const id = client._id ?? client.id;
-      const res = await apiFetch(`/api/clients/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error(`Failed: ${res.status}`);
-      setClients((prev) => prev.filter((c) => (c._id ?? c.id) !== id));
+      await optimisticRemove(setClients, (c) => (c._id ?? c.id) === id, () => apiFetch(`/api/clients/${id}`, { method: "DELETE" }));
     } catch (err) {
       console.error("Failed to delete client", err);
+      toast({ title: "Client not deleted", description: err instanceof Error ? err.message : undefined, variant: "destructive" });
     }
   };
 
@@ -247,7 +243,7 @@ export default function ClientsPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Clients</h1>
           <p className="text-muted-foreground text-lg">
-            {filtered.length} of {clients.length} clients
+            {ready ? `${filtered.length} of ${clients.length} clients` : "Your client list"}
           </p>
         </div>
       </header>
@@ -265,6 +261,7 @@ export default function ClientsPage() {
               label={label}
               value={value}
               sub={sub}
+              loading={!ready}
               iconVariant={i % 2 === 0 ? "primary" : "secondary"}
               className={statusFilter === filter ? "ring-2 ring-black" : ""}
             />
@@ -343,7 +340,8 @@ export default function ClientsPage() {
             </tr>
           </thead>
           <tbody>
-            {filtered.length === 0 && (
+            {!ready && <TableRowsSkeleton cols={user?.role === "admin" ? 9 : 8} />}
+            {ready && filtered.length === 0 && (
               <tr>
                 <td colSpan={9} className="text-center py-12 text-muted-foreground">No clients match your filters.</td>
               </tr>
@@ -409,7 +407,8 @@ export default function ClientsPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {filtered.length === 0 && (
+        {!ready && <CardListSkeleton />}
+        {ready && filtered.length === 0 && (
           <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No clients match your filters.</div>
         )}
         {filtered.map((c) => {

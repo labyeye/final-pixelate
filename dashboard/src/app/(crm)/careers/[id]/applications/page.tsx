@@ -1,5 +1,7 @@
 "use client";
 
+import { useToast } from "@/hooks/use-toast";
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { optimisticPatch } from "@/lib/optimistic";
 import { useState, useEffect } from "react";
@@ -49,6 +51,7 @@ export default function ApplicationsPage() {
   const params = useParams();
   const jobId = params.id as string;
 
+  const { toast } = useToast();
   const [job, setJob] = useState<JobPosting | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
   const [loading, setLoading] = useState(true);
@@ -68,10 +71,14 @@ export default function ApplicationsPage() {
       const jobData = await jobRes.json();
       const appsData = await appsRes.json();
 
+      if (!jobRes.ok) throw new Error(jobData?.error || "Could not load the job");
+      if (!appsRes.ok || !Array.isArray(appsData)) throw new Error(appsData?.error || "Could not load applications");
+
       setJob(jobData);
       setApplications(appsData);
     } catch (error) {
       console.error("Error fetching data:", error);
+      toast({ title: "Could not load applications", description: error instanceof Error ? error.message : undefined, variant: "destructive" });
     } finally {
       setLoading(false);
     }
@@ -92,6 +99,7 @@ export default function ApplicationsPage() {
       );
     } catch (error) {
       console.error("Error updating status:", error);
+      toast({ title: "Status not changed", description: error instanceof Error ? error.message : undefined, variant: "destructive" });
     }
   };
 
@@ -119,7 +127,7 @@ export default function ApplicationsPage() {
   };
 
   if (loading) {
-    return <div className="text-center py-12">Loading...</div>;
+    return <PageSkeleton />;
   }
 
   return (

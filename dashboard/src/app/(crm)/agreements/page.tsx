@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { Download, FileSignature, Loader2, Pencil, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -42,6 +43,7 @@ const emptyForm = () => ({
 export default function AgreementsPage() {
   const { toast } = useToast();
   const [items, setItems] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [form, setForm] = useState(emptyForm());
   const [busy, setBusy] = useState(false);
   const [customRole, setCustomRole] = useState(false);
@@ -53,7 +55,7 @@ export default function AgreementsPage() {
     if (res.ok) setItems(await res.json());
   };
   useEffect(() => {
-    load();
+    load().finally(() => setReady(true));
   }, []);
 
   const download = async (a: any) => {
@@ -216,7 +218,8 @@ export default function AgreementsPage() {
                 </TableCell>
               </TableRow>
             ))}
-            {!items.length && (
+            {!ready && <TableRowsSkeleton cols={5} />}
+            {ready && !items.length && (
               <TableRow>
                 <TableCell colSpan={5} className="py-8 text-center text-muted-foreground">
                   No agreements yet.

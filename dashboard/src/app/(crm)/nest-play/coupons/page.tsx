@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useMemo, useState } from "react";
 import {
   Table,
@@ -185,10 +186,10 @@ export default function NestAcademyCouponsPage() {
       </header>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard icon={Ticket} label="TOTAL COUPONS" value={coupons.length} sub={`${coupons.length} records`} iconVariant="primary" />
-        <StatCard icon={Ticket} label="ACTIVE" value={active.length} sub={`${active.length} live`} iconVariant="secondary" />
-        <StatCard icon={Ticket} label="TOTAL REDEMPTIONS" value={totalUses} sub="across all coupons" iconVariant="primary" />
-        <StatCard icon={Ticket} label="PRICING" value="₹150" sub="per student/year, all features" iconVariant="secondary" />
+        <StatCard loading={loading} icon={Ticket} label="TOTAL COUPONS" value={coupons.length} sub={`${coupons.length} records`} iconVariant="primary" />
+        <StatCard loading={loading} icon={Ticket} label="ACTIVE" value={active.length} sub={`${active.length} live`} iconVariant="secondary" />
+        <StatCard loading={loading} icon={Ticket} label="TOTAL REDEMPTIONS" value={totalUses} sub="across all coupons" iconVariant="primary" />
+        <StatCard loading={loading} icon={Ticket} label="PRICING" value="₹150" sub="per student/year, all features" iconVariant="secondary" />
       </div>
 
       {/* Create form */}
@@ -341,11 +342,7 @@ export default function NestAcademyCouponsPage() {
           </TableHeader>
           <TableBody>
             {loading && (
-              <TableRow>
-                <TableCell colSpan={6} className="text-center py-10 text-muted-foreground font-bold">
-                  Loading coupons…
-                </TableCell>
-              </TableRow>
+              <TableRowsSkeleton cols={6} />
             )}
             {!loading && coupons.length === 0 && (
               <TableRow>

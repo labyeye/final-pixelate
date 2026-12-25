@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useState, useEffect } from "react";
@@ -44,6 +45,7 @@ export default function NdaApprovalPage() {
   const [loading, setLoading] = useState(false);
   const [clients, setClients] = useState<any[]>([]);
   const [ndaApprovals, setNdaApprovals] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -79,6 +81,8 @@ export default function NdaApprovalPage() {
       }
     } catch (e) {
       console.error(e);
+    } finally {
+      setReady(true);
     }
   };
 
@@ -234,7 +238,9 @@ export default function NdaApprovalPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {ndaApprovals.length === 0 ? (
+            {!ready ? (
+              <TableRowsSkeleton cols={4} />
+            ) : ndaApprovals.length === 0 ? (
               <TableRow><TableCell colSpan={4} className="text-center h-24 text-muted-foreground">No NDA history found.</TableCell></TableRow>
             ) : (
               ndaApprovals.map((nda) => (
@@ -254,7 +260,8 @@ export default function NdaApprovalPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {ndaApprovals.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No NDA history found.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && ndaApprovals.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No NDA history found.</div>}
         {ndaApprovals.map((nda) => (
           <div key={nda._id ?? nda.id} className="border-2 border-black bg-white">
             <div className="divide-y divide-gray-100">

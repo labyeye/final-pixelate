@@ -1,5 +1,6 @@
 "use client";
 
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Briefcase, ChevronRight } from "lucide-react";
@@ -30,7 +31,7 @@ export default function ClientProjectsPage() {
       </div>
 
       {projects === null ? (
-        <p className="text-muted-foreground">Loading...</p>
+        <CardListSkeleton />
       ) : projects.length === 0 ? (
         <div className="border-2 border-black bg-white p-8 text-center text-muted-foreground">No projects yet.</div>
       ) : (

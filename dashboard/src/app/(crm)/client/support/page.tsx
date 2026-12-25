@@ -1,5 +1,6 @@
 "use client";
 
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
@@ -224,9 +225,7 @@ export default function ClientSupportPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="text-center text-muted-foreground">
-              Loading tickets...
-            </div>
+            <ListSkeleton />
           ) : tickets.length === 0 ? (
             <div className="text-center py-6">
               <div className="text-4xl mb-2">📨</div>

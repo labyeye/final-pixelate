@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, Copy, Gauge, Mail, MessageCircle, Presentation, X } from "lucide-react";
@@ -96,7 +97,7 @@ export function ProductOverview({ title }: { title: string }) {
       </div>
 
       {error && <div className="border-2 border-red-400 bg-red-50 p-4 text-sm font-bold text-red-700">{error}</div>}
-      {!data && !error && <p className="text-sm font-bold">Loading…</p>}
+      {!data && !error && <DashboardSkeleton />}
 
       {data && (
         <>

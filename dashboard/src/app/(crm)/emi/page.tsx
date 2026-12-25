@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { Label } from "@/components/ui/label";
 import { FilterMenu } from "@/components/ui/toolbar-menus";
 import { apiFetch } from "@/lib/api-fetch";
@@ -530,7 +532,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
   );
 }
 
-function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
+function EmiCard({ emi, onSave, onDelete }: { emi: any; onSave: (patch: any) => Promise<unknown>; onDelete: () => Promise<unknown> }) {
   const [expanded, setExpanded] = useState(false);
   const [marking, setMarking] = useState<number | null>(null);
 
@@ -562,16 +564,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
       const newStatus =
         newPaidCount >= emi.totalMonths ? "completed" : "active";
 
-      await apiFetch(`/api/emi/${emi._id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          schedule: updatedSchedule,
-          paidMonths: newPaidCount,
-          status: newStatus,
-        }),
-      });
-      await onRefresh();
+      await onSave({ schedule: updatedSchedule, paidMonths: newPaidCount, status: newStatus });
     } catch (e) {
       alert("Failed to mark as paid");
     } finally {
@@ -592,16 +585,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
         (s) => s.status === "paid",
       ).length;
 
-      await apiFetch(`/api/emi/${emi._id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          schedule: updatedSchedule,
-          paidMonths: newPaidCount,
-          status: "active",
-        }),
-      });
-      await onRefresh();
+      await onSave({ schedule: updatedSchedule, paidMonths: newPaidCount, status: "active" });
     } catch (e) {
       alert("Failed to undo");
     } finally {
@@ -611,8 +595,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
 
   const handleDelete = async () => {
     try {
-      await apiFetch(`/api/emi/${emi._id}`, { method: "DELETE" });
-      await onRefresh();
+      await onDelete();
     } catch (e) {
       alert("Failed to delete");
     }
@@ -1018,9 +1001,7 @@ export default function EmiPage() {
 
       {}
       {loading ? (
-        <div className="flex items-center justify-center h-48 text-muted-foreground">
-          Loading EMI plans...
-        </div>
+        <CardListSkeleton />
       ) : filtered.length === 0 ? (
         <Card className="border-2 border-black">
           <CardContent className="flex flex-col items-center justify-center h-48 gap-3 text-muted-foreground">
@@ -1034,7 +1015,20 @@ export default function EmiPage() {
       ) : (
         <div className="space-y-4">
           {filtered.map((emi) => (
-            <EmiCard key={emi._id} emi={emi} onRefresh={load} />
+            <EmiCard
+              key={emi._id}
+              emi={emi}
+              onSave={(patch) =>
+                optimisticPatch(setEmis, (e) => e._id === emi._id, patch, () =>
+                  apiFetch(`/api/emi/${emi._id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(patch),
+                  }),
+                )
+              }
+              onDelete={() => optimisticRemove(setEmis, (e) => e._id === emi._id, () => apiFetch(`/api/emi/${emi._id}`, { method: "DELETE" }))}
+            />
           ))}
         </div>
       )}

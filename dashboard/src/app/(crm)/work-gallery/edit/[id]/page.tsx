@@ -1,5 +1,6 @@
 "use client";
 
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { apiFetch } from "@/lib/api-fetch";
@@ -25,7 +26,7 @@ export default function EditWorkPage() {
   );
 
   if (!data) return (
-    <div className="p-8 text-muted-foreground animate-pulse">Loading project…</div>
+    <PageSkeleton form />
   );
 
   return <WorkGalleryForm mode="edit" initialData={data} itemId={id} />;

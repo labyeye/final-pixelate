@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
 import { useState, useEffect } from "react";
@@ -331,11 +332,7 @@ export default function ReviewsPage() {
           </TableHeader>
           <TableBody>
             {isLoading ? (
-              <TableRow>
-                <TableCell colSpan={8} className="text-center py-8">
-                  Loading reviews...
-                </TableCell>
-              </TableRow>
+              <TableRowsSkeleton cols={8} />
             ) : reviews.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={8} className="text-center py-8">

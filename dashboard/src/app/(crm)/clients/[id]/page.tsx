@@ -1,5 +1,6 @@
 "use client";
 
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { PhotoField } from "@/components/ui/photo-field";
 
 import { apiFetch } from "@/lib/api-fetch";
@@ -188,9 +189,7 @@ export default function ClientDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-96">
-        <Loader2 className="animate-spin w-8 h-8 text-muted-foreground" />
-      </div>
+      <PageSkeleton />
     );
   }
 

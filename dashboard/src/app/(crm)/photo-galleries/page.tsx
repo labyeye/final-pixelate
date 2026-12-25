@@ -1,5 +1,8 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { searchText, useSearch } from "@/hooks/use-search";
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { shrinkImage } from "@/lib/shrink-image";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect } from "react";
@@ -54,7 +57,6 @@ interface Photo {
 
 export default function PhotoGalleriesPage() {
   const [photos, setPhotos] = useState<Photo[]>([]);
-  const [filteredPhotos, setFilteredPhotos] = useState<Photo[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -111,40 +113,17 @@ export default function PhotoGalleriesPage() {
     loadPhotos();
   }, [toast]);
 
-  useEffect(() => {
-    let filtered = photos;
-
-    if (selectedCategory !== "all") {
-      filtered = filtered.filter((p) => p.category === selectedCategory);
-    }
-
-    if (searchTerm) {
-      filtered = filtered.filter(
-        (p) =>
-          (p.title || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
-          p.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          p.category?.toLowerCase().includes(searchTerm.toLowerCase()),
-      );
-    }
-
-    setFilteredPhotos(filtered);
-  }, [photos, searchTerm, selectedCategory]);
+  const foundPhotos = useSearch(photos, (p) => searchText(p.title, p.description, p.category), searchTerm);
+  const filteredPhotos = selectedCategory === "all" ? foundPhotos : foundPhotos.filter((p) => p.category === selectedCategory);
 
   const handleDeletePhoto = async (photoId: string) => {
     if (!confirm("Are you sure you want to delete this photo?")) return;
 
     try {
       const token = localStorage.getItem("token");
-      const response = await apiFetch(`/api/photos/${photoId}`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      if (!response.ok) throw new Error("Failed to delete photo");
-
-      setPhotos(photos.filter((p) => p._id !== photoId));
+      await optimisticRemove(setPhotos, (p) => p._id === photoId, () =>
+        apiFetch(`/api/photos/${photoId}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } }),
+      );
       toast({
         title: "Success",
         description: "Photo deleted successfully",
@@ -356,12 +335,7 @@ export default function PhotoGalleriesPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <Grid3x3 className="w-12 h-12 mx-auto mb-4 animate-spin text-primary" />
-          <p className="text-muted-foreground">Loading photo galleries...</p>
-        </div>
-      </div>
+      <PageSkeleton />
     );
   }
 
@@ -736,7 +710,7 @@ export default function PhotoGalleriesPage() {
                       key={idx}
                       className="relative aspect-square rounded-lg overflow-hidden bg-muted border group"
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={pf.preview}
                         alt="Preview"
                         className="w-full h-full object-cover"
@@ -763,7 +737,7 @@ export default function PhotoGalleriesPage() {
                   )}
                   {editingPhoto && pendingFiles.length === 0 && (
                     <div className="relative aspect-square rounded-lg overflow-hidden bg-muted border">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={formData.thumbnailBase64}
                         alt="Current"
                         className="w-full h-full object-cover"
@@ -885,7 +859,7 @@ export default function PhotoGalleriesPage() {
             {selectedPhoto && (
               <div className="space-y-4">
                 <div className="aspect-video relative overflow-hidden rounded-lg bg-muted">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={getImageUrl(selectedPhoto)}
                     alt={selectedPhoto.title}
                     className="w-full h-full object-contain"

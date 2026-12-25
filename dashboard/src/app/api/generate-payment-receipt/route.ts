@@ -1,3 +1,4 @@
+import { getAgencySettings } from "@/lib/cached-data";
 import { NextRequest, NextResponse } from "next/server";
 import { renderToBuffer } from "@react-pdf/renderer";
 import React from "react";
@@ -15,8 +16,7 @@ function getFinancialYear(): string {
 
 async function generateReceiptNo(index?: number): Promise<string> {
   const fy = getFinancialYear();
-  const settingsCol = await getCollection("agencySettings");
-  const settings = await settingsCol.findOne({});
+  const settings = await getAgencySettings();
   const prefix = settings?.receiptPrefix ?? "RCPT/";
   const startNum = settings?.receiptStartNumber ?? 1;
 

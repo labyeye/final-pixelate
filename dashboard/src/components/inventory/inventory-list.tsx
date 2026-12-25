@@ -1,5 +1,8 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { searchText, useSearch } from "@/hooks/use-search";
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useEffect, useState } from "react";
@@ -19,6 +22,7 @@ import InventoryModal from "./inventory-modal";
 
 export default function InventoryList() {
   const [items, setItems] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"name" | "stock" | "price">("name");
   const [editingItem, setEditingItem] = useState<any | null>(null);
@@ -30,6 +34,8 @@ export default function InventoryList() {
       setItems(Array.isArray(data) ? data : []);
     } catch (e) {
       console.error(e);
+    } finally {
+      setReady(true);
     }
   };
 
@@ -37,11 +43,7 @@ export default function InventoryList() {
     load();
   }, []);
 
-  const filtered = items.filter(
-    (i) =>
-      (i.itemName || "").toLowerCase().includes(query.toLowerCase()) ||
-      (i.category || "").toLowerCase().includes(query.toLowerCase()),
-  );
+  const filtered = useSearch(items, (i) => searchText(i.itemName, i.category), query);
   const sorted = [...filtered].sort((a, b) => {
     if (sort === "name")
       return String(a.itemName || "").localeCompare(String(b.itemName || ""));
@@ -109,7 +111,8 @@ export default function InventoryList() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {sorted.length === 0 && (
+            {!ready && <TableRowsSkeleton cols={9} />}
+            {ready && sorted.length === 0 && (
               <TableRow>
                 <TableCell colSpan={9} className="py-16 text-center">
                   <div className="flex flex-col items-center gap-3 text-muted-foreground">
@@ -129,7 +132,7 @@ export default function InventoryList() {
                 <TableCell className="font-bold text-sm py-3">
                   <div className="flex items-center gap-3">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-white">
-                      {it.photo ? <img src={it.photo} alt="" className="h-full w-full object-cover" /> : <Package className="h-4 w-4 opacity-40" />}
+                      {it.photo ? <img loading="lazy" decoding="async" src={it.photo} alt="" className="h-full w-full object-cover" /> : <Package className="h-4 w-4 opacity-40" />}
                     </span>
                     {it.itemName}
                   </div>
@@ -198,15 +201,9 @@ export default function InventoryList() {
                         if (!window.confirm("Delete this inventory item?"))
                           return;
                         try {
-                          const res = await apiFetch(
-                            `/api/inventory/${it._id ?? it.id}`,
-                            { method: "DELETE" },
+                          await optimisticRemove(setItems, (x: any) => (x._id ?? x.id) === (it._id ?? it.id), () =>
+                            apiFetch(`/api/inventory/${it._id ?? it.id}`, { method: "DELETE" }),
                           );
-                          const result = await res.json().catch(() => ({}));
-                          if (!res.ok) {
-                            throw new Error(result.error || "Delete failed");
-                          }
-                          await load();
                         } catch (e) {
                           console.error(e);
                           alert(

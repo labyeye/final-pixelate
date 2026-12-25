@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { quotationTotal } from "@/lib/quotation-total";
 import { apiFetch } from "@/lib/api-fetch";
@@ -63,6 +65,7 @@ function GmailLogo({ size = 16 }: { size?: number }) {
 export default function QuotationsPage() {
   const router = useRouter();
   const [quotations, setQuotations] = useState<Quotation[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [clientsMap, setClientsMap] = useState<Record<string, any>>({});
 
   const { toast } = useToast();
@@ -86,6 +89,8 @@ export default function QuotationsPage() {
         if (mounted) setQuotations(items as Quotation[]);
       } catch (err) {
         console.error("Failed to load quotations", err);
+      } finally {
+        if (mounted) setReady(true);
       }
     })();
 
@@ -123,15 +128,16 @@ export default function QuotationsPage() {
     try {
       const id = (quote as any).id || (quote as any)._id;
       if (!id) throw new Error("No id to update");
-      const res = await apiFetch(`/api/quotations/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({ ...quote, status: newStatus }),
-      });
-      if (!res.ok) throw new Error("Failed to update status");
+      const res = await optimisticPatch<any>(setQuotations as any, (q) => String(q.id || q._id) === String(id), { status: newStatus }, () =>
+        apiFetch(`/api/quotations/${id}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+          body: JSON.stringify({ ...quote, status: newStatus }),
+        }),
+      );
       const updated = await res.json();
       setQuotations((prev) =>
         prev.map((q) =>
@@ -164,15 +170,12 @@ export default function QuotationsPage() {
   const deleteQuotation = async (id: string) => {
     const token = localStorage.getItem("auth_token") || "";
     try {
-      const res = await apiFetch("/api/quotations/" + id, {
-        method: "DELETE",
-        headers: token ? { Authorization: "Bearer " + token } : {},
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body?.error || "Failed to delete");
-      }
-      setQuotations((prev) => prev.filter((q) => q.id !== id));
+      await optimisticRemove(setQuotations, (q) => q.id === id, () =>
+        apiFetch("/api/quotations/" + id, {
+          method: "DELETE",
+          headers: token ? { Authorization: "Bearer " + token } : {},
+        }),
+      );
       toast({ title: "Deleted", description: "Quotation deleted." });
     } catch (e: any) {
       console.error("Failed to delete quotation", e);
@@ -483,7 +486,7 @@ export default function QuotationsPage() {
             { icon: Clock, label: "Pending", value: quotations.filter((q: any) => !q.status || q.status === "PENDING").length, sub: "awaiting response" },
             { icon: IndianRupee, label: "Total Value", value: `₹${quotations.reduce((s: number, q: any) => s + Number(q.total ?? q.amount ?? 0), 0).toLocaleString()}`, sub: "all quotes" },
           ].map(({ icon, label, value, sub }, i) => (
-            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
+            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!ready} />
           ))}
         </div>
       )}
@@ -521,7 +524,9 @@ export default function QuotationsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {quotations.length === 0 ? (
+              {!ready ? (
+                <TableRowsSkeleton cols={9} />
+              ) : quotations.length === 0 ? (
                 <TableRow>
                   <TableCell
                     colSpan={9}
@@ -819,7 +824,8 @@ export default function QuotationsPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {quotations.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No quotations found.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && quotations.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No quotations found.</div>}
         {quotations.map((quote, idx) => {
           const qid = (quote as any)._id || (quote as any).id;
           const totalAmount = quotationTotal(quote) || quote.amount || 0;
@@ -857,7 +863,7 @@ export default function QuotationsPage() {
                   {isClient ? (
                     <span className={cn("text-xs font-semibold px-2 py-1 rounded-full", quote.status === "APPROVED" && "bg-green-100 text-green-800", quote.status === "REJECTED" && "bg-red-100 text-red-800", (!quote.status || quote.status === "PENDING") && "bg-yellow-100 text-yellow-800")}>{getStatusPresentation(quote.status || "Pending").label}</span>
                   ) : (
-                    <Select value={quote.status || "PENDING"} onValueChange={(v) => { setQuotations((prev) => prev.map((q) => { const same = (q as any)._id && (quote as any)._id ? String((q as any)._id) === String((quote as any)._id) : (q as any).id && (quote as any).id ? (q as any).id === (quote as any).id : false; return same ? { ...q, status: v as any } : q; })); persistStatus(quote, v); }}>
+                    <Select value={quote.status || "PENDING"} onValueChange={(v) => persistStatus(quote, v)}>
                       <SelectTrigger className={cn("h-8 px-2 font-semibold text-xs w-[110px]", quote.status === "APPROVED" && "bg-green-100 text-green-800 border-green-300", quote.status === "REJECTED" && "bg-red-100 text-red-800 border-red-300", (!quote.status || quote.status === "PENDING") && "bg-yellow-100 text-yellow-800 border-yellow-300")}><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="PENDING">Pending</SelectItem>

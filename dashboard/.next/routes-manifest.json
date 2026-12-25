@@ -451,6 +451,14 @@
       "namedRegex": "^/api/services/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/social-plans/[id]",
+      "regex": "^/api/social\\-plans/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/social\\-plans/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/sops/[id]",
       "regex": "^/api/sops/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -601,6 +609,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/quotations/(?<nxtPid>[^/]+?)/view(?:/)?$"
+    },
+    {
+      "page": "/social-plans/[id]/view",
+      "regex": "^/social\\-plans/([^/]+?)/view(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/social\\-plans/(?<nxtPid>[^/]+?)/view(?:/)?$"
     },
     {
       "page": "/uploads/expense-bills/[name]",
@@ -1375,6 +1391,12 @@
       "namedRegex": "^/api/settings/sidebar(?:/)?$"
     },
     {
+      "page": "/api/social-plans",
+      "regex": "^/api/social\\-plans(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/social\\-plans(?:/)?$"
+    },
+    {
       "page": "/api/sops",
       "regex": "^/api/sops(?:/)?$",
       "routeKeys": {},
@@ -2051,6 +2073,18 @@
       "regex": "^/services(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/services(?:/)?$"
+    },
+    {
+      "page": "/social-plans",
+      "regex": "^/social\\-plans(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/social\\-plans(?:/)?$"
+    },
+    {
+      "page": "/social-plans/create",
+      "regex": "^/social\\-plans/create(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/social\\-plans/create(?:/)?$"
     },
     {
       "page": "/support",

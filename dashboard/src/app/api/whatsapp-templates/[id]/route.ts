@@ -1,3 +1,4 @@
+import { invalidateCached } from "@/lib/cached-data";
 import { NextRequest, NextResponse } from "next/server";
 import getDb from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
@@ -61,6 +62,7 @@ export async function PATCH(
         { $set: update },
         { returnDocument: "after" },
       );
+    invalidateCached(COLLECTION);
 
     if (!result) {
       return NextResponse.json(
@@ -93,6 +95,7 @@ export async function DELETE(
 
     const db = await getDb();
     const result = await db.collection(COLLECTION).deleteOne({ _id: oid });
+    invalidateCached(COLLECTION);
 
     if (result.deletedCount === 0) {
       return NextResponse.json(

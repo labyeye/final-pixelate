@@ -1,5 +1,7 @@
 "use client";
 
+import { useToast } from "@/hooks/use-toast";
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -23,6 +25,7 @@ export default function EditJobPage() {
   const params = useParams();
   const jobId = params.id as string;
 
+  const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [formData, setFormData] = useState({
@@ -50,8 +53,12 @@ export default function EditJobPage() {
     try {
       const response = await apiFetch(`/api/careers/${jobId}`);
       const data = await response.json();
+      if (!response.ok) throw new Error(data?.error || "Please try again.");
       setFormData({
         ...data,
+        requirements: data.requirements ?? [""],
+        responsibilities: data.responsibilities ?? [""],
+        tags: data.tags ?? [""],
         imageUrl: data.imageUrl || "",
         salaryType: data.salaryType || "paid",
         salary: data.salary || "",
@@ -59,6 +66,7 @@ export default function EditJobPage() {
       });
     } catch (error) {
       console.error("Error fetching job:", error);
+      toast({ title: "Could not load the job", description: error instanceof Error ? error.message : undefined, variant: "destructive" });
     } finally {
       setFetching(false);
     }
@@ -130,7 +138,7 @@ export default function EditJobPage() {
   };
 
   if (fetching) {
-    return <div className="text-center py-12">Loading...</div>;
+    return <PageSkeleton form />;
   }
 
   return (

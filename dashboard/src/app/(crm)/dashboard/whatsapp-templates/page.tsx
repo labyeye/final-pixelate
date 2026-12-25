@@ -1,5 +1,7 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { CardGridSkeleton } from "@/components/ui/skeletons";
 import { StatCard } from "@/components/ui/stat-card";
 import { FilterMenu } from "@/components/ui/toolbar-menus";
 import { apiFetch } from "@/lib/api-fetch";
@@ -251,20 +253,14 @@ export default function WhatsAppTemplatesPage() {
     }
   };
 
-  const filtered = useMemo(() => {
-    return templates.filter((t) => {
-      const q = search.toLowerCase();
-      const matchSearch =
-        !q ||
-        t.name.toLowerCase().includes(q) ||
-        t.body.toLowerCase().includes(q) ||
-        (t.notes ?? "").toLowerCase().includes(q);
-      const matchCategory =
-        filterCategory === "all" || t.category === filterCategory;
-      const matchStatus = filterStatus === "all" || t.status === filterStatus;
-      return matchSearch && matchCategory && matchStatus;
-    });
-  }, [templates, search, filterCategory, filterStatus]);
+  const found = useSearch(templates, (t) => searchText(t.name, t.body, t.notes), search);
+  const filtered = useMemo(
+    () =>
+      found.filter(
+        (t) => (filterCategory === "all" || t.category === filterCategory) && (filterStatus === "all" || t.status === filterStatus),
+      ),
+    [found, filterCategory, filterStatus],
+  );
 
   const stats = useMemo(() => {
     return {
@@ -517,10 +513,10 @@ export default function WhatsAppTemplatesPage() {
       </header>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard icon={FileText} label="Total Templates" value={stats.total} />
-        <StatCard icon={CheckCircle} label="Approved" value={stats.approved} iconVariant="secondary" />
-        <StatCard icon={Edit} label="Local Drafts" value={stats.local} />
-        <StatCard icon={Info} label="Rejected" value={stats.rejected} iconVariant="secondary" />
+        <StatCard loading={loading} icon={FileText} label="Total Templates" value={stats.total} />
+        <StatCard loading={loading} icon={CheckCircle} label="Approved" value={stats.approved} iconVariant="secondary" />
+        <StatCard loading={loading} icon={Edit} label="Local Drafts" value={stats.local} />
+        <StatCard loading={loading} icon={Info} label="Rejected" value={stats.rejected} iconVariant="secondary" />
       </div>
 
       {}
@@ -570,9 +566,7 @@ export default function WhatsAppTemplatesPage() {
 
       {}
       {loading ? (
-        <div className="flex justify-center py-20">
-          <Loader2 className="w-10 h-10 animate-spin text-neutral-400" />
-        </div>
+        <CardGridSkeleton />
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 border-2 border-dashed border-neutral-300 rounded-xl bg-neutral-50">
           <FileText className="w-12 h-12 text-neutral-300 mb-4" />

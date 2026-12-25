@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { useAuth } from "@/hooks/use-auth";
@@ -78,10 +79,11 @@ export default function ChangeLogPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.length === 0 && (
+            {loading && rows.length === 0 && <TableRowsSkeleton cols={6} />}
+            {!loading && rows.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="py-12 text-center text-muted-foreground">
-                  {loading ? "Loading…" : "Nothing recorded yet."}
+                  Nothing recorded yet.
                 </TableCell>
               </TableRow>
             )}

@@ -1,5 +1,6 @@
 "use client";
 
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
@@ -34,7 +35,7 @@ export default function ClientQuotationsPage() {
       </div>
 
       {quotes === null ? (
-        <p className="text-muted-foreground">Loading...</p>
+        <CardListSkeleton />
       ) : quotes.length === 0 ? (
         <div className="border-2 border-black bg-white p-8 text-center text-muted-foreground">No quotations yet.</div>
       ) : (

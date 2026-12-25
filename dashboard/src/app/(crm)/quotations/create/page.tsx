@@ -1,5 +1,6 @@
 "use client";
 
+import { Skeleton } from "@/components/ui/skeleton";
 import { Combobox } from "@/components/ui/combobox";
 import { apiFetch } from "@/lib/api-fetch";
 import { useState, useEffect } from "react";
@@ -218,7 +219,7 @@ export default function CreateQuotationPage() {
     })();
   }, [editId, setValue, toast]);
 
-  const [catalogue, setCatalogue] = useState<string[]>([]);
+  const [catalogue, setCatalogue] = useState<string[] | null>(null); // null = still loading
   useEffect(() => {
     apiFetch("/api/services")
       .then((r) => (r.ok ? r.json() : []))
@@ -236,7 +237,7 @@ export default function CreateQuotationPage() {
     );
   };
 
-  const [moduleList, setModuleList] = useState<{ name: string; description?: string }[]>([]);
+  const [moduleList, setModuleList] = useState<{ name: string; description?: string }[] | null>(null); // null = still loading
   useEffect(() => {
     apiFetch("/api/modules")
       .then((r) => (r.ok ? r.json() : []))
@@ -567,7 +568,9 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
             </Button>
           </CardHeader>
           <CardContent className="space-y-3">
-            {catalogue.length > 0 ? (
+            {catalogue === null ? (
+              <Skeleton className="h-9 w-full" />
+            ) : catalogue.length > 0 ? (
               <div className="flex flex-wrap gap-2 pb-2">
                 {catalogue.map((name) => {
                   const on = watchServices.some((r) => r.serviceName === name);
@@ -690,7 +693,9 @@ Examples: Improve conversion, migrate to headless CMS, launch e-commerce feature
             </Button>
           </CardHeader>
           <CardContent className="space-y-3">
-            {moduleList.length > 0 ? (
+            {moduleList === null ? (
+              <Skeleton className="h-9 w-full" />
+            ) : moduleList.length > 0 ? (
               <div className="flex flex-wrap gap-2 pb-2">
                 {moduleList.map((m) => {
                   const on = watch("modules").some((r) => r.moduleName === m.name);

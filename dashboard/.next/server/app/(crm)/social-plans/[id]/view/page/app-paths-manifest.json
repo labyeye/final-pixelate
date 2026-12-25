@@ -1,0 +1,3 @@
+{
+  "/(crm)/social-plans/[id]/view/page": "app/(crm)/social-plans/[id]/view/page.js"
+}

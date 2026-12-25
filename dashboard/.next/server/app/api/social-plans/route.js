@@ -1,0 +1,13 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/social-plans/route.js")
+R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_a56a29a4._.js")
+R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_src_lib_e8a880b4._.js")
+R.c("server/chunks/c729b_next_064dfbbb._.js")
+R.c("server/chunks/[root-of-the-server]__0fd3dacc._.js")
+R.c("server/chunks/[root-of-the-server]__449ef85d._.js")
+R.c("server/chunks/c729b_nodemailer_lib_178487d1._.js")
+R.c("server/chunks/c729b_b8117980._.js")
+R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_9c96537f._.js")
+R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_6ecf9822._.js")
+R.c("server/chunks/09130_dashboard__next-internal_server_app_api_social-plans_route_actions_ff8e4812.js")
+R.m(185656)
+module.exports=R.m(185656).exports

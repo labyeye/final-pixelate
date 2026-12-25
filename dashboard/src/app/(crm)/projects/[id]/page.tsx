@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticPatch } from "@/lib/optimistic";
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -143,14 +145,14 @@ export default function ProjectFlowPage() {
   const toggleStep = async (step: FlowStep, nextChecked: boolean) => {
     setBusyStep(step.key);
     try {
-      const res = await apiFetch(`/api/projects/${projectId}/flow`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ stepKey: step.key, completed: nextChecked }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Update failed");
-      applyResponse(data);
+      const res = await optimisticPatch(setSteps, (s) => s.key === step.key, { state: { ...step.state, completed: nextChecked } }, () =>
+        apiFetch(`/api/projects/${projectId}/flow`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ stepKey: step.key, completed: nextChecked }),
+        }),
+      );
+      applyResponse(await res.json());
     } catch (e: any) {
       toast({ title: "Update failed", description: e.message, variant: "destructive" });
     } finally {
@@ -224,10 +226,7 @@ export default function ProjectFlowPage() {
 
   if (loading) {
     return (
-      <div className="p-10 flex items-center justify-center gap-2 text-muted-foreground font-bold">
-        <Loader2 className="w-5 h-5 animate-spin" />
-        Loading project flow...
-      </div>
+      <PageSkeleton />
     );
   }
 

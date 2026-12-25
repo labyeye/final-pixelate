@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearch } from "@/hooks/use-search";
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { Activity, AlertTriangle, Building2, CalendarCheck, Search, UserX } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
@@ -31,6 +33,8 @@ const ago = (d: unknown) => {
 };
 const time = (d: unknown) => (d ? new Date(d as string).getTime() : 0);
 
+const NO_ACCOUNTS: AccountHealth[] = [];
+
 export default function ProductHealthPage() {
   const { user } = useAuth();
   const [product, setProduct] = useState("hrms");
@@ -59,9 +63,11 @@ export default function ProductHealthPage() {
     };
   }, [product, user?.role]);
 
+  const accounts = data?.accounts ?? NO_ACCOUNTS;
+  const found = useSearch(accounts, (a) => `${a.name} ${a.email} ${a.phone}`, search);
+
   if (user?.role !== "admin") return <p className="p-6 font-bold">Only admins can see product usage.</p>;
 
-  const accounts = data?.accounts ?? [];
   const attendance = !!data?.attendance;
   const label = data?.recordLabel ?? "Records";
   const views: Record<string, (a: AccountHealth) => boolean> = {
@@ -72,9 +78,8 @@ export default function ProductHealthPage() {
     unmarked: (a) => (a.notMarkedToday ?? 0) > 0,
   };
   const count = (v: string) => accounts.filter(views[v]).length;
-  const q = search.trim().toLowerCase();
-  const rows = accounts
-    .filter((a) => views[only](a) && (!q || `${a.name} ${a.email} ${a.phone}`.toLowerCase().includes(q)))
+  const rows = found
+    .filter(views[only])
     .sort((a, b) =>
       sort === "name" ? a.name.localeCompare(b.name, "en", { sensitivity: "base" }) : sort === "joined" ? time(b.joined) - time(a.joined) : time(b.lastLogin) - time(a.lastLogin),
     );
@@ -126,7 +131,7 @@ export default function ProductHealthPage() {
       {error ? (
         <p className="border-2 border-amber-500 bg-amber-50 p-4 text-sm font-bold text-amber-800">{error}</p>
       ) : !data ? (
-        <p className="py-12 text-center text-muted-foreground">Loading…</p>
+        <DashboardSkeleton charts={false} />
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">

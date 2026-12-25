@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearch } from "@/hooks/use-search";
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
@@ -196,12 +198,12 @@ export default function WhatsAppLogPage() {
     }
   };
 
-  const query = search.trim().toLowerCase();
-  const filtered = entries.filter(
-    (e) =>
-      (sourceFilter === "all" || e.source === sourceFilter) &&
-      (!query || [e.contactName, e.phone, e.templateName, e.invoiceNumber, e.message, e.replyText].join(" ").toLowerCase().includes(query)),
+  const found = useSearch(
+    entries,
+    (e) => [e.contactName, e.phone, e.templateName, e.invoiceNumber, e.message, e.replyText].join(" "),
+    search,
   );
+  const filtered = found.filter((e) => sourceFilter === "all" || e.source === sourceFilter);
 
   const exportCsv = () => {
     const rows = [
@@ -261,7 +263,7 @@ export default function WhatsAppLogPage() {
             { key: "failed", label: "Failed", icon: XCircle },
           ] as const
         ).map(({ key, label, icon }, i) => (
-          <StatCard
+          <StatCard loading={loading}
             key={key}
             icon={icon}
             label={label}
@@ -271,7 +273,7 @@ export default function WhatsAppLogPage() {
             active={statusFilter === key}
           />
         ))}
-        <StatCard icon={Reply} label="Replied" value={repliedCount} />
+        <StatCard loading={loading} icon={Reply} label="Replied" value={repliedCount} />
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -336,10 +338,11 @@ export default function WhatsAppLogPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filtered.length === 0 && (
+            {loading && filtered.length === 0 && <TableRowsSkeleton cols={6} />}
+            {!loading && filtered.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="py-16 text-center text-muted-foreground">
-                  {loading ? "Loading…" : "No messages found. Try another date range or press Sync."}
+                  No messages found. Try another date range or press Sync.
                 </TableCell>
               </TableRow>
             )}

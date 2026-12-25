@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { Pencil, Trash2 } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
@@ -14,6 +15,7 @@ type Module = { _id: string; name: string; description?: string };
 
 export default function ModulesPage() {
   const [modules, setModules] = useState<Module[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [editId, setEditId] = useState<string | null>(null);
@@ -25,7 +27,7 @@ export default function ModulesPage() {
       .then(setModules)
       .catch(() => toast({ title: "Could not load modules", variant: "destructive" }));
   useEffect(() => {
-    load();
+    load().finally(() => setReady(true));
   }, []);
 
   const reset = () => {
@@ -94,7 +96,8 @@ export default function ModulesPage() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {modules.length === 0 && (
+          {!ready && <TableRowsSkeleton cols={3} />}
+          {ready && modules.length === 0 && (
             <TableRow>
               <TableCell colSpan={3} className="text-center text-muted-foreground">No modules yet.</TableCell>
             </TableRow>

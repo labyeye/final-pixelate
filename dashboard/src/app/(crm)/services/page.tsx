@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { optimisticRemove } from "@/lib/optimistic";
 import { useEffect, useState } from "react";
@@ -45,6 +46,7 @@ const formSchema = z.object({
 export default function ServicesPage() {
   const { user } = useAuth();
   const [services, setServices] = useState<Service[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const showSuccess = (msg: string) => {
     setSuccessMessage(msg);
@@ -61,6 +63,8 @@ export default function ServicesPage() {
         if (mounted) setServices(items as Service[]);
       } catch (err) {
         console.error("Failed to load services", err);
+      } finally {
+        if (mounted) setReady(true);
       }
     })();
     return () => {
@@ -229,6 +233,7 @@ export default function ServicesPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {!ready && <TableRowsSkeleton cols={3} />}
             {services.map((s) => (
               <TableRow
                 key={s._id ?? s.id}
@@ -333,7 +338,8 @@ export default function ServicesPage() {
             </div>
           );
         })}
-        {services.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No services yet.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && services.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No services yet.</div>}
       </div>
     </div>
   );

@@ -30,17 +30,27 @@ export async function GET(request: NextRequest) {
 
     const results: { clientId: string; status: string }[] = [];
     const processedClients = new Set<string>();
+    // renewed since: a paid invoice carries a later renewal date
+    const renewedIds = new Set(
+      (
+        await invoicesCol
+          .find(
+            { clientId: { $in: expiredInvoices.map((i) => i.clientId) }, renewalDate: { $gte: now.toISOString() }, status: "PAID" },
+            { projection: { clientId: 1 } },
+          )
+          .toArray()
+      ).map((i) => String(i.clientId)),
+    );
+    const clientsById = await svc.findManyByIds("clients", expiredInvoices.map((i) => String(i.clientId)));
 
     for (const invoice of expiredInvoices) {
       const clientId = String(invoice.clientId);
       if (processedClients.has(clientId)) continue;
       processedClients.add(clientId);
 
-      // renewed since: a paid invoice carries a later renewal date
-      const renewed = await invoicesCol.findOne({ clientId: invoice.clientId, renewalDate: { $gte: now.toISOString() }, status: "PAID" });
-      if (renewed) continue;
+      if (renewedIds.has(clientId)) continue;
 
-      const client = await svc.findById("clients", clientId);
+      const client = clientsById.get(clientId);
       if (!client || !(client as any).product || (client as any).product === "none") continue;
 
       await syncClientSubscription(clientId, "deactivate");

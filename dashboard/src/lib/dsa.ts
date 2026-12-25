@@ -7,6 +7,7 @@
  * - Range slice (`rangeSliceByNumber`): O(log n + k) where k is number of matching items.
  * - `RingBuffer`: O(1) push/evict circular buffer (avoids O(n) Array.shift()).
  * - `topK`: O(n log k) binary min-heap extraction (beats O(n log n) full sort for small k).
+ * - `SearchIndex`: O(log n + k) "contains" text search (used by every search box through `useSearch`).
  * - `LruCache`: O(1) get/set with TTL eviction via Map insertion order.
  */
 
@@ -246,5 +247,83 @@ export class LruCache<K, V> {
 
   clear(): void {
     this.store.clear();
+  }
+}
+
+/**
+ * "Contains" search over many rows, same results as `text.toLowerCase().includes(query)` on each row.
+ *
+ * Any typed word sits inside some word of the text, so it is the start of one of that word's suffixes. All suffixes
+ * are kept sorted, and a query is two binary searches: O(log n) to find the block, plus O(k) to collect the k matches.
+ */
+export class SearchIndex<T> {
+  private readonly texts: string[];
+  private readonly suffixes: string[];
+  /** Row numbers holding each suffix, same order as `suffixes`. */
+  private readonly rowsOf: number[][];
+
+  constructor(
+    private readonly items: readonly T[],
+    textOf: (item: T) => string,
+  ) {
+    this.texts = items.map((item) => textOf(item).toLowerCase());
+    const wordRows = new Map<string, number[]>();
+    this.texts.forEach((text, row) => {
+      for (const word of new Set(text.split(/\s+/))) {
+        if (!word) continue;
+        const rows = wordRows.get(word);
+        if (rows) rows.push(row);
+        else wordRows.set(word, [row]);
+      }
+    });
+    const bySuffix = new Map<string, number[][]>();
+    for (const [word, rows] of wordRows) {
+      for (let i = 0; i < word.length; i++) {
+        const suffix = word.slice(i);
+        const lists = bySuffix.get(suffix);
+        if (lists) lists.push(rows);
+        else bySuffix.set(suffix, [rows]);
+      }
+    }
+    this.suffixes = [...bySuffix.keys()].sort();
+    this.rowsOf = this.suffixes.map((s) => {
+      const lists = bySuffix.get(s)!;
+      return lists.length === 1 ? lists[0] : lists.flat();
+    });
+  }
+
+  /** First suffix from `lo` on for which `before` is false. O(log n). */
+  private firstNot(lo: number, before: (suffix: string) => boolean): number {
+    let hi = this.suffixes.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (before(this.suffixes[mid])) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  private rowsWith(word: string): Set<number> {
+    const start = this.firstNot(0, (s) => s < word);
+    const end = this.firstNot(start, (s) => s.startsWith(word));
+    const rows = new Set<number>();
+    for (let i = start; i < end; i++) for (const row of this.rowsOf[i]) rows.add(row);
+    return rows;
+  }
+
+  /** Matching items in their original order. An empty query matches everything. */
+  search(query: string): T[] {
+    const q = query.trim().toLowerCase();
+    if (!q) return [...this.items];
+    const words = q.split(/\s+/);
+    let rows = this.rowsWith(words[0]);
+    for (let i = 1; i < words.length && rows.size; i++) {
+      const next = this.rowsWith(words[i]);
+      if (next.size < rows.size) rows = next;
+    }
+    let found = [...rows];
+    // Several words: they must also stand together, exactly as typed.
+    if (words.length > 1) found = found.filter((row) => this.texts[row].includes(q));
+    return found.sort((a, b) => a - b).map((row) => this.items[row]);
   }
 }

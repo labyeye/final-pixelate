@@ -1,5 +1,6 @@
 "use client";
 
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Button } from "@/components/ui/button";
@@ -123,7 +124,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
         )}
       </div>
 
-      {loading && <p className="text-sm font-bold">Loading…</p>}
+      {loading && !data && <DashboardSkeleton />}
       {error && (
         <div className="border-2 border-red-400 bg-red-50 p-4 text-sm font-bold text-red-700">{error}</div>
       )}

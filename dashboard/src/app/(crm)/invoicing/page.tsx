@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton, ListSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -36,7 +38,7 @@ const PDFViewer = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex justify-center py-10">Loading PDF Viewer...</div>
+      <ListSkeleton />
     ),
   },
 );
@@ -99,6 +101,7 @@ export default function InvoicingPage() {
 
   const [statusFilter, setStatusFilter] = useState("all");
   const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [clients, setClients] = useState<any[]>([]);
   const [services, setServices] = useState<any[]>([]);
   const [projects, setProjects] = useState<any[]>([]);
@@ -125,6 +128,8 @@ export default function InvoicingPage() {
         if (mounted) setInvoices(list as Invoice[]);
       } catch (err) {
         console.error("Failed to load invoices", err);
+      } finally {
+        if (mounted) setReady(true);
       }
     })();
     (async () => {
@@ -140,9 +145,9 @@ export default function InvoicingPage() {
           pRes.json(),
         ]);
         if (mounted) {
-          setClients(cJson || []);
-          setServices(sJson || []);
-          setProjects(pJson || []);
+          setClients(Array.isArray(cJson) ? cJson : []);
+          setServices(Array.isArray(sJson) ? sJson : []);
+          setProjects(Array.isArray(pJson) ? pJson : []);
         }
       } catch (e) {
         console.error("Failed to load invoice helpers", e);
@@ -185,16 +190,8 @@ export default function InvoicingPage() {
 
     setDeletingInvoices((prev) => new Set(prev).add(invoiceId));
     try {
-      const res = await apiFetch(`/api/invoices/${invoiceId}`, {
-        method: "DELETE",
-      });
-      if (!res.ok) {
-        const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson.error || "Delete failed");
-      }
-
-      setInvoices((prev) =>
-        prev.filter((inv) => String(inv._id ?? inv.id ?? "") !== invoiceId),
+      await optimisticRemove(setInvoices, (inv) => String(inv._id ?? inv.id ?? "") === invoiceId, () =>
+        apiFetch(`/api/invoices/${invoiceId}`, { method: "DELETE" }),
       );
       toast({
         title: "Invoice Deleted",
@@ -778,7 +775,7 @@ export default function InvoicingPage() {
             { icon: Clock, label: "Due", value: invoices.filter((i: any) => i.status === "DUE").length, sub: `₹${invoices.filter((i: any) => i.status === "DUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "primary" as const },
             { icon: AlertCircle, label: "Overdue", value: invoices.filter((i: any) => i.status === "OVERDUE").length, sub: `₹${invoices.filter((i: any) => i.status === "OVERDUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const },
           ].map(({ icon, label, value, sub, variant }) => (
-            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} />
+            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} loading={!ready} />
           ))}
         </div>
       )}
@@ -805,6 +802,7 @@ export default function InvoicingPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {!ready && <TableRowsSkeleton cols={9} />}
             {shownInvoices.map((invoice) => (
               <TableRow
                 key={invoice._id ?? invoice.id ?? invoice.invoiceNo}
@@ -1014,7 +1012,8 @@ export default function InvoicingPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {invoices.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No invoices found.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && invoices.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No invoices found.</div>}
         {shownInvoices.map((invoice) => {
           const iid = String(invoice._id ?? invoice.id ?? "");
           const clientName = invoice.clientName || invoice.client || clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))?.name || "-";
