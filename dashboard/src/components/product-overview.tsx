@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, Copy, Gauge, Mail, MessageCircle, Presentation, X } from "lucide-react";
 import { BLUE, TrendChart } from "@/components/trend-chart";
-import { apiFetch } from "@/lib/api-fetch";
+import { loadReport } from "@/lib/load-list";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -54,12 +54,7 @@ export function ProductOverview({ title }: { title: string }) {
 
   useEffect(() => {
     let gone = false;
-    apiFetch("/api/product-adoption?report=overview")
-      .then(async (res) => {
-        const j = await res.json();
-        if (!res.ok || !j.success) throw new Error(j.error ?? "Failed to load");
-        if (!gone) setData(j);
-      })
+    loadReport<Data>("/api/product-adoption?report=overview", (d) => { if (!gone) setData(d); })
       .catch((e) => { if (!gone) setError(e.message); });
     return () => { gone = true; };
   }, []);

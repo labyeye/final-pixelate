@@ -1,11 +1,12 @@
 "use client";
 
+import { useList } from "@/hooks/use-list";
 import { optimisticRemove } from "@/lib/optimistic";
 import { searchText, useSearch } from "@/hooks/use-search";
 import { PageSkeleton } from "@/components/ui/skeletons";
 import { shrinkImage } from "@/lib/shrink-image";
 import { apiFetch } from "@/lib/api-fetch";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -56,8 +57,7 @@ interface Photo {
 }
 
 export default function PhotoGalleriesPage() {
-  const [photos, setPhotos] = useState<Photo[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { rows: photos, setRows: setPhotos, ready } = useList<Photo>("/api/photos");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -81,37 +81,6 @@ export default function PhotoGalleriesPage() {
 
   const categories = [...new Set(photos.map((p) => p.category).filter(Boolean))] as string[];
   const [editCategory, setEditCategory] = useState<{ from: string; name: string; ids: string[] } | null>(null);
-
-  useEffect(() => {
-    const loadPhotos = async () => {
-      try {
-        setLoading(true);
-        const token = localStorage.getItem("token");
-        const response = await apiFetch("/api/photos", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        if (!response.ok) throw new Error("Failed to load photos");
-
-        const data = await response.json();
-        setPhotos(data);
-
-      } catch (error) {
-        console.error("Error loading photos:", error);
-        toast({
-          title: "Error",
-          description: "Failed to load photo galleries",
-          variant: "destructive",
-        });
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadPhotos();
-  }, [toast]);
 
   const foundPhotos = useSearch(photos, (p) => searchText(p.title, p.description, p.category), searchTerm);
   const filteredPhotos = selectedCategory === "all" ? foundPhotos : foundPhotos.filter((p) => p.category === selectedCategory);
@@ -333,7 +302,7 @@ export default function PhotoGalleriesPage() {
       : "N/A",
   };
 
-  if (loading) {
+  if (!ready) {
     return (
       <PageSkeleton />
     );

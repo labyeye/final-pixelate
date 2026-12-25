@@ -1,5 +1,7 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
 import { searchText, useSearch } from "@/hooks/use-search";
 import { buildIndexMap } from "@/lib/dsa";
 import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
@@ -73,8 +75,7 @@ import {
 
 export default function ProjectsPage() {
   const router = useRouter();
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [ready, setReady] = useState(false); // first load finished
+  const { rows: projects, setRows: setProjects, ready, complete, loadingMore } = useList<Project>("/api/projects");
   const [editing, setEditing] = useState<Project | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [clients, setClients] = useState<any[]>([]);
@@ -147,25 +148,6 @@ export default function ProjectsPage() {
         setTeamMembers((tJson as any[]) || []);
       } catch (err) {
         console.error("Failed to load project related data", err);
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const res = await apiFetch("/api/projects");
-        if (!res.ok) throw new Error(`Failed to fetch projects: ${res.status}`);
-        const items = await res.json();
-        if (mounted) setProjects(items as Project[]);
-      } catch (err) {
-        console.error("Failed to load projects", err);
-      } finally {
-        if (mounted) setReady(true);
       }
     })();
     return () => {
@@ -271,7 +253,7 @@ export default function ProjectsPage() {
           { icon: Clock, label: "Backlog", value: projects.filter((p: any) => (p.status ?? "BACKLOG") === "BACKLOG").length, sub: "pending" },
           { icon: CheckCircle2, label: "Completed", value: projects.filter((p: any) => p.status === "COMPLETED").length, sub: "done" },
         ].map(({ icon, label, value, sub }, i) => (
-          <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!ready} />
+          <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!complete} />
         ))}
       </div>
 
@@ -595,6 +577,7 @@ export default function ProjectsPage() {
       </div>
 
       {/* Mobile cards */}
+      <LoadingMore show={loadingMore} />
       <div className="md:hidden space-y-3">
         {!ready && <CardListSkeleton />}
         {ready && shownProjects.length === 0 && (

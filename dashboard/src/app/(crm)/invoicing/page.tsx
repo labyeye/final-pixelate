@@ -1,5 +1,7 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
 import { optimisticRemove } from "@/lib/optimistic";
 import { TableRowsSkeleton, CardListSkeleton, ListSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
@@ -100,8 +102,9 @@ export default function InvoicingPage() {
   const myClientId = (user as any)?.clientId ?? null;
 
   const [statusFilter, setStatusFilter] = useState("all");
-  const [invoices, setInvoices] = useState<Invoice[]>([]);
-  const [ready, setReady] = useState(false); // first load finished
+  const { rows: invoices, setRows: setInvoices, reload: refresh, ready, complete, loadingMore } = useList<Invoice>(
+    isClient && myClientId ? `/api/invoices?clientId=${encodeURIComponent(myClientId)}` : "/api/invoices",
+  );
   const [clients, setClients] = useState<any[]>([]);
   const [services, setServices] = useState<any[]>([]);
   const [projects, setProjects] = useState<any[]>([]);
@@ -116,22 +119,6 @@ export default function InvoicingPage() {
 
   useEffect(() => {
     let mounted = true;
-    (async () => {
-      try {
-        const url =
-          isClient && myClientId
-            ? `/api/invoices?clientId=${encodeURIComponent(myClientId)}`
-            : "/api/invoices";
-        const res = await apiFetch(url);
-        if (!res.ok) throw new Error(`Failed to fetch invoices: ${res.status}`);
-        const list = await res.json();
-        if (mounted) setInvoices(list as Invoice[]);
-      } catch (err) {
-        console.error("Failed to load invoices", err);
-      } finally {
-        if (mounted) setReady(true);
-      }
-    })();
     (async () => {
       try {
         const [cRes, sRes, pRes] = await Promise.all([
@@ -157,21 +144,6 @@ export default function InvoicingPage() {
       mounted = false;
     };
   }, [isClient, myClientId]);
-
-  const refresh = async () => {
-    try {
-      const url =
-        isClient && myClientId
-          ? `/api/invoices?clientId=${encodeURIComponent(myClientId)}`
-          : "/api/invoices";
-      const res = await apiFetch(url);
-      if (!res.ok) throw new Error("Failed to fetch invoices");
-      const list = await res.json();
-      setInvoices(list as Invoice[]);
-    } catch (err) {
-      console.error(err);
-    }
-  };
 
   const refreshClients = async () => {
     try {
@@ -628,6 +600,10 @@ export default function InvoicingPage() {
   };
 
   const exportCsv = async () => {
+    if (!complete) {
+      toast({ title: "Invoices are still loading", description: "Try the export again in a moment." });
+      return;
+    }
     try {
       const escape = (v: any) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const headers = [
@@ -775,7 +751,7 @@ export default function InvoicingPage() {
             { icon: Clock, label: "Due", value: invoices.filter((i: any) => i.status === "DUE").length, sub: `₹${invoices.filter((i: any) => i.status === "DUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "primary" as const },
             { icon: AlertCircle, label: "Overdue", value: invoices.filter((i: any) => i.status === "OVERDUE").length, sub: `₹${invoices.filter((i: any) => i.status === "OVERDUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const },
           ].map(({ icon, label, value, sub, variant }) => (
-            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} loading={!ready} />
+            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} loading={!complete} />
           ))}
         </div>
       )}
@@ -1011,6 +987,7 @@ export default function InvoicingPage() {
       </div>
 
       {/* Mobile cards */}
+      <LoadingMore show={loadingMore} />
       <div className="md:hidden space-y-3">
         {!ready && <CardListSkeleton />}
         {ready && invoices.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No invoices found.</div>}

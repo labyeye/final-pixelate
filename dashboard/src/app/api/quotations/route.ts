@@ -1,3 +1,4 @@
+import { pageOf, withMore } from "@/lib/page-of";
 import { getAgencySettings } from "@/lib/cached-data";
 import { NextRequest, NextResponse } from "next/server";
 import { creator } from "@/lib/created-by";
@@ -32,8 +33,9 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    const quotations = await col.find(filter).sort({ createdAt: -1 }).toArray();
-    return NextResponse.json(quotations);
+    const { skip, limit } = pageOf(request);
+    const quotations = await col.find(filter).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit).toArray();
+    return withMore(NextResponse.json(quotations), quotations.length, limit);
   } catch (error: any) {
     console.error("Error fetching quotations:", error);
     return NextResponse.json(

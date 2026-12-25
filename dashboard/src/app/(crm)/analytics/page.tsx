@@ -1,7 +1,7 @@
 "use client";
 
+import { useList } from "@/hooks/use-list";
 import { DashboardSkeleton } from "@/components/ui/skeletons";
-import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useMemo, useState } from "react";
 import { useRef } from "react";
 import {
@@ -56,72 +56,19 @@ const MONTH_NAMES = [
 ];
 
 export default function AnalyticsPage() {
-  const [projects, setProjects] = useState<any[]>([]);
-  const [invoices, setInvoices] = useState<any[]>([]);
-  const [clients, setClients] = useState<any[]>([]);
-  const [team, setTeam] = useState<any[]>([]);
-  const [servicesList, setServicesList] = useState<any[]>([]);
-  const [expenses, setExpenses] = useState<any[]>([]);
-  const [fixedExpenses, setFixedExpenses] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [reloadKey, setReloadKey] = useState(0);
-
-  useEffect(() => {
-    let mounted = true;
-    async function load() {
-      setLoading(true);
-      setLoadError(null);
-      try {
-        const responses = await Promise.all([
-          apiFetch("/api/projects"),
-          apiFetch("/api/invoices"),
-          apiFetch("/api/clients"),
-          apiFetch("/api/team-members"),
-          apiFetch("/api/services"),
-          apiFetch("/api/expenses"),
-          apiFetch("/api/fixed-expenses"),
-        ]);
-        const failedResponse = responses.slice(0, 6).find((response) => !response.ok);
-        if (failedResponse) {
-          const payload = await failedResponse.json();
-          throw new Error(
-            payload?.error ||
-              `Analytics request failed (${failedResponse.status}).`,
-          );
-        }
-        const datasets = await Promise.all(
-          responses.map((response) => (response.ok ? response.json() : [])),
-        );
-        if (!mounted) return;
-        if (!datasets.slice(0, 6).every(Array.isArray)) {
-          throw new Error("Analytics data response was not a list.");
-        }
-        const [pJson, iJson, cJson, tJson, sJson, eJson, fJson] = datasets;
-        setProjects(pJson);
-        setInvoices(iJson);
-        setClients(cJson);
-        setTeam(tJson);
-        setServicesList(sJson);
-        setExpenses(eJson);
-        setFixedExpenses(Array.isArray(fJson) ? fJson : []);
-      } catch (error) {
-        console.error("Failed to load analytics data", error);
-        if (mounted) {
-          setLoadError(
-            error instanceof Error ? error.message : "Failed to load analytics data.",
-          );
-        }
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    }
-
-    void load();
-    return () => {
-      mounted = false;
-    };
-  }, [reloadKey]);
+  const lists = [
+    useList<any>("/api/projects", { quiet: true }),
+    useList<any>("/api/invoices", { quiet: true }),
+    useList<any>("/api/clients?slim=names", { quiet: true }),
+    useList<any>("/api/team-members", { quiet: true }),
+    useList<any>("/api/services", { quiet: true }),
+    useList<any>("/api/expenses", { quiet: true }),
+    useList<any>("/api/fixed-expenses", { quiet: true }),
+  ];
+  const [projects, invoices, clients, team, servicesList, expenses, fixedExpenses] = lists.map((l) => l.rows);
+  // every figure here needs whole lists; the page still works without the fixed expenses
+  const loadError = lists.slice(0, 6).find((l) => l.error)?.error ?? null;
+  const loading = !loadError && lists.some((l) => !l.complete && !l.error);
 
   const totalProjects = projects.length;
   const totalInvoices = invoices.length;
@@ -442,7 +389,7 @@ export default function AnalyticsPage() {
           </div>
           <button
             type="button"
-            onClick={() => setReloadKey((key) => key + 1)}
+            onClick={() => lists.forEach((l) => l.reload())}
             className="w-fit border-2 border-black bg-white px-3 py-2 text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
           >
             Retry
@@ -460,7 +407,7 @@ export default function AnalyticsPage() {
         actions={
           <button
             type="button"
-            onClick={() => setReloadKey((key) => key + 1)}
+            onClick={() => lists.forEach((l) => l.reload())}
             className="border-2 border-black bg-white px-3 py-2 text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
           >
             Refresh

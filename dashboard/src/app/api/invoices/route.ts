@@ -1,3 +1,4 @@
+import { pageOf, withMore } from "@/lib/page-of";
 import { NextRequest, NextResponse } from "next/server";
 import { creator } from "@/lib/created-by";
 import * as svc from "@/lib/services";
@@ -42,11 +43,12 @@ export async function GET(request: NextRequest) {
     if (status) query.status = status.toUpperCase();
 
     const col = await svc.getCollection("invoices");
-    const invoices = await col.find(query).sort({ createdAt: -1 }).toArray();
+    const { skip, limit } = pageOf(request);
+    const invoices = await col.find(query).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit).toArray();
 
-    return NextResponse.json(invoices, {
+    return withMore(NextResponse.json(invoices, {
       headers: { "Cache-Control": "private, max-age=30, stale-while-revalidate=60" },
-    });
+    }), invoices.length, limit);
   } catch (error: any) {
     console.error("Error fetching invoices:", error);
     return NextResponse.json(

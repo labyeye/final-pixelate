@@ -1,11 +1,12 @@
 "use client";
 
+import { useList } from "@/hooks/use-list";
 import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
 import { CardListSkeleton } from "@/components/ui/skeletons";
 import { Label } from "@/components/ui/label";
 import { FilterMenu } from "@/components/ui/toolbar-menus";
 import { apiFetch } from "@/lib/api-fetch";
-import { useEffect, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -825,28 +826,10 @@ function EmiCard({ emi, onSave, onDelete }: { emi: any; onSave: (patch: any) => 
 }
 
 export default function EmiPage() {
-  const [emis, setEmis] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { rows: emis, setRows: setEmis, reload: load, ready } = useList<any>("/api/emi");
   const [filterStatus, setFilterStatus] = useState<
     "all" | "active" | "completed"
   >("all");
-
-  const load = useCallback(async () => {
-    try {
-      setLoading(true);
-      const res = await apiFetch("/api/emi");
-      if (!res.ok) throw new Error();
-      setEmis(await res.json());
-    } catch {
-      console.error("Failed to load EMIs");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   const stats = useMemo(() => {
     const active = emis.filter((e) => e.status === "active" || !e.status);
@@ -1000,7 +983,7 @@ export default function EmiPage() {
       </div>
 
       {}
-      {loading ? (
+      {!ready ? (
         <CardListSkeleton />
       ) : filtered.length === 0 ? (
         <Card className="border-2 border-black">

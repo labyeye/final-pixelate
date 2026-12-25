@@ -113,3 +113,9 @@ export function PageSkeleton({ form = false }: { form?: boolean }) {
     </div>
   );
 }
+
+/** Small note at the bottom of the screen while the remaining rows of a list are still coming. */
+export function LoadingMore({ show }: { show: boolean }) {
+  if (!show) return null;
+  return <p role="status" className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 border-2 border-black bg-white px-3 py-1.5 text-xs font-bold shadow-[3px_3px_0_0_#000] print:hidden">Loading the rest...</p>;
+}

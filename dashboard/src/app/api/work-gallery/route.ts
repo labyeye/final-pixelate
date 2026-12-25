@@ -1,4 +1,5 @@
 (async () => {})();
+import { pageOf, withMore } from "@/lib/page-of";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 
@@ -16,11 +17,15 @@ export async function OPTIONS() {
 
 export async function GET(request: Request) {
   try {
+    const { skip, limit } = pageOf(request);
     const col = await svc.getCollection("workGallery");
     // List only needs card fields; nested per-category objects hold huge base64 galleries.
     // Full doc is still served by /api/work-gallery/[id].
     const items = await col
       .find({}, { projection: { web: 0, app: 0, software: 0, video: 0, marketing: 0, uiux: 0, branding: 0 } })
+      .sort({ _id: 1 })
+      .skip(skip)
+      .limit(limit)
       .toArray();
 
     // Public/website callers get a thumbnail URL (cacheable, lazy-loaded); dashboard/app pass ?full=1 to keep base64.
@@ -40,9 +45,9 @@ export async function GET(request: Request) {
       }
       return out;
     });
-    return NextResponse.json(normalized, {
+    return withMore(NextResponse.json(normalized, {
       headers: { ...CORS_HEADERS, "Cache-Control": full ? "no-store" : "public, s-maxage=60, stale-while-revalidate=300" },
-    });
+    }), items.length, limit);
   } catch (e: any) {
     return NextResponse.json(
       { error: e.message || String(e) },

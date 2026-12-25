@@ -1,5 +1,7 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
 import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
 import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
@@ -64,8 +66,6 @@ function GmailLogo({ size = 16 }: { size?: number }) {
 
 export default function QuotationsPage() {
   const router = useRouter();
-  const [quotations, setQuotations] = useState<Quotation[]>([]);
-  const [ready, setReady] = useState(false); // first load finished
   const [clientsMap, setClientsMap] = useState<Record<string, any>>({});
 
   const { toast } = useToast();
@@ -73,27 +73,12 @@ export default function QuotationsPage() {
 
   const isClient = user?.role === "client";
   const myClientId = (user as any)?.clientId ?? null;
+  const { rows: quotations, setRows: setQuotations, ready, complete, loadingMore } = useList<Quotation>(
+    isClient && myClientId ? `/api/quotations?clientId=${myClientId}` : "/api/quotations",
+  );
 
   useEffect(() => {
     let mounted = true;
-    (async () => {
-      try {
-        const url =
-          isClient && myClientId
-            ? `/api/quotations?clientId=${myClientId}`
-            : "/api/quotations";
-        const res = await apiFetch(url);
-        if (!res.ok)
-          throw new Error(`Failed to fetch quotations: ${res.status}`);
-        const items = await res.json();
-        if (mounted) setQuotations(items as Quotation[]);
-      } catch (err) {
-        console.error("Failed to load quotations", err);
-      } finally {
-        if (mounted) setReady(true);
-      }
-    })();
-
     if (!isClient) {
       (async () => {
         try {
@@ -486,7 +471,7 @@ export default function QuotationsPage() {
             { icon: Clock, label: "Pending", value: quotations.filter((q: any) => !q.status || q.status === "PENDING").length, sub: "awaiting response" },
             { icon: IndianRupee, label: "Total Value", value: `₹${quotations.reduce((s: number, q: any) => s + Number(q.total ?? q.amount ?? 0), 0).toLocaleString()}`, sub: "all quotes" },
           ].map(({ icon, label, value, sub }, i) => (
-            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!ready} />
+            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!complete} />
           ))}
         </div>
       )}
@@ -823,6 +808,7 @@ export default function QuotationsPage() {
       </div>
 
       {/* Mobile cards */}
+      <LoadingMore show={loadingMore} />
       <div className="md:hidden space-y-3">
         {!ready && <CardListSkeleton />}
         {ready && quotations.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No quotations found.</div>}

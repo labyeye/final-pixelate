@@ -18,9 +18,9 @@ export async function getCollection(name: string) {
   return db.collection(name);
 }
 
-export async function getClients(projection?: Record<string, 1 | 0>) {
+export async function getClients(projection?: Record<string, 1 | 0>, { skip = 0, limit = 0 } = {}) {
   const col = await getCollection("clients");
-  return col.find({}, { projection }).collation({ locale: "en", strength: 2 }).sort({ name: 1 }).toArray();
+  return col.find({}, { projection }).collation({ locale: "en", strength: 2 }).sort({ name: 1, _id: 1 }).skip(skip).limit(limit).toArray();
 }
 
 export async function createClient(client: any) {
@@ -40,9 +40,9 @@ export async function createService(service: any) {
   return { ...service, _id: res.insertedId };
 }
 
-export async function getInventory() {
+export async function getInventory({ skip = 0, limit = 0 } = {}) {
   const col = await getCollection("inventory");
-  return col.find().sort({ createdAt: -1, _id: -1 }).toArray();
+  return col.find().sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit).toArray();
 }
 
 export async function createInventory(item: any) {

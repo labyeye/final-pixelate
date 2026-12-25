@@ -1,10 +1,11 @@
 "use client";
 
+import { useList } from "@/hooks/use-list";
 import { useToast } from "@/hooks/use-toast";
 import { optimisticRemove } from "@/lib/optimistic";
 import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -31,8 +32,7 @@ import { SuccessModal } from "@/components/ui/success-modal";
 export default function UsersPage() {
   const { user } = useAuth();
   const { toast } = useToast();
-  const [users, setUsers] = useState<User[]>([]);
-  const [ready, setReady] = useState(false); // first load finished
+  const { rows: users, setRows: setUsers, ready, complete } = useList<User>(user?.role === "admin" ? "/api/users" : null);
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -40,25 +40,6 @@ export default function UsersPage() {
     setSuccessMessage(msg);
     setTimeout(() => setSuccessMessage(null), 2000);
   };
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const res = await apiFetch("/api/users");
-        if (!res.ok) throw new Error(`Failed to fetch users: ${res.status}`);
-        const items = await res.json();
-        if (mounted) setUsers(items as User[]);
-      } catch (err) {
-        console.error("Failed to load users", err);
-      } finally {
-        if (mounted) setReady(true);
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   if (user?.role !== "admin") {
     return (
@@ -124,10 +105,10 @@ export default function UsersPage() {
       </header>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard loading={!ready} icon={Users} label="TOTAL USERS" value={users.length} sub="all accounts" iconVariant="primary" />
-        <StatCard loading={!ready} icon={ShieldCheck} label="ADMINS" value={users.filter((u: any) => u.role === "admin").length} sub="admin access" iconVariant="secondary" />
-        <StatCard loading={!ready} icon={UserCog} label="STAFF" value={users.filter((u: any) => u.role === "staff").length} sub="team members" iconVariant="primary" />
-        <StatCard loading={!ready} icon={UserX} label="CLIENTS" value={users.filter((u: any) => u.role === "client").length} sub="client logins" iconVariant="secondary" />
+        <StatCard loading={!complete} icon={Users} label="TOTAL USERS" value={users.length} sub="all accounts" iconVariant="primary" />
+        <StatCard loading={!complete} icon={ShieldCheck} label="ADMINS" value={users.filter((u: any) => u.role === "admin").length} sub="admin access" iconVariant="secondary" />
+        <StatCard loading={!complete} icon={UserCog} label="STAFF" value={users.filter((u: any) => u.role === "staff").length} sub="team members" iconVariant="primary" />
+        <StatCard loading={!complete} icon={UserX} label="CLIENTS" value={users.filter((u: any) => u.role === "client").length} sub="client logins" iconVariant="secondary" />
       </div>
 
       <div className="hidden md:block border-2 border-black">

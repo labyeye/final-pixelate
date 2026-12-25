@@ -1,5 +1,7 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
 import { optimisticRemove } from "@/lib/optimistic";
 import { searchText, useSearch } from "@/hooks/use-search";
 import { ListSkeleton } from "@/components/ui/skeletons";
@@ -10,7 +12,7 @@ import { exportExcel, exportPdf } from "@/lib/expense-export";
 import { buildIndexMap } from "@/lib/dsa";
 import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
-import { useEffect, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   Card,
   CardContent,
@@ -169,8 +171,7 @@ function ExpenseThumb({ expense, teamById }: { expense: any; teamById: Map<strin
 }
 
 export default function ExpensesPage() {
-  const [expenses, setExpenses] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { rows: expenses, setRows: setExpenses, reload: load, ready, complete, loadingMore } = useList<any>("/api/expenses");
   const [search, setSearch] = useState("");
   const [filterCategory, setFilterCategory] = useState("all");
   const [filterStatus, setFilterStatus] = useState("all");
@@ -189,24 +190,6 @@ export default function ExpensesPage() {
       .then((d) => setTeam(Array.isArray(d) ? d : []))
       .catch(() => {});
   }, []);
-
-  const load = useCallback(async () => {
-    try {
-      setLoading(true);
-      const res = await apiFetch("/api/expenses");
-      if (!res.ok) throw new Error("Failed to fetch expenses");
-      const json = await res.json();
-      setExpenses(json || []);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   const handleDelete = async (id: string) => {
     try {
@@ -391,7 +374,7 @@ export default function ExpensesPage() {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" disabled={!filtered.length}>
+              <Button variant="outline" disabled={!complete || !filtered.length}>
                 <Download className="mr-2 h-4 w-4" /> Export <ChevronDown className="ml-1 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -408,28 +391,28 @@ export default function ExpensesPage() {
 
       {}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard loading={loading}
+        <StatCard loading={!complete}
           icon={Wallet}
           label="Total Paid"
           value={`₹${stats.total.toLocaleString()}`}
           sub={`${stats.count} entries`}
           iconVariant="primary"
         />
-        <StatCard loading={loading}
+        <StatCard loading={!complete}
           icon={CalendarDays}
           label="This Month"
           value={`₹${stats.thisMonthTotal.toLocaleString()}`}
           sub="paid expenses"
           iconVariant="secondary"
         />
-        <StatCard loading={loading}
+        <StatCard loading={!complete}
           icon={AlertCircle}
           label="Pending"
           value={`₹${stats.pendingTotal.toLocaleString()}`}
           sub="to be paid"
           iconVariant="primary"
         />
-        <StatCard loading={loading}
+        <StatCard loading={!complete}
           icon={TrendingUp}
           label="Top Category"
           value={
@@ -517,7 +500,7 @@ export default function ExpensesPage() {
                   </div>
                 </CardHeader>
                 <CardContent className="p-0">
-                  {loading ? (
+                  {!ready ? (
                     <ListSkeleton count={6} />
                   ) : filtered.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-40 text-muted-foreground gap-2">
@@ -713,6 +696,7 @@ export default function ExpensesPage() {
                       </div>
 
                       {/* Mobile cards */}
+                      <LoadingMore show={loadingMore} />
                       <div className="md:hidden space-y-3 mt-3">
                         {filtered.map((e) => {
                           const eid = e._id?.toString() || e.id;

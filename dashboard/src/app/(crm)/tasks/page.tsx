@@ -1,5 +1,7 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
 import { searchText, useSearch } from "@/hooks/use-search";
 import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
@@ -32,8 +34,6 @@ const VIEWS: { id: View; label: string; icon: typeof Columns3 }[] = [
 
 export default function TasksPage() {
   const { user } = useAuth();
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [ready, setReady] = useState(false); // first load finished
   const [search, setSearch] = useState("");
   const [priority, setPriority] = useState("all");
   const [status, setStatus] = useState("all");
@@ -45,17 +45,9 @@ export default function TasksPage() {
   const [error, setError] = useState("");
 
   const userId = user && user.role !== "admin" ? String(user.id ?? (user as any)._id ?? "") : null;
-
-  const load = async () => {
-    try {
-      const res = await apiFetch(userId ? `/api/tasks?userId=${encodeURIComponent(userId)}` : "/api/tasks");
-      if (res.ok) setTasks(await res.json());
-    } catch (e) {
-      console.error("Failed to fetch tasks", e);
-    } finally {
-      setReady(true);
-    }
-  };
+  const { rows: tasks, setRows: setTasks, reload: load, ready, complete, loadingMore } = useList<Task>(
+    !user ? null : userId ? `/api/tasks?userId=${encodeURIComponent(userId)}` : "/api/tasks",
+  );
 
   // Remember the last view; ?open=<id> opens a task, ?new=1[&due=yyyy-mm-dd] opens the create form.
   useEffect(() => {
@@ -68,12 +60,10 @@ export default function TasksPage() {
   };
 
   useEffect(() => {
-    if (!user) return;
-    load();
     window.addEventListener("task:created", load);
     return () => window.removeEventListener("task:created", load);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+  }, [load]);
 
   useEffect(() => {
     if (!tasks.length && !new URLSearchParams(location.search).get("new")) return;
@@ -141,12 +131,13 @@ export default function TasksPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard loading={!ready} icon={ListTodo} label="TOTAL TASKS" value={live.length} sub={`${shown.length} matching`} iconVariant="primary" />
-        <StatCard loading={!ready} icon={Activity} label="IN PROGRESS" value={count("in-progress")} sub="active" iconVariant="primary" />
-        <StatCard loading={!ready} icon={CheckCircle2} label="COMPLETED" value={count("completed")} sub={`${count("done")} awaiting review`} color="#16A34A" />
-        <StatCard loading={!ready} icon={AlertTriangle} label="OVERDUE" value={live.filter(isOverdue).length} sub="need attention" color="#DC2626" />
+        <StatCard loading={!complete} icon={ListTodo} label="TOTAL TASKS" value={live.length} sub={`${shown.length} matching`} iconVariant="primary" />
+        <StatCard loading={!complete} icon={Activity} label="IN PROGRESS" value={count("in-progress")} sub="active" iconVariant="primary" />
+        <StatCard loading={!complete} icon={CheckCircle2} label="COMPLETED" value={count("completed")} sub={`${count("done")} awaiting review`} color="#16A34A" />
+        <StatCard loading={!complete} icon={AlertTriangle} label="OVERDUE" value={live.filter(isOverdue).length} sub="need attention" color="#DC2626" />
       </div>
 
+      <LoadingMore show={loadingMore} />
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-3">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative w-56">

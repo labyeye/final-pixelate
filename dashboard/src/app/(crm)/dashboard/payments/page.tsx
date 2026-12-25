@@ -1,5 +1,7 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
 import { searchText, useSearch } from "@/hooks/use-search";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CardListSkeleton, TableRowsSkeleton } from "@/components/ui/skeletons";
@@ -118,8 +120,7 @@ export default function PaymentsPage() {
   const [clients, setClients] = useState<any[]>([]);
   const [selectedClient, setSelectedClient] = useState<string>("all");
   const [selectedClientObj, setSelectedClientObj] = useState<any>(null);
-  const [invoices, setInvoices] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
+  const { rows: invoices, setRows: setInvoices, reload: refreshInvoices, ready, complete, loadingMore } = useList<any>(user ? "/api/invoices" : null);
   const [settings, setSettings] = useState<any>(null);
 
   const [paymentAmount, setPaymentAmount] = useState<string>("");
@@ -312,40 +313,6 @@ export default function PaymentsPage() {
     );
     setSelectedClientObj(found || null);
   }, [user, selectedClient, clients]);
-
-  useEffect(() => {
-    if (!user) return;
-    setLoading(true);
-    apiFetch("/api/invoices", { cache: "no-store" })
-      .then(async (res) => {
-        if (!res.ok) {
-          const error = await res.json().catch(() => ({}));
-          throw new Error(error.error || "Failed to load invoices");
-        }
-        const data = await res.json();
-        if (!Array.isArray(data)) throw new Error("Invoice response was invalid");
-        setInvoices(data);
-      })
-      .catch((error) => {
-        console.error("Failed to load payment invoices", error);
-        toast({
-          title: "Unable to load invoices",
-          description: error.message || "Please try again.",
-          variant: "destructive",
-        });
-      })
-      .finally(() => setLoading(false));
-  }, [user, toast]);
-
-  const refreshInvoices = async () => {
-    const response = await apiFetch("/api/invoices", { cache: "no-store" });
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
-      throw new Error(error.error || "Failed to refresh invoices");
-    }
-    const data = await response.json();
-    setInvoices(Array.isArray(data) ? data : []);
-  };
 
   const handlePayClick = (invoice: any) => {
     setActiveInvoice(invoice);
@@ -704,10 +671,10 @@ export default function PaymentsPage() {
 
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <StatCard loading={loading} icon={Receipt} label="Total Billed" value={formatCurrency(clientSummary.billed)} sub={`${visibleInvoices.length} invoices`} iconVariant="primary" />
-          <StatCard loading={loading} icon={CheckCircle2} label="Received This Month" value={formatCurrency(receivedThisMonth)} sub="recorded this month" iconVariant="secondary" />
-          <StatCard loading={loading} icon={AlertCircle} label="Outstanding" value={formatCurrency(outstanding)} sub="balance still due" iconVariant="primary" />
-          <StatCard loading={loading} icon={DollarSign} label="Received to Date" value={formatCurrency(clientSummary.received)} sub={`${paidInvoiceCount} paid invoices`} iconVariant="secondary" />
+          <StatCard loading={!complete} icon={Receipt} label="Total Billed" value={formatCurrency(clientSummary.billed)} sub={`${visibleInvoices.length} invoices`} iconVariant="primary" />
+          <StatCard loading={!complete} icon={CheckCircle2} label="Received This Month" value={formatCurrency(receivedThisMonth)} sub="recorded this month" iconVariant="secondary" />
+          <StatCard loading={!complete} icon={AlertCircle} label="Outstanding" value={formatCurrency(outstanding)} sub="balance still due" iconVariant="primary" />
+          <StatCard loading={!complete} icon={DollarSign} label="Received to Date" value={formatCurrency(clientSummary.received)} sub={`${paidInvoiceCount} paid invoices`} iconVariant="secondary" />
         </div>
       )}
 
@@ -719,7 +686,7 @@ export default function PaymentsPage() {
               <CardDescription>Payments received over the last six months</CardDescription>
             </CardHeader>
             <CardContent>
-              {loading ? (
+              {!complete ? (
                 <Skeleton className="h-48 w-full" />
               ) : allPayments.length === 0 ? (
                 <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
@@ -749,7 +716,7 @@ export default function PaymentsPage() {
               <CardDescription>Received amounts by method this month</CardDescription>
             </CardHeader>
             <CardContent>
-              {loading ? (
+              {!complete ? (
                 <Skeleton className="h-48 w-full" />
               ) : paymentMethodsThisMonth.length === 0 ? (
                 <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
@@ -838,8 +805,8 @@ export default function PaymentsPage() {
                         </tr>
                       </thead>
                       <tbody>
-                        {loading && <TableRowsSkeleton cols={8} />}
-                        {!loading && shownPayments.length === 0 && (
+                        {!ready && <TableRowsSkeleton cols={8} />}
+                        {ready && shownPayments.length === 0 && (
                           <tr>
                             <td colSpan={8} className="px-4 py-10 text-center text-sm text-neutral-500">
                               No payments match.
@@ -962,7 +929,8 @@ export default function PaymentsPage() {
                 </div>
               </div>
 
-              {loading ? (
+              <LoadingMore show={loadingMore} />
+              {!ready ? (
                 <CardListSkeleton />
               ) : visibleInvoices.length === 0 ? (
                 <div className="p-12 text-center border-2 border-dashed border-neutral-300 rounded-xl">

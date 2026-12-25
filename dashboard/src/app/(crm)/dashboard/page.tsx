@@ -1,6 +1,7 @@
 "use client";
 import { Skeleton } from "@/components/ui/skeleton";
-import { DashboardSkeleton, ListSkeleton, StatCardsSkeleton } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
+import { DashboardSkeleton, ListSkeleton, StatCardsSkeleton, TableRowsSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { useRef } from "react";
@@ -49,22 +50,6 @@ import { formatDate } from "@/lib/format-date";
 import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
 import { getStatusPresentation } from "@/lib/status-presentation";
 
-async function fetchDashboardData(endpoint: string) {
-  const response = await apiFetch(endpoint);
-  const payload = await response.json();
-  if (!response.ok) {
-    const message =
-      payload &&
-      typeof payload === "object" &&
-      "error" in payload &&
-      typeof payload.error === "string"
-        ? payload.error
-        : `${endpoint} request failed (${response.status}).`;
-    throw new Error(message);
-  }
-  return payload;
-}
-
 function DashboardLoadError({
   message,
   onRetry,
@@ -96,10 +81,12 @@ function AttentionList({
   emptyText,
   href,
   items,
+  loading,
 }: {
   title: string;
   emptyText: string;
   href: string;
+  loading?: boolean;
   items: Array<{
     id: string;
     title: string;
@@ -116,7 +103,9 @@ function AttentionList({
           View all
         </NextLink>
       </div>
-      {items.length > 0 ? (
+      {loading ? (
+        <ListSkeleton count={3} className="p-0" />
+      ) : items.length > 0 ? (
         <ul className="space-y-2">
           {items.map((item) => (
             <li
@@ -1198,77 +1187,35 @@ export default function DashboardPage() {
   const { user } = useAuth();
   const isStaff = user?.role === "staff";
 
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [invoices, setInvoices] = useState<any[]>([]);
-  const [expenses, setExpenses] = useState<any[]>([]);
-  const [clients, setClients] = useState<any[]>([]);
-  const [quotations, setQuotations] = useState<Quotation[]>([]);
-  const [teamMembers, setTeamMembers] = useState<any[]>([]);
+  // Each list fills its own part of the page as soon as it arrives.
+  const lists = {
+    projects: useList<Project>("/api/projects", { quiet: true }),
+    invoices: useList<any>("/api/invoices", { quiet: true }),
+    expenses: useList<any>("/api/expenses", { quiet: true }),
+    quotations: useList<Quotation>("/api/quotations", { quiet: true }),
+    team: useList<any>("/api/users/directory", { quiet: true }),
+    tasks: useList<any>("/api/tasks", { quiet: true }),
+    clients: useList<any>("/api/clients?slim=names", { quiet: true }),
+  };
+  const projects = lists.projects.rows;
+  const invoices = lists.invoices.rows;
+  const expenses = lists.expenses.rows;
+  const quotations = lists.quotations.rows;
+  const teamMembers = lists.team.rows;
+  const tasks = lists.tasks.rows;
+  const clients = lists.clients.rows;
+  const all = Object.values(lists);
+  const loading = all.some((l) => !l.complete);
+  const dashboardError = all.find((l) => l.error)?.error ?? null;
+  const reloadLists = useRef(() => {});
+  reloadLists.current = () => all.forEach((l) => l.reload());
   const [nesthrStats, setNesthrStats] = useState<any>(null);
-  const [tasks, setTasks] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [dashboardError, setDashboardError] = useState<string | null>(null);
   const [nesthrLoading, setNesthrLoading] = useState(true);
   const [nesthrError, setNesthrError] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let mounted = true;
-    async function load() {
-      setLoading(true);
-      setDashboardError(null);
-      try {
-        const [
-          projectsData,
-          invoicesData,
-          quotationsData,
-          expensesData,
-          teamMembersData,
-          tasksData,
-          clientsList,
-        ] = await Promise.all([
-          fetchDashboardData("/api/projects"),
-          fetchDashboardData("/api/invoices"),
-          fetchDashboardData("/api/quotations"),
-          fetchDashboardData("/api/expenses"),
-          fetchDashboardData("/api/users/directory"),
-          fetchDashboardData("/api/tasks"),
-          fetchDashboardData("/api/clients"),
-        ]);
-        if (!mounted) return;
-        if (
-          ![
-            projectsData,
-            invoicesData,
-            quotationsData,
-            expensesData,
-            teamMembersData,
-            tasksData,
-            clientsList,
-          ].every(Array.isArray)
-        ) {
-          throw new Error("Dashboard data response was not a list.");
-        }
-        setProjects(projectsData);
-        setInvoices(invoicesData);
-        setExpenses(expensesData);
-        setQuotations(quotationsData);
-        setTeamMembers(teamMembersData);
-        setTasks(tasksData);
-        setClients(clientsList);
-      } catch (error) {
-        console.error("Failed to load dashboard data", error);
-        if (mounted) {
-          setDashboardError(
-            error instanceof Error ? error.message : "Failed to load dashboard data.",
-          );
-        }
-
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    }
-
     async function loadNestHrStats() {
       setNesthrLoading(true);
       setNesthrError(null);
@@ -1296,7 +1243,7 @@ export default function DashboardPage() {
       }
     }
 
-    void load();
+    if (reloadKey) reloadLists.current();
     void loadNestHrStats();
     const handler = () => setReloadKey((key) => key + 1);
     window.addEventListener("data:changed", handler);
@@ -1326,9 +1273,6 @@ export default function DashboardPage() {
     );
   }
 
-  if (loading) {
-    return <DashboardSkeleton />;
-  }
   if (dashboardError) {
     return <DashboardLoadError message={dashboardError} onRetry={retry} />;
   }
@@ -1416,6 +1360,7 @@ export default function DashboardPage() {
           <CardContent className="grid gap-4 p-4 md:grid-cols-3">
             <AttentionList
               title="Invoices due"
+              loading={!lists.invoices.complete}
               emptyText="No outstanding invoices."
               href="/invoicing"
               items={dueInvoices.slice(0, 3).map((invoice) => {
@@ -1438,6 +1383,7 @@ export default function DashboardPage() {
             />
             <AttentionList
               title="Overdue tasks"
+              loading={!lists.tasks.complete}
               emptyText="No overdue tasks."
               href="/tasks"
               items={overdueTasks.slice(0, 3).map((task) => ({
@@ -1494,7 +1440,7 @@ export default function DashboardPage() {
         aria-label="Financial summary"
         className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
       >
-        <StatCard loading={loading}
+        <StatCard loading={!lists.invoices.complete}
           icon={IndianRupee}
           label="Revenue"
           value={formatCurrencyWeb(paidRevenue, "summary")}
@@ -1502,21 +1448,21 @@ export default function DashboardPage() {
           color="#024BAB"
           className="bg-blue-50"
         />
-        <StatCard loading={loading}
+        <StatCard loading={!lists.expenses.complete}
           icon={TrendingDown}
           label="Expense"
           value={formatCurrencyWeb(totalExpense, "summary")}
           sub="Recorded expenses"
           color="#FA731C"
         />
-        <StatCard loading={loading}
+        <StatCard loading={!lists.invoices.complete || !lists.expenses.complete}
           icon={DollarSign}
           label="Net Profit"
           value={formatCurrencyWeb(netProfit, "summary")}
           sub="Received revenue less expenses"
           valueClassName={netProfit < 0 ? "text-red-600" : "text-green-700"}
         />
-        <StatCard loading={loading}
+        <StatCard loading={!lists.invoices.complete}
           icon={CreditCard}
           label="Due"
           value={formatCurrencyWeb(totalDue, "summary")}
@@ -1532,16 +1478,16 @@ export default function DashboardPage() {
         className="grid grid-cols-2 gap-3 lg:grid-cols-4"
       >
         {[
-          { label: "Clients", value: clients.length },
-          { label: "Projects", value: projects.length },
-          { label: "Active projects", value: activeProjectsCount },
-          { label: "Open quotes", value: openQuotationsCount },
+          { label: "Clients", value: clients.length, list: lists.clients },
+          { label: "Projects", value: projects.length, list: lists.projects },
+          { label: "Active projects", value: activeProjectsCount, list: lists.projects },
+          { label: "Open quotes", value: openQuotationsCount, list: lists.quotations },
         ].map((item) => (
           <div key={item.label} className="border-2 border-black bg-white p-3">
             <p className="text-xs tracking-wide text-muted-foreground">
               {item.label}
             </p>
-            <div className="mt-1 text-xl tabular-nums">{loading ? <Skeleton className="h-7 w-12" /> : formatCount(item.value)}</div>
+            <div className="mt-1 text-xl tabular-nums">{!item.list.complete ? <Skeleton className="h-7 w-12" /> : formatCount(item.value)}</div>
           </div>
         ))}
       </section>
@@ -1609,14 +1555,18 @@ export default function DashboardPage() {
         </section>
       ) : null}
 
-      <TrendsSection invoices={invoices} clients={clients} />
+      {lists.invoices.complete && lists.clients.complete ? (
+        <TrendsSection invoices={invoices} clients={clients} />
+      ) : (
+        <div className="grid gap-4 lg:grid-cols-2"><Skeleton className="h-72" /><Skeleton className="h-72" /></div>
+      )}
 
       <Card className="border-2 border-black">
         <CardContent className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-lg">Team</h2>
             <p className="text-sm text-muted-foreground">
-              {formatCount(teamMembers.length)} team members
+              {lists.team.complete ? formatCount(teamMembers.length) : "..."} team members
             </p>
           </div>
           <NextLink
@@ -1689,7 +1639,8 @@ export default function DashboardPage() {
                   </TableRow>
                 );
               })}
-              {sortedInvoices.length === 0 && (
+              {!lists.invoices.ready && <TableRowsSkeleton cols={4} />}
+              {lists.invoices.ready && sortedInvoices.length === 0 && (
                 <TableRow>
                   <TableCell
                     colSpan={4}

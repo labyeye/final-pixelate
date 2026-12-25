@@ -1,3 +1,4 @@
+import { pageOf, withMore } from "@/lib/page-of";
 import { depositMissing } from "@/lib/project-review";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
@@ -48,10 +49,13 @@ export async function GET(req: NextRequest) {
           : {}
         : { assigneeId: String(decoded.id) };
 
+    const { skip, limit } = pageOf(req);
     const tasks = await db
       .collection("tasks")
       .find(query)
-      .sort({ createdAt: -1 })
+      .sort({ createdAt: -1, _id: -1 })
+      .skip(skip)
+      .limit(limit)
       .toArray();
 
     // Optional ?from=&to= (ISO) for calendar loads. dueDate is stored as a string or a Date, so filter here.
@@ -70,7 +74,7 @@ export async function GET(req: NextRequest) {
       id: t._id.toString(),
     }));
 
-    return NextResponse.json(mappedTasks);
+    return withMore(NextResponse.json(mappedTasks), tasks.length, limit);
   } catch (error) {
     console.error("Failed to fetch tasks", error);
     return NextResponse.json(

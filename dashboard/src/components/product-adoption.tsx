@@ -4,7 +4,7 @@ import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { ArrowRight, ChartLine, X } from "lucide-react";
 import { BLUE, ORANGE, TrendChart, type Series } from "@/components/trend-chart";
-import { apiFetch } from "@/lib/api-fetch";
+import { loadReport } from "@/lib/load-list";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -90,12 +90,7 @@ export function ProductAdoption({ title }: { title: string }) {
     let stale = false; // a slower answer for older filters must not replace the current one
     setLoading(true);
     const qs = new URLSearchParams({ platform, plan, location, company, end });
-    apiFetch(`/api/product-adoption?${qs}`)
-      .then(async (res) => {
-        const j = await res.json();
-        if (!res.ok || !j.success) throw new Error(j.error ?? "Failed to load");
-        if (!stale) { setData(j); setError(null); }
-      })
+    loadReport<Data>(`/api/product-adoption?${qs}`, (d) => { if (!stale) { setData(d); setError(null); setLoading(false); } })
       .catch((e) => { if (!stale) { setData(null); setError(e.message); } })
       .finally(() => { if (!stale) setLoading(false); });
     return () => { stale = true; };

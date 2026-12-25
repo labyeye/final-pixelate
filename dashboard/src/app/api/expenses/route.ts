@@ -1,3 +1,4 @@
+import { pageOf, withMore } from "@/lib/page-of";
 import { NextRequest, NextResponse } from "next/server";
 import { creator } from "@/lib/created-by";
 import * as svc from "@/lib/services";
@@ -8,9 +9,10 @@ export const GET = withApiLogging("expenses", async function GET(request: NextRe
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
   try {
+    const { skip, limit } = pageOf(request);
     const col = await svc.getCollection("expenses");
-    const items = await col.find().sort({ date: -1, createdAt: -1 }).toArray();
-    return NextResponse.json(items);
+    const items = await col.find().sort({ date: -1, createdAt: -1, _id: -1 }).skip(skip).limit(limit).toArray();
+    return withMore(NextResponse.json(items), items.length, limit);
   } catch (e: any) {
     logger.error("expenses", "list_failed", { error: e });
     return NextResponse.json(

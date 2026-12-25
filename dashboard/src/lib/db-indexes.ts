@@ -14,7 +14,7 @@ export function ensureDbIndexes(db: Db): void {
   const start = Date.now();
   const specs: { collection: string; index: Record<string, 1 | -1>; unique?: boolean }[] = [
     // Expenses & Fixed Expenses
-    { collection: "expenses", index: { date: -1, createdAt: -1 } },
+    { collection: "expenses", index: { date: -1, createdAt: -1, _id: -1 } },
     { collection: "expenses", index: { category: 1, date: -1 } },
     { collection: "expenses", index: { status: 1, date: -1 } },
     { collection: "expenses", index: { fixedExpenseId: 1, fixedExpenseMonth: 1 } },
@@ -45,8 +45,8 @@ export function ensureDbIndexes(db: Db): void {
     { collection: "reels", index: { createdAt: -1 } },
     { collection: "workGallery", index: { showOn: 1, createdAt: -1 } },
     // Tasks, milestones and other project records
-    { collection: "tasks", index: { createdAt: -1 } },
-    { collection: "tasks", index: { assigneeId: 1, createdAt: -1 } },
+    { collection: "tasks", index: { createdAt: -1, _id: -1 } },
+    { collection: "tasks", index: { assigneeId: 1, createdAt: -1, _id: -1 } },
     { collection: "tasks", index: { projectId: 1 } },
     { collection: "milestones", index: { projectId: 1, dueDate: 1 } },
     { collection: "milestones", index: { ownerId: 1, dueDate: 1 } },

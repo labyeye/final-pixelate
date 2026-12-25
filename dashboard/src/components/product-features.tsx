@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { LayoutGrid, Trophy } from "lucide-react";
 import { control, Filter, Summary } from "@/components/product-adoption";
 import { BLUE, ORANGE, TEAL, TrendChart } from "@/components/trend-chart";
-import { apiFetch } from "@/lib/api-fetch";
+import { loadReport } from "@/lib/load-list";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
@@ -45,12 +45,7 @@ export function ProductFeatures({ title }: { title: string }) {
   useEffect(() => {
     let stale = false; // a slower answer for older filters must not replace the current one
     setLoading(true);
-    apiFetch(`/api/product-adoption?${new URLSearchParams({ report: "features", plan, location })}`)
-      .then(async (res) => {
-        const j = await res.json();
-        if (!res.ok || !j.success) throw new Error(j.error ?? "Failed to load");
-        if (!stale) { setData(j); setError(null); }
-      })
+    loadReport<Data>(`/api/product-adoption?${new URLSearchParams({ report: "features", plan, location })}`, (d) => { if (!stale) { setData(d); setError(null); setLoading(false); } })
       .catch((e) => { if (!stale) { setData(null); setError(e.message); } })
       .finally(() => { if (!stale) setLoading(false); });
     return () => { stale = true; };

@@ -1,11 +1,13 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
 import { optimisticRemove } from "@/lib/optimistic";
 import { searchText, useSearch } from "@/hooks/use-search";
 import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import {
   Table,
   TableHeader,
@@ -21,27 +23,10 @@ import { Pencil, Trash2, Package, Search } from "lucide-react";
 import InventoryModal from "./inventory-modal";
 
 export default function InventoryList() {
-  const [items, setItems] = useState<any[]>([]);
-  const [ready, setReady] = useState(false); // first load finished
+  const { rows: items, setRows: setItems, reload: load, ready, loadingMore } = useList<any>("/api/inventory");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<"name" | "stock" | "price">("name");
   const [editingItem, setEditingItem] = useState<any | null>(null);
-
-  const load = async () => {
-    try {
-      const res = await apiFetch("/api/inventory");
-      const data = await res.json();
-      setItems(Array.isArray(data) ? data : []);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setReady(true);
-    }
-  };
-
-  useEffect(() => {
-    load();
-  }, []);
 
   const filtered = useSearch(items, (i) => searchText(i.itemName, i.category), query);
   const sorted = [...filtered].sort((a, b) => {
@@ -53,6 +38,7 @@ export default function InventoryList() {
 
   return (
     <div className="space-y-4">
+      <LoadingMore show={loadingMore} />
       {}
       <div className="flex items-center gap-3">
         <div className="relative flex-1 max-w-sm">

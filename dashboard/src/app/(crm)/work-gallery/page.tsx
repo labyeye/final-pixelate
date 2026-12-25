@@ -1,9 +1,11 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
 import { optimisticRemove } from "@/lib/optimistic";
 import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -60,8 +62,7 @@ type FormValues = z.infer<typeof formSchema>;
 export default function WorkGalleryPage() {
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
-  const [items, setItems] = useState<any[]>([]);
-  const [ready, setReady] = useState(false); // first load finished
+  const { rows: items, setRows: setItems, ready, loadingMore } = useList<any>("/api/work-gallery?full=1");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [openModal, setOpenModal] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -83,25 +84,6 @@ export default function WorkGalleryPage() {
       location_city: "",
     },
   });
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const res = await apiFetch("/api/work-gallery?full=1");
-        if (!res.ok) throw new Error("Failed to fetch");
-        const json = await res.json();
-        if (mounted) setItems(json || []);
-      } catch (e) {
-        console.error("Failed to load gallery", e);
-      } finally {
-        if (mounted) setReady(true);
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const onFile = async (f: File | null) => {
     if (!f) return null;
@@ -424,6 +406,7 @@ export default function WorkGalleryPage() {
       </div>
 
       {/* Mobile cards */}
+      <LoadingMore show={loadingMore} />
       <div className="md:hidden space-y-3">
         {!ready && <CardListSkeleton />}
         {ready && items.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No gallery items yet.</div>}

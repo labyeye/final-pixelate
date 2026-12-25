@@ -1,5 +1,7 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
 import { useToast } from "@/hooks/use-toast";
 import { optimisticRemove } from "@/lib/optimistic";
 import { searchText, useSearch } from "@/hooks/use-search";
@@ -9,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ExportMenu, FilterMenu } from "@/components/ui/toolbar-menus";
 import { useAuth } from "@/hooks/use-auth";
 import { apiFetch } from "@/lib/api-fetch";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import type { Client } from "@/lib/data";
 import { clientStatusColors, clientStatuses } from "@/lib/constants";
@@ -79,8 +81,7 @@ export default function ClientsPage() {
   const { user } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
-  const [clients, setClients] = useState<Client[]>([]);
-  const [ready, setReady] = useState(false); // first load finished
+  const { rows: clients, setRows: setClients, ready, complete, loadingMore } = useList<Client>("/api/clients");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingClient, setEditingClient] = useState<Client | null>(null);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -94,25 +95,6 @@ export default function ClientsPage() {
     setSuccessMessage(msg);
     setTimeout(() => setSuccessMessage(null), 8000);
   };
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const res = await apiFetch("/api/clients");
-        if (!res.ok) throw new Error(`Failed: ${res.status}`);
-        const items = await res.json();
-        if (mounted) setClients(items as Client[]);
-      } catch (err) {
-        console.error("Failed to load clients", err);
-      } finally {
-        if (mounted) setReady(true);
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const allTags = useMemo(() => {
     const tagSet = new Set<string>();
@@ -243,7 +225,7 @@ export default function ClientsPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Clients</h1>
           <p className="text-muted-foreground text-lg">
-            {ready ? `${filtered.length} of ${clients.length} clients` : "Your client list"}
+            {complete ? `${filtered.length} of ${clients.length} clients` : "Your client list"}
           </p>
         </div>
       </header>
@@ -261,7 +243,7 @@ export default function ClientsPage() {
               label={label}
               value={value}
               sub={sub}
-              loading={!ready}
+              loading={!complete}
               iconVariant={i % 2 === 0 ? "primary" : "secondary"}
               className={statusFilter === filter ? "ring-2 ring-black" : ""}
             />
@@ -406,6 +388,7 @@ export default function ClientsPage() {
       </div>
 
       {/* Mobile cards */}
+      <LoadingMore show={loadingMore} />
       <div className="md:hidden space-y-3">
         {!ready && <CardListSkeleton />}
         {ready && filtered.length === 0 && (

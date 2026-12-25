@@ -1,5 +1,5 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/projects/route.js")
-R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_9c6fbe70._.js")
+R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_aec39e80._.js")
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_src_lib_137cc1c5._.js")
 R.c("server/chunks/c729b_next_064dfbbb._.js")
 R.c("server/chunks/[root-of-the-server]__0fd3dacc._.js")
