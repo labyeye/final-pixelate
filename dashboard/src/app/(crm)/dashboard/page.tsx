@@ -49,6 +49,7 @@ import { formatCurrencyWeb } from "@/lib/currency";
 import { formatDate } from "@/lib/format-date";
 import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
 import { getStatusPresentation } from "@/lib/status-presentation";
+import { dueChanges, paidChanges, trendOfChanges } from "@/lib/trend";
 
 function DashboardLoadError({
   message,
@@ -1296,6 +1297,8 @@ export default function DashboardPage() {
     0,
   );
   const netProfit = paidRevenue - totalExpense;
+  const revenueChanges = invoices.flatMap((i) => paidChanges(i, getInvoicePaymentSummary(i).paid));
+  const expenseChanges = expenses.map((e: any) => ({ at: e.date || e.createdAt, by: Number(e.amount || 0) }));
   const activeProjectsCount = projects.filter(
     (project) => project.status === "IN PROGRESS",
   ).length;
@@ -1444,6 +1447,7 @@ export default function DashboardPage() {
           icon={IndianRupee}
           label="Revenue"
           value={formatCurrencyWeb(paidRevenue, "summary")}
+          trend={trendOfChanges(revenueChanges)}
           sub="Payments received"
           color="#024BAB"
           className="bg-blue-50"
@@ -1452,6 +1456,8 @@ export default function DashboardPage() {
           icon={TrendingDown}
           label="Expense"
           value={formatCurrencyWeb(totalExpense, "summary")}
+          trend={trendOfChanges(expenseChanges)}
+          upIsBad
           sub="Recorded expenses"
           color="#FA731C"
         />
@@ -1459,6 +1465,7 @@ export default function DashboardPage() {
           icon={DollarSign}
           label="Net Profit"
           value={formatCurrencyWeb(netProfit, "summary")}
+          trend={trendOfChanges([...revenueChanges, ...expenseChanges.map((c) => ({ ...c, by: -c.by }))])}
           sub="Received revenue less expenses"
           valueClassName={netProfit < 0 ? "text-red-600" : "text-green-700"}
         />
@@ -1466,6 +1473,8 @@ export default function DashboardPage() {
           icon={CreditCard}
           label="Due"
           value={formatCurrencyWeb(totalDue, "summary")}
+          trend={trendOfChanges(activeInvoices.flatMap((i) => { const { paid, due } = getInvoicePaymentSummary(i); return dueChanges(i, paid, due); }))}
+          upIsBad
           sub="Outstanding invoice balances"
           color={totalDue > 0 ? "#DC2626" : "#024BAB"}
         />
@@ -1518,12 +1527,14 @@ export default function DashboardPage() {
               icon={Building2}
               label="Total tenants"
               value={formatCountOrDash(nesthrStats.companies?.total)}
+              history={["nesthr-tenants", nesthrStats.companies?.total]}
               sub={`${formatCountOrDash(nesthrStats.companies?.newThisMonth)} new this month`}
             />
             <StatCard
               icon={CreditCard}
               label="Active subscriptions"
               value={formatCountOrDash(nesthrStats.subscriptions?.active)}
+              history={["nesthr-active-subscriptions", nesthrStats.subscriptions?.active]}
               sub={
                 hasExpiryData
                   ? `${formatCount(expiringSoon)} expiring within 30 days`
@@ -1533,6 +1544,7 @@ export default function DashboardPage() {
             <StatCard
               icon={BarChart3}
               label="MRR"
+              history={["nesthr-mrr", optionalNumber(nesthrStats.revenue?.mrr)]}
               value={formatCurrencyWeb(
                 optionalNumber(nesthrStats.revenue?.mrr),
                 "summary",
@@ -1542,6 +1554,7 @@ export default function DashboardPage() {
             <StatCard
               icon={IndianRupee}
               label="Total revenue"
+              history={["nesthr-revenue", optionalNumber(nesthrStats.revenue?.total)]}
               value={formatCurrencyWeb(
                 optionalNumber(nesthrStats.revenue?.total),
                 "summary",

@@ -46,6 +46,7 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { trendOf } from "@/lib/trend";
 
 type TicketStatus = "new" | "in_progress" | "resolved";
 type TicketPriority = "low" | "medium" | "high" | "urgent";
@@ -550,7 +551,7 @@ export default function SupportPage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {([
             { s: "new" as const, icon: AlertCircle },
             { s: "in_progress" as const, icon: Clock },
@@ -561,6 +562,8 @@ export default function SupportPage() {
                 icon={icon}
                 label={getStatusLabel(s).toUpperCase()}
                 value={getTicketsByStatus(s).length}
+                trend={trendOf(getTicketsByStatus(s))}
+                upIsBad={s !== "resolved"}
                 sub="tickets"
                 loading={!ready}
                 iconVariant={i % 2 === 0 ? "primary" : "secondary"}

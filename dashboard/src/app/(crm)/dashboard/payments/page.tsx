@@ -74,6 +74,7 @@ import {
 } from "recharts";
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
+import { dueChanges, paidChanges, trendOf, trendOfChanges } from "@/lib/trend";
 
 function getFinancialYear(): string {
   const now = new Date();
@@ -671,10 +672,10 @@ export default function PaymentsPage() {
 
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <StatCard loading={!complete} icon={Receipt} label="Total Billed" value={formatCurrency(clientSummary.billed)} sub={`${visibleInvoices.length} invoices`} iconVariant="primary" />
-          <StatCard loading={!complete} icon={CheckCircle2} label="Received This Month" value={formatCurrency(receivedThisMonth)} sub="recorded this month" iconVariant="secondary" />
-          <StatCard loading={!complete} icon={AlertCircle} label="Outstanding" value={formatCurrency(outstanding)} sub="balance still due" iconVariant="primary" />
-          <StatCard loading={!complete} icon={DollarSign} label="Received to Date" value={formatCurrency(clientSummary.received)} sub={`${paidInvoiceCount} paid invoices`} iconVariant="secondary" />
+          <StatCard loading={!complete} icon={Receipt} label="Total Billed" value={formatCurrency(clientSummary.billed)} trend={trendOf(visibleInvoices, (i) => Number(i.amount || 0) + Number(i.tax || 0))} sub={`${visibleInvoices.length} invoices`} iconVariant="primary" />
+          <StatCard loading={!complete} icon={CheckCircle2} label="Received This Month" value={formatCurrency(receivedThisMonth)} trend={trendOf(allPayments.filter((p) => { const d = new Date(p.date); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); }), (p) => p.amount, (p) => p.date)} sub="recorded this month" iconVariant="secondary" />
+          <StatCard loading={!complete} icon={AlertCircle} label="Outstanding" value={formatCurrency(outstanding)} upIsBad trend={trendOfChanges(visibleInvoices.flatMap((i) => dueChanges(i, Number(i.paidAmount || 0), getInvoiceBalance(i))))} sub="balance still due" iconVariant="primary" />
+          <StatCard loading={!complete} icon={DollarSign} label="Received to Date" value={formatCurrency(clientSummary.received)} trend={trendOfChanges(visibleInvoices.flatMap((i) => paidChanges(i, Number(i.paidAmount || 0))))} sub={`${paidInvoiceCount} paid invoices`} iconVariant="secondary" />
         </div>
       )}
 

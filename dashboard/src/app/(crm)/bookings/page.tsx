@@ -35,6 +35,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
+import { trendOf } from "@/lib/trend";
 
 type BookingOption = {
   id: string;
@@ -251,17 +252,17 @@ export default function BookingsPage() {
     ? (taxable * Math.max(0, Number(form.gstRate || 0))) / 100
     : 0;
   const total = taxable + tax;
-  const upcomingCount = bookings.filter(
+  const upcoming = bookings.filter(
     (booking) =>
       booking.status !== "cancelled" &&
       (booking.schedule || []).some((slot) => slot.date >= today()),
-  ).length;
+  );
   const demos = bookings.filter((booking) => booking.isDemo && booking.status !== "cancelled");
-  const convertedDemos = demos.filter((booking) => booking.demoOutcome === "converted").length;
+  const convertedDemos = demos.filter((booking) => booking.demoOutcome === "converted");
   const demoCost = demos.reduce((sum, booking) => sum + costOf(booking), 0);
   const pendingInvoices = bookings.filter(
     (booking) => booking.invoiceStatus === "failed",
-  ).length;
+  );
 
   const updateSchedule = (index: number, patch: Partial<ScheduleDraft>) => {
     setForm((current) => ({
@@ -504,27 +505,32 @@ export default function BookingsPage() {
           icon={CalendarDays}
           label="Total bookings"
           value={bookings.length}
+          trend={trendOf(bookings)}
           sub="All booking records"
           iconVariant="primary"
         />
         <StatCard loading={loading}
           icon={Clock3}
           label="Upcoming"
-          value={upcomingCount}
+          value={upcoming.length}
+          trend={trendOf(upcoming)}
           sub="Not cancelled"
           iconVariant="secondary"
         />
         <StatCard loading={loading}
           icon={AlertCircle}
           label="Invoice retry needed"
-          value={pendingInvoices}
+          value={pendingInvoices.length}
+          trend={trendOf(pendingInvoices)}
+          upIsBad
           sub="Booking saved; invoice pending"
           iconVariant="primary"
         />
         <StatCard loading={loading}
           icon={Video}
           label="Demo shoots converted"
-          value={`${convertedDemos} / ${demos.length}`}
+          value={`${convertedDemos.length} / ${demos.length}`}
+          trend={trendOf(convertedDemos)}
           sub={`${formatCurrency(demoCost)} spent on demos`}
           iconVariant="secondary"
         />

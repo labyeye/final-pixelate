@@ -39,6 +39,7 @@ import Link from "next/link";
 import { ClientLogo } from "@/components/clients/client-logo";
 import { StatCard } from "@/components/ui/stat-card";
 import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 function SuccessModal({ message }: { message: string }) {
   return (
@@ -233,11 +234,11 @@ export default function ClientsPage() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Active", value: active, icon: UserCheck, sub: `${clients.length} total`, filter: "active" },
-          { label: "Prospect", value: prospect, icon: TrendingUp, sub: "in pipeline", filter: "prospect" },
-          { label: "Inactive", value: inactive, icon: Users, sub: "paused", filter: "inactive" },
-          { label: "Churned", value: churned, icon: UserX, sub: "lost", filter: "churned" },
-        ].map(({ label, value, icon, sub, filter }, i) => (
+          { label: "Active", value: active, icon: UserCheck, sub: `${clients.length} total`, filter: "active", upIsBad: false },
+          { label: "Prospect", value: prospect, icon: TrendingUp, sub: "in pipeline", filter: "prospect", upIsBad: false },
+          { label: "Inactive", value: inactive, icon: Users, sub: "paused", filter: "inactive", upIsBad: true },
+          { label: "Churned", value: churned, icon: UserX, sub: "lost", filter: "churned", upIsBad: true },
+        ].map(({ label, value, icon, sub, filter, upIsBad }, i) => (
           <button key={label} onClick={() => setStatusFilter(statusFilter === filter ? "" : filter)} className="text-left">
             <StatCard
               icon={icon}
@@ -245,6 +246,8 @@ export default function ClientsPage() {
               value={value}
               sub={sub}
               loading={!complete}
+              trend={trendOf(clients.filter((c) => (c.status || "active") === filter))}
+              upIsBad={upIsBad}
               iconVariant={i % 2 === 0 ? "primary" : "secondary"}
               className={statusFilter === filter ? "ring-2 ring-black" : ""}
             />

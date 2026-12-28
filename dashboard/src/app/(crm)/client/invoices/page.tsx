@@ -1,5 +1,6 @@
 "use client";
 
+import { FileText, CheckCircle2, Clock } from "lucide-react";
 import { CardListSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
@@ -7,6 +8,8 @@ import { ProofUpload } from "@/components/payments/proof-upload";
 import { InvoicePdfButton } from "@/components/client/invoice-pdf-button";
 import { HourLedger } from "@/components/clients/hour-ledger";
 import { hoursText, type HourAccount } from "@/lib/hour-packs";
+import { StatCard } from "@/components/ui/stat-card";
+import { dueChanges, paidChanges, trendOf, trendOfChanges } from "@/lib/trend";
 
 const rs = (n: number) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 const totalOf = (i: any) => Number(i.amount || 0) + Number(i.tax || 0);
@@ -52,17 +55,11 @@ export default function ClientInvoicesPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {[
-          { label: "Total billed", value: billed },
-          { label: "Paid", value: paid },
-          { label: "Due", value: due, accent: due > 0 },
+          { label: "Total billed", value: billed, icon: FileText, trend: trendOf(list, totalOf), upIsBad: false },
+          { label: "Paid", value: paid, icon: CheckCircle2, trend: trendOfChanges(list.flatMap((i) => paidChanges(i, paidOf(i)))), upIsBad: false },
+          { label: "Due", value: due, icon: Clock, trend: trendOfChanges(list.flatMap((i) => dueChanges(i, paidOf(i), totalOf(i) - paidOf(i)))), upIsBad: true },
         ].map((s) => (
-          <div
-            key={s.label}
-            className={`border-2 border-black p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] ${s.accent ? "bg-amber-100" : "bg-white"}`}
-          >
-            <p className="text-xs font-bold text-muted-foreground">{s.label}</p>
-            <p className="text-2xl font-black tabular-nums">{invoices === null ? "—" : rs(s.value)}</p>
-          </div>
+          <StatCard key={s.label} icon={s.icon} label={s.label} value={rs(s.value)} trend={s.trend} upIsBad={s.upIsBad} loading={invoices === null} className={s.upIsBad && due > 0 ? "bg-amber-100" : ""} />
         ))}
       </div>
 

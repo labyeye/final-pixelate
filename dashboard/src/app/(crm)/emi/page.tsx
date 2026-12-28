@@ -64,6 +64,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { CreditCard, PlusCircle, Trash2, ChevronDown, ChevronUp, CheckCircle2, AlertCircle, Clock, TrendingDown, Wallet, CalendarDays, Undo2 } from "lucide-react";
 import { RowAction } from "@/components/ui/row-action";
+import { StatCard } from "@/components/ui/stat-card";
+import { dueChanges, paidChanges, trendOf, trendOfChanges } from "@/lib/trend";
 
 const EMI_CATEGORIES = [
   { value: "equipment", label: "🛠️ Equipment & Hardware" },
@@ -825,6 +827,14 @@ export default function EmiPage() {
     };
   }, [emis]);
 
+  const isActive = (e: any) => e.status === "active" || !e.status;
+  const emiPaid = (e: any) => (e.paidMonths || 0) * Number(e.emiAmount || 0) + Number(e.downPayment || 0);
+  // the paid months are its payments; the down payment counts from the day the plan was added
+  const asInvoice = (e: any) => ({
+    ...e,
+    paymentHistory: (e.schedule ?? []).filter((m: any) => m.status === "paid" && m.paidOn).map((m: any) => ({ date: m.paidOn, amount: Number(e.emiAmount || 0) })),
+  });
+
   const filtered = useMemo(() => {
     if (filterStatus === "all") return emis;
     if (filterStatus === "completed")
@@ -847,87 +857,13 @@ export default function EmiPage() {
 
       {}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="border-2 border-black">
-          <CardContent className="pt-4 pb-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
-                  Monthly Burden
-                </p>
-                <p className="text-2xl font-black mt-1">
-                  ₹{stats.monthlyBurden.toLocaleString()}
-                </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {stats.active} active EMIs
-                </p>
-              </div>
-              <div className="h-12 w-12 bg-primary rounded-xl flex items-center justify-center">
-                <CreditCard className="h-6 w-6 text-primary-foreground" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-2 border-black">
-          <CardContent className="pt-4 pb-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
-                  Total Outstanding
-                </p>
-                <p className="text-2xl font-black mt-1">
-                  ₹{stats.totalOutstanding.toLocaleString()}
-                </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Remaining to pay
-                </p>
-              </div>
-              <div className="h-12 w-12 bg-secondary rounded-xl flex items-center justify-center">
-                <TrendingDown className="h-6 w-6 text-secondary-foreground" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-2 border-black">
-          <CardContent className="pt-4 pb-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
-                  Total Paid So Far
-                </p>
-                <p className="text-2xl font-black mt-1">
-                  ₹{stats.totalInvested.toLocaleString()}
-                </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Across all EMIs
-                </p>
-              </div>
-              <div className="h-12 w-12 bg-success rounded-xl flex items-center justify-center">
-                <Wallet className="h-6 w-6 text-success-foreground" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-2 border-black">
-          <CardContent className="pt-4 pb-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
-                  Total Plans
-                </p>
-                <p className="text-2xl font-black mt-1">{stats.total}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {stats.active} active · {stats.total - stats.active} done
-                </p>
-              </div>
-              <div className="h-12 w-12 bg-accent rounded-xl flex items-center justify-center">
-                <CalendarDays className="h-6 w-6 text-accent-foreground" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <StatCard icon={CreditCard} label="Monthly Burden" value={`₹${stats.monthlyBurden.toLocaleString()}`} sub={`${stats.active} active EMIs`} loading={!ready} upIsBad
+          trend={trendOf(emis.filter(isActive), (e) => Number(e.emiAmount || 0))} />
+        <StatCard icon={TrendingDown} iconVariant="secondary" label="Total Outstanding" value={`₹${stats.totalOutstanding.toLocaleString()}`} sub="Remaining to pay" loading={!ready} upIsBad
+          trend={trendOfChanges(emis.filter(isActive).flatMap((e) => dueChanges(asInvoice(e), emiPaid(e), Math.max(0, Number(e.totalAmount || 0) - emiPaid(e)))))} />
+        <StatCard icon={Wallet} label="Total Paid So Far" value={`₹${stats.totalInvested.toLocaleString()}`} sub="Across all EMIs" loading={!ready}
+          trend={trendOfChanges(emis.flatMap((e) => paidChanges(asInvoice(e), emiPaid(e))))} />
+        <StatCard icon={CalendarDays} iconVariant="secondary" label="Total Plans" value={stats.total} sub={`${stats.active} active · ${stats.total - stats.active} done`} loading={!ready} trend={trendOf(emis)} />
       </div>
 
       {}

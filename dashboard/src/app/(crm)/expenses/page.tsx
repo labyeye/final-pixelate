@@ -59,6 +59,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 const STATUS_CONFIG: Record<
   string,
@@ -238,6 +239,12 @@ export default function ExpensesPage() {
     };
   }, [expenses]);
 
+  const spent = (rows: any[]) => trendOf(rows, (e) => Number(e.amount || 0), (e) => e.date || e.createdAt);
+  const inThisMonth = (e: any) => {
+    const [d, now] = [new Date(e.date || e.createdAt), new Date()];
+    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  };
+
   const months = useMemo(() => {
     const set = new Set<string>();
     expenses.forEach((e) => {
@@ -392,28 +399,32 @@ export default function ExpensesPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <StatCard loading={!complete}
           icon={Wallet}
-          label="Total Paid"
+          label="Total Paid" trend={spent(expenses.filter(isPaid))}
+          upIsBad
           value={`₹${stats.total.toLocaleString()}`}
           sub={`${stats.count} entries`}
           iconVariant="primary"
         />
         <StatCard loading={!complete}
           icon={CalendarDays}
-          label="This Month"
+          label="This Month" trend={spent(expenses.filter((e) => isPaid(e) && inThisMonth(e)))}
+          upIsBad
           value={`₹${stats.thisMonthTotal.toLocaleString()}`}
           sub="paid expenses"
           iconVariant="secondary"
         />
         <StatCard loading={!complete}
           icon={AlertCircle}
-          label="Pending"
+          label="Pending" trend={spent(expenses.filter(isPending))}
+          upIsBad
           value={`₹${stats.pendingTotal.toLocaleString()}`}
           sub="to be paid"
           iconVariant="primary"
         />
         <StatCard loading={!complete}
           icon={TrendingUp}
-          label="Top Category"
+          label="Top Category" trend={spent(expenses.filter((e) => isPaid(e) && (e.category || "miscellaneous") === stats.topCategory?.[0]))}
+          upIsBad
           value={
             stats.topCategory
               ? getCategoryLabel(stats.topCategory[0])

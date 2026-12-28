@@ -19,6 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { FileText, CheckCircle2, Clock, AlertCircle, RefreshCw } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { apiFetch } from "@/lib/api-fetch";
+import { trendOf } from "@/lib/trend";
 
 interface NestGymInvoice {
   invoiceNumber: string;
@@ -163,6 +164,8 @@ export default function NestGymInvoicesPage() {
             icon: FileText,
             label: "TOTAL INVOICES",
             value: invoices.length,
+            trend: trendOf(invoices, undefined, (i) => i.issuedDate),
+            upIsBad: false,
             sub: `${invoices.length} records`,
             variant: "primary" as const,
           },
@@ -170,6 +173,8 @@ export default function NestGymInvoicesPage() {
             icon: CheckCircle2,
             label: "PAID",
             value: paid.length,
+            trend: trendOf(paid, undefined, (i) => i.issuedDate),
+            upIsBad: false,
             sub: `₹${paid.reduce((s, i) => s + Number(i.amount ?? 0), 0).toLocaleString()}`,
             variant: "secondary" as const,
           },
@@ -177,6 +182,8 @@ export default function NestGymInvoicesPage() {
             icon: Clock,
             label: "UNPAID",
             value: unpaid.length,
+            trend: trendOf(unpaid, undefined, (i) => i.issuedDate),
+            upIsBad: true,
             sub: `₹${unpaid.reduce((s, i) => s + Number(i.amount ?? 0), 0).toLocaleString()}`,
             variant: "primary" as const,
           },
@@ -184,11 +191,13 @@ export default function NestGymInvoicesPage() {
             icon: AlertCircle,
             label: "OVERDUE",
             value: overdue.length,
+            trend: trendOf(overdue, undefined, (i) => i.dueDate),
+            upIsBad: true,
             sub: `₹${overdue.reduce((s, i) => s + Number(i.amount ?? 0), 0).toLocaleString()}`,
             variant: "secondary" as const,
           },
-        ].map(({ icon, label, value, sub, variant }) => (
-          <StatCard loading={loading} key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} />
+        ].map(({ icon, label, value, sub, variant, trend, upIsBad }) => (
+          <StatCard loading={loading} key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} trend={trend} upIsBad={upIsBad} />
         ))}
       </div>
 

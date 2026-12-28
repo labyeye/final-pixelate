@@ -55,6 +55,7 @@ import { Eye, Download, Trash2, FileText, CheckCircle2, Clock, AlertCircle, Indi
 import { StatCard } from "@/components/ui/stat-card";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import { RowAction } from "@/components/ui/row-action";
+import { paidOn, trendOf, type Trend } from "@/lib/trend";
 
 type Invoice = any;
 
@@ -747,12 +748,12 @@ export default function InvoicingPage() {
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
-            { icon: FileText, label: "Total Invoices", value: invoices.length, sub: `${invoices.length} records`, variant: "primary" as const },
-            { icon: CheckCircle2, label: "Paid", value: invoices.filter((i: any) => i.status === "PAID").length, sub: `₹${invoices.filter((i: any) => i.status === "PAID").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const },
-            { icon: Clock, label: "Due", value: invoices.filter((i: any) => i.status === "DUE").length, sub: `₹${invoices.filter((i: any) => i.status === "DUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "primary" as const },
-            { icon: AlertCircle, label: "Overdue", value: invoices.filter((i: any) => i.status === "OVERDUE").length, sub: `₹${invoices.filter((i: any) => i.status === "OVERDUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const },
-          ].map(({ icon, label, value, sub, variant }) => (
-            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} loading={!complete} />
+            { icon: FileText, label: "Total Invoices", value: invoices.length, sub: `${invoices.length} records`, variant: "primary" as const, trend: trendOf(invoices) },
+            { icon: CheckCircle2, label: "Paid", value: invoices.filter((i: any) => i.status === "PAID").length, sub: `₹${invoices.filter((i: any) => i.status === "PAID").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const, trend: trendOf(invoices.filter((i: any) => i.status === "PAID"), undefined, paidOn) },
+            { icon: Clock, label: "Due", value: invoices.filter((i: any) => i.status === "DUE").length, sub: `₹${invoices.filter((i: any) => i.status === "DUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "primary" as const, trend: trendOf(invoices.filter((i: any) => i.status === "DUE")), upIsBad: true },
+            { icon: AlertCircle, label: "Overdue", value: invoices.filter((i: any) => i.status === "OVERDUE").length, sub: `₹${invoices.filter((i: any) => i.status === "OVERDUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const, trend: trendOf(invoices.filter((i: any) => i.status === "OVERDUE"), undefined, (i: any) => i.dueDate), upIsBad: true },
+          ].map(({ icon, label, value, sub, variant, trend, upIsBad }: { icon: any; label: string; value: number; sub: string; variant: "primary" | "secondary"; trend: Trend; upIsBad?: boolean }) => (
+            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} trend={trend} upIsBad={upIsBad} loading={!complete} />
           ))}
         </div>
       )}

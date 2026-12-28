@@ -21,9 +21,15 @@ import {
   FileText,
   Calendar,
   ExternalLink,
+  Users,
+  Clock,
+  Eye,
+  CheckCircle2,
 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { StatCard } from "@/components/ui/stat-card";
+import { trendOf } from "@/lib/trend";
 
 interface Application {
   _id: string;
@@ -150,55 +156,14 @@ export default function ApplicationsPage() {
 
       {}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Applications
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.total}</div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Pending Review
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-yellow-600">
-              {stats.pending}
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Under Review
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-blue-600">
-              {stats.reviewing}
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Shortlisted
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">
-              {stats.shortlisted}
-            </div>
-          </CardContent>
-        </Card>
+        {[
+          { label: "Total Applications", icon: Users, rows: applications },
+          { label: "Pending Review", icon: Clock, rows: applications.filter((a) => a.status === "pending") },
+          { label: "Under Review", icon: Eye, rows: applications.filter((a) => a.status === "reviewing") },
+          { label: "Shortlisted", icon: CheckCircle2, rows: applications.filter((a) => a.status === "shortlisted") },
+        ].map(({ label, icon, rows }, i) => (
+          <StatCard key={label} icon={icon} label={label} value={rows.length} iconVariant={i % 2 ? "secondary" : "primary"} trend={trendOf(rows, undefined, (a) => a.appliedAt)} />
+        ))}
       </div>
 
       {}

@@ -39,6 +39,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 interface WaButton {
   type: "QUICK_REPLY" | "URL" | "PHONE_NUMBER";
@@ -514,10 +515,10 @@ export default function WhatsAppTemplatesPage() {
       </header>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard loading={loading} icon={FileText} label="Total Templates" value={stats.total} />
-        <StatCard loading={loading} icon={CheckCircle} label="Approved" value={stats.approved} iconVariant="secondary" />
-        <StatCard loading={loading} icon={Edit} label="Local Drafts" value={stats.local} />
-        <StatCard loading={loading} icon={Info} label="Rejected" value={stats.rejected} iconVariant="secondary" />
+        <StatCard loading={loading} icon={FileText} label="Total Templates" value={stats.total} trend={trendOf(templates)} />
+        <StatCard loading={loading} icon={CheckCircle} label="Approved" value={stats.approved} trend={trendOf(templates.filter((t) => t.status === "APPROVED"))} iconVariant="secondary" />
+        <StatCard loading={loading} icon={Edit} label="Local Drafts" value={stats.local} trend={trendOf(templates.filter((t) => t.status === "LOCAL"))} />
+        <StatCard loading={loading} icon={Info} label="Rejected" value={stats.rejected} trend={trendOf(templates.filter((t) => t.status === "REJECTED"))} upIsBad iconVariant="secondary" />
       </div>
 
       {}

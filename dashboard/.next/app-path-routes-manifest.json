@@ -142,6 +142,7 @@
   "/api/brand-logos/route": "/api/brand-logos",
   "/api/campaigns/[id]/route": "/api/campaigns/[id]",
   "/api/campaigns/route": "/api/campaigns",
+  "/api/card-history/route": "/api/card-history",
   "/api/careers/[id]/route": "/api/careers/[id]",
   "/api/careers/route": "/api/careers",
   "/api/change-log/route": "/api/change-log",

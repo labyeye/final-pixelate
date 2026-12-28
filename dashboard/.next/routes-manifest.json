@@ -851,6 +851,12 @@
       "namedRegex": "^/api/campaigns(?:/)?$"
     },
     {
+      "page": "/api/card-history",
+      "regex": "^/api/card\\-history(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/card\\-history(?:/)?$"
+    },
+    {
       "page": "/api/careers",
       "regex": "^/api/careers(?:/)?$",
       "routeKeys": {},

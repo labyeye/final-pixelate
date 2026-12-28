@@ -73,6 +73,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 export default function ProjectsPage() {
   const router = useRouter();
@@ -249,12 +250,12 @@ export default function ProjectsPage() {
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {[
-          { icon: Briefcase, label: "Total Projects", value: projects.length, sub: `${projects.length} records` },
-          { icon: Activity, label: "In Progress", value: projects.filter((p: any) => p.status === "IN PROGRESS").length, sub: "active" },
-          { icon: Clock, label: "Backlog", value: projects.filter((p: any) => (p.status ?? "BACKLOG") === "BACKLOG").length, sub: "pending" },
-          { icon: CheckCircle2, label: "Completed", value: projects.filter((p: any) => p.status === "COMPLETED").length, sub: "done" },
-        ].map(({ icon, label, value, sub }, i) => (
-          <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!complete} />
+          { icon: Briefcase, label: "Total Projects", value: projects.length, sub: `${projects.length} records`, trend: trendOf(projects) },
+          { icon: Activity, label: "In Progress", value: projects.filter((p: any) => p.status === "IN PROGRESS").length, sub: "active", trend: trendOf(projects.filter((p: any) => p.status === "IN PROGRESS")) },
+          { icon: Clock, label: "Backlog", value: projects.filter((p: any) => (p.status ?? "BACKLOG") === "BACKLOG").length, sub: "pending", trend: trendOf(projects.filter((p: any) => (p.status ?? "BACKLOG") === "BACKLOG")) },
+          { icon: CheckCircle2, label: "Completed", value: projects.filter((p: any) => p.status === "COMPLETED").length, sub: "done", trend: trendOf(projects.filter((p: any) => p.status === "COMPLETED"), undefined, (p: any) => p.completedAt ?? p.updatedAt ?? p.createdAt) },
+        ].map(({ icon, label, value, sub, trend }, i) => (
+          <StatCard key={label} icon={icon} label={label} value={value} sub={sub} trend={trend} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!complete} />
         ))}
       </div>
 

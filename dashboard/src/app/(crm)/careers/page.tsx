@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { useToast } from "@/hooks/use-toast";
 import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 interface JobPosting {
   _id: string;
@@ -136,10 +137,10 @@ export default function CareersPage() {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard loading={loading} icon={FileText} label="TOTAL JOBS" value={stats.total} sub="all postings" iconVariant="primary" />
-        <StatCard loading={loading} icon={CheckCircle2} label="ACTIVE" value={stats.active} sub="open roles" iconVariant="secondary" />
-        <StatCard loading={loading} icon={Eye} label="CLOSED" value={stats.closed} sub="filled/closed" iconVariant="primary" />
-        <StatCard loading={loading} icon={Users} label="APPLICATIONS" value={stats.totalApplications} sub="total received" iconVariant="secondary" />
+        <StatCard loading={loading} icon={FileText} label="TOTAL JOBS" value={stats.total} trend={trendOf(jobs)} sub="all postings" iconVariant="primary" />
+        <StatCard loading={loading} icon={CheckCircle2} label="ACTIVE" value={stats.active} trend={trendOf(jobs.filter((j) => j.status === "active"))} sub="open roles" iconVariant="secondary" />
+        <StatCard loading={loading} icon={Eye} label="CLOSED" value={stats.closed} trend={trendOf(jobs.filter((j) => j.status === "closed"))} sub="filled/closed" iconVariant="primary" />
+        <StatCard loading={loading} icon={Users} label="APPLICATIONS" value={stats.totalApplications} history={["applications", jobs.length ? stats.totalApplications : null]} sub="total received" iconVariant="secondary" />
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row">

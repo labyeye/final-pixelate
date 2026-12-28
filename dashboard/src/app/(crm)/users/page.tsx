@@ -22,6 +22,7 @@ import { StatCard } from "@/components/ui/stat-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 export default function UsersPage() {
   const { user } = useAuth();
@@ -99,10 +100,10 @@ export default function UsersPage() {
       </header>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard loading={!complete} icon={Users} label="TOTAL USERS" value={users.length} sub="all accounts" iconVariant="primary" />
-        <StatCard loading={!complete} icon={ShieldCheck} label="ADMINS" value={users.filter((u: any) => u.role === "admin").length} sub="admin access" iconVariant="secondary" />
-        <StatCard loading={!complete} icon={UserCog} label="STAFF" value={users.filter((u: any) => u.role === "staff").length} sub="team members" iconVariant="primary" />
-        <StatCard loading={!complete} icon={UserX} label="CLIENTS" value={users.filter((u: any) => u.role === "client").length} sub="client logins" iconVariant="secondary" />
+        <StatCard loading={!complete} icon={Users} label="TOTAL USERS" trend={trendOf(users)} value={users.length} sub="all accounts" iconVariant="primary" />
+        <StatCard loading={!complete} icon={ShieldCheck} label="ADMINS" trend={trendOf(users.filter((u: any) => u.role === "admin"))} value={users.filter((u: any) => u.role === "admin").length} sub="admin access" iconVariant="secondary" />
+        <StatCard loading={!complete} icon={UserCog} label="STAFF" trend={trendOf(users.filter((u: any) => u.role === "staff"))} value={users.filter((u: any) => u.role === "staff").length} sub="team members" iconVariant="primary" />
+        <StatCard loading={!complete} icon={UserX} label="CLIENTS" trend={trendOf(users.filter((u: any) => u.role === "client"))} value={users.filter((u: any) => u.role === "client").length} sub="client logins" iconVariant="secondary" />
       </div>
 
       <div className="hidden md:block border-2 border-black">

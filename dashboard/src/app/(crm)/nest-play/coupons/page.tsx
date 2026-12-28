@@ -20,6 +20,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiFetch } from "@/lib/api-fetch";
 import { Ticket, Plus, RefreshCw } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
+import { trendFrom, trendOf } from "@/lib/trend";
 
 type DiscountType = "bonus_months" | "flat_rate" | "percent_off";
 
@@ -186,10 +187,10 @@ export default function NestAcademyCouponsPage() {
       </header>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard loading={loading} icon={Ticket} label="TOTAL COUPONS" value={coupons.length} sub={`${coupons.length} records`} iconVariant="primary" />
-        <StatCard loading={loading} icon={Ticket} label="ACTIVE" value={active.length} sub={`${active.length} live`} iconVariant="secondary" />
-        <StatCard loading={loading} icon={Ticket} label="TOTAL REDEMPTIONS" value={totalUses} sub="across all coupons" iconVariant="primary" />
-        <StatCard loading={loading} icon={Ticket} label="PRICING" value="₹150" sub="per student/year, all features" iconVariant="secondary" />
+        <StatCard loading={loading} icon={Ticket} label="TOTAL COUPONS" value={coupons.length} trend={trendOf(coupons)} sub={`${coupons.length} records`} iconVariant="primary" />
+        <StatCard loading={loading} icon={Ticket} label="ACTIVE" value={active.length} trend={trendOf(active)} sub={`${active.length} live`} iconVariant="secondary" />
+        <StatCard loading={loading} icon={Ticket} label="TOTAL REDEMPTIONS" value={totalUses} history={["redemptions", coupons.length ? totalUses : null]} sub="across all coupons" iconVariant="primary" />
+        <StatCard loading={loading} icon={Ticket} label="PRICING" value="₹150" trend={trendFrom(Array(8).fill(RATE_PER_STUDENT))} sub="per student/year, all features" iconVariant="secondary" />
       </div>
 
       {/* Create form */}

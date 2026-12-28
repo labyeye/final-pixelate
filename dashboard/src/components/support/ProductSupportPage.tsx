@@ -17,6 +17,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Clock, AlertCircle, CheckCircle2, MessageSquare, Search, Send, Headphones } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { trendOf } from "@/lib/trend";
 
 type Status = "new" | "in_progress" | "resolved" | "closed";
 
@@ -174,9 +175,9 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard loading={loading} label="New" value={counts.new} icon={AlertCircle} />
-        <StatCard loading={loading} label="In Progress" value={counts.in_progress} icon={Clock} />
-        <StatCard loading={loading} label="Resolved" value={counts.resolved} icon={CheckCircle2} />
+        <StatCard loading={loading} label="New" value={counts.new} trend={trendOf(tickets.filter((t) => t.status === "new"))} upIsBad icon={AlertCircle} />
+        <StatCard loading={loading} label="In Progress" value={counts.in_progress} trend={trendOf(tickets.filter((t) => t.status === "in_progress"))} icon={Clock} />
+        <StatCard loading={loading} label="Resolved" value={counts.resolved} trend={trendOf(tickets.filter((t) => t.status === "resolved" || t.status === "closed"))} icon={CheckCircle2} />
       </div>
 
       <div className="flex flex-wrap gap-3">

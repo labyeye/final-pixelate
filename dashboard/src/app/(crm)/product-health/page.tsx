@@ -12,6 +12,7 @@ import { ClientAvatar } from "@/components/ui/client-avatar";
 import { ExportMenu } from "@/components/ui/toolbar-menus";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { AccountHealth } from "@/lib/product-health";
+import { trendOf } from "@/lib/trend";
 
 const PRODUCTS = [
   ["hrms", "Nest HR"],
@@ -136,7 +137,7 @@ export default function ProductHealthPage() {
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
             {cards.map((c, i) => (
-              <StatCard key={c.key} icon={c.icon} label={c.label} value={count(c.key)} iconVariant={i % 2 ? "secondary" : "primary"} active={only === c.key} onClick={() => setOnly(c.key)} />
+              <StatCard key={c.key} icon={c.icon} label={c.label} value={count(c.key)} {...(c.key === "all" ? { trend: trendOf(accounts, undefined, (a) => a.joined) } : { history: [`${product}-${c.key}`, count(c.key)] })} upIsBad={c.key !== "all" && c.key !== "active"} iconVariant={i % 2 ? "secondary" : "primary"} active={only === c.key} onClick={() => setOnly(c.key)} />
             ))}
           </div>
 

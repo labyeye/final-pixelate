@@ -18,6 +18,7 @@ import { Label } from "@/components/ui/label";
 import { CardListSkeleton } from "@/components/ui/skeletons";
 import { StatCard } from "@/components/ui/stat-card";
 import { RowAction } from "@/components/ui/row-action";
+import { trendOf, trendOfChanges } from "@/lib/trend";
 
 const LOW = 2;
 
@@ -41,7 +42,9 @@ export default function HourPacksPage() {
   const [undo, setUndo] = useState<{ account: HourAccount; entry: HourEntry } | null>(null);
 
   const left = rows.reduce((sum, r) => sum + r.balance, 0);
-  const low = rows.filter((r) => r.balance <= LOW).length;
+  const low = rows.filter((r) => r.balance <= LOW);
+  const newest = (r: HourAccount) => r.entries.map((e) => e.date).sort().at(-1);
+  const oldest = (r: HourAccount) => r.entries.map((e) => e.date).sort()[0];
 
   async function confirmUndo() {
     if (!undo) return;
@@ -65,9 +68,9 @@ export default function HourPacksPage() {
       </header>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard icon={Users} label="Clients With Packs" value={rows.length} loading={!ready} />
-        <StatCard icon={Clock} label="Hours Left To Deliver" value={left} loading={!ready} />
-        <StatCard icon={AlertCircle} iconVariant="secondary" label={`Low Balance (${LOW} hrs or less)`} value={low} loading={!ready} />
+        <StatCard icon={Users} label="Clients With Packs" value={rows.length} loading={!ready} trend={trendOf(rows, undefined, oldest)} />
+        <StatCard icon={Clock} label="Hours Left To Deliver" value={left} loading={!ready} trend={trendOfChanges(rows.flatMap((r) => r.entries.map((e) => ({ at: e.date, by: e.type === "pack" ? e.hours : -e.hours }))))} />
+        <StatCard icon={AlertCircle} iconVariant="secondary" label={`Low Balance (${LOW} hrs or less)`} value={low.length} loading={!ready} trend={trendOf(low, undefined, newest)} upIsBad />
       </div>
 
       {!ready ? (

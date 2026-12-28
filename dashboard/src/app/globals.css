@@ -1227,6 +1227,17 @@ main [role="status"].border-2.border-black {
   animation-delay: calc(180ms + var(--i, 0) * 60ms);
 }
 
+/* the small line in a summary card draws itself */
+.nb-draw {
+  stroke-dasharray: 1;
+  animation: nb-draw 0.9s 0.3s ease-out backwards;
+}
+@keyframes nb-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 /* tiles that react to the pointer */
 .nb-lift {
   transition:
@@ -1277,6 +1288,7 @@ tbody tr:hover {
 @media (prefers-reduced-motion: reduce) {
   .nb-rise,
   .nb-list > *,
+  .nb-draw,
   .nb-chip,
   .nb-modal,
   .nb-backdrop,

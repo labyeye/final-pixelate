@@ -47,6 +47,7 @@ import {
   Users,
 } from "lucide-react";
 import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -554,9 +555,9 @@ export default function OffersPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard loading={loading} label="Total Offers" value={totalOffers} icon={Tag} />
-        <StatCard loading={loading} label="Active Offers" value={totalActive} icon={CheckCircle2} />
-        <StatCard loading={loading} label="Total Codes Used" value={totalUsed} icon={Gift} />
+        <StatCard loading={loading} label="Total Offers" value={totalOffers} trend={trendOf(offers)} icon={Tag} />
+        <StatCard loading={loading} label="Active Offers" value={totalActive} trend={trendOf(offers.filter((o) => getOfferStatus(o) === "active"))} icon={CheckCircle2} />
+        <StatCard loading={loading} label="Total Codes Used" value={totalUsed} history={["codes-used", offers.length ? totalUsed : null]} icon={Gift} />
       </div>
 
       {/* Table */}

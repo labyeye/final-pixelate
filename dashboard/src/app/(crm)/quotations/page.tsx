@@ -42,6 +42,7 @@ import {
 } from "@/components/ui/select";
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 
 /** First name plus a "+N" count on one line; hover shows them all. */
@@ -479,12 +480,12 @@ export default function QuotationsPage() {
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
-            { icon: FileText, label: "Total Quotes", value: quotations.length, sub: `${quotations.length} records` },
-            { icon: CheckCircle2, label: "Accepted", value: quotations.filter((q: any) => q.status === "APPROVED").length, sub: "approved" },
-            { icon: Clock, label: "Pending", value: quotations.filter((q: any) => !q.status || q.status === "PENDING").length, sub: "awaiting response" },
-            { icon: IndianRupee, label: "Total Value", value: `₹${quotations.reduce((s: number, q: any) => s + (quotationTotal(q) || Number(q.amount) || 0), 0).toLocaleString()}`, sub: "all quotes" },
-          ].map(({ icon, label, value, sub }, i) => (
-            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!complete} />
+            { icon: FileText, label: "Total Quotes", value: quotations.length, sub: `${quotations.length} records`, trend: trendOf(quotations) },
+            { icon: CheckCircle2, label: "Accepted", value: quotations.filter((q: any) => q.status === "APPROVED").length, sub: "approved", trend: trendOf(quotations.filter((q: any) => q.status === "APPROVED")) },
+            { icon: Clock, label: "Pending", value: quotations.filter((q: any) => !q.status || q.status === "PENDING").length, sub: "awaiting response", trend: trendOf(quotations.filter((q: any) => !q.status || q.status === "PENDING")) },
+            { icon: IndianRupee, label: "Total Value", value: `₹${quotations.reduce((s: number, q: any) => s + (quotationTotal(q) || Number(q.amount) || 0), 0).toLocaleString()}`, sub: "all quotes", trend: trendOf(quotations, (q: any) => quotationTotal(q) || Number(q.amount) || 0) },
+          ].map(({ icon, label, value, sub, trend }, i) => (
+            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} trend={trend} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!complete} />
           ))}
         </div>
       )}

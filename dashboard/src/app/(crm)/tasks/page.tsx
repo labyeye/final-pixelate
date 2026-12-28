@@ -23,6 +23,7 @@ import { TasksInsights } from "@/components/tasks/tasks-insights";
 import { PRIORITIES, STATUSES, isOverdue, priorityOf, statusOf, taskId } from "@/components/tasks/task-meta";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
+import { trendOf } from "@/lib/trend";
 
 type View = "board" | "list" | "calendar" | "insights";
 const VIEWS: { id: View; label: string; icon: typeof Columns3 }[] = [
@@ -131,10 +132,10 @@ export default function TasksPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard loading={!complete} icon={ListTodo} label="TOTAL TASKS" value={live.length} sub={`${shown.length} matching`} iconVariant="primary" />
-        <StatCard loading={!complete} icon={Activity} label="IN PROGRESS" value={count("in-progress")} sub="active" iconVariant="primary" />
-        <StatCard loading={!complete} icon={CheckCircle2} label="COMPLETED" value={count("completed")} sub={`${count("done")} awaiting review`} color="#16A34A" />
-        <StatCard loading={!complete} icon={AlertTriangle} label="OVERDUE" value={live.filter(isOverdue).length} sub="need attention" color="#DC2626" />
+        <StatCard loading={!complete} icon={ListTodo} label="TOTAL TASKS" trend={trendOf(live)} value={live.length} sub={`${shown.length} matching`} iconVariant="primary" />
+        <StatCard loading={!complete} icon={Activity} label="IN PROGRESS" trend={trendOf(live.filter((t) => t.status === "in-progress"))} value={count("in-progress")} sub="active" iconVariant="primary" />
+        <StatCard loading={!complete} icon={CheckCircle2} label="COMPLETED" trend={trendOf(live.filter((t) => t.status === "completed"), undefined, (t: any) => t.completedAt ?? t.updatedAt ?? t.createdAt)} value={count("completed")} sub={`${count("done")} awaiting review`} color="#16A34A" />
+        <StatCard loading={!complete} icon={AlertTriangle} label="OVERDUE" trend={trendOf(live.filter(isOverdue), undefined, (t) => new Date(t.dueDate!).getTime() + 86_400_000)} upIsBad value={live.filter(isOverdue).length} sub="need attention" color="#DC2626" />
       </div>
 
       <LoadingMore show={loadingMore} />

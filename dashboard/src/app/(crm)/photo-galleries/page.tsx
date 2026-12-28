@@ -37,10 +37,15 @@ import {
   Upload,
   Loader2,
   List as ListIcon,
+  Image as ImageIcon,
+  Tag,
+  CalendarDays,
 } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { RowAction } from "@/components/ui/row-action";
+import { StatCard } from "@/components/ui/stat-card";
+import { firstOf, trendOf } from "@/lib/trend";
 
 interface Photo {
   _id: string;
@@ -332,43 +337,9 @@ export default function PhotoGalleriesPage() {
 
       {}
       <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Photos
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.total}</div>
-            <p className="text-xs text-muted-foreground mt-1">In gallery</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Categories
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.categories}</div>
-            <p className="text-xs text-muted-foreground mt-1">Photo types</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Latest Upload
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.latest}</div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Most recent photo
-            </p>
-          </CardContent>
-        </Card>
+        <StatCard icon={ImageIcon} label="Total Photos" value={stats.total} sub="In gallery" trend={trendOf(photos)} loading={!ready} />
+        <StatCard icon={Tag} iconVariant="secondary" label="Categories" value={stats.categories} sub="Photo types" trend={trendOf(firstOf(photos.filter((p) => p.category), (p) => p.category!))} loading={!ready} />
+        <StatCard icon={CalendarDays} label="Latest Upload" value={stats.latest} sub="Most recent photo" loading={!ready} />
       </div>
 
       {}

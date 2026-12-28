@@ -15,6 +15,7 @@ import { apiFetch } from "@/lib/api-fetch";
 import { cn } from "@/lib/utils";
 import { PLAN_STATUSES, type SocialPlan, type SocialPlanStatus } from "@/lib/social-plan";
 import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 const LABEL: Record<SocialPlanStatus, string> = { DRAFT: "Draft", SENT: "Sent", APPROVED: "Approved", REJECTED: "Rejected" };
 const COLOUR: Record<SocialPlanStatus, string> = {
@@ -87,9 +88,9 @@ export default function SocialPlansPage() {
       </header>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard icon={FileText} label="Total Plans" value={plans.length} sub="all plans" iconVariant="primary" loading={state === "loading"} />
-        <StatCard icon={Send} label="Sent" value={count("SENT")} sub="waiting for client" iconVariant="secondary" loading={state === "loading"} />
-        <StatCard icon={CheckCircle2} label="Approved" value={count("APPROVED")} sub="ready to start" iconVariant="primary" loading={state === "loading"} />
+        <StatCard icon={FileText} label="Total Plans" value={plans.length} trend={trendOf(plans)} sub="all plans" iconVariant="primary" loading={state === "loading"} />
+        <StatCard icon={Send} label="Sent" value={count("SENT")} trend={trendOf(plans.filter((p) => p.status === "SENT"))} sub="waiting for client" iconVariant="secondary" loading={state === "loading"} />
+        <StatCard icon={CheckCircle2} label="Approved" value={count("APPROVED")} trend={trendOf(plans.filter((p) => p.status === "APPROVED"))} sub="ready to start" iconVariant="primary" loading={state === "loading"} />
       </div>
 
       <div className="overflow-x-auto rounded-lg border-2 border-black">

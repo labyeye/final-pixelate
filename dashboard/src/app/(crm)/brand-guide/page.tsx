@@ -53,6 +53,8 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
+import { StatCard } from "@/components/ui/stat-card";
+import { firstOf, trendOf } from "@/lib/trend";
 
 interface BrandGuide {
   _id?: string;
@@ -621,22 +623,12 @@ export default function BrandGuidePage() {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Total Guides", value: guides.length, icon: BookOpen },
-          { label: "Clients Covered", value: uniqueClientIds.length, icon: FileText },
-          { label: "With PDF", value: guides.filter((g) => g.pdfBase64 || g.pdfUrl).length, icon: Upload },
-          { label: "Pending PDF", value: guides.filter((g) => !g.pdfBase64 && !g.pdfUrl).length, icon: FileText },
-        ].map(({ label, value, icon: Icon }) => (
-          <Card key={label} className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            <CardContent className="p-4 flex items-center gap-3">
-              <div className="w-8 h-8 !rounded-full border-2 border-black bg-muted flex items-center justify-center">
-                <Icon className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-2xl font-black">{value}</p>
-                <p className="text-xs text-muted-foreground font-bold">{label}</p>
-              </div>
-            </CardContent>
-          </Card>
+          { label: "Total Guides", value: guides.length, icon: BookOpen, trend: trendOf(guides), upIsBad: false },
+          { label: "Clients Covered", value: uniqueClientIds.length, icon: FileText, trend: trendOf(firstOf(guides, (g) => g.clientId)), upIsBad: false },
+          { label: "With PDF", value: guides.filter((g) => g.pdfBase64 || g.pdfUrl).length, icon: Upload, trend: trendOf(guides.filter((g) => g.pdfBase64 || g.pdfUrl)), upIsBad: false },
+          { label: "Pending PDF", value: guides.filter((g) => !g.pdfBase64 && !g.pdfUrl).length, icon: FileText, trend: trendOf(guides.filter((g) => !g.pdfBase64 && !g.pdfUrl)), upIsBad: true },
+        ].map(({ label, value, icon, trend, upIsBad }, i) => (
+          <StatCard key={label} icon={icon} label={label} value={value} trend={trend} upIsBad={upIsBad} loading={loading} iconVariant={i % 2 ? "secondary" : "primary"} />
         ))}
       </div>
 

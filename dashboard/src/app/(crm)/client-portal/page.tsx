@@ -31,6 +31,7 @@ import { StatCard } from "@/components/ui/stat-card";
 import { ProjectReview } from "@/components/projects/project-review";
 import { ProofUpload } from "@/components/payments/proof-upload";
 import { InvoicePdfButton } from "@/components/client/invoice-pdf-button";
+import { trendOf } from "@/lib/trend";
 
 export default function ClientPortalPage() {
   const { user, logout } = useAuth();
@@ -145,8 +146,8 @@ export default function ClientPortalPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 gap-4">
-          <StatCard loading={loading} icon={Briefcase} label="TOTAL PROJECTS" value={projects.length} sub="assigned to you" iconVariant="primary" />
-          <StatCard loading={loading} icon={FileText} label="TOTAL INVOICES" value={invoices.length} sub="all invoices" iconVariant="secondary" />
+          <StatCard loading={loading} icon={Briefcase} label="TOTAL PROJECTS" value={projects.length} trend={trendOf(projects)} sub="assigned to you" iconVariant="primary" />
+          <StatCard loading={loading} icon={FileText} label="TOTAL INVOICES" value={invoices.length} trend={trendOf(invoices)} sub="all invoices" iconVariant="secondary" />
         </div>
 
         {/* Projects */}

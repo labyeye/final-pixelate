@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Activity, RefreshCw, Monitor, Smartphone, X } from "lucide-react";
+import { CardTrend, type CardTrendProps } from "@/components/ui/card-trend";
 
 const REFRESH_MS = 30_000;
 const RANGES = ["1h", "24h", "7d", "30d"];
@@ -26,12 +27,15 @@ const ago = (t: string) => {
 };
 const n = (v: number | null | undefined) => (v == null ? "—" : new Intl.NumberFormat("en-IN").format(v));
 
-function Stat({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "bad" | "good" }) {
+function Stat({ label, value, sub, tone, ...graph }: { label: string; value: string; sub?: string; tone?: "bad" | "good" } & CardTrendProps) {
   return (
-    <div className="border-2 border-black p-4 bg-white shadow-[4px_4px_0_0_#000]">
+    <div className="flex flex-wrap items-center gap-3 border-2 border-black p-4 bg-white shadow-[4px_4px_0_0_#000]">
+      <div className="min-w-[96px] max-w-full flex-1">
       <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className={`text-3xl font-black mt-1 ${tone === "bad" ? "text-red-600" : tone === "good" ? "text-green-700" : ""}`}>{value}</p>
-      {sub && <p className="text-xs text-muted-foreground mt-1">{sub}</p>}
+      <p className={`text-2xl sm:text-3xl font-black mt-1 ${tone === "bad" ? "text-red-600" : tone === "good" ? "text-green-700" : ""}`}>{value}</p>
+      {sub && <p className="text-xs text-muted-foreground mt-1 w-0 min-w-full">{sub}</p>}
+      </div>
+      <CardTrend {...graph} />
     </div>
   );
 }
@@ -80,6 +84,9 @@ export function ProductMetrics({ product, title }: { product: string; title: str
   const setFilter = (k: string, v: string) => setFilters((f) => ({ ...f, [k]: v }));
   const clearFilter = (k: string) => setFilters(({ [k]: _, ...rest }) => rest);
   const a = data?.api;
+  // only the page's standard view is saved, or a filter would mix other numbers into the graph
+  const standard = !Object.keys(filters).length && (single ? windowMin === 1440 : range === "24h" && liveMin === "10");
+  const daily = (name: string, value: number | null | undefined): CardTrendProps["history"] => [`${platform}-${name}`, standard ? value : null];
   const u = data?.users;
 
   return (
@@ -220,14 +227,14 @@ export function ProductMetrics({ product, title }: { product: string; title: str
           </Card>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <Stat label="Active now" value={n(u.activeNow)} sub="last 5 minutes" tone="good" />
-            <Stat label="Active 24h / 7d / 30d" value={`${n(u.active24h)} / ${n(u.active7d)} / ${n(u.active30d)}`} />
-            <Stat label="Total users" value={n(u.total)} sub="all platforms" />
-            <Stat label="Inactive (30d)" value={n(u.inactive30d)} sub="no activity on this platform" />
-            <Stat label="API success rate" value={a.successRate == null ? "—" : `${a.successRate}%`} sub={`${n(a.requests24h)} requests in 24h`} tone={a.successRate != null && a.successRate < 98 ? "bad" : "good"} />
-            <Stat label="Avg response" value={a.avgMs == null ? "—" : `${n(a.avgMs)} ms`} sub={`${n(a.slowOver1s)} slower than 1 s`} />
-            <Stat label="Server errors (5xx)" value={n(a.serverErrors)} sub={`${n(a.clientErrors)} client errors (4xx)`} tone={a.serverErrors > 0 ? "bad" : undefined} />
-            <Stat label="Crashes / errors 24h" value={n(data.crashes.last24h)} tone={data.crashes.last24h > 0 ? "bad" : "good"} />
+            <Stat label="Active now" history={daily("active-now", u.activeNow)} value={n(u.activeNow)} sub="last 5 minutes" tone="good" />
+            <Stat label="Active 24h / 7d / 30d" history={daily("active-24h", u.active24h)} value={`${n(u.active24h)} / ${n(u.active7d)} / ${n(u.active30d)}`} />
+            <Stat label="Total users" history={daily("users", u.total)} value={n(u.total)} sub="all platforms" />
+            <Stat label="Inactive (30d)" upIsBad history={daily("inactive", u.inactive30d)} value={n(u.inactive30d)} sub="no activity on this platform" />
+            <Stat label="API success rate" history={daily("success-rate", a.successRate)} value={a.successRate == null ? "—" : `${a.successRate}%`} sub={`${n(a.requests24h)} requests in 24h`} tone={a.successRate != null && a.successRate < 98 ? "bad" : "good"} />
+            <Stat label="Avg response" upIsBad history={daily("response-ms", a.avgMs)} value={a.avgMs == null ? "—" : `${n(a.avgMs)} ms`} sub={`${n(a.slowOver1s)} slower than 1 s`} />
+            <Stat label="Server errors (5xx)" upIsBad history={daily("server-errors", a.serverErrors)} value={n(a.serverErrors)} sub={`${n(a.clientErrors)} client errors (4xx)`} tone={a.serverErrors > 0 ? "bad" : undefined} />
+            <Stat label="Crashes / errors 24h" upIsBad history={daily("crashes", data.crashes.last24h)} value={n(data.crashes.last24h)} tone={data.crashes.last24h > 0 ? "bad" : "good"} />
           </div>
 
           <Card className="border-2 border-black">
