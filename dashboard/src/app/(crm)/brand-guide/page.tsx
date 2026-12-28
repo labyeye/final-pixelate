@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { CardGridSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { PhotoField } from "@/components/ui/photo-field";
 import { useEffect, useRef, useState } from "react";
@@ -50,6 +52,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
+import { RowAction } from "@/components/ui/row-action";
+import { StatCard } from "@/components/ui/stat-card";
+import { firstOf, trendOf } from "@/lib/trend";
 
 interface BrandGuide {
   _id?: string;
@@ -443,13 +448,10 @@ export default function BrandGuidePage() {
     const id = String(guide._id ?? guide.id ?? "");
     if (!confirm(`Delete brand guide for "${guide.brandName}"?`)) return;
     try {
-      const res = await apiFetch(`/api/brand-guides/${id}`, { method: "DELETE" });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error((err as any)?.error || `Server returned ${res.status}`);
-      }
+      await optimisticRemove(setGuides, (g) => String(g._id ?? g.id ?? "") === id, () =>
+        apiFetch(`/api/brand-guides/${id}`, { method: "DELETE" }),
+      );
       toast({ title: "Deleted", description: "Brand guide removed." });
-      fetchAll();
     } catch (err: any) {
       toast({ title: "Error", description: err.message || "Failed to delete.", variant: "destructive" });
     }
@@ -599,7 +601,7 @@ export default function BrandGuidePage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg border-2 border-black bg-primary flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+          <div className="w-8 h-8 !rounded-full border-2 border-black bg-primary flex items-center justify-center shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
             <BookOpen className="w-5 h-5 text-primary-foreground" />
           </div>
           <div>
@@ -621,22 +623,12 @@ export default function BrandGuidePage() {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Total Guides", value: guides.length, icon: BookOpen },
-          { label: "Clients Covered", value: uniqueClientIds.length, icon: FileText },
-          { label: "With PDF", value: guides.filter((g) => g.pdfBase64 || g.pdfUrl).length, icon: Upload },
-          { label: "Pending PDF", value: guides.filter((g) => !g.pdfBase64 && !g.pdfUrl).length, icon: FileText },
-        ].map(({ label, value, icon: Icon }) => (
-          <Card key={label} className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            <CardContent className="p-4 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-md border-2 border-black bg-muted flex items-center justify-center">
-                <Icon className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-2xl font-black">{value}</p>
-                <p className="text-xs text-muted-foreground font-bold">{label}</p>
-              </div>
-            </CardContent>
-          </Card>
+          { label: "Total Guides", value: guides.length, icon: BookOpen, trend: trendOf(guides), upIsBad: false },
+          { label: "Clients Covered", value: uniqueClientIds.length, icon: FileText, trend: trendOf(firstOf(guides, (g) => g.clientId)), upIsBad: false },
+          { label: "With PDF", value: guides.filter((g) => g.pdfBase64 || g.pdfUrl).length, icon: Upload, trend: trendOf(guides.filter((g) => g.pdfBase64 || g.pdfUrl)), upIsBad: false },
+          { label: "Pending PDF", value: guides.filter((g) => !g.pdfBase64 && !g.pdfUrl).length, icon: FileText, trend: trendOf(guides.filter((g) => !g.pdfBase64 && !g.pdfUrl)), upIsBad: true },
+        ].map(({ label, value, icon, trend, upIsBad }, i) => (
+          <StatCard key={label} icon={icon} label={label} value={value} trend={trend} upIsBad={upIsBad} loading={loading} iconVariant={i % 2 ? "secondary" : "primary"} />
         ))}
       </div>
 
@@ -662,9 +654,7 @@ export default function BrandGuidePage() {
 
       {/* Guides list */}
       {loading ? (
-        <div className="flex items-center justify-center h-40">
-          <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
-        </div>
+        <CardGridSkeleton />
       ) : filtered.length === 0 ? (
         <Card className="border-2 border-dashed border-black/30">
           <CardContent className="p-12 flex flex-col items-center gap-3 text-center">
@@ -756,61 +746,26 @@ export default function BrandGuidePage() {
 
                   {/* Actions */}
                   <div className="pt-2 border-t border-black/10 flex flex-wrap gap-2">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="flex-1 border-2 border-black font-bold text-xs h-8"
-                      onClick={() => openEdit(guide)}
-                    >
-                      <Edit2 className="w-3 h-3 mr-1" />
-                      Edit
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="flex-1 border-2 border-black font-bold text-xs h-8 bg-blue-600 hover:bg-blue-700 text-white"
-                      onClick={() => handleSendEmail(guide)}
+                    <RowAction icon={Edit2} label="Edit" onClick={() => openEdit(guide)} />
+                    <RowAction
+                      icon={Mail}
+                      label={client?.email ? "Send by email" : "Client has no email"}
+                      busy={sendingEmail === id}
                       disabled={!hasPdf || sendingEmail === id}
-                      title={!client?.email ? "Client has no email" : ""}
-                    >
-                      {sendingEmail === id ? (
-                        <Loader2 className="w-3 h-3 mr-1 animate-spin" />
-                      ) : (
-                        <Mail className="w-3 h-3 mr-1" />
-                      )}
-                      Email
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="flex-1 border-2 border-black font-bold text-xs h-8 bg-green-600 hover:bg-green-700 text-white"
-                      onClick={() => handleSendWhatsApp(guide)}
+                      onClick={() => handleSendEmail(guide)}
+                    />
+                    <RowAction
+                      icon={WhatsAppIcon}
+                      label={client?.phone ? "Send on WhatsApp" : "Client has no phone"}
+                      tone="whatsapp"
+                      busy={sendingWa === id}
                       disabled={!hasPdf || sendingWa === id}
-                      title={!client?.phone ? "Client has no phone" : ""}
-                    >
-                      {sendingWa === id ? (
-                        <Loader2 className="w-3 h-3 mr-1 animate-spin" />
-                      ) : (
-                        <WhatsAppIcon className="w-3.5 h-3.5 mr-1" />
-                      )}
-                      WhatsApp
-                    </Button>
+                      onClick={() => handleSendWhatsApp(guide)}
+                    />
                     {guide.pdfUrl && (
-                      <a
-                        href={guide.pdfUrl}
-                        download
-                        className="inline-flex items-center justify-center border-2 border-black font-bold text-xs h-8 px-2 rounded-md bg-white hover:bg-muted transition-colors"
-                        title="Download PDF"
-                      >
-                        <FileText className="w-3 h-3" />
-                      </a>
+                      <RowAction icon={FileText} label="Download PDF" href={guide.pdfUrl} newTab />
                     )}
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="border-2 border-black font-bold text-xs h-8 text-destructive hover:bg-destructive hover:text-white"
-                      onClick={() => handleDelete(guide)}
-                    >
-                      <Trash2 className="w-3 h-3" />
-                    </Button>
+                    <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDelete(guide)} />
                   </div>
                 </CardContent>
               </Card>

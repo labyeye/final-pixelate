@@ -13,13 +13,12 @@ export async function GET(request: NextRequest) {
   const secret =
     request.headers.get("x-cron-secret") ||
     request.nextUrl.searchParams.get("secret");
-  if (process.env.CRON_SECRET && secret !== process.env.CRON_SECRET) {
+  if (!process.env.CRON_SECRET || secret !== process.env.CRON_SECRET) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
     const invoicesCol = await svc.getCollection("invoices");
-    const clientsCol = await svc.getCollection("clients");
 
     const now = new Date();
     const expiredInvoices = await invoicesCol
@@ -31,13 +30,27 @@ export async function GET(request: NextRequest) {
 
     const results: { clientId: string; status: string }[] = [];
     const processedClients = new Set<string>();
+    // renewed since: a paid invoice carries a later renewal date
+    const renewedIds = new Set(
+      (
+        await invoicesCol
+          .find(
+            { clientId: { $in: expiredInvoices.map((i) => i.clientId) }, renewalDate: { $gte: now.toISOString() }, status: "PAID" },
+            { projection: { clientId: 1 } },
+          )
+          .toArray()
+      ).map((i) => String(i.clientId)),
+    );
+    const clientsById = await svc.findManyByIds("clients", expiredInvoices.map((i) => String(i.clientId)));
 
     for (const invoice of expiredInvoices) {
       const clientId = String(invoice.clientId);
       if (processedClients.has(clientId)) continue;
       processedClients.add(clientId);
 
-      const client = await clientsCol.findOne({ _id: (invoice as any).clientId } as any);
+      if (renewedIds.has(clientId)) continue;
+
+      const client = clientsById.get(clientId);
       if (!client || !(client as any).product || (client as any).product === "none") continue;
 
       await syncClientSubscription(clientId, "deactivate");

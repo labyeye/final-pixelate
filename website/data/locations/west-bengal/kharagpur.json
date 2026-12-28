@@ -1,0 +1,154 @@
+{
+  "name": "Kharagpur",
+  "profile": [
+    "Kharagpur is home to IIT Kharagpur, India's first Indian Institute of Technology, founded in 1951 in the old Hijli detention camp. The town is also one of India's most important railway junctions, with a major workshop and the headquarters of the South Eastern Railway's Kharagpur division, and its platform was long counted among the world's longest.",
+    "Kharagpur has a mixed population from across India, drawn by the railways and IIT, along with an Air Force station at Kalaikunda. The Vidyasagar Industrial Park and units along NH-16 add manufacturing, while education, railway-linked trade and services make up much of the local economy.",
+    "Kharagpur has a uniquely mixed population. Railway colonies brought families from Andhra Pradesh, Odisha, Bihar and across India, IIT brings students and faculty from every state, and the Kalaikunda air base adds defence families. Telugu, Hindi, Bengali and English are all widely spoken. Gol Bazar is the main market, and the town sits on NH-16 where routes to Odisha, Kolkata and Jharkhand meet. Businesses here need multilingual communication and must serve both a tech-savvy student market and older railway families."
+  ],
+  "sectors": [
+    "Education & IIT",
+    "Railways",
+    "Defence",
+    "Manufacturing",
+    "Retail",
+    "Healthcare"
+  ],
+  "areas": [
+    "Gol Bazar",
+    "Malancha",
+    "Inda",
+    "Prembazar",
+    "Hijli",
+    "Salua",
+    "Kalaikunda",
+    "Nimpura",
+    "Gate Bazar",
+    "Chowringhee"
+  ],
+  "nearby": ["medinipur", "haldia", "kolkata", "bankura"],
+  "visit_faq": [
+    "Do you work with Kharagpur businesses remotely?",
+    "Yes. Kharagpur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Kharagpur businesses serve IIT students and faculty, railway families, defence personnel and a mixed population from across India. We build websites for schools, coaching institutes, clinics, restaurants and shops, and for startups coming out of the IIT ecosystem.",
+      "faq": [
+        "Can Kharagpur startups get a professional website?",
+        "Yes. We build fast, modern sites and landing pages for startups, with clear product messaging and lead capture."
+      ]
+    },
+    "app-development": {
+      "angle": "Kharagpur's students and families use apps for food, services and learning. We build Android and iOS apps for restaurants, coaching institutes, clinics and startups, and MVPs for early-stage founders.",
+      "faq": [
+        "Can you build an MVP for a Kharagpur startup?",
+        "Yes. We build MVPs quickly, with room to scale."
+      ]
+    },
+    "software-development": {
+      "angle": "Kharagpur's institutes, startups and manufacturers need custom software. We build web platforms, dashboards and internal systems.",
+      "faq": [
+        "Can you build a SaaS platform for a Kharagpur startup?",
+        "Yes. Architecture, development and deployment."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Kharagpur businesses compete for students and families. We run SEO, Google Ads, Meta ads and Google Business Profile management.",
+      "faq": [
+        "Can digital marketing reach IIT students?",
+        "Yes. Instagram and local targeting reach students effectively."
+      ]
+    },
+    "content-creation": {
+      "angle": "Kharagpur content can show campus life, the railway town and local food. We shoot reels, product videos and brand films.",
+      "faq": [
+        "Can you shoot startup product videos?",
+        "Yes. Product demos, founder videos and explainers."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Kharagpur users include tech-savvy students and older railway families. We design interfaces for both.",
+      "faq": [
+        "Do you design for startups?",
+        "Yes. UX research, wireframes and polished UI."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Kharagpur websites need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you host a startup website?",
+        "Yes. Scalable hosting with monitoring."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Kharagpur's schools serve children of railway employees, IIT faculty, defence personnel and local families, with Bengali, Hindi, Telugu and English-medium options reflecting the town's mixed population. Our school software manages admissions, transfers, fees, attendance, exams and buses, and sends messages in several languages.",
+      "faq": [
+        "Can Kharagpur schools message parents in different languages?",
+        "Yes. Messages can be sent in Bengali, Hindi, English and other languages."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Kharagpur coaching institutes prepare students for JEE, NEET, WBJEE and railway exams, and IIT students often run tuition and test prep. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can Kharagpur coaching centres run online tests?",
+        "Yes. Tests, results and rankings are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Kharagpur clinics serve railway families, students, defence personnel and villagers from Paschim Medinipur. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can Kharagpur clinics manage appointments online?",
+        "Yes. Online booking and reminders are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Kharagpur's gyms serve IIT students, railway staff and young professionals. Our gym software manages memberships, renewals, payments and attendance, with student plans.",
+      "faq": [
+        "Can Kharagpur gyms offer semester plans?",
+        "Yes. Plans can match semesters."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Kharagpur hotels host IIT visitors, conference guests, parents and railway travellers. Our hotel software handles bookings, conference groups, GST billing and housekeeping.",
+      "faq": [
+        "Can Kharagpur hotels manage conference groups?",
+        "Yes. Group bookings and billing are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Kharagpur serve students preparing for railway, SSC, banking and WBCS exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Kharagpur reading rooms track seats?",
+        "Yes. Seats and shifts are tracked automatically."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Kharagpur transporters carry goods along NH-16 and to the industrial park. Our transport software records trips, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can Kharagpur transporters track freight?",
+        "Yes. Freight and payments are tracked per trip."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Kharagpur's factories, institutes and hospitals employ shift staff. Our attendance software supports biometric devices, shifts and payroll.",
+      "faq": [
+        "Can Kharagpur factories track shifts?",
+        "Yes. Shifts and overtime are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Kharagpur distributors supply shops in the town and across Paschim Medinipur. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Kharagpur distributors take mobile orders?",
+        "Yes. Mobile ordering is supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Kharagpur coaching institutes, startups and shops get enquiries from many channels. Our lead management software organises enquiries and tracks follow-ups.",
+      "faq": [
+        "Can startups track B2B leads?",
+        "Yes. Leads, deals and follow-ups are tracked."
+      ]
+    }
+  }
+}

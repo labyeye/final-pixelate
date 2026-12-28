@@ -1,0 +1,153 @@
+{
+  "name": "Mumbai",
+  "profile": [
+    "Mumbai is India's financial and commercial capital, home to the Reserve Bank of India, the BSE and NSE, and the headquarters of most of the country's largest banks, insurers and conglomerates. Bandra Kurla Complex and Lower Parel host corporate offices, while Powai and Andheri have become centres for technology companies and startups.",
+    "The city is also the centre of Hindi cinema and India's media, advertising and entertainment industries, a major port and trading city through Nhava Sheva, and the hub of India's diamond trade at the Bharat Diamond Bourse. Wholesale markets from Crawford Market to Masjid Bunder, and the wider Mumbai Metropolitan Region including Thane and Navi Mumbai, make it the most competitive business market in the country."
+  ],
+  "sectors": [
+    "Finance & fintech",
+    "Media & entertainment",
+    "Startups & tech",
+    "Real estate",
+    "Diamonds & jewellery",
+    "Import-export & logistics",
+    "Restaurants & retail"
+  ],
+  "areas": [
+    "Andheri",
+    "Bandra",
+    "Lower Parel",
+    "BKC",
+    "Powai",
+    "Dadar",
+    "Malad",
+    "Navi Mumbai",
+    "Thane"
+  ],
+  "nearby": ["pune", "nashik", "ratnagiri", "satara", "aurangabad"],
+  "visit_faq": [
+    "Do you work with Mumbai companies remotely?",
+    "Yes. Our Mumbai clients work with us over video calls, shared project boards and WhatsApp, with regular demos and reports. For larger engagements we plan in-person workshops or shoots in Mumbai at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "In Mumbai, a website competes with the best-funded brands in the country for the same visitors, so speed, clarity and conversion matter more than anywhere else. We build fast, SEO-ready websites and web apps for fintech and SaaS startups in Powai and BKC, production houses and agencies in Andheri, developers launching projects across the MMR, D2C brands, and restaurants and clinics that need to win their neighbourhood on Google.",
+      "faq": [
+        "Can you build a website for a Mumbai fintech startup that meets compliance expectations?",
+        "Yes. We build secure, fast product websites with clear disclosures, privacy and consent handling, and integrations with your onboarding flow, designed to give users and partners confidence."
+      ]
+    },
+    "app-development": {
+      "angle": "Mumbai users expect apps that match national leaders in speed and polish. We build Android, iOS and cross-platform apps for fintech, D2C and marketplace startups, booking apps for salons, clinics and fitness studios, society and facility apps for large residential complexes, and internal apps for logistics and import-export firms moving goods through Nhava Sheva.",
+      "faq": [
+        "Can you build a scalable app for our Mumbai startup?",
+        "Yes. We design the architecture for growth, build in sprints with weekly demos, and set up monitoring and analytics so the app scales with your users."
+      ]
+    },
+    "software-development": {
+      "angle": "Mumbai companies often need custom systems that tie together finance, operations and compliance. We build custom software for import-export documentation and shipment tracking, diamond and jewellery inventory and memo management, real estate sales and CRM, production management for media companies, and internal dashboards and integrations for growing firms.",
+      "faq": [
+        "Can software manage diamond memo and inventory tracking?",
+        "Yes. We build systems that track stones by certificate, memo issued and returned, location and status, with reports for owners and auditors."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Mumbai's startups and brands compete for users who use the world's best apps daily. We provide UX research, journey mapping, design systems and high-fidelity prototypes, run usability tests with real users across the MMR, and work closely with your product and engineering teams to ship interfaces that convert.",
+      "faq": [
+        "Can you audit our Mumbai app's onboarding and improve conversion?",
+        "Yes. We analyse funnels, run user tests, identify drop-off points and redesign flows, then measure the improvement after release."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Mumbai has the highest ad costs in India, so wasted spend hurts. We run performance marketing for D2C brands, fintech and SaaS lead generation, hyperlocal campaigns for restaurants, salons and clinics by suburb, and real estate campaigns across the MMR, with conversion tracking that measures cost per sale or qualified lead.",
+      "faq": [
+        "Can you target ads to specific Mumbai suburbs?",
+        "Yes. We target by pin code and radius, so a Bandra restaurant or Andheri clinic reaches nearby customers without wasting budget across the city."
+      ]
+    },
+    "content-creation": {
+      "angle": "Mumbai is India's content capital, and audiences expect professional quality. We produce brand films, product shoots, founder and team videos, reels and UGC-style content for D2C brands, restaurants and startups, with scripting, shooting and editing handled end to end.",
+      "faq": [
+        "Can you produce monthly reels for our Mumbai brand?",
+        "Yes. We plan monthly content calendars, shoot in batches and deliver edited reels ready to post."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For Mumbai companies running campaigns and transactions, downtime and security issues have immediate costs. We provide cloud hosting on AWS or similar platforms, uptime monitoring, backups, security patching, SSL, CDN and ongoing updates under clear service levels.",
+      "faq": [
+        "Can you guarantee response times for urgent issues?",
+        "Yes. Our maintenance plans include defined response times for critical issues, monitoring and regular reporting."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Mumbai's schools, across state board, CBSE, ICSE, IGCSE and IB, serve parents who expect app-based communication, online fee payment and transparency. Our school software manages admissions, fees, attendance, timetables, exams, transport and parent apps, and handles multi-campus groups across the MMR.",
+      "faq": [
+        "Can the software handle IB or IGCSE assessment formats?",
+        "Yes. Assessment structures and report cards can be configured for different boards and curricula."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Mumbai has a huge coaching and training market, from JEE, NEET and CA coaching in Dadar, Andheri and Thane to acting, dance and music academies serving the entertainment industry. Our academy software manages enquiries, batches, fees, attendance, tests and certificates for all kinds of institutes.",
+      "faq": [
+        "Can an acting or dance academy in Mumbai use the software?",
+        "Yes. Classes, workshops, instructors, fees and attendance can be configured for performing arts academies."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Mumbai clinics serve busy patients who expect online booking, short waits, digital prescriptions and teleconsultations. Our clinic software manages appointments, patient records, e-prescriptions, lab orders, billing and video consults for single clinics and multi-location practices across suburbs.",
+      "faq": [
+        "Can our Mumbai clinic offer video consultations?",
+        "Yes. Patients book and pay online, join a video call, and receive digital prescriptions afterwards."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Mumbai's gyms, boutique studios and fitness chains compete hard in dense neighbourhoods like Bandra, Andheri and Powai. Our gym software manages memberships, class bookings, personal training, QR check-ins, renewals and payments, with a member app and reports on retention and revenue per trainer.",
+      "faq": [
+        "Can members book boutique classes and pay per session?",
+        "Yes. Class packs, single sessions and memberships can all be sold and booked through the app."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Mumbai hotels and serviced apartments host business travellers, film and media crews, tourists and long-stay professionals, with high occupancy and demanding guests. Our hotel software handles front desk, OTA channels, corporate accounts, GST billing, restaurant and banquet orders and housekeeping.",
+      "faq": [
+        "Can we manage corporate contracts and long stays?",
+        "Yes. Corporate rates, long-stay billing and monthly invoices are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Study rooms and libraries across Mumbai serve students and UPSC, MPSC and CA aspirants who lack quiet space at home. Our library software manages seat bookings, shifts, memberships, payments, access control and lockers.",
+      "faq": [
+        "Can we manage 24-hour study rooms?",
+        "Yes. Any opening hours and shifts can be configured."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Mumbai is India's busiest logistics hub, with goods moving between Nhava Sheva, warehouses in Bhiwandi and customers across the country. Our transport software tracks trips, containers, vehicles, drivers, fuel, tolls, maintenance and freight billing for fleet owners and logistics firms.",
+      "faq": [
+        "Can we track container trips from Nhava Sheva to Bhiwandi?",
+        "Yes. Container trips record pickup, delivery, waiting time, charges and documents."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Mumbai companies manage staff across offices, retail outlets, warehouses, sites and hybrid work. Our attendance software supports biometric and face recognition, mobile and geo-fenced attendance, shift rosters, overtime and leave, and integrates with payroll.",
+      "faq": [
+        "Can we track attendance across multiple Mumbai outlets?",
+        "Yes. Each outlet's attendance feeds into consolidated reports."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Mumbai's FMCG distributors supply modern trade, kirana stores and quick-commerce dark stores across the MMR. Our FMCG software handles beat plans, mobile ordering, multi-godown stock, schemes, credit and delivery tracking for high-volume distribution.",
+      "faq": [
+        "Can we manage modern trade and kirana channels together?",
+        "Yes. Separate price lists, schemes and order flows can be set for each channel."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Mumbai businesses generate leads from Google, Meta, LinkedIn, property portals and referrals, and speed of response decides who wins. Our lead management software captures every lead, assigns it automatically, tracks follow-ups and pipeline stages, and integrates with your tools.",
+      "faq": [
+        "Can property portal leads reach our Mumbai sales team instantly?",
+        "Yes. Leads appear in the app within seconds and are assigned with reminders."
+      ]
+    }
+  }
+}

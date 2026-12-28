@@ -730,7 +730,7 @@ async function renumberInvoices(_financialYear) {
     };
     const settingsCol = await getCollection("agencySettings");
     const settings = await settingsCol.findOne({});
-    const prefix = settings?.invoicePrefix ?? "KHT/";
+    const prefix = settings?.invoicePrefix ?? "PN/";
     const startNum = settings?.invoiceStartNumber ?? 1;
     let counter = startNum;
     for (const inv of invoices){
@@ -762,8 +762,8 @@ async function createInvoice(invoice) {
     const col = await getCollection("invoices");
     const settingsCol = await getCollection("agencySettings");
     const settings = await settingsCol.findOne({});
-    const prefix = settings?.invoicePrefix ?? "KHT/";
-    const startNum = settings?.invoiceStartNumber ?? 10; // old series ended at KHT/0009
+    const prefix = settings?.invoicePrefix ?? "PN/";
+    const startNum = settings?.invoiceStartNumber ?? 1;
     const escapedPrefix = prefix.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const regex = new RegExp(`^${escapedPrefix}(\\d+)$`);
     const docs = await col.find({

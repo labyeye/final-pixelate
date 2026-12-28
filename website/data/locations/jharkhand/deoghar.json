@@ -1,0 +1,153 @@
+{
+  "name": "Deoghar",
+  "profile": [
+    "Deoghar is home to Baba Baidyanath Dham, one of the twelve jyotirlingas, and is one of eastern India's most important pilgrimage towns. During the month of Shravan, lakhs of kanwariyas walk about 105 km from Sultanganj in Bihar carrying Ganga water to offer at the temple, and the town's economy revolves around this flow of pilgrims.",
+    "Deoghar has changed quickly in recent years with the opening of AIIMS Deoghar and Deoghar airport, along with better roads. Hotels, dharamshalas, restaurants, prasad and religious item shops, healthcare and real estate are the main sectors, and Satsang Nagar draws followers of Thakur Anukulchandra."
+  ],
+  "sectors": [
+    "Pilgrimage & tourism",
+    "Hotels & dharamshalas",
+    "Healthcare",
+    "Religious goods & prasad",
+    "Real estate",
+    "Education"
+  ],
+  "areas": [
+    "Tower Chowk",
+    "Castairs Town",
+    "Baba Mandir area",
+    "Jasidih",
+    "Satsang Nagar",
+    "Bampas Town",
+    "Madhupur",
+    "Mohanpur",
+    "Kunda",
+    "Deoghar airport road"
+  ],
+  "nearby": ["dhanbad", "giridih", "bokaro", "jamshedpur"],
+  "visit_faq": [
+    "Do you work with Deoghar businesses remotely?",
+    "Yes. Deoghar projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Deoghar businesses serve pilgrims from Bihar, Bengal, Jharkhand and beyond, so most bookings now start online. We build websites for hotels and dharamshalas near Baba Mandir, puja and prasad booking sites, and sites for clinics, schools and real estate near AIIMS and the airport.",
+      "faq": [
+        "Can a Deoghar hotel get direct bookings through its website?",
+        "Yes. A website with rooms, distance from Baba Mandir, photos and online booking helps pilgrims book directly, without OTA commissions."
+      ]
+    },
+    "app-development": {
+      "angle": "Deoghar's pilgrim traffic creates demand for apps for hotel and puja booking, darshan information and local transport. We build Android and iOS apps for hotels, travel operators, clinics and retailers, with Hindi and Bengali support.",
+      "faq": [
+        "Can you build a puja booking app for Deoghar?",
+        "Yes. Pilgrims can book pujas, choose dates, pay online and get confirmations, while priests or staff manage bookings."
+      ]
+    },
+    "software-development": {
+      "angle": "Deoghar's hotels, dharamshalas and travel operators handle huge crowds during Shravani Mela. We build custom software for group bookings, guest registers, puja scheduling and multi-property management.",
+      "faq": [
+        "Can software help Deoghar hotels manage Shravani Mela crowds?",
+        "Yes. Group bookings, quick check-ins, ID capture and room allotment speed up front desks during the mela."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Deoghar businesses compete for pilgrims searching for hotels, pujas and transport before they travel. We run local SEO, Google Ads and Meta ads targeting pilgrims in Bihar, Bengal and Jharkhand before Shravan, Mahashivratri and holidays.",
+      "faq": [
+        "When should Deoghar hotels start advertising for Shravani Mela?",
+        "Ideally a month or two before Shravan, when pilgrims start planning, with campaigns focused on Bihar, Bengal and Jharkhand."
+      ]
+    },
+    "content-creation": {
+      "angle": "Deoghar content can show Baba Mandir, the kanwariya yatra, Trikut hill, Nandan Pahar and Tapovan. We shoot reels, hotel walkthroughs and pilgrimage guides in Hindi and Bengali.",
+      "faq": [
+        "Can you make pilgrimage guide videos for a Deoghar hotel?",
+        "Yes. We create short guides on darshan, routes and nearby sites, featuring the hotel."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Deoghar users include pilgrims of all ages, many using phones in Hindi or Bengali. We design simple, large-text interfaces with clear booking flows.",
+      "faq": [
+        "Can you design apps for older pilgrims?",
+        "Yes. We use large text, simple steps and clear buttons, in Hindi and Bengali."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Deoghar hotel and puja booking sites must stay online during Shravan and Mahashivratri. We host and maintain websites with backups, SSL, security updates and uptime monitoring.",
+      "faq": [
+        "Can Deoghar booking sites handle Shravan traffic?",
+        "Yes. We use scalable hosting and caching so sites stay fast during peaks."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Deoghar's schools serve local families, staff of AIIMS and government offices, and children from Jasidih, Madhupur and Mohanpur. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed.",
+      "faq": [
+        "Can Deoghar schools manage buses from Jasidih and Madhupur?",
+        "Yes. Routes, stops and fees are managed, with updates to parents."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Deoghar coaching institutes prepare students for NEET, JEE, JPSC and banking exams, with growing interest since AIIMS Deoghar opened. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can Deoghar institutes manage fee instalments?",
+        "Yes. Instalments, dues and reminders are tracked automatically."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Deoghar clinics treat locals and pilgrims who fall ill during the yatra, especially in the heat and crowds of Shravan. Our clinic software manages appointments, walk-in tokens, records, prescriptions and billing.",
+      "faq": [
+        "Can Deoghar clinics handle many walk-in patients?",
+        "Yes. A token system manages walk-ins, and records are stored for follow-ups."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Deoghar's gyms serve students, young professionals and hospital staff. Our gym software manages memberships, renewals, payments and attendance, with reminders before plans lapse.",
+      "faq": [
+        "Can Deoghar gyms use software on a phone?",
+        "Yes. Owners can manage members, payments and attendance from a phone."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Deoghar hotels and dharamshalas fill up during Shravan, Mahashivratri and weekends, with many group bookings. Our hotel software handles OTA and direct bookings, group bookings, ID capture, billing and housekeeping, and keeps track of peak-season pricing.",
+      "faq": [
+        "Can Deoghar hotels set different rates for Shravan?",
+        "Yes. Seasonal rates are set in advance and applied automatically to bookings."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Deoghar serve students preparing for JPSC, SSC, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Deoghar library owners send fee reminders?",
+        "Yes. Reminders go automatically by SMS or WhatsApp."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Deoghar transport operators run taxis and buses between Jasidih station, Baba Mandir, Basukinath, the airport and pilgrimage routes. Our transport software manages bookings, trips, drivers, fuel and billing.",
+      "faq": [
+        "Can Deoghar taxi operators manage pilgrim bookings?",
+        "Yes. Bookings, drivers, trips and payments are managed in one system."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Deoghar hotels hire extra staff for Shravan, and hospitals and schools need regular rosters. Our attendance software handles seasonal staff, shifts, overtime and salaries.",
+      "faq": [
+        "Can Deoghar hotels add seasonal staff for Shravan?",
+        "Yes. Seasonal staff can be added and paid separately from permanent staff."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Deoghar distributors supply kirana, prasad and religious goods shops, whose demand jumps during Shravan. Our FMCG software manages stock, orders, schemes, credit and GST billing, and helps plan stock for peak season.",
+      "faq": [
+        "Can Deoghar distributors plan stock for Shravan?",
+        "Yes. Past sales data helps forecast demand and plan stock before the mela."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Deoghar hotels, puja services and travel operators get enquiries from pilgrims by phone, WhatsApp and websites. Our lead management software organises enquiries, assigns follow-ups and tracks bookings.",
+      "faq": [
+        "Can Deoghar hotels track pilgrim enquiries?",
+        "Yes. Each enquiry is logged with dates and group size, and followed up until booked."
+      ]
+    }
+  }
+}

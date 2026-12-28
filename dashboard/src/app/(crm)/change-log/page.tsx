@@ -1,11 +1,14 @@
 "use client";
 
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { useAuth } from "@/hooks/use-auth";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Eye, EyeOff } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 const ACTIONS: Record<string, string> = { POST: "Added / did", PUT: "Edited", PATCH: "Edited", DELETE: "Deleted" };
 const show = (v: unknown) => (v === null || v === undefined || v === "" ? "—" : typeof v === "object" ? JSON.stringify(v) : String(v));
@@ -78,10 +81,11 @@ export default function ChangeLogPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {rows.length === 0 && (
+            {loading && rows.length === 0 && <TableRowsSkeleton cols={6} />}
+            {!loading && rows.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="py-12 text-center text-muted-foreground">
-                  {loading ? "Loading…" : "Nothing recorded yet."}
+                  Nothing recorded yet.
                 </TableCell>
               </TableRow>
             )}
@@ -95,14 +99,16 @@ export default function ChangeLogPage() {
                   </TableCell>
                   <TableCell className={`text-sm font-bold ${r.method === "DELETE" ? "text-red-600" : ""}`}>{ACTIONS[r.method]}</TableCell>
                   <TableCell>
-                    <p className="text-sm">{r.label || r.path.replace("/api/", "")}</p>
+                    <p className="max-w-xs truncate text-sm" title={r.label || r.path}>{r.label || r.path.replace("/api/", "")}</p>
                     <p className="text-xs text-muted-foreground">{r.entity}</p>
                   </TableCell>
                   <TableCell className="text-xs">{r.ip || "—"}</TableCell>
                   <TableCell className="text-right">
-                    <Button size="sm" variant="outline" onClick={() => setOpen(open === r._id ? "" : r._id)}>
-                      {open === r._id ? "Hide" : "View"}
-                    </Button>
+                    <RowAction
+                      icon={open === r._id ? EyeOff : Eye}
+                      label={open === r._id ? "Hide details" : "View details"}
+                      onClick={() => setOpen(open === r._id ? "" : r._id)}
+                    />
                   </TableCell>
                 </TableRow>
                 {open === r._id && (

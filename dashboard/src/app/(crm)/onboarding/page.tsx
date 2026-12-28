@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useState, useEffect } from "react";
@@ -33,6 +35,7 @@ import { Plus, Download, Pencil, Trash2, User } from "lucide-react";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
+import { RowAction } from "@/components/ui/row-action";
 
 export default function OnboardingPage() {
   const { toast } = useToast();
@@ -43,6 +46,7 @@ export default function OnboardingPage() {
   const [loading, setLoading] = useState(false);
   const [clients, setClients] = useState<any[]>([]);
   const [onboardings, setOnboardings] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingOnboardingId, setEditingOnboardingId] = useState<string | null>(
@@ -184,6 +188,8 @@ export default function OnboardingPage() {
       }
     } catch (error) {
       console.error("Failed to fetch onboardings", error);
+    } finally {
+      setReady(true);
     }
   };
 
@@ -329,16 +335,9 @@ export default function OnboardingPage() {
     );
     if (!confirmed) return;
 
-    setLoading(true);
     try {
-      const res = await apiFetch(`/api/onboarding/${id}`, { method: "DELETE" });
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || "Delete failed");
-      }
-
-      setOnboardings((prev) =>
-        prev.filter((onb) => String(onb._id ?? onb.id) !== id),
+      await optimisticRemove(setOnboardings, (onb: any) => String(onb._id ?? onb.id) === id, () =>
+        apiFetch(`/api/onboarding/${id}`, { method: "DELETE" }),
       );
       if (editingOnboardingId === id) {
         setIsModalOpen(false);
@@ -354,8 +353,6 @@ export default function OnboardingPage() {
         description: e?.message || "Failed to delete onboarding record.",
         variant: "destructive",
       });
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -391,7 +388,9 @@ export default function OnboardingPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {onboardings.length === 0 ? (
+            {!ready ? (
+              <TableRowsSkeleton cols={5} />
+            ) : onboardings.length === 0 ? (
               <TableRow><TableCell colSpan={5} className="text-center h-24 text-muted-foreground">No onboarding history found.</TableCell></TableRow>
             ) : (
               onboardings.map((onb) => (
@@ -404,10 +403,10 @@ export default function OnboardingPage() {
                   <TableCell>{onb.contactName || onb.email}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <Button variant="ghost" size="sm" onClick={() => generatePdf(onb)}><Download className="h-4 w-4 mr-2" />PDF</Button>
+                      <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(onb)} />
                       {!isClient && <>
-                        <Button variant="ghost" size="sm" onClick={() => handleEditOnboarding(onb)}><Pencil className="h-4 w-4 mr-2" />Edit</Button>
-                        <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => handleDeleteOnboarding(onb)}><Trash2 className="h-4 w-4 mr-2" />Delete</Button>
+                        <RowAction icon={Pencil} label="Edit" onClick={() => handleEditOnboarding(onb)} />
+                        <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteOnboarding(onb)} />
                       </>}
                     </div>
                   </TableCell>
@@ -420,7 +419,8 @@ export default function OnboardingPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {onboardings.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No onboarding history found.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && onboardings.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No onboarding history found.</div>}
         {onboardings.map((onb) => (
           <div key={onb._id ?? onb.id} className="border-2 border-black bg-white">
             <div className="divide-y divide-gray-100">
@@ -442,10 +442,10 @@ export default function OnboardingPage() {
               </div>}
             </div>
             <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2 flex-wrap">
-              <Button variant="outline" size="sm" className="h-8 text-xs border-2 border-black" onClick={() => generatePdf(onb)}><Download className="h-3 w-3 mr-1" />PDF</Button>
+              <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(onb)} />
               {!isClient && <>
-                <Button variant="outline" size="sm" className="h-8 text-xs" onClick={() => handleEditOnboarding(onb)}><Pencil className="h-3 w-3 mr-1" />Edit</Button>
-                <Button variant="destructive" size="sm" className="h-8 text-xs ml-auto" onClick={() => handleDeleteOnboarding(onb)}><Trash2 className="h-3 w-3 mr-1" />Delete</Button>
+                <RowAction icon={Pencil} label="Edit" onClick={() => handleEditOnboarding(onb)} />
+                <RowAction icon={Trash2} label="Delete" tone="danger" className="ml-auto" onClick={() => handleDeleteOnboarding(onb)} />
               </>}
             </div>
           </div>

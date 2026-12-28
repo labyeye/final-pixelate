@@ -92,7 +92,7 @@ export function ReferenceCard({ r, onRemove }: { r: TaskReference; onRemove?: ()
     <div className="nb-rise relative border-2 border-black bg-card p-2 text-sm">
       {r.kind === "image" && r.url && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={r.url} alt={r.title} className="mb-1 h-24 w-full border border-black object-cover" />
+        <img loading="lazy" decoding="async" src={r.url} alt={r.title} className="mb-1 h-24 w-full border border-black object-cover" />
       )}
       {r.kind === "video" && r.url && <video src={r.url} controls className="mb-1 h-24 w-full border border-black bg-black" />}
       {r.kind === "audio" && r.url && <audio src={r.url} controls className="mb-1 w-full" />}

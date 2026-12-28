@@ -1,6 +1,9 @@
 "use client";
 
-import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { quotationTotal } from "@/lib/quotation-total";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
@@ -15,7 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { MoreVertical, Download, FileText, CheckCircle2, Clock, IndianRupee, Loader2, Check, X } from "lucide-react";
+import { MoreVertical, Download, FileText, CheckCircle2, Clock, IndianRupee, Loader2, Check, X, Eye, Mail, Trash2 } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import { useToast } from "@/hooks/use-toast";
@@ -37,32 +40,45 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
+import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 
-function WhatsAppLogo({ size = 16 }: { size?: number }) {
+/** First name plus a "+N" count on one line; hover shows them all. */
+/** Extra steps for an approved quotation, kept behind one button. */
+function QuoteMenu({ items }: { items: [label: string, run: () => void][] }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="24" cy="24" r="24" fill="#25D366" />
-      <path d="M34.5 13.4C32 10.9 28.7 9.5 25.2 9.5c-7.3 0-13.2 5.9-13.2 13.2 0 2.3.6 4.6 1.8 6.6L12 38.5l9.4-2.5c1.9 1 4 1.6 6.2 1.6h.1c7.3 0 13.2-5.9 13.2-13.2-.1-3.5-1.5-6.8-4.4-9zm-9.3 20.3h-.1c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8 0-5.9 4.8-10.7 10.7-10.7 2.9 0 5.5 1.1 7.5 3.1s3.1 4.7 3.1 7.5c0 5.9-4.8 10.7-10.7 10.7l.6.3zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.9-.8 2.1-1.5.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.5z" fill="white"/>
-    </svg>
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild><RowAction icon={MoreVertical} label="More actions" /></DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        {items.map(([label, run]) => <DropdownMenuItem key={label} onClick={run}>{label}</DropdownMenuItem>)}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
-function GmailLogo({ size = 16 }: { size?: number }) {
+function Chips({ names, variant }: { names: string[]; variant: "secondary" | "outline" }) {
+  if (!names.length) return null;
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-      <path d="M4.5 39.5h7V23.3L2 14.5v21A4 4 0 0 0 4.5 39.5z" fill="#4285F4"/>
-      <path d="M36.5 39.5h7a4 4 0 0 0 2.5-3.7v-21l-9.5 8.8z" fill="#34A853"/>
-      <path d="M36.5 10.5v12.8L46 14.5V12a6 6 0 0 0-9.5-4.8z" fill="#FBBC05"/>
-      <path d="M11.5 23.3V10.5L24 20.3l12.5-9.8v12.8L24 33.1z" fill="#EA4335"/>
-      <path d="M2 12v2.5l9.5 8.8V10.5L9.5 7.2A6 6 0 0 0 2 12z" fill="#C5221F"/>
-    </svg>
+    <div className="flex items-center gap-1.5" title={names.join("\n")}>
+      <Badge variant={variant} className="min-w-0 max-w-[125px]">
+        <span className="truncate">{names[0]}</span>
+      </Badge>
+      {names.length > 1 && <Badge variant="outline" className="shrink-0">+{names.length - 1}</Badge>}
+    </div>
   );
 }
+
+const STATUS_STYLE: Record<string, string> = {
+  DRAFT: "bg-gray-100 text-gray-800",
+  PENDING: "bg-yellow-100 text-yellow-800",
+  APPROVED: "bg-green-100 text-green-800",
+  REJECTED: "bg-red-100 text-red-800",
+};
 
 export default function QuotationsPage() {
   const router = useRouter();
-  const [quotations, setQuotations] = useState<Quotation[]>([]);
   const [clientsMap, setClientsMap] = useState<Record<string, any>>({});
 
   const { toast } = useToast();
@@ -70,25 +86,12 @@ export default function QuotationsPage() {
 
   const isClient = user?.role === "client";
   const myClientId = (user as any)?.clientId ?? null;
+  const { rows: quotations, setRows: setQuotations, ready, complete, loadingMore } = useList<Quotation>(
+    isClient && myClientId ? `/api/quotations?clientId=${myClientId}` : "/api/quotations",
+  );
 
   useEffect(() => {
     let mounted = true;
-    (async () => {
-      try {
-        const url =
-          isClient && myClientId
-            ? `/api/quotations?clientId=${myClientId}`
-            : "/api/quotations";
-        const res = await apiFetch(url);
-        if (!res.ok)
-          throw new Error(`Failed to fetch quotations: ${res.status}`);
-        const items = await res.json();
-        if (mounted) setQuotations(items as Quotation[]);
-      } catch (err) {
-        console.error("Failed to load quotations", err);
-      }
-    })();
-
     if (!isClient) {
       (async () => {
         try {
@@ -123,15 +126,16 @@ export default function QuotationsPage() {
     try {
       const id = (quote as any).id || (quote as any)._id;
       if (!id) throw new Error("No id to update");
-      const res = await apiFetch(`/api/quotations/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
-        body: JSON.stringify({ ...quote, status: newStatus }),
-      });
-      if (!res.ok) throw new Error("Failed to update status");
+      const res = await optimisticPatch<any>(setQuotations as any, (q) => String(q.id || q._id) === String(id), { status: newStatus }, () =>
+        apiFetch(`/api/quotations/${id}`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          },
+          body: JSON.stringify({ ...quote, status: newStatus }),
+        }),
+      );
       const updated = await res.json();
       setQuotations((prev) =>
         prev.map((q) =>
@@ -164,15 +168,12 @@ export default function QuotationsPage() {
   const deleteQuotation = async (id: string) => {
     const token = localStorage.getItem("auth_token") || "";
     try {
-      const res = await apiFetch("/api/quotations/" + id, {
-        method: "DELETE",
-        headers: token ? { Authorization: "Bearer " + token } : {},
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body?.error || "Failed to delete");
-      }
-      setQuotations((prev) => prev.filter((q) => q.id !== id));
+      await optimisticRemove(setQuotations, (q) => q.id === id, () =>
+        apiFetch("/api/quotations/" + id, {
+          method: "DELETE",
+          headers: token ? { Authorization: "Bearer " + token } : {},
+        }),
+      );
       toast({ title: "Deleted", description: "Quotation deleted." });
     } catch (e: any) {
       console.error("Failed to delete quotation", e);
@@ -335,6 +336,7 @@ export default function QuotationsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           to,
+          quotationId: quoteId,
           pdfBase64: base64,
           pdfFilename: filename,
           clientName: client?.businessName || client?.name || (quote as any).clientName || "Client",
@@ -453,7 +455,7 @@ export default function QuotationsPage() {
         </div>
       )}
 
-      <header className="flex items-center justify-between gap-4">
+      <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Quotations</h1>
           <p className="text-muted-foreground text-lg">
@@ -478,12 +480,12 @@ export default function QuotationsPage() {
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
-            { icon: FileText, label: "Total Quotes", value: quotations.length, sub: `${quotations.length} records` },
-            { icon: CheckCircle2, label: "Accepted", value: quotations.filter((q: any) => q.status === "APPROVED").length, sub: "approved" },
-            { icon: Clock, label: "Pending", value: quotations.filter((q: any) => !q.status || q.status === "PENDING").length, sub: "awaiting response" },
-            { icon: IndianRupee, label: "Total Value", value: `₹${quotations.reduce((s: number, q: any) => s + Number(q.total ?? q.amount ?? 0), 0).toLocaleString()}`, sub: "all quotes" },
-          ].map(({ icon, label, value, sub }, i) => (
-            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
+            { icon: FileText, label: "Total Quotes", value: quotations.length, sub: `${quotations.length} records`, trend: trendOf(quotations) },
+            { icon: CheckCircle2, label: "Accepted", value: quotations.filter((q: any) => q.status === "APPROVED").length, sub: "approved", trend: trendOf(quotations.filter((q: any) => q.status === "APPROVED")) },
+            { icon: Clock, label: "Pending", value: quotations.filter((q: any) => !q.status || q.status === "PENDING").length, sub: "awaiting response", trend: trendOf(quotations.filter((q: any) => !q.status || q.status === "PENDING")) },
+            { icon: IndianRupee, label: "Total Value", value: `₹${quotations.reduce((s: number, q: any) => s + (quotationTotal(q) || Number(q.amount) || 0), 0).toLocaleString()}`, sub: "all quotes", trend: trendOf(quotations, (q: any) => quotationTotal(q) || Number(q.amount) || 0) },
+          ].map(({ icon, label, value, sub, trend }, i) => (
+            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} trend={trend} iconVariant={i % 2 === 0 ? "primary" : "secondary"} loading={!complete} />
           ))}
         </div>
       )}
@@ -493,38 +495,22 @@ export default function QuotationsPage() {
           <Table>
             <TableHeader>
               <TableRow className="border-b-2 border-black bg-gray-50">
-                <TableHead className="text-xs sm:text-sm font-bold">
-                  Quote ID / Title
-                </TableHead>
-                <TableHead className="text-xs sm:text-sm font-bold">
-                  Client
-                </TableHead>
-                <TableHead className="text-xs sm:text-sm font-bold">
-                  Date
-                </TableHead>
-                <TableHead className="text-xs sm:text-sm font-bold">
-                  Services
-                </TableHead>
-                <TableHead className="text-xs sm:text-sm font-bold">
-                  Modules
-                </TableHead>
-                <TableHead className="text-base font-bold text-right">
-                  Total Amount
-                </TableHead>
-                <TableHead className="text-base font-bold text-center">
-                  Status
-                </TableHead>
-              <CreatedByHead />
-                <TableHead className="text-base font-bold text-right">
-                  Actions
-                </TableHead>
+                <TableHead>Quote ID / Title</TableHead>
+                <TableHead>Client</TableHead>
+                <TableHead>Date</TableHead>
+                <TableHead>Services / Modules</TableHead>
+                <TableHead className="text-right whitespace-nowrap">Total Amount</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {quotations.length === 0 ? (
+              {!ready ? (
+                <TableRowsSkeleton cols={7} />
+              ) : quotations.length === 0 ? (
                 <TableRow>
                   <TableCell
-                    colSpan={9}
+                    colSpan={7}
                     className="text-center py-10 text-muted-foreground"
                   >
                     No quotations found. Create your first quotation to get
@@ -540,13 +526,13 @@ export default function QuotationsPage() {
                       key={quote._id ?? quote.id ?? idx}
                       className="border-b border-gray-200 last:border-b-0 hover:bg-orange-50 transition-colors"
                     >
-                      <TableCell className="py-4 max-w-xs">
-                        <div className="font-bold text-base text-[#F36F21]">
+                      <TableCell className="py-4 max-w-[190px]">
+                        <div className="font-bold text-base text-[#F36F21] whitespace-nowrap">
                           {(quote as any).quoteId ||
                             quote.id ||
                             `PN-${String(idx + 1).padStart(5, "0")}`}
                         </div>
-                        <div className="text-sm font-semibold text-gray-900 mt-1 truncate">
+                        <div className="text-sm font-semibold text-gray-900 mt-1 truncate" title={(quote as any).title}>
                           {(quote as any).title || "Untitled Project"}
                         </div>
                         {(quote as any).subtitle && (
@@ -567,14 +553,14 @@ export default function QuotationsPage() {
                         </div>
                         {quote.clientId &&
                           clientsMap[String(quote.clientId)]?.email && (
-                            <div className="text-xs text-gray-600 mt-0.5">
+                            <div className="text-xs text-gray-600 mt-0.5 truncate">
                               {clientsMap[String(quote.clientId)].email}
                             </div>
                           )}
                       </TableCell>
 
                       <TableCell className="py-4">
-                        <div className="text-sm text-gray-900">
+                        <div className="text-sm text-gray-900 whitespace-nowrap">
                           {(quote as any).date
                             ? new Date((quote as any).date).toLocaleDateString(
                                 "en-GB",
@@ -586,86 +572,33 @@ export default function QuotationsPage() {
                               )
                             : "N/A"}
                         </div>
+                        {user?.role === "admin" && (quote as any).createdByName && (
+                          <div className="text-xs text-gray-600 mt-0.5 truncate max-w-[110px]" title={`Created by ${(quote as any).createdByName}`}>
+                            by {(quote as any).createdByName}
+                          </div>
+                        )}
                       </TableCell>
 
-                      <TableCell className="py-4 max-w-xs">
-                        <div className="flex flex-wrap gap-1">
-                          {quote.services && quote.services.length > 0 ? (
-                            quote.services
-                              .slice(0, 3)
-                              .map((s: any, sidx: number) => (
-                                <Badge
-                                  key={`${String(
-                                    s._id ?? s.id ?? s.serviceName ?? "service",
-                                  )}-${sidx}`}
-                                  variant="secondary"
-                                  className="text-xs"
-                                >
-                                  {s.serviceName || s.name || "Service"}
-                                </Badge>
-                              ))
-                          ) : (
-                            <span className="text-xs text-gray-500">
-                              No services
-                            </span>
-                          )}
-                          {quote.services && quote.services.length > 3 && (
-                            <Badge variant="outline" className="text-xs">
-                              +{quote.services.length - 3} more
-                            </Badge>
-                          )}
+                      <TableCell className="py-4">
+                        <div className="space-y-2">
+                          <Chips variant="secondary" names={(quote.services || []).map((x: any) => x.serviceName || x.name).filter(Boolean)} />
+                          <Chips variant="outline" names={((quote as any).modules || []).map((x: any) => x.moduleName).filter(Boolean)} />
                         </div>
                       </TableCell>
 
-                      <TableCell className="py-4 max-w-xs">
-                        <div className="flex flex-wrap gap-1">
-                          {(quote as any).modules &&
-                          (quote as any).modules.length > 0 ? (
-                            (quote as any).modules
-                              .slice(0, 2)
-                              .map((m: any, midx: number) => (
-                                <Badge
-                                  key={`${String(
-                                    m._id ?? m.id ?? m.moduleName ?? "module",
-                                  )}-${midx}`}
-                                  variant="outline"
-                                  className="text-xs"
-                                >
-                                  {m.moduleName || "Module"}
-                                </Badge>
-                              ))
-                          ) : (
-                            <span className="text-xs text-gray-500">
-                              No modules
-                            </span>
-                          )}
-                          {(quote as any).modules &&
-                            (quote as any).modules.length > 2 && (
-                              <Badge variant="outline" className="text-xs">
-                                +{(quote as any).modules.length - 2}
-                              </Badge>
-                            )}
-                        </div>
-                      </TableCell>
-
-                      <TableCell className="text-right font-bold text-base py-4">
+                      <TableCell className="text-right font-bold text-base py-4 whitespace-nowrap tabular-nums">
                         {formatCurrency(totalAmount)}
                       </TableCell>
 
-                      <TableCell className="text-center py-4">
+                      <TableCell className="py-4">
                         {isClient ? (
                           <span
                             className={cn(
                               "inline-block px-3 py-1 rounded-full text-xs font-semibold",
-                              quote.status === "APPROVED" &&
-                                "bg-green-100 text-green-800",
-                              quote.status === "REJECTED" &&
-                                "bg-red-100 text-red-800",
-                              (!quote.status || quote.status === "PENDING") &&
-                                "bg-yellow-100 text-yellow-800",
+                              STATUS_STYLE[quote.status || "PENDING"]
                             )}
                           >
-                            {quote.status || "PENDING"}
+                            {getStatusPresentation(quote.status || "Pending").label}
                           </span>
                         ) : (
                           <Select
@@ -689,17 +622,13 @@ export default function QuotationsPage() {
                             <SelectTrigger
                               className={cn(
                                 "h-9 px-3 font-semibold text-xs w-[110px]",
-                                quote.status === "APPROVED" &&
-                                  "bg-green-100 text-green-800 border-green-300",
-                                quote.status === "REJECTED" &&
-                                  "bg-red-100 text-red-800 border-red-300",
-                                (!quote.status || quote.status === "PENDING") &&
-                                  "bg-yellow-100 text-yellow-800 border-yellow-300",
+                                STATUS_STYLE[quote.status || "PENDING"]
                               )}
                             >
                               <SelectValue />
                             </SelectTrigger>
                             <SelectContent>
+                              {(quote.status as string) === "DRAFT" && <SelectItem value="DRAFT">Draft</SelectItem>}
                               <SelectItem value="PENDING">Pending</SelectItem>
                               <SelectItem value="APPROVED">Approved</SelectItem>
                               <SelectItem value="REJECTED">Rejected</SelectItem>
@@ -708,13 +637,11 @@ export default function QuotationsPage() {
                         )}
                       </TableCell>
 
-                      <CreatedByCell row={quote} />
                       <TableCell className="text-right py-4">
                         <div className="flex items-center justify-end gap-2">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-8"
+                          <RowAction
+                            icon={Eye}
+                            label="View"
                             onClick={() =>
                               router.push(
                                 `/quotations/${
@@ -722,72 +649,31 @@ export default function QuotationsPage() {
                                 }/view`,
                               )
                             }
-                          >
-                            View
-                          </Button>
+                          />
 
                           {!isClient && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="h-8 w-8 p-0 border-[#25D366] hover:bg-[#f0fff4] disabled:opacity-50"
-                              title="Send quotation via WhatsApp"
+                            <RowAction
+                              icon={WhatsAppIcon}
+                              label="Send on WhatsApp"
+                              tone="whatsapp"
                               disabled={waModal.open && waModal.step !== "done" && waModal.step !== "error"}
                               onClick={() => sendWhatsApp(quote)}
-                            >
-                              <WhatsAppLogo size={16} />
-                            </Button>
+                            />
                           )}
 
                           {!isClient && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="h-8 w-8 p-0 border-gray-300 hover:bg-gray-50 disabled:opacity-50"
-                              title="Send quotation via Email"
-                              disabled={sendingEmail === String((quote as any)._id || (quote as any).id)}
+                            <RowAction
+                              icon={Mail}
+                              label="Send by email"
+                              busy={sendingEmail === String((quote as any)._id || (quote as any).id)}
                               onClick={() => sendEmail(quote)}
-                            >
-                              {sendingEmail === String((quote as any)._id || (quote as any).id) ? (
-                                <div className="w-3 h-3 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                              ) : (
-                                <GmailLogo size={16} />
-                              )}
-                            </Button>
-                          )}
-
-                          {!isClient && quote.status === "APPROVED" && (
-                            <Button
-                              size="sm"
-                              className="bg-[#F36F21] hover:bg-[#d85e1a] h-8"
-                              onClick={() => createProjectFromQuote(quote)}
-                            >
-                              Create Project
-                            </Button>
+                            />
                           )}
 
                           {!isClient && (
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  className="h-8 w-8"
-                                >
-                                  <MoreVertical className="h-4 w-4" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                {quote.status === "APPROVED" && (
-                                  <>
-                                    <DropdownMenuItem onClick={() => viewLetter(quote)}>View welcome letter</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => sendLetter(quote, "email")}>Email welcome letter</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => sendLetter(quote, "whatsapp")}>WhatsApp welcome letter</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => sendLogin(quote)}>Send login</DropdownMenuItem>
-                                  </>
-                                )}
-                                <DropdownMenuItem
-                                  onClick={() => {
+                            <>
+                                {quote.status === "APPROVED" && <QuoteMenu items={[["Create project", () => createProjectFromQuote(quote)], ["View welcome letter", () => viewLetter(quote)], ["Email welcome letter", () => sendLetter(quote, "email")], ["WhatsApp welcome letter", () => sendLetter(quote, "whatsapp")], ["Send login", () => sendLogin(quote)]]} />}
+                                <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => {
                                     const id =
                                       (quote as any)._id || (quote as any).id;
                                     if (
@@ -798,13 +684,8 @@ export default function QuotationsPage() {
                                     ) {
                                       deleteQuotation(String(id));
                                     }
-                                  }}
-                                  className="text-destructive font-semibold"
-                                >
-                                  Delete
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
+                                  }} />
+                              </>
                           )}
                         </div>
                       </TableCell>
@@ -818,8 +699,10 @@ export default function QuotationsPage() {
       </div>
 
       {/* Mobile cards */}
+      <LoadingMore show={loadingMore} />
       <div className="md:hidden space-y-3">
-        {quotations.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No quotations found.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && quotations.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No quotations found.</div>}
         {quotations.map((quote, idx) => {
           const qid = (quote as any)._id || (quote as any).id;
           const totalAmount = quotationTotal(quote) || quote.amount || 0;
@@ -846,20 +729,18 @@ export default function QuotationsPage() {
                 {quote.services && quote.services.length > 0 && (
                   <div className="px-3 py-2">
                     <span className="text-xs font-bold tracking-wide text-muted-foreground block mb-1">Services</span>
-                    <div className="flex flex-wrap gap-1">
-                      {quote.services.slice(0, 3).map((s: any, si: number) => <Badge key={si} variant="secondary" className="text-xs">{s.serviceName || s.name || "Service"}</Badge>)}
-                      {quote.services.length > 3 && <Badge variant="outline" className="text-xs">+{quote.services.length - 3} more</Badge>}
-                    </div>
+                    <Chips variant="secondary" names={quote.services.map((x: any) => x.serviceName || x.name).filter(Boolean)} />
                   </div>
                 )}
                 <div className="flex justify-between items-center px-3 py-2">
                   <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Status</span>
                   {isClient ? (
-                    <span className={cn("text-xs font-semibold px-2 py-1 rounded-full", quote.status === "APPROVED" && "bg-green-100 text-green-800", quote.status === "REJECTED" && "bg-red-100 text-red-800", (!quote.status || quote.status === "PENDING") && "bg-yellow-100 text-yellow-800")}>{getStatusPresentation(quote.status || "Pending").label}</span>
+                    <span className={cn("text-xs font-semibold px-2 py-1 rounded-full", STATUS_STYLE[quote.status || "PENDING"])}>{getStatusPresentation(quote.status || "Pending").label}</span>
                   ) : (
-                    <Select value={quote.status || "PENDING"} onValueChange={(v) => { setQuotations((prev) => prev.map((q) => { const same = (q as any)._id && (quote as any)._id ? String((q as any)._id) === String((quote as any)._id) : (q as any).id && (quote as any).id ? (q as any).id === (quote as any).id : false; return same ? { ...q, status: v as any } : q; })); persistStatus(quote, v); }}>
-                      <SelectTrigger className={cn("h-8 px-2 font-semibold text-xs w-[110px]", quote.status === "APPROVED" && "bg-green-100 text-green-800 border-green-300", quote.status === "REJECTED" && "bg-red-100 text-red-800 border-red-300", (!quote.status || quote.status === "PENDING") && "bg-yellow-100 text-yellow-800 border-yellow-300")}><SelectValue /></SelectTrigger>
+                    <Select value={quote.status || "PENDING"} onValueChange={(v) => persistStatus(quote, v)}>
+                      <SelectTrigger className={cn("h-8 px-2 font-semibold text-xs w-[110px]", STATUS_STYLE[quote.status || "PENDING"])}><SelectValue /></SelectTrigger>
                       <SelectContent>
+                        {(quote.status as string) === "DRAFT" && <SelectItem value="DRAFT">Draft</SelectItem>}
                         <SelectItem value="PENDING">Pending</SelectItem>
                         <SelectItem value="APPROVED">Approved</SelectItem>
                         <SelectItem value="REJECTED">Rejected</SelectItem>
@@ -869,13 +750,15 @@ export default function QuotationsPage() {
                 </div>
               </div>
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2 flex-wrap">
-                <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => router.push(`/quotations/${qid}/view`)}>View</Button>
-                {!isClient && quote.status === "APPROVED" && <Button size="sm" className="bg-[#F36F21] hover:bg-[#d85e1a] h-8 text-xs" onClick={() => createProjectFromQuote(quote)}>Create Project</Button>}
-                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => sendLogin(quote)}>Send Login</Button>}
-                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => viewLetter(quote)}>View Letter</Button>}
-                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => sendLetter(quote, "email")}>Email Letter</Button>}
-                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => sendLetter(quote, "whatsapp")}>WhatsApp Letter</Button>}
-                {!isClient && <Button size="sm" variant="ghost" className="h-8 text-xs text-red-600 hover:text-red-700 ml-auto" onClick={() => { if (qid && window.confirm("Delete this quotation?")) deleteQuotation(String(qid)); }}>Delete</Button>}
+                <RowAction icon={Eye} label="View" onClick={() => router.push(`/quotations/${qid}/view`)} />
+                {!isClient && quote.status === "APPROVED" && <QuoteMenu items={[["Create project", () => createProjectFromQuote(quote)], ["View welcome letter", () => viewLetter(quote)], ["Email welcome letter", () => sendLetter(quote, "email")], ["WhatsApp welcome letter", () => sendLetter(quote, "whatsapp")], ["Send login", () => sendLogin(quote)]]} />}
+                  {!isClient && <RowAction
+                    icon={Trash2}
+                    label="Delete"
+                    tone="danger"
+                    className="ml-auto"
+                    onClick={() => { if (qid && window.confirm("Delete this quotation?")) deleteQuotation(String(qid)); }}
+                  />}
               </div>
             </div>
           );

@@ -1,0 +1,3 @@
+:HL["/_next/static/chunks/6293e9cda167ee92.css","style"]
+:HL["/fonts/DMSans.woff2","font",{"crossOrigin":"anonymous","type":"font/woff2"}]
+0:{"buildId":"MkCIgHDCSWf0MJXM28Bgx","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"(crm)","paramType":null,"paramKey":"(crm)","hasRuntimePrefetch":false,"slots":{"children":{"name":"my-work","paramType":null,"paramKey":"my-work","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}

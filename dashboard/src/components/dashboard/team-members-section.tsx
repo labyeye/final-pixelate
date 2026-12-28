@@ -79,7 +79,7 @@ export function TeamMembersSection({
                   {}
                   <div className="w-20 h-20 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
                     {profileImage ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={profileImage}
                         alt={member.name}
                         className="w-full h-full object-cover"

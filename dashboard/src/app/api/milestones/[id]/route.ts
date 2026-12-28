@@ -30,6 +30,8 @@ export async function PATCH(request: NextRequest, { params }: Context) {
   if (body.invoiceId !== undefined) updates.invoiceId = body.invoiceId;
   const col = await svc.getCollection("milestones");
   const filter = ObjectId.isValid(id) ? { _id: new ObjectId(id) } : { id };
+  if (((await col.findOne(filter)) as any)?.kind === "work")
+    return NextResponse.json({ error: "Use the project page to check this milestone" }, { status: 409 });
   const result = await col.findOneAndUpdate(filter, { $set: updates }, { returnDocument: "after" });
   if (!result) return NextResponse.json({ error: "Milestone not found" }, { status: 404 });
 

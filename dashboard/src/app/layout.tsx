@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/toaster";
-import { TopLoader } from "@/components/ui/top-loader";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,19 +21,9 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="./favicon.ico" />
         <link rel="apple-touch-icon" href="./favicon.ico" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
-          rel="stylesheet"
-        />
+        <link rel="preload" href="/fonts/DMSans.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body className="font-body antialiased" suppressHydrationWarning>
-        <TopLoader />
         {children}
         <Toaster />
       </body>

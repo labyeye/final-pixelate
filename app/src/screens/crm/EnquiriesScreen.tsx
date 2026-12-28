@@ -21,7 +21,7 @@ import {
   RowActions,
   StatusBadge,
 } from '../../components/common';
-import { Colors, Typography, Spacing, Border } from '../../theme';
+import { Colors, Typography, Spacing } from '../../theme';
 import { format } from 'date-fns';
 
 const STATUS_FILTERS = [
@@ -53,7 +53,24 @@ const EnquiriesScreen = () => {
   const updateMutation = useMutation({
     mutationFn: ({ id, status }: { id: string; status: string }) =>
       enquiriesAPI.update(id, { status }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['enquiries'] }),
+    // the new status shows now; it goes back if the server refuses
+    onMutate: async ({ id, status }) => {
+      await queryClient.cancelQueries({ queryKey: ['enquiries'] });
+      const setStatus = (value: string) =>
+        queryClient.setQueryData<any[]>(['enquiries'], list =>
+          list?.map(e => (e._id === id ? { ...e, status: value } : e)),
+        );
+      const before = queryClient
+        .getQueryData<any[]>(['enquiries'])
+        ?.find(e => e._id === id)?.status;
+      setStatus(status);
+      return { undo: () => setStatus(before) };
+    },
+    onError: (_e, _vars, ctx) => {
+      ctx?.undo();
+      Alert.alert('Error', 'Could not change the status. Please try again.');
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['enquiries'] }),
   });
 
   const deleteMutation = useMutation({
@@ -112,7 +129,7 @@ const EnquiriesScreen = () => {
           onChange={setStatusFilter}
         />
         <Row justify="space-between" style={{ marginBottom: Spacing.sm }}>
-          <Text style={styles.count}>{filtered.length} ENQUIRIES</Text>
+          <Text style={styles.count}>{filtered.length} enquiries</Text>
           <SortButton options={SORT_OPTIONS} value={sort} onChange={setSort} />
         </Row>
         <FlatList

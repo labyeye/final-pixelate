@@ -1,7 +1,8 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/telemetry/route.js")
-R.c("server/chunks/[root-of-the-server]__e3586900._.js")
-R.c("server/chunks/[root-of-the-server]__6dccc211._.js")
-R.c("server/chunks/node_modules_next_0700e68e._.js")
-R.c("server/chunks/_next-internal_server_app_api_telemetry_route_actions_e80b9c6d.js")
-R.m(591489)
-module.exports=R.m(591489).exports
+R.c("server/chunks/c729b_next_064dfbbb._.js")
+R.c("server/chunks/[root-of-the-server]__65fdaad8._.js")
+R.c("server/chunks/[root-of-the-server]__449ef85d._.js")
+R.c("server/chunks/c729b_b8117980._.js")
+R.c("server/chunks/09130_dashboard__next-internal_server_app_api_telemetry_route_actions_f4959846.js")
+R.m(440665)
+module.exports=R.m(440665).exports

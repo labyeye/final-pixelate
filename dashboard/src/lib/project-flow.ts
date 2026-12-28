@@ -390,7 +390,7 @@ export async function syncProjectFlow(
     const query = ObjectId.isValid(projectId)
       ? { _id: new ObjectId(projectId) }
       : { _id: projectId as any };
-    const nextProgress = Math.max(Number(project.progress || 0), flowProgress);
+    const nextProgress = project.hasMilestones ? Number(project.progress || 0) : Math.max(Number(project.progress || 0), flowProgress);
     await db.collection("projects").updateOne(query, {
       $set: {
         workflowSteps: existingSteps,

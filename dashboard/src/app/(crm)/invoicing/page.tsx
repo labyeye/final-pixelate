@@ -1,5 +1,9 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
+import { optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton, ListSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -36,7 +40,7 @@ const PDFViewer = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex justify-center py-10">Loading PDF Viewer...</div>
+      <ListSkeleton />
     ),
   },
 );
@@ -47,9 +51,11 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { Eye, Download, Trash2, FileText, CheckCircle2, Clock, AlertCircle, IndianRupee } from "lucide-react";
+import { Eye, Download, Trash2, FileText, CheckCircle2, Clock, AlertCircle, IndianRupee, Mail } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { getStatusPresentation } from "@/lib/status-presentation";
+import { RowAction } from "@/components/ui/row-action";
+import { paidOn, trendOf, type Trend } from "@/lib/trend";
 
 type Invoice = any;
 
@@ -98,7 +104,9 @@ export default function InvoicingPage() {
   const myClientId = (user as any)?.clientId ?? null;
 
   const [statusFilter, setStatusFilter] = useState("all");
-  const [invoices, setInvoices] = useState<Invoice[]>([]);
+  const { rows: invoices, setRows: setInvoices, reload: refresh, ready, complete, loadingMore } = useList<Invoice>(
+    isClient && myClientId ? `/api/invoices?clientId=${encodeURIComponent(myClientId)}` : "/api/invoices",
+  );
   const [clients, setClients] = useState<any[]>([]);
   const [services, setServices] = useState<any[]>([]);
   const [projects, setProjects] = useState<any[]>([]);
@@ -115,20 +123,6 @@ export default function InvoicingPage() {
     let mounted = true;
     (async () => {
       try {
-        const url =
-          isClient && myClientId
-            ? `/api/invoices?clientId=${encodeURIComponent(myClientId)}`
-            : "/api/invoices";
-        const res = await apiFetch(url);
-        if (!res.ok) throw new Error(`Failed to fetch invoices: ${res.status}`);
-        const list = await res.json();
-        if (mounted) setInvoices(list as Invoice[]);
-      } catch (err) {
-        console.error("Failed to load invoices", err);
-      }
-    })();
-    (async () => {
-      try {
         const [cRes, sRes, pRes] = await Promise.all([
           apiFetch("/api/clients?slim=1"),
           apiFetch("/api/services"),
@@ -140,9 +134,9 @@ export default function InvoicingPage() {
           pRes.json(),
         ]);
         if (mounted) {
-          setClients(cJson || []);
-          setServices(sJson || []);
-          setProjects(pJson || []);
+          setClients(Array.isArray(cJson) ? cJson : []);
+          setServices(Array.isArray(sJson) ? sJson : []);
+          setProjects(Array.isArray(pJson) ? pJson : []);
         }
       } catch (e) {
         console.error("Failed to load invoice helpers", e);
@@ -152,21 +146,6 @@ export default function InvoicingPage() {
       mounted = false;
     };
   }, [isClient, myClientId]);
-
-  const refresh = async () => {
-    try {
-      const url =
-        isClient && myClientId
-          ? `/api/invoices?clientId=${encodeURIComponent(myClientId)}`
-          : "/api/invoices";
-      const res = await apiFetch(url);
-      if (!res.ok) throw new Error("Failed to fetch invoices");
-      const list = await res.json();
-      setInvoices(list as Invoice[]);
-    } catch (err) {
-      console.error(err);
-    }
-  };
 
   const refreshClients = async () => {
     try {
@@ -185,16 +164,8 @@ export default function InvoicingPage() {
 
     setDeletingInvoices((prev) => new Set(prev).add(invoiceId));
     try {
-      const res = await apiFetch(`/api/invoices/${invoiceId}`, {
-        method: "DELETE",
-      });
-      if (!res.ok) {
-        const errJson = await res.json().catch(() => ({}));
-        throw new Error(errJson.error || "Delete failed");
-      }
-
-      setInvoices((prev) =>
-        prev.filter((inv) => String(inv._id ?? inv.id ?? "") !== invoiceId),
+      await optimisticRemove(setInvoices, (inv) => String(inv._id ?? inv.id ?? "") === invoiceId, () =>
+        apiFetch(`/api/invoices/${invoiceId}`, { method: "DELETE" }),
       );
       toast({
         title: "Invoice Deleted",
@@ -631,6 +602,10 @@ export default function InvoicingPage() {
   };
 
   const exportCsv = async () => {
+    if (!complete) {
+      toast({ title: "Invoices are still loading", description: "Try the export again in a moment." });
+      return;
+    }
     try {
       const escape = (v: any) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const headers = [
@@ -773,12 +748,12 @@ export default function InvoicingPage() {
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {[
-            { icon: FileText, label: "Total Invoices", value: invoices.length, sub: `${invoices.length} records`, variant: "primary" as const },
-            { icon: CheckCircle2, label: "Paid", value: invoices.filter((i: any) => i.status === "PAID").length, sub: `₹${invoices.filter((i: any) => i.status === "PAID").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const },
-            { icon: Clock, label: "Due", value: invoices.filter((i: any) => i.status === "DUE").length, sub: `₹${invoices.filter((i: any) => i.status === "DUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "primary" as const },
-            { icon: AlertCircle, label: "Overdue", value: invoices.filter((i: any) => i.status === "OVERDUE").length, sub: `₹${invoices.filter((i: any) => i.status === "OVERDUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const },
-          ].map(({ icon, label, value, sub, variant }) => (
-            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} />
+            { icon: FileText, label: "Total Invoices", value: invoices.length, sub: `${invoices.length} records`, variant: "primary" as const, trend: trendOf(invoices) },
+            { icon: CheckCircle2, label: "Paid", value: invoices.filter((i: any) => i.status === "PAID").length, sub: `₹${invoices.filter((i: any) => i.status === "PAID").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const, trend: trendOf(invoices.filter((i: any) => i.status === "PAID"), undefined, paidOn) },
+            { icon: Clock, label: "Due", value: invoices.filter((i: any) => i.status === "DUE").length, sub: `₹${invoices.filter((i: any) => i.status === "DUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "primary" as const, trend: trendOf(invoices.filter((i: any) => i.status === "DUE")), upIsBad: true },
+            { icon: AlertCircle, label: "Overdue", value: invoices.filter((i: any) => i.status === "OVERDUE").length, sub: `₹${invoices.filter((i: any) => i.status === "OVERDUE").reduce((s: number, i: any) => s + Number(i.amount ?? 0), 0).toLocaleString()}`, variant: "secondary" as const, trend: trendOf(invoices.filter((i: any) => i.status === "OVERDUE"), undefined, (i: any) => i.dueDate), upIsBad: true },
+          ].map(({ icon, label, value, sub, variant, trend, upIsBad }: { icon: any; label: string; value: number; sub: string; variant: "primary" | "secondary"; trend: Trend; upIsBad?: boolean }) => (
+            <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} trend={trend} upIsBad={upIsBad} loading={!complete} />
           ))}
         </div>
       )}
@@ -787,7 +762,7 @@ export default function InvoicingPage() {
         <Table>
           <TableHeader>
             <TableRow className="border-b-2 border-black">
-              <TableHead className="text-sm font-bold">Invoice No</TableHead>
+              <TableHead className="text-sm font-bold whitespace-nowrap">Invoice No</TableHead>
               <TableHead className="text-sm font-bold">Client</TableHead>
               <TableHead className="text-sm font-bold">
                 Project / Title
@@ -805,6 +780,7 @@ export default function InvoicingPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {!ready && <TableRowsSkeleton cols={9} />}
             {shownInvoices.map((invoice) => (
               <TableRow
                 key={invoice._id ?? invoice.id ?? invoice.invoiceNo}
@@ -813,7 +789,7 @@ export default function InvoicingPage() {
                 <TableCell className="font-bold text-sm py-2">
                   {invoice.invoiceNo ?? invoice.id ?? invoice._id}
                 </TableCell>
-                <TableCell className="text-sm py-2">
+                <TableCell className="text-sm py-2 whitespace-nowrap">
                   {clientCell(invoice)}
                 </TableCell>
                 <TableCell className="text-sm py-2 max-w-[220px] truncate" title={invoice.title ?? invoice.projectTitle ?? ""}>
@@ -822,7 +798,7 @@ export default function InvoicingPage() {
                 <TableCell className="text-sm py-2">
                   ₹{(invoice.amount ?? 0).toLocaleString()}
                 </TableCell>
-                <TableCell className="text-sm py-2">
+                <TableCell className="text-sm py-2 whitespace-nowrap">
                   <div className="font-medium">₹{(invoice.paidAmount ?? 0).toLocaleString()}</div>
                   {invoice.status !== "PAID" && (invoice.amount ?? 0) > (invoice.paidAmount ?? 0) && (
                     <div className="text-[11px] font-bold text-destructive">Balance ₹{((invoice.amount ?? 0) - (invoice.paidAmount ?? 0)).toLocaleString()}</div>
@@ -868,43 +844,13 @@ export default function InvoicingPage() {
                       />
                     )}
 
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="h-8 w-8 p-0"
-                      title="Preview"
-                      aria-label="Preview"
-                      onClick={() => setPreviewInvoice(invoice)}
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="h-8 w-8 p-0"
-                      title="Download PDF"
-                      aria-label="Download PDF"
+                    <RowAction icon={Eye} label="Preview" onClick={() => setPreviewInvoice(invoice)} />
+                    <RowAction
+                      icon={Download}
+                      label="Download PDF"
+                      busy={!!downloading[String(invoice.invoiceNo ?? invoice._id ?? invoice.id ?? "")]}
                       onClick={() => generatePdfAndSave(invoice)}
-                      disabled={
-                        !!downloading[
-                          String(
-                            invoice.invoiceNo ??
-                              invoice._id ??
-                              invoice.id ??
-                              "",
-                          )
-                        ]
-                      }
-                    >
-                      {downloading[
-                        String(
-                          invoice.invoiceNo ?? invoice._id ?? invoice.id ?? "",
-                        )
-                      ] ? (
-                        <span className="text-[10px]">...</span>
-                      ) : (
-                        <Download className="w-3.5 h-3.5" />
-                      )}
-                    </Button>
+                    />
                     {!isClient && (
                       <>
                         {}
@@ -929,80 +875,27 @@ export default function InvoicingPage() {
                         />
 
                         {}
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="h-8 w-8 p-0 border-[#EA4335] text-[#EA4335] hover:bg-[#EA4335] hover:text-white disabled:opacity-50"
-                          title="Send via Gmail"
-                          disabled={
-                            !!gmailSending[
-                              String(invoice._id ?? invoice.id ?? "")
-                            ]
-                          }
+                        <RowAction
+                          icon={Mail}
+                          label="Send by email"
+                          busy={!!gmailSending[String(invoice._id ?? invoice.id ?? "")]}
                           onClick={() => sendGmailInvoice(invoice)}
-                        >
-                          {gmailSending[
-                            String(invoice._id ?? invoice.id ?? "")
-                          ] ? (
-                            <svg
-                              className="w-3.5 h-3.5 animate-spin"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                            >
-                              <circle
-                                className="opacity-25"
-                                cx="12"
-                                cy="12"
-                                r="10"
-                                stroke="currentColor"
-                                strokeWidth="4"
-                              />
-                              <path
-                                className="opacity-75"
-                                fill="currentColor"
-                                d="M4 12a8 8 0 018-8v8z"
-                              />
-                            </svg>
-                          ) : (
-                            <svg
-                              viewBox="0 0 24 24"
-                              className="w-4 h-4"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.272H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.908 1.528-1.148C21.69 2.28 24 3.434 24 5.457z"
-                                fill="currentColor"
-                              />
-                            </svg>
-                          )}
-                        </Button>
+                        />
                       </>
                     )}
                     {!isClient && (
-                      <Button
-                        size="sm"
-                        variant="destructive"
-                        className="h-8 w-8 p-0"
-                        title="Delete invoice"
-                        aria-label="Delete invoice"
-                        disabled={deletingInvoices.has(
-                          String(invoice._id ?? invoice.id ?? ""),
-                        )}
+                      <RowAction
+                        icon={Trash2}
+                        label="Delete invoice"
+                        tone="danger"
+                        busy={deletingInvoices.has(String(invoice._id ?? invoice.id ?? ""))}
                         onClick={() =>
                           handleDeleteInvoice(
                             String(invoice._id ?? invoice.id ?? ""),
                             String(invoice.invoiceNo ?? invoice.id ?? ""),
                           )
                         }
-                      >
-                        {deletingInvoices.has(
-                          String(invoice._id ?? invoice.id ?? ""),
-                        ) ? (
-                          <span className="text-[10px]">...</span>
-                        ) : (
-                          <Trash2 className="w-3.5 h-3.5" />
-                        )}
-                      </Button>
+                      />
                     )}
                   </div>
                 </TableCell>
@@ -1013,8 +906,10 @@ export default function InvoicingPage() {
       </div>
 
       {/* Mobile cards */}
+      <LoadingMore show={loadingMore} />
       <div className="md:hidden space-y-3">
-        {invoices.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No invoices found.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && invoices.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No invoices found.</div>}
         {shownInvoices.map((invoice) => {
           const iid = String(invoice._id ?? invoice.id ?? "");
           const clientName = invoice.clientName || invoice.client || clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))?.name || "-";
@@ -1045,38 +940,25 @@ export default function InvoicingPage() {
                   <span className="text-sm">{new Date(invoice.dueDate).toLocaleDateString()}</span>
                 </div>}
               </div>
-              <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-1.5">
+              <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2.5">
                 {!isClient && <EditInvoiceDialog invoice={invoice} clients={clients} services={services} projects={projects} onUpdated={refresh} iconOnly />}
-                <Button size="sm" variant="outline" className="h-8 w-8 p-0 border-2 border-black" onClick={() => setPreviewInvoice(invoice)} title="Preview"><Eye className="w-3.5 h-3.5" /></Button>
-                <Button size="sm" className="h-8 w-8 p-0" onClick={() => generatePdfAndSave(invoice)} disabled={!!downloading[iid]} title="Download">
-                  {downloading[iid] ? <span className="text-[10px]">...</span> : <Download className="w-3.5 h-3.5" />}
-                </Button>
+                <RowAction icon={Eye} label="Preview" onClick={() => setPreviewInvoice(invoice)} />
+                <RowAction icon={Download} label="Download PDF" busy={!!downloading[iid]} onClick={() => generatePdfAndSave(invoice)} />
                 {!isClient && (
                   <>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="h-8 w-8 p-0 border-[#EA4335] text-[#EA4335] hover:bg-[#EA4335] hover:text-white disabled:opacity-50"
-                      title="Send via Gmail"
-                      disabled={!!gmailSending[iid]}
-                      onClick={() => sendGmailInvoice(invoice)}
-                    >
-                      {gmailSending[iid] ? (
-                        <svg className="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-                        </svg>
-                      ) : (
-                        <svg viewBox="0 0 24 24" className="w-4 h-4" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.272H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.908 1.528-1.148C21.69 2.28 24 3.434 24 5.457z" fill="currentColor" />
-                        </svg>
-                      )}
-                    </Button>
+                    <RowAction icon={Mail} label="Send by email" busy={!!gmailSending[iid]} onClick={() => sendGmailInvoice(invoice)} />
                     <WhatsAppOptInToggle client={clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))} onClientUpdate={refreshClients} />
                     <WhatsAppInvoiceSendButton invoice={invoice} client={clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))} onClientUpdate={refreshClients} />
                   </>
                 )}
-                {!isClient && <Button size="sm" variant="destructive" className="h-8 w-8 p-0 ml-auto" disabled={deletingInvoices.has(iid)} onClick={() => handleDeleteInvoice(iid, String(invoice.invoiceNo ?? invoice.id ?? ""))} title="Delete">{deletingInvoices.has(iid) ? <span className="text-[10px]">...</span> : <Trash2 className="w-3.5 h-3.5" />}</Button>}
+                {!isClient && <RowAction
+                  icon={Trash2}
+                  label="Delete invoice"
+                  tone="danger"
+                  busy={deletingInvoices.has(iid)}
+                  className="ml-auto"
+                  onClick={() => handleDeleteInvoice(iid, String(invoice.invoiceNo ?? invoice.id ?? ""))}
+                />}
               </div>
             </div>
           );

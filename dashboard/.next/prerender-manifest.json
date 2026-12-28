@@ -402,6 +402,81 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/client/invoices": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/client/invoices",
+      "dataRoute": "/client/invoices.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/client/projects": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/client/projects",
+      "dataRoute": "/client/projects.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/client/quotations": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/client/quotations",
+      "dataRoute": "/client/quotations.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/client/support": {
       "experimentalBypassFor": [
         {
@@ -802,7 +877,7 @@
         "x-next-revalidate-tag-token"
       ]
     },
-    "/infrastructure": {
+    "/hour-packs": {
       "experimentalBypassFor": [
         {
           "type": "header",
@@ -815,8 +890,8 @@
         }
       ],
       "initialRevalidateSeconds": false,
-      "srcRoute": "/infrastructure",
-      "dataRoute": "/infrastructure.rsc",
+      "srcRoute": "/hour-packs",
+      "dataRoute": "/hour-packs.rsc",
       "prefetchDataRoute": null,
       "allowHeader": [
         "host",
@@ -902,6 +977,31 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/meetings": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/meetings",
+      "dataRoute": "/meetings.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/modules": {
       "experimentalBypassFor": [
         {
@@ -917,6 +1017,31 @@
       "initialRevalidateSeconds": false,
       "srcRoute": "/modules",
       "dataRoute": "/modules.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/my-work": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/my-work",
+      "dataRoute": "/my-work.rsc",
       "prefetchDataRoute": null,
       "allowHeader": [
         "host",
@@ -2127,6 +2252,56 @@
         "x-next-revalidate-tag-token"
       ]
     },
+    "/social-plans/create": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/social-plans/create",
+      "dataRoute": "/social-plans/create.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
+    "/social-plans": {
+      "experimentalBypassFor": [
+        {
+          "type": "header",
+          "key": "next-action"
+        },
+        {
+          "type": "header",
+          "key": "content-type",
+          "value": "multipart/form-data;.*"
+        }
+      ],
+      "initialRevalidateSeconds": false,
+      "srcRoute": "/social-plans",
+      "dataRoute": "/social-plans.rsc",
+      "prefetchDataRoute": null,
+      "allowHeader": [
+        "host",
+        "x-matched-path",
+        "x-prerender-revalidate",
+        "x-prerender-revalidate-if-generated",
+        "x-next-revalidated-tags",
+        "x-next-revalidate-tag-token"
+      ]
+    },
     "/support": {
       "experimentalBypassFor": [
         {
@@ -2356,8 +2531,8 @@
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "0588689ccd2f1158da65977cea0c2b0a",
-    "previewModeSigningKey": "f64d78b9d8b1dd2e790a6231a89500cb5ea79bff439675b9de2fa274a075e84a",
-    "previewModeEncryptionKey": "561933a28d6fb9eb4328fe43951d9597abb8e7b0868df4b0008812719863e3e7"
+    "previewModeId": "48703ad30b54d944e2c3ee7c7df453e7",
+    "previewModeSigningKey": "bcc302fbdd1e2e84474f825a067779f93e739fff2353237975bc77d29c03596d",
+    "previewModeEncryptionKey": "4129b73a28d09055890e32bb719687a6265b9d02e4502165ea178c5e73b62037"
   }
 }

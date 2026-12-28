@@ -1,0 +1,154 @@
+{
+  "name": "Jalpaiguri",
+  "profile": [
+    "Jalpaiguri is the headquarters of its district in north Bengal and the centre of the Dooars, the plains at the foot of the Himalayas known for tea gardens and forests. The district has dozens of tea estates and national parks such as Gorumara and Chapramari, home to elephants and one-horned rhinos.",
+    "The town lies on the Teesta and has a long history as a tea and administrative centre. Tea, tourism, timber, agriculture, education and healthcare drive the economy, and the Calcutta High Court has a circuit bench here.",
+    "Life and business in Jalpaiguri follow the seasons. The tea plucking season runs from about March to November, the national parks close during the monsoon from mid-June to mid-September, and tourists return to the Dooars from autumn through spring. The district's population includes Bengali, Rajbanshi, Adivasi tea garden communities and Nepali-speaking families, and towns such as Malbazar, Dhupguri, Mainaguri and Banarhat act as local markets. Businesses here need tools that handle seasonal staff, multilingual customers and long distances between estates."
+  ],
+  "sectors": [
+    "Tea",
+    "Wildlife tourism",
+    "Agriculture",
+    "Education",
+    "Healthcare",
+    "Government services"
+  ],
+  "areas": [
+    "Kadamtala",
+    "Dinbazar",
+    "Station Road",
+    "Pandapara",
+    "Rajbari Para",
+    "Malbazar",
+    "Lataguri",
+    "Dhupguri",
+    "Mainaguri",
+    "Banarhat"
+  ],
+  "nearby": ["siliguri", "malda", "kolkata", "krishnanagar"],
+  "visit_faq": [
+    "Do you work with Jalpaiguri businesses remotely?",
+    "Yes. Jalpaiguri projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Jalpaiguri's tea estates, Dooars resorts, schools and clinics need a credible online presence. We build websites for tea brands, booking sites for Lataguri and Gorumara resorts, and sites for schools and clinics.",
+      "faq": [
+        "Can a Dooars resort get bookings online?",
+        "Yes. A website with rooms, safari information, photos and online booking brings direct bookings."
+      ]
+    },
+    "app-development": {
+      "angle": "Jalpaiguri's tourists, students and tea workers use apps. We build Android and iOS apps for resorts, tea estates, schools and clinics.",
+      "faq": [
+        "Can a tea estate use an app for plucking records?",
+        "Yes. Supervisors record plucking weights and attendance on a phone."
+      ]
+    },
+    "software-development": {
+      "angle": "Jalpaiguri tea estates manage plucking, factory production, grading, auctions and payroll. We build custom software for these workflows.",
+      "faq": [
+        "Can you build software for a Jalpaiguri tea estate?",
+        "Yes. Plucking, production, grading, sales and payroll."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Jalpaiguri businesses can reach tourists and tea buyers across India. We run SEO, Google Ads, Meta ads and Google Business Profile management.",
+      "faq": [
+        "When should Dooars resorts advertise?",
+        "Before the season opens in autumn, and before winter holidays."
+      ]
+    },
+    "content-creation": {
+      "angle": "Jalpaiguri content can show tea gardens, Gorumara, the Teesta and the Dooars forests. We shoot reels, resort videos and tea brand content.",
+      "faq": [
+        "Can you shoot tea garden content?",
+        "Yes. Gardens, plucking and products."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Jalpaiguri users include tourists, tea workers and families. We design simple, multilingual interfaces.",
+      "faq": [
+        "Can you design in Bengali and Hindi?",
+        "Yes. Both, plus English."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Jalpaiguri resort and tea brand websites need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you maintain a resort website?",
+        "Yes. Rooms, rates and bookings are kept working."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Jalpaiguri's schools serve the town, tea garden communities and villages across the Dooars, with many hostel students from remote estates. Our school software manages admissions, hostels, fees, attendance, exams and transport, and keeps parents informed by SMS in Bengali and Hindi.",
+      "faq": [
+        "Can Jalpaiguri schools manage hostel students from tea gardens?",
+        "Yes. Hostels, attendance and parent updates are managed together."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Jalpaiguri coaching centres prepare students for WBJEE, NEET, WBCS, SSC and banking exams, serving students from across the Dooars. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can Jalpaiguri coaching centres run test series?",
+        "Yes. Tests, results and rankings are managed."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Jalpaiguri clinics serve patients from the town and tea gardens across the Dooars, where medical facilities are limited. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can Jalpaiguri clinics manage patients from tea gardens?",
+        "Yes. Advance booking and records help patients who travel."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Jalpaiguri's gyms serve students, young professionals and recruitment aspirants. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can Jalpaiguri gyms track payments?",
+        "Yes. Payments and dues are tracked."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Lataguri and Dooars resorts host wildlife tourists from Kolkata and across India from autumn to spring, and close during the monsoon when the parks shut. Our hotel software handles bookings, safari packages, seasonal rates, billing and housekeeping.",
+      "faq": [
+        "Can Dooars resorts manage seasonal closures?",
+        "Yes. Seasons, rates and closures are set in advance."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Jalpaiguri serve students preparing for WBCS, SSC, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Jalpaiguri reading rooms send reminders?",
+        "Yes. Fee reminders go automatically."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Jalpaiguri transporters carry tea, timber and goods, and run tourist vehicles for safaris. Our transport software records trips, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can safari vehicle operators manage bookings?",
+        "Yes. Bookings, drivers and trips are managed."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Jalpaiguri tea estates employ large workforces paid by plucking weight and daily attendance. Our attendance software handles daily attendance, plucking-based wages and payroll.",
+      "faq": [
+        "Can tea estates pay by plucking weight?",
+        "Yes. Wages are calculated from plucking records."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Jalpaiguri distributors supply shops in the town and tea garden markets across the Dooars. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can distributors supply tea garden haats?",
+        "Yes. Beats can include haat days."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Jalpaiguri resorts, tea brands and schools get enquiries from many channels. Our lead management software organises enquiries and tracks follow-ups.",
+      "faq": [
+        "Can resorts track booking enquiries?",
+        "Yes. Every enquiry is tracked until booking."
+      ]
+    }
+  }
+}

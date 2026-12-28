@@ -18,7 +18,7 @@ import {
   SectionHeader,
   LoadingSpinner,
 } from '../../components/common';
-import { Colors, Typography, Spacing, Border, Shadows } from '../../theme';
+import { Colors, Typography, Spacing, Border } from '../../theme';
 
 const BulkMessagingScreen = () => {
   const [message, setMessage] = useState('');
@@ -75,14 +75,14 @@ const BulkMessagingScreen = () => {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <View style={styles.whatsappBadge}>
-            <Text style={styles.whatsappBadgeText}>📤 BULK MESSAGING</Text>
+            <Text style={styles.whatsappBadgeText}>Bulk messaging</Text>
           </View>
         </View>
 
-        <SectionHeader title="MESSAGE" />
+        <SectionHeader title="Message" />
         <Card style={styles.messageCard}>
           <Input
-            label="MESSAGE TEMPLATE"
+            label="Message template"
             value={message}
             onChangeText={setMessage}
             placeholder="Enter your WhatsApp message here..."
@@ -105,13 +105,13 @@ const BulkMessagingScreen = () => {
               )
             }
           >
-            <Text style={styles.selectAllText}>SELECT ALL</Text>
+            <Text style={styles.selectAllText}>Select all</Text>
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.clearBtn}
             onPress={() => setSelectedClients([])}
           >
-            <Text style={styles.clearText}>CLEAR</Text>
+            <Text style={styles.clearText}>Clear</Text>
           </TouchableOpacity>
         </Row>
 
@@ -163,7 +163,7 @@ const BulkMessagingScreen = () => {
 
         <Button
           label={
-            sending ? 'SENDING...' : `SEND TO ${selectedClients.length} CLIENTS`
+            sending ? 'Sending...' : `Send to ${selectedClients.length} clients`
           }
           onPress={handleSend}
           loading={sending}

@@ -1,0 +1,151 @@
+{
+  "name": "Firozabad",
+  "profile": [
+    "Firozabad is India's Glass City. Thousands of units and home-based workers produce glass bangles, glassware, decorative items, chandeliers and lighting, and Firozabad bangles are sold in markets across the country. Glass furnaces, bangle joining, decorating and packing employ a very large share of the city's workforce.",
+    "Because Firozabad lies within the Taj Trapezium Zone, factories have shifted to natural gas, and many are modernising products and processes. Shikohabad and Tundla, an important railway junction, are the district's other main towns, and the city's position near Agra connects it to tourist and trade routes."
+  ],
+  "sectors": [
+    "Glass bangles",
+    "Glassware & decor",
+    "Chandeliers & lighting",
+    "Wholesale trade",
+    "Schools",
+    "Clinics"
+  ],
+  "areas": [
+    "Suhag Nagar",
+    "Sadar Bazar",
+    "Jalesar Road",
+    "Kotla Road",
+    "Shikohabad",
+    "Tundla",
+    "Agra Gate",
+    "Kaila Devi"
+  ],
+  "nearby": ["agra", "mathura", "aligarh", "kanpur"],
+  "visit_faq": [
+    "Do you work with Firozabad businesses remotely?",
+    "Yes. Firozabad projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or factory visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Firozabad's glass manufacturers and bangle wholesalers mostly sell through traders, yet retailers, decorators and importers now look for suppliers online. We build catalogue and ecommerce websites for bangle makers, glassware and decor brands, and lighting manufacturers, with wholesale price requests and export enquiry forms, alongside local sites for schools and clinics.",
+      "faq": [
+        "Can a Firozabad bangle maker sell to retailers across India online?",
+        "Yes. We build wholesale catalogue websites with designs, sizes, packing and order forms, so retailers in other states can order directly."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Firozabad glass businesses take repeat orders from retailers and wholesalers nationwide, manage home-based workers who join and decorate bangles, and coordinate dispatch. We build ordering, job work and dealer apps in Hindi.",
+      "faq": [
+        "Can retailers reorder bangle designs through an app?",
+        "Yes. Retailers can browse designs, choose sizes and quantities, and reorder past items."
+      ]
+    },
+    "software-development": {
+      "angle": "Glass production in Firozabad involves furnaces, moulds, many designs and sizes, decoration by home-based workers, breakage and packing. We build custom software for production, design-wise inventory, job work with home workers, breakage tracking and orders.",
+      "faq": [
+        "Can software track bangles sent to home workers for decoration?",
+        "Yes. We record items issued, returned, broken and payments for each worker."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Firozabad's glass products are visual and colourful, so catalogues must show them well, while retailers need quick ordering. We design image-rich catalogues and online stores, and simple Hindi ordering apps.",
+      "faq": [
+        "Can you design a catalogue for hundreds of bangle designs?",
+        "Yes. We design filterable catalogues by colour, style, size and price."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Firozabad glass brands can reach retailers, event decorators, interior designers and buyers across India and abroad. We run Instagram, Google Shopping and B2B portal campaigns, and local SEO for Firozabad schools, clinics and shops.",
+      "faq": [
+        "Can Instagram help sell Firozabad glassware?",
+        "Yes. Visual products perform well on Instagram, and targeted ads reach decorators and buyers."
+      ]
+    },
+    "content-creation": {
+      "angle": "Firozabad's glass furnaces and bangle-making process are visually striking. We create product photography, manufacturing videos and reels for glass brands, and content for local businesses.",
+      "faq": [
+        "Can you photograph glassware without reflections?",
+        "Yes. We use professional lighting setups to photograph glass accurately."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Firozabad's online catalogues and stores need to stay updated with new designs and prices. We provide hosting, backups, security, SSL and regular product updates.",
+      "faq": [
+        "Can you upload new bangle designs every season?",
+        "Yes. Product updates are part of maintenance."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Firozabad's schools serve children from glass-working families across the city, Shikohabad and Tundla, where many parents work long furnace shifts. Our school software manages admissions, fees, attendance and exams, and sends SMS updates that work on any phone, so parents on shift still get notices.",
+      "faq": [
+        "Can parents without smartphones get updates?",
+        "Yes. SMS updates work on any phone."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching centres in Firozabad and Shikohabad prepare students for NEET, JEE, UP Police, railway and teacher exams. Our academy software manages enquiries, batches across branches, fee instalments, attendance and mock tests, giving local institutes the same tools as Agra and Kanpur coaching.",
+      "faq": [
+        "Can we manage centres in Firozabad and Shikohabad?",
+        "Yes. Multiple branches are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Firozabad treat glass workers for burns, eye strain and respiratory problems linked to furnace work, along with families from Shikohabad and Tundla. Our clinic software manages appointments, patient histories, prescriptions and billing, and makes it easy to follow up recurring treatments.",
+      "faq": [
+        "Can we track recurring treatments for workers?",
+        "Yes. Patient histories and follow-ups are recorded."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Firozabad, Shikohabad and Tundla serve young people from glass-working families, students and recruitment aspirants. Our gym software runs on a phone, tracking memberships, renewals, cash and UPI payments and attendance, and sends reminders before plans expire so members do not drift away.",
+      "faq": [
+        "Can we manage the gym on a phone?",
+        "Yes. All features work on mobile."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Firozabad hotels host bangle and glassware buyers from across India, traders, travellers changing at Tundla junction and wedding guests. Our hotel software handles quick check-ins with ID capture, buyer group stays, room and restaurant billing and housekeeping, and suits small hotels run from one front desk.",
+      "faq": [
+        "Can we manage buyer group stays?",
+        "Yes. Group bookings are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Firozabad and Shikohabad serve students preparing for UP Police, UPSSSC, teacher and university exams, many from families in the glass trade. Our library software manages seat allocation by shift, monthly fees, entry records and book issue, and sends automatic fee reminders.",
+      "faq": [
+        "Can we send fee reminders?",
+        "Yes. Automatic reminders are sent."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Firozabad transporters carry fragile glass bangles, glassware and chandeliers to markets across India, where packing and breakage claims decide profit. Our transport software records consignments, packing, breakage on delivery, fuel and freight, so you can settle claims with buyers and see which routes cause losses.",
+      "faq": [
+        "Can we record breakage during transport?",
+        "Yes. Breakage can be recorded per consignment for claims."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Firozabad's glass factories run furnaces around the clock with rotating shifts, and home-based workers join and decorate bangles on piece rates. Our attendance software handles shift rosters, biometric attendance, night shifts and overtime, and calculates piece-rate wages for home workers.",
+      "faq": [
+        "Can we manage 24-hour furnace shifts?",
+        "Yes. Rotating shifts and night shifts are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Firozabad supply kirana shops in the city, Shikohabad, Tundla, Sirsaganj and surrounding villages. Our FMCG software manages stock, salesman orders by route, schemes and retailer credit limits, and shows each salesman's orders and collections every evening.",
+      "faq": [
+        "Can we track salesman orders?",
+        "Yes. Orders are recorded by salesman and route."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Firozabad glass businesses get enquiries from bangle retailers, event decorators, hotels buying chandeliers, importers and B2B portals, often in large volumes before wedding and festival seasons. Our lead management software organises every enquiry, tags it by product and buyer type, assigns follow-ups and tracks samples and orders.",
+      "faq": [
+        "Can we track export enquiries?",
+        "Yes. Export leads can be tracked separately."
+      ]
+    }
+  }
+}

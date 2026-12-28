@@ -1,0 +1,154 @@
+{
+  "name": "Bankura",
+  "profile": [
+    "Bankura, in western Bengal, is famous for its terracotta: the Bankura horse is a symbol of Bengali craft, and the temples of Bishnupur, built by the Malla kings, are among India's finest terracotta monuments. Bishnupur is also known for its Baluchari saris and its own school of classical music.",
+    "The district is largely agricultural, with red laterite soil, forests in the south-west and the Mukutmanipur dam on the Kangsabati river. Bankura town is a centre for trade, education and healthcare, with Bankura Sammilani Medical College serving the region.",
+    "Bankura's economy is closely tied to its crafts and tourism. Panchmura village is the home of the Bankura terracotta horse, Bishnupur's Rasmancha and Jor Bangla temples draw visitors throughout the year, and the Bishnupur Mela in December brings crowds from Kolkata. Susunia hill is a popular trekking and rock-climbing spot. Most local customers prefer Bengali, many artisans are small family units, and businesses here benefit from simple online stores, WhatsApp ordering and tools that handle piece-rate payments."
+  ],
+  "sectors": [
+    "Handicrafts & terracotta",
+    "Handloom & Baluchari",
+    "Agriculture",
+    "Tourism",
+    "Education",
+    "Healthcare"
+  ],
+  "areas": [
+    "Machantala",
+    "Lalbazar",
+    "Nutanchati",
+    "Kenduadihi",
+    "Pathakpara",
+    "Bishnupur",
+    "Sonamukhi",
+    "Khatra",
+    "Mukutmanipur",
+    "Panchmura"
+  ],
+  "nearby": ["durgapur", "bardhaman", "medinipur", "asansol"],
+  "visit_faq": [
+    "Do you work with Bankura businesses remotely?",
+    "Yes. Bankura projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Bankura's terracotta artisans, Baluchari weavers and craft sellers can reach buyers across India and abroad online, while the town's schools, clinics and shops serve the district. We build online stores for terracotta and Baluchari sellers, tourism sites for Bishnupur and Mukutmanipur, and local business sites.",
+      "faq": [
+        "Can Bankura terracotta artisans sell online?",
+        "Yes. An online store with product photos, artisan stories, shipping and payments lets them sell across India and abroad."
+      ]
+    },
+    "app-development": {
+      "angle": "Bankura's craft sellers, students and patients use apps more and more. We build Android and iOS apps for craft stores, schools, clinics and tour operators.",
+      "faq": [
+        "Can a Bishnupur tour operator get a booking app?",
+        "Yes. Tourists book temple tours, guides and stays."
+      ]
+    },
+    "software-development": {
+      "angle": "Bankura craft cooperatives and traders manage inventory, artisans, orders and payments. We build custom software for these workflows.",
+      "faq": [
+        "Can you build software for a Bankura craft cooperative?",
+        "Yes. Artisans, inventory, orders and payments in one system."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Bankura businesses can reach buyers far beyond the district. We run SEO, Google Ads, Meta ads and marketplace listings for crafts, and local campaigns for services.",
+      "faq": [
+        "Can digital marketing sell Baluchari saris nationally?",
+        "Yes. Instagram, Facebook and search ads reach saree buyers across India."
+      ]
+    },
+    "content-creation": {
+      "angle": "Bankura content can show terracotta temples, artisans at work, Baluchari weaving and Mukutmanipur. We shoot reels, product shoots and craft stories.",
+      "faq": [
+        "Can you shoot Baluchari saree catalogues?",
+        "Yes. Product and model shoots for online sales."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Bankura users often prefer Bengali. We design simple, Bengali-first interfaces.",
+      "faq": [
+        "Do you design craft e-commerce sites?",
+        "Yes. Clean, image-led designs that show crafts well."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Bankura online stores need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you maintain an online craft store?",
+        "Yes. Products, orders and payments are kept working."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Bankura's schools serve the town and villages across a large district, from Bishnupur to Khatra, many teaching in Bengali medium. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by Bengali SMS, which reaches families without smartphones.",
+      "faq": [
+        "Can Bankura schools send Bengali SMS?",
+        "Yes. Messages go in Bengali."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Bankura coaching centres prepare students for WBJEE, NEET, WBCS, SSC and banking exams, and Bishnupur has music schools rooted in its gharana. Our academy software manages enquiries, batches, fees, attendance and tests, and suits music schools too.",
+      "faq": [
+        "Can Bishnupur music schools use this software?",
+        "Yes. Batches, fees and attendance are managed."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Bankura clinics serve patients from across the district, many travelling far for specialists near the medical college. Our clinic software manages advance appointments, tokens, records, prescriptions and billing, with SMS reminders.",
+      "faq": [
+        "Can Bankura clinics manage patients from Khatra?",
+        "Yes. Advance booking and reminders help patients who travel."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Bankura's gyms serve students, young professionals and recruitment aspirants. Our gym software manages memberships, renewals, payments and attendance from a phone.",
+      "faq": [
+        "Can Bankura gyms track renewals?",
+        "Yes. Renewals and dues are tracked."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Bankura's hotels and lodges in Bishnupur and Mukutmanipur host tourists from Kolkata, especially in winter and during the Bishnupur Mela. Our hotel software handles bookings, seasonal rates, packages, billing and housekeeping.",
+      "faq": [
+        "Can Bishnupur lodges set winter rates?",
+        "Yes. Seasonal rates apply automatically."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Bankura serve students preparing for WBCS, SSC, police and banking exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Bankura reading rooms manage seats?",
+        "Yes. Seats, shifts and fees are tracked."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Bankura transporters carry stone, paddy and goods, and tour operators run vehicles to Bishnupur and Mukutmanipur. Our transport software records trips, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can Bankura tour operators manage bookings?",
+        "Yes. Bookings, drivers and payments are managed."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Bankura craft workshops, rice mills and clinics employ staff on different arrangements, including piece-rate artisans. Our attendance software handles daily, monthly and piece-rate wages.",
+      "faq": [
+        "Can artisans be paid by piece rate?",
+        "Yes. Piece-rate wages are calculated automatically."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Bankura distributors supply shops across a large rural district. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Bankura distributors plan rural beats?",
+        "Yes. Rural beats and mobile orders are supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Bankura craft sellers, schools and tour operators get enquiries from many channels. Our lead management software organises enquiries and tracks follow-ups.",
+      "faq": [
+        "Can craft sellers track bulk order enquiries?",
+        "Yes. Each enquiry is tracked until the order."
+      ]
+    }
+  }
+}

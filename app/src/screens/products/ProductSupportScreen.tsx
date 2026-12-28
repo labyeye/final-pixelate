@@ -60,8 +60,23 @@ const ProductSupportScreen = () => {
 
   const patch = useMutation({
     mutationFn: (updates: any) => productsAPI.updateTicket(selectedId!, updates),
-    onSuccess: () => qc.invalidateQueries({ queryKey: key }),
-    onError: (e: any) => Alert.alert('Error', apiError(e, 'Update failed')),
+    // a new status shows now; it goes back if the server refuses
+    onMutate: async (updates: any) => {
+      if (!updates.status) return undefined;
+      await qc.cancelQueries({ queryKey: key });
+      const setStatus = (status: string) =>
+        qc.setQueryData<any[]>(key, list =>
+          list?.map(t => (t._id === selectedId ? { ...t, status } : t)),
+        );
+      const before = selected?.status;
+      setStatus(updates.status);
+      return { undo: () => setStatus(before) };
+    },
+    onError: (e: any, _updates, ctx) => {
+      ctx?.undo();
+      Alert.alert('Error', apiError(e, 'Update failed'));
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: key }),
   });
 
   const changeStatus = (status: string) =>
@@ -114,7 +129,7 @@ const ProductSupportScreen = () => {
         keyExtractor={t => t._id}
         contentContainerStyle={styles.content}
         refreshing={isRefetching}
-        onRefresh={refetch}
+        onRefresh={() => void refetch()}
         ListHeaderComponent={
           <>
             <View style={styles.grid}>
@@ -277,7 +292,7 @@ const styles = StyleSheet.create({
   modalHeader: {
     padding: Spacing.base,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+    borderBottomColor: Colors.divider,
     backgroundColor: Colors.card,
   },
   modalTitle: {
@@ -292,7 +307,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     padding: Spacing.sm,
     borderTopWidth: 1,
-    borderTopColor: Colors.border,
+    borderTopColor: Colors.divider,
     backgroundColor: Colors.card,
   },
 });

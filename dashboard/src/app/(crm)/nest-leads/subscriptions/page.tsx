@@ -168,6 +168,8 @@ function statusBadge(status: string, extra?: boolean) {
 
 // ── Page ──────────────────────────────────────────────────────────────────
 
+const BAD = /INACTIVE|CANCELLED|EXPIR|PENDING/;
+
 export default function NestLeadsSubscriptionsPage() {
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -312,14 +314,14 @@ export default function NestLeadsSubscriptionsPage() {
               <IndianRupee className="w-5 h-5" /> Revenue
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={IndianRupee} label="ALL-TIME REVENUE" value={fmtCurrency(ov.revenue.totalAllTime)} sub="all paid invoices" iconVariant="primary" />
-              <StatCard icon={TrendingUp} label="LAST 30 DAYS" value={fmtCurrency(ov.revenue.last30Days)} sub="collected revenue" iconVariant="secondary" />
-              <StatCard icon={Activity} label="MRR" value={fmtCurrency(ov.revenue.mrr)} sub="monthly recurring" iconVariant="primary" />
-              <StatCard icon={CheckCircle2} label="ARR" value={fmtCurrency(ov.revenue.arr)} sub="annualised recurring" iconVariant="secondary" />
+              <StatCard icon={IndianRupee} label="ALL-TIME REVENUE" value={fmtCurrency(ov.revenue.totalAllTime)} history={["revenue", ov.revenue.totalAllTime]} sub="all paid invoices" iconVariant="primary" />
+              <StatCard icon={TrendingUp} label="LAST 30 DAYS" value={fmtCurrency(ov.revenue.last30Days)} history={["revenue-30-days", ov.revenue.last30Days]} sub="collected revenue" iconVariant="secondary" />
+              <StatCard icon={Activity} label="MRR" value={fmtCurrency(ov.revenue.mrr)} history={["mrr", ov.revenue.mrr]} sub="monthly recurring" iconVariant="primary" />
+              <StatCard icon={CheckCircle2} label="ARR" value={fmtCurrency(ov.revenue.arr)} history={["arr", ov.revenue.arr]} sub="annualised recurring" iconVariant="secondary" />
             </div>
             <div className="grid grid-cols-2 gap-4 mt-4">
-              <StatCard icon={Clock} label="MONTHLY PLANS" value={fmtCurrency(ov.revenue.byBillingCycle.monthly.total)} sub={`${ov.revenue.byBillingCycle.monthly.count} subscribers`} iconVariant="primary" />
-              <StatCard icon={Building2} label="YEARLY PLANS" value={fmtCurrency(ov.revenue.byBillingCycle.yearly.total)} sub={`${ov.revenue.byBillingCycle.yearly.count} subscribers`} iconVariant="secondary" />
+              <StatCard icon={Clock} label="MONTHLY PLANS" value={fmtCurrency(ov.revenue.byBillingCycle.monthly.total)} history={["monthly-plans", ov.revenue.byBillingCycle.monthly.total]} sub={`${ov.revenue.byBillingCycle.monthly.count} subscribers`} iconVariant="primary" />
+              <StatCard icon={Building2} label="YEARLY PLANS" value={fmtCurrency(ov.revenue.byBillingCycle.yearly.total)} history={["yearly-plans", ov.revenue.byBillingCycle.yearly.total]} sub={`${ov.revenue.byBillingCycle.yearly.count} subscribers`} iconVariant="secondary" />
             </div>
           </div>
 
@@ -330,14 +332,14 @@ export default function NestLeadsSubscriptionsPage() {
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
               {[
-                { label: "TOTAL TENANTS", value: fmt(ov.tenants.total), icon: Building2 },
-                { label: "ACTIVE", value: fmt(ov.tenants.active), icon: CheckCircle2 },
-                { label: "ON TRIAL", value: fmt(ov.tenants.trial), icon: Clock },
-                { label: "INACTIVE", value: fmt(ov.tenants.inactive), icon: XCircle },
-                { label: "NEW (7 DAYS)", value: fmt(ov.tenants.newLast7Days), icon: TrendingUp },
-                { label: "NEW (30 DAYS)", value: fmt(ov.tenants.newLast30Days), icon: Activity },
-              ].map(({ label, value, icon }, i) => (
-                <StatCard key={label} icon={icon} label={label} value={value} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
+                { label: "TOTAL TENANTS", value: fmt(ov.tenants.total), history: ["tenants-total", ov.tenants.total] as [string, number], icon: Building2 },
+                { label: "ACTIVE", value: fmt(ov.tenants.active), history: ["tenants-active", ov.tenants.active] as [string, number], icon: CheckCircle2 },
+                { label: "ON TRIAL", value: fmt(ov.tenants.trial), history: ["tenants-trial", ov.tenants.trial] as [string, number], icon: Clock },
+                { label: "INACTIVE", value: fmt(ov.tenants.inactive), history: ["tenants-inactive", ov.tenants.inactive] as [string, number], icon: XCircle },
+                { label: "NEW (7 DAYS)", value: fmt(ov.tenants.newLast7Days), history: ["tenants-newLast7Days", ov.tenants.newLast7Days] as [string, number], icon: TrendingUp },
+                { label: "NEW (30 DAYS)", value: fmt(ov.tenants.newLast30Days), history: ["tenants-newLast30Days", ov.tenants.newLast30Days] as [string, number], icon: Activity },
+              ].map(({ label, value, icon, history }, i) => (
+                <StatCard key={label} icon={icon} label={label} value={value} history={history} upIsBad={BAD.test(label)} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
               ))}
             </div>
           </div>
@@ -349,16 +351,16 @@ export default function NestLeadsSubscriptionsPage() {
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { label: "ACTIVE", value: ov.subscriptions.active, icon: CheckCircle2 },
-                { label: "TRIAL", value: ov.subscriptions.trial, icon: Clock },
-                { label: "CANCELLED", value: ov.subscriptions.cancelled, icon: XCircle },
-                { label: "PENDING RENEWAL", value: ov.subscriptions.pendingRenewal, icon: AlertTriangle },
-                { label: "EXPIRING IN 7 DAYS", value: ov.subscriptions.expiringIn7Days, icon: AlertTriangle },
-                { label: "EXPIRING IN 30 DAYS", value: ov.subscriptions.expiringIn30Days, icon: Clock },
-                { label: "EXPIRED", value: ov.subscriptions.expired, icon: XCircle },
-                { label: "TOTAL", value: ov.subscriptions.total, icon: Activity },
-              ].map(({ label, value, icon }, i) => (
-                <StatCard key={label} icon={icon} label={label} value={fmt(value)} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
+                { label: "ACTIVE", value: ov.subscriptions.active, history: ["subscriptions-active", ov.subscriptions.active] as [string, number], icon: CheckCircle2 },
+                { label: "TRIAL", value: ov.subscriptions.trial, history: ["subscriptions-trial", ov.subscriptions.trial] as [string, number], icon: Clock },
+                { label: "CANCELLED", value: ov.subscriptions.cancelled, history: ["subscriptions-cancelled", ov.subscriptions.cancelled] as [string, number], icon: XCircle },
+                { label: "PENDING RENEWAL", value: ov.subscriptions.pendingRenewal, history: ["subscriptions-pendingRenewal", ov.subscriptions.pendingRenewal] as [string, number], icon: AlertTriangle },
+                { label: "EXPIRING IN 7 DAYS", value: ov.subscriptions.expiringIn7Days, history: ["subscriptions-expiringIn7Days", ov.subscriptions.expiringIn7Days] as [string, number], icon: AlertTriangle },
+                { label: "EXPIRING IN 30 DAYS", value: ov.subscriptions.expiringIn30Days, history: ["subscriptions-expiringIn30Days", ov.subscriptions.expiringIn30Days] as [string, number], icon: Clock },
+                { label: "EXPIRED", value: ov.subscriptions.expired, history: ["subscriptions-expired", ov.subscriptions.expired] as [string, number], icon: XCircle },
+                { label: "TOTAL", value: ov.subscriptions.total, history: ["subscriptions-total", ov.subscriptions.total] as [string, number], icon: Activity },
+              ].map(({ label, value, icon, history }, i) => (
+                <StatCard key={label} icon={icon} label={label} value={fmt(value)} history={history} upIsBad={BAD.test(label)} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
               ))}
             </div>
           </div>
@@ -370,12 +372,12 @@ export default function NestLeadsSubscriptionsPage() {
             </h2>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                { label: "TOTAL TEAM MEMBERS", value: fmt(ov.teamMembers.total), icon: Users },
-                { label: "ACTIVE", value: fmt(ov.teamMembers.active), icon: CheckCircle2 },
-                { label: "AVG PER TENANT", value: String(ov.teamMembers.avgPerTenant), icon: Activity },
-                { label: "LARGEST TENANT", value: fmt(ov.teamMembers.maxInOneTenant), icon: Building2 },
-              ].map(({ label, value, icon }, i) => (
-                <StatCard key={label} icon={icon} label={label} value={value} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
+                { label: "TOTAL TEAM MEMBERS", value: fmt(ov.teamMembers.total), history: ["teamMembers-total", ov.teamMembers.total] as [string, number], icon: Users },
+                { label: "ACTIVE", value: fmt(ov.teamMembers.active), history: ["teamMembers-active", ov.teamMembers.active] as [string, number], icon: CheckCircle2 },
+                { label: "AVG PER TENANT", value: String(ov.teamMembers.avgPerTenant), history: ["teamMembers-avgPerTenant", ov.teamMembers.avgPerTenant] as [string, number], icon: Activity },
+                { label: "LARGEST TENANT", value: fmt(ov.teamMembers.maxInOneTenant), history: ["teamMembers-maxInOneTenant", ov.teamMembers.maxInOneTenant] as [string, number], icon: Building2 },
+              ].map(({ label, value, icon, history }, i) => (
+                <StatCard key={label} icon={icon} label={label} value={value} history={history} upIsBad={BAD.test(label)} iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
               ))}
             </div>
           </div>
@@ -387,11 +389,11 @@ export default function NestLeadsSubscriptionsPage() {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {[
-                { label: "LEADS CAPTURED", value: ov.activity.leadsCapturedLast30Days, icon: TrendingUp },
-                { label: "CAMPAIGNS LAUNCHED", value: ov.activity.campaignsLaunchedLast30Days, icon: Activity },
-                { label: "QUOTATIONS CREATED", value: ov.activity.quotationsCreatedLast30Days, icon: IndianRupee },
-              ].map(({ label, value, icon }, i) => (
-                <StatCard key={label} icon={icon} label={label} value={fmt(value)} sub="last 30 days" iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
+                { label: "LEADS CAPTURED", value: ov.activity.leadsCapturedLast30Days, history: ["activity-leadsCapturedLast30Days", ov.activity.leadsCapturedLast30Days] as [string, number], icon: TrendingUp },
+                { label: "CAMPAIGNS LAUNCHED", value: ov.activity.campaignsLaunchedLast30Days, history: ["activity-campaignsLaunchedLast30Days", ov.activity.campaignsLaunchedLast30Days] as [string, number], icon: Activity },
+                { label: "QUOTATIONS CREATED", value: ov.activity.quotationsCreatedLast30Days, history: ["activity-quotationsCreatedLast30Days", ov.activity.quotationsCreatedLast30Days] as [string, number], icon: IndianRupee },
+              ].map(({ label, value, icon, history }, i) => (
+                <StatCard key={label} icon={icon} label={label} value={fmt(value)} history={history} upIsBad={BAD.test(label)} sub="last 30 days" iconVariant={i % 2 === 0 ? "primary" : "secondary"} />
               ))}
             </div>
           </div>

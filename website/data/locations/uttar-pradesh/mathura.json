@@ -1,0 +1,152 @@
+{
+  "name": "Mathura",
+  "profile": [
+    "Mathura is revered as the birthplace of Lord Krishna, and together with Vrindavan, Gokul, Govardhan, Nandgaon and Barsana it forms the Braj region, one of India's busiest pilgrimage circuits. Janmashtami, the Lathmar Holi of Barsana and Nandgaon, and the Govardhan parikrama bring enormous crowds, and Vrindavan's temples, including ISKCON, draw devotees from around the world.",
+    "Beyond pilgrimage, Mathura has a large Indian Oil refinery, a traditional sari printing and dyeing industry, and is famous for its pedas. Its location on the Delhi-Agra corridor and Yamuna Expressway has brought new hotels, ashrams, housing projects and retail to Mathura and Vrindavan."
+  ],
+  "sectors": [
+    "Pilgrimage & temples",
+    "Hotels, ashrams & dharamshalas",
+    "Refinery & suppliers",
+    "Sari printing",
+    "Sweets (peda)",
+    "Real estate (Vrindavan)"
+  ],
+  "areas": [
+    "Vrindavan",
+    "Krishna Nagar",
+    "Holi Gate",
+    "Govardhan",
+    "Barsana",
+    "Gokul",
+    "Kosi Kalan",
+    "Refinery Nagar",
+    "Raman Reti"
+  ],
+  "nearby": ["agra", "aligarh", "noida", "firozabad", "ghaziabad"],
+  "visit_faq": [
+    "Do you work with Mathura and Vrindavan businesses remotely?",
+    "Yes. Mathura projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects or festival shoots, we plan in-person visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Pilgrims plan Braj visits around Janmashtami, Holi and the parikrama, and many search weeks ahead for stays, darshan timings and guides. We build multilingual booking websites for hotels, ashrams, dharamshalas and tour operators in Mathura and Vrindavan, donation-ready sites for temples and trusts, online stores for peda and puja products, and local websites for schools and clinics.",
+      "faq": [
+        "Can a Vrindavan ashram take room bookings and donations online?",
+        "Yes. We build websites with room booking, online donations with receipts, event calendars and contact options for devotees in India and abroad."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps can guide pilgrims through the Braj circuit, manage bookings for stays, vehicles and guides, stream aarti and events from temples, and help sari printers and sweet makers take orders. We build Android and iOS apps with Hindi, English and other languages for devotees from abroad.",
+      "faq": [
+        "Can a temple trust stream aarti through an app?",
+        "Yes. We build apps with live streaming, event schedules, donations and notifications for devotees."
+      ]
+    },
+    "software-development": {
+      "angle": "Temples, trusts, ashrams and hotels in Braj manage donations, bookings, kitchens and staff, while refinery suppliers and sari printing units manage orders and production. We build custom software for donation and receipt management, booking and room allocation, and production and inventory.",
+      "faq": [
+        "Can software manage temple donations and 80G receipts?",
+        "Yes. We build donation systems that record donations, generate receipts and produce reports for accounts and compliance."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Braj's digital users include elderly devotees, families and international followers of Vrindavan's temples. We design calm, respectful interfaces with large text, multilingual options and simple booking and donation flows.",
+      "faq": [
+        "Can you design a donation flow that works for elderly devotees?",
+        "Yes. We keep it to a few clear steps with large buttons and familiar payment options like UPI."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Mathura and Vrindavan businesses compete for pilgrims from across India and abroad, especially around Janmashtami, Holi and Kartik. We run search and social campaigns, Google Business Profile optimisation and review strategies for hotels, ashrams, tour operators and sweet shops, timed around Braj's festival calendar.",
+      "faq": [
+        "When should Vrindavan hotels advertise for Holi?",
+        "Six to eight weeks before, when families and groups start planning their trips."
+      ]
+    },
+    "content-creation": {
+      "angle": "Braj offers vivid content: temple aartis, Lathmar Holi, the parikrama and Vrindavan's lanes. We create respectful festival and temple content, hotel and ashram videos, and product content for peda makers and sari printers.",
+      "faq": [
+        "Can you shoot Holi content in Barsana?",
+        "Yes. We plan festival shoots carefully and create content suitable for websites and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Braj booking and donation websites must stay online and secure during festival peaks. We provide scalable hosting, payment monitoring, backups, security, SSL and quick updates to festival schedules and offers.",
+      "faq": [
+        "Can our website handle the Janmashtami traffic spike?",
+        "Yes. Scalable hosting and caching keep it fast during festival peaks."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Mathura's schools serve families in the city, Vrindavan, Refinery Nagar and surrounding villages. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can we manage holidays around Braj festivals?",
+        "Yes. Holiday calendars and notices can be shared with parents in advance."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Mathura's academies include coaching institutes, Sanskrit and Vedic schools, and music and dance academies teaching devotional arts. Our academy software manages enquiries, batches, fees, attendance and progress for all of these.",
+      "faq": [
+        "Can a kirtan or music academy use the software?",
+        "Yes. Classes, teachers, fees and attendance can be configured for arts academies."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Mathura and Vrindavan serve local residents, elderly devotees who live in Vrindavan and pilgrims who need care during visits. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can we keep records for long-staying elderly devotees?",
+        "Yes. Patient histories and follow-ups can be tracked over time."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Mathura's gyms and yoga centres serve local residents and visitors seeking wellness. Our gym software manages memberships, classes, renewals and payments.",
+      "faq": [
+        "Can we sell yoga class passes to visitors?",
+        "Yes. Drop-in and short passes are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Mathura and Vrindavan have hundreds of hotels, guesthouses, ashrams and dharamshalas that are packed during festivals and quieter between them. Our hotel software handles bookings, group allocations, OTA channels, foreign guest records, donations and housekeeping.",
+      "faq": [
+        "Can we manage large pilgrim groups during Janmashtami?",
+        "Yes. Group bookings and room allocations are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Mathura serve students preparing for exams, and temple and ashram libraries hold religious texts. Our library software manages seats, shifts, fees and book catalogues.",
+      "faq": [
+        "Can we catalogue Sanskrit and Hindi religious texts?",
+        "Yes. Books can be catalogued in any language."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Braj's transport businesses include pilgrim buses and taxis for parikrama and circuit tours, and goods transporters linked to the refinery and local industry. Our transport software tracks bookings, trips, vehicles, drivers, fuel and billing.",
+      "faq": [
+        "Can we manage Braj circuit tour vehicles?",
+        "Yes. Tours, vehicles, drivers and payments can be managed."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Hotels, ashrams, temples, schools and refinery contractors in Mathura employ staff on shifts and seasonal contracts. Our attendance software records attendance, handles shifts and leave, and produces salary reports.",
+      "faq": [
+        "Can we track festival-season temporary staff?",
+        "Yes. Seasonal staff can be tracked separately."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Mathura distributors supply retailers, temple shops and sweet sellers across the Braj region, with demand spikes at festivals. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries.",
+      "faq": [
+        "Can we plan stock for festivals?",
+        "Yes. Past festival sales help plan stock."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Mathura businesses receive enquiries from pilgrims, devotees abroad, tour groups and local customers. Our lead management software organises all enquiries, assigns follow-ups and tracks bookings.",
+      "faq": [
+        "Can we track group booking enquiries?",
+        "Yes. Group enquiries can be tracked with dates and sizes."
+      ]
+    }
+  }
+}

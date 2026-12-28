@@ -1,5 +1,6 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import {
+  Alert,
   View,
   Text,
   StyleSheet,
@@ -9,9 +10,10 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useQuery } from '@tanstack/react-query';
-import { Card, Row, LoadingSpinner, EmptyState, SearchBar } from '../../components/common';
+import { Button, Card, Row, LoadingSpinner, EmptyState, SearchBar } from '../../components/common';
 import { Colors, Typography, Spacing, Border } from '../../theme';
 import apiClient from '../../api/client';
+import { isoDay, showError } from '../../utils';
 
 const STATUS_CONFIG: Record<string, { label: string; color: string }> = {
   sent: { label: 'Sent', color: Colors.warning },
@@ -19,8 +21,6 @@ const STATUS_CONFIG: Record<string, { label: string; color: string }> = {
   read: { label: 'Read', color: Colors.success },
   failed: { label: 'Failed', color: Colors.destructive },
 };
-
-const STATUSES = ['all', 'sent', 'delivered', 'read', 'failed'];
 
 function formatTs(iso?: string) {
   if (!iso) return '—';
@@ -49,6 +49,24 @@ const WhatsAppWebhookScreen = () => {
     refetchInterval: autoRefresh ? 10000 : false,
   });
 
+  const [counting, setCounting] = useState(false);
+  const count = async () => {
+    setCounting(true);
+    try {
+      const { data } = await apiClient.post(
+        '/whatsapp/webhook-sync',
+        { from: isoDay(new Date(Date.now() - 30 * 864e5)), to: isoDay(new Date()) },
+        { timeout: 60000 },
+      );
+      Alert.alert('Last 30 days', `${data.sent ?? 0} sent, ${data.received ?? 0} received, ${data.invoices ?? 0} invoices.`);
+      refetch();
+    } catch (e) {
+      showError(e, 'Could not count');
+    } finally {
+      setCounting(false);
+    }
+  };
+
   const arr = Array.isArray(entries) ? entries : [];
 
   const filtered = arr.filter((e: any) => {
@@ -67,8 +85,6 @@ const WhatsAppWebhookScreen = () => {
     return acc;
   }, {});
 
-  const totalEntries = arr.length;
-
   if (isLoading) return <LoadingSpinner />;
 
   return (
@@ -80,7 +96,7 @@ const WhatsAppWebhookScreen = () => {
             onPress={() => setAutoRefresh(v => !v)}
           >
             <Text style={[styles.autoBtnText, autoRefresh && styles.autoBtnTextActive]}>
-              {autoRefresh ? 'AUTO: ON' : 'AUTO REFRESH'}
+              {autoRefresh ? 'Auto refresh is on' : 'Auto refresh'}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -88,9 +104,17 @@ const WhatsAppWebhookScreen = () => {
             onPress={() => refetch()}
             disabled={isFetching}
           >
-            <Text style={styles.refreshBtnText}>{isFetching ? 'LOADING...' : 'REFRESH'}</Text>
+            <Text style={styles.refreshBtnText}>{isFetching ? 'Loading' : 'Refresh'}</Text>
           </TouchableOpacity>
         </Row>
+        <Button
+          label="Count last 30 days"
+          size="sm"
+          variant="outline"
+          loading={counting}
+          onPress={count}
+          style={{ marginBottom: Spacing.sm }}
+        />
 
         <Row gap={6} style={{ marginBottom: Spacing.sm }}>
           {(['sent', 'delivered', 'read', 'failed'] as const).map(s => {
@@ -106,7 +130,7 @@ const WhatsAppWebhookScreen = () => {
                 onPress={() => setStatusFilter(statusFilter === s ? 'all' : s)}
               >
                 <Text style={[styles.statValue, { color: cfg.color }]}>{counts[s] ?? 0}</Text>
-                <Text style={styles.statLabel}>{cfg.label.toUpperCase()}</Text>
+                <Text style={styles.statLabel}>{cfg.label}</Text>
               </TouchableOpacity>
             );
           })}
@@ -114,23 +138,10 @@ const WhatsAppWebhookScreen = () => {
 
         <SearchBar value={search} onChangeText={setSearch} placeholder="Search client, invoice, phone..." />
 
-        <View style={styles.filterRow}>
-          {STATUSES.map(s => (
-            <TouchableOpacity
-              key={s}
-              style={[styles.chip, statusFilter === s && styles.chipActive]}
-              onPress={() => setStatusFilter(s)}
-            >
-              <Text style={[styles.chipText, statusFilter === s && styles.chipTextActive]}>
-                {s === 'all' ? 'ALL' : s.toUpperCase()}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
 
         <Text style={styles.count}>
-          {filtered.length} MESSAGE{filtered.length !== 1 ? 'S' : ''}
-          {statusFilter !== 'all' ? ` • ${statusFilter.toUpperCase()}` : ''}
+          {filtered.length} message{filtered.length !== 1 ? 's' : ''}
+          {statusFilter !== 'all' ? ` · ${statusFilter}` : ''}
         </Text>
 
         <FlatList
@@ -138,7 +149,7 @@ const WhatsAppWebhookScreen = () => {
           data={filtered}
           keyExtractor={(item: any, i) => String(item._id || i)}
           refreshControl={
-            <RefreshControl refreshing={isFetching} onRefresh={refetch} />
+            <RefreshControl refreshing={isFetching} onRefresh={() => void refetch()} />
           }
           ListEmptyComponent={
             <EmptyState
@@ -154,13 +165,10 @@ const WhatsAppWebhookScreen = () => {
             const status = item.whatsapp_send_status;
             const cfg = STATUS_CONFIG[status] || { label: status || '—', color: Colors.gray400 };
             const isFailed = status === 'failed';
-            const isRead = status === 'read';
             return (
               <Card
                 style={[
                   styles.card,
-                  isFailed && { borderLeftWidth: 4, borderLeftColor: Colors.destructive },
-                  isRead && { borderLeftWidth: 4, borderLeftColor: Colors.success },
                 ]}
                 shadow="sm"
               >
@@ -171,20 +179,20 @@ const WhatsAppWebhookScreen = () => {
                     <Text style={styles.phone}>{item.phone || '—'}</Text>
                   </View>
                   <View style={[styles.statusBadge, { backgroundColor: cfg.color }]}>
-                    <Text style={styles.statusBadgeText}>{cfg.label.toUpperCase()}</Text>
+                    <Text style={styles.statusBadgeText}>{cfg.label}</Text>
                   </View>
                 </Row>
 
                 <View style={styles.timestampRow}>
                   {item.whatsapp_sent_at && (
                     <View style={styles.tsItem}>
-                      <Text style={styles.tsLabel}>SENT</Text>
+                      <Text style={styles.tsLabel}>Sent</Text>
                       <Text style={styles.tsValue}>{formatTs(item.whatsapp_sent_at)}</Text>
                     </View>
                   )}
                   {item.whatsapp_delivered_at && (
                     <View style={styles.tsItem}>
-                      <Text style={styles.tsLabel}>DELIVERED</Text>
+                      <Text style={styles.tsLabel}>Delivered</Text>
                       <Text style={[styles.tsValue, { color: Colors.primary }]}>
                         {formatTs(item.whatsapp_delivered_at)}
                       </Text>
@@ -192,7 +200,7 @@ const WhatsAppWebhookScreen = () => {
                   )}
                   {item.whatsapp_read_at && (
                     <View style={styles.tsItem}>
-                      <Text style={styles.tsLabel}>READ</Text>
+                      <Text style={styles.tsLabel}>Read</Text>
                       <Text style={[styles.tsValue, { color: Colors.success }]}>
                         {formatTs(item.whatsapp_read_at)}
                       </Text>

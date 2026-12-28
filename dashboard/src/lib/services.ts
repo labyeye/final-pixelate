@@ -1,5 +1,6 @@
 import { getDb } from "@/lib/mongodb";
 import { hashPassword } from "@/lib/auth";
+import { getServiceList, invalidateCached } from "@/lib/cached-data";
 import { ObjectId } from "mongodb";
 
 export function getFinancialYear(date: Date = new Date()): string {
@@ -17,9 +18,9 @@ export async function getCollection(name: string) {
   return db.collection(name);
 }
 
-export async function getClients(projection?: Record<string, 1 | 0>) {
+export async function getClients(projection?: Record<string, 1 | 0>, { skip = 0, limit = 0 } = {}) {
   const col = await getCollection("clients");
-  return col.find({}, { projection }).collation({ locale: "en", strength: 2 }).sort({ name: 1 }).toArray();
+  return col.find({}, { projection }).collation({ locale: "en", strength: 2 }).sort({ name: 1, _id: 1 }).skip(skip).limit(limit).toArray();
 }
 
 export async function createClient(client: any) {
@@ -29,19 +30,19 @@ export async function createClient(client: any) {
 }
 
 export async function getServices() {
-  const col = await getCollection("services");
-  return col.find().collation({ locale: "en", strength: 2 }).sort({ name: 1 }).toArray();
+  return getServiceList();
 }
 
 export async function createService(service: any) {
   const col = await getCollection("services");
   const res = await col.insertOne({ ...service, createdAt: new Date() });
+  invalidateCached("services");
   return { ...service, _id: res.insertedId };
 }
 
-export async function getInventory() {
+export async function getInventory({ skip = 0, limit = 0 } = {}) {
   const col = await getCollection("inventory");
-  return col.find().sort({ createdAt: -1, _id: -1 }).toArray();
+  return col.find().sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit).toArray();
 }
 
 export async function createInventory(item: any) {
@@ -174,6 +175,7 @@ export async function softDeleteById(
   });
 
   const res = await col.deleteOne(filter);
+  invalidateCached(collectionName);
   return res.deletedCount === 1;
 }
 
@@ -233,6 +235,7 @@ export async function restoreFromTrash(trashId: string): Promise<boolean> {
   }
 
   await trash.deleteOne({ _id: trashDoc._id });
+  invalidateCached(trashDoc.originalCollection);
   return true;
 }
 
@@ -267,25 +270,33 @@ async function adjustInventoryQuantities(
   direction: "decrement" | "increment",
 ) {
   if (!Array.isArray(items) || items.length === 0) return;
-  const col = await getCollection("inventory");
+  // Total change per item first, then one bulk write. The new quantity is worked out inside the database, so two
+  // bookings saved at the same moment cannot overwrite each other.
+  const changes = new Map<string, number>();
   for (const it of items) {
-    try {
-      const id = it.inventoryId || it._id || it.id;
-      const qty = Number(it.quantity || 0);
-      if (!id || qty === 0) continue;
-      const hex24 = typeof id === "string" && /^[a-fA-F0-9]{24}$/.test(id);
-      const filter = hex24 ? { _id: new ObjectId(id) } : { id };
-      const doc = await col.findOne(filter);
-      if (!doc) continue;
-      const current = Number(doc.quantityAvailable || 0);
-      const next = direction === "decrement" ? current - qty : current + qty;
-      const status = next > 0 ? "Available" : "Booked";
-      await col.updateOne(filter, {
-        $set: { quantityAvailable: next, status, updatedAt: new Date() },
-      });
-    } catch (e) {
-      console.error("Error adjusting inventory", e);
-    }
+    const id = it.inventoryId || it._id || it.id;
+    const qty = Number(it.quantity || 0);
+    if (!id || !qty) continue;
+    changes.set(String(id), (changes.get(String(id)) ?? 0) + (direction === "decrement" ? -qty : qty));
+  }
+  if (!changes.size) return;
+  try {
+    const col = await getCollection("inventory");
+    const current = { $convert: { input: "$quantityAvailable", to: "double", onError: 0, onNull: 0 } };
+    await col.bulkWrite(
+      [...changes].map(([id, change]) => ({
+        updateOne: {
+          filter: (/^[a-fA-F0-9]{24}$/.test(id) ? { _id: new ObjectId(id) } : { id }) as any,
+          update: [
+            { $set: { quantityAvailable: { $add: [current, change] }, updatedAt: new Date() } },
+            { $set: { status: { $cond: [{ $gt: ["$quantityAvailable", 0] }, "Available", "Booked"] } } },
+          ],
+        },
+      })),
+      { ordered: false },
+    );
+  } catch (e) {
+    console.error("Error adjusting inventory", e);
   }
 }
 
@@ -359,6 +370,21 @@ export async function findById(collectionName: string, id: string) {
   return byCustomId;
 }
 
+/** findById for many ids in one query, keyed by the id that was asked for. */
+export async function findManyByIds(collectionName: string, ids: string[]): Promise<Map<string, any>> {
+  const wanted = [...new Set(ids.filter(Boolean).map(String))];
+  if (!wanted.length) return new Map();
+  const hex = wanted.filter((id) => /^[a-fA-F0-9]{24}$/.test(id));
+  const col = await getCollection(collectionName);
+  const docs = await col
+    .find({ $or: [{ _id: { $in: [...wanted, ...hex.map((id) => new ObjectId(id))] } }, { id: { $in: wanted } }] } as any)
+    .toArray();
+  const byId = new Map<string, any>();
+  for (const doc of docs as any[]) if (doc.id !== undefined) byId.set(String(doc.id), doc);
+  for (const doc of docs as any[]) byId.set(String(doc._id), doc); // _id wins, as in findById
+  return byId;
+}
+
 export async function updateById(
   collectionName: string,
   id: string,
@@ -376,6 +402,7 @@ export async function updateById(
   const hex24 = typeof id === "string" && /^[a-fA-F0-9]{24}$/.test(id);
   if (hex24) {
     await col.updateOne({ _id: new ObjectId(id) }, { $set: updateDoc });
+    invalidateCached(collectionName);
     return findById(collectionName, id);
   }
 
@@ -387,6 +414,7 @@ export async function updateById(
     }
   }
   await col.updateOne({ id: id }, { $set: updateDoc });
+  invalidateCached(collectionName);
   return findById(collectionName, id);
 }
 
@@ -402,7 +430,7 @@ export async function getInvoices() {
 export async function renumberInvoices(_financialYear?: string) {
   const col = await getCollection("invoices");
 
-  const invoices = await col.find({}).sort({ createdAt: 1 }).toArray();
+  const invoices = await col.find({}, { projection: { _id: 1 } }).sort({ createdAt: 1 }).toArray();
   if (!invoices || !invoices.length) return { updated: 0 };
 
   const settingsCol = await getCollection("agencySettings");
@@ -411,12 +439,14 @@ export async function renumberInvoices(_financialYear?: string) {
   const startNum = settings?.invoiceStartNumber ?? 1;
 
   let counter = startNum;
-  for (const inv of invoices) {
-    const padded = String(counter).padStart(4, "0");
-    const invoiceNo = `${prefix}${padded}`;
-    await col.updateOne({ _id: inv._id }, { $set: { invoiceNo } });
-    counter++;
-  }
+  await col.bulkWrite(
+    invoices.map((inv) => ({
+      updateOne: {
+        filter: { _id: inv._id },
+        update: { $set: { invoiceNo: `${prefix}${String(counter++).padStart(4, "0")}` } },
+      },
+    })),
+  );
   await (await getDb()).collection("counters").updateOne(
     { _id: "invoice" } as any,
     { $set: { seq: counter - 1 } },

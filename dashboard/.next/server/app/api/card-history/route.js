@@ -1,0 +1,12 @@
+var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/card-history/route.js")
+R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_0aabe717._.js")
+R.c("server/chunks/[root-of-the-server]__8aa09bc4._.js")
+R.c("server/chunks/c729b_next_064dfbbb._.js")
+R.c("server/chunks/c729b_zod_v3_external_56d5a05a.js")
+R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_9c96537f._.js")
+R.c("server/chunks/c729b_nodemailer_lib_178487d1._.js")
+R.c("server/chunks/c729b_b8117980._.js")
+R.c("server/chunks/[root-of-the-server]__449ef85d._.js")
+R.c("server/chunks/09130_dashboard__next-internal_server_app_api_card-history_route_actions_88a8695a.js")
+R.m(6819)
+module.exports=R.m(6819).exports

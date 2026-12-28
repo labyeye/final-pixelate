@@ -4,7 +4,9 @@ import type { Product } from '../../api';
 export const PRODUCT_NAME: Record<Product, string> = {
   hr: 'Nest HR',
   leads: 'Nest Leads',
+  gym: 'Nest Gym',
   play: 'Nest Academy',
+  care: 'Nest Doc',
 };
 
 export const fmtNum = (n?: number) =>

@@ -1,0 +1,154 @@
+{
+  "name": "Jamshedpur",
+  "profile": [
+    "Jamshedpur, also called Tatanagar, is India's first planned industrial city, built around the Tata Steel works founded in 1907. Tata Motors' plant at Telco, hundreds of auto component and engineering units in the Adityapur industrial area, and companies such as Tata Power and Tinplate make it one of eastern India's most industrial cities.",
+    "The city is known for its well-kept neighbourhoods, Jubilee Park, XLRI and NIT Jamshedpur. Bistupur and Sakchi are its main shopping areas, and its large population of engineers, managers and skilled workers creates steady demand for education, healthcare, fitness and retail."
+  ],
+  "sectors": [
+    "Steel & metals",
+    "Automobile & auto components",
+    "Engineering & fabrication",
+    "Education",
+    "Healthcare",
+    "Retail",
+    "Hospitality"
+  ],
+  "areas": [
+    "Bistupur",
+    "Sakchi",
+    "Kadma",
+    "Sonari",
+    "Mango",
+    "Telco",
+    "Golmuri",
+    "Adityapur",
+    "Jugsalai",
+    "Baridih"
+  ],
+  "nearby": ["chaibasa", "ranchi", "bokaro", "dhanbad"],
+  "visit_faq": [
+    "Do you work with Jamshedpur businesses remotely?",
+    "Yes. Jamshedpur projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Jamshedpur's auto component makers in Adityapur and engineering firms around Tata Steel sell to OEMs and buyers across India, while Bistupur and Sakchi retailers serve a demanding local market. We build B2B websites with capabilities, certifications and product catalogues, along with sites for schools, hospitals and restaurants.",
+      "faq": [
+        "Can an Adityapur auto component supplier get a B2B website?",
+        "Yes. We build sites showing products, machines, quality certifications, clients and RFQ forms, so OEM buyers and purchase teams can assess the supplier quickly."
+      ]
+    },
+    "app-development": {
+      "angle": "Jamshedpur's industrial workforce and families use apps for food, services and school updates, and factories need apps for maintenance, inspection and gate passes. We build Android and iOS apps for retailers, schools, clinics and Adityapur manufacturers, with simple admin panels.",
+      "faq": [
+        "Can a Jamshedpur factory use an app for machine maintenance?",
+        "Yes. Technicians can log breakdowns, scan machine QR codes, record preventive maintenance and attach photos, and managers see machine history on a dashboard."
+      ]
+    },
+    "software-development": {
+      "angle": "Jamshedpur manufacturers deal with work orders, quality checks, vendor schedules and dispatch to OEMs like Tata Motors. We build custom production planning, inventory, quality and dispatch software for Adityapur units, and ERP-style systems for engineering contractors.",
+      "faq": [
+        "Can you build production-tracking software for an Adityapur unit?",
+        "Yes. We build software for orders, production plans, quality checks, inventory and dispatch, so delivery schedules to OEMs are met."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Jamshedpur customers compare options on Google and Instagram before choosing a school, clinic, restaurant or showroom, and Adityapur suppliers need visibility with buyers outside Jharkhand. We run local SEO, Google Ads, Meta ads and B2B lead generation, targeting areas such as Bistupur, Sakchi, Kadma and Sonari.",
+      "faq": [
+        "Can digital marketing help a Jamshedpur B2B supplier find buyers?",
+        "Yes. Search ads, SEO on product keywords, LinkedIn and IndiaMART presence bring enquiries from purchase teams outside Jharkhand."
+      ]
+    },
+    "content-creation": {
+      "angle": "Jamshedpur has strong visual material: Jubilee Park, the Dimna Lake and Dalma hills, factory floors and a lively food scene in Bistupur and Sakchi. We shoot reels, product and factory videos, testimonials and brand films for Jamshedpur businesses.",
+      "faq": [
+        "Can you shoot factory videos for a Jamshedpur manufacturer?",
+        "Yes. We shoot plant tours, machine processes and quality checks to show capability to buyers, following site safety rules."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Jamshedpur's users include engineers and managers used to good corporate software, and shop-floor workers who need simple, large-button screens. We design dashboards, apps and websites suited to both, with clear layouts and short flows.",
+      "faq": [
+        "Can you design shop-floor apps for Jamshedpur factory workers?",
+        "Yes. We design simple screens with large buttons, icons and Hindi labels for operators, plus detailed dashboards for supervisors."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Jamshedpur suppliers, schools and hospitals need websites that stay online and secure, especially when buyers and parents check them. We host and maintain websites with backups, SSL, security updates, uptime monitoring and quick content changes.",
+      "faq": [
+        "Do you maintain websites for Jamshedpur industrial suppliers?",
+        "Yes. We keep catalogues and certificates updated, and keep the site secure, backed up and fast."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Jamshedpur has some of eastern India's best-known schools, from Loyola and Sacred Heart Convent to DBMS and many others in Sonari, Kadma and Telco, and parents expect efficient admissions and communication. Our school software manages admissions, fees, attendance, exams, report cards and buses, and keeps parents informed through an app.",
+      "faq": [
+        "Can Jamshedpur schools share report cards online?",
+        "Yes. Report cards, attendance, homework and notices are shared through the parent app, with fee payment online."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Jamshedpur coaching institutes prepare students for JEE, NEET and Olympiads, and the city also has sports academies with a strong football tradition linked to the Tata Football Academy. Our academy software manages enquiries, batches, fees, attendance and tests, and sports academies can track training sessions and performance.",
+      "faq": [
+        "Can Jamshedpur sports academies use this software?",
+        "Yes. Academies can manage batches, fees, attendance and player progress notes, alongside coaching institutes."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Bistupur, Sakchi, Kadma and Mango serve industrial workers, their families and patients from Seraikela and East Singhbhum villages. Our clinic software manages appointments, records, prescriptions, billing and corporate or insurance patients, and sends follow-up reminders.",
+      "faq": [
+        "Can Jamshedpur clinics manage corporate tie-up patients?",
+        "Yes. The software tags corporate and insurance patients, tracks approvals and produces separate bills."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Jamshedpur's gyms in Bistupur, Kadma, Sonari and Telco serve shift workers, managers and students, and shift timings mean members come at unusual hours. Our gym software supports flexible plans, tracks memberships, renewals, payments and attendance, and sends reminders before plans lapse.",
+      "faq": [
+        "Can gym software handle members who work rotating shifts?",
+        "Yes. Members can visit at any hour within their plan, and attendance and renewals are tracked automatically."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Jamshedpur hotels host steel and auto industry visitors, vendors and auditors, XLRI and NIT families, and wedding guests. Our hotel software handles corporate bookings, OTA sync, GST billing, restaurant and banquet bills and housekeeping.",
+      "faq": [
+        "Can Jamshedpur hotels manage corporate accounts?",
+        "Yes. Corporate rates, credit billing, monthly statements and GST invoices are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Sakchi, Mango and Kadma serve students preparing for SSC, banking, railways, JPSC and engineering entrance exams. Our library software manages seats by shift, fees, entry records and book issue, with automatic fee reminders.",
+      "faq": [
+        "Can Jamshedpur library owners track attendance?",
+        "Yes. Entry and exit can be recorded by QR code or biometric device, along with fees and seat allocation."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Jamshedpur transporters move steel coils, auto components and finished goods for Tata Steel, Tata Motors and Adityapur units across India. Our transport software records consignments, trips, fuel, tolls, driver advances and freight dues, and shows profit per truck.",
+      "faq": [
+        "Can Jamshedpur transporters manage consignments for multiple clients?",
+        "Yes. Consignments, freight rates, billing and payment status are tracked for each client and route."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Adityapur units and Jamshedpur engineering firms run shifts with permanent staff and contract workers supplied by labour contractors. Our attendance software supports biometric devices, shift rosters, overtime and contractor-wise reports.",
+      "faq": [
+        "Can the software produce contractor-wise attendance reports?",
+        "Yes. Attendance and wages can be reported for each labour contractor, which helps with compliance and billing."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Jamshedpur distributors supply kirana shops and supermarkets across the city, Adityapur, Ghatshila, Chandil and Seraikela. Our FMCG software manages stock, salesman orders, schemes, retailer credit and GST billing.",
+      "faq": [
+        "Can Jamshedpur distributors manage schemes and credit?",
+        "Yes. Schemes are applied automatically, and credit limits and outstanding dues are shown before orders are taken."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Jamshedpur businesses get leads from Google, IndiaMART, JustDial and walk-ins, including Adityapur suppliers, schools, builders and showrooms. Our lead management software collects every enquiry in one place, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can an Adityapur supplier track RFQs with lead management software?",
+        "Yes. Each RFQ is logged with product, quantity and quote, and staff are reminded to follow up until the order is won or lost."
+      ]
+    }
+  }
+}

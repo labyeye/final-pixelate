@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearch } from "@/hooks/use-search";
+import { TableRowsSkeleton, ListSkeleton } from "@/components/ui/skeletons";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
@@ -28,9 +30,7 @@ export function PageShell({ title, sub, children }: { title: string; sub: string
 }
 
 const used = (a: any) => { const m = /(\d+)\s*\/\s*(\d+)/.exec(a.usage ?? ""); return m ? [Number(m[1]), Number(m[2])] : null; };
-function matches(a: any, f: Filters, q: string) {
-  const s = q.toLowerCase();
-  if (s && !`${a.name} ${a.email} ${a.phone}`.toLowerCase().includes(s)) return false;
+function matches(a: any, f: Filters) {
   if (f.status && a.status !== f.status) return false;
   if (f.plan && a.plan !== f.plan) return false;
   const left = a.validTill ? (new Date(a.validTill).getTime() - Date.now()) / day : null;
@@ -51,6 +51,7 @@ function matches(a: any, f: Filters, q: string) {
 // One composer for every page: `playbooks` = preset buttons, `single` = pick exactly one customer.
 export function Compose({ playbooks = [], single = false, onSent }: { playbooks?: Playbook[]; single?: boolean; onSent?: () => void }) {
   const [accounts, setAccounts] = useState<any[]>([]);
+  const [loaded, setLoaded] = useState(false); // first load finished
   const [templates, setTemplates] = useState<any[]>([]);
   const [loadErr, setLoadErr] = useState("");
   const [search, setSearch] = useState("");
@@ -69,11 +70,12 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
   const [mailBody, setMailBody] = useState("");
 
   useEffect(() => {
-    apiFetch("/api/product-accounts/hrms").then((r) => r.json()).then((j) => { setAccounts(j.accounts ?? []); if (j.error) setLoadErr(j.error); });
+    apiFetch("/api/product-accounts/hrms").then((r) => r.json()).then((j) => { setAccounts(j.accounts ?? []); if (j.error) setLoadErr(j.error); }).finally(() => setLoaded(true));
     apiFetch("/api/whatsapp-templates?status=APPROVED").then((r) => r.json()).then((j) => setTemplates(Array.isArray(j) ? j : []));
   }, []);
 
-  const filtered = useMemo(() => accounts.filter((a) => matches(a, f, search)), [accounts, f, search]);
+  const found = useSearch(accounts, (a) => `${a.name} ${a.email} ${a.phone}`, search);
+  const filtered = useMemo(() => found.filter((a) => matches(a, f)), [found, f]);
   const tpl = templates.find((t) => t.name === tplName);
   const nVars = tpl ? new Set([...tpl.body.matchAll(/\{\{(\d+)\}\}/g)].map((m: any) => m[1])).size : 0;
   useEffect(() => setParams(Array(nVars).fill("")), [tplName, nVars]);
@@ -174,7 +176,8 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
                 <Badge className="font-bold">{(a.status ?? "").toUpperCase()}</Badge>
               </label>
             ))}
-            {!filtered.length && <p className="p-6 text-center text-sm text-muted-foreground font-semibold">No customers match</p>}
+            {!loaded && <ListSkeleton count={5} />}
+            {loaded && !filtered.length && <p className="p-6 text-center text-sm text-muted-foreground font-semibold">No customers match</p>}
           </div>
         </div>
 
@@ -244,7 +247,8 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
 
 export function Campaigns() {
   const [rows, setRows] = useState<any[]>([]);
-  const load = useCallback(() => apiFetch("/api/nest-hr-wa?view=campaigns").then((r) => r.json()).then((j) => setRows(j.campaigns ?? [])), []);
+  const [ready, setReady] = useState(false); // first load finished
+  const load = useCallback(() => apiFetch("/api/nest-hr-wa?view=campaigns").then((r) => r.json()).then((j) => setRows(j.campaigns ?? [])).finally(() => setReady(true)), []);
   useEffect(() => { load(); }, [load]);
   return (
     <div className="space-y-3">
@@ -260,7 +264,8 @@ export function Campaigns() {
                 <td className="p-3">{c.total}</td><td className="p-3">{c.delivered}</td><td className="p-3">{c.read}</td><td className="p-3 font-bold">{c.replied}</td><td className="p-3">{c.failed}</td><td className="p-3">{c.skipped}</td>
               </tr>
             ))}
-            {!rows.length && <tr><td colSpan={10} className="p-8 text-center text-muted-foreground font-semibold">No campaigns yet</td></tr>}
+            {!ready && <TableRowsSkeleton cols={10} />}
+            {ready && !rows.length && <tr><td colSpan={10} className="p-8 text-center text-muted-foreground font-semibold">No campaigns yet</td></tr>}
           </tbody>
         </table>
       </div>
@@ -270,13 +275,14 @@ export function Campaigns() {
 
 export function Inbox() {
   const [convos, setConvos] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [active, setActive] = useState<any>(null);
   const [thread, setThread] = useState<{ messages: any[]; windowOpen: boolean }>({ messages: [], windowOpen: false });
   const [reply, setReply] = useState("");
   const [err, setErr] = useState("");
   const end = useRef<HTMLDivElement>(null);
 
-  const loadConvos = useCallback(() => apiFetch("/api/nest-hr-wa?view=inbox").then((r) => r.json()).then((j) => setConvos(j.conversations ?? [])), []);
+  const loadConvos = useCallback(() => apiFetch("/api/nest-hr-wa?view=inbox").then((r) => r.json()).then((j) => setConvos(j.conversations ?? [])).finally(() => setReady(true)), []);
   const loadThread = useCallback(async (phone: string) => {
     const j = await apiFetch(`/api/nest-hr-wa?view=thread&phone=${phone}`).then((r) => r.json());
     setThread({ messages: j.messages ?? [], windowOpen: !!j.windowOpen });
@@ -305,7 +311,8 @@ export function Inbox() {
             <div className="text-[10px] text-muted-foreground">{c.accountStatus ?? ""} {c.plan ? `· ${c.plan}` : ""}</div>
           </button>
         ))}
-        {!convos.length && <p className="p-6 text-sm text-muted-foreground font-semibold">No conversations yet</p>}
+        {!ready && <ListSkeleton count={7} />}
+        {ready && !convos.length && <p className="p-6 text-sm text-muted-foreground font-semibold">No conversations yet</p>}
       </div>
       <div className={`flex-col min-h-0 ${active ? "flex" : "hidden md:flex"}`}>
         {!active ? <p className="m-auto text-muted-foreground font-semibold">Select a conversation</p> : (

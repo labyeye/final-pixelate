@@ -19,7 +19,7 @@
     <title>Our Locations | Pixelate Nest</title>
     <meta
       name="description"
-      content="Pixelate Nest offers professional video editing, web development, and app development services across major Indian cities including Delhi, Mumbai, Bangalore."
+      content="Pixelate Nest offers professional content creation, web development, and app development services across major Indian cities including Delhi, Mumbai, Bangalore."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -47,7 +47,7 @@
       type="text/javascript"
     ></script>
     <script type="text/javascript">
-      WebFont.load({
+      WebFontConfig = {
         google: {
           families: [
             "Montserrat:100,100italic,200,200italic,300,300italic,400,400italic,500,500italic,600,600italic,700,700italic,800,800italic,900,900italic",
@@ -55,7 +55,8 @@
             "Lato:100,100italic,300,300italic,400,400italic,700,700italic,900,900italic",
           ],
         },
-      });
+      };
+      if (window.WebFont) WebFont.load(WebFontConfig);
     </script>
     <link
       rel="preload"
@@ -174,7 +175,7 @@
     <meta name="twitter:title" content="Our Locations | Pixelate Nest" />
     <meta
       name="twitter:description"
-      content="Pixelate Nest offers professional video editing, web development, and app development services across major Indian cities including Delhi, Mumbai, Bangalore."
+      content="Pixelate Nest offers professional content creation, web development, and app development services across major Indian cities including Delhi, Mumbai, Bangalore."
     />
     <meta
       name="twitter:image"
@@ -182,7 +183,10 @@
     />
     <meta name="twitter:site" content="@pixelatenest" />
     <meta name="twitter:creator" content="@pixelatenest" />
-      <meta property="og:image" content="https://www.pixelatenest.com/assets/images/logos/Logo_Color.webp" />
+    <meta
+      property="og:image"
+      content="https://www.pixelatenest.com/assets/images/logos/Logo_Color.webp"
+    />
   </head>
 
   <body>
@@ -360,8 +364,8 @@
                               class="services-mega-card"
                             >
                               <img
-                                src="../assets/images/services/nav/video-editing.webp"
-                                alt="Video editing and content creation services"
+                                src="../assets/images/services/nav/content-creation.webp"
+                                alt="Content creation services"
                                 loading="lazy"
                               />
                               <div>
@@ -720,7 +724,7 @@
                   >
                     <p class="hero-subheadline">
                       We Design in India, Developing it worldwide. Your one stop
-                      solution for Video Editing, Web Development, App
+                      solution for Content Creation, Web Development, App
                       Development, and Software Development.
                     </p>
                   </div>
@@ -880,8 +884,7 @@
         <div id="cities-container" class="cities-grid">
           <!-- city-links:start -->
           <h2>Andaman and Nicobar Islands</h2>
-          <a
-            href="../states/andaman-and-nicobar-islands/diglipur.html"
+          <div
             class="city-card"
             ><img
               src="../assets/images/cities/andaman-and-nicobar-islands--diglipur.webp"
@@ -892,10 +895,8 @@
               decoding="async"
             />
             <h3 class="city-title">Diglipur</h3>
-            <div class="city-state">Andaman and Nicobar Islands</div></a
-          >
-          <a
-            href="../states/andaman-and-nicobar-islands/havelock.html"
+            <div class="city-state">Andaman and Nicobar Islands</div></div>
+          <div
             class="city-card"
             ><img
               src="../assets/images/cities/andaman-and-nicobar-islands--havelock.webp"
@@ -906,10 +907,8 @@
               decoding="async"
             />
             <h3 class="city-title">Havelock</h3>
-            <div class="city-state">Andaman and Nicobar Islands</div></a
-          >
-          <a
-            href="../states/andaman-and-nicobar-islands/neil-island.html"
+            <div class="city-state">Andaman and Nicobar Islands</div></div>
+          <div
             class="city-card"
             ><img
               src="../assets/images/cities/andaman-and-nicobar-islands--neil-island.webp"
@@ -920,10 +919,8 @@
               decoding="async"
             />
             <h3 class="city-title">Neil Island</h3>
-            <div class="city-state">Andaman and Nicobar Islands</div></a
-          >
-          <a
-            href="../states/andaman-and-nicobar-islands/port-blair.html"
+            <div class="city-state">Andaman and Nicobar Islands</div></div>
+          <div
             class="city-card"
             ><img
               src="../assets/images/cities/andaman-and-nicobar-islands--port-blair.webp"
@@ -934,10 +931,9 @@
               decoding="async"
             />
             <h3 class="city-title">Port Blair</h3>
-            <div class="city-state">Andaman and Nicobar Islands</div></a
-          >
+            <div class="city-state">Andaman and Nicobar Islands</div></div>
           <h2>Andhra Pradesh</h2>
-          <a href="../states/andhra-pradesh/anantapur.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--anantapur.webp"
               alt="Anantapur"
@@ -947,9 +943,8 @@
               decoding="async"
             />
             <h3 class="city-title">Anantapur</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/chittoor.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--chittoor.webp"
               alt="Chittoor"
@@ -959,9 +954,8 @@
               decoding="async"
             />
             <h3 class="city-title">Chittoor</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/eluru.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--eluru.webp"
               alt="Eluru"
@@ -971,9 +965,8 @@
               decoding="async"
             />
             <h3 class="city-title">Eluru</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/guntur.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--guntur.webp"
               alt="Guntur"
@@ -983,9 +976,8 @@
               decoding="async"
             />
             <h3 class="city-title">Guntur</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/kadapa.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--kadapa.webp"
               alt="Kadapa"
@@ -995,9 +987,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kadapa</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/kakinada.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--kakinada.webp"
               alt="Kakinada"
@@ -1007,9 +998,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kakinada</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/kurnool.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--kurnool.webp"
               alt="Kurnool"
@@ -1019,10 +1009,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kurnool</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a
-            href="../states/andhra-pradesh/machilipatnam.html"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div
             class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--machilipatnam.webp"
@@ -1033,9 +1021,8 @@
               decoding="async"
             />
             <h3 class="city-title">Machilipatnam</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/nellore.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--nellore.webp"
               alt="Nellore"
@@ -1045,9 +1032,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nellore</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/ongole.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--ongole.webp"
               alt="Ongole"
@@ -1057,9 +1043,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ongole</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/rajahmundry.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--rajahmundry.webp"
               alt="Rajahmundry"
@@ -1069,9 +1054,8 @@
               decoding="async"
             />
             <h3 class="city-title">Rajahmundry</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/srikakulam.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--srikakulam.webp"
               alt="Srikakulam"
@@ -1081,9 +1065,8 @@
               decoding="async"
             />
             <h3 class="city-title">Srikakulam</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/tirupati.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--tirupati.webp"
               alt="Tirupati"
@@ -1093,9 +1076,8 @@
               decoding="async"
             />
             <h3 class="city-title">Tirupati</h3>
-            <div class="city-state">Andhra Pradesh</div></a
-          >
-          <a href="../states/andhra-pradesh/vijayawada.html" class="city-card"
+            <div class="city-state">Andhra Pradesh</div></div>
+          <a href="../locations/andhra-pradesh/vijayawada/services/website-development-in-vijayawada.html" class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--vijayawada.webp"
               alt="Vijayawada"
@@ -1108,7 +1090,7 @@
             <div class="city-state">Andhra Pradesh</div></a
           >
           <a
-            href="../states/andhra-pradesh/visakhapatnam.html"
+            href="../locations/andhra-pradesh/visakhapatnam/services/website-development-in-visakhapatnam.html"
             class="city-card"
             ><img
               src="../assets/images/cities/andhra-pradesh--visakhapatnam.webp"
@@ -1122,7 +1104,7 @@
             <div class="city-state">Andhra Pradesh</div></a
           >
           <h2>Arunachal Pradesh</h2>
-          <a href="../states/arunachal-pradesh/along.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/arunachal-pradesh--along.webp"
               alt="Along"
@@ -1132,9 +1114,8 @@
               decoding="async"
             />
             <h3 class="city-title">Along</h3>
-            <div class="city-state">Arunachal Pradesh</div></a
-          >
-          <a href="../states/arunachal-pradesh/bomdila.html" class="city-card"
+            <div class="city-state">Arunachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/arunachal-pradesh--bomdila.webp"
               alt="Bomdila"
@@ -1144,9 +1125,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bomdila</h3>
-            <div class="city-state">Arunachal Pradesh</div></a
-          >
-          <a href="../states/arunachal-pradesh/itanagar.html" class="city-card"
+            <div class="city-state">Arunachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/arunachal-pradesh--itanagar.webp"
               alt="Itanagar"
@@ -1156,10 +1136,8 @@
               decoding="async"
             />
             <h3 class="city-title">Itanagar</h3>
-            <div class="city-state">Arunachal Pradesh</div></a
-          >
-          <a
-            href="../states/arunachal-pradesh/naharlagun.html"
+            <div class="city-state">Arunachal Pradesh</div></div>
+          <div
             class="city-card"
             ><img
               src="../assets/images/cities/arunachal-pradesh--naharlagun.webp"
@@ -1170,9 +1148,8 @@
               decoding="async"
             />
             <h3 class="city-title">Naharlagun</h3>
-            <div class="city-state">Arunachal Pradesh</div></a
-          >
-          <a href="../states/arunachal-pradesh/namsai.html" class="city-card"
+            <div class="city-state">Arunachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/arunachal-pradesh--namsai.webp"
               alt="Namsai"
@@ -1182,9 +1159,8 @@
               decoding="async"
             />
             <h3 class="city-title">Namsai</h3>
-            <div class="city-state">Arunachal Pradesh</div></a
-          >
-          <a href="../states/arunachal-pradesh/pasighat.html" class="city-card"
+            <div class="city-state">Arunachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/arunachal-pradesh--pasighat.webp"
               alt="Pasighat"
@@ -1194,9 +1170,8 @@
               decoding="async"
             />
             <h3 class="city-title">Pasighat</h3>
-            <div class="city-state">Arunachal Pradesh</div></a
-          >
-          <a href="../states/arunachal-pradesh/roing.html" class="city-card"
+            <div class="city-state">Arunachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/arunachal-pradesh--roing.webp"
               alt="Roing"
@@ -1206,9 +1181,8 @@
               decoding="async"
             />
             <h3 class="city-title">Roing</h3>
-            <div class="city-state">Arunachal Pradesh</div></a
-          >
-          <a href="../states/arunachal-pradesh/tawang.html" class="city-card"
+            <div class="city-state">Arunachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/arunachal-pradesh--tawang.webp"
               alt="Tawang"
@@ -1218,9 +1192,8 @@
               decoding="async"
             />
             <h3 class="city-title">Tawang</h3>
-            <div class="city-state">Arunachal Pradesh</div></a
-          >
-          <a href="../states/arunachal-pradesh/tezu.html" class="city-card"
+            <div class="city-state">Arunachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/arunachal-pradesh--tezu.webp"
               alt="Tezu"
@@ -1230,9 +1203,8 @@
               decoding="async"
             />
             <h3 class="city-title">Tezu</h3>
-            <div class="city-state">Arunachal Pradesh</div></a
-          >
-          <a href="../states/arunachal-pradesh/ziro.html" class="city-card"
+            <div class="city-state">Arunachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/arunachal-pradesh--ziro.webp"
               alt="Ziro"
@@ -1242,10 +1214,9 @@
               decoding="async"
             />
             <h3 class="city-title">Ziro</h3>
-            <div class="city-state">Arunachal Pradesh</div></a
-          >
+            <div class="city-state">Arunachal Pradesh</div></div>
           <h2>Assam</h2>
-          <a href="../states/assam/barpeta.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--barpeta.webp"
               alt="Barpeta"
@@ -1255,9 +1226,8 @@
               decoding="async"
             />
             <h3 class="city-title">Barpeta</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/bongaigaon.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--bongaigaon.webp"
               alt="Bongaigaon"
@@ -1267,9 +1237,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bongaigaon</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/dhubri.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--dhubri.webp"
               alt="Dhubri"
@@ -1279,13 +1248,11 @@
               decoding="async"
             />
             <h3 class="city-title">Dhubri</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/dibrugarh.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Dibrugarh</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/diphu.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--diphu.webp"
               alt="Diphu"
@@ -1295,9 +1262,8 @@
               decoding="async"
             />
             <h3 class="city-title">Diphu</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/goalpara.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--goalpara.webp"
               alt="Goalpara"
@@ -1307,9 +1273,8 @@
               decoding="async"
             />
             <h3 class="city-title">Goalpara</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/golaghat.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--golaghat.webp"
               alt="Golaghat"
@@ -1319,9 +1284,8 @@
               decoding="async"
             />
             <h3 class="city-title">Golaghat</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/guwahati.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <a href="../locations/assam/guwahati/services/website-development-in-guwahati.html" class="city-card"
             ><img
               src="../assets/images/cities/assam--guwahati.webp"
               alt="Guwahati"
@@ -1333,7 +1297,7 @@
             <h3 class="city-title">Guwahati</h3>
             <div class="city-state">Assam</div></a
           >
-          <a href="../states/assam/jorhat.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--jorhat.webp"
               alt="Jorhat"
@@ -1343,9 +1307,8 @@
               decoding="async"
             />
             <h3 class="city-title">Jorhat</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/nagaon.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--nagaon.webp"
               alt="Nagaon"
@@ -1355,9 +1318,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nagaon</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/north-lakhimpur.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--north-lakhimpur.webp"
               alt="North Lakhimpur"
@@ -1367,9 +1329,8 @@
               decoding="async"
             />
             <h3 class="city-title">North Lakhimpur</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/silchar.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--silchar.webp"
               alt="Silchar"
@@ -1379,9 +1340,8 @@
               decoding="async"
             />
             <h3 class="city-title">Silchar</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/sivasagar.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--sivasagar.webp"
               alt="Sivasagar"
@@ -1391,9 +1351,8 @@
               decoding="async"
             />
             <h3 class="city-title">Sivasagar</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/tezpur.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--tezpur.webp"
               alt="Tezpur"
@@ -1403,9 +1362,8 @@
               decoding="async"
             />
             <h3 class="city-title">Tezpur</h3>
-            <div class="city-state">Assam</div></a
-          >
-          <a href="../states/assam/tinsukia.html" class="city-card"
+            <div class="city-state">Assam</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/assam--tinsukia.webp"
               alt="Tinsukia"
@@ -1415,14 +1373,12 @@
               decoding="async"
             />
             <h3 class="city-title">Tinsukia</h3>
-            <div class="city-state">Assam</div></a
-          >
+            <div class="city-state">Assam</div></div>
           <h2>Bihar</h2>
-          <a href="../states/bihar/araria.html" class="city-card"
+          <div class="city-card"
             ><h3 class="city-title">Araria</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/arrah.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--arrah.webp"
               alt="Arrah"
@@ -1432,9 +1388,8 @@
               decoding="async"
             />
             <h3 class="city-title">Arrah</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/aurangabad.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--aurangabad.webp"
               alt="Aurangabad"
@@ -1444,13 +1399,11 @@
               decoding="async"
             />
             <h3 class="city-title">Aurangabad</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/banka.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Banka</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/begusarai.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--begusarai.webp"
               alt="Begusarai"
@@ -1460,9 +1413,8 @@
               decoding="async"
             />
             <h3 class="city-title">Begusarai</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/bettiah.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--bettiah.webp"
               alt="Bettiah"
@@ -1472,9 +1424,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bettiah</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/bhabua.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--bhabua.webp"
               alt="Bhabua"
@@ -1484,9 +1435,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bhabua</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/bhagalpur.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--bhagalpur.webp"
               alt="Bhagalpur"
@@ -1496,9 +1446,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bhagalpur</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/bihar-sharif.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--bihar-sharif.webp"
               alt="Bihar Sharif"
@@ -1508,9 +1457,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bihar Sharif</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/buxar.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--buxar.webp"
               alt="Buxar"
@@ -1520,9 +1468,8 @@
               decoding="async"
             />
             <h3 class="city-title">Buxar</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/chhapra.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--chhapra.webp"
               alt="Chhapra"
@@ -1532,9 +1479,8 @@
               decoding="async"
             />
             <h3 class="city-title">Chhapra</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/darbhanga.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--darbhanga.webp"
               alt="Darbhanga"
@@ -1544,9 +1490,8 @@
               decoding="async"
             />
             <h3 class="city-title">Darbhanga</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/gaya.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <a href="../locations/bihar/gaya/services/website-development-in-gaya.html" class="city-card"
             ><img
               src="../assets/images/cities/bihar--gaya.webp"
               alt="Gaya"
@@ -1558,7 +1503,7 @@
             <h3 class="city-title">Gaya</h3>
             <div class="city-state">Bihar</div></a
           >
-          <a href="../states/bihar/gopalganj.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--gopalganj.webp"
               alt="Gopalganj"
@@ -1568,9 +1513,8 @@
               decoding="async"
             />
             <h3 class="city-title">Gopalganj</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/hajipur.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--hajipur.webp"
               alt="Hajipur"
@@ -1580,9 +1524,8 @@
               decoding="async"
             />
             <h3 class="city-title">Hajipur</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/jamui.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--jamui.webp"
               alt="Jamui"
@@ -1592,13 +1535,11 @@
               decoding="async"
             />
             <h3 class="city-title">Jamui</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/jehanabad.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Jehanabad</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/katihar.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--katihar.webp"
               alt="Katihar"
@@ -1608,9 +1549,8 @@
               decoding="async"
             />
             <h3 class="city-title">Katihar</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/khagaria.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--khagaria.webp"
               alt="Khagaria"
@@ -1620,9 +1560,8 @@
               decoding="async"
             />
             <h3 class="city-title">Khagaria</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/kishanganj.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--kishanganj.webp"
               alt="Kishanganj"
@@ -1632,9 +1571,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kishanganj</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/lakhisarai.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--lakhisarai.webp"
               alt="Lakhisarai"
@@ -1644,9 +1582,8 @@
               decoding="async"
             />
             <h3 class="city-title">Lakhisarai</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/madhepura.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--madhepura.webp"
               alt="Madhepura"
@@ -1656,9 +1593,8 @@
               decoding="async"
             />
             <h3 class="city-title">Madhepura</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/madhubani.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--madhubani.webp"
               alt="Madhubani"
@@ -1668,9 +1604,8 @@
               decoding="async"
             />
             <h3 class="city-title">Madhubani</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/motihari.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--motihari.webp"
               alt="Motihari"
@@ -1680,9 +1615,8 @@
               decoding="async"
             />
             <h3 class="city-title">Motihari</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/munger.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--munger.webp"
               alt="Munger"
@@ -1692,9 +1626,8 @@
               decoding="async"
             />
             <h3 class="city-title">Munger</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/muzaffarpur.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <a href="../locations/bihar/muzaffarpur/services/website-development-in-muzaffarpur.html" class="city-card"
             ><img
               src="../assets/images/cities/bihar--muzaffarpur.webp"
               alt="Muzaffarpur"
@@ -1706,7 +1639,7 @@
             <h3 class="city-title">Muzaffarpur</h3>
             <div class="city-state">Bihar</div></a
           >
-          <a href="../states/bihar/nawada.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--nawada.webp"
               alt="Nawada"
@@ -1716,9 +1649,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nawada</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/patna.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <a href="../locations/bihar/patna/services/website-development-in-patna.html" class="city-card"
             ><img
               src="../assets/images/cities/bihar--patna.webp"
               alt="Patna"
@@ -1730,7 +1662,7 @@
             <h3 class="city-title">Patna</h3>
             <div class="city-state">Bihar</div></a
           >
-          <a href="../states/bihar/purnia.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--purnia.webp"
               alt="Purnia"
@@ -1740,9 +1672,8 @@
               decoding="async"
             />
             <h3 class="city-title">Purnia</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/saharsa.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--saharsa.webp"
               alt="Saharsa"
@@ -1752,9 +1683,8 @@
               decoding="async"
             />
             <h3 class="city-title">Saharsa</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/samastipur.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--samastipur.webp"
               alt="Samastipur"
@@ -1764,9 +1694,8 @@
               decoding="async"
             />
             <h3 class="city-title">Samastipur</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/sasaram.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--sasaram.webp"
               alt="Sasaram"
@@ -1776,9 +1705,8 @@
               decoding="async"
             />
             <h3 class="city-title">Sasaram</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/sheikhpura.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--sheikhpura.webp"
               alt="Sheikhpura"
@@ -1788,9 +1716,8 @@
               decoding="async"
             />
             <h3 class="city-title">Sheikhpura</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/sheohar.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--sheohar.webp"
               alt="Sheohar"
@@ -1800,9 +1727,8 @@
               decoding="async"
             />
             <h3 class="city-title">Sheohar</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/sitamarhi.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--sitamarhi.webp"
               alt="Sitamarhi"
@@ -1812,9 +1738,8 @@
               decoding="async"
             />
             <h3 class="city-title">Sitamarhi</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/siwan.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--siwan.webp"
               alt="Siwan"
@@ -1824,9 +1749,8 @@
               decoding="async"
             />
             <h3 class="city-title">Siwan</h3>
-            <div class="city-state">Bihar</div></a
-          >
-          <a href="../states/bihar/supaul.html" class="city-card"
+            <div class="city-state">Bihar</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/bihar--supaul.webp"
               alt="Supaul"
@@ -1836,10 +1760,9 @@
               decoding="async"
             />
             <h3 class="city-title">Supaul</h3>
-            <div class="city-state">Bihar</div></a
-          >
+            <div class="city-state">Bihar</div></div>
           <h2>Chhattisgarh</h2>
-          <a href="../states/chhattisgarh/ambikapur.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/chhattisgarh--ambikapur.webp"
               alt="Ambikapur"
@@ -1849,9 +1772,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ambikapur</h3>
-            <div class="city-state">Chhattisgarh</div></a
-          >
-          <a href="../states/chhattisgarh/bhilai.html" class="city-card"
+            <div class="city-state">Chhattisgarh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/chhattisgarh--bhilai.webp"
               alt="Bhilai"
@@ -1861,9 +1783,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bhilai</h3>
-            <div class="city-state">Chhattisgarh</div></a
-          >
-          <a href="../states/chhattisgarh/bilaspur.html" class="city-card"
+            <div class="city-state">Chhattisgarh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/chhattisgarh--bilaspur.webp"
               alt="Bilaspur"
@@ -1873,9 +1794,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bilaspur</h3>
-            <div class="city-state">Chhattisgarh</div></a
-          >
-          <a href="../states/chhattisgarh/dhamtari.html" class="city-card"
+            <div class="city-state">Chhattisgarh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/chhattisgarh--dhamtari.webp"
               alt="Dhamtari"
@@ -1885,9 +1805,8 @@
               decoding="async"
             />
             <h3 class="city-title">Dhamtari</h3>
-            <div class="city-state">Chhattisgarh</div></a
-          >
-          <a href="../states/chhattisgarh/durg.html" class="city-card"
+            <div class="city-state">Chhattisgarh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/chhattisgarh--durg.webp"
               alt="Durg"
@@ -1897,9 +1816,8 @@
               decoding="async"
             />
             <h3 class="city-title">Durg</h3>
-            <div class="city-state">Chhattisgarh</div></a
-          >
-          <a href="../states/chhattisgarh/jagdalpur.html" class="city-card"
+            <div class="city-state">Chhattisgarh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/chhattisgarh--jagdalpur.webp"
               alt="Jagdalpur"
@@ -1909,9 +1827,8 @@
               decoding="async"
             />
             <h3 class="city-title">Jagdalpur</h3>
-            <div class="city-state">Chhattisgarh</div></a
-          >
-          <a href="../states/chhattisgarh/korba.html" class="city-card"
+            <div class="city-state">Chhattisgarh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/chhattisgarh--korba.webp"
               alt="Korba"
@@ -1921,9 +1838,8 @@
               decoding="async"
             />
             <h3 class="city-title">Korba</h3>
-            <div class="city-state">Chhattisgarh</div></a
-          >
-          <a href="../states/chhattisgarh/raigarh.html" class="city-card"
+            <div class="city-state">Chhattisgarh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/chhattisgarh--raigarh.webp"
               alt="Raigarh"
@@ -1933,9 +1849,8 @@
               decoding="async"
             />
             <h3 class="city-title">Raigarh</h3>
-            <div class="city-state">Chhattisgarh</div></a
-          >
-          <a href="../states/chhattisgarh/raipur.html" class="city-card"
+            <div class="city-state">Chhattisgarh</div></div>
+          <a href="../locations/chhattisgarh/raipur/services/website-development-in-raipur.html" class="city-card"
             ><img
               src="../assets/images/cities/chhattisgarh--raipur.webp"
               alt="Raipur"
@@ -1947,7 +1862,7 @@
             <h3 class="city-title">Raipur</h3>
             <div class="city-state">Chhattisgarh</div></a
           >
-          <a href="../states/chhattisgarh/rajnandgaon.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/chhattisgarh--rajnandgaon.webp"
               alt="Rajnandgaon"
@@ -1957,10 +1872,9 @@
               decoding="async"
             />
             <h3 class="city-title">Rajnandgaon</h3>
-            <div class="city-state">Chhattisgarh</div></a
-          >
+            <div class="city-state">Chhattisgarh</div></div>
           <h2>Delhi</h2>
-          <a href="../states/delhi/dwarka.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/delhi--dwarka.webp"
               alt="Dwarka"
@@ -1970,9 +1884,8 @@
               decoding="async"
             />
             <h3 class="city-title">Dwarka</h3>
-            <div class="city-state">Delhi</div></a
-          >
-          <a href="../states/delhi/janakpuri.html" class="city-card"
+            <div class="city-state">Delhi</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/delhi--janakpuri.webp"
               alt="Janakpuri"
@@ -1982,9 +1895,8 @@
               decoding="async"
             />
             <h3 class="city-title">Janakpuri</h3>
-            <div class="city-state">Delhi</div></a
-          >
-          <a href="../states/delhi/karol-bagh.html" class="city-card"
+            <div class="city-state">Delhi</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/delhi--karol-bagh.webp"
               alt="Karol Bagh"
@@ -1994,9 +1906,8 @@
               decoding="async"
             />
             <h3 class="city-title">Karol Bagh</h3>
-            <div class="city-state">Delhi</div></a
-          >
-          <a href="../states/delhi/laxmi-nagar.html" class="city-card"
+            <div class="city-state">Delhi</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/delhi--laxmi-nagar.webp"
               alt="Laxmi Nagar"
@@ -2006,9 +1917,8 @@
               decoding="async"
             />
             <h3 class="city-title">Laxmi Nagar</h3>
-            <div class="city-state">Delhi</div></a
-          >
-          <a href="../states/delhi/nehru-place.html" class="city-card"
+            <div class="city-state">Delhi</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/delhi--nehru-place.webp"
               alt="Nehru Place"
@@ -2018,9 +1928,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nehru Place</h3>
-            <div class="city-state">Delhi</div></a
-          >
-          <a href="../states/delhi/new-delhi.html" class="city-card"
+            <div class="city-state">Delhi</div></div>
+          <a href="../locations/delhi/new-delhi/services/website-development-in-new-delhi.html" class="city-card"
             ><img
               src="../assets/images/cities/delhi--new-delhi.webp"
               alt="New Delhi"
@@ -2032,7 +1941,7 @@
             <h3 class="city-title">New Delhi</h3>
             <div class="city-state">Delhi</div></a
           >
-          <a href="../states/delhi/pitampura.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/delhi--pitampura.webp"
               alt="Pitampura"
@@ -2042,9 +1951,8 @@
               decoding="async"
             />
             <h3 class="city-title">Pitampura</h3>
-            <div class="city-state">Delhi</div></a
-          >
-          <a href="../states/delhi/preet-vihar.html" class="city-card"
+            <div class="city-state">Delhi</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/delhi--preet-vihar.webp"
               alt="Preet Vihar"
@@ -2054,9 +1962,8 @@
               decoding="async"
             />
             <h3 class="city-title">Preet Vihar</h3>
-            <div class="city-state">Delhi</div></a
-          >
-          <a href="../states/delhi/rohini.html" class="city-card"
+            <div class="city-state">Delhi</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/delhi--rohini.webp"
               alt="Rohini"
@@ -2066,9 +1973,8 @@
               decoding="async"
             />
             <h3 class="city-title">Rohini</h3>
-            <div class="city-state">Delhi</div></a
-          >
-          <a href="../states/delhi/saket.html" class="city-card"
+            <div class="city-state">Delhi</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/delhi--saket.webp"
               alt="Saket"
@@ -2078,13 +1984,11 @@
               decoding="async"
             />
             <h3 class="city-title">Saket</h3>
-            <div class="city-state">Delhi</div></a
-          >
-          <a href="../states/delhi/shahdara.html" class="city-card"
+            <div class="city-state">Delhi</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Shahdara</h3>
-            <div class="city-state">Delhi</div></a
-          >
-          <a href="../states/delhi/vasant-kunj.html" class="city-card"
+            <div class="city-state">Delhi</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/delhi--vasant-kunj.webp"
               alt="Vasant Kunj"
@@ -2094,10 +1998,9 @@
               decoding="async"
             />
             <h3 class="city-title">Vasant Kunj</h3>
-            <div class="city-state">Delhi</div></a
-          >
+            <div class="city-state">Delhi</div></div>
           <h2>Goa</h2>
-          <a href="../states/goa/bicholim.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/goa--bicholim.webp"
               alt="Bicholim"
@@ -2107,9 +2010,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bicholim</h3>
-            <div class="city-state">Goa</div></a
-          >
-          <a href="../states/goa/calangute.html" class="city-card"
+            <div class="city-state">Goa</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/goa--calangute.webp"
               alt="Calangute"
@@ -2119,9 +2021,8 @@
               decoding="async"
             />
             <h3 class="city-title">Calangute</h3>
-            <div class="city-state">Goa</div></a
-          >
-          <a href="../states/goa/canacona.html" class="city-card"
+            <div class="city-state">Goa</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/goa--canacona.webp"
               alt="Canacona"
@@ -2131,9 +2032,8 @@
               decoding="async"
             />
             <h3 class="city-title">Canacona</h3>
-            <div class="city-state">Goa</div></a
-          >
-          <a href="../states/goa/mapusa.html" class="city-card"
+            <div class="city-state">Goa</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/goa--mapusa.webp"
               alt="Mapusa"
@@ -2143,9 +2043,8 @@
               decoding="async"
             />
             <h3 class="city-title">Mapusa</h3>
-            <div class="city-state">Goa</div></a
-          >
-          <a href="../states/goa/margao.html" class="city-card"
+            <div class="city-state">Goa</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/goa--margao.webp"
               alt="Margao"
@@ -2155,9 +2054,8 @@
               decoding="async"
             />
             <h3 class="city-title">Margao</h3>
-            <div class="city-state">Goa</div></a
-          >
-          <a href="../states/goa/panaji.html" class="city-card"
+            <div class="city-state">Goa</div></div>
+          <a href="../locations/goa/panaji/services/website-development-in-panaji.html" class="city-card"
             ><img
               src="../assets/images/cities/goa--panaji.webp"
               alt="Panaji"
@@ -2169,7 +2067,7 @@
             <h3 class="city-title">Panaji</h3>
             <div class="city-state">Goa</div></a
           >
-          <a href="../states/goa/ponda.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/goa--ponda.webp"
               alt="Ponda"
@@ -2179,9 +2077,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ponda</h3>
-            <div class="city-state">Goa</div></a
-          >
-          <a href="../states/goa/vasco-da-gama.html" class="city-card"
+            <div class="city-state">Goa</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/goa--vasco-da-gama.webp"
               alt="Vasco Da Gama"
@@ -2191,10 +2088,9 @@
               decoding="async"
             />
             <h3 class="city-title">Vasco Da Gama</h3>
-            <div class="city-state">Goa</div></a
-          >
+            <div class="city-state">Goa</div></div>
           <h2>Gujarat</h2>
-          <a href="../states/gujarat/ahmedabad.html" class="city-card"
+          <a href="../locations/gujarat/ahmedabad/services/website-development-in-ahmedabad.html" class="city-card"
             ><img
               src="../assets/images/cities/gujarat--ahmedabad.webp"
               alt="Ahmedabad"
@@ -2206,7 +2102,7 @@
             <h3 class="city-title">Ahmedabad</h3>
             <div class="city-state">Gujarat</div></a
           >
-          <a href="../states/gujarat/anand.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/gujarat--anand.webp"
               alt="Anand"
@@ -2216,9 +2112,8 @@
               decoding="async"
             />
             <h3 class="city-title">Anand</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/bharuch.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/gujarat--bharuch.webp"
               alt="Bharuch"
@@ -2228,9 +2123,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bharuch</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/bhavnagar.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/gujarat--bhavnagar.webp"
               alt="Bhavnagar"
@@ -2240,13 +2134,11 @@
               decoding="async"
             />
             <h3 class="city-title">Bhavnagar</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/botad.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Botad</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/gandhinagar.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/gujarat--gandhinagar.webp"
               alt="Gandhinagar"
@@ -2256,9 +2148,8 @@
               decoding="async"
             />
             <h3 class="city-title">Gandhinagar</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/jamnagar.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/gujarat--jamnagar.webp"
               alt="Jamnagar"
@@ -2268,9 +2159,8 @@
               decoding="async"
             />
             <h3 class="city-title">Jamnagar</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/junagadh.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/gujarat--junagadh.webp"
               alt="Junagadh"
@@ -2280,9 +2170,8 @@
               decoding="async"
             />
             <h3 class="city-title">Junagadh</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/mehsana.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/gujarat--mehsana.webp"
               alt="Mehsana"
@@ -2292,9 +2181,8 @@
               decoding="async"
             />
             <h3 class="city-title">Mehsana</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/morbi.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/gujarat--morbi.webp"
               alt="Morbi"
@@ -2304,9 +2192,8 @@
               decoding="async"
             />
             <h3 class="city-title">Morbi</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/navsari.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/gujarat--navsari.webp"
               alt="Navsari"
@@ -2316,9 +2203,8 @@
               decoding="async"
             />
             <h3 class="city-title">Navsari</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/rajkot.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <a href="../locations/gujarat/rajkot/services/website-development-in-rajkot.html" class="city-card"
             ><img
               src="../assets/images/cities/gujarat--rajkot.webp"
               alt="Rajkot"
@@ -2330,7 +2216,7 @@
             <h3 class="city-title">Rajkot</h3>
             <div class="city-state">Gujarat</div></a
           >
-          <a href="../states/gujarat/surat.html" class="city-card"
+          <a href="../locations/gujarat/surat/services/website-development-in-surat.html" class="city-card"
             ><img
               src="../assets/images/cities/gujarat--surat.webp"
               alt="Surat"
@@ -2342,7 +2228,7 @@
             <h3 class="city-title">Surat</h3>
             <div class="city-state">Gujarat</div></a
           >
-          <a href="../states/gujarat/surendranagar.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/gujarat--surendranagar.webp"
               alt="Surendranagar"
@@ -2352,9 +2238,8 @@
               decoding="async"
             />
             <h3 class="city-title">Surendranagar</h3>
-            <div class="city-state">Gujarat</div></a
-          >
-          <a href="../states/gujarat/vadodara.html" class="city-card"
+            <div class="city-state">Gujarat</div></div>
+          <a href="../locations/gujarat/vadodara/services/website-development-in-vadodara.html" class="city-card"
             ><img
               src="../assets/images/cities/gujarat--vadodara.webp"
               alt="Vadodara"
@@ -2367,7 +2252,7 @@
             <div class="city-state">Gujarat</div></a
           >
           <h2>Haryana</h2>
-          <a href="../states/haryana/ambala.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/haryana--ambala.webp"
               alt="Ambala"
@@ -2377,9 +2262,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ambala</h3>
-            <div class="city-state">Haryana</div></a
-          >
-          <a href="../states/haryana/bahadurgarh.html" class="city-card"
+            <div class="city-state">Haryana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/haryana--bahadurgarh.webp"
               alt="Bahadurgarh"
@@ -2389,13 +2273,11 @@
               decoding="async"
             />
             <h3 class="city-title">Bahadurgarh</h3>
-            <div class="city-state">Haryana</div></a
-          >
-          <a href="../states/haryana/bhiwani.html" class="city-card"
+            <div class="city-state">Haryana</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Bhiwani</h3>
-            <div class="city-state">Haryana</div></a
-          >
-          <a href="../states/haryana/faridabad.html" class="city-card"
+            <div class="city-state">Haryana</div></div>
+          <a href="../locations/haryana/faridabad/services/website-development-in-faridabad.html" class="city-card"
             ><img
               src="../assets/images/cities/haryana--faridabad.webp"
               alt="Faridabad"
@@ -2407,7 +2289,7 @@
             <h3 class="city-title">Faridabad</h3>
             <div class="city-state">Haryana</div></a
           >
-          <a href="../states/haryana/gurugram.html" class="city-card"
+          <a href="../locations/haryana/gurugram/services/website-development-in-gurugram.html" class="city-card"
             ><img
               src="../assets/images/cities/haryana--gurugram.webp"
               alt="Gurugram"
@@ -2419,7 +2301,7 @@
             <h3 class="city-title">Gurugram</h3>
             <div class="city-state">Haryana</div></a
           >
-          <a href="../states/haryana/hisar.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/haryana--hisar.webp"
               alt="Hisar"
@@ -2429,9 +2311,8 @@
               decoding="async"
             />
             <h3 class="city-title">Hisar</h3>
-            <div class="city-state">Haryana</div></a
-          >
-          <a href="../states/haryana/karnal.html" class="city-card"
+            <div class="city-state">Haryana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/haryana--karnal.webp"
               alt="Karnal"
@@ -2441,9 +2322,8 @@
               decoding="async"
             />
             <h3 class="city-title">Karnal</h3>
-            <div class="city-state">Haryana</div></a
-          >
-          <a href="../states/haryana/panipat.html" class="city-card"
+            <div class="city-state">Haryana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/haryana--panipat.webp"
               alt="Panipat"
@@ -2453,9 +2333,8 @@
               decoding="async"
             />
             <h3 class="city-title">Panipat</h3>
-            <div class="city-state">Haryana</div></a
-          >
-          <a href="../states/haryana/rewari.html" class="city-card"
+            <div class="city-state">Haryana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/haryana--rewari.webp"
               alt="Rewari"
@@ -2465,9 +2344,8 @@
               decoding="async"
             />
             <h3 class="city-title">Rewari</h3>
-            <div class="city-state">Haryana</div></a
-          >
-          <a href="../states/haryana/rohtak.html" class="city-card"
+            <div class="city-state">Haryana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/haryana--rohtak.webp"
               alt="Rohtak"
@@ -2477,9 +2355,8 @@
               decoding="async"
             />
             <h3 class="city-title">Rohtak</h3>
-            <div class="city-state">Haryana</div></a
-          >
-          <a href="../states/haryana/sonipat.html" class="city-card"
+            <div class="city-state">Haryana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/haryana--sonipat.webp"
               alt="Sonipat"
@@ -2489,9 +2366,8 @@
               decoding="async"
             />
             <h3 class="city-title">Sonipat</h3>
-            <div class="city-state">Haryana</div></a
-          >
-          <a href="../states/haryana/yamunanagar.html" class="city-card"
+            <div class="city-state">Haryana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/haryana--yamunanagar.webp"
               alt="Yamunanagar"
@@ -2501,10 +2377,9 @@
               decoding="async"
             />
             <h3 class="city-title">Yamunanagar</h3>
-            <div class="city-state">Haryana</div></a
-          >
+            <div class="city-state">Haryana</div></div>
           <h2>Himachal Pradesh</h2>
-          <a href="../states/himachal-pradesh/baddi.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/himachal-pradesh--baddi.webp"
               alt="Baddi"
@@ -2514,10 +2389,8 @@
               decoding="async"
             />
             <h3 class="city-title">Baddi</h3>
-            <div class="city-state">Himachal Pradesh</div></a
-          >
-          <a
-            href="../states/himachal-pradesh/dharamshala.html"
+            <div class="city-state">Himachal Pradesh</div></div>
+          <div
             class="city-card"
             ><img
               src="../assets/images/cities/himachal-pradesh--dharamshala.webp"
@@ -2528,9 +2401,8 @@
               decoding="async"
             />
             <h3 class="city-title">Dharamshala</h3>
-            <div class="city-state">Himachal Pradesh</div></a
-          >
-          <a href="../states/himachal-pradesh/hamirpur.html" class="city-card"
+            <div class="city-state">Himachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/himachal-pradesh--hamirpur.webp"
               alt="Hamirpur"
@@ -2540,9 +2412,8 @@
               decoding="async"
             />
             <h3 class="city-title">Hamirpur</h3>
-            <div class="city-state">Himachal Pradesh</div></a
-          >
-          <a href="../states/himachal-pradesh/kullu.html" class="city-card"
+            <div class="city-state">Himachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/himachal-pradesh--kullu.webp"
               alt="Kullu"
@@ -2552,9 +2423,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kullu</h3>
-            <div class="city-state">Himachal Pradesh</div></a
-          >
-          <a href="../states/himachal-pradesh/manali.html" class="city-card"
+            <div class="city-state">Himachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/himachal-pradesh--manali.webp"
               alt="Manali"
@@ -2564,9 +2434,8 @@
               decoding="async"
             />
             <h3 class="city-title">Manali</h3>
-            <div class="city-state">Himachal Pradesh</div></a
-          >
-          <a href="../states/himachal-pradesh/mandi.html" class="city-card"
+            <div class="city-state">Himachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/himachal-pradesh--mandi.webp"
               alt="Mandi"
@@ -2576,9 +2445,8 @@
               decoding="async"
             />
             <h3 class="city-title">Mandi</h3>
-            <div class="city-state">Himachal Pradesh</div></a
-          >
-          <a href="../states/himachal-pradesh/palampur.html" class="city-card"
+            <div class="city-state">Himachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/himachal-pradesh--palampur.webp"
               alt="Palampur"
@@ -2588,9 +2456,8 @@
               decoding="async"
             />
             <h3 class="city-title">Palampur</h3>
-            <div class="city-state">Himachal Pradesh</div></a
-          >
-          <a href="../states/himachal-pradesh/shimla.html" class="city-card"
+            <div class="city-state">Himachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/himachal-pradesh--shimla.webp"
               alt="Shimla"
@@ -2600,9 +2467,8 @@
               decoding="async"
             />
             <h3 class="city-title">Shimla</h3>
-            <div class="city-state">Himachal Pradesh</div></a
-          >
-          <a href="../states/himachal-pradesh/solan.html" class="city-card"
+            <div class="city-state">Himachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/himachal-pradesh--solan.webp"
               alt="Solan"
@@ -2612,9 +2478,8 @@
               decoding="async"
             />
             <h3 class="city-title">Solan</h3>
-            <div class="city-state">Himachal Pradesh</div></a
-          >
-          <a href="../states/himachal-pradesh/una.html" class="city-card"
+            <div class="city-state">Himachal Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/himachal-pradesh--una.webp"
               alt="Una"
@@ -2624,10 +2489,9 @@
               decoding="async"
             />
             <h3 class="city-title">Una</h3>
-            <div class="city-state">Himachal Pradesh</div></a
-          >
+            <div class="city-state">Himachal Pradesh</div></div>
           <h2>Jammu and Kashmir</h2>
-          <a href="../states/jammu-and-kashmir/anantnag.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jammu-and-kashmir--anantnag.webp"
               alt="Anantnag"
@@ -2637,9 +2501,8 @@
               decoding="async"
             />
             <h3 class="city-title">Anantnag</h3>
-            <div class="city-state">Jammu and Kashmir</div></a
-          >
-          <a href="../states/jammu-and-kashmir/baramulla.html" class="city-card"
+            <div class="city-state">Jammu and Kashmir</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jammu-and-kashmir--baramulla.webp"
               alt="Baramulla"
@@ -2649,9 +2512,8 @@
               decoding="async"
             />
             <h3 class="city-title">Baramulla</h3>
-            <div class="city-state">Jammu and Kashmir</div></a
-          >
-          <a href="../states/jammu-and-kashmir/jammu.html" class="city-card"
+            <div class="city-state">Jammu and Kashmir</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jammu-and-kashmir--jammu.webp"
               alt="Jammu"
@@ -2661,9 +2523,8 @@
               decoding="async"
             />
             <h3 class="city-title">Jammu</h3>
-            <div class="city-state">Jammu and Kashmir</div></a
-          >
-          <a href="../states/jammu-and-kashmir/kathua.html" class="city-card"
+            <div class="city-state">Jammu and Kashmir</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jammu-and-kashmir--kathua.webp"
               alt="Kathua"
@@ -2673,9 +2534,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kathua</h3>
-            <div class="city-state">Jammu and Kashmir</div></a
-          >
-          <a href="../states/jammu-and-kashmir/pulwama.html" class="city-card"
+            <div class="city-state">Jammu and Kashmir</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jammu-and-kashmir--pulwama.webp"
               alt="Pulwama"
@@ -2685,9 +2545,8 @@
               decoding="async"
             />
             <h3 class="city-title">Pulwama</h3>
-            <div class="city-state">Jammu and Kashmir</div></a
-          >
-          <a href="../states/jammu-and-kashmir/punch.html" class="city-card"
+            <div class="city-state">Jammu and Kashmir</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jammu-and-kashmir--punch.webp"
               alt="Punch"
@@ -2697,9 +2556,8 @@
               decoding="async"
             />
             <h3 class="city-title">Punch</h3>
-            <div class="city-state">Jammu and Kashmir</div></a
-          >
-          <a href="../states/jammu-and-kashmir/rajouri.html" class="city-card"
+            <div class="city-state">Jammu and Kashmir</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jammu-and-kashmir--rajouri.webp"
               alt="Rajouri"
@@ -2709,9 +2567,8 @@
               decoding="async"
             />
             <h3 class="city-title">Rajouri</h3>
-            <div class="city-state">Jammu and Kashmir</div></a
-          >
-          <a href="../states/jammu-and-kashmir/sopore.html" class="city-card"
+            <div class="city-state">Jammu and Kashmir</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jammu-and-kashmir--sopore.webp"
               alt="Sopore"
@@ -2721,9 +2578,8 @@
               decoding="async"
             />
             <h3 class="city-title">Sopore</h3>
-            <div class="city-state">Jammu and Kashmir</div></a
-          >
-          <a href="../states/jammu-and-kashmir/srinagar.html" class="city-card"
+            <div class="city-state">Jammu and Kashmir</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jammu-and-kashmir--srinagar.webp"
               alt="Srinagar"
@@ -2733,9 +2589,8 @@
               decoding="async"
             />
             <h3 class="city-title">Srinagar</h3>
-            <div class="city-state">Jammu and Kashmir</div></a
-          >
-          <a href="../states/jammu-and-kashmir/udhampur.html" class="city-card"
+            <div class="city-state">Jammu and Kashmir</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jammu-and-kashmir--udhampur.webp"
               alt="Udhampur"
@@ -2745,10 +2600,9 @@
               decoding="async"
             />
             <h3 class="city-title">Udhampur</h3>
-            <div class="city-state">Jammu and Kashmir</div></a
-          >
+            <div class="city-state">Jammu and Kashmir</div></div>
           <h2>Jharkhand</h2>
-          <a href="../states/jharkhand/bokaro.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jharkhand--bokaro.webp"
               alt="Bokaro"
@@ -2758,13 +2612,11 @@
               decoding="async"
             />
             <h3 class="city-title">Bokaro</h3>
-            <div class="city-state">Jharkhand</div></a
-          >
-          <a href="../states/jharkhand/chaibasa.html" class="city-card"
+            <div class="city-state">Jharkhand</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Chaibasa</h3>
-            <div class="city-state">Jharkhand</div></a
-          >
-          <a href="../states/jharkhand/deoghar.html" class="city-card"
+            <div class="city-state">Jharkhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jharkhand--deoghar.webp"
               alt="Deoghar"
@@ -2774,9 +2626,8 @@
               decoding="async"
             />
             <h3 class="city-title">Deoghar</h3>
-            <div class="city-state">Jharkhand</div></a
-          >
-          <a href="../states/jharkhand/dhanbad.html" class="city-card"
+            <div class="city-state">Jharkhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jharkhand--dhanbad.webp"
               alt="Dhanbad"
@@ -2786,9 +2637,8 @@
               decoding="async"
             />
             <h3 class="city-title">Dhanbad</h3>
-            <div class="city-state">Jharkhand</div></a
-          >
-          <a href="../states/jharkhand/giridih.html" class="city-card"
+            <div class="city-state">Jharkhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jharkhand--giridih.webp"
               alt="Giridih"
@@ -2798,9 +2648,8 @@
               decoding="async"
             />
             <h3 class="city-title">Giridih</h3>
-            <div class="city-state">Jharkhand</div></a
-          >
-          <a href="../states/jharkhand/hazaribagh.html" class="city-card"
+            <div class="city-state">Jharkhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jharkhand--hazaribagh.webp"
               alt="Hazaribagh"
@@ -2810,9 +2659,8 @@
               decoding="async"
             />
             <h3 class="city-title">Hazaribagh</h3>
-            <div class="city-state">Jharkhand</div></a
-          >
-          <a href="../states/jharkhand/jamshedpur.html" class="city-card"
+            <div class="city-state">Jharkhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jharkhand--jamshedpur.webp"
               alt="Jamshedpur"
@@ -2822,13 +2670,11 @@
               decoding="async"
             />
             <h3 class="city-title">Jamshedpur</h3>
-            <div class="city-state">Jharkhand</div></a
-          >
-          <a href="../states/jharkhand/medininagar.html" class="city-card"
+            <div class="city-state">Jharkhand</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Medininagar</h3>
-            <div class="city-state">Jharkhand</div></a
-          >
-          <a href="../states/jharkhand/ramgarh.html" class="city-card"
+            <div class="city-state">Jharkhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/jharkhand--ramgarh.webp"
               alt="Ramgarh"
@@ -2838,9 +2684,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ramgarh</h3>
-            <div class="city-state">Jharkhand</div></a
-          >
-          <a href="../states/jharkhand/ranchi.html" class="city-card"
+            <div class="city-state">Jharkhand</div></div>
+          <a href="../locations/jharkhand/ranchi/services/website-development-in-ranchi.html" class="city-card"
             ><img
               src="../assets/images/cities/jharkhand--ranchi.webp"
               alt="Ranchi"
@@ -2853,7 +2698,7 @@
             <div class="city-state">Jharkhand</div></a
           >
           <h2>Karnataka</h2>
-          <a href="../states/karnataka/ballari.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--ballari.webp"
               alt="Ballari"
@@ -2863,9 +2708,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ballari</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/belagavi.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--belagavi.webp"
               alt="Belagavi"
@@ -2875,9 +2719,8 @@
               decoding="async"
             />
             <h3 class="city-title">Belagavi</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/bengaluru.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <a href="../locations/karnataka/bengaluru/services/website-development-in-bengaluru.html" class="city-card"
             ><img
               src="../assets/images/cities/karnataka--bengaluru.webp"
               alt="Bengaluru"
@@ -2889,7 +2732,7 @@
             <h3 class="city-title">Bengaluru</h3>
             <div class="city-state">Karnataka</div></a
           >
-          <a href="../states/karnataka/bidar.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--bidar.webp"
               alt="Bidar"
@@ -2899,9 +2742,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bidar</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/davangere.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--davangere.webp"
               alt="Davangere"
@@ -2911,9 +2753,8 @@
               decoding="async"
             />
             <h3 class="city-title">Davangere</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/dharwad.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--dharwad.webp"
               alt="Dharwad"
@@ -2923,9 +2764,8 @@
               decoding="async"
             />
             <h3 class="city-title">Dharwad</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/hassan.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--hassan.webp"
               alt="Hassan"
@@ -2935,9 +2775,8 @@
               decoding="async"
             />
             <h3 class="city-title">Hassan</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/hubli.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--hubli.webp"
               alt="Hubli"
@@ -2947,9 +2786,8 @@
               decoding="async"
             />
             <h3 class="city-title">Hubli</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/kalaburagi.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--kalaburagi.webp"
               alt="Kalaburagi"
@@ -2959,9 +2797,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kalaburagi</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/mangaluru.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <a href="../locations/karnataka/mangaluru/services/website-development-in-mangaluru.html" class="city-card"
             ><img
               src="../assets/images/cities/karnataka--mangaluru.webp"
               alt="Mangaluru"
@@ -2973,7 +2810,7 @@
             <h3 class="city-title">Mangaluru</h3>
             <div class="city-state">Karnataka</div></a
           >
-          <a href="../states/karnataka/mysuru.html" class="city-card"
+          <a href="../locations/karnataka/mysuru/services/website-development-in-mysuru.html" class="city-card"
             ><img
               src="../assets/images/cities/karnataka--mysuru.webp"
               alt="Mysuru"
@@ -2985,7 +2822,7 @@
             <h3 class="city-title">Mysuru</h3>
             <div class="city-state">Karnataka</div></a
           >
-          <a href="../states/karnataka/shivamogga.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--shivamogga.webp"
               alt="Shivamogga"
@@ -2995,9 +2832,8 @@
               decoding="async"
             />
             <h3 class="city-title">Shivamogga</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/tumakuru.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--tumakuru.webp"
               alt="Tumakuru"
@@ -3007,9 +2843,8 @@
               decoding="async"
             />
             <h3 class="city-title">Tumakuru</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/udupi.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--udupi.webp"
               alt="Udupi"
@@ -3019,9 +2854,8 @@
               decoding="async"
             />
             <h3 class="city-title">Udupi</h3>
-            <div class="city-state">Karnataka</div></a
-          >
-          <a href="../states/karnataka/vijayapura.html" class="city-card"
+            <div class="city-state">Karnataka</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/karnataka--vijayapura.webp"
               alt="Vijayapura"
@@ -3031,10 +2865,9 @@
               decoding="async"
             />
             <h3 class="city-title">Vijayapura</h3>
-            <div class="city-state">Karnataka</div></a
-          >
+            <div class="city-state">Karnataka</div></div>
           <h2>Kerala</h2>
-          <a href="../states/kerala/alappuzha.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/kerala--alappuzha.webp"
               alt="Alappuzha"
@@ -3044,9 +2877,8 @@
               decoding="async"
             />
             <h3 class="city-title">Alappuzha</h3>
-            <div class="city-state">Kerala</div></a
-          >
-          <a href="../states/kerala/idukki.html" class="city-card"
+            <div class="city-state">Kerala</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/kerala--idukki.webp"
               alt="Idukki"
@@ -3056,9 +2888,8 @@
               decoding="async"
             />
             <h3 class="city-title">Idukki</h3>
-            <div class="city-state">Kerala</div></a
-          >
-          <a href="../states/kerala/kannur.html" class="city-card"
+            <div class="city-state">Kerala</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/kerala--kannur.webp"
               alt="Kannur"
@@ -3068,9 +2899,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kannur</h3>
-            <div class="city-state">Kerala</div></a
-          >
-          <a href="../states/kerala/kasaragod.html" class="city-card"
+            <div class="city-state">Kerala</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/kerala--kasaragod.webp"
               alt="Kasaragod"
@@ -3080,9 +2910,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kasaragod</h3>
-            <div class="city-state">Kerala</div></a
-          >
-          <a href="../states/kerala/kochi.html" class="city-card"
+            <div class="city-state">Kerala</div></div>
+          <a href="../locations/kerala/kochi/services/website-development-in-kochi.html" class="city-card"
             ><img
               src="../assets/images/cities/kerala--kochi.webp"
               alt="Kochi"
@@ -3094,7 +2923,7 @@
             <h3 class="city-title">Kochi</h3>
             <div class="city-state">Kerala</div></a
           >
-          <a href="../states/kerala/kollam.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/kerala--kollam.webp"
               alt="Kollam"
@@ -3104,9 +2933,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kollam</h3>
-            <div class="city-state">Kerala</div></a
-          >
-          <a href="../states/kerala/kottayam.html" class="city-card"
+            <div class="city-state">Kerala</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/kerala--kottayam.webp"
               alt="Kottayam"
@@ -3116,9 +2944,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kottayam</h3>
-            <div class="city-state">Kerala</div></a
-          >
-          <a href="../states/kerala/kozhikode.html" class="city-card"
+            <div class="city-state">Kerala</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/kerala--kozhikode.webp"
               alt="Kozhikode"
@@ -3128,9 +2955,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kozhikode</h3>
-            <div class="city-state">Kerala</div></a
-          >
-          <a href="../states/kerala/malappuram.html" class="city-card"
+            <div class="city-state">Kerala</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/kerala--malappuram.webp"
               alt="Malappuram"
@@ -3140,9 +2966,8 @@
               decoding="async"
             />
             <h3 class="city-title">Malappuram</h3>
-            <div class="city-state">Kerala</div></a
-          >
-          <a href="../states/kerala/palakkad.html" class="city-card"
+            <div class="city-state">Kerala</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/kerala--palakkad.webp"
               alt="Palakkad"
@@ -3152,9 +2977,8 @@
               decoding="async"
             />
             <h3 class="city-title">Palakkad</h3>
-            <div class="city-state">Kerala</div></a
-          >
-          <a href="../states/kerala/thiruvananthapuram.html" class="city-card"
+            <div class="city-state">Kerala</div></div>
+          <a href="../locations/kerala/thiruvananthapuram/services/website-development-in-thiruvananthapuram.html" class="city-card"
             ><img
               src="../assets/images/cities/kerala--thiruvananthapuram.webp"
               alt="Thiruvananthapuram"
@@ -3166,7 +2990,7 @@
             <h3 class="city-title">Thiruvananthapuram</h3>
             <div class="city-state">Kerala</div></a
           >
-          <a href="../states/kerala/thrissur.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/kerala--thrissur.webp"
               alt="Thrissur"
@@ -3176,10 +3000,9 @@
               decoding="async"
             />
             <h3 class="city-title">Thrissur</h3>
-            <div class="city-state">Kerala</div></a
-          >
+            <div class="city-state">Kerala</div></div>
           <h2>Ladakh</h2>
-          <a href="../states/ladakh/kargil.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/ladakh--kargil.webp"
               alt="Kargil"
@@ -3189,9 +3012,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kargil</h3>
-            <div class="city-state">Ladakh</div></a
-          >
-          <a href="../states/ladakh/leh.html" class="city-card"
+            <div class="city-state">Ladakh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/ladakh--leh.webp"
               alt="Leh"
@@ -3201,9 +3023,8 @@
               decoding="async"
             />
             <h3 class="city-title">Leh</h3>
-            <div class="city-state">Ladakh</div></a
-          >
-          <a href="../states/ladakh/nubra.html" class="city-card"
+            <div class="city-state">Ladakh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/ladakh--nubra.webp"
               alt="Nubra"
@@ -3213,9 +3034,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nubra</h3>
-            <div class="city-state">Ladakh</div></a
-          >
-          <a href="../states/ladakh/pangong.html" class="city-card"
+            <div class="city-state">Ladakh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/ladakh--pangong.webp"
               alt="Pangong"
@@ -3225,10 +3045,9 @@
               decoding="async"
             />
             <h3 class="city-title">Pangong</h3>
-            <div class="city-state">Ladakh</div></a
-          >
+            <div class="city-state">Ladakh</div></div>
           <h2>Madhya Pradesh</h2>
-          <a href="../states/madhya-pradesh/bhopal.html" class="city-card"
+          <a href="../locations/madhya-pradesh/bhopal/services/website-development-in-bhopal.html" class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--bhopal.webp"
               alt="Bhopal"
@@ -3240,7 +3059,7 @@
             <h3 class="city-title">Bhopal</h3>
             <div class="city-state">Madhya Pradesh</div></a
           >
-          <a href="../states/madhya-pradesh/burhanpur.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--burhanpur.webp"
               alt="Burhanpur"
@@ -3250,9 +3069,8 @@
               decoding="async"
             />
             <h3 class="city-title">Burhanpur</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/chhindwara.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--chhindwara.webp"
               alt="Chhindwara"
@@ -3262,9 +3080,8 @@
               decoding="async"
             />
             <h3 class="city-title">Chhindwara</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/dewas.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--dewas.webp"
               alt="Dewas"
@@ -3274,9 +3091,8 @@
               decoding="async"
             />
             <h3 class="city-title">Dewas</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/gwalior.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <a href="../locations/madhya-pradesh/gwalior/services/website-development-in-gwalior.html" class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--gwalior.webp"
               alt="Gwalior"
@@ -3288,7 +3104,7 @@
             <h3 class="city-title">Gwalior</h3>
             <div class="city-state">Madhya Pradesh</div></a
           >
-          <a href="../states/madhya-pradesh/indore.html" class="city-card"
+          <a href="../locations/madhya-pradesh/indore/services/website-development-in-indore.html" class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--indore.webp"
               alt="Indore"
@@ -3300,7 +3116,7 @@
             <h3 class="city-title">Indore</h3>
             <div class="city-state">Madhya Pradesh</div></a
           >
-          <a href="../states/madhya-pradesh/jabalpur.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--jabalpur.webp"
               alt="Jabalpur"
@@ -3310,9 +3126,8 @@
               decoding="async"
             />
             <h3 class="city-title">Jabalpur</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/katni.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--katni.webp"
               alt="Katni"
@@ -3322,9 +3137,8 @@
               decoding="async"
             />
             <h3 class="city-title">Katni</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/khandwa.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--khandwa.webp"
               alt="Khandwa"
@@ -3334,9 +3148,8 @@
               decoding="async"
             />
             <h3 class="city-title">Khandwa</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/ratlam.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--ratlam.webp"
               alt="Ratlam"
@@ -3346,9 +3159,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ratlam</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/rewa.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--rewa.webp"
               alt="Rewa"
@@ -3358,9 +3170,8 @@
               decoding="async"
             />
             <h3 class="city-title">Rewa</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/sagar.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--sagar.webp"
               alt="Sagar"
@@ -3370,9 +3181,8 @@
               decoding="async"
             />
             <h3 class="city-title">Sagar</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/satna.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--satna.webp"
               alt="Satna"
@@ -3382,9 +3192,8 @@
               decoding="async"
             />
             <h3 class="city-title">Satna</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/singrauli.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--singrauli.webp"
               alt="Singrauli"
@@ -3394,9 +3203,8 @@
               decoding="async"
             />
             <h3 class="city-title">Singrauli</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
-          <a href="../states/madhya-pradesh/ujjain.html" class="city-card"
+            <div class="city-state">Madhya Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/madhya-pradesh--ujjain.webp"
               alt="Ujjain"
@@ -3406,10 +3214,9 @@
               decoding="async"
             />
             <h3 class="city-title">Ujjain</h3>
-            <div class="city-state">Madhya Pradesh</div></a
-          >
+            <div class="city-state">Madhya Pradesh</div></div>
           <h2>Maharashtra</h2>
-          <a href="../states/maharashtra/akola.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--akola.webp"
               alt="Akola"
@@ -3419,9 +3226,8 @@
               decoding="async"
             />
             <h3 class="city-title">Akola</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
-          <a href="../states/maharashtra/amravati.html" class="city-card"
+            <div class="city-state">Maharashtra</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--amravati.webp"
               alt="Amravati"
@@ -3431,9 +3237,8 @@
               decoding="async"
             />
             <h3 class="city-title">Amravati</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
-          <a href="../states/maharashtra/aurangabad.html" class="city-card"
+            <div class="city-state">Maharashtra</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--aurangabad.webp"
               alt="Aurangabad"
@@ -3443,9 +3248,8 @@
               decoding="async"
             />
             <h3 class="city-title">Aurangabad</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
-          <a href="../states/maharashtra/jalgaon.html" class="city-card"
+            <div class="city-state">Maharashtra</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--jalgaon.webp"
               alt="Jalgaon"
@@ -3455,9 +3259,8 @@
               decoding="async"
             />
             <h3 class="city-title">Jalgaon</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
-          <a href="../states/maharashtra/kolhapur.html" class="city-card"
+            <div class="city-state">Maharashtra</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--kolhapur.webp"
               alt="Kolhapur"
@@ -3467,9 +3270,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kolhapur</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
-          <a href="../states/maharashtra/latur.html" class="city-card"
+            <div class="city-state">Maharashtra</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--latur.webp"
               alt="Latur"
@@ -3479,9 +3281,8 @@
               decoding="async"
             />
             <h3 class="city-title">Latur</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
-          <a href="../states/maharashtra/mumbai.html" class="city-card"
+            <div class="city-state">Maharashtra</div></div>
+          <a href="../locations/maharashtra/mumbai/services/website-development-in-mumbai.html" class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--mumbai.webp"
               alt="Mumbai"
@@ -3493,7 +3294,7 @@
             <h3 class="city-title">Mumbai</h3>
             <div class="city-state">Maharashtra</div></a
           >
-          <a href="../states/maharashtra/nagpur.html" class="city-card"
+          <a href="../locations/maharashtra/nagpur/services/website-development-in-nagpur.html" class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--nagpur.webp"
               alt="Nagpur"
@@ -3505,7 +3306,7 @@
             <h3 class="city-title">Nagpur</h3>
             <div class="city-state">Maharashtra</div></a
           >
-          <a href="../states/maharashtra/nanded.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--nanded.webp"
               alt="Nanded"
@@ -3515,9 +3316,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nanded</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
-          <a href="../states/maharashtra/nashik.html" class="city-card"
+            <div class="city-state">Maharashtra</div></div>
+          <a href="../locations/maharashtra/nashik/services/website-development-in-nashik.html" class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--nashik.webp"
               alt="Nashik"
@@ -3529,7 +3329,7 @@
             <h3 class="city-title">Nashik</h3>
             <div class="city-state">Maharashtra</div></a
           >
-          <a href="../states/maharashtra/pune.html" class="city-card"
+          <a href="../locations/maharashtra/pune/services/website-development-in-pune.html" class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--pune.webp"
               alt="Pune"
@@ -3541,7 +3341,7 @@
             <h3 class="city-title">Pune</h3>
             <div class="city-state">Maharashtra</div></a
           >
-          <a href="../states/maharashtra/ratnagiri.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--ratnagiri.webp"
               alt="Ratnagiri"
@@ -3551,9 +3351,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ratnagiri</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
-          <a href="../states/maharashtra/sangli.html" class="city-card"
+            <div class="city-state">Maharashtra</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--sangli.webp"
               alt="Sangli"
@@ -3563,9 +3362,8 @@
               decoding="async"
             />
             <h3 class="city-title">Sangli</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
-          <a href="../states/maharashtra/satara.html" class="city-card"
+            <div class="city-state">Maharashtra</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--satara.webp"
               alt="Satara"
@@ -3575,9 +3373,8 @@
               decoding="async"
             />
             <h3 class="city-title">Satara</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
-          <a href="../states/maharashtra/solapur.html" class="city-card"
+            <div class="city-state">Maharashtra</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/maharashtra--solapur.webp"
               alt="Solapur"
@@ -3587,10 +3384,9 @@
               decoding="async"
             />
             <h3 class="city-title">Solapur</h3>
-            <div class="city-state">Maharashtra</div></a
-          >
+            <div class="city-state">Maharashtra</div></div>
           <h2>Manipur</h2>
-          <a href="../states/manipur/bishnupur.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/manipur--bishnupur.webp"
               alt="Bishnupur"
@@ -3600,9 +3396,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bishnupur</h3>
-            <div class="city-state">Manipur</div></a
-          >
-          <a href="../states/manipur/churachandpur.html" class="city-card"
+            <div class="city-state">Manipur</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/manipur--churachandpur.webp"
               alt="Churachandpur"
@@ -3612,9 +3407,8 @@
               decoding="async"
             />
             <h3 class="city-title">Churachandpur</h3>
-            <div class="city-state">Manipur</div></a
-          >
-          <a href="../states/manipur/imphal.html" class="city-card"
+            <div class="city-state">Manipur</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/manipur--imphal.webp"
               alt="Imphal"
@@ -3624,9 +3418,8 @@
               decoding="async"
             />
             <h3 class="city-title">Imphal</h3>
-            <div class="city-state">Manipur</div></a
-          >
-          <a href="../states/manipur/kakching.html" class="city-card"
+            <div class="city-state">Manipur</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/manipur--kakching.webp"
               alt="Kakching"
@@ -3636,9 +3429,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kakching</h3>
-            <div class="city-state">Manipur</div></a
-          >
-          <a href="../states/manipur/thoubal.html" class="city-card"
+            <div class="city-state">Manipur</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/manipur--thoubal.webp"
               alt="Thoubal"
@@ -3648,9 +3440,8 @@
               decoding="async"
             />
             <h3 class="city-title">Thoubal</h3>
-            <div class="city-state">Manipur</div></a
-          >
-          <a href="../states/manipur/ukhrul.html" class="city-card"
+            <div class="city-state">Manipur</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/manipur--ukhrul.webp"
               alt="Ukhrul"
@@ -3660,10 +3451,9 @@
               decoding="async"
             />
             <h3 class="city-title">Ukhrul</h3>
-            <div class="city-state">Manipur</div></a
-          >
+            <div class="city-state">Manipur</div></div>
           <h2>Meghalaya</h2>
-          <a href="../states/meghalaya/baghmara.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/meghalaya--baghmara.webp"
               alt="Baghmara"
@@ -3673,9 +3463,8 @@
               decoding="async"
             />
             <h3 class="city-title">Baghmara</h3>
-            <div class="city-state">Meghalaya</div></a
-          >
-          <a href="../states/meghalaya/cherrapunji.html" class="city-card"
+            <div class="city-state">Meghalaya</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/meghalaya--cherrapunji.webp"
               alt="Cherrapunji"
@@ -3685,9 +3474,8 @@
               decoding="async"
             />
             <h3 class="city-title">Cherrapunji</h3>
-            <div class="city-state">Meghalaya</div></a
-          >
-          <a href="../states/meghalaya/jowai.html" class="city-card"
+            <div class="city-state">Meghalaya</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/meghalaya--jowai.webp"
               alt="Jowai"
@@ -3697,9 +3485,8 @@
               decoding="async"
             />
             <h3 class="city-title">Jowai</h3>
-            <div class="city-state">Meghalaya</div></a
-          >
-          <a href="../states/meghalaya/nongpoh.html" class="city-card"
+            <div class="city-state">Meghalaya</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/meghalaya--nongpoh.webp"
               alt="Nongpoh"
@@ -3709,9 +3496,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nongpoh</h3>
-            <div class="city-state">Meghalaya</div></a
-          >
-          <a href="../states/meghalaya/shillong.html" class="city-card"
+            <div class="city-state">Meghalaya</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/meghalaya--shillong.webp"
               alt="Shillong"
@@ -3721,9 +3507,8 @@
               decoding="async"
             />
             <h3 class="city-title">Shillong</h3>
-            <div class="city-state">Meghalaya</div></a
-          >
-          <a href="../states/meghalaya/tura.html" class="city-card"
+            <div class="city-state">Meghalaya</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/meghalaya--tura.webp"
               alt="Tura"
@@ -3733,10 +3518,9 @@
               decoding="async"
             />
             <h3 class="city-title">Tura</h3>
-            <div class="city-state">Meghalaya</div></a
-          >
+            <div class="city-state">Meghalaya</div></div>
           <h2>Mizoram</h2>
-          <a href="../states/mizoram/aizawl.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/mizoram--aizawl.webp"
               alt="Aizawl"
@@ -3746,9 +3530,8 @@
               decoding="async"
             />
             <h3 class="city-title">Aizawl</h3>
-            <div class="city-state">Mizoram</div></a
-          >
-          <a href="../states/mizoram/champhai.html" class="city-card"
+            <div class="city-state">Mizoram</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/mizoram--champhai.webp"
               alt="Champhai"
@@ -3758,9 +3541,8 @@
               decoding="async"
             />
             <h3 class="city-title">Champhai</h3>
-            <div class="city-state">Mizoram</div></a
-          >
-          <a href="../states/mizoram/kolasib.html" class="city-card"
+            <div class="city-state">Mizoram</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/mizoram--kolasib.webp"
               alt="Kolasib"
@@ -3770,9 +3552,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kolasib</h3>
-            <div class="city-state">Mizoram</div></a
-          >
-          <a href="../states/mizoram/lunglei.html" class="city-card"
+            <div class="city-state">Mizoram</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/mizoram--lunglei.webp"
               alt="Lunglei"
@@ -3782,9 +3563,8 @@
               decoding="async"
             />
             <h3 class="city-title">Lunglei</h3>
-            <div class="city-state">Mizoram</div></a
-          >
-          <a href="../states/mizoram/serchhip.html" class="city-card"
+            <div class="city-state">Mizoram</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/mizoram--serchhip.webp"
               alt="Serchhip"
@@ -3794,10 +3574,9 @@
               decoding="async"
             />
             <h3 class="city-title">Serchhip</h3>
-            <div class="city-state">Mizoram</div></a
-          >
+            <div class="city-state">Mizoram</div></div>
           <h2>Nagaland</h2>
-          <a href="../states/nagaland/dimapur.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/nagaland--dimapur.webp"
               alt="Dimapur"
@@ -3807,9 +3586,8 @@
               decoding="async"
             />
             <h3 class="city-title">Dimapur</h3>
-            <div class="city-state">Nagaland</div></a
-          >
-          <a href="../states/nagaland/kohima.html" class="city-card"
+            <div class="city-state">Nagaland</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/nagaland--kohima.webp"
               alt="Kohima"
@@ -3819,9 +3597,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kohima</h3>
-            <div class="city-state">Nagaland</div></a
-          >
-          <a href="../states/nagaland/mokokchung.html" class="city-card"
+            <div class="city-state">Nagaland</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/nagaland--mokokchung.webp"
               alt="Mokokchung"
@@ -3831,9 +3608,8 @@
               decoding="async"
             />
             <h3 class="city-title">Mokokchung</h3>
-            <div class="city-state">Nagaland</div></a
-          >
-          <a href="../states/nagaland/tuensang.html" class="city-card"
+            <div class="city-state">Nagaland</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/nagaland--tuensang.webp"
               alt="Tuensang"
@@ -3843,9 +3619,8 @@
               decoding="async"
             />
             <h3 class="city-title">Tuensang</h3>
-            <div class="city-state">Nagaland</div></a
-          >
-          <a href="../states/nagaland/wokha.html" class="city-card"
+            <div class="city-state">Nagaland</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/nagaland--wokha.webp"
               alt="Wokha"
@@ -3855,10 +3630,9 @@
               decoding="async"
             />
             <h3 class="city-title">Wokha</h3>
-            <div class="city-state">Nagaland</div></a
-          >
+            <div class="city-state">Nagaland</div></div>
           <h2>Odisha</h2>
-          <a href="../states/odisha/angul.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/odisha--angul.webp"
               alt="Angul"
@@ -3868,9 +3642,8 @@
               decoding="async"
             />
             <h3 class="city-title">Angul</h3>
-            <div class="city-state">Odisha</div></a
-          >
-          <a href="../states/odisha/balasore.html" class="city-card"
+            <div class="city-state">Odisha</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/odisha--balasore.webp"
               alt="Balasore"
@@ -3880,9 +3653,8 @@
               decoding="async"
             />
             <h3 class="city-title">Balasore</h3>
-            <div class="city-state">Odisha</div></a
-          >
-          <a href="../states/odisha/baripada.html" class="city-card"
+            <div class="city-state">Odisha</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/odisha--baripada.webp"
               alt="Baripada"
@@ -3892,13 +3664,11 @@
               decoding="async"
             />
             <h3 class="city-title">Baripada</h3>
-            <div class="city-state">Odisha</div></a
-          >
-          <a href="../states/odisha/berhampur.html" class="city-card"
+            <div class="city-state">Odisha</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Berhampur</h3>
-            <div class="city-state">Odisha</div></a
-          >
-          <a href="../states/odisha/bhubaneswar.html" class="city-card"
+            <div class="city-state">Odisha</div></div>
+          <a href="../locations/odisha/bhubaneswar/services/website-development-in-bhubaneswar.html" class="city-card"
             ><img
               src="../assets/images/cities/odisha--bhubaneswar.webp"
               alt="Bhubaneswar"
@@ -3910,7 +3680,7 @@
             <h3 class="city-title">Bhubaneswar</h3>
             <div class="city-state">Odisha</div></a
           >
-          <a href="../states/odisha/cuttack.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/odisha--cuttack.webp"
               alt="Cuttack"
@@ -3920,9 +3690,8 @@
               decoding="async"
             />
             <h3 class="city-title">Cuttack</h3>
-            <div class="city-state">Odisha</div></a
-          >
-          <a href="../states/odisha/jharsuguda.html" class="city-card"
+            <div class="city-state">Odisha</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/odisha--jharsuguda.webp"
               alt="Jharsuguda"
@@ -3932,9 +3701,8 @@
               decoding="async"
             />
             <h3 class="city-title">Jharsuguda</h3>
-            <div class="city-state">Odisha</div></a
-          >
-          <a href="../states/odisha/koraput.html" class="city-card"
+            <div class="city-state">Odisha</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/odisha--koraput.webp"
               alt="Koraput"
@@ -3944,9 +3712,8 @@
               decoding="async"
             />
             <h3 class="city-title">Koraput</h3>
-            <div class="city-state">Odisha</div></a
-          >
-          <a href="../states/odisha/paradip.html" class="city-card"
+            <div class="city-state">Odisha</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/odisha--paradip.webp"
               alt="Paradip"
@@ -3956,9 +3723,8 @@
               decoding="async"
             />
             <h3 class="city-title">Paradip</h3>
-            <div class="city-state">Odisha</div></a
-          >
-          <a href="../states/odisha/puri.html" class="city-card"
+            <div class="city-state">Odisha</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/odisha--puri.webp"
               alt="Puri"
@@ -3968,9 +3734,8 @@
               decoding="async"
             />
             <h3 class="city-title">Puri</h3>
-            <div class="city-state">Odisha</div></a
-          >
-          <a href="../states/odisha/rourkela.html" class="city-card"
+            <div class="city-state">Odisha</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/odisha--rourkela.webp"
               alt="Rourkela"
@@ -3980,9 +3745,8 @@
               decoding="async"
             />
             <h3 class="city-title">Rourkela</h3>
-            <div class="city-state">Odisha</div></a
-          >
-          <a href="../states/odisha/sambalpur.html" class="city-card"
+            <div class="city-state">Odisha</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/odisha--sambalpur.webp"
               alt="Sambalpur"
@@ -3992,10 +3756,9 @@
               decoding="async"
             />
             <h3 class="city-title">Sambalpur</h3>
-            <div class="city-state">Odisha</div></a
-          >
+            <div class="city-state">Odisha</div></div>
           <h2>Puducherry</h2>
-          <a href="../states/puducherry/karaikal.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/puducherry--karaikal.webp"
               alt="Karaikal"
@@ -4005,13 +3768,11 @@
               decoding="async"
             />
             <h3 class="city-title">Karaikal</h3>
-            <div class="city-state">Puducherry</div></a
-          >
-          <a href="../states/puducherry/mahe.html" class="city-card"
+            <div class="city-state">Puducherry</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Mahe</h3>
-            <div class="city-state">Puducherry</div></a
-          >
-          <a href="../states/puducherry/puducherry.html" class="city-card"
+            <div class="city-state">Puducherry</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/puducherry--puducherry.webp"
               alt="Puducherry"
@@ -4021,9 +3782,8 @@
               decoding="async"
             />
             <h3 class="city-title">Puducherry</h3>
-            <div class="city-state">Puducherry</div></a
-          >
-          <a href="../states/puducherry/yanam.html" class="city-card"
+            <div class="city-state">Puducherry</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/puducherry--yanam.webp"
               alt="Yanam"
@@ -4033,10 +3793,9 @@
               decoding="async"
             />
             <h3 class="city-title">Yanam</h3>
-            <div class="city-state">Puducherry</div></a
-          >
+            <div class="city-state">Puducherry</div></div>
           <h2>Punjab</h2>
-          <a href="../states/punjab/amritsar.html" class="city-card"
+          <a href="../locations/punjab/amritsar/services/website-development-in-amritsar.html" class="city-card"
             ><img
               src="../assets/images/cities/punjab--amritsar.webp"
               alt="Amritsar"
@@ -4048,7 +3807,7 @@
             <h3 class="city-title">Amritsar</h3>
             <div class="city-state">Punjab</div></a
           >
-          <a href="../states/punjab/bathinda.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/punjab--bathinda.webp"
               alt="Bathinda"
@@ -4058,9 +3817,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bathinda</h3>
-            <div class="city-state">Punjab</div></a
-          >
-          <a href="../states/punjab/chandigarh.html" class="city-card"
+            <div class="city-state">Punjab</div></div>
+          <a href="../locations/punjab/chandigarh/services/website-development-in-chandigarh.html" class="city-card"
             ><img
               src="../assets/images/cities/punjab--chandigarh.webp"
               alt="Chandigarh"
@@ -4072,7 +3830,7 @@
             <h3 class="city-title">Chandigarh</h3>
             <div class="city-state">Punjab</div></a
           >
-          <a href="../states/punjab/faridkot.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/punjab--faridkot.webp"
               alt="Faridkot"
@@ -4082,9 +3840,8 @@
               decoding="async"
             />
             <h3 class="city-title">Faridkot</h3>
-            <div class="city-state">Punjab</div></a
-          >
-          <a href="../states/punjab/firozpur.html" class="city-card"
+            <div class="city-state">Punjab</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/punjab--firozpur.webp"
               alt="Firozpur"
@@ -4094,9 +3851,8 @@
               decoding="async"
             />
             <h3 class="city-title">Firozpur</h3>
-            <div class="city-state">Punjab</div></a
-          >
-          <a href="../states/punjab/gurdaspur.html" class="city-card"
+            <div class="city-state">Punjab</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/punjab--gurdaspur.webp"
               alt="Gurdaspur"
@@ -4106,13 +3862,11 @@
               decoding="async"
             />
             <h3 class="city-title">Gurdaspur</h3>
-            <div class="city-state">Punjab</div></a
-          >
-          <a href="../states/punjab/hoshiarpur.html" class="city-card"
+            <div class="city-state">Punjab</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Hoshiarpur</h3>
-            <div class="city-state">Punjab</div></a
-          >
-          <a href="../states/punjab/jalandhar.html" class="city-card"
+            <div class="city-state">Punjab</div></div>
+          <a href="../locations/punjab/jalandhar/services/website-development-in-jalandhar.html" class="city-card"
             ><img
               src="../assets/images/cities/punjab--jalandhar.webp"
               alt="Jalandhar"
@@ -4124,7 +3878,7 @@
             <h3 class="city-title">Jalandhar</h3>
             <div class="city-state">Punjab</div></a
           >
-          <a href="../states/punjab/ludhiana.html" class="city-card"
+          <a href="../locations/punjab/ludhiana/services/website-development-in-ludhiana.html" class="city-card"
             ><img
               src="../assets/images/cities/punjab--ludhiana.webp"
               alt="Ludhiana"
@@ -4136,7 +3890,7 @@
             <h3 class="city-title">Ludhiana</h3>
             <div class="city-state">Punjab</div></a
           >
-          <a href="../states/punjab/moga.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/punjab--moga.webp"
               alt="Moga"
@@ -4146,9 +3900,8 @@
               decoding="async"
             />
             <h3 class="city-title">Moga</h3>
-            <div class="city-state">Punjab</div></a
-          >
-          <a href="../states/punjab/mohali.html" class="city-card"
+            <div class="city-state">Punjab</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/punjab--mohali.webp"
               alt="Mohali"
@@ -4158,9 +3911,8 @@
               decoding="async"
             />
             <h3 class="city-title">Mohali</h3>
-            <div class="city-state">Punjab</div></a
-          >
-          <a href="../states/punjab/pathankot.html" class="city-card"
+            <div class="city-state">Punjab</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/punjab--pathankot.webp"
               alt="Pathankot"
@@ -4170,9 +3922,8 @@
               decoding="async"
             />
             <h3 class="city-title">Pathankot</h3>
-            <div class="city-state">Punjab</div></a
-          >
-          <a href="../states/punjab/patiala.html" class="city-card"
+            <div class="city-state">Punjab</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/punjab--patiala.webp"
               alt="Patiala"
@@ -4182,9 +3933,8 @@
               decoding="async"
             />
             <h3 class="city-title">Patiala</h3>
-            <div class="city-state">Punjab</div></a
-          >
-          <a href="../states/punjab/ropar.html" class="city-card"
+            <div class="city-state">Punjab</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/punjab--ropar.webp"
               alt="Ropar"
@@ -4194,9 +3944,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ropar</h3>
-            <div class="city-state">Punjab</div></a
-          >
-          <a href="../states/punjab/sangrur.html" class="city-card"
+            <div class="city-state">Punjab</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/punjab--sangrur.webp"
               alt="Sangrur"
@@ -4206,10 +3955,9 @@
               decoding="async"
             />
             <h3 class="city-title">Sangrur</h3>
-            <div class="city-state">Punjab</div></a
-          >
+            <div class="city-state">Punjab</div></div>
           <h2>Rajasthan</h2>
-          <a href="../states/rajasthan/ajmer.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--ajmer.webp"
               alt="Ajmer"
@@ -4219,9 +3967,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ajmer</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/alwar.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--alwar.webp"
               alt="Alwar"
@@ -4231,9 +3978,8 @@
               decoding="async"
             />
             <h3 class="city-title">Alwar</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/bharatpur.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--bharatpur.webp"
               alt="Bharatpur"
@@ -4243,9 +3989,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bharatpur</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/bhilwara.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--bhilwara.webp"
               alt="Bhilwara"
@@ -4255,9 +4000,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bhilwara</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/bikaner.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--bikaner.webp"
               alt="Bikaner"
@@ -4267,9 +4011,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bikaner</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/chittorgarh.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--chittorgarh.webp"
               alt="Chittorgarh"
@@ -4279,9 +4022,8 @@
               decoding="async"
             />
             <h3 class="city-title">Chittorgarh</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/jaipur.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <a href="../locations/rajasthan/jaipur/services/website-development-in-jaipur.html" class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--jaipur.webp"
               alt="Jaipur"
@@ -4293,7 +4035,7 @@
             <h3 class="city-title">Jaipur</h3>
             <div class="city-state">Rajasthan</div></a
           >
-          <a href="../states/rajasthan/jhunjhunu.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--jhunjhunu.webp"
               alt="Jhunjhunu"
@@ -4303,9 +4045,8 @@
               decoding="async"
             />
             <h3 class="city-title">Jhunjhunu</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/jodhpur.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <a href="../locations/rajasthan/jodhpur/services/website-development-in-jodhpur.html" class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--jodhpur.webp"
               alt="Jodhpur"
@@ -4317,7 +4058,7 @@
             <h3 class="city-title">Jodhpur</h3>
             <div class="city-state">Rajasthan</div></a
           >
-          <a href="../states/rajasthan/kota.html" class="city-card"
+          <a href="../locations/rajasthan/kota/services/website-development-in-kota.html" class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--kota.webp"
               alt="Kota"
@@ -4329,7 +4070,7 @@
             <h3 class="city-title">Kota</h3>
             <div class="city-state">Rajasthan</div></a
           >
-          <a href="../states/rajasthan/nagaur.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--nagaur.webp"
               alt="Nagaur"
@@ -4339,9 +4080,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nagaur</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/pali.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--pali.webp"
               alt="Pali"
@@ -4351,9 +4091,8 @@
               decoding="async"
             />
             <h3 class="city-title">Pali</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/sikar.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--sikar.webp"
               alt="Sikar"
@@ -4363,9 +4102,8 @@
               decoding="async"
             />
             <h3 class="city-title">Sikar</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/tonk.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--tonk.webp"
               alt="Tonk"
@@ -4375,9 +4113,8 @@
               decoding="async"
             />
             <h3 class="city-title">Tonk</h3>
-            <div class="city-state">Rajasthan</div></a
-          >
-          <a href="../states/rajasthan/udaipur.html" class="city-card"
+            <div class="city-state">Rajasthan</div></div>
+          <a href="../locations/rajasthan/udaipur/services/website-development-in-udaipur.html" class="city-card"
             ><img
               src="../assets/images/cities/rajasthan--udaipur.webp"
               alt="Udaipur"
@@ -4390,7 +4127,7 @@
             <div class="city-state">Rajasthan</div></a
           >
           <h2>Sikkim</h2>
-          <a href="../states/sikkim/gangtok.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/sikkim--gangtok.webp"
               alt="Gangtok"
@@ -4400,9 +4137,8 @@
               decoding="async"
             />
             <h3 class="city-title">Gangtok</h3>
-            <div class="city-state">Sikkim</div></a
-          >
-          <a href="../states/sikkim/gyalshing.html" class="city-card"
+            <div class="city-state">Sikkim</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/sikkim--gyalshing.webp"
               alt="Gyalshing"
@@ -4412,9 +4148,8 @@
               decoding="async"
             />
             <h3 class="city-title">Gyalshing</h3>
-            <div class="city-state">Sikkim</div></a
-          >
-          <a href="../states/sikkim/mangan.html" class="city-card"
+            <div class="city-state">Sikkim</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/sikkim--mangan.webp"
               alt="Mangan"
@@ -4424,9 +4159,8 @@
               decoding="async"
             />
             <h3 class="city-title">Mangan</h3>
-            <div class="city-state">Sikkim</div></a
-          >
-          <a href="../states/sikkim/namchi.html" class="city-card"
+            <div class="city-state">Sikkim</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/sikkim--namchi.webp"
               alt="Namchi"
@@ -4436,9 +4170,8 @@
               decoding="async"
             />
             <h3 class="city-title">Namchi</h3>
-            <div class="city-state">Sikkim</div></a
-          >
-          <a href="../states/sikkim/singtam.html" class="city-card"
+            <div class="city-state">Sikkim</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/sikkim--singtam.webp"
               alt="Singtam"
@@ -4448,10 +4181,9 @@
               decoding="async"
             />
             <h3 class="city-title">Singtam</h3>
-            <div class="city-state">Sikkim</div></a
-          >
+            <div class="city-state">Sikkim</div></div>
           <h2>Tamil Nadu</h2>
-          <a href="../states/tamil-nadu/chennai.html" class="city-card"
+          <a href="../locations/tamil-nadu/chennai/services/website-development-in-chennai.html" class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--chennai.webp"
               alt="Chennai"
@@ -4463,7 +4195,7 @@
             <h3 class="city-title">Chennai</h3>
             <div class="city-state">Tamil Nadu</div></a
           >
-          <a href="../states/tamil-nadu/coimbatore.html" class="city-card"
+          <a href="../locations/tamil-nadu/coimbatore/services/website-development-in-coimbatore.html" class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--coimbatore.webp"
               alt="Coimbatore"
@@ -4475,7 +4207,7 @@
             <h3 class="city-title">Coimbatore</h3>
             <div class="city-state">Tamil Nadu</div></a
           >
-          <a href="../states/tamil-nadu/dindigul.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--dindigul.webp"
               alt="Dindigul"
@@ -4485,9 +4217,8 @@
               decoding="async"
             />
             <h3 class="city-title">Dindigul</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/erode.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--erode.webp"
               alt="Erode"
@@ -4497,9 +4228,8 @@
               decoding="async"
             />
             <h3 class="city-title">Erode</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/hosur.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--hosur.webp"
               alt="Hosur"
@@ -4509,9 +4239,8 @@
               decoding="async"
             />
             <h3 class="city-title">Hosur</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/kanchipuram.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--kanchipuram.webp"
               alt="Kanchipuram"
@@ -4521,9 +4250,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kanchipuram</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/madurai.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <a href="../locations/tamil-nadu/madurai/services/website-development-in-madurai.html" class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--madurai.webp"
               alt="Madurai"
@@ -4535,7 +4263,7 @@
             <h3 class="city-title">Madurai</h3>
             <div class="city-state">Tamil Nadu</div></a
           >
-          <a href="../states/tamil-nadu/nagercoil.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--nagercoil.webp"
               alt="Nagercoil"
@@ -4545,9 +4273,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nagercoil</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/salem.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--salem.webp"
               alt="Salem"
@@ -4557,9 +4284,8 @@
               decoding="async"
             />
             <h3 class="city-title">Salem</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/thanjavur.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--thanjavur.webp"
               alt="Thanjavur"
@@ -4569,9 +4295,8 @@
               decoding="async"
             />
             <h3 class="city-title">Thanjavur</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/thoothukudi.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--thoothukudi.webp"
               alt="Thoothukudi"
@@ -4581,9 +4306,8 @@
               decoding="async"
             />
             <h3 class="city-title">Thoothukudi</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/tiruchirappalli.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--tiruchirappalli.webp"
               alt="Tiruchirappalli"
@@ -4593,9 +4317,8 @@
               decoding="async"
             />
             <h3 class="city-title">Tiruchirappalli</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/tirunelveli.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--tirunelveli.webp"
               alt="Tirunelveli"
@@ -4605,9 +4328,8 @@
               decoding="async"
             />
             <h3 class="city-title">Tirunelveli</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/tiruppur.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--tiruppur.webp"
               alt="Tiruppur"
@@ -4617,9 +4339,8 @@
               decoding="async"
             />
             <h3 class="city-title">Tiruppur</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
-          <a href="../states/tamil-nadu/vellore.html" class="city-card"
+            <div class="city-state">Tamil Nadu</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tamil-nadu--vellore.webp"
               alt="Vellore"
@@ -4629,10 +4350,9 @@
               decoding="async"
             />
             <h3 class="city-title">Vellore</h3>
-            <div class="city-state">Tamil Nadu</div></a
-          >
+            <div class="city-state">Tamil Nadu</div></div>
           <h2>Telangana</h2>
-          <a href="../states/telangana/adilabad.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/telangana--adilabad.webp"
               alt="Adilabad"
@@ -4642,9 +4362,8 @@
               decoding="async"
             />
             <h3 class="city-title">Adilabad</h3>
-            <div class="city-state">Telangana</div></a
-          >
-          <a href="../states/telangana/hyderabad.html" class="city-card"
+            <div class="city-state">Telangana</div></div>
+          <a href="../locations/telangana/hyderabad/services/website-development-in-hyderabad.html" class="city-card"
             ><img
               src="../assets/images/cities/telangana--hyderabad.webp"
               alt="Hyderabad"
@@ -4656,7 +4375,7 @@
             <h3 class="city-title">Hyderabad</h3>
             <div class="city-state">Telangana</div></a
           >
-          <a href="../states/telangana/karimnagar.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/telangana--karimnagar.webp"
               alt="Karimnagar"
@@ -4666,9 +4385,8 @@
               decoding="async"
             />
             <h3 class="city-title">Karimnagar</h3>
-            <div class="city-state">Telangana</div></a
-          >
-          <a href="../states/telangana/khammam.html" class="city-card"
+            <div class="city-state">Telangana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/telangana--khammam.webp"
               alt="Khammam"
@@ -4678,9 +4396,8 @@
               decoding="async"
             />
             <h3 class="city-title">Khammam</h3>
-            <div class="city-state">Telangana</div></a
-          >
-          <a href="../states/telangana/mahbubnagar.html" class="city-card"
+            <div class="city-state">Telangana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/telangana--mahbubnagar.webp"
               alt="Mahbubnagar"
@@ -4690,9 +4407,8 @@
               decoding="async"
             />
             <h3 class="city-title">Mahbubnagar</h3>
-            <div class="city-state">Telangana</div></a
-          >
-          <a href="../states/telangana/nalgonda.html" class="city-card"
+            <div class="city-state">Telangana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/telangana--nalgonda.webp"
               alt="Nalgonda"
@@ -4702,9 +4418,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nalgonda</h3>
-            <div class="city-state">Telangana</div></a
-          >
-          <a href="../states/telangana/nizamabad.html" class="city-card"
+            <div class="city-state">Telangana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/telangana--nizamabad.webp"
               alt="Nizamabad"
@@ -4714,9 +4429,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nizamabad</h3>
-            <div class="city-state">Telangana</div></a
-          >
-          <a href="../states/telangana/ramagundam.html" class="city-card"
+            <div class="city-state">Telangana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/telangana--ramagundam.webp"
               alt="Ramagundam"
@@ -4726,9 +4440,8 @@
               decoding="async"
             />
             <h3 class="city-title">Ramagundam</h3>
-            <div class="city-state">Telangana</div></a
-          >
-          <a href="../states/telangana/siddipet.html" class="city-card"
+            <div class="city-state">Telangana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/telangana--siddipet.webp"
               alt="Siddipet"
@@ -4738,9 +4451,8 @@
               decoding="async"
             />
             <h3 class="city-title">Siddipet</h3>
-            <div class="city-state">Telangana</div></a
-          >
-          <a href="../states/telangana/warangal.html" class="city-card"
+            <div class="city-state">Telangana</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/telangana--warangal.webp"
               alt="Warangal"
@@ -4750,10 +4462,9 @@
               decoding="async"
             />
             <h3 class="city-title">Warangal</h3>
-            <div class="city-state">Telangana</div></a
-          >
+            <div class="city-state">Telangana</div></div>
           <h2>Tripura</h2>
-          <a href="../states/tripura/agartala.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tripura--agartala.webp"
               alt="Agartala"
@@ -4763,13 +4474,11 @@
               decoding="async"
             />
             <h3 class="city-title">Agartala</h3>
-            <div class="city-state">Tripura</div></a
-          >
-          <a href="../states/tripura/belonia.html" class="city-card"
+            <div class="city-state">Tripura</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Belonia</h3>
-            <div class="city-state">Tripura</div></a
-          >
-          <a href="../states/tripura/dharmanagar.html" class="city-card"
+            <div class="city-state">Tripura</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tripura--dharmanagar.webp"
               alt="Dharmanagar"
@@ -4779,13 +4488,11 @@
               decoding="async"
             />
             <h3 class="city-title">Dharmanagar</h3>
-            <div class="city-state">Tripura</div></a
-          >
-          <a href="../states/tripura/kailashahar.html" class="city-card"
+            <div class="city-state">Tripura</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Kailashahar</h3>
-            <div class="city-state">Tripura</div></a
-          >
-          <a href="../states/tripura/udaipur.html" class="city-card"
+            <div class="city-state">Tripura</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/tripura--udaipur.webp"
               alt="Udaipur"
@@ -4795,10 +4502,9 @@
               decoding="async"
             />
             <h3 class="city-title">Udaipur</h3>
-            <div class="city-state">Tripura</div></a
-          >
+            <div class="city-state">Tripura</div></div>
           <h2>Uttar Pradesh</h2>
-          <a href="../states/uttar-pradesh/agra.html" class="city-card"
+          <a href="../locations/uttar-pradesh/agra/services/website-development-in-agra.html" class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--agra.webp"
               alt="Agra"
@@ -4810,7 +4516,7 @@
             <h3 class="city-title">Agra</h3>
             <div class="city-state">Uttar Pradesh</div></a
           >
-          <a href="../states/uttar-pradesh/aligarh.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--aligarh.webp"
               alt="Aligarh"
@@ -4820,9 +4526,8 @@
               decoding="async"
             />
             <h3 class="city-title">Aligarh</h3>
-            <div class="city-state">Uttar Pradesh</div></a
-          >
-          <a href="../states/uttar-pradesh/bareilly.html" class="city-card"
+            <div class="city-state">Uttar Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--bareilly.webp"
               alt="Bareilly"
@@ -4832,9 +4537,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bareilly</h3>
-            <div class="city-state">Uttar Pradesh</div></a
-          >
-          <a href="../states/uttar-pradesh/firozabad.html" class="city-card"
+            <div class="city-state">Uttar Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--firozabad.webp"
               alt="Firozabad"
@@ -4844,9 +4548,8 @@
               decoding="async"
             />
             <h3 class="city-title">Firozabad</h3>
-            <div class="city-state">Uttar Pradesh</div></a
-          >
-          <a href="../states/uttar-pradesh/ghaziabad.html" class="city-card"
+            <div class="city-state">Uttar Pradesh</div></div>
+          <a href="../locations/uttar-pradesh/ghaziabad/services/website-development-in-ghaziabad.html" class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--ghaziabad.webp"
               alt="Ghaziabad"
@@ -4858,7 +4561,7 @@
             <h3 class="city-title">Ghaziabad</h3>
             <div class="city-state">Uttar Pradesh</div></a
           >
-          <a href="../states/uttar-pradesh/gorakhpur.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--gorakhpur.webp"
               alt="Gorakhpur"
@@ -4868,9 +4571,8 @@
               decoding="async"
             />
             <h3 class="city-title">Gorakhpur</h3>
-            <div class="city-state">Uttar Pradesh</div></a
-          >
-          <a href="../states/uttar-pradesh/kanpur.html" class="city-card"
+            <div class="city-state">Uttar Pradesh</div></div>
+          <a href="../locations/uttar-pradesh/kanpur/services/website-development-in-kanpur.html" class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--kanpur.webp"
               alt="Kanpur"
@@ -4882,7 +4584,7 @@
             <h3 class="city-title">Kanpur</h3>
             <div class="city-state">Uttar Pradesh</div></a
           >
-          <a href="../states/uttar-pradesh/lucknow.html" class="city-card"
+          <a href="../locations/uttar-pradesh/lucknow/services/website-development-in-lucknow.html" class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--lucknow.webp"
               alt="Lucknow"
@@ -4894,7 +4596,7 @@
             <h3 class="city-title">Lucknow</h3>
             <div class="city-state">Uttar Pradesh</div></a
           >
-          <a href="../states/uttar-pradesh/mathura.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--mathura.webp"
               alt="Mathura"
@@ -4904,9 +4606,8 @@
               decoding="async"
             />
             <h3 class="city-title">Mathura</h3>
-            <div class="city-state">Uttar Pradesh</div></a
-          >
-          <a href="../states/uttar-pradesh/meerut.html" class="city-card"
+            <div class="city-state">Uttar Pradesh</div></div>
+          <a href="../locations/uttar-pradesh/meerut/services/website-development-in-meerut.html" class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--meerut.webp"
               alt="Meerut"
@@ -4918,7 +4619,7 @@
             <h3 class="city-title">Meerut</h3>
             <div class="city-state">Uttar Pradesh</div></a
           >
-          <a href="../states/uttar-pradesh/moradabad.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--moradabad.webp"
               alt="Moradabad"
@@ -4928,13 +4629,12 @@
               decoding="async"
             />
             <h3 class="city-title">Moradabad</h3>
-            <div class="city-state">Uttar Pradesh</div></a
-          >
-          <a href="../states/uttar-pradesh/noida.html" class="city-card"
+            <div class="city-state">Uttar Pradesh</div></div>
+          <a href="../locations/uttar-pradesh/noida/services/website-development-in-noida.html" class="city-card"
             ><h3 class="city-title">Noida</h3>
             <div class="city-state">Uttar Pradesh</div></a
           >
-          <a href="../states/uttar-pradesh/prayagraj.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--prayagraj.webp"
               alt="Prayagraj"
@@ -4944,9 +4644,8 @@
               decoding="async"
             />
             <h3 class="city-title">Prayagraj</h3>
-            <div class="city-state">Uttar Pradesh</div></a
-          >
-          <a href="../states/uttar-pradesh/saharanpur.html" class="city-card"
+            <div class="city-state">Uttar Pradesh</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--saharanpur.webp"
               alt="Saharanpur"
@@ -4956,9 +4655,8 @@
               decoding="async"
             />
             <h3 class="city-title">Saharanpur</h3>
-            <div class="city-state">Uttar Pradesh</div></a
-          >
-          <a href="../states/uttar-pradesh/varanasi.html" class="city-card"
+            <div class="city-state">Uttar Pradesh</div></div>
+          <a href="../locations/uttar-pradesh/varanasi/services/website-development-in-varanasi.html" class="city-card"
             ><img
               src="../assets/images/cities/uttar-pradesh--varanasi.webp"
               alt="Varanasi"
@@ -4971,7 +4669,7 @@
             <div class="city-state">Uttar Pradesh</div></a
           >
           <h2>Uttarakhand</h2>
-          <a href="../states/uttarakhand/dehradun.html" class="city-card"
+          <a href="../locations/uttarakhand/dehradun/services/website-development-in-dehradun.html" class="city-card"
             ><img
               src="../assets/images/cities/uttarakhand--dehradun.webp"
               alt="Dehradun"
@@ -4983,7 +4681,7 @@
             <h3 class="city-title">Dehradun</h3>
             <div class="city-state">Uttarakhand</div></a
           >
-          <a href="../states/uttarakhand/haldwani.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttarakhand--haldwani.webp"
               alt="Haldwani"
@@ -4993,9 +4691,8 @@
               decoding="async"
             />
             <h3 class="city-title">Haldwani</h3>
-            <div class="city-state">Uttarakhand</div></a
-          >
-          <a href="../states/uttarakhand/haridwar.html" class="city-card"
+            <div class="city-state">Uttarakhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttarakhand--haridwar.webp"
               alt="Haridwar"
@@ -5005,9 +4702,8 @@
               decoding="async"
             />
             <h3 class="city-title">Haridwar</h3>
-            <div class="city-state">Uttarakhand</div></a
-          >
-          <a href="../states/uttarakhand/kashipur.html" class="city-card"
+            <div class="city-state">Uttarakhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttarakhand--kashipur.webp"
               alt="Kashipur"
@@ -5017,9 +4713,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kashipur</h3>
-            <div class="city-state">Uttarakhand</div></a
-          >
-          <a href="../states/uttarakhand/kotdwar.html" class="city-card"
+            <div class="city-state">Uttarakhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttarakhand--kotdwar.webp"
               alt="Kotdwar"
@@ -5029,9 +4724,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kotdwar</h3>
-            <div class="city-state">Uttarakhand</div></a
-          >
-          <a href="../states/uttarakhand/mussoorie.html" class="city-card"
+            <div class="city-state">Uttarakhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttarakhand--mussoorie.webp"
               alt="Mussoorie"
@@ -5041,9 +4735,8 @@
               decoding="async"
             />
             <h3 class="city-title">Mussoorie</h3>
-            <div class="city-state">Uttarakhand</div></a
-          >
-          <a href="../states/uttarakhand/nainital.html" class="city-card"
+            <div class="city-state">Uttarakhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttarakhand--nainital.webp"
               alt="Nainital"
@@ -5053,9 +4746,8 @@
               decoding="async"
             />
             <h3 class="city-title">Nainital</h3>
-            <div class="city-state">Uttarakhand</div></a
-          >
-          <a href="../states/uttarakhand/rishikesh.html" class="city-card"
+            <div class="city-state">Uttarakhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttarakhand--rishikesh.webp"
               alt="Rishikesh"
@@ -5065,9 +4757,8 @@
               decoding="async"
             />
             <h3 class="city-title">Rishikesh</h3>
-            <div class="city-state">Uttarakhand</div></a
-          >
-          <a href="../states/uttarakhand/roorkee.html" class="city-card"
+            <div class="city-state">Uttarakhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttarakhand--roorkee.webp"
               alt="Roorkee"
@@ -5077,9 +4768,8 @@
               decoding="async"
             />
             <h3 class="city-title">Roorkee</h3>
-            <div class="city-state">Uttarakhand</div></a
-          >
-          <a href="../states/uttarakhand/rudrapur.html" class="city-card"
+            <div class="city-state">Uttarakhand</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/uttarakhand--rudrapur.webp"
               alt="Rudrapur"
@@ -5089,10 +4779,9 @@
               decoding="async"
             />
             <h3 class="city-title">Rudrapur</h3>
-            <div class="city-state">Uttarakhand</div></a
-          >
+            <div class="city-state">Uttarakhand</div></div>
           <h2>West Bengal</h2>
-          <a href="../states/west-bengal/asansol.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--asansol.webp"
               alt="Asansol"
@@ -5102,9 +4791,8 @@
               decoding="async"
             />
             <h3 class="city-title">Asansol</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/bankura.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--bankura.webp"
               alt="Bankura"
@@ -5114,9 +4802,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bankura</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/barasat.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--barasat.webp"
               alt="Barasat"
@@ -5126,9 +4813,8 @@
               decoding="async"
             />
             <h3 class="city-title">Barasat</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/bardhaman.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--bardhaman.webp"
               alt="Bardhaman"
@@ -5138,9 +4824,8 @@
               decoding="async"
             />
             <h3 class="city-title">Bardhaman</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/durgapur.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--durgapur.webp"
               alt="Durgapur"
@@ -5150,9 +4835,8 @@
               decoding="async"
             />
             <h3 class="city-title">Durgapur</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/haldia.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--haldia.webp"
               alt="Haldia"
@@ -5162,9 +4846,8 @@
               decoding="async"
             />
             <h3 class="city-title">Haldia</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/hooghly.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--hooghly.webp"
               alt="Hooghly"
@@ -5174,9 +4857,8 @@
               decoding="async"
             />
             <h3 class="city-title">Hooghly</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/howrah.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--howrah.webp"
               alt="Howrah"
@@ -5186,13 +4868,11 @@
               decoding="async"
             />
             <h3 class="city-title">Howrah</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/jalpaiguri.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><h3 class="city-title">Jalpaiguri</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/kharagpur.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--kharagpur.webp"
               alt="Kharagpur"
@@ -5202,9 +4882,8 @@
               decoding="async"
             />
             <h3 class="city-title">Kharagpur</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/kolkata.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <a href="../locations/west-bengal/kolkata/services/website-development-in-kolkata.html" class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--kolkata.webp"
               alt="Kolkata"
@@ -5216,7 +4895,7 @@
             <h3 class="city-title">Kolkata</h3>
             <div class="city-state">West Bengal</div></a
           >
-          <a href="../states/west-bengal/krishnanagar.html" class="city-card"
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--krishnanagar.webp"
               alt="Krishnanagar"
@@ -5226,9 +4905,8 @@
               decoding="async"
             />
             <h3 class="city-title">Krishnanagar</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/malda.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--malda.webp"
               alt="Malda"
@@ -5238,9 +4916,8 @@
               decoding="async"
             />
             <h3 class="city-title">Malda</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/medinipur.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--medinipur.webp"
               alt="Medinipur"
@@ -5250,9 +4927,8 @@
               decoding="async"
             />
             <h3 class="city-title">Medinipur</h3>
-            <div class="city-state">West Bengal</div></a
-          >
-          <a href="../states/west-bengal/siliguri.html" class="city-card"
+            <div class="city-state">West Bengal</div></div>
+          <div class="city-card"
             ><img
               src="../assets/images/cities/west-bengal--siliguri.webp"
               alt="Siliguri"
@@ -5262,8 +4938,7 @@
               decoding="async"
             />
             <h3 class="city-title">Siliguri</h3>
-            <div class="city-state">West Bengal</div></a
-          >
+            <div class="city-state">West Bengal</div></div>
           <!-- city-links:end -->
           <a href="image-credits.html" class="city-credits">Photo credits</a>
         </div>
@@ -5294,7 +4969,7 @@
             "
           >
             Pixelate Nest delivers professional web development, mobile app
-            development, video editing, digital marketing, and software
+            development, content creation, digital marketing, and software
             solutions across major states and cities in India. As a remote-first
             agency, we collaborate with clients wherever they are — with
             dedicated support and a proven delivery process.
@@ -5384,10 +5059,10 @@
                   margin-bottom: 10px;
                 "
               >
-                Video Editing Services in Chennai
+                Content Creation Services in Chennai
               </h3>
               <p style="color: var(--primary-700); line-height: 1.7">
-                We provide professional video editing, motion graphics, and
+                We provide professional content creation, motion graphics, and
                 content creation services in Chennai for brands, YouTubers,
                 corporate clients, and social media marketers.
               </p>
@@ -5668,7 +5343,7 @@
             </a>
 
             <a
-              href="https://www.pixelatenest.com/services/software-development.html"
+              href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/software-development-in-muzaffarpur.html"
               style="
                 display: block;
                 background: #fff;
@@ -5926,6 +5601,24 @@
                     >
                       <div class="footer-link-text">Locations</div>
                     </a>
+                            <a
+                              href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/software-development-in-muzaffarpur.html"
+                              class="footer-link w-inline-block"
+                            >
+                              <div class="footer-link-text">Software Company in Muzaffarpur</div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/website-development-in-muzaffarpur.html"
+                              class="footer-link w-inline-block"
+                            >
+                              <div class="footer-link-text">Website Design in Muzaffarpur</div>
+                            </a>
+                            <a
+                              href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/digital-marketing-in-muzaffarpur.html"
+                              class="footer-link w-inline-block"
+                            >
+                              <div class="footer-link-text">Digital Marketing in Muzaffarpur</div>
+                            </a>
                     <a
                       href="https://www.pixelatenest.com/pages/technologies.html"
                       class="footer-link w-inline-block"
@@ -6143,7 +5836,10 @@
       </div>
     </div>
 
-    <link rel="stylesheet" href="../css/blocks/landing-contact-modal-849b55.css">
+    <link
+      rel="stylesheet"
+      href="../css/blocks/landing-contact-modal-849b55.css"
+    />
 
     <script>
       (function () {

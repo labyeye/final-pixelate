@@ -106,7 +106,7 @@ const BrandGuideScreen = () => {
   const [form, setForm] = useState(emptyForm);
   const [pickClient, setPickClient] = useState(false);
   const [clientSearch, setClientSearch] = useState('');
-  const [emailing, setEmailing] = useState<string | null>(null);
+  const [sending, setSending] = useState<string | null>(null);
   const set = (k: keyof typeof emptyForm, v: any) =>
     setForm(f => ({ ...f, [k]: v }));
 
@@ -168,36 +168,45 @@ const BrandGuideScreen = () => {
       { text: 'Delete', style: 'destructive', onPress: () => remove.mutate(idOf(g)) },
     ]);
 
-  // Mirrors the dashboard: fetch the stored PDF, attach it as base64.
-  const sendEmail = async (g: any) => {
-    const client = clients.find((c: any) => idOf(c) === g.clientId);
-    if (!client?.email) return Alert.alert('No email', 'This client has no email address saved.');
-    if (!g.pdfUrl) return Alert.alert('No PDF', 'Upload a PDF from the web dashboard first.');
-    setEmailing(idOf(g));
+  const send = async (g: any, by: 'email' | 'whatsapp') => {
+    const client = clients.find((c: any) => idOf(c) === String(g.clientId));
+    const to = by === 'email' ? client?.email : client?.phone;
+    if (!to)
+      return Alert.alert('Not sent', `This client has no ${by === 'email' ? 'email' : 'phone number'} saved.`);
+    if (!g.pdfUrl) return Alert.alert('No PDF', 'Upload the PDF from the dashboard first.');
+    const fileName = `Brand-Guide-${g.brandName || g.clientName}.pdf`;
+    setSending(idOf(g) + by);
     try {
-      const res = await fetch(absUrl(g.pdfUrl));
-      if (!res.ok) throw new Error('Could not read the stored PDF file');
-      const blob = await res.blob();
-      const pdfBase64 = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
-      await brandGuideAPI.sendEmail({
-        to: client.email,
-        clientName: g.clientName,
-        brandName: g.brandName,
-        pdfBase64,
-        fileName: `Brand-Guide-${g.brandName}.pdf`,
-      });
-      Alert.alert('Email sent', `Brand guide sent to ${client.email}`);
+      if (by === 'email') {
+        await brandGuideAPI.sendEmail({
+          to,
+          clientName: g.clientName,
+          brandName: g.brandName,
+          pdfUrl: g.pdfUrl,
+          fileName,
+        });
+      } else {
+        const { data } = await brandGuideAPI.uploadToWhatsApp(g.pdfUrl, fileName);
+        const digits = String(to).replace(/\D/g, '');
+        await brandGuideAPI.sendWhatsApp({
+          phone: digits.length === 10 ? `91${digits}` : digits,
+          clientName: g.clientName,
+          brandName: g.brandName,
+          mediaId: data.mediaId || data.id,
+        });
+      }
+      Alert.alert('Sent', `Brand guide sent to ${to}.`);
     } catch (e: any) {
       onError(e);
     } finally {
-      setEmailing(null);
+      setSending(null);
     }
   };
+  const askSend = (g: any, by: 'email' | 'whatsapp') =>
+    Alert.alert('Send brand guide?', `${g.clientName} will get it by ${by === 'email' ? 'email' : 'WhatsApp'}.`, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Send', onPress: () => send(g, by) },
+    ]);
 
   if (isLoading) return <LoadingSpinner />;
 
@@ -221,7 +230,7 @@ const BrandGuideScreen = () => {
         keyExtractor={g => idOf(g)}
         contentContainerStyle={styles.content}
         refreshing={isRefetching}
-        onRefresh={refetch}
+        onRefresh={() => void refetch()}
         ListHeaderComponent={
           <>
             <View style={styles.grid}>
@@ -260,7 +269,7 @@ const BrandGuideScreen = () => {
                 Voice: {g.brandVoice}
               </Text>
             ) : null}
-            <Row justify="space-between" style={{ marginTop: Spacing.sm }}>
+            <View style={{ marginTop: Spacing.sm, gap: Spacing.sm }}>
               <Text style={styles.meta}>Updated {fmtDate(g.updatedAt ?? g.createdAt)}</Text>
               <Row gap={Spacing.sm}>
                 {g.pdfUrl ? (
@@ -277,11 +286,18 @@ const BrandGuideScreen = () => {
                   size="sm"
                   variant="outline"
                   icon={<Mail size={14} color={Colors.foreground} />}
-                  loading={emailing === idOf(g)}
-                  onPress={() => sendEmail(g)}
+                  loading={sending === idOf(g) + 'email'}
+                  onPress={() => askSend(g, 'email')}
+                />
+                <Button
+                  label="WhatsApp"
+                  size="sm"
+                  variant="outline"
+                  loading={sending === idOf(g) + 'whatsapp'}
+                  onPress={() => askSend(g, 'whatsapp')}
                 />
               </Row>
-            </Row>
+            </View>
           </Card>
         )}
       />
@@ -402,13 +418,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+    borderBottomColor: Colors.divider,
   },
   modal: { flex: 1, backgroundColor: Colors.background },
   modalHeader: {
     padding: Spacing.base,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+    borderBottomColor: Colors.divider,
     backgroundColor: Colors.card,
   },
   modalTitle: { fontSize: Typography.lg, fontWeight: Typography.bold, color: Colors.foreground },

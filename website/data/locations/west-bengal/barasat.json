@@ -1,0 +1,154 @@
+{
+  "name": "Barasat",
+  "profile": [
+    "Barasat is the headquarters of North 24 Parganas, West Bengal's most populous district, on the north-eastern edge of the Kolkata metropolitan area. Many residents commute to Kolkata, Salt Lake and New Town, while the town itself has grown into a busy market for the surrounding suburbs and villages.",
+    "The district stretches from Kolkata's suburbs to the Bangladesh border at Petrapole, India's largest land port, and the Sundarbans in the south. Barasat's economy includes wholesale and retail trade, education, healthcare, real estate along Jessore Road and the airport side, and small manufacturing.",
+    "Barasat lies on Jessore Road (NH-112), about 25 km from central Kolkata and close to Netaji Subhas Chandra Bose International Airport, and the Sealdah-Bongaon and Barasat-Hasnabad train lines bring commuters from across the district. Its Kali Puja is among the most celebrated in Bengal, drawing crowds from Kolkata. With housing growing around Madhyamgram, Hridaypur and Duttapukur, local businesses compete hard for families who would otherwise shop, study or get treatment in Kolkata."
+  ],
+  "sectors": [
+    "Retail & wholesale",
+    "Real estate",
+    "Education",
+    "Healthcare",
+    "Small manufacturing",
+    "Cross-border trade"
+  ],
+  "areas": [
+    "Barasat Champadali",
+    "Jessore Road",
+    "Madhyamgram",
+    "Hridaypur",
+    "Duttapukur",
+    "Noapara",
+    "Kazipara",
+    "Nabapally",
+    "Habra",
+    "Bamangachi"
+  ],
+  "nearby": ["kolkata", "krishnanagar", "howrah", "hooghly"],
+  "visit_faq": [
+    "Do you work with Barasat businesses remotely?",
+    "Yes. Barasat projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Barasat businesses serve commuters, suburban families and villages across North 24 Parganas, and many compete with Kolkata brands for the same customers. We build websites for schools and coaching centres, clinics and nursing homes, builders along Jessore Road and Madhyamgram, and retailers in Champadali, with Bengali options and WhatsApp enquiry buttons.",
+      "faq": [
+        "Can a Barasat builder reach buyers working in Salt Lake and New Town?",
+        "Yes. A website with project details, prices, location advantages near the airport and enquiry forms, plus targeted ads, reaches commuters looking for homes."
+      ]
+    },
+    "app-development": {
+      "angle": "Barasat's families and commuters use apps for shopping, school updates and appointments. We build Android and iOS apps for schools, clinics, retailers and local delivery businesses, with Bengali support.",
+      "faq": [
+        "Can a Barasat grocery store run home delivery through an app?",
+        "Yes. Customers order on the app, and the store manages orders, delivery slots and payments."
+      ]
+    },
+    "software-development": {
+      "angle": "Barasat traders, nursing homes and schools have workflows that need custom software. We build systems for inventory, billing, patient records and school administration.",
+      "faq": [
+        "Can you build software for a Barasat nursing home?",
+        "Yes. Admissions, beds, billing, pharmacy and patient records in one system."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Barasat businesses compete with Kolkata brands for suburban customers. We run local SEO, Google Ads, Meta ads and Google Business Profile management targeting Barasat, Madhyamgram, Habra and nearby areas.",
+      "faq": [
+        "Can local SEO help a Barasat clinic?",
+        "Yes. A strong Google Business Profile and local SEO bring patients searching nearby."
+      ]
+    },
+    "content-creation": {
+      "angle": "Barasat content can show local businesses, schools and festivals, including its famous Kali Puja. We shoot reels, testimonials and product videos with Bengali captions.",
+      "faq": [
+        "Can you create Kali Puja content for Barasat brands?",
+        "Yes. Festive reels and offers timed for Kali Puja and Diwali."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Barasat users include commuters and older family members who prefer Bengali. We design simple, bilingual interfaces.",
+      "faq": [
+        "Do you test apps on budget phones?",
+        "Yes. We test on everyday Android phones."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Barasat business websites need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you update offers on a Barasat shop website?",
+        "Yes. Offers and products are updated quickly."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Barasat's schools serve families across Madhyamgram, Duttapukur and Habra, where many parents commute to Kolkata and want updates without visiting the school. Our school software manages admissions, fees, attendance, exams, report cards and bus routes along Jessore Road, and keeps parents informed through an app and SMS in Bengali.",
+      "faq": [
+        "Can Barasat schools send updates to commuting parents?",
+        "Yes. Parents get attendance, homework, fees and notices on their phones."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Barasat coaching centres prepare students for WBJEE, JEE, NEET, WBCS, SSC and banking exams, competing with Kolkata institutes by staying close to home for students from Habra, Duttapukur and Madhyamgram. Our academy software manages enquiries, batches, fee instalments, attendance and tests with rankings.",
+      "faq": [
+        "Can Barasat coaching centres compete with Kolkata institutes?",
+        "Yes. Organised batches, regular tests and parent reports show the quality parents look for."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Barasat clinics and nursing homes serve patients from across North 24 Parganas, including villages towards Bongaon and Basirhat. Our clinic software manages appointments, token queues, records, prescriptions and billing, and sends follow-up reminders by SMS.",
+      "faq": [
+        "Can Barasat clinics handle many walk-ins?",
+        "Yes. Tokens manage queues, and records are saved for follow-ups."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Barasat's gyms in Champadali, Madhyamgram and along Jessore Road serve commuters who train early in the morning or late at night, students and young professionals. Our gym software manages memberships, renewals, payments and attendance from a phone, and sends reminders before plans lapse.",
+      "faq": [
+        "Can Barasat gyms manage early morning and late batches?",
+        "Yes. Batches, attendance and renewals are tracked automatically."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Barasat hotels and guest houses host wedding guests, travellers near the airport and business visitors to the district headquarters, and banquet halls host weddings through the winter season. Our hotel software handles bookings, banquets, GST billing and housekeeping.",
+      "faq": [
+        "Can Barasat banquet halls manage wedding bookings?",
+        "Yes. Dates, packages, advances and billing are managed."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Barasat serve students preparing for WBCS, SSC, banking, railway and police exams, many from Habra and Duttapukur. Our library software manages seats by shift, fees by UPI, entry records and book issue, and sends automatic reminders.",
+      "faq": [
+        "Can Barasat reading rooms track attendance?",
+        "Yes. Entry and exit are recorded by QR or biometric device."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Barasat transporters carry goods to and from Kolkata, the airport area and the Petrapole border, where trucks queue for cross-border trade with Bangladesh. Our transport software records consignments, trips, waiting time, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can transporters track waiting time at Petrapole?",
+        "Yes. Trip stages and waiting time can be recorded per consignment."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Barasat's nursing homes, schools, warehouses and small factories employ staff on shifts. Our attendance software supports biometric devices and phone check-ins, shifts, overtime and payroll reports.",
+      "faq": [
+        "Can Barasat nursing homes manage night shifts?",
+        "Yes. Rotating and night shifts are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Barasat distributors supply kirana shops from Madhyamgram to Habra and Bongaon. Our FMCG software manages stock, salesman orders by beat, schemes, credit and GST billing.",
+      "faq": [
+        "Can Barasat distributors plan beats?",
+        "Yes. Beats are planned by day, with mobile ordering."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Barasat builders, schools, clinics and coaching centres get enquiries from Facebook, Google, JustDial and walk-ins. Our lead management software organises every enquiry, assigns follow-ups and shows which sources work.",
+      "faq": [
+        "Can Barasat builders track Facebook leads?",
+        "Yes. Facebook leads are captured automatically and followed up."
+      ]
+    }
+  }
+}

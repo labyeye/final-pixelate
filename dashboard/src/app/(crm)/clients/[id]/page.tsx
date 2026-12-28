@@ -1,5 +1,6 @@
 "use client";
 
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { PhotoField } from "@/components/ui/photo-field";
 
 import { apiFetch } from "@/lib/api-fetch";
@@ -36,8 +37,13 @@ import {
   ChevronRight,
   Calendar,
   Download,
+  CheckCircle2,
+  Briefcase,
 } from "lucide-react";
 import Link from "next/link";
+import { RowAction } from "@/components/ui/row-action";
+import { StatCard } from "@/components/ui/stat-card";
+import { dueChanges, paidChanges, trendOf, trendOfChanges } from "@/lib/trend";
 
 function getToken() {
   return typeof window !== "undefined"
@@ -188,9 +194,7 @@ export default function ClientDetailPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-96">
-        <Loader2 className="animate-spin w-8 h-8 text-muted-foreground" />
-      </div>
+      <PageSkeleton />
     );
   }
 
@@ -299,39 +303,12 @@ export default function ClientDetailPage() {
       {}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          {
-            label: "Total Invoiced",
-            value: formatCurrencyWeb(totalInvoiced, "summary"),
-            color: "bg-blue-50 border-blue-300",
-          },
-          {
-            label: "Total Paid",
-            value: formatCurrencyWeb(totalPaid, "summary"),
-            color: "bg-green-50 border-green-300",
-          },
-          {
-            label: "Outstanding",
-            value: formatCurrencyWeb(outstanding, "summary"),
-            color:
-              outstanding > 0
-                ? "bg-red-50 border-red-300"
-                : "bg-gray-50 border-gray-200",
-          },
-          {
-            label: "Projects",
-            value: projects.length,
-            color: "bg-purple-50 border-purple-300",
-          },
-        ].map((c) => (
-          <div
-            key={c.label}
-            className={`border-2 border-black rounded-xl p-3 ${c.color}`}
-          >
-            <p className="text-xs font-bold tracking-wide text-muted-foreground">
-              {c.label}
-            </p>
-            <p className="text-2xl font-black mt-1">{c.value}</p>
-          </div>
+          { label: "Total Invoiced", value: formatCurrencyWeb(totalInvoiced, "summary"), icon: FileText, trend: trendOf(activeInvoices, (i: any) => getInvoicePaymentSummary(i).total), upIsBad: false },
+          { label: "Total Paid", value: formatCurrencyWeb(totalPaid, "summary"), icon: CheckCircle2, trend: trendOfChanges(invoices.flatMap((i: any) => paidChanges(i, getInvoicePaymentSummary(i).paid))), upIsBad: false },
+          { label: "Outstanding", value: formatCurrencyWeb(outstanding, "summary"), icon: AlertCircle, trend: trendOfChanges(activeInvoices.flatMap((i: any) => { const { paid, due } = getInvoicePaymentSummary(i); return dueChanges(i, paid, due); })), upIsBad: true },
+          { label: "Projects", value: projects.length, icon: Briefcase, trend: trendOf(projects), upIsBad: false },
+        ].map((c, i) => (
+          <StatCard key={c.label} icon={c.icon} label={c.label} value={c.value} trend={c.trend} upIsBad={c.upIsBad} iconVariant={i % 2 ? "secondary" : "primary"} />
         ))}
       </div>
 
@@ -799,16 +776,7 @@ export default function ClientDetailPage() {
                           {statusPresentation.label}
                         </span>
                       </div>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="gap-1 shrink-0"
-                        disabled={!!downloadingInv[invId]}
-                        onClick={() => downloadInvoicePdf(inv)}
-                      >
-                        <Download className="h-3.5 w-3.5" />
-                        {downloadingInv[invId] ? "..." : "PDF"}
-                      </Button>
+                      <RowAction icon={Download} label="Download PDF" busy={!!downloadingInv[invId]} onClick={() => downloadInvoicePdf(inv)} />
                     </div>
                   </div>
                 );

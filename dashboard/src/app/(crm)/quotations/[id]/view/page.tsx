@@ -1,6 +1,7 @@
 "use client";
 
-import { priceRows, quotationTotal } from "@/lib/quotation-total";
+import { PageSkeleton } from "@/components/ui/skeletons";
+import { extraInfo, priceRows, quotationTotal } from "@/lib/quotation-total";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -133,11 +134,7 @@ export default function QuotationViewPage() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-lg font-black tracking-widest uppercase">
-          Loading quotation...
-        </div>
-      </div>
+      <PageSkeleton />
     );
   }
 
@@ -1181,7 +1178,7 @@ export default function QuotationViewPage() {
                 <PageHeader clientName={clientName} generatedAt={generatedAt} />
 
                 <div style={{ flex: 1 }}>
-                  {(quotation.notes || quotation.paymentTerms) && (
+                  {extraInfo(quotation).length > 0 && (
                     <section style={{ marginBottom: "24px" }}>
                       <SectionHeading>Additional Information</SectionHeading>
                       <div
@@ -1191,8 +1188,8 @@ export default function QuotationViewPage() {
                           background: "#fafafa",
                         }}
                       >
-                        {quotation.paymentTerms && (
-                          <div style={{ marginBottom: "14px" }}>
+                        {extraInfo(quotation).map((b) => (
+                          <div key={b.label} style={{ marginBottom: "14px" }}>
                             <div
                               style={{
                                 fontSize: "10px",
@@ -1203,7 +1200,7 @@ export default function QuotationViewPage() {
                                 marginBottom: "5px",
                               }}
                             >
-                              Payment Terms
+                              {b.label}
                             </div>
                             <p
                               style={{
@@ -1213,36 +1210,10 @@ export default function QuotationViewPage() {
                                 whiteSpace: "pre-wrap",
                               }}
                             >
-                              {quotation.paymentTerms}
+                              {b.text}
                             </p>
                           </div>
-                        )}
-                        {quotation.notes && (
-                          <div>
-                            <div
-                              style={{
-                                fontSize: "10px",
-                                fontWeight: "700",
-                                textTransform: "uppercase",
-                                letterSpacing: "0.1em",
-                                color: "#aaa",
-                                marginBottom: "5px",
-                              }}
-                            >
-                              Notes
-                            </div>
-                            <p
-                              style={{
-                                fontSize: "13px",
-                                color: "#444",
-                                lineHeight: "1.7",
-                                whiteSpace: "pre-wrap",
-                              }}
-                            >
-                              {quotation.notes}
-                            </p>
-                          </div>
-                        )}
+                        ))}
                       </div>
                     </section>
                   )}
@@ -1265,7 +1236,7 @@ export default function QuotationViewPage() {
                             "All deliverables remain property of Pixelate Nest until full payment",
                             "Client must provide necessary content and assets on time",
                           ]
-                      ).map((term: string, idx: number) => (
+                      ).concat(quotation.customTerms || []).map((term: string, idx: number) => (
                         <div
                           key={idx}
                           style={{

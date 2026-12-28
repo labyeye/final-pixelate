@@ -1,6 +1,7 @@
 "use client";
 
-import { apiFetch } from "@/lib/api-fetch";
+import { useList } from "@/hooks/use-list";
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useMemo, useState } from "react";
 import { useRef } from "react";
 import {
@@ -36,6 +37,8 @@ import { formatCurrencyWeb } from "@/lib/currency";
 import { formatDate } from "@/lib/format-date";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import { PageHeader } from "@/components/layout/page-header";
+import { ExpenseFeasibilitySection } from "@/components/analytics/expense-feasibility-section";
+import { buildIndexMap, topK } from "@/lib/dsa";
 
 const MONTH_NAMES = [
   "Jan",
@@ -53,69 +56,19 @@ const MONTH_NAMES = [
 ];
 
 export default function AnalyticsPage() {
-  const [projects, setProjects] = useState<any[]>([]);
-  const [invoices, setInvoices] = useState<any[]>([]);
-  const [clients, setClients] = useState<any[]>([]);
-  const [team, setTeam] = useState<any[]>([]);
-  const [servicesList, setServicesList] = useState<any[]>([]);
-  const [expenses, setExpenses] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
-  const [reloadKey, setReloadKey] = useState(0);
-
-  useEffect(() => {
-    let mounted = true;
-    async function load() {
-      setLoading(true);
-      setLoadError(null);
-      try {
-        const responses = await Promise.all([
-          apiFetch("/api/projects"),
-          apiFetch("/api/invoices"),
-          apiFetch("/api/clients"),
-          apiFetch("/api/team-members"),
-          apiFetch("/api/services"),
-          apiFetch("/api/expenses"),
-        ]);
-        const failedResponse = responses.find((response) => !response.ok);
-        if (failedResponse) {
-          const payload = await failedResponse.json();
-          throw new Error(
-            payload?.error ||
-              `Analytics request failed (${failedResponse.status}).`,
-          );
-        }
-        const datasets = await Promise.all(
-          responses.map((response) => response.json()),
-        );
-        if (!mounted) return;
-        if (!datasets.every(Array.isArray)) {
-          throw new Error("Analytics data response was not a list.");
-        }
-        const [pJson, iJson, cJson, tJson, sJson, eJson] = datasets;
-        setProjects(pJson);
-        setInvoices(iJson);
-        setClients(cJson);
-        setTeam(tJson);
-        setServicesList(sJson);
-        setExpenses(eJson);
-      } catch (error) {
-        console.error("Failed to load analytics data", error);
-        if (mounted) {
-          setLoadError(
-            error instanceof Error ? error.message : "Failed to load analytics data.",
-          );
-        }
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    }
-
-    void load();
-    return () => {
-      mounted = false;
-    };
-  }, [reloadKey]);
+  const lists = [
+    useList<any>("/api/projects", { quiet: true }),
+    useList<any>("/api/invoices", { quiet: true }),
+    useList<any>("/api/clients?slim=names", { quiet: true }),
+    useList<any>("/api/team-members", { quiet: true }),
+    useList<any>("/api/services", { quiet: true }),
+    useList<any>("/api/expenses", { quiet: true }),
+    useList<any>("/api/fixed-expenses", { quiet: true }),
+  ];
+  const [projects, invoices, clients, team, servicesList, expenses, fixedExpenses] = lists.map((l) => l.rows);
+  // every figure here needs whole lists; the page still works without the fixed expenses
+  const loadError = lists.slice(0, 6).find((l) => l.error)?.error ?? null;
+  const loading = !loadError && lists.some((l) => !l.complete && !l.error);
 
   const totalProjects = projects.length;
   const totalInvoices = invoices.length;
@@ -145,10 +98,9 @@ export default function AnalyticsPage() {
       0,
     );
 
-  const totalExpenses = expenses.reduce(
-    (s, ex) => s + Number(ex.amount || 0),
-    0,
-  );
+  const totalExpenses = expenses
+    .filter((ex) => !ex?.status || ex.status === "paid")
+    .reduce((s, ex) => s + Number(ex.amount || 0), 0);
   const expensesByCategory = expenses.reduce(
     (acc: Record<string, number>, ex) => {
       const cat = ex.category || "Uncategorized";
@@ -165,17 +117,24 @@ export default function AnalyticsPage() {
     0,
   );
 
+  // O(n) hash indexes built once -> O(1) lookups in every chart/table below (removes O(n²) .find() loops)
+  const clientsById = useMemo(
+    () => buildIndexMap(clients, (c) => String(c._id ?? c.id)),
+    [clients],
+  );
+  const teamById = useMemo(
+    () => buildIndexMap(team, (m) => String(m._id ?? m.id)),
+    [team],
+  );
+
   const devEditorEarnings = useMemo(() => {
     const earnings: { developers: number; editors: number } = {
       developers: 0,
       editors: 0,
     };
-    const byId: Record<string, any> = {};
-    for (const member of team || [])
-      byId[String(member._id ?? member.id)] = member;
     for (const p of projects || []) {
       for (const a of p.assignees || []) {
-        const member = byId[String(a.id)];
+        const member = teamById.get(String(a.id));
         const payout = Number(a.payout || 0);
         if (!member) continue;
         const role = (member.role || "").toLowerCase();
@@ -184,7 +143,7 @@ export default function AnalyticsPage() {
       }
     }
     return earnings;
-  }, [projects, team]);
+  }, [projects, teamById]);
   const monthlyRevenue = useMemo(() => {
     const now = new Date();
     const months: { month: string; invoiced: number; collected: number }[] = [];
@@ -291,20 +250,19 @@ export default function AnalyticsPage() {
   }, [projects]);
 
   const topClients = useMemo(() => {
-    const map: Record<string, number> = {};
+    const map = new Map<string, number>();
     for (const inv of invoices || []) {
-      const id = inv.clientId ?? inv.client ?? inv.clientName ?? "Unknown";
-      map[id] =
-        (map[id] || 0) + getInvoicePaymentSummary(inv).paid;
+      const id = String(inv.clientId ?? inv.client ?? inv.clientName ?? "Unknown");
+      map.set(id, (map.get(id) || 0) + getInvoicePaymentSummary(inv).paid);
     }
-    const rows = Object.entries(map).map(([id, amt]) => ({
+    const rows = Array.from(map.entries(), ([id, amt]) => ({
       id,
       amt,
-      name:
-        clients.find((c) => String(c._id ?? c.id) === String(id))?.name || id,
+      name: clientsById.get(id)?.name || id,
     }));
-    return rows.sort((a, b) => b.amt - a.amt).slice(0, 10);
-  }, [invoices, clients]);
+    // O(n log 10) min-heap Top-K instead of O(n log n) full sort
+    return topK(rows, 10, (r) => r.amt);
+  }, [invoices, clientsById]);
 
   const recentPayments = useMemo(() => {
     const latestPaymentTimestamp = (invoice: any) => {
@@ -318,29 +276,32 @@ export default function AnalyticsPage() {
       const createdAt = new Date(invoice.createdAt || 0).getTime();
       return Number.isFinite(createdAt) ? createdAt : 0;
     };
-    return (invoices || [])
-      .filter((invoice) => getInvoicePaymentSummary(invoice).paid > 0)
-      .slice()
-      .sort((a, b) => latestPaymentTimestamp(b) - latestPaymentTimestamp(a))
-      .slice(0, 8);
+    const paidWithTs: { inv: any; ts: number }[] = [];
+    for (const invoice of invoices || []) {
+      if (getInvoicePaymentSummary(invoice).paid > 0) {
+        paidWithTs.push({ inv: invoice, ts: latestPaymentTimestamp(invoice) });
+      }
+    }
+    // O(n log 8) min-heap Top-K
+    return topK(paidWithTs, 8, (x) => x.ts).map((x) => x.inv);
   }, [invoices]);
   const earningsByStaff = useMemo(() => {
-    const byId: Record<string, any> = {};
+    const byId = new Map<string, any>();
     for (const m of team || []) {
       const id = String(m._id ?? m.id);
-      byId[id] = {
+      byId.set(id, {
         id,
         name: m.name || id,
         role: m.role || "",
         total: 0,
         clients: {} as Record<string, number>,
-      };
+      });
     }
 
     const getClientName = (proj: any) => {
-      const cid = proj.clientId ?? proj.client ?? proj.clientName ?? "";
+      const cid = String(proj.clientId ?? proj.client ?? proj.clientName ?? "");
       return (
-        clients.find((c) => String(c._id ?? c.id) === String(cid))?.name ||
+        clientsById.get(cid)?.name ||
         proj.clientName ||
         proj.client ||
         "Unknown"
@@ -352,23 +313,24 @@ export default function AnalyticsPage() {
       for (const a of p.assignees || []) {
         const mid = String(a.id ?? "unknown");
         const payout = Number(a.payout || 0);
-        if (!byId[mid]) {
-          byId[mid] = {
+        let row = byId.get(mid);
+        if (!row) {
+          row = {
             id: mid,
-            name: String(mid),
+            name: mid,
             role: "",
             total: 0,
             clients: {} as Record<string, number>,
           };
+          byId.set(mid, row);
         }
-        byId[mid].total += payout;
-        byId[mid].clients[clientName] =
-          (byId[mid].clients[clientName] || 0) + payout;
+        row.total += payout;
+        row.clients[clientName] = (row.clients[clientName] || 0) + payout;
       }
     }
 
-    return Object.values(byId).sort((a, b) => b.total - a.total);
-  }, [projects, team, clients]);
+    return Array.from(byId.values()).sort((a, b) => b.total - a.total);
+  }, [projects, team, clientsById]);
 
   const colors = [
     "#8884d8",
@@ -415,7 +377,7 @@ export default function AnalyticsPage() {
   const animatedTotalExpenses = useCountUp(totalExpenses, 1000);
 
   if (loading) {
-    return <p className="text-sm text-muted-foreground">Loading analytics…</p>;
+    return <DashboardSkeleton />;
   }
   if (loadError) {
     return (
@@ -427,7 +389,7 @@ export default function AnalyticsPage() {
           </div>
           <button
             type="button"
-            onClick={() => setReloadKey((key) => key + 1)}
+            onClick={() => lists.forEach((l) => l.reload())}
             className="w-fit border-2 border-black bg-white px-3 py-2 text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
           >
             Retry
@@ -445,7 +407,7 @@ export default function AnalyticsPage() {
         actions={
           <button
             type="button"
-            onClick={() => setReloadKey((key) => key + 1)}
+            onClick={() => lists.forEach((l) => l.reload())}
             className="border-2 border-black bg-white px-3 py-2 text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
           >
             Refresh
@@ -542,7 +504,7 @@ export default function AnalyticsPage() {
         <Card className="border-2 border-black">
           <CardHeader>
             <CardTitle>Total Expenses</CardTitle>
-            <CardDescription>Sum of recorded expenses</CardDescription>
+            <CardDescription>Sum of paid recorded expenses</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="text-4xl font-black">
@@ -550,119 +512,15 @@ export default function AnalyticsPage() {
             </div>
           </CardContent>
         </Card>
-        <Card className="border-2 border-black lg:col-span-3">
-          <CardHeader>
-            <CardTitle className="text-2xl font-black">
-              Monthly Expenses (12 months)
-            </CardTitle>
-            <CardDescription>Shows expenses by month</CardDescription>
-          </CardHeader>
-          <CardContent>
-            {comparableExpenseMonths >= 2 ? (
-              <div style={{ height: 320 }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={monthlyExpenses}
-                  margin={{ top: 10, right: 20, left: 0, bottom: 5 }}
-                >
-                  <defs>
-                    <linearGradient
-                      id="gradExpense"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop offset="0%" stopColor="#f87171" stopOpacity={0.9} />
-                      <stop
-                        offset="100%"
-                        stopColor="#fb7185"
-                        stopOpacity={0.3}
-                      />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#eee" />
-                  <XAxis dataKey="month" />
-                  <YAxis
-                    tickFormatter={(value) =>
-                      formatCurrencyWeb(value, "summary")
-                    }
-                  />
-                  <Tooltip
-                    formatter={(value: number) => formatCurrencyWeb(value)}
-                  />
-                  <Bar
-                    dataKey="expense"
-                    name="Expenses"
-                    fill="url(#gradExpense)"
-                    isAnimationActive
-                  />
-                </BarChart>
-              </ResponsiveContainer>
-              </div>
-            ) : (
-              <div className="py-8">
-                <p className="text-2xl tabular-nums">
-                  {formatCurrencyWeb(expensePeriodTotal, "summary")}
-                </p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {expensePeriodTotal > 0
-                    ? "Expenses in fewer than two months; no trend chart shown."
-                    : "No expenses recorded in the last 12 months."}
-                </p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
-        <Card className="border-2 border-black">
-          <CardHeader>
-            <CardTitle>Expenses</CardTitle>
-            <CardDescription>
-              Recent expenses recorded in the system
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Title</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead className="text-right">Amount</TableHead>
-                  <TableHead className="text-right">Date</TableHead>
-                  <TableHead>Note</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {(expenses || []).map((ex) => (
-                  <TableRow key={ex._id ?? ex.id}>
-                    <TableCell className="font-bold">
-                      {ex.title || "N/A"}
-                    </TableCell>
-                    <TableCell>{ex.category || "Uncategorized"}</TableCell>
-                    <TableCell className="text-right">
-                      {formatCurrencyWeb(Number(ex.amount || 0))}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      {formatDate(ex.createdAt)}
-                    </TableCell>
-                    <TableCell className="text-sm">{ex.note || "-"}</TableCell>
-                  </TableRow>
-                ))}
-                {expenses.length === 0 && (
-                  <TableRow>
-                    <TableCell
-                      colSpan={5}
-                      className="py-6 text-center text-sm text-muted-foreground"
-                    >
-                      No expenses recorded yet. Add an expense to see it here.
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
       </div>
+
+      <ExpenseFeasibilitySection
+        expenses={expenses}
+        fixedExpenses={fixedExpenses}
+        monthlyRevenue={monthlyRevenue}
+        totalCollected={collected}
+      />
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <Card className="lg:col-span-2 border-2 border-black">
           <CardHeader>
@@ -873,9 +731,7 @@ export default function AnalyticsPage() {
                     <TableCell>
                       {inv.clientName ||
                         inv.client ||
-                        clients.find(
-                          (c) => String(c._id ?? c.id) === String(inv.clientId),
-                        )?.name ||
+                        clientsById.get(String(inv.clientId))?.name ||
                         "-"}
                     </TableCell>
                     <TableCell className="text-right">
@@ -983,10 +839,7 @@ export default function AnalyticsPage() {
                       <TableCell>
                         {inv.clientName ||
                           inv.client ||
-                          clients.find(
-                            (c) =>
-                              String(c._id ?? c.id) === String(inv.clientId),
-                          )?.name ||
+                          clientsById.get(String(inv.clientId))?.name ||
                           "-"}
                       </TableCell>
                       <TableCell className="text-right">

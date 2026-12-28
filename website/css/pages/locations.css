@@ -164,6 +164,13 @@
   font-size: 0.9rem;
   margin-top: 10px;
 }
+/* cities without an indexable page: shown, but not linked */
+div.city-card {
+  cursor: default;
+}
+div.city-card::after {
+  content: none;
+}
 .city-credits {
   grid-column: 1 / -1;
   text-align: right;

@@ -35,6 +35,7 @@ import {
   Tag,
   Send,
   Ticket,
+  Clock,
 } from "lucide-react";
 
 export const defaultStaffAllowed = [
@@ -43,6 +44,8 @@ export const defaultStaffAllowed = [
   "/blogs",
   "/work-gallery",
   "/brand-logos",
+  "/meetings",
+  "/my-work",
   "/dashboard/bulk-messaging",
   "/dashboard/campaigns",
   "/dashboard/whatsapp-inbox",
@@ -50,6 +53,7 @@ export const defaultStaffAllowed = [
   "/reviews",
   "/quotations",
   "/quotations/create",
+  "/social-plans",
 ];
 
 export const navGroups = [
@@ -73,6 +77,317 @@ export const navGroups = [
         label: "Account Security",
         adminOnly: false,
         icon: Lock,
+      },
+    ],
+  },
+  {
+    title: "Sales",
+    items: [
+      {
+        href: "/clients",
+        label: "Clients",
+        adminOnly: false,
+        icon: Users,
+      },
+      {
+        href: "/quotations",
+        label: "Quotations",
+        adminOnly: false,
+        icon: FileText,
+      },
+      {
+        href: "/social-plans",
+        label: "Social Plans",
+        adminOnly: false,
+        icon: Megaphone,
+      },
+      {
+        href: "/onboarding",
+        label: "Onboarding",
+        adminOnly: false,
+        icon: UserPlus,
+      },
+      {
+        href: "/nda-approval",
+        label: "NDA Approval",
+        adminOnly: false,
+        icon: Lock,
+      },
+      {
+        href: "/agreements",
+        label: "Agreements",
+        adminOnly: false,
+        icon: FileText,
+      },
+      {
+        href: "/brand-guide",
+        label: "Brand Guide",
+        adminOnly: false,
+        icon: Palette,
+      },
+    ],
+  },
+  {
+    title: "Finance",
+    items: [
+      {
+        href: "/invoicing",
+        label: "Invoicing",
+        adminOnly: true,
+        icon: Receipt,
+      },
+      {
+        href: "/hour-packs",
+        label: "Hour Packs",
+        adminOnly: true,
+        icon: Clock,
+      },
+      {
+        href: "/trash",
+        label: "Trash",
+        adminOnly: true,
+        icon: Trash2,
+      },
+      {
+        href: "/dashboard/payments",
+        label: "Payments",
+        adminOnly: true,
+        icon: DollarIcon,
+      },
+      {
+        href: "/expenses",
+        label: "Expenses",
+        adminOnly: true,
+        icon: Wallet,
+      },
+      {
+        href: "/emi",
+        label: "EMI Tracker",
+        adminOnly: true,
+        icon: CreditCard,
+      },
+    ],
+  },
+  {
+    title: "Operations",
+    items: [
+      {
+        href: "/projects",
+        label: "Projects",
+        adminOnly: false,
+        icon: Briefcase,
+      },
+      {
+        href: "/my-work",
+        label: "My Work",
+        adminOnly: false,
+        icon: SquareCheck,
+      },
+      {
+        href: "/meetings",
+        label: "Meetings",
+        adminOnly: false,
+        icon: CalendarDays,
+      },
+      {
+        href: "/bookings",
+        label: "Shoot Bookings",
+        adminOnly: true,
+        icon: CalendarDays,
+      },
+      {
+        href: "/portal",
+        label: "Client Portal",
+        adminOnly: true,
+        icon: Palette,
+      },
+      {
+        href: "/tasks",
+        label: "Tasks",
+        adminOnly: false,
+        icon: SquareCheck,
+      },
+      {
+        href: "/services",
+        label: "Services",
+        adminOnly: true,
+        icon: Code,
+      },
+      {
+        href: "/modules",
+        label: "Modules",
+        adminOnly: true,
+        icon: BoxIcon,
+      },
+      {
+        href: "/inventory",
+        label: "Inventory",
+        adminOnly: false,
+        icon: BoxIcon,
+      },
+    ],
+  },
+  {
+    title: "Marketing",
+    items: [
+      {
+        href: "/reviews",
+        label: "Reviews",
+        adminOnly: false,
+        icon: Star,
+      },
+      {
+        href: "/newsletter",
+        label: "Newsletter",
+        adminOnly: true,
+        icon: Mail,
+      },
+      {
+        href: "/announcement-bar",
+        label: "Announcements",
+        adminOnly: true,
+        icon: Megaphone,
+      },
+      {
+        href: "/blogs",
+        label: "Blogs",
+        adminOnly: true,
+        icon: FileText,
+      },
+      {
+        href: "/work-gallery",
+        label: "Work Gallery",
+        adminOnly: true,
+        icon: ImageIcon,
+      },
+      {
+        href: "/brand-logos",
+        label: "Client Logos",
+        adminOnly: true,
+        icon: ImageIcon,
+      },
+      {
+        href: "/photo-galleries",
+        label: "Photos",
+        adminOnly: true,
+        icon: ImageIcon,
+      },
+      {
+        href: "/reels",
+        label: "Reels",
+        adminOnly: true,
+        icon: PlayCircle,
+      },
+    ],
+  },
+  {
+    title: "WhatsApp Marketing",
+    items: [
+      {
+        href: "/dashboard/whatsapp-inbox",
+        label: "WhatsApp Inbox",
+        adminOnly: false,
+        icon: WhatsAppIcon,
+      },
+      {
+        href: "/dashboard/whatsapp-send",
+        label: "Send Message",
+        adminOnly: true,
+        icon: WhatsAppIcon,
+      },
+      {
+        href: "/dashboard/whatsapp-webhook",
+        label: "Webhook Log",
+        adminOnly: false,
+        icon: WhatsAppIcon,
+      },
+      {
+        href: "/dashboard/whatsapp-templates",
+        label: "WhatsApp Templates",
+        adminOnly: true,
+        icon: WhatsAppIcon,
+      },
+    ],
+  },
+  {
+    title: "HR & Support",
+    items: [
+      {
+        href: "/about-us-team",
+        label: "About Us Team",
+        adminOnly: true,
+        icon: Users,
+      },
+      {
+        href: "/careers",
+        label: "Careers",
+        adminOnly: true,
+        icon: UserPlus,
+      },
+      {
+        href: "/developers-and-editors",
+        label: "Developers",
+        adminOnly: true,
+        icon: Code,
+      },
+      {
+        href: "/support",
+        label: "Support",
+        adminOnly: false,
+        icon: Headphones,
+      },
+    ],
+  },
+  {
+    title: "Admin",
+    items: [
+      {
+        href: "/login-audit",
+        label: "Sign-in Audit",
+        adminOnly: true,
+        icon: Lock,
+      },
+      {
+        href: "/product-health",
+        label: "Usage & Health",
+        adminOnly: true,
+        icon: Lock,
+      },
+      {
+        href: "/change-log",
+        label: "Change Log",
+        adminOnly: true,
+        icon: Lock,
+      },
+      {
+        href: "/infrastructure",
+        label: "Servers & VPS",
+        adminOnly: true,
+        icon: BoxIcon,
+      },
+      {
+        href: "/db-manager",
+        label: "Database Manager",
+        adminOnly: true,
+        icon: Settings2,
+      },
+      {
+        href: "/dashboard/reports",
+        label: "Reports",
+        adminOnly: true,
+        icon: FileText,
+      },
+      {
+        href: "/dashboard/settings",
+        label: "Settings",
+        adminOnly: true,
+        icon: Settings,
+      },
+      {
+        href: "/erp-console",
+        label: "ERP Console",
+        adminOnly: true,
+        icon: Zap,
       },
     ],
   },
@@ -291,293 +606,6 @@ export const navGroups = [
       },
     ],
   },
-  {
-    title: "Sales",
-    items: [
-      {
-        href: "/clients",
-        label: "Clients",
-        adminOnly: false,
-        icon: Users,
-      },
-      {
-        href: "/quotations",
-        label: "Quotations",
-        adminOnly: false,
-        icon: FileText,
-      },
-      {
-        href: "/onboarding",
-        label: "Onboarding",
-        adminOnly: false,
-        icon: UserPlus,
-      },
-      {
-        href: "/nda-approval",
-        label: "NDA Approval",
-        adminOnly: false,
-        icon: Lock,
-      },
-      {
-        href: "/agreements",
-        label: "Agreements",
-        adminOnly: false,
-        icon: FileText,
-      },
-      {
-        href: "/brand-guide",
-        label: "Brand Guide",
-        adminOnly: false,
-        icon: Palette,
-      },
-    ],
-  },
-  {
-    title: "Finance",
-    items: [
-      {
-        href: "/invoicing",
-        label: "Invoicing",
-        adminOnly: true,
-        icon: Receipt,
-      },
-      {
-        href: "/trash",
-        label: "Trash",
-        adminOnly: true,
-        icon: Trash2,
-      },
-      {
-        href: "/dashboard/payments",
-        label: "Payments",
-        adminOnly: true,
-        icon: DollarIcon,
-      },
-      {
-        href: "/expenses",
-        label: "Expenses",
-        adminOnly: true,
-        icon: Wallet,
-      },
-      {
-        href: "/emi",
-        label: "EMI Tracker",
-        adminOnly: true,
-        icon: CreditCard,
-      },
-    ],
-  },
-  {
-    title: "Operations",
-    items: [
-      {
-        href: "/projects",
-        label: "Projects",
-        adminOnly: false,
-        icon: Briefcase,
-      },
-      {
-        href: "/bookings",
-        label: "Shoot Bookings",
-        adminOnly: true,
-        icon: CalendarDays,
-      },
-      {
-        href: "/portal",
-        label: "Client Portal",
-        adminOnly: true,
-        icon: Palette,
-      },
-      {
-        href: "/tasks",
-        label: "Tasks",
-        adminOnly: false,
-        icon: SquareCheck,
-      },
-      {
-        href: "/services",
-        label: "Services",
-        adminOnly: true,
-        icon: Code,
-      },
-      {
-        href: "/modules",
-        label: "Modules",
-        adminOnly: true,
-        icon: BoxIcon,
-      },
-      {
-        href: "/inventory",
-        label: "Inventory",
-        adminOnly: false,
-        icon: BoxIcon,
-      },
-    ],
-  },
-  {
-    title: "Marketing",
-    items: [
-      {
-        href: "/reviews",
-        label: "Reviews",
-        adminOnly: false,
-        icon: Star,
-      },
-      {
-        href: "/newsletter",
-        label: "Newsletter",
-        adminOnly: true,
-        icon: Mail,
-      },
-      {
-        href: "/announcement-bar",
-        label: "Announcements",
-        adminOnly: true,
-        icon: Megaphone,
-      },
-      {
-        href: "/blogs",
-        label: "Blogs",
-        adminOnly: true,
-        icon: FileText,
-      },
-      {
-        href: "/work-gallery",
-        label: "Work Gallery",
-        adminOnly: true,
-        icon: ImageIcon,
-      },
-      {
-        href: "/brand-logos",
-        label: "Client Logos",
-        adminOnly: true,
-        icon: ImageIcon,
-      },
-      {
-        href: "/photo-galleries",
-        label: "Photos",
-        adminOnly: true,
-        icon: ImageIcon,
-      },
-      {
-        href: "/reels",
-        label: "Reels",
-        adminOnly: true,
-        icon: PlayCircle,
-      },
-    ],
-  },
-  {
-    title: "WhatsApp Marketing",
-    items: [
-      {
-        href: "/dashboard/whatsapp-inbox",
-        label: "WhatsApp Inbox",
-        adminOnly: false,
-        icon: WhatsAppIcon,
-      },
-      {
-        href: "/dashboard/whatsapp-send",
-        label: "Send Message",
-        adminOnly: true,
-        icon: WhatsAppIcon,
-      },
-      {
-        href: "/dashboard/whatsapp-webhook",
-        label: "Webhook Log",
-        adminOnly: false,
-        icon: WhatsAppIcon,
-      },
-      {
-        href: "/dashboard/whatsapp-templates",
-        label: "WhatsApp Templates",
-        adminOnly: true,
-        icon: WhatsAppIcon,
-      },
-    ],
-  },
-  {
-    title: "HR & Support",
-    items: [
-      {
-        href: "/about-us-team",
-        label: "About Us Team",
-        adminOnly: true,
-        icon: Users,
-      },
-      {
-        href: "/careers",
-        label: "Careers",
-        adminOnly: true,
-        icon: UserPlus,
-      },
-      {
-        href: "/developers-and-editors",
-        label: "Developers",
-        adminOnly: true,
-        icon: Code,
-      },
-      {
-        href: "/support",
-        label: "Support",
-        adminOnly: false,
-        icon: Headphones,
-      },
-    ],
-  },
-  {
-    title: "Admin",
-    items: [
-      {
-        href: "/login-audit",
-        label: "Sign-in Audit",
-        adminOnly: true,
-        icon: Lock,
-      },
-      {
-        href: "/product-health",
-        label: "Usage & Health",
-        adminOnly: true,
-        icon: Lock,
-      },
-      {
-        href: "/change-log",
-        label: "Change Log",
-        adminOnly: true,
-        icon: Lock,
-      },
-      {
-        href: "/infrastructure",
-        label: "Servers & VPS",
-        adminOnly: true,
-        icon: BoxIcon,
-      },
-      {
-        href: "/db-manager",
-        label: "Database Manager",
-        adminOnly: true,
-        icon: Settings2,
-      },
-      {
-        href: "/dashboard/reports",
-        label: "Reports",
-        adminOnly: true,
-        icon: FileText,
-      },
-      {
-        href: "/dashboard/settings",
-        label: "Settings",
-        adminOnly: true,
-        icon: Settings,
-      },
-      {
-        href: "/erp-console",
-        label: "ERP Console",
-        adminOnly: true,
-        icon: Zap,
-      },
-    ],
-  },
 ];
 
 export const clientPortalGroups = [
@@ -650,7 +678,12 @@ export const clientNavItems = clientPortalGroups.flatMap((g) => g.items);
 export const defaultClientAllowed = ["/invoicing", "/projects", "/support"];
 
 export const clientSpecificNavItems = [
-  { href: "/client-portal", label: "Overview", icon: Rocket },
-  { href: "/client/development", label: "Development", icon: Rocket },
+  { href: "/client-portal", label: "Overview", icon: LayoutDashboard },
+  { href: "/client/projects", label: "My Projects", icon: Briefcase },
+  { href: "/client/development", label: "Progress", icon: Rocket },
+  { href: "/client/invoices", label: "Invoices & Payments", icon: Receipt },
+  { href: "/client/quotations", label: "Quotations", icon: FileText },
   { href: "/client/support", label: "Support", icon: Headphones },
+  { href: "/profile", label: "My Profile", icon: Users },
+  { href: "/account-security", label: "Account Security", icon: Lock },
 ];

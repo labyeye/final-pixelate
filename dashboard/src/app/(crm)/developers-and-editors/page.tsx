@@ -1,5 +1,8 @@
 "use client";
 
+import { useToast } from "@/hooks/use-toast";
+import { optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import {
@@ -12,20 +15,16 @@ import {
 } from "@/components/ui/table";
 import type { TeamMember } from "@/lib/data";
 import { AddMemberDialog } from "@/components/developers-and-editors/add-member-dialog";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import { MoreVertical } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SuccessModal } from "@/components/ui/success-modal";
+import { RowAction } from "@/components/ui/row-action";
 
 export default function DevelopersAndEditorsPage() {
   const { user } = useAuth();
+  const { toast } = useToast();
   const [users, setUsers] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -127,12 +126,11 @@ export default function DevelopersAndEditorsPage() {
   const handleDeleteUser = async (u: any) => {
     try {
       const id = u._id ?? u.id;
-      const res = await apiFetch(`/api/users/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error(`Failed to delete user: ${res.status}`);
-      setUsers((prev) => prev.filter((x) => (x._id ?? x.id) !== id));
+      await optimisticRemove(setUsers, (x) => (x._id ?? (x as any).id) === id, () => apiFetch(`/api/users/${id}`, { method: "DELETE" }));
       showSuccess("Member deleted!");
     } catch (err) {
       console.error("Failed to delete user", err);
+      toast({ title: "Member not deleted", description: err instanceof Error ? err.message : undefined, variant: "destructive" });
     }
   };
 
@@ -202,9 +200,6 @@ export default function DevelopersAndEditorsPage() {
       <div className="hidden md:block border-2 border-black">
         <div className="p-4 flex items-center justify-between">
           <div>
-            {loading ? (
-              <div className="text-sm text-muted-foreground">Loading…</div>
-            ) : null}
             {error ? (
               <div className="text-sm text-destructive">{error}</div>
             ) : null}
@@ -227,6 +222,7 @@ export default function DevelopersAndEditorsPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {loading && users.length === 0 && <TableRowsSkeleton cols={9} />}
             {users.map((member) => (
               <TableRow
                 key={member._id ?? member.id}
@@ -238,7 +234,7 @@ export default function DevelopersAndEditorsPage() {
                     member.profileImage ||
                     member.image ||
                     member.avatarUrl ? (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={
                           member.avatar ||
                           member.profileImage ||
@@ -270,7 +266,7 @@ export default function DevelopersAndEditorsPage() {
                 <TableCell className="text-base py-4 text-md">
                   {member.phone}
                 </TableCell>
-                <TableCell className="text-base py-4 text-md">
+                <TableCell className="max-w-xs truncate text-base py-4 text-md" title={member.address}>
                   {member.address}
                 </TableCell>
                 <TableCell className="text-base py-4 text-md">
@@ -281,29 +277,10 @@ export default function DevelopersAndEditorsPage() {
                 <TableCell className="text-right py-4 text-base font-bold uppercase">
                   <div className="flex items-center justify-end gap-2">
                     <div>{member.role ?? "staff"}</div>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
-                          <MoreVertical className="h-5 w-5" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem
-                          onClick={() => {
-                            setEditingMember(member);
-                            setIsEditDialogOpen(true);
-                          }}
-                        >
-                          Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => handleDeleteUser(member)}
-                          className="text-destructive"
-                        >
-                          Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <div className="flex items-center gap-2">
+                          <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingMember(member); setIsEditDialogOpen(true); }} />
+                          <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteUser(member)} />
+                        </div>
                   </div>
                 </TableCell>
               </TableRow>
@@ -314,7 +291,8 @@ export default function DevelopersAndEditorsPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {users.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No team members found.</div>}
+        {loading && users.length === 0 && <CardListSkeleton />}
+        {!loading && users.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No team members found.</div>}
         {users.map((member) => {
           const mid = member._id ?? member.id;
           const avatarSrc = member.avatar || member.profileImage || member.image || member.avatarUrl;
@@ -323,7 +301,7 @@ export default function DevelopersAndEditorsPage() {
               <div className="divide-y divide-gray-100">
                 <div className="px-3 py-3 flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full border-2 border-black bg-primary/20 flex items-center justify-center overflow-hidden shrink-0">
-                    {avatarSrc ? <img src={avatarSrc} alt={member.name} className="w-full h-full object-cover" /> : <span className="text-lg font-black text-primary">{member.name?.charAt(0).toUpperCase()}</span>}
+                    {avatarSrc ? <img loading="lazy" decoding="async" src={avatarSrc} alt={member.name} className="w-full h-full object-cover" /> : <span className="text-lg font-black text-primary">{member.name?.charAt(0).toUpperCase()}</span>}
                   </div>
                   <div>
                     <div className="font-black text-base">{member.name}</div>
@@ -344,8 +322,8 @@ export default function DevelopersAndEditorsPage() {
                 </div>}
               </div>
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2">
-                <Button size="sm" variant="outline" className="border-2 border-black font-bold text-xs h-8" onClick={() => { setEditingMember(member); setIsEditDialogOpen(true); }}>Edit</Button>
-                <Button size="sm" variant="destructive" className="font-bold text-xs h-8" onClick={() => handleDeleteUser(member)}>Delete</Button>
+                <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingMember(member); setIsEditDialogOpen(true); }} />
+                <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteUser(member)} />
               </div>
             </div>
           );

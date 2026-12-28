@@ -1,5 +1,6 @@
 "use client";
 
+import { ListSkeleton, TableSkeleton } from "@/components/ui/skeletons";
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Button } from "@/components/ui/button";
@@ -7,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Database, Folder, RefreshCw, Plus, Pencil, Trash2 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 const PRODUCT: Record<string, string> = {
   hrms: "Nest HR", nesthr: "Nest HR", leads: "Nest Leads", nestleads: "Nest Leads",
@@ -30,6 +32,7 @@ async function call(url: string, init?: RequestInit) {
 
 export default function DbManagerPage() {
   const [dbs, setDbs] = useState<{ name: string }[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [db, setDb] = useState("");
   const [cols, setCols] = useState<{ name: string; count: number }[]>([]);
   const [col, setCol] = useState("");
@@ -43,7 +46,7 @@ export default function DbManagerPage() {
 
   const guard = async (fn: () => Promise<void>) => { setErr(""); try { await fn(); } catch (e: any) { setErr(e.message); } };
 
-  useEffect(() => { guard(async () => setDbs((await call("/api/db-manager")).databases)); }, []);
+  useEffect(() => { guard(async () => setDbs((await call("/api/db-manager")).databases)).finally(() => setReady(true)); }, []);
 
   const pickDb = (name: string) => guard(async () => {
     setDb(name); setCol(""); setData(null); setSkip(0);
@@ -83,6 +86,7 @@ export default function DbManagerPage() {
 
       <div className="grid gap-4 md:grid-cols-[240px_1fr]">
         <div className="border-2 border-black bg-white p-2 space-y-1 max-h-[75vh] overflow-auto">
+          {!ready && <ListSkeleton count={5} />}
           {dbs.map((d) => (
             <div key={d.name}>
               <button onClick={() => pickDb(d.name)} className={`w-full text-left px-2 py-1 text-sm font-bold flex items-center gap-2 ${db === d.name ? "bg-yellow-300" : "hover:bg-gray-100"}`}>
@@ -109,6 +113,7 @@ export default function DbManagerPage() {
                 <Button size="sm" variant="outline" onClick={() => setEditor({ text: "{\n  \n}" })}><Plus className="h-4 w-4 mr-1" />Insert</Button>
               </div>
 
+              {!data && !err && <TableSkeleton />}
               {data && (
                 <>
                   <div className="border-2 border-black bg-white overflow-auto">
@@ -119,8 +124,8 @@ export default function DbManagerPage() {
                           <tr key={i} className="border-t">
                             {keys.map((k) => <td key={k} className="p-2 font-mono max-w-[260px] truncate" title={typeof d[k] === "object" ? JSON.stringify(d[k]) : String(d[k] ?? "")}>{cell(d[k])}</td>)}
                             <td className="p-2 whitespace-nowrap text-right">
-                              <Button size="icon" variant="ghost" onClick={() => setEditor({ id: d._id, text: pretty(d) })}><Pencil className="h-4 w-4" /></Button>
-                              <Button size="icon" variant="ghost" onClick={() => remove(d)}><Trash2 className="h-4 w-4 text-red-600" /></Button>
+                              <RowAction icon={Pencil} label="Edit" onClick={() => setEditor({ id: d._id, text: pretty(d) })} />
+                              <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => remove(d)} />
                             </td>
                           </tr>
                         ))}

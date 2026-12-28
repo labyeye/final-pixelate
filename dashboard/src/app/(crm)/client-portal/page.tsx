@@ -1,5 +1,6 @@
 "use client";
 
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -25,54 +26,18 @@ import {
   X,
   Eye,
   Share2,
-  Download,
 } from "lucide-react";
-import { toast } from "@/hooks/use-toast";
 import { StatCard } from "@/components/ui/stat-card";
 import { ProjectReview } from "@/components/projects/project-review";
 import { ProofUpload } from "@/components/payments/proof-upload";
+import { InvoicePdfButton } from "@/components/client/invoice-pdf-button";
+import { trendOf } from "@/lib/trend";
 
 export default function ClientPortalPage() {
   const { user, logout } = useAuth();
   const [projects, setProjects] = useState<any[]>([]);
   const [invoices, setInvoices] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [downloadingInv, setDownloadingInv] = useState<Record<string, boolean>>(
-    {},
-  );
-
-  const downloadInvoicePdf = async (inv: any) => {
-    const id = String(inv._id ?? inv.id ?? Date.now());
-    setDownloadingInv((prev) => ({ ...prev, [id]: true }));
-    try {
-      const { pdf } = await import("@react-pdf/renderer");
-      const { InvoicePDFDocument } = await import("@/components/invoices/invoice-pdf-document");
-      const blob = await pdf(
-        <InvoicePDFDocument invoice={inv} client={null} />,
-      ).toBlob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `Invoice-${inv.invoiceNo || id}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } catch (e: any) {
-      toast({
-        title: "Download Failed",
-        description: e?.message || "Could not generate PDF.",
-        variant: "destructive",
-      });
-    } finally {
-      setDownloadingInv((prev) => {
-        const n = { ...prev };
-        delete n[id];
-        return n;
-      });
-    }
-  };
-
   useEffect(() => {
     if (!user || user.role !== "client") return;
     const token =
@@ -181,8 +146,8 @@ export default function ClientPortalPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 gap-4">
-          <StatCard icon={Briefcase} label="TOTAL PROJECTS" value={projects.length} sub="assigned to you" iconVariant="primary" />
-          <StatCard icon={FileText} label="TOTAL INVOICES" value={invoices.length} sub="all invoices" iconVariant="secondary" />
+          <StatCard loading={loading} icon={Briefcase} label="TOTAL PROJECTS" value={projects.length} trend={trendOf(projects)} sub="assigned to you" iconVariant="primary" />
+          <StatCard loading={loading} icon={FileText} label="TOTAL INVOICES" value={invoices.length} trend={trendOf(invoices)} sub="all invoices" iconVariant="secondary" />
         </div>
 
         {/* Projects */}
@@ -191,7 +156,7 @@ export default function ClientPortalPage() {
             <Briefcase className="w-5 h-5" /> Projects
           </h3>
           {loading ? (
-            <p className="text-muted-foreground">Loading...</p>
+            <CardListSkeleton count={3} />
           ) : projects.length === 0 ? (
             <Card className="border-2 border-black">
               <CardContent className="py-8 text-center text-muted-foreground">
@@ -250,7 +215,7 @@ export default function ClientPortalPage() {
             <FileText className="w-5 h-5" /> Invoices
           </h3>
           {loading ? (
-            <p className="text-muted-foreground">Loading...</p>
+            <CardListSkeleton count={3} />
           ) : invoices.length === 0 ? (
             <Card className="border-2 border-black">
               <CardContent className="py-8 text-center text-muted-foreground">
@@ -305,18 +270,7 @@ export default function ClientPortalPage() {
                           {inv.status}
                         </Badge>
                       )}
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="gap-1"
-                        disabled={!!downloadingInv[String(inv._id ?? inv.id)]}
-                        onClick={() => downloadInvoicePdf(inv)}
-                      >
-                        <Download className="h-3.5 w-3.5" />
-                        {downloadingInv[String(inv._id ?? inv.id)]
-                          ? "..."
-                          : "PDF"}
-                      </Button>
+                      <InvoicePdfButton invoice={inv} />
                     </div>
                   </CardContent>
                 </Card>

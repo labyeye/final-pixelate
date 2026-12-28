@@ -1,6 +1,8 @@
 "use client";
 
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticRemove } from "@/lib/optimistic";
 import { useEffect, useState } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import {
@@ -56,6 +58,7 @@ const EMPTY_DEFAULTS: FormValues = {
 
 export default function ReelsPage() {
   const [items, setItems] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [editingId, setEditingId] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const { toast } = useToast();
@@ -97,6 +100,8 @@ export default function ReelsPage() {
         if (mounted) setItems(json || []);
       } catch (e) {
         console.error(e);
+      } finally {
+        if (mounted) setReady(true);
       }
     })();
     return () => {
@@ -219,10 +224,8 @@ export default function ReelsPage() {
   const deleteItem = async (id: string) => {
     if (!window.confirm("Delete this item?")) return;
     try {
-      const res = await apiFetch(`/api/reels/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Delete failed");
-      setItems((prev) =>
-        prev.filter((x) => String(x._id ?? x.id) !== String(id)),
+      await optimisticRemove(setItems, (x) => String(x._id ?? x.id) === String(id), () =>
+        apiFetch(`/api/reels/${id}`, { method: "DELETE" }),
       );
       showSuccess("Deleted!");
       toast({ title: "Deleted" });
@@ -387,7 +390,7 @@ export default function ReelsPage() {
                     className="mt-1"
                   />
                   {watchedLogo && (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={watchedLogo}
                       alt="Brand logo preview"
                       className="mt-2 h-16 object-contain rounded border"
@@ -426,7 +429,7 @@ export default function ReelsPage() {
                             }
                           />
                           {watchedReelEntries?.[idx]?.thumbnailBase64 && (
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={watchedReelEntries[idx].thumbnailBase64}
                               alt={`Thumbnail ${idx + 1}`}
                               className="h-16 w-28 object-cover rounded border"
@@ -543,7 +546,7 @@ export default function ReelsPage() {
                             />
                             {watchedCinematicEntries?.[idx]
                               ?.thumbnailBase64 && (
-                              <img
+                              <img loading="lazy" decoding="async"
                                 src={
                                   watchedCinematicEntries[idx].thumbnailBase64
                                 }
@@ -601,7 +604,9 @@ export default function ReelsPage() {
             <PlusCircle className="h-4 w-4" /> Add Company
           </Button>
         </div>
-        {marketingItems.length === 0 ? (
+        {!ready ? (
+          <CardListSkeleton />
+        ) : marketingItems.length === 0 ? (
           <p className="text-sm text-muted-foreground">
             No reels yet. They show in &quot;See Our Work in Action&quot; on
             the Digital Marketing page.
@@ -618,7 +623,7 @@ export default function ReelsPage() {
                   <div className="flex gap-2 mt-2 overflow-x-auto">
                     {dmEntriesOf(it).map((e, idx) =>
                       e.thumbnailBase64 ? (
-                        <img
+                        <img loading="lazy" decoding="async"
                           key={idx}
                           src={e.thumbnailBase64}
                           alt={`Reel ${idx + 1}`}
@@ -676,7 +681,7 @@ export default function ReelsPage() {
                   className="border rounded-lg p-3 flex gap-3 items-start"
                 >
                   {e.thumbnailBase64 ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={e.thumbnailBase64}
                       alt={`Reel ${idx + 1}`}
                       className="h-24 w-14 object-cover rounded border flex-none"
@@ -758,7 +763,7 @@ export default function ReelsPage() {
               >
                 <div className="flex items-center gap-4">
                   {it.brandLogoBase64 ? (
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={it.brandLogoBase64}
                       alt={it.brandName}
                       className="h-10 w-20 object-contain rounded"
@@ -842,7 +847,7 @@ export default function ReelsPage() {
                           style={{ paddingBottom: "56.25%" }}
                         >
                           {entry.thumbnailBase64 ? (
-                            <img
+                            <img loading="lazy" decoding="async"
                               src={entry.thumbnailBase64}
                               alt={entry.brandName || `Video ${idx + 1}`}
                               className="absolute inset-0 w-full h-full object-cover"

@@ -1,174 +1,114 @@
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { careersAPI } from '../../api';
-import {
-  Card,
-  StatusBadge,
-  Divider,
-  LoadingSpinner,
-  SectionHeader,
-} from '../../components/common';
-import { Colors, Typography, Spacing } from '../../theme';
-import { MoreStackParams } from '../../navigation/types';
+import { Card, FilterChips, LoadingSpinner, SectionHeader, StatusBadge } from '../../components/common';
+import { ErrorState, InfoRow } from '../../components/ui';
+import { AppStackParams } from '../../navigation/types';
+import { Colors } from '../../theme';
+import { asList, fmtDate, idOf, openUrl, showError, titleCase } from '../../utils';
 
-type Route = RouteProp<MoreStackParams, 'CareerDetail'>;
+const APPLICATION_STATUSES = ['pending', 'reviewing', 'shortlisted', 'rejected', 'hired'].map(value => ({
+  value,
+  label: titleCase(value),
+}));
+
+const lines = (v: any): string[] => (Array.isArray(v) ? v : v ? String(v).split('\n') : []).filter(Boolean);
 
 const CareerDetailScreen = () => {
-  const { params } = useRoute<Route>();
-  const { data: job, isLoading } = useQuery({
-    queryKey: ['career', params.id],
-    queryFn: () => careersAPI.getById(params.id).then(r => r.data),
+  const { id } = useRoute<RouteProp<AppStackParams, 'CareerDetail'>>().params;
+  const job = useQuery({ queryKey: ['career', id], queryFn: () => careersAPI.getById(id).then(r => r.data) });
+  const apps = useQuery({
+    queryKey: ['career-apps', id],
+    queryFn: () => careersAPI.getApplications(id).then(r => r.data),
   });
-  const { data: applications = [] } = useQuery({
-    queryKey: ['career-apps', params.id],
-    queryFn: () => careersAPI.getApplications(params.id).then(r => r.data),
-  });
-
-  if (isLoading) return <LoadingSpinner />;
-  if (!job)
-    return (
-      <View style={styles.center}>
-        <Text>Not found</Text>
-      </View>
-    );
-
+  const qc = useQueryClient();
+  const setStatus = (appId: string, status: string) =>
+    careersAPI
+      .setApplicationStatus(appId, status)
+      .then(() => qc.invalidateQueries({ queryKey: ['career-apps', id] }))
+      .catch(e => showError(e));
+  if (job.isLoading) return <LoadingSpinner />;
+  const j = job.data;
+  if (!j) return <ErrorState error={job.error} onRetry={job.refetch} />;
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Card
-          style={[
-            styles.heroCard,
-            { borderLeftColor: Colors.secondary, borderLeftWidth: 3 },
-          ]}
-          shadow="lg"
-        >
-          <StatusBadge status={job.status || 'active'} />
-          <Text style={styles.title}>{job.title}</Text>
-          {job.department ? (
-            <Text style={styles.dept}>{job.department}</Text>
-          ) : null}
-          {job.location ? (
-            <Text style={styles.location}>📍 {job.location}</Text>
-          ) : null}
-          {job.type ? <Text style={styles.type}>{job.type}</Text> : null}
-          {job.salary ? (
-            <Text style={styles.salary}>💰 {job.salary}</Text>
-          ) : null}
-        </Card>
-        {job.description ? (
-          <Card style={styles.card}>
-            <Text style={styles.sectionTitle}>JOB DESCRIPTION</Text>
-            <Divider style={{ marginVertical: Spacing.sm }} />
-            <Text style={styles.desc}>{job.description}</Text>
+    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }}>
+      <Card style={s.card}>
+        <View style={s.top}>
+          <Text style={s.title}>{j.title}</Text>
+          <StatusBadge status={j.status || 'active'} />
+        </View>
+        <InfoRow label="Department" value={titleCase(j.department)} />
+        <InfoRow label="Place" value={j.location} />
+        <InfoRow label="Type" value={j.type} />
+        <InfoRow label="Experience" value={j.experience} />
+        <InfoRow label="Salary" value={j.salaryType === 'unpaid' ? 'Unpaid' : j.salary} />
+        <InfoRow label="Length" value={j.duration} />
+        {!!j.description && <Text style={s.text}>{j.description}</Text>}
+      </Card>
+      {(
+        [
+          ['Requirements', j.requirements],
+          ['Responsibilities', j.responsibilities],
+        ] as [string, any][]
+      ).map(([label, v]) =>
+        lines(v).length ? (
+          <Card key={label} style={s.card}>
+            <Text style={s.head}>{label}</Text>
+            {lines(v).map((l, i) => (
+              <Text key={i} style={s.line}>
+                • {l}
+              </Text>
+            ))}
           </Card>
-        ) : null}
-        {job.requirements ? (
-          <Card style={styles.card}>
-            <Text style={styles.sectionTitle}>REQUIREMENTS</Text>
-            <Divider style={{ marginVertical: Spacing.sm }} />
-            <Text style={styles.desc}>{job.requirements}</Text>
-          </Card>
-        ) : null}
-        <Card style={styles.card}>
-          <Text style={styles.sectionTitle}>
-            APPLICATIONS (
-            {Array.isArray(applications) ? applications.length : 0})
-          </Text>
-          <Divider style={{ marginVertical: Spacing.sm }} />
-          {Array.isArray(applications) && applications.length > 0 ? (
-            applications.map((app: any, i: number) => (
-              <View key={i} style={styles.appItem}>
-                <Text style={styles.appName}>
-                  {app.name || app.applicantName}
-                </Text>
-                {app.email ? (
-                  <Text style={styles.appEmail}>{app.email}</Text>
-                ) : null}
-                <StatusBadge status={app.status || 'applied'} />
-              </View>
-            ))
-          ) : (
-            <Text style={styles.noApps}>No applications yet</Text>
+        ) : null,
+      )}
+      <SectionHeader title={`Applications (${asList(apps.data).length})`} />
+      {asList(apps.data).map((a, i) => (
+        <Card key={idOf(a) || i} style={s.card} padding={14}>
+          <Text style={s.head}>{a.name || a.applicantName || a.fullName}</Text>
+          <InfoRow label="Email" value={a.email} />
+          <InfoRow label="Phone" value={a.phone} />
+          <InfoRow label="Applied" value={(a.appliedAt || a.createdAt) && fmtDate(a.appliedAt || a.createdAt)} />
+          {!!(a.message || a.coverLetter) && <Text style={s.line}>{a.message || a.coverLetter}</Text>}
+          {!!(a.resumeUrl || a.resume) && (
+            <Text style={s.link} onPress={() => openUrl(a.resumeUrl || a.resume)}>
+              Open resume
+            </Text>
           )}
+          {!!a.portfolioUrl && (
+            <Text style={s.link} onPress={() => openUrl(a.portfolioUrl)}>
+              Open portfolio
+            </Text>
+          )}
+          {!!a.linkedinUrl && (
+            <Text style={s.link} onPress={() => openUrl(a.linkedinUrl)}>
+              Open LinkedIn
+            </Text>
+          )}
+          <View style={{ marginTop: 12 }}>
+            <FilterChips
+              options={APPLICATION_STATUSES}
+              value={a.status || 'pending'}
+              onChange={v => setStatus(idOf(a), v)}
+            />
+          </View>
         </Card>
-      </ScrollView>
-    </SafeAreaView>
+      ))}
+      {!asList(apps.data).length && <Text style={s.line}>No applications yet.</Text>}
+    </ScrollView>
   );
 };
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  content: { padding: Spacing.base, paddingBottom: 24 },
-  heroCard: { padding: Spacing.lg, marginBottom: Spacing.sm },
-  title: {
-    fontSize: Typography['2xl'],
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    letterSpacing: -0.5,
-    marginTop: Spacing.sm,
-  },
-  dept: {
-    fontSize: Typography.base,
-    color: Colors.primary,
-    fontWeight: Typography.bold,
-    marginTop: 4,
-  },
-  location: {
-    fontSize: Typography.sm,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-    marginTop: 2,
-  },
-  type: {
-    fontSize: Typography.sm,
-    color: Colors.accent,
-    fontWeight: Typography.bold,
-    marginTop: 2,
-  },
-  salary: {
-    fontSize: Typography.sm,
-    color: Colors.success,
-    fontWeight: Typography.bold,
-    marginTop: 2,
-  },
-  card: { padding: Spacing.md, marginBottom: Spacing.sm },
-  sectionTitle: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-    letterSpacing: 0.3,
-  },
-  desc: {
-    fontSize: Typography.sm,
-    color: Colors.foreground,
-    fontWeight: Typography.medium,
-    lineHeight: 22,
-  },
-  appItem: {
-    paddingVertical: Spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.gray200,
-    gap: 2,
-  },
-  appName: {
-    fontSize: Typography.base,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-  },
-  appEmail: {
-    fontSize: Typography.sm,
-    color: Colors.primary,
-    fontWeight: Typography.bold,
-  },
-  noApps: {
-    fontSize: Typography.sm,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-  },
+const s = StyleSheet.create({
+  card: { marginBottom: 12 },
+  top: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', marginBottom: 8 },
+  title: { flex: 1, fontSize: 18, color: Colors.black },
+  head: { fontSize: 15, color: Colors.black, marginBottom: 6 },
+  text: { fontSize: 14, color: Colors.gray700, lineHeight: 21, marginTop: 10 },
+  line: { fontSize: 14, color: Colors.gray700, lineHeight: 21 },
+  link: { fontSize: 14, color: Colors.primary, marginTop: 8 },
 });
 
 export default CareerDetailScreen;

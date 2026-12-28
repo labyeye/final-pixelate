@@ -1,7 +1,11 @@
 "use client";
 
+import { useList } from "@/hooks/use-list";
+import { useToast } from "@/hooks/use-toast";
+import { optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Table,
   TableBody,
@@ -12,22 +16,18 @@ import {
 } from "@/components/ui/table";
 import type { User } from "@/lib/models";
 import EditUserDialog from "../../../components/developers-and-editors/edit-user-dialog";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import { MoreVertical, Users, ShieldCheck, UserCog, UserX } from "lucide-react";
+import { Users, ShieldCheck, UserCog, UserX, Pencil, Trash2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { StatCard } from "@/components/ui/stat-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { SuccessModal } from "@/components/ui/success-modal";
+import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 export default function UsersPage() {
   const { user } = useAuth();
-  const [users, setUsers] = useState<User[]>([]);
+  const { toast } = useToast();
+  const { rows: users, setRows: setUsers, ready, complete } = useList<User>(user?.role === "admin" ? "/api/users" : null);
   const [editingUser, setEditingUser] = useState<User | null>(null);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -35,23 +35,6 @@ export default function UsersPage() {
     setSuccessMessage(msg);
     setTimeout(() => setSuccessMessage(null), 2000);
   };
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const res = await apiFetch("/api/users");
-        if (!res.ok) throw new Error(`Failed to fetch users: ${res.status}`);
-        const items = await res.json();
-        if (mounted) setUsers(items as User[]);
-      } catch (err) {
-        console.error("Failed to load users", err);
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   if (user?.role !== "admin") {
     return (
@@ -75,12 +58,11 @@ export default function UsersPage() {
   const handleDelete = async (u: User) => {
     try {
       const id = u._id ?? (u as any).id;
-      const res = await apiFetch(`/api/users/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error(`Failed to delete user: ${res.status}`);
-      setUsers((prev) => prev.filter((x) => (x._id ?? (x as any).id) !== id));
+      await optimisticRemove(setUsers, (x) => (x._id ?? (x as any).id) === id, () => apiFetch(`/api/users/${id}`, { method: "DELETE" }));
       showSuccess("User deleted!");
     } catch (err) {
       console.error("Failed to delete user", err);
+      toast({ title: "User not deleted", description: err instanceof Error ? err.message : undefined, variant: "destructive" });
     }
   };
 
@@ -118,10 +100,10 @@ export default function UsersPage() {
       </header>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard icon={Users} label="TOTAL USERS" value={users.length} sub="all accounts" iconVariant="primary" />
-        <StatCard icon={ShieldCheck} label="ADMINS" value={users.filter((u: any) => u.role === "admin").length} sub="admin access" iconVariant="secondary" />
-        <StatCard icon={UserCog} label="STAFF" value={users.filter((u: any) => u.role === "staff").length} sub="team members" iconVariant="primary" />
-        <StatCard icon={UserX} label="CLIENTS" value={users.filter((u: any) => u.role === "client").length} sub="client logins" iconVariant="secondary" />
+        <StatCard loading={!complete} icon={Users} label="TOTAL USERS" trend={trendOf(users)} value={users.length} sub="all accounts" iconVariant="primary" />
+        <StatCard loading={!complete} icon={ShieldCheck} label="ADMINS" trend={trendOf(users.filter((u: any) => u.role === "admin"))} value={users.filter((u: any) => u.role === "admin").length} sub="admin access" iconVariant="secondary" />
+        <StatCard loading={!complete} icon={UserCog} label="STAFF" trend={trendOf(users.filter((u: any) => u.role === "staff"))} value={users.filter((u: any) => u.role === "staff").length} sub="team members" iconVariant="primary" />
+        <StatCard loading={!complete} icon={UserX} label="CLIENTS" trend={trendOf(users.filter((u: any) => u.role === "client"))} value={users.filter((u: any) => u.role === "client").length} sub="client logins" iconVariant="secondary" />
       </div>
 
       <div className="hidden md:block border-2 border-black">
@@ -135,6 +117,7 @@ export default function UsersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {!ready && <TableRowsSkeleton cols={4} />}
             {users.map((u) => (
               <TableRow key={u._id ?? (u as any).id} className="border-b-2 border-black last:border-b-0">
                 <TableCell className="font-bold text-base py-4">{u.name}</TableCell>
@@ -142,15 +125,10 @@ export default function UsersPage() {
                 <TableCell className="text-base py-4">{u.role}</TableCell>
                 <TableCell className="text-right py-4">
                   <div className="flex items-center justify-end gap-2">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8"><MoreVertical className="h-5 w-5" /></Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => { setEditingUser(u); setIsEditOpen(true); }}>Edit</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleDelete(u)} className="text-destructive">Delete</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <div className="flex items-center gap-2">
+                          <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingUser(u); setIsEditOpen(true); }} />
+                          <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDelete(u)} />
+                        </div>
                   </div>
                 </TableCell>
               </TableRow>
@@ -176,13 +154,14 @@ export default function UsersPage() {
                 </div>
               </div>
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2">
-                <Button size="sm" variant="outline" className="border-2 border-black font-bold text-xs h-8" onClick={() => { setEditingUser(u); setIsEditOpen(true); }}>Edit</Button>
-                <Button size="sm" variant="destructive" className="font-bold text-xs h-8" onClick={() => handleDelete(u)}>Delete</Button>
+                <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingUser(u); setIsEditOpen(true); }} />
+                <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDelete(u)} />
               </div>
             </div>
           );
         })}
-        {users.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No users found.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && users.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No users found.</div>}
       </div>
 
       {editingUser && (

@@ -63,6 +63,13 @@ export async function register() {
     setInterval(purge, 3_600_000).unref?.();
   }
 
+  // WhatsApp reminders, hourly. Production only: a dev machine may point at the live database.
+  if (process.env.NODE_ENV === "production") {
+    const remind = () => import("@/lib/reminders").then((m) => m.runReminders()).then((r) => (r.sent || r.failed) && console.log("reminders:", r)).catch((e) => console.log("reminders:", e?.message ?? e));
+    setTimeout(remind, 90_000).unref?.();
+    setInterval(remind, 3_600_000).unref?.();
+  }
+
   console.log("— Checking connected product backends —");
   await Promise.all(products.map(checkProduct));
 }

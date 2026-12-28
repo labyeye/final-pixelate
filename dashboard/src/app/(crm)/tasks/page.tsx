@@ -1,5 +1,9 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
+import { searchText, useSearch } from "@/hooks/use-search";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useMemo, useState } from "react";
 import { format } from "date-fns";
@@ -19,6 +23,7 @@ import { TasksInsights } from "@/components/tasks/tasks-insights";
 import { PRIORITIES, STATUSES, isOverdue, priorityOf, statusOf, taskId } from "@/components/tasks/task-meta";
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
+import { trendOf } from "@/lib/trend";
 
 type View = "board" | "list" | "calendar" | "insights";
 const VIEWS: { id: View; label: string; icon: typeof Columns3 }[] = [
@@ -30,7 +35,6 @@ const VIEWS: { id: View; label: string; icon: typeof Columns3 }[] = [
 
 export default function TasksPage() {
   const { user } = useAuth();
-  const [tasks, setTasks] = useState<Task[]>([]);
   const [search, setSearch] = useState("");
   const [priority, setPriority] = useState("all");
   const [status, setStatus] = useState("all");
@@ -42,15 +46,9 @@ export default function TasksPage() {
   const [error, setError] = useState("");
 
   const userId = user && user.role !== "admin" ? String(user.id ?? (user as any)._id ?? "") : null;
-
-  const load = async () => {
-    try {
-      const res = await apiFetch(userId ? `/api/tasks?userId=${encodeURIComponent(userId)}` : "/api/tasks");
-      if (res.ok) setTasks(await res.json());
-    } catch (e) {
-      console.error("Failed to fetch tasks", e);
-    }
-  };
+  const { rows: tasks, setRows: setTasks, reload: load, ready, complete, loadingMore } = useList<Task>(
+    !user ? null : userId ? `/api/tasks?userId=${encodeURIComponent(userId)}` : "/api/tasks",
+  );
 
   // Remember the last view; ?open=<id> opens a task, ?new=1[&due=yyyy-mm-dd] opens the create form.
   useEffect(() => {
@@ -63,12 +61,10 @@ export default function TasksPage() {
   };
 
   useEffect(() => {
-    if (!user) return;
-    load();
     window.addEventListener("task:created", load);
     return () => window.removeEventListener("task:created", load);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user]);
+  }, [load]);
 
   useEffect(() => {
     if (!tasks.length && !new URLSearchParams(location.search).get("new")) return;
@@ -91,15 +87,17 @@ export default function TasksPage() {
   }, [tasks]);
 
   const live = tasks.filter((t) => t.status !== "archived");
-  const shown = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    return live.filter(
-      (t) =>
-        (!q || [t.title, t.projectTitle, t.assigneeName, ...(t.tags || [])].some((x) => x?.toLowerCase().includes(q))) &&
-        (priority === "all" || (t.priority || "medium") === priority) &&
-        (status === "all" || t.status === status),
-    );
-  }, [live, search, priority, status]);
+  const found = useSearch(tasks, (t) => searchText(t.title, t.projectTitle, t.assigneeName, ...(t.tags || [])), search);
+  const shown = useMemo(
+    () =>
+      found.filter(
+        (t) =>
+          t.status !== "archived" &&
+          (priority === "all" || (t.priority || "medium") === priority) &&
+          (status === "all" || t.status === status),
+      ),
+    [found, priority, status],
+  );
 
   const open = (t: Task) => {
     setSelected(t);
@@ -134,12 +132,13 @@ export default function TasksPage() {
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard icon={ListTodo} label="TOTAL TASKS" value={live.length} sub={`${shown.length} matching`} iconVariant="primary" />
-        <StatCard icon={Activity} label="IN PROGRESS" value={count("in-progress")} sub="active" iconVariant="primary" />
-        <StatCard icon={CheckCircle2} label="COMPLETED" value={count("completed")} sub={`${count("done")} awaiting review`} color="#16A34A" />
-        <StatCard icon={AlertTriangle} label="OVERDUE" value={live.filter(isOverdue).length} sub="need attention" color="#DC2626" />
+        <StatCard loading={!complete} icon={ListTodo} label="TOTAL TASKS" trend={trendOf(live)} value={live.length} sub={`${shown.length} matching`} iconVariant="primary" />
+        <StatCard loading={!complete} icon={Activity} label="IN PROGRESS" trend={trendOf(live.filter((t) => t.status === "in-progress"))} value={count("in-progress")} sub="active" iconVariant="primary" />
+        <StatCard loading={!complete} icon={CheckCircle2} label="COMPLETED" trend={trendOf(live.filter((t) => t.status === "completed"), undefined, (t: any) => t.completedAt ?? t.updatedAt ?? t.createdAt)} value={count("completed")} sub={`${count("done")} awaiting review`} color="#16A34A" />
+        <StatCard loading={!complete} icon={AlertTriangle} label="OVERDUE" trend={trendOf(live.filter(isOverdue), undefined, (t) => new Date(t.dueDate!).getTime() + 86_400_000)} upIsBad value={live.filter(isOverdue).length} sub="need attention" color="#DC2626" />
       </div>
 
+      <LoadingMore show={loadingMore} />
       <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-3">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative w-56">
@@ -193,7 +192,8 @@ export default function TasksPage() {
                   </div>
                   <div className="flex flex-col gap-2">
                     {col.map((t) => <TaskCard key={taskId(t)} task={t} onOpen={open} />)}
-                    {col.length === 0 && <div className="border-2 border-dashed border-black/30 p-4 text-center text-xs text-muted-foreground">No tasks</div>}
+                    {!ready && <CardListSkeleton count={2} />}
+                    {ready && col.length === 0 && <div className="border-2 border-dashed border-black/30 p-4 text-center text-xs text-muted-foreground">No tasks</div>}
                   </div>
                 </div>
               );
@@ -209,7 +209,8 @@ export default function TasksPage() {
               <tr>{["Task", "Status", "Priority", "Assignee", "Project", "Due"].map((h) => <th key={h} className="px-3 py-2">{h}</th>)}</tr>
             </thead>
             <tbody>
-              {shown.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-muted-foreground">No tasks match.</td></tr>}
+              {!ready && <TableRowsSkeleton cols={6} />}
+              {ready && shown.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-muted-foreground">No tasks match.</td></tr>}
               {shown.map((t) => (
                 <tr key={taskId(t)} onClick={() => open(t)} className="cursor-pointer border-b border-black/10 transition-colors hover:bg-muted/50">
                   <td className="px-3 py-2 font-bold">

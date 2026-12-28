@@ -1,0 +1,16 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/hour-packs/layout,_N_T_/(crm)/hour-packs/page,_N_T_/hour-packs"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGNybSk/hour-packs/__PAGE__",
+    "/!KGNybSk/hour-packs",
+    "/!KGNybSk",
+    "/_index",
+    "/_head"
+  ]
+}

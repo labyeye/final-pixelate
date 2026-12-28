@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import * as svc from "@/lib/services";
+import { unpaidOnProject } from "@/lib/project-review";
 import { requireAuth, requireRole } from "@/lib/require-auth";
 
 const DeliverableSchema = z.object({
   projectId: z.string().min(1),
   taskId: z.string().optional(),
   title: z.string().trim().min(1),
+  kind: z.enum(["proof", "final"]).default("proof"),
   version: z.coerce.number().int().positive().default(1),
   fileUrl: z.string().min(1),
   status: z.enum(["draft", "internal-review", "client-review", "approved", "revision"]).default("draft"),
@@ -23,12 +25,16 @@ export async function GET(request: NextRequest) {
   const col = await svc.getCollection("deliverables");
   const me = auth.decoded as any;
   const filter: Record<string, any> = { projectId };
+  let locked = false;
   if (me.role === "client") {
     const project: any = await svc.findById("projects", projectId);
     if (!project || String(project.clientId) !== String(me.clientId)) return NextResponse.json([]);
     filter.status = { $in: ["client-review", "approved"] };
+    locked = (await unpaidOnProject(project)) > 0;
   }
-  return NextResponse.json(await col.find(filter).sort({ createdAt: -1 }).toArray());
+  const rows = await col.find(filter).sort({ createdAt: -1 }).toArray();
+  // final files stay hidden from the client until the project is fully paid
+  return NextResponse.json(locked ? rows.map((d: any) => (d.kind === "final" ? { ...d, fileUrl: "", locked: true } : d)) : rows);
 }
 
 export async function POST(request: NextRequest) {

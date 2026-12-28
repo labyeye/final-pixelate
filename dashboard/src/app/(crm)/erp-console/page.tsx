@@ -1,5 +1,6 @@
 "use client";
 
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import {
@@ -78,7 +79,7 @@ export default function ErpConsolePage() {
         </CardHeader>
         <CardContent className="p-0">
           <div className="max-h-[60vh] overflow-auto font-mono text-sm bg-white text-slate-900 p-4">
-            {loading && <div className="text-slate-400">Loading...</div>}
+            {loading && <ListSkeleton count={6} className="p-0" />}
             {!loading && events.length === 0 && (
               <div className="text-slate-500">No events yet.</div>
             )}

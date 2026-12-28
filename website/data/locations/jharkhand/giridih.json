@@ -1,0 +1,153 @@
+{
+  "name": "Giridih",
+  "profile": [
+    "Giridih was once the centre of India's mica industry, and coal mining by Central Coalfields continues in the district. Today the town also has sponge iron, steel and refractory units along the Giridih-Dhanbad road, and trading businesses serving the surrounding villages.",
+    "The district is home to Parasnath hill, known to Jains as Shikharji, where twenty of the twenty-four Tirthankaras are believed to have attained moksha. Madhuban at its foot receives pilgrims from across India, and the Usri falls draw local tourists."
+  ],
+  "sectors": [
+    "Sponge iron & steel",
+    "Coal",
+    "Jain pilgrimage & tourism",
+    "Trading",
+    "Education",
+    "Healthcare"
+  ],
+  "areas": [
+    "Bara Chowk",
+    "Station Road",
+    "Makatpur",
+    "Pachamba",
+    "Madhuban",
+    "Bengabad",
+    "Dumri",
+    "Jamua",
+    "Sirsia",
+    "Tower Chowk"
+  ],
+  "nearby": ["dhanbad", "deoghar", "hazaribagh", "bokaro"],
+  "visit_faq": [
+    "Do you work with Giridih businesses remotely?",
+    "Yes. Giridih projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Giridih's sponge iron and steel units sell to buyers across India, Madhuban's dharamshalas and hotels serve Jain pilgrims from Gujarat, Rajasthan and Maharashtra, and town businesses serve the district. We build B2B websites with products and capacity, pilgrim accommodation sites with booking, and local business sites.",
+      "faq": [
+        "Can Madhuban dharamshalas get bookings from pilgrims in Gujarat and Rajasthan?",
+        "Yes. A website with rooms, photos, facilities, distance to Parasnath and online booking lets pilgrims book before they travel."
+      ]
+    },
+    "app-development": {
+      "angle": "Giridih's pilgrims, students and businesses use apps for bookings, learning and orders. We build Android and iOS apps for dharamshalas, coaching centres, clinics and distributors, in Hindi and, where needed, Gujarati.",
+      "faq": [
+        "Can you build a booking app for a Madhuban dharamshala?",
+        "Yes. Pilgrims can check availability, book rooms, pay and get directions to Shikharji."
+      ]
+    },
+    "software-development": {
+      "angle": "Giridih's steel units manage raw materials, production, dispatch and labour, and trading firms manage stock and credit. We build custom software for these workflows.",
+      "faq": [
+        "Can you build production software for a Giridih sponge iron plant?",
+        "Yes. We track raw material intake, kiln production, quality, dispatch and stock."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Giridih businesses need visibility with buyers and pilgrims outside the district and with local customers. We run SEO, Google Ads, Meta ads and IndiaMART optimisation for steel units, and pilgrim-focused campaigns for Madhuban.",
+      "faq": [
+        "Can digital marketing help Giridih steel units find buyers?",
+        "Yes. SEO, search ads and B2B portals bring enquiries from traders and manufacturers."
+      ]
+    },
+    "content-creation": {
+      "angle": "Giridih content can show Parasnath hill, Madhuban's temples, Usri falls and local businesses. We shoot reels, pilgrimage guides, factory videos and testimonials.",
+      "faq": [
+        "Can you shoot videos of Parasnath for a Madhuban hotel?",
+        "Yes. We shoot guides on the pilgrimage, the trek and nearby temples, featuring the hotel."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Giridih users include pilgrims of all ages, students and factory staff. We design simple interfaces with large text and Hindi labels.",
+      "faq": [
+        "Can you design simple apps for pilgrims?",
+        "Yes. Clear steps, large text and simple booking flows."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Giridih steel units and dharamshalas need websites that stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Do you maintain dharamshala websites?",
+        "Yes. We keep rates, photos and availability updated, with secure hosting."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Giridih's schools serve families in the town and children from Bengabad, Jamua, Dumri and Pirtand, and many families of steel and coal workers. Parents increasingly expect online fee payment and quick updates. Our school software manages admissions, fees, attendance, exams and van routes over rural roads, and keeps parents informed through an app and SMS in Hindi.",
+      "faq": [
+        "Can Giridih schools send updates to parents in villages?",
+        "Yes. SMS in Hindi reaches parents without smartphones, and the app serves those who have them."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Giridih coaching centres prepare students for JEE, NEET, JPSC, SSC and banking exams, and many families would rather keep children nearby than send them to Dhanbad, Ranchi or Kota. Our academy software manages enquiries, batches, fee instalments, attendance and test series with rankings, and shares results with parents.",
+      "faq": [
+        "Can a Giridih coaching centre compete with Dhanbad institutes using software?",
+        "Yes. Organised batches, regular tests, rankings and parent reports show the professionalism parents look for."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Giridih clinics serve patients from across the district, including workers from steel units and mines, and pilgrims who fall ill at Madhuban during the Parasnath trek. Our clinic software manages appointments, walk-in tokens, histories, prescriptions and billing, and sends follow-up reminders by SMS.",
+      "faq": [
+        "Can Giridih clinics manage walk-in patients?",
+        "Yes. Tokens keep queues orderly, and records are saved for follow-up visits."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Giridih's gyms serve students, young professionals, factory staff and young people preparing for police and army recruitment. Our gym software manages memberships, renewals, payments and attendance from a phone, offers student and recruitment plans, and sends reminders before plans lapse.",
+      "faq": [
+        "Can Giridih gyms offer plans for recruitment aspirants?",
+        "Yes. Custom plans can be set up, and progress notes kept for each member."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Giridih's hotels and Madhuban's dharamshalas receive Jain pilgrims in large groups, especially during the cooler months and religious festivals, while town hotels host steel buyers and officials. Our hotel software handles group bookings, ID capture, room allotment, donations or charges, billing and housekeeping.",
+      "faq": [
+        "Can Madhuban dharamshalas manage group pilgrim bookings?",
+        "Yes. Group bookings, room allotment and guest registers are managed quickly, even for large groups."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Giridih serve students preparing for JPSC, SSC, banking, railway and police exams, many travelling in daily from villages. Our library software manages seats by shift, monthly fees by UPI, entry records and book issue, and sends fee reminders automatically.",
+      "faq": [
+        "Can Giridih libraries track daily attendance?",
+        "Yes. Entry and exit are recorded by QR or biometric device, along with fees and seats."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Giridih transporters carry sponge iron, coal, iron ore and steel products, while tour operators run pilgrim vehicles to Madhuban and Parasnath. Our transport software records trips, loads, fuel, tolls, driver advances and freight dues, and manages pilgrim vehicle bookings.",
+      "faq": [
+        "Can Giridih transporters manage both goods and pilgrim vehicles?",
+        "Yes. Goods trips and passenger bookings can be managed in one system."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Giridih's sponge iron and steel units run round-the-clock shifts with permanent and contract workers. Our attendance software supports biometric devices, shift rosters, night shifts, overtime and contractor-wise reports, and produces payroll-ready data.",
+      "faq": [
+        "Can Giridih plants track contract workers' attendance?",
+        "Yes. Contract workers are tracked by contractor and shift, with wage reports."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Giridih distributors supply kirana shops in the town and in Bengabad, Jamua, Dumri, Sariya and Pirtand, often across long rural routes. Our FMCG software manages stock, salesman orders by beat, schemes, retailer credit and GST billing.",
+      "faq": [
+        "Can Giridih distributors plan rural beats?",
+        "Yes. Beats can be planned by day and route, and salesmen take orders on mobile."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Giridih steel units get enquiries from traders and manufacturers, dharamshalas from pilgrims, and coaching centres from students. Our lead management software organises every enquiry from calls, WhatsApp, IndiaMART and websites, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can Giridih steel units track IndiaMART leads?",
+        "Yes. IndiaMART enquiries are captured automatically and followed up by the sales team."
+      ]
+    }
+  }
+}

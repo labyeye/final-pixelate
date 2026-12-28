@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ const TYPES: Record<string, { label: string; cls: string }> = {
 
 export default function LoginAuditPage() {
   const [rows, setRows] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [type, setType] = useState("");
   const [email, setEmail] = useState("");
   const [err, setErr] = useState("");
@@ -30,7 +32,8 @@ export default function LoginAuditPage() {
     apiFetch(`/api/auth/audit?${qs}`, { headers: t ? { Authorization: `Bearer ${t}` } : {} })
       .then(async (r) => (r.ok ? r.json() : Promise.reject((await r.json()).error)))
       .then((d) => { setRows(d.events); setErr(""); })
-      .catch((e) => setErr(String(e)));
+      .catch((e) => setErr(String(e)))
+      .finally(() => setReady(true));
   }, [type, email]);
 
   return (
@@ -56,12 +59,13 @@ export default function LoginAuditPage() {
                 <TableCell className="whitespace-nowrap">{new Date(r.at).toLocaleString("en-IN")}</TableCell>
                 <TableCell><span className={`inline-block border-2 border-black px-2 py-0.5 text-[11px] font-bold ${TYPES[r.type]?.cls || ""}`}>{TYPES[r.type]?.label || r.type}</span></TableCell>
                 <TableCell>{r.email}</TableCell>
-                <TableCell>{r.message}</TableCell>
+                <TableCell className="max-w-xs truncate" title={r.message}>{r.message}</TableCell>
                 <TableCell className="font-mono">{r.ip || "-"}</TableCell>
                 <TableCell className="max-w-[240px] truncate" title={r.ua}>{r.ua || "-"}</TableCell>
               </TableRow>
             ))}
-            {rows.length === 0 && !err && <TableRow><TableCell colSpan={6} className="py-8 text-center text-muted-foreground">No events yet.</TableCell></TableRow>}
+            {!ready && <TableRowsSkeleton cols={6} />}
+            {ready && rows.length === 0 && !err && <TableRow><TableCell colSpan={6} className="py-8 text-center text-muted-foreground">No events yet.</TableCell></TableRow>}
           </TableBody>
         </Table>
       </div>

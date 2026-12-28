@@ -2,13 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { generateQuotationId } from "@/lib/quotation-models";
 import { requireAuth } from "@/lib/require-auth";
+import { getAgencySettings, invalidateCached } from "@/lib/cached-data";
 
 export async function GET(request: NextRequest) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
   try {
-    const col = await svc.getCollection("agencySettings");
-    const settings = await col.findOne({});
+    const settings = await getAgencySettings();
 
     if (!settings) {
       return NextResponse.json({
@@ -77,6 +77,7 @@ export async function PUT(request: NextRequest) {
       });
     }
 
+    invalidateCached("agencySettings");
     const updated = await col.findOne({});
     return NextResponse.json(updated);
   } catch (error: any) {

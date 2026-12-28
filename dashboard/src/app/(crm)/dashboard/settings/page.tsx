@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearch } from "@/hooks/use-search";
+import { FormSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { Fragment, useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
@@ -20,10 +22,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { WhatsAppRemindersCard } from "@/components/whatsapp-reminders-card";
 import { Switch } from "@/components/ui/switch";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { useToast } from "@/hooks/use-toast";
-import {
+import { Bell,
   Loader2,
   Save,
   Users,
@@ -146,11 +149,11 @@ function StaffPermissions() {
       perm === "view" && !value ? { view: false, add: false, edit: false, delete: false } : { ...old, [perm]: value, view: perm === "view" ? value : old.view || value },
     );
 
+  const listed = useSearch(staffUsers, (u) => `${u.name} ${u.email}`, query);
+
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-16">
-        <Loader2 className="w-7 h-7 animate-spin text-muted-foreground" />
-      </div>
+      <FormSkeleton />
     );
   }
 
@@ -164,8 +167,6 @@ function StaffPermissions() {
 
   const groups = navGroups.filter((g) => g.items.length > 0 && g.title !== "Nest HR");
   const pageCount = (u: ManagedUser) => Object.values(u.pagePermissions || {}).filter((p) => Object.values(p).some(Boolean)).length;
-  const q = query.trim().toLowerCase();
-  const listed = staffUsers.filter((u) => `${u.name} ${u.email}`.toLowerCase().includes(q));
   const staff = staffUsers.find((u) => u.id === selectedId) ?? staffUsers[0];
   const allHrefs = groups.flatMap((g) => g.items.map((i) => i.href));
 
@@ -218,7 +219,7 @@ function StaffPermissions() {
           </div>
         </div>
         <div className="max-h-[65vh] overflow-auto">
-          <table className="w-full text-sm">
+          <table className="one-line w-full text-sm">
             <thead className="sticky top-0 z-10 bg-[#EEF3FB]">
               <tr className="border-b-2 border-black text-xs uppercase tracking-wider">
                 <th className="px-4 py-3 text-left">Page</th>
@@ -328,9 +329,7 @@ function ClientPermissions() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-16">
-        <Loader2 className="w-7 h-7 animate-spin text-muted-foreground" />
-      </div>
+      <FormSkeleton />
     );
   }
 
@@ -430,9 +429,7 @@ function DocumentSettings() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-16">
-        <Loader2 className="w-7 h-7 animate-spin text-muted-foreground" />
-      </div>
+      <FormSkeleton />
     );
   }
 
@@ -502,11 +499,11 @@ export default function SettingsPage() {
     <div className="space-y-4 font-headline">
       <header>
         <h1 className="text-3xl font-bold tracking-tight">Settings</h1>
-        <p className="text-muted-foreground">Team access, client portal and document numbering.</p>
+        <p className="text-muted-foreground">Team access, client portal, document numbering and reminders.</p>
       </header>
 
       <Tabs defaultValue="staff" className="w-full">
-        <TabsList className="h-auto gap-1 rounded-none border-2 border-black bg-white p-1">
+        <TabsList className="h-auto flex-wrap justify-start gap-1 rounded-none border-2 border-black bg-white p-1">
           <TabsTrigger value="staff" className="gap-2 rounded-none px-5 py-2 font-bold data-[state=active]:bg-[#024BAB] data-[state=active]:text-white">
             <Users className="h-4 w-4" /> Staff Permissions
           </TabsTrigger>
@@ -515,6 +512,9 @@ export default function SettingsPage() {
           </TabsTrigger>
           <TabsTrigger value="documents" className="gap-2 rounded-none px-5 py-2 font-bold data-[state=active]:bg-[#024BAB] data-[state=active]:text-white">
             <FileText className="h-4 w-4" /> Documents
+          </TabsTrigger>
+          <TabsTrigger value="reminders" className="gap-2 rounded-none px-5 py-2 font-bold data-[state=active]:bg-[#024BAB] data-[state=active]:text-white">
+            <Bell className="h-4 w-4" /> Reminders
           </TabsTrigger>
         </TabsList>
 
@@ -527,6 +527,9 @@ export default function SettingsPage() {
         </TabsContent>
         <TabsContent value="documents">
           <DocumentSettings />
+        </TabsContent>
+        <TabsContent value="reminders">
+          <WhatsAppRemindersCard />
         </TabsContent>
       </Tabs>
     </div>

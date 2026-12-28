@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ExportMenu, FilterMenu } from "@/components/ui/toolbar-menus";
@@ -18,6 +19,7 @@ import { useToast } from "@/hooks/use-toast";
 import { FileText, CheckCircle2, Clock, AlertCircle, RefreshCw } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { apiFetch } from "@/lib/api-fetch";
+import { trendOf } from "@/lib/trend";
 
 interface NestLeadsInvoice {
   invoiceNumber: string;
@@ -162,6 +164,8 @@ export default function NestLeadsInvoicesPage() {
             icon: FileText,
             label: "TOTAL INVOICES",
             value: invoices.length,
+            trend: trendOf(invoices, undefined, (i) => i.issuedDate),
+            upIsBad: false,
             sub: `${invoices.length} records`,
             variant: "primary" as const,
           },
@@ -169,6 +173,8 @@ export default function NestLeadsInvoicesPage() {
             icon: CheckCircle2,
             label: "PAID",
             value: paid.length,
+            trend: trendOf(paid, undefined, (i) => i.issuedDate),
+            upIsBad: false,
             sub: `₹${paid.reduce((s, i) => s + Number(i.amount ?? 0), 0).toLocaleString()}`,
             variant: "secondary" as const,
           },
@@ -176,6 +182,8 @@ export default function NestLeadsInvoicesPage() {
             icon: Clock,
             label: "UNPAID",
             value: unpaid.length,
+            trend: trendOf(unpaid, undefined, (i) => i.issuedDate),
+            upIsBad: true,
             sub: `₹${unpaid.reduce((s, i) => s + Number(i.amount ?? 0), 0).toLocaleString()}`,
             variant: "primary" as const,
           },
@@ -183,11 +191,13 @@ export default function NestLeadsInvoicesPage() {
             icon: AlertCircle,
             label: "OVERDUE",
             value: overdue.length,
+            trend: trendOf(overdue, undefined, (i) => i.dueDate),
+            upIsBad: true,
             sub: `₹${overdue.reduce((s, i) => s + Number(i.amount ?? 0), 0).toLocaleString()}`,
             variant: "secondary" as const,
           },
-        ].map(({ icon, label, value, sub, variant }) => (
-          <StatCard key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} />
+        ].map(({ icon, label, value, sub, variant, trend, upIsBad }) => (
+          <StatCard loading={loading} key={label} icon={icon} label={label} value={value} sub={sub} iconVariant={variant} trend={trend} upIsBad={upIsBad} />
         ))}
       </div>
 
@@ -208,11 +218,7 @@ export default function NestLeadsInvoicesPage() {
           </TableHeader>
           <TableBody>
             {loading && (
-              <TableRow>
-                <TableCell colSpan={8} className="text-center py-10 text-muted-foreground font-bold">
-                  Loading invoices…
-                </TableCell>
-              </TableRow>
+              <TableRowsSkeleton cols={8} />
             )}
             {!loading && invoices.length === 0 && (
               <TableRow>
@@ -259,9 +265,7 @@ export default function NestLeadsInvoicesPage() {
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
         {loading && (
-          <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">
-            Loading invoices…
-          </div>
+          <CardListSkeleton />
         )}
         {!loading && invoices.length === 0 && (
           <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">

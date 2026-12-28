@@ -1,0 +1,151 @@
+{
+  "name": "Satara",
+  "profile": [
+    "Satara, in the Western Ghats south of Pune, is a district of forts, hill stations and plateaus. Mahabaleshwar and Panchgani attract tourists from Mumbai and Pune year round, Mahabaleshwar strawberries are famous across India, and the Kaas Plateau, part of a UNESCO World Heritage area, blooms with wildflowers after the monsoon.",
+    "Satara has a proud military tradition, with many families serving in the armed forces, and a strong education culture. Agriculture, sugar cooperatives and MIDC units around Satara and Karad support the economy, and the Pune-Bengaluru highway runs through the district."
+  ],
+  "sectors": [
+    "Hill tourism (Mahabaleshwar, Panchgani)",
+    "Strawberries & agri",
+    "Sugar cooperatives",
+    "Education & boarding schools",
+    "Defence families",
+    "MIDC units"
+  ],
+  "areas": [
+    "Satara city",
+    "Karad",
+    "Wai",
+    "Mahabaleshwar",
+    "Panchgani",
+    "Koregaon",
+    "Phaltan",
+    "Satara MIDC"
+  ],
+  "nearby": ["pune", "sangli", "kolhapur", "ratnagiri", "solapur"],
+  "visit_faq": [
+    "Do you work with Satara businesses remotely?",
+    "Yes. Satara projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Satara's hill resorts, homestays and strawberry farms depend on weekend travellers from Mumbai and Pune who book online, and Panchgani's boarding schools recruit students from across India. We build booking websites for resorts and homestays, farm and product sites for strawberry and agri businesses, admissions websites for boarding schools, and local websites for Satara and Karad businesses.",
+      "faq": [
+        "Can a Mahabaleshwar homestay take direct bookings?",
+        "Yes. We build booking websites with room galleries, availability and online payment to reduce OTA dependence."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Satara resorts manage bookings and guest services, boarding schools communicate with parents far away, and strawberry and agri businesses take orders. We build Android and iOS apps tailored to each.",
+      "faq": [
+        "Can boarding school parents get updates through an app?",
+        "Yes. Attendance, results, health updates and notices can be shared."
+      ]
+    },
+    "software-development": {
+      "angle": "Satara's resorts, boarding schools and cooperatives need management systems for bookings, hostels, members and payments. We build custom resort management, hostel and school ERP, and cooperative software.",
+      "faq": [
+        "Can software manage boarding school hostels?",
+        "Yes. Rooms, attendance, meals and fees are managed."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Satara businesses serve urban travellers, parents across India and local customers. We design attractive booking experiences, parent-friendly school apps and simple Marathi interfaces.",
+      "faq": [
+        "Can you design a resort booking experience?",
+        "Yes. Visual, fast booking flows are our focus."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Satara's tourism businesses compete for Mumbai and Pune weekenders, especially in strawberry season and the monsoon, and boarding schools compete nationally. We run search, Instagram and local campaigns timed to seasons.",
+      "faq": [
+        "When should Mahabaleshwar resorts advertise?",
+        "Before strawberry season, summer holidays and the monsoon."
+      ]
+    },
+    "content-creation": {
+      "angle": "Satara's hills, forts, Kaas flowers and strawberry farms are perfect for visual content. We create resort videos, farm content, school films and reels.",
+      "faq": [
+        "Can you shoot Kaas Plateau content?",
+        "Yes. Seasonal shoots are planned around the bloom."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Mahabaleshwar and Panchgani resorts lose bookings when their websites go down on a Friday evening before a long weekend, and Satara schools need admission pages working every spring. We host and maintain websites with backups, SSL, security updates, uptime monitoring and quick content changes for seasonal offers and admission notices.",
+      "faq": [
+        "Can you update seasonal rates?",
+        "Yes. Seasonal updates are included."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Satara and Panchgani have many boarding and day schools serving local and national students. Our school software manages admissions, fees, hostels, attendance, exams and parent apps.",
+      "faq": [
+        "Can we manage hostel fees separately?",
+        "Yes. Hostel fees are tracked separately."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Satara's academies include defence preparation institutes for NDA and army recruitment, and coaching for MPSC and other exams. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run NDA coaching batches?",
+        "Yes. Defence batches are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Satara and Karad serve patients from across the district, including ex-servicemen and their families. Our clinic software manages appointments, records, prescriptions and billing, and sends SMS follow-up reminders.",
+      "faq": [
+        "Can we manage clinics in Satara and Karad?",
+        "Yes. Multiple locations are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Satara has a long tradition of young men joining the army, and gyms in Satara, Karad and Wai are full of recruitment aspirants alongside students and professionals. Our gym software manages memberships, renewals and payments, and lets trainers log running times and physical test practice.",
+      "faq": [
+        "Can trainers log physical test practice?",
+        "Yes. Progress tracking is supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Satara's resorts in Mahabaleshwar and Panchgani host weekend families from Mumbai and Pune, corporate offsites and honeymooners, while Satara and Karad hotels host business travellers on the Pune-Bengaluru highway. Our hotel software syncs OTAs, sells packages, handles group and corporate billing and housekeeping.",
+      "faq": [
+        "Can we manage corporate offsite bookings?",
+        "Yes. Group packages and corporate billing are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Satara, Karad and Wai are filled with students preparing for MPSC, police and defence exams in a district known for sending young people to the army. Our library software manages seats by shift, monthly fees by UPI, entry records and book issue across branches, and sends automatic fee reminders.",
+      "faq": [
+        "Can we send fee reminders?",
+        "Yes. Automatic reminders are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Satara transporters carry strawberries from Mahabaleshwar, sugar from cooperatives and goods along the Pune-Bengaluru highway, while tourist operators run taxis to the hill stations. Our transport software records trips, loads, fuel, tolls and freight, and manages tourist taxi bookings.",
+      "faq": [
+        "Can we manage tourist taxi bookings?",
+        "Yes. Bookings and trips are supported."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Satara's resorts hire extra staff for peak season, sugar factories run crushing-season shifts, and boarding schools need staff rosters. Our attendance software handles seasonal staff, shifts, overtime and salaries in one place.",
+      "faq": [
+        "Can we track seasonal resort staff?",
+        "Yes. Seasonal staff are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Satara distributors supply kirana shops in Satara, Karad, Wai and Phaltan, and shops in Mahabaleshwar and Panchgani where demand jumps in tourist season. Our FMCG software manages stock, salesman orders, schemes and retailer credit, and helps plan stock for holiday peaks.",
+      "faq": [
+        "Can we plan stock for tourist season?",
+        "Yes. Seasonal sales data helps planning."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Satara businesses get enquiries from weekend tourists, corporate offsite planners, parents considering Panchgani boarding schools and local customers. Our lead management software organises enquiries by type, assigns follow-ups and tracks bookings and admissions.",
+      "faq": [
+        "Can we track school admission enquiries?",
+        "Yes. Admission pipelines are supported."
+      ]
+    }
+  }
+}

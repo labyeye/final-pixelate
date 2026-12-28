@@ -1,0 +1,148 @@
+{
+  "name": "Ratnagiri",
+  "profile": [
+    "Ratnagiri, on Maharashtra's Konkan coast, is the home of the Alphonso mango, sold across India and exported as Ratnagiri Hapus, a GI-tagged variety. During the short mango season from roughly March to June, orchards, packers, transporters and online sellers work flat out.",
+    "The district also has a large fishing industry, cashew processing, and coastal tourism around Ganpatipule, Dapoli and Guhagar, with beaches, temples and forts. The Konkan Railway connects Ratnagiri to Mumbai and Goa, and many families have members working in Mumbai."
+  ],
+  "sectors": [
+    "Alphonso mangoes",
+    "Fishing & seafood",
+    "Cashew processing",
+    "Coastal tourism",
+    "Education",
+    "Retail"
+  ],
+  "areas": [
+    "Ratnagiri city",
+    "Mirya",
+    "Ganpatipule",
+    "Chiplun",
+    "Dapoli",
+    "Rajapur",
+    "Guhagar",
+    "Ratnagiri MIDC"
+  ],
+  "nearby": ["kolhapur", "satara", "mumbai", "sangli", "pune"],
+  "visit_faq": [
+    "Do you work with Ratnagiri businesses remotely?",
+    "Yes. Ratnagiri projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects or mango season shoots, we plan in-person visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Ratnagiri mango growers lose margin to middlemen and compete with fake Alphonso sellers in city markets. A good website lets them sell directly with proof of origin. We build online mango stores with GI information, pre-orders, delivery slots and shipping across India, booking websites for beach resorts and homestays in Ganpatipule and Dapoli, and B2B sites for seafood and cashew exporters.",
+      "faq": [
+        "Can a Ratnagiri mango grower sell Alphonsos directly online?",
+        "Yes. We build stores with GI details, farm stories, pre-booking, delivery slots and payment, so customers in Mumbai, Pune and beyond buy directly."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Ratnagiri mango sellers handle pre-orders and deliveries in a short, intense season, fishing businesses record catches and sales, and resorts manage bookings. We build Android and iOS apps tailored to Konkan businesses.",
+      "faq": [
+        "Can customers pre-order mangoes in an app?",
+        "Yes. Pre-orders, delivery dates and payments can be managed."
+      ]
+    },
+    "software-development": {
+      "angle": "Ratnagiri's mango packers, cashew processors and seafood exporters manage procurement, grading, ripening, packing, cold chain and orders. We build custom software for these workflows.",
+      "faq": [
+        "Can software track mango batches through ripening and packing?",
+        "Yes. Batches, grades and dispatch are tracked."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Ratnagiri businesses sell premium produce and coastal experiences to urban customers. We design attractive stores and booking flows, and simple Marathi tools for farm and processing staff.",
+      "faq": [
+        "Can you design a premium mango store?",
+        "Yes. Strong visuals and trust signals are the focus."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Ratnagiri mango sellers compete for customers in Mumbai, Pune and abroad during a short season, and coastal resorts compete for weekend travellers. We run Instagram, search and WhatsApp campaigns timed to the mango season and holidays.",
+      "faq": [
+        "When should mango sellers start advertising?",
+        "In February, before the season begins, to collect pre-orders."
+      ]
+    },
+    "content-creation": {
+      "angle": "Ratnagiri's orchards, beaches, fishing harbours and Konkan food make vivid content. We create orchard videos, product photography, resort content and reels.",
+      "faq": [
+        "Can you shoot our mango orchard?",
+        "Yes. Orchard and harvest content builds trust with buyers."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Ratnagiri's mango sellers need their websites and online shops running perfectly during a short spring season, and Ganpatipule resorts need booking pages live before every long weekend. We host and maintain websites with backups, SSL, security updates, uptime monitoring and quick updates for prices, stock and seasonal offers.",
+      "faq": [
+        "Can our mango store handle season traffic?",
+        "Yes. Scalable hosting handles spikes."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Schools in Ratnagiri serve children from fishing villages, mango-growing families and households where one parent works in Mumbai or the Gulf. Our school software manages admissions, fees, attendance, exams and bus routes along coastal and ghat roads, and lets parents working away from home check fees and results on an app.",
+      "faq": [
+        "Can parents in Mumbai pay fees online?",
+        "Yes. Online payments are supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Ratnagiri's coaching classes prepare Konkan students for NEET, JEE, MPSC and Konkan Railway recruitment, and many families would rather keep children at home than send them to Pune or Kolhapur. Our academy software manages enquiries, batches, fee instalments, attendance and tests, and sends results to parents in Chiplun, Dapoli or Rajapur by SMS.",
+      "faq": [
+        "Can we run merchant navy coaching batches?",
+        "Yes. Custom courses are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Ratnagiri treat patients from a long coastal district where travel to larger hospitals in Kolhapur or Mumbai is difficult. Our clinic software keeps patient histories, prescriptions and bills, sends SMS follow-up reminders in Marathi and helps doctors manage busy OPDs during tourist season.",
+      "faq": [
+        "Can patients book appointments by phone?",
+        "Yes. Phone bookings with SMS confirmations are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Ratnagiri, Chiplun and Dapoli serve students, young professionals and families of Mumbai-based workers who have moved back to the Konkan. Our gym software tracks memberships, renewals, payments and attendance on a phone, and sends reminders before plans lapse, which matters in smaller towns where every member counts.",
+      "faq": [
+        "Can we manage the gym on a phone?",
+        "Yes. All features work on mobile."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Ratnagiri's resorts, beach cottages and homestays in Ganpatipule, Guhagar and Dapoli fill up on weekends, Ganeshotsav and summer holidays, and many guests arrive on the Konkan Railway from Mumbai. Our hotel software syncs rooms with OTAs, handles direct bookings, packages with Konkani meals, billing and housekeeping, so owners stop managing bookings in a notebook.",
+      "faq": ["Can we sync with OTAs?", "Yes. Channel management is supported."]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Ratnagiri, Chiplun and Khed let Konkan students prepare for MPSC, police, banking and Konkan Railway exams without moving to Pune. Our library software manages seats by shift, monthly fees by UPI, entry and exit records and book issue, and sends fee reminders automatically, so a hall owner can run several branches from one phone.",
+      "faq": [
+        "Can we send reminders?",
+        "Yes. Automatic reminders are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Ratnagiri transporters carry mangoes, seafood and cashews to Mumbai and beyond, where speed and freshness matter. Our transport software tracks trips, reefer temperatures, fuel and billing.",
+      "faq": [
+        "Can we track refrigerated seafood trips?",
+        "Yes. Temperature logs and delivery times are recorded."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Mango packers, cashew factories and fish processing units in Ratnagiri hire large numbers of seasonal workers, often for only a few months a year. Our attendance software records seasonal and permanent staff by biometric device or phone, calculates daily wages and overtime, and produces clear wage sheets at the end of each week or season.",
+      "faq": [
+        "Can we track mango season workers?",
+        "Yes. Seasonal staff are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Ratnagiri cover kirana shops along a long, narrow coastal district from Dapoli to Rajapur, with ghat roads inland to Chiplun and Sangameshwar. Our FMCG software manages stock, salesman orders, beat plans along coastal routes, schemes and retailer credit, so distributors can make each long trip count.",
+      "faq": [
+        "Can we manage long coastal routes?",
+        "Yes. Routes are planned and tracked."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Ratnagiri businesses get a flood of mango enquiries from Mumbai, Pune and overseas buyers in a few weeks each spring, plus steady leads for resorts and seafood. Our lead management software captures enquiries from WhatsApp, calls, Instagram and websites, tags them by product and season, and reminds staff to confirm orders before stock runs out.",
+      "faq": [
+        "Can we track mango pre-order enquiries?",
+        "Yes. Leads can be tagged by season and product."
+      ]
+    }
+  }
+}

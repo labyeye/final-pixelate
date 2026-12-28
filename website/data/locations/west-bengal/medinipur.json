@@ -1,0 +1,154 @@
+{
+  "name": "Medinipur",
+  "profile": [
+    "Medinipur, also written Midnapore, is the headquarters of Paschim Medinipur district and one of Bengal's oldest towns, with a long history in the freedom movement. Vidyasagar University and Midnapore Medical College make it an education and healthcare centre for south-western Bengal.",
+    "The surrounding district is agricultural, growing paddy, potatoes and vegetables, and its western blocks around Jhargram and Salboni have sal forests and tribal communities. Medinipur's economy rests on trade, education, healthcare, government offices and agri business.",
+    "Medinipur's businesses depend on a wide catchment. Families travel in from Salboni, Keshpur, Garbeta, Debra and the Jangalmahal blocks of Jhargram for hospitals, colleges, weddings and shopping, and the town's markets around Kotwali Bazar and Station Road serve them. Kharagpur's railway junction is only about 15 km away, linking Medinipur to Kolkata, Odisha and Jharkhand. Many customers here still prefer Bengali and pay by UPI or cash, so websites, apps and messages work best when they are simple, Bengali-first and built for budget phones."
+  ],
+  "sectors": [
+    "Education",
+    "Healthcare",
+    "Agriculture & trade",
+    "Government services",
+    "Retail",
+    "Small industry"
+  ],
+  "areas": [
+    "Kotwali Bazar",
+    "Rabindra Nagar",
+    "Keranitola",
+    "Collectorate More",
+    "Station Road",
+    "Salboni",
+    "Keshpur",
+    "Debra",
+    "Garbeta",
+    "Shalboni"
+  ],
+  "nearby": ["kharagpur", "haldia", "bankura", "durgapur"],
+  "visit_faq": [
+    "Do you work with Medinipur businesses remotely?",
+    "Yes. Medinipur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Medinipur businesses serve a large district, from the town to Salboni, Keshpur, Debra and Garbeta, and students and patients come in from all around. We build websites for schools, coaching centres, nursing homes and clinics near the medical college, agri traders and retailers, with Bengali options and simple enquiry forms.",
+      "faq": [
+        "Can a Medinipur nursing home attract patients online?",
+        "Yes. A website with doctors, facilities, timings and appointment forms, plus Google Business Profile, brings patients from across the district."
+      ]
+    },
+    "app-development": {
+      "angle": "Medinipur's students, patients and shoppers use apps more every year. We build Android and iOS apps for schools, coaching centres, clinics and retailers, with Bengali interfaces that work on budget phones.",
+      "faq": [
+        "Can Medinipur coaching centres use an app?",
+        "Yes. Attendance, notes, tests and results can be shared through an app."
+      ]
+    },
+    "software-development": {
+      "angle": "Medinipur nursing homes, traders and colleges have workflows that need custom software. We build systems for patient records, billing, inventory and college administration.",
+      "faq": [
+        "Can you build software for a Medinipur nursing home?",
+        "Yes. Admissions, beds, billing, pharmacy and records."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Medinipur businesses compete for customers across Paschim Medinipur. We run local SEO, Google Ads, Meta ads and Google Business Profile management in Bengali.",
+      "faq": [
+        "Can Bengali Facebook ads work in Medinipur?",
+        "Yes. Bengali creative usually performs well in the district."
+      ]
+    },
+    "content-creation": {
+      "angle": "Medinipur content can show its history, festivals, local businesses and the forests of the western blocks. We shoot reels, testimonials and brand videos.",
+      "faq": [
+        "Can you shoot content for a Medinipur school?",
+        "Yes. Campus tours, events and testimonials."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Medinipur users often prefer Bengali and use budget phones. We design simple, Bengali-first interfaces.",
+      "faq": [
+        "Do you test on budget phones?",
+        "Yes. We test on everyday Android phones."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Medinipur websites need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you update notices on a Medinipur school website?",
+        "Yes. Updates are made quickly."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Medinipur's schools serve the town and students who travel from Salboni, Keshpur and villages across the district, with many Bengali-medium and growing English-medium schools. Our school software manages admissions, fees, attendance, exams and van routes, and keeps parents informed by Bengali SMS, which reaches families without smartphones.",
+      "faq": [
+        "Can Medinipur schools reach rural parents?",
+        "Yes. Bengali SMS reaches every parent."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Medinipur coaching centres prepare students for WBJEE, NEET, WBCS, SSC, police and banking exams, serving students from across Paschim Medinipur and Jhargram who would rather not move to Kolkata. Our academy software manages enquiries, batches, fee instalments, attendance and tests with rankings.",
+      "faq": [
+        "Can Medinipur coaching centres manage instalments?",
+        "Yes. Instalments and reminders are tracked automatically."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Medinipur clinics serve patients from across Paschim Medinipur and Jhargram who come to the town for specialists near the medical college. Our clinic software manages advance appointments, token queues, records, prescriptions and billing, with SMS follow-up reminders.",
+      "faq": [
+        "Can patients from Jhargram book in advance?",
+        "Yes. Advance booking and reminders reduce wasted trips."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Medinipur's gyms serve university and medical students, young professionals and police recruitment aspirants. Our gym software manages memberships, renewals, payments and attendance from a phone, with reminders before plans lapse.",
+      "faq": [
+        "Can Medinipur gyms offer recruitment plans?",
+        "Yes. Custom plans and progress notes are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Medinipur hotels host officials, traders, wedding guests and families visiting patients or students. Our hotel software handles bookings, GST billing, banquets and housekeeping.",
+      "faq": [
+        "Can Medinipur hotels manage weddings?",
+        "Yes. Banquets and group bookings are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Medinipur serve university students and aspirants preparing for WBCS, SSC, police, banking and railway exams. Our library software manages seats by shift, fees by UPI, entry records and book issue.",
+      "faq": [
+        "Can Medinipur reading rooms collect fees by UPI?",
+        "Yes. UPI payments and reminders are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Medinipur transporters carry paddy, potatoes, vegetables and goods across the district and to Kolkata. Our transport software records trips, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can Medinipur transporters track harvest trips?",
+        "Yes. Trips, loads and freight are tracked."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Medinipur's nursing homes, colleges and traders need reliable attendance and salaries. Our attendance software supports biometric devices, phone check-ins, shifts and payroll.",
+      "faq": [
+        "Can Medinipur nursing homes track night shifts?",
+        "Yes. Night shifts are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Medinipur distributors supply shops across a large district on long rural routes. Our FMCG software manages stock, salesman orders by beat, schemes, credit and GST billing.",
+      "faq": [
+        "Can Medinipur distributors plan rural beats?",
+        "Yes. Beats are planned by day, with mobile ordering."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Medinipur schools, coaching centres, clinics and traders get enquiries by phone and WhatsApp. Our lead management software organises enquiries and tracks follow-ups.",
+      "faq": [
+        "Can Medinipur coaching centres track enquiries?",
+        "Yes. Every enquiry is followed up until admission."
+      ]
+    }
+  }
+}

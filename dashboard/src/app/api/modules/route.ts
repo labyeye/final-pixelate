@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { requireAuth } from "@/lib/require-auth";
+import { getModules, invalidateCached } from "@/lib/cached-data";
 
 export async function GET(request: Request) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
-  const col = await svc.getCollection("modules");
-  return NextResponse.json(await col.find().sort({ name: 1 }).toArray());
+  return NextResponse.json(await getModules());
 }
 
 export async function POST(request: Request) {
@@ -18,5 +18,6 @@ export async function POST(request: Request) {
   const doc = { name, description: String(body.description || "").trim(), createdAt: new Date() };
   const col = await svc.getCollection("modules");
   const res = await col.insertOne({ ...doc });
+  invalidateCached("modules");
   return NextResponse.json({ ...doc, _id: res.insertedId }, { status: 201 });
 }

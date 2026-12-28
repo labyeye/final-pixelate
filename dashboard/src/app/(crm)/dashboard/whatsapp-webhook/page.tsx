@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearch } from "@/hooks/use-search";
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState, useCallback } from "react";
 import { Button } from "@/components/ui/button";
@@ -19,23 +21,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  RefreshCw,
-  CheckCheck,
-  Check,
-  XCircle,
-  Reply,
-  RotateCcw,
-  FileText,
-  Send,
-  Search,
-} from "lucide-react";
+import { RefreshCw, CheckCheck, Check, XCircle, Reply, RotateCcw, FileText, Send, Search, Eye, EyeOff } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { ExportMenu, FilterMenu } from "@/components/ui/toolbar-menus";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 interface LogEntry {
   _id: string;
@@ -196,12 +190,12 @@ export default function WhatsAppLogPage() {
     }
   };
 
-  const query = search.trim().toLowerCase();
-  const filtered = entries.filter(
-    (e) =>
-      (sourceFilter === "all" || e.source === sourceFilter) &&
-      (!query || [e.contactName, e.phone, e.templateName, e.invoiceNumber, e.message, e.replyText].join(" ").toLowerCase().includes(query)),
+  const found = useSearch(
+    entries,
+    (e) => [e.contactName, e.phone, e.templateName, e.invoiceNumber, e.message, e.replyText].join(" "),
+    search,
   );
+  const filtered = found.filter((e) => sourceFilter === "all" || e.source === sourceFilter);
 
   const exportCsv = () => {
     const rows = [
@@ -221,16 +215,16 @@ export default function WhatsAppLogPage() {
   const filterCount = [statusFilter, sourceFilter].filter((v) => v !== "all").length;
 
   // Cumulative milestone counts: once delivered/read, still counts as delivered
-  const counts = {
-    sent: entries.length,
+  const groups = {
+    sent: entries,
     delivered: entries.filter(
       (e) => e.deliveredAt || e.status === "delivered" || e.status === "read",
-    ).length,
-    read: entries.filter((e) => e.readAt || e.status === "read").length,
-    failed: entries.filter((e) => e.failedAt || e.status === "failed").length,
+    ),
+    read: entries.filter((e) => e.readAt || e.status === "read"),
+    failed: entries.filter((e) => e.failedAt || e.status === "failed"),
   };
 
-  const repliedCount = entries.filter((e) => !!e.replyText).length;
+  const replied = entries.filter((e) => !!e.replyText);
 
   return (
     <div className="space-y-6 font-headline">
@@ -261,17 +255,19 @@ export default function WhatsAppLogPage() {
             { key: "failed", label: "Failed", icon: XCircle },
           ] as const
         ).map(({ key, label, icon }, i) => (
-          <StatCard
+          <StatCard loading={loading}
             key={key}
             icon={icon}
             label={label}
-            value={counts[key]}
+            value={groups[key].length}
+            trend={trendOf(groups[key], undefined, (e) => (key === "failed" && e.failedAt) || (key === "read" && e.readAt) || (key === "delivered" && e.deliveredAt) || e.sentAt)}
+            upIsBad={key === "failed"}
             iconVariant={i % 2 === 0 ? "primary" : "secondary"}
             onClick={() => setStatusFilter(statusFilter === key ? "all" : key)}
             active={statusFilter === key}
           />
         ))}
-        <StatCard icon={Reply} label="Replied" value={repliedCount} />
+        <StatCard loading={loading} icon={Reply} label="Replied" value={replied.length} trend={trendOf(replied, undefined, (e) => e.replyAt || e.sentAt)} />
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row">
@@ -336,10 +332,11 @@ export default function WhatsAppLogPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {filtered.length === 0 && (
+            {loading && filtered.length === 0 && <TableRowsSkeleton cols={6} />}
+            {!loading && filtered.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="py-16 text-center text-muted-foreground">
-                  {loading ? "Loading…" : "No messages found. Try another date range or press Sync."}
+                  No messages found. Try another date range or press Sync.
                 </TableCell>
               </TableRow>
             )}
@@ -394,10 +391,8 @@ export default function WhatsAppLogPage() {
                     )}
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex justify-end gap-1">
-                      <Button size="sm" variant="outline" onClick={() => setOpen(expanded ? "" : entry._id)}>
-                        {expanded ? "Less" : "View"}
-                      </Button>
+                    <div className="flex justify-end gap-2">
+                      <RowAction icon={expanded ? EyeOff : Eye} label={expanded ? "Show less" : "View full"} onClick={() => setOpen(expanded ? "" : entry._id)} />
                     </div>
                   </TableCell>
                 </TableRow>

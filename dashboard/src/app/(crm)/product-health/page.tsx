@@ -1,5 +1,7 @@
 "use client";
 
+import { useSearch } from "@/hooks/use-search";
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { Activity, AlertTriangle, Building2, CalendarCheck, Search, UserX } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
@@ -10,6 +12,7 @@ import { ClientAvatar } from "@/components/ui/client-avatar";
 import { ExportMenu } from "@/components/ui/toolbar-menus";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { AccountHealth } from "@/lib/product-health";
+import { trendOf } from "@/lib/trend";
 
 const PRODUCTS = [
   ["hrms", "Nest HR"],
@@ -30,6 +33,8 @@ const ago = (d: unknown) => {
   return days <= 0 ? "Today" : days === 1 ? "Yesterday" : `${days} days ago`;
 };
 const time = (d: unknown) => (d ? new Date(d as string).getTime() : 0);
+
+const NO_ACCOUNTS: AccountHealth[] = [];
 
 export default function ProductHealthPage() {
   const { user } = useAuth();
@@ -59,9 +64,11 @@ export default function ProductHealthPage() {
     };
   }, [product, user?.role]);
 
+  const accounts = data?.accounts ?? NO_ACCOUNTS;
+  const found = useSearch(accounts, (a) => `${a.name} ${a.email} ${a.phone}`, search);
+
   if (user?.role !== "admin") return <p className="p-6 font-bold">Only admins can see product usage.</p>;
 
-  const accounts = data?.accounts ?? [];
   const attendance = !!data?.attendance;
   const label = data?.recordLabel ?? "Records";
   const views: Record<string, (a: AccountHealth) => boolean> = {
@@ -72,9 +79,8 @@ export default function ProductHealthPage() {
     unmarked: (a) => (a.notMarkedToday ?? 0) > 0,
   };
   const count = (v: string) => accounts.filter(views[v]).length;
-  const q = search.trim().toLowerCase();
-  const rows = accounts
-    .filter((a) => views[only](a) && (!q || `${a.name} ${a.email} ${a.phone}`.toLowerCase().includes(q)))
+  const rows = found
+    .filter(views[only])
     .sort((a, b) =>
       sort === "name" ? a.name.localeCompare(b.name, "en", { sensitivity: "base" }) : sort === "joined" ? time(b.joined) - time(a.joined) : time(b.lastLogin) - time(a.lastLogin),
     );
@@ -126,12 +132,12 @@ export default function ProductHealthPage() {
       {error ? (
         <p className="border-2 border-amber-500 bg-amber-50 p-4 text-sm font-bold text-amber-800">{error}</p>
       ) : !data ? (
-        <p className="py-12 text-center text-muted-foreground">Loading…</p>
+        <DashboardSkeleton charts={false} />
       ) : (
         <>
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
             {cards.map((c, i) => (
-              <StatCard key={c.key} icon={c.icon} label={c.label} value={count(c.key)} iconVariant={i % 2 ? "secondary" : "primary"} active={only === c.key} onClick={() => setOnly(c.key)} />
+              <StatCard key={c.key} icon={c.icon} label={c.label} value={count(c.key)} {...(c.key === "all" ? { trend: trendOf(accounts, undefined, (a) => a.joined) } : { history: [`${product}-${c.key}`, count(c.key)] })} upIsBad={c.key !== "all" && c.key !== "active"} iconVariant={i % 2 ? "secondary" : "primary"} active={only === c.key} onClick={() => setOnly(c.key)} />
             ))}
           </div>
 

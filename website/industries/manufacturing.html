@@ -62,7 +62,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
 
     <link rel="stylesheet" href="../assets/fonts/all.min.css" />
-    <link rel="stylesheet" href="../css/blocks/review-modal-e03025.css">
+    <link rel="stylesheet" href="../css/blocks/review-modal-e03025.css" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -362,8 +362,8 @@
                               class="services-mega-card"
                             >
                               <img
-                                src="../assets/images/services/nav/video-editing.webp"
-                                alt="Video editing and content creation services"
+                                src="../assets/images/services/nav/content-creation.webp"
+                                alt="Content creation services"
                                 loading="lazy"
                               />
                               <div>
@@ -695,7 +695,7 @@
           <div class="hero-stats-row">
             <div class="hero-stat-item" data-stat-index="0">
               <div class="stat-number-wrap">
-                <span class="stat-number" data-target="3">3</span>
+                <span class="stat-number" data-target="2">2</span>
                 <span class="stat-suffix">+</span>
               </div>
               <div class="stat-label">Years Experience</div>
@@ -964,7 +964,7 @@
           ·
           <a
             href="https://www.pixelatenest.com/services/content-creation-services-for-manufacturing-business.html"
-            >Video Editing Services for Manufacturing Business</a
+            >Content Creation Services for Manufacturing Business</a
           >
         </div>
         <div class="svc-links" style="text-align: center; margin: 12px 0">
@@ -1386,7 +1386,7 @@
         <div class="ind-exp-grid">
           <div class="ind-exp-item">
             <div class="ind-exp-num">
-              <span class="ind-exp-n" data-target="3">0</span>+
+              <span class="ind-exp-n" data-target="2">2</span>+
             </div>
             <div class="p-text-02">Years Experience</div>
           </div>
@@ -2188,7 +2188,10 @@
       </div>
     </div>
 
-    <link rel="stylesheet" href="../css/blocks/landing-contact-modal-849b55.css">
+    <link
+      rel="stylesheet"
+      href="../css/blocks/landing-contact-modal-849b55.css"
+    />
 
     <script>
       (function () {
@@ -2273,6 +2276,43 @@
               submitButton.value = "Submit";
               submitButton.disabled = false;
             });
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var els = document.querySelectorAll(
+          ".slide-up, .slide-left, .slide-right, .section-animate",
+        );
+        if (!els.length) return;
+        if (
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          !("IntersectionObserver" in window)
+        ) {
+          els.forEach(function (el) {
+            el.classList.add("in-view");
+          });
+          return;
+        }
+        var obs = new IntersectionObserver(
+          function (es) {
+            es.forEach(function (e) {
+              if (e.isIntersecting) {
+                e.target.classList.add("in-view");
+                obs.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -20px 0px" },
+        );
+        els.forEach(function (el) {
+          if (el.classList.contains("in-view")) return;
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight * 0.96 && r.bottom > 0) {
+            el.classList.add("in-view");
+          } else {
+            obs.observe(el);
+          }
         });
       })();
     </script>

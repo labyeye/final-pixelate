@@ -1,0 +1,3 @@
+{
+  "/api/milestones/[id]/work/route": "app/api/milestones/[id]/work/route.js"
+}

@@ -1,8 +1,12 @@
 {
+  "/(crm)/bookings/page": "app/(crm)/bookings/page.js",
   "/(crm)/dashboard/page": "app/(crm)/dashboard/page.js",
   "/(crm)/nest-hr/accounts/page": "app/(crm)/nest-hr/accounts/page.js",
+  "/_not-found/page": "app/_not-found/page.js",
   "/api/account-deletions/route": "app/api/account-deletions/route.js",
   "/api/auth/login/route": "app/api/auth/login/route.js",
+  "/api/bookings/options/route": "app/api/bookings/options/route.js",
+  "/api/bookings/route": "app/api/bookings/route.js",
   "/api/clients/route": "app/api/clients/route.js",
   "/api/expenses/route": "app/api/expenses/route.js",
   "/api/invoices/route": "app/api/invoices/route.js",

@@ -4,14 +4,49 @@ import { z } from "zod";
 import { getDb } from "@/lib/mongodb";
 import { requireRole } from "@/lib/require-auth";
 import { writeAuditLog } from "@/lib/audit";
+import { tellClient } from "@/lib/wa-text";
+import { askFeedback } from "@/lib/client-feedback";
 import {
   assertBookingResourcesAvailable,
   BookingConflictError,
 } from "@/lib/booking-workflow";
 
-const statusSchema = z.object({
-  status: z.enum(["pending", "confirmed", "in_progress", "completed", "cancelled"]),
-});
+const patchSchema = z.object({
+  status: z.enum(["pending", "confirmed", "in_progress", "completed", "cancelled"]).optional(),
+  costs: z.array(z.object({
+    label: z.string().trim().min(1).max(120),
+    amount: z.coerce.number().finite().nonnegative().max(100000000),
+  })).max(30).optional(),
+  demoOutcome: z.enum(["waiting", "converted", "lost"]).optional(),
+}).refine((b) => b.status || b.costs || b.demoOutcome);
+
+/** Demo shoots only: tell the client once when it is confirmed, and ask for feedback once when it is done. */
+async function messageDemoClient(db: Awaited<ReturnType<typeof getDb>>, booking: any, status: string): Promise<boolean | undefined> {
+  if (!booking.isDemo || (status !== "confirmed" && status !== "completed")) return undefined;
+  const flag = status === "confirmed" ? "confirmSentAt" : "feedbackAskedAt";
+  const claim = await db.collection("bookings").updateOne({ _id: booking._id, [flag]: { $exists: false } }, { $set: { [flag]: new Date() } });
+  if (!claim.modifiedCount) return undefined;
+
+  const clientId = String(booking.clientId || "");
+  let sent = false;
+  if (status === "completed") {
+    sent = await askFeedback({ kind: "booking", refId: String(booking._id), about: `the demo shoot "${booking.title}"`, clientId });
+  } else {
+    const slot = booking.schedule?.[0] || {};
+    const day = new Date(`${slot.date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+    const when = slot.startTime ? `${day}, ${slot.startTime} to ${slot.endTime}` : day;
+    const venue = [slot.venueName, slot.venueAddress].filter(Boolean).join(", ") || "We will confirm the venue with you";
+    sent = await tellClient(
+      clientId,
+      `Your demo shoot with Pixelate Nest is confirmed 🎬\n\nWhen: ${when}\nWhere: ${venue}\n\nPlease keep your products and location ready. Reply here if you need to change anything.\n\n— Pixelate Nest`,
+      "demo_shoot_confirmed",
+      [when, venue],
+    ).catch(() => false);
+  }
+  // nothing went out: let the next status change try again
+  if (!sent) await db.collection("bookings").updateOne({ _id: booking._id }, { $unset: { [flag]: "" } });
+  return sent;
+}
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -30,9 +65,9 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     } catch {
       return NextResponse.json({ error: "Request body must be valid JSON" }, { status: 400 });
     }
-    const parsed = statusSchema.safeParse(body);
+    const parsed = patchSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid booking status" }, { status: 400 });
+      return NextResponse.json({ error: "Invalid booking update" }, { status: 400 });
     }
 
     const db = await getDb();
@@ -42,9 +77,11 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     if (!before) {
       return NextResponse.json({ error: "Booking not found" }, { status: 404 });
     }
+    const { status, costs, demoOutcome } = parsed.data;
     if (
+      status &&
       before.status === "cancelled" &&
-      parsed.data.status !== "cancelled"
+      status !== "cancelled"
     ) {
       return NextResponse.json(
         { error: "Cancelled bookings cannot be reactivated; create a new booking instead" },
@@ -52,7 +89,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       );
     }
 
-    if (parsed.data.status !== "cancelled") {
+    if (status && status !== "cancelled") {
       await assertBookingResourcesAvailable(
         db,
         Array.isArray(before.schedule) ? before.schedule : [],
@@ -63,10 +100,10 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     const updatedAt = new Date();
     await bookings.updateOne(
       { _id: bookingId },
-      { $set: { status: parsed.data.status, updatedAt } },
+      { $set: { ...(status && { status }), ...(costs && { costs }), ...(demoOutcome && { demoOutcome }), updatedAt } },
     );
 
-    if (parsed.data.status === "cancelled") {
+    if (status === "cancelled") {
       await db.collection("invoices").updateOne(
         {
           sourceBookingId: String(bookingId),
@@ -93,7 +130,8 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     } catch (auditError) {
       console.error("Failed to audit booking status update:", auditError);
     }
-    return NextResponse.json(after);
+    const notified = status && status !== before.status ? await messageDemoClient(db, after, status) : undefined;
+    return NextResponse.json({ ...after, notified });
   } catch (error) {
     if (error instanceof BookingConflictError) {
       return NextResponse.json({ error: error.message }, { status: 409 });

@@ -1,11 +1,14 @@
 "use client";
 
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Clock, AlertCircle } from "lucide-react";
+import { StatCard } from "@/components/ui/stat-card";
+import { trendOf } from "@/lib/trend";
 
 export default function ClientDevelopmentPage() {
   const { user } = useAuth();
@@ -147,37 +150,10 @@ export default function ClientDevelopmentPage() {
           </CardContent>
         </Card>
 
-        <div className="grid grid-cols-3 gap-2">
-          <Card className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            <CardContent className="pt-4">
-              <div className="text-2xl font-black text-green-600">
-                {stats.completed}
-              </div>
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                Completed
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            <CardContent className="pt-4">
-              <div className="text-2xl font-black text-blue-600">
-                {stats.inProgress}
-              </div>
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                In Progress
-              </p>
-            </CardContent>
-          </Card>
-          <Card className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-            <CardContent className="pt-4">
-              <div className="text-2xl font-black text-yellow-600">
-                {stats.pending}
-              </div>
-              <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                Pending
-              </p>
-            </CardContent>
-          </Card>
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+          <StatCard icon={CheckCircle2} label="Completed" value={stats.completed} loading={loading} trend={trendOf(tasks.filter((t) => t.status === "completed"), undefined, (t: any) => t.completedAt ?? t.updatedAt ?? t.createdAt)} />
+          <StatCard icon={Clock} iconVariant="secondary" label="In Progress" value={stats.inProgress} loading={loading} trend={trendOf(tasks.filter((t) => t.status === "in progress"))} />
+          <StatCard icon={AlertCircle} label="Pending" value={stats.pending} loading={loading} trend={trendOf(tasks.filter((t) => t.status === "pending"))} upIsBad />
         </div>
       </div>
 
@@ -188,9 +164,7 @@ export default function ClientDevelopmentPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="text-center text-muted-foreground">
-              Loading tasks...
-            </div>
+            <ListSkeleton />
           ) : tasks.length === 0 ? (
             <div className="text-center py-6">
               <div className="text-4xl mb-2">✓</div>

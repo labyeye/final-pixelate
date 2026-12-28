@@ -199,7 +199,7 @@ const styles = StyleSheet.create({
   option: {
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+    borderBottomColor: Colors.divider,
   },
   warn: {
     fontSize: Typography.sm,

@@ -1,4 +1,4 @@
-import { priceRows, quotationTotal } from "@/lib/quotation-total";
+import { extraInfo, priceRows, quotationTotal } from "@/lib/quotation-total";
 import fs from "fs";
 import path from "path";
 import { PDFDocument, PDFFont, PDFImage, PDFPage, rgb } from "pdf-lib";
@@ -158,6 +158,7 @@ export async function generateQuotationPdfBytes(
         "All deliverables remain property of agency until full payment",
         "Client must provide necessary content and assets on time",
       ];
+  const allTerms = [...terms, ...(Array.isArray(quotation?.customTerms) ? quotation.customTerms : [])];
 
   const prices = priceRows(quotation);
   const grandTotal = quotationTotal(quotation);
@@ -724,18 +725,10 @@ export async function generateQuotationPdfBytes(
   newInnerPage();
   tocEntries.push({ title: "Terms & Conditions", page: currentContentPageNum() });
 
-  if (quotation?.paymentTerms || quotation?.notes) {
+  const info = extraInfo(quotation).map((b) => ({ label: b.label.toUpperCase(), lines: wrapText(b.text, font, 9.5, CONTENT_W - 28) }));
+  if (info.length) {
     drawSectionHead("Additional Information");
-    const ptLines = quotation?.paymentTerms
-      ? wrapText(quotation.paymentTerms, font, 9.5, CONTENT_W - 28)
-      : [];
-    const nLines = quotation?.notes
-      ? wrapText(quotation.notes, font, 9.5, CONTENT_W - 28)
-      : [];
-    const boxH =
-      18 +
-      (ptLines.length ? 16 + ptLines.length * 14 + 6 : 0) +
-      (nLines.length ? 16 + nLines.length * 14 : 0);
+    const boxH = 12 + info.reduce((h, b) => h + 20 + b.lines.length * 14, 0);
     ensure(boxH + 12);
     page.drawRectangle({
       x: MARGIN_X,
@@ -747,28 +740,20 @@ export async function generateQuotationPdfBytes(
       color: ROW_ALT,
     });
     let by = y - 18;
-    if (ptLines.length) {
-      page.drawText("PAYMENT TERMS", { x: MARGIN_X + 14, y: by, size: 8, font: bold, color: FAINT });
+    for (const b of info) {
+      page.drawText(b.label, { x: MARGIN_X + 14, y: by, size: 8, font: bold, color: FAINT });
       by -= 14;
-      for (const l of ptLines) {
+      for (const l of b.lines) {
         page.drawText(l, { x: MARGIN_X + 14, y: by, size: 9.5, font, color: MUTED });
         by -= 14;
       }
       by -= 6;
     }
-    if (nLines.length) {
-      page.drawText("NOTES", { x: MARGIN_X + 14, y: by, size: 8, font: bold, color: FAINT });
-      by -= 14;
-      for (const l of nLines) {
-        page.drawText(l, { x: MARGIN_X + 14, y: by, size: 9.5, font, color: MUTED });
-        by -= 14;
-      }
-    }
     y -= boxH + 18;
   }
 
   drawSectionHead("Terms & Conditions");
-  const termEntries = terms.map((t, idx) => ({
+  const termEntries = allTerms.map((t, idx) => ({
     num: `${idx + 1}.`,
     lines: wrapText(t, font, 9.5, CONTENT_W - 44),
   }));

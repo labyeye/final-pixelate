@@ -3,6 +3,7 @@ import { getCollection } from "@/lib/services";
 import { ObjectId } from "mongodb";
 import { requireAuth } from "@/lib/require-auth";
 import { requireRole } from "@/lib/require-auth";
+import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
 
 export async function DELETE(
   req: NextRequest,
@@ -55,7 +56,7 @@ export async function DELETE(
       0,
     );
 
-    const totalAmount = Number(invoice.amount || 0);
+    const totalAmount = getInvoicePaymentSummary(invoice as any).total;
     let newStatus = "PENDING";
     if (newPaidAmount >= totalAmount) {
       newStatus = "PAID";
@@ -140,7 +141,7 @@ export async function PATCH(
       0,
     );
 
-    const totalAmount = Number(invoice.amount || 0);
+    const totalAmount = getInvoicePaymentSummary(invoice as any).total;
     if (newPaidAmount > totalAmount) {
       return NextResponse.json(
         { error: "Payment history exceeds invoice balance", balance: Math.max(0, totalAmount) },

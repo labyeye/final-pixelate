@@ -1,3 +1,4 @@
+import { getAboutTeam, invalidateCached } from "@/lib/cached-data";
 import { NextResponse } from "next/server";
 import { getCollection } from "@/lib/services";
 import { ObjectId } from "mongodb";
@@ -5,9 +6,7 @@ import { requireAuth } from "@/lib/require-auth";
 
 export async function GET() {
   try {
-    const collection = await getCollection("aboutTeam");
-    const items = await collection.find().sort({ order: 1 }).toArray();
-    return NextResponse.json(items);
+    return NextResponse.json(await getAboutTeam());
   } catch (e: any) {
     console.error("Error fetching about team:", e);
     return NextResponse.json(
@@ -40,6 +39,7 @@ export async function POST(request: Request) {
     };
 
     const result = await collection.insertOne(newMember);
+    invalidateCached("aboutTeam");
     return NextResponse.json(
       { ...newMember, _id: result.insertedId },
       { status: 201 },
@@ -88,6 +88,7 @@ export async function PUT(request: Request) {
       { _id: new ObjectId(_id) },
       { $set: updateFields },
     );
+    invalidateCached("aboutTeam");
 
     if (result.matchedCount === 0) {
       return NextResponse.json({ error: "Member not found" }, { status: 404 });
@@ -119,6 +120,7 @@ export async function DELETE(request: Request) {
 
     const collection = await getCollection("aboutTeam");
     const result = await collection.deleteOne({ _id: new ObjectId(id) });
+    invalidateCached("aboutTeam");
 
     if (result.deletedCount === 0) {
       return NextResponse.json({ error: "Member not found" }, { status: 404 });

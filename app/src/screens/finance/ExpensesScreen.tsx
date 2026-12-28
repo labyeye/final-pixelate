@@ -1,537 +1,233 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  TouchableOpacity,
-  Modal,
-  Alert,
-  ScrollView,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { expensesAPI } from '../../api';
-import {
-  Card,
-  Row,
-  SearchBar,
-  Button,
-  Input,
-  EmptyState,
-  LoadingSpinner,
-  FilterChips,
-  SortButton,
-  RowActions,
-} from '../../components/common';
-import { Colors, Typography, Spacing, Border, Shadows } from '../../theme';
-import { format } from 'date-fns';
+import { View } from 'react-native';
+import { useQueryClient } from '@tanstack/react-query';
+import { expensesAPI, fixedExpensesAPI } from '../../api';
+import { FilterChips, StatCard } from '../../components/common';
+import { FormSheet, Option } from '../../components/ui';
+import { ResourceScreen } from '../../components/ui/ResourceScreen';
+import { Colors } from '../../theme';
+import { asList, fmtDate, idOf, isoDay, money, shortMoney } from '../../utils';
+import { useProjects, useTeam } from '../../utils/lookups';
 
-const CATEGORIES = [
-  { value: 'salary', label: 'Salary & Payroll' },
-  { value: 'inventory', label: 'Inventory & Stock' },
-  { value: 'office', label: 'Office & Rent' },
-  { value: 'software', label: 'Software & Subscriptions' },
-  { value: 'marketing', label: 'Marketing & Ads' },
-  { value: 'utilities', label: 'Utilities & Bills' },
-  { value: 'travel', label: 'Travel & Transport' },
-  { value: 'equipment', label: 'Equipment & Hardware' },
-  { value: 'freelancer', label: 'Freelancer & Contractor' },
-  { value: 'legal', label: 'Legal & Compliance' },
-  { value: 'food', label: 'Food & Entertainment' },
-  { value: 'miscellaneous', label: 'Miscellaneous' },
+const CATEGORIES: Option[] = [
+  { value: 'salary', label: 'Salary' },
+  { value: 'inventory', label: 'Inventory and stock' },
+  { value: 'office', label: 'Office and rent' },
+  { value: 'software', label: 'Software and subscriptions' },
+  { value: 'marketing', label: 'Marketing and ads' },
+  { value: 'utilities', label: 'Utilities and bills' },
+  { value: 'travel', label: 'Travel' },
+  { value: 'equipment', label: 'Equipment' },
+  { value: 'freelancer', label: 'Freelancer' },
+  { value: 'legal', label: 'Legal' },
+  { value: 'food', label: 'Food and entertainment' },
+  { value: 'miscellaneous', label: 'Other' },
 ];
-
-const PAYMENT_METHODS = [
+const METHODS: Option[] = [
   { value: 'cash', label: 'Cash' },
-  { value: 'bank_transfer', label: 'Bank Transfer' },
+  { value: 'bank_transfer', label: 'Bank transfer' },
   { value: 'upi', label: 'UPI' },
-  { value: 'credit_card', label: 'Credit Card' },
-  { value: 'debit_card', label: 'Debit Card' },
+  { value: 'credit_card', label: 'Credit card' },
+  { value: 'debit_card', label: 'Debit card' },
   { value: 'cheque', label: 'Cheque' },
   { value: 'other', label: 'Other' },
 ];
-
-const STATUSES = [
-  { value: 'paid', label: 'Paid' },
-  { value: 'pending', label: 'Pending' },
-  { value: 'cancelled', label: 'Cancelled' },
-];
-
-const CATEGORY_FILTERS = [
-  { label: 'All', value: 'all' },
-  ...CATEGORIES.map(c => ({ label: c.label, value: c.value })),
-];
-
-const SORT_OPTIONS = [
-  { label: 'Newest first', value: 'newest' },
-  { label: 'Amount high-low', value: 'amount' },
-  { label: 'Title A-Z', value: 'title' },
-];
-
-const EMPTY_FORM = {
-  title: '',
-  amount: '',
-  category: 'office',
-  paymentMethod: 'cash',
-  status: 'paid',
-  vendor: '',
-  reference: '',
-  date: '',
-  note: '',
-};
-
-const ExpensesScreen = () => {
-  const qc = useQueryClient();
-  const [search, setSearch] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('all');
-  const [sort, setSort] = useState('newest');
-  const [showAdd, setShowAdd] = useState(false);
-  const [editing, setEditing] = useState<any>(null);
-  const [form, setForm] = useState(EMPTY_FORM);
-
-  const { data: expenses = [], isLoading } = useQuery({
-    queryKey: ['expenses'],
-    queryFn: () => expensesAPI.getAll().then(r => r.data),
-  });
-
-  const addMutation = useMutation({
-    mutationFn: (data: any) => expensesAPI.create(data),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['expenses'] });
-      closeForm();
-    },
-    onError: () => Alert.alert('Error', 'Failed to add expense'),
-  });
-
-  const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: any }) =>
-      expensesAPI.update(id, data),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['expenses'] });
-      closeForm();
-    },
-    onError: () => Alert.alert('Error', 'Failed to update expense'),
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: (id: string) => expensesAPI.delete(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['expenses'] }),
-  });
-
-  const openCreate = () => {
-    setEditing(null);
-    setForm(EMPTY_FORM);
-    setShowAdd(true);
+const label = (o: Option[], v: string) => o.find(x => x.value === v)?.label || v;
+const when = (e: any) => new Date(e.date || e.createdAt || 0).getTime();
+const thisMonth = () => isoDay(new Date()).slice(0, 7);
+const paidIn = (e: any, month: string) =>
+  asList(e.payments).find(p => p.month === month && p.status === 'paid');
+const MONTHS: Option[] = Array.from({ length: 13 }, (_, i) => {
+  const now = new Date();
+  const d = new Date(now.getFullYear(), now.getMonth() + 1 - i, 1);
+  return {
+    value: isoDay(d).slice(0, 7),
+    label: d.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }),
   };
+});
 
-  const openEdit = (item: any) => {
-    setEditing(item);
-    setForm({
-      title: item.title || '',
-      amount: String(item.amount ?? ''),
-      category: item.category || 'office',
-      paymentMethod: item.paymentMethod || 'cash',
-      status: item.status || 'paid',
-      vendor: item.vendor || '',
-      reference: item.reference || '',
-      date: item.date || '',
-      note: item.note || '',
-    });
-    setShowAdd(true);
-  };
-
-  const closeForm = () => {
-    setShowAdd(false);
-    setEditing(null);
-    setForm(EMPTY_FORM);
-  };
-
-  const confirmDelete = (item: any) => {
-    Alert.alert('Delete Expense', `Remove "${item.title}"?`, [
-      { text: 'Cancel', style: 'cancel' },
-      {
-        text: 'Delete',
-        style: 'destructive',
-        onPress: () => deleteMutation.mutate(item._id),
-      },
-    ]);
-  };
-
-  const handleSubmit = () => {
-    if (!form.title.trim() || !form.amount) {
-      Alert.alert('Error', 'Title and amount required');
-      return;
-    }
-    const data = { ...form, amount: Number(form.amount) };
-    if (editing) {
-      updateMutation.mutate({ id: editing._id, data });
-    } else {
-      addMutation.mutate(data);
-    }
-  };
-
-  if (isLoading) return <LoadingSpinner />;
-
-  let filtered = Array.isArray(expenses)
-    ? expenses.filter(
-        (e: any) =>
-          (!search || e.title?.toLowerCase().includes(search.toLowerCase())) &&
-          (categoryFilter === 'all' || e.category === categoryFilter),
-      )
-    : [];
-
-  filtered = [...filtered].sort((a: any, b: any) => {
-    if (sort === 'title') return (a.title || '').localeCompare(b.title || '');
-    if (sort === 'amount') return (b.amount || 0) - (a.amount || 0);
-    const da = new Date(a.date || a.createdAt || 0).getTime();
-    const db = new Date(b.date || b.createdAt || 0).getTime();
-    return db - da;
-  });
-
-  const total = filtered.reduce((s: number, e: any) => s + (e.amount || 0), 0);
-  const saving = addMutation.isPending || updateMutation.isPending;
-
+const Everyday = () => {
+  const team = useTeam();
+  const projects = useProjects();
+  const none = { value: '', label: 'None' };
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <View style={styles.container}>
-        <Card style={styles.summaryCard}>
-          <Text style={styles.summaryLabel}>TOTAL EXPENSES</Text>
-          <Text style={styles.summaryValue}>
-            ₹{total.toLocaleString('en-IN')}
-          </Text>
-        </Card>
-        <SearchBar
-          value={search}
-          onChangeText={setSearch}
-          placeholder="Search expenses..."
-        />
-        <FilterChips
-          options={CATEGORY_FILTERS}
-          value={categoryFilter}
-          onChange={setCategoryFilter}
-        />
-        <Row
-          justify="space-between"
-          align="center"
-          style={{ marginBottom: Spacing.sm }}
-        >
-          <Text style={styles.count}>{filtered.length} EXPENSES</Text>
-          <Row gap={8} align="center">
-            <SortButton options={SORT_OPTIONS} value={sort} onChange={setSort} />
-            <TouchableOpacity style={styles.addBtn} onPress={openCreate}>
-              <Text style={styles.addBtnText}>+ ADD</Text>
-            </TouchableOpacity>
-          </Row>
-        </Row>
-        <FlatList
-          style={{ flex: 1 }}
-          data={filtered}
-          keyExtractor={(item, i) => String(item._id || i)}
-          ListEmptyComponent={
-            <EmptyState
-              title="No Expenses"
-              subtitle="Track your business expenses"
-              action={{ label: '+ Add Expense', onPress: openCreate }}
-            />
-          }
-          renderItem={({ item }) => (
-            <Card
-              style={[
-                styles.card,
-                { borderLeftColor: Colors.destructive, borderLeftWidth: 4 },
-              ]}
-              shadow="sm"
-            >
-              <Row justify="space-between" align="flex-start">
-                <View style={styles.left}>
-                  <Text style={styles.title}>{item.title}</Text>
-                  {item.category ? (
-                    <Text style={styles.category}>{item.category}</Text>
-                  ) : null}
-                  {item.date || item.createdAt ? (
-                    <Text style={styles.date}>
-                      {format(
-                        new Date(item.date || item.createdAt),
-                        'dd MMM yyyy',
-                      )}
-                    </Text>
-                  ) : null}
-                  {item.note ? (
-                    <Text style={styles.notes}>{item.note}</Text>
-                  ) : null}
-                </View>
-                <Text style={styles.amount}>
-                  -₹{(item.amount || 0).toLocaleString('en-IN')}
-                </Text>
-              </Row>
-              <Row justify="flex-end" style={{ marginTop: Spacing.sm }}>
-                <RowActions
-                  onEdit={() => openEdit(item)}
-                  onDelete={() => confirmDelete(item)}
-                />
-              </Row>
-            </Card>
-          )}
-        />
-      </View>
-      <Modal
-        visible={showAdd}
-        animationType="slide"
-        presentationStyle="pageSheet"
-      >
-        <SafeAreaView style={styles.modal}>
-          <Row
-            justify="space-between"
-            align="center"
-            style={styles.modalHeader}
-          >
-            <Text style={styles.modalTitle}>
-              {editing ? 'EDIT EXPENSE' : 'ADD EXPENSE'}
-            </Text>
-            <TouchableOpacity onPress={closeForm}>
-              <Text style={styles.modalClose}>✕ CANCEL</Text>
-            </TouchableOpacity>
-          </Row>
-          <ScrollView style={styles.modalContent} contentContainerStyle={{ paddingBottom: 40 }}>
-            <Input
-              label="TITLE *"
-              value={form.title}
-              onChangeText={v => setForm(p => ({ ...p, title: v }))}
-              placeholder="e.g. Adobe Creative Suite"
-            />
-            <Input
-              label="AMOUNT (₹) *"
-              value={form.amount}
-              onChangeText={v => setForm(p => ({ ...p, amount: v }))}
-              keyboardType="numeric"
-            />
-            <Input
-              label="DATE (YYYY-MM-DD)"
-              value={form.date}
-              onChangeText={v => setForm(p => ({ ...p, date: v }))}
-              placeholder="2025-02-01"
-            />
-            <Input
-              label="VENDOR / PAID TO"
-              value={form.vendor}
-              onChangeText={v => setForm(p => ({ ...p, vendor: v }))}
-              placeholder="e.g. Amazon, Employee Name..."
-            />
-            <Input
-              label="REFERENCE / INVOICE NO."
-              value={form.reference}
-              onChangeText={v => setForm(p => ({ ...p, reference: v }))}
-              placeholder="e.g. INV-001, TXN-9823..."
-            />
-            <Input
-              label="NOTES"
-              value={form.note}
-              onChangeText={v => setForm(p => ({ ...p, note: v }))}
-              placeholder="Additional details..."
-            />
-            <Text style={styles.pickLabel}>CATEGORY</Text>
-            <View style={styles.catGrid}>
-              {CATEGORIES.map(c => (
-                <TouchableOpacity
-                  key={c.value}
-                  style={[
-                    styles.catChip,
-                    form.category === c.value && styles.catChipActive,
-                  ]}
-                  onPress={() => setForm(p => ({ ...p, category: c.value }))}
-                >
-                  <Text
-                    style={[
-                      styles.catChipText,
-                      form.category === c.value && styles.catChipTextActive,
-                    ]}
-                  >
-                    {c.label}
-                  </Text>
-                </TouchableOpacity>
-              ))}
+    <ResourceScreen
+      config={{
+        queryKey: ['expenses'],
+        noun: 'Expense',
+        list: () => expensesAPI.getAll().then(r => asList(r.data).sort((a, b) => when(b) - when(a))),
+        create: v => expensesAPI.create(v),
+        update: (id, v) => expensesAPI.update(id, v),
+        remove: id => expensesAPI.delete(id),
+        fields: [
+          { name: 'title', label: 'What was it for', required: true },
+          { name: 'amount', label: 'Amount ₹', type: 'number', required: true },
+          { name: 'date', label: 'Date', type: 'date', required: true },
+          { name: 'category', label: 'Category', type: 'select', options: CATEGORIES, required: true },
+          { name: 'paymentMethod', label: 'Paid through', type: 'select', options: METHODS, required: true },
+          {
+            name: 'status',
+            label: 'Status',
+            type: 'select',
+            required: true,
+            options: [
+              { value: 'paid', label: 'Paid' },
+              { value: 'pending', label: 'Pending' },
+              { value: 'cancelled', label: 'Cancelled' },
+            ],
+          },
+          { name: 'vendor', label: 'Paid to' },
+          { name: 'staffMemberId', label: 'Team member', type: 'select', options: [none, ...team.options] },
+          { name: 'linkedProjectId', label: 'Project', type: 'select', options: [none, ...projects.options] },
+          { name: 'reference', label: 'Reference' },
+          { name: 'photo', label: 'Bill photo', type: 'image', imageSize: 1000 },
+          { name: 'note', label: 'Note', type: 'multiline' },
+        ],
+        defaults: { date: isoDay(new Date()), category: 'office', paymentMethod: 'cash', status: 'paid' },
+        title: e => e.title,
+        subtitle: e =>
+          [money(e.amount), label(CATEGORIES, e.category), fmtDate(e.date || e.createdAt), e.vendor]
+            .filter(Boolean)
+            .join(' · '),
+        image: e => e.photo || undefined,
+        badge: e => e.status || 'paid',
+        filters: [{ value: 'all', label: 'All' }, ...CATEGORIES],
+        matches: (e, f) => e.category === f,
+        detail: e => [
+          ['Amount', money(e.amount)],
+          ['Date', fmtDate(e.date || e.createdAt)],
+          ['Category', label(CATEGORIES, e.category)],
+          ['Paid through', label(METHODS, e.paymentMethod)],
+          ['Paid to', e.vendor],
+          ['Team member', team.find(e.staffMemberId)?.name],
+          ['Project', projects.find(e.linkedProjectId)?.title],
+          ['Reference', e.reference],
+          ['Note', e.note],
+        ],
+        header: list => {
+          const paid = list.filter(e => !e.status || e.status === 'paid');
+          const sum = (xs: any[]) => shortMoney(xs.reduce((n, e) => n + Number(e.amount || 0), 0));
+          return (
+            <View style={{ flexDirection: 'row', gap: 10, marginBottom: 14 }}>
+              <StatCard
+                label="This month"
+                value={sum(paid.filter(e => isoDay(new Date(when(e))).startsWith(thisMonth())))}
+              />
+              <StatCard label="All time" value={sum(paid)} accent={Colors.warning} />
             </View>
-            <Text style={styles.pickLabel}>PAYMENT METHOD</Text>
-            <View style={styles.catGrid}>
-              {PAYMENT_METHODS.map(m => (
-                <TouchableOpacity
-                  key={m.value}
-                  style={[
-                    styles.catChip,
-                    form.paymentMethod === m.value && styles.catChipActive,
-                  ]}
-                  onPress={() => setForm(p => ({ ...p, paymentMethod: m.value }))}
-                >
-                  <Text
-                    style={[
-                      styles.catChipText,
-                      form.paymentMethod === m.value && styles.catChipTextActive,
-                    ]}
-                  >
-                    {m.label}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-            <Text style={styles.pickLabel}>STATUS</Text>
-            <View style={styles.catGrid}>
-              {STATUSES.map(s => (
-                <TouchableOpacity
-                  key={s.value}
-                  style={[
-                    styles.catChip,
-                    form.status === s.value && styles.catChipActive,
-                  ]}
-                  onPress={() => setForm(p => ({ ...p, status: s.value }))}
-                >
-                  <Text
-                    style={[
-                      styles.catChipText,
-                      form.status === s.value && styles.catChipTextActive,
-                    ]}
-                  >
-                    {s.label}
-                  </Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-            <Button
-              label={saving ? 'SAVING...' : editing ? 'SAVE CHANGES' : 'ADD EXPENSE'}
-              onPress={handleSubmit}
-              loading={saving}
-              fullWidth
-              size="lg"
-              style={{ marginTop: Spacing.base }}
-            />
-          </ScrollView>
-        </SafeAreaView>
-      </Modal>
-    </SafeAreaView>
+          );
+        },
+      }}
+    />
   );
 };
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
-  container: { flex: 1, padding: Spacing.base, paddingBottom: 0 },
-  summaryCard: {
-    marginBottom: Spacing.sm,
-    padding: Spacing.md,
-    backgroundColor: Colors.destructive,
-    borderColor: Colors.border,
-  },
-  summaryLabel: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.white,
-    opacity: 0.8,
-    letterSpacing: 0.3,
-  },
-  summaryValue: {
-    fontSize: Typography['3xl'],
-    fontWeight: Typography.black,
-    color: Colors.white,
-    letterSpacing: -1,
-    marginTop: 4,
-  },
-  count: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-    letterSpacing: 0.5,
-  },
-  addBtn: {
-    backgroundColor: Colors.secondary,
-    borderWidth: Border.widthBold,
-    borderColor: Colors.border,
-    paddingHorizontal: 14,
-    paddingVertical: 6,
-    ...Shadows.sm,
-  },
-  addBtnText: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.black,
-    color: Colors.white,
-    letterSpacing: 0.5,
-  },
-  card: { marginBottom: Spacing.sm, padding: Spacing.md },
-  left: { flex: 1 },
-  title: {
-    fontSize: Typography.base,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-  },
-  category: {
-    fontSize: Typography.sm,
-    color: Colors.accent,
-    fontWeight: Typography.bold,
-    marginTop: 2,
-  },
-  date: {
-    fontSize: Typography.sm,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-    marginTop: 1,
-  },
-  notes: {
-    fontSize: Typography.sm,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-    marginTop: 2,
-  },
-  amount: {
-    fontSize: Typography.xl,
-    fontWeight: Typography.black,
-    color: Colors.destructive,
-  },
-  modal: { flex: 1, backgroundColor: Colors.background },
-  modalHeader: {
-    padding: Spacing.base,
-    borderBottomWidth: Border.widthBold,
-    borderBottomColor: Colors.border,
-  },
-  modalTitle: {
-    fontSize: Typography['2xl'],
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    letterSpacing: 0.3,
-  },
-  modalClose: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.black,
-    color: Colors.destructive,
-    letterSpacing: 0.5,
-  },
-  modalContent: { padding: Spacing.base },
-  pickLabel: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    letterSpacing: 0.5,
-    marginBottom: 8,
-  },
-  catGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginBottom: Spacing.base,
-  },
-  catChip: {
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderWidth: Border.width,
-    borderColor: Colors.border,
-  },
-  catChipActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
-  },
-  catChipText: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.bold,
-    color: Colors.foreground,
-  },
-  catChipTextActive: { color: Colors.white },
-});
+const Fixed = () => {
+  const qc = useQueryClient();
+  const [paying, setPaying] = useState<any>(null);
+  return (
+    <>
+      <ResourceScreen
+        config={{
+          queryKey: ['fixed-expenses'],
+          noun: 'Fixed expense',
+          list: () => fixedExpensesAPI.getAll().then(r => r.data),
+          create: v => fixedExpensesAPI.create(v),
+          update: (id, v) => fixedExpensesAPI.update(id, v),
+          remove: id => fixedExpensesAPI.delete(id),
+          fields: [
+            { name: 'title', label: 'Name', required: true, placeholder: 'Office rent' },
+            { name: 'amount', label: 'Amount every month ₹', type: 'number', required: true },
+            { name: 'category', label: 'Category', type: 'select', options: CATEGORIES },
+            { name: 'vendor', label: 'Paid to' },
+            { name: 'paymentMethod', label: 'Paid through', type: 'select', options: METHODS },
+            { name: 'logo', label: 'Logo', type: 'image', imageSize: 200 },
+            { name: 'note', label: 'Note', type: 'multiline' },
+            { name: 'active', label: 'Still running', type: 'switch' },
+          ],
+          defaults: { category: 'office', active: true },
+          title: e => e.title,
+          subtitle: e =>
+            [`${money(e.amount)} a month`, label(CATEGORIES, e.category), e.vendor].filter(Boolean).join(' · '),
+          image: e => e.logo || undefined,
+          badge: e =>
+            e.active === false ? 'Inactive' : paidIn(e, thisMonth()) ? 'Paid' : 'Pending',
+          detail: e =>
+            asList(e.payments)
+              .filter(p => p.status === 'paid')
+              .sort((a, b) => String(b.month).localeCompare(String(a.month)))
+              .map(p => [
+                label(MONTHS, p.month),
+                [money(p.amount), p.paidDate && fmtDate(p.paidDate), p.transactionId].filter(Boolean).join(' · '),
+              ]),
+          actions: e =>
+            e.active === false ? [] : [{ label: 'Record a month', onPress: () => setPaying(e) }],
+          header: list => {
+            const on = list.filter(e => e.active !== false);
+            const sum = (xs: any[]) => shortMoney(xs.reduce((n, e) => n + Number(e.amount || 0), 0));
+            return (
+              <View style={{ flexDirection: 'row', gap: 10, marginBottom: 14 }}>
+                <StatCard label="Every month" value={sum(on)} />
+                <StatCard
+                  label="Left this month"
+                  value={sum(on.filter(e => !paidIn(e, thisMonth())))}
+                  accent={Colors.warning}
+                />
+              </View>
+            );
+          },
+        }}
+      />
+      {paying && (
+        <FormSheet
+          visible
+          title={paying.title}
+          fields={[
+            { name: 'month', label: 'Month', type: 'select', options: MONTHS, required: true },
+            { name: 'amount', label: 'Amount ₹', type: 'number', required: true },
+            { name: 'paidDate', label: 'Paid on', type: 'date', required: true },
+            { name: 'paymentMethod', label: 'Paid through', type: 'select', options: METHODS },
+            { name: 'invoiceNumber', label: 'Bill number' },
+            { name: 'transactionId', label: 'Transaction ID' },
+            { name: 'note', label: 'Note', hint: 'This also adds the payment to your expenses.' },
+          ]}
+          initial={{
+            month: thisMonth(),
+            amount: String(paying.amount || ''),
+            paidDate: isoDay(new Date()),
+            paymentMethod: paying.paymentMethod || '',
+            invoiceNumber: '',
+            transactionId: '',
+            note: '',
+          }}
+          onClose={() => setPaying(null)}
+          onSubmit={async v => {
+            await fixedExpensesAPI.setPayment(idOf(paying), { ...v, status: 'paid' });
+            ['fixed-expenses', 'expenses'].forEach(k => qc.invalidateQueries({ queryKey: [k] }));
+          }}
+        />
+      )}
+    </>
+  );
+};
+
+const ExpensesScreen = () => {
+  const [tab, setTab] = useState('all');
+  return (
+    <View style={{ flex: 1 }}>
+      <View style={{ paddingHorizontal: 16, paddingTop: 12 }}>
+        <FilterChips
+          options={[
+            { value: 'all', label: 'Expenses' },
+            { value: 'fixed', label: 'Fixed expenses' },
+          ]}
+          value={tab}
+          onChange={setTab}
+        />
+      </View>
+      {tab === 'all' ? <Everyday /> : <Fixed />}
+    </View>
+  );
+};
 
 export default ExpensesScreen;

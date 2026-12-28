@@ -1,7 +1,11 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
+import { optimisticRemove } from "@/lib/optimistic";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -30,6 +34,8 @@ import { toast } from "@/hooks/use-toast";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { LocationPicker } from "@/components/work-gallery/location-picker";
 import { formatDate } from "@/lib/format-date";
+import { ExternalLink, Pencil, Trash2 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 const formSchema = z.object({
   title: z.string().min(1),
@@ -58,7 +64,7 @@ type FormValues = z.infer<typeof formSchema>;
 export default function WorkGalleryPage() {
   const { user } = useAuth();
   const isAdmin = user?.role === "admin";
-  const [items, setItems] = useState<any[]>([]);
+  const { rows: items, setRows: setItems, ready, loadingMore } = useList<any>("/api/work-gallery?full=1");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [openModal, setOpenModal] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
@@ -80,23 +86,6 @@ export default function WorkGalleryPage() {
       location_city: "",
     },
   });
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const res = await apiFetch("/api/work-gallery?full=1");
-        if (!res.ok) throw new Error("Failed to fetch");
-        const json = await res.json();
-        if (mounted) setItems(json || []);
-      } catch (e) {
-        console.error("Failed to load gallery", e);
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const onFile = async (f: File | null) => {
     if (!f) return null;
@@ -171,22 +160,8 @@ export default function WorkGalleryPage() {
         typeof window !== "undefined" ? localStorage.getItem("auth_token") : "";
       const headers: Record<string, string> = {};
       if (token) headers["Authorization"] = `Bearer ${token}`;
-      const res = await apiFetch(`/api/work-gallery/${id}`, {
-        method: "DELETE",
-        headers,
-      });
-      const body = await res.json();
-      if (!res.ok) {
-        console.error("Delete failed:", res.status, body);
-        toast({
-          title: "Delete Failed",
-          description: body.error || "Unknown error",
-          variant: "destructive",
-        });
-        return;
-      }
-      setItems((prev) =>
-        prev.filter((x) => String(x._id ?? x.id) !== String(id)),
+      await optimisticRemove(setItems, (x) => String(x._id ?? x.id) === String(id), () =>
+        apiFetch(`/api/work-gallery/${id}`, { method: "DELETE", headers }),
       );
       toast({
         title: "Deleted",
@@ -337,7 +312,7 @@ export default function WorkGalleryPage() {
                     <p className="text-xs text-muted-foreground mb-1">
                       Current image:
                     </p>
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={form.watch("thumbnailBase64")}
                       alt="Current thumbnail"
                       style={{
@@ -407,9 +382,10 @@ export default function WorkGalleryPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
+            {!ready && <TableRowsSkeleton cols={10} />}
             {items.map((it) => (
               <TableRow key={it._id ?? it.id}>
-                <TableCell>{it.thumbnailBase64 ? <img src={it.thumbnailBase64} alt={it.title} style={{ width: 80, height: 60, objectFit: "cover" }} /> : <div className="w-20 h-12 bg-gray-100 flex items-center justify-center">No image</div>}</TableCell>
+                <TableCell>{it.thumbnailBase64 ? <img loading="lazy" decoding="async" src={it.thumbnailBase64} alt={it.title} style={{ width: 80, height: 60, objectFit: "cover" }} /> : <div className="w-20 h-12 bg-gray-100 flex items-center justify-center">No image</div>}</TableCell>
                 <TableCell className="font-bold">{it.title}</TableCell>
                 <TableCell>{it.brand || "-"}</TableCell>
                 <TableCell>{it.tech}</TableCell>
@@ -420,9 +396,9 @@ export default function WorkGalleryPage() {
                 <TableCell>{it.createdByName || "-"}</TableCell>
                 <TableCell>
                   <div className="flex gap-2">
-                    <Button size="sm" onClick={() => window.open(it.link || "#", "_blank")}>Open</Button>
-                    <Button size="sm" onClick={() => startEdit(it)}>Edit</Button>
-                    {isAdmin ? <Button size="sm" variant="destructive" onClick={() => deleteItem(String(it._id ?? it.id))}>Delete</Button> : null}
+                    <RowAction icon={ExternalLink} label="Open" onClick={() => window.open(it.link || "#", "_blank")} />
+                    <RowAction icon={Pencil} label="Edit" onClick={() => startEdit(it)} />
+                    {isAdmin ? <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => deleteItem(String(it._id ?? it.id))} /> : null}
                   </div>
                 </TableCell>
               </TableRow>
@@ -432,13 +408,15 @@ export default function WorkGalleryPage() {
       </div>
 
       {/* Mobile cards */}
+      <LoadingMore show={loadingMore} />
       <div className="md:hidden space-y-3">
-        {items.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No gallery items yet.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && items.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No gallery items yet.</div>}
         {items.map((it) => (
           <div key={it._id ?? it.id} className="border-2 border-black bg-white">
             <div className="divide-y divide-gray-100">
               <div className="px-3 py-3 flex items-center gap-3">
-                {it.thumbnailBase64 ? <img src={it.thumbnailBase64} alt={it.title} className="w-20 h-14 object-cover shrink-0 border border-gray-200" /> : <div className="w-20 h-14 bg-gray-100 flex items-center justify-center text-xs text-muted-foreground shrink-0">No image</div>}
+                {it.thumbnailBase64 ? <img loading="lazy" decoding="async" src={it.thumbnailBase64} alt={it.title} className="w-20 h-14 object-cover shrink-0 border border-gray-200" /> : <div className="w-20 h-14 bg-gray-100 flex items-center justify-center text-xs text-muted-foreground shrink-0">No image</div>}
                 <div>
                   <div className="font-black text-base">{it.title}</div>
                   {it.brand && <div className="text-xs text-muted-foreground">{it.brand}</div>}
@@ -462,9 +440,9 @@ export default function WorkGalleryPage() {
               </div>}
             </div>
             <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2">
-              <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black" onClick={() => window.open(it.link || "#", "_blank")}>Open</Button>
-              <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => startEdit(it)}>Edit</Button>
-              {isAdmin && <Button size="sm" variant="destructive" className="h-8 text-xs ml-auto" onClick={() => deleteItem(String(it._id ?? it.id))}>Delete</Button>}
+              <RowAction icon={ExternalLink} label="Open" onClick={() => window.open(it.link || "#", "_blank")} />
+              <RowAction icon={Pencil} label="Edit" onClick={() => startEdit(it)} />
+              {isAdmin && <RowAction icon={Trash2} label="Delete" tone="danger" className="ml-auto" onClick={() => deleteItem(String(it._id ?? it.id))} />}
             </div>
           </div>
         ))}

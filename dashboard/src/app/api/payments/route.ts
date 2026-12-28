@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { recordPayment, PaymentError } from "@/lib/payments";
-import { requireAuth } from "@/lib/require-auth";
+import { askFeedback } from "@/lib/client-feedback";
 import { requireRole } from "@/lib/require-auth";
 import { z } from "zod";
 
@@ -26,9 +26,13 @@ export async function POST(req: NextRequest) {
     }
     const { invoiceId, amount, date, mode, remarks } = parsed.data;
 
-    const { newStatus, newPaid } = await recordPayment({ invoiceId, amount, date, mode, remarks }, String((auth.decoded as any).id));
+    const { newStatus, newPaid, invoice } = await recordPayment({ invoiceId, amount, date, mode, remarks }, String((auth.decoded as any).id));
 
-    return NextResponse.json({ success: true, newStatus, newPaid });
+    // an old payment entered late is bookkeeping: do not message the client about it
+    const isRecent = !date || Date.now() - new Date(date).getTime() < 2 * 864e5;
+    const feedbackAsked = isRecent && (await askFeedback({ kind: "payment", refId: invoiceId, about: `our work so far (invoice ${(invoice as any).invoiceNo || invoiceId})`, clientId: String(invoice.clientId || "") }));
+
+    return NextResponse.json({ success: true, newStatus, newPaid, feedbackAsked });
   } catch (error: any) {
     if (error instanceof PaymentError) return NextResponse.json({ error: error.message }, { status: error.status });
     console.error("Payment error:", error);

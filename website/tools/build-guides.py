@@ -3,7 +3,7 @@
 Run: python tools/build-guides.py   (safe to re-run)
 - page shell (head, nav, hero, footer, scripts) comes from blog/index.html
 - blog/index.html gets a crawlable "Guides" link list (between guides markers)
-- products/attendance-payroll-software.html gets a "NestHR guides" block before the FAQ
+- products/attendance-payroll-software.html gets a "Nest HR guides" block before the FAQ
 - sitemap.xml gets the guide URLs
 Blog posts from the backend API open in a modal and have no URL, so Google can't index them;
 these static pages are the indexable articles.
@@ -91,8 +91,8 @@ def build_page(shell, g):
     s = re.sub(r'(<p class="hero-subheadline">).*?(</p>)', lambda m: m.group(1) + e(g['sub']) + m.group(2), s, count=1, flags=re.S)
     others = [o for o in GUIDES if o is not g]
     article = (f'{STYLE}\n      <section class="g-wrap"><article class="g-art">{g["body"]}</article>'
-               f'<div class="g-cta"><h2>Run attendance and payroll in one place</h2><p>NestHR is free for up to 10 employees. Book a demo and we will set it up with you.</p>'
-               f'<a href="../products/attendance-payroll-software.html">See NestHR</a></div>'
+               f'<div class="g-cta"><h2>Run attendance and payroll in one place</h2><p>Nest HR is free for up to 10 employees. Book a demo and we will set it up with you.</p>'
+               f'<a href="../products/attendance-payroll-software.html">See Nest HR</a></div>'
                f'<div class="g-rel"><h2>More guides</h2>{cards(others)}</div></section>\n      ')
     s = one(r'<section\s+style="background: white; padding: 60px 20px 20px; text-align: center"\s*>.*?(?=<footer class="footer">)', article, s)
     s = one(r'<script>\s*\(async function \(\) \{\s*async function getPosts\(\).*?</script>', '', s)
@@ -120,7 +120,7 @@ def main():
     s, bom = read(p)
     s = re.sub(r'\s*<!-- guides:start -->.*?<!-- guides:end -->', '', s, flags=re.S)
     block = (f'\n      <!-- guides:start -->{STYLE}<section class="g-wrap"><div class="g-rel" style="max-width:1100px">'
-             f'<h2>NestHR guides</h2>{cards(GUIDES, "../blog/")}</div></section><!-- guides:end -->\n      ')
+             f'<h2>Nest HR guides</h2>{cards(GUIDES, "../blog/")}</div></section><!-- guides:end -->\n      ')
     s = one(r'(?=<section class="pn-faq" id="faq">)', block, s)
     write(p, s, bom)
 

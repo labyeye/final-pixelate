@@ -17,15 +17,16 @@ export async function POST(request: NextRequest) {
     status: "active",
     billingDay: now.getDate(),
   }).toArray();
+  const billed = await invoices
+    .find({ retainerId: { $in: active.map((r) => String(r._id)) }, billingPeriod: monthKey }, { projection: { retainerId: 1 } })
+    .toArray();
+  const alreadyBilled = new Set(billed.map((i) => String(i.retainerId)));
   const created: any[] = [];
   for (const retainer of active) {
     if (retainer.endDate && new Date(retainer.endDate) < now) continue;
     if (new Date(retainer.startDate) > now) continue;
-    const existing = await invoices.findOne({
-      retainerId: String(retainer._id),
-      billingPeriod: monthKey,
-    });
-    if (existing) continue;
+    if (alreadyBilled.has(String(retainer._id))) continue;
+    // One at a time on purpose: each invoice takes the next invoice number.
     const invoice = await svc.createInvoice({
       clientId: retainer.clientId,
       retainerId: String(retainer._id),

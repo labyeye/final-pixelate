@@ -1,4 +1,41 @@
 {
-  "name": "app",
-  "displayName": "Pixelate Nest"
+  "expo": {
+    "name": "Pixelate Nest",
+    "slug": "pixelate-nest",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "com.pixelatenest.app",
+      "buildNumber": "1",
+      "appleTeamId": "5UNNVWBHTU",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.pixelatenest.app",
+      "versionCode": 1,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-splash-screen",
+        { "image": "./assets/splash-icon.png", "imageWidth": 180, "backgroundColor": "#ffffff" }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose photos for bills, galleries and your profile.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ]
+  }
 }

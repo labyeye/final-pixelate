@@ -67,12 +67,12 @@ const BlogDetailScreen = () => {
         ) : null}
         {blog.metaTitle ? (
           <Card style={{ marginTop: Spacing.lg, padding: Spacing.md }}>
-            <Text style={styles.seoLabel}>SEO TITLE</Text>
+            <Text style={styles.seoLabel}>SEO title</Text>
             <Text style={styles.seoValue}>{blog.metaTitle}</Text>
             {blog.metaDescription ? (
               <>
                 <Text style={[styles.seoLabel, { marginTop: Spacing.sm }]}>
-                  META DESCRIPTION
+                  Meta description
                 </Text>
                 <Text style={styles.seoValue}>{blog.metaDescription}</Text>
               </>

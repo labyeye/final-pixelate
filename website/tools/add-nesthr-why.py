@@ -1,6 +1,6 @@
-"""Insert the plain-language "Why NestHR" story (problem -> fix -> steps -> who it helps -> quick answers) into
-  products/attendance-payroll-software.html            (the main NestHR product page)
-  locations/<state>/<city>/products/attendance-payroll-software.html   (NestHR in every city)
+"""Insert the plain-language "Why Nest HR" story (problem -> fix -> steps -> who it helps -> quick answers) into
+  products/attendance-payroll-software.html            (the main Nest HR product page)
+  locations/<state>/<city>/products/attendance-payroll-software.html   (Nest HR in every city)
 
 Run from anywhere:  python tools/add-nesthr-why.py
 Idempotent: an existing block between the nesthr-why markers is replaced.
@@ -17,7 +17,7 @@ def nice(slug):
 
 START, END = "<!-- nesthr-why:start -->", "<!-- nesthr-why:end -->"
 CONTACT = "https://www.pixelatenest.com/pages/contact.html"
-ANCHOR = re.compile(r"^[ \t]*<!-- SECTION: Why Choose NestHR -->", re.M)
+ANCHOR = re.compile(r"^[ \t]*<!-- SECTION: Why Choose Nest HR -->", re.M)
 
 # The .nhw / .nhi-* styles live in css/products.css (not inline).
 
@@ -52,18 +52,18 @@ WHO = [
 ]
 
 EASY = [
-    ("hand-pointer", "Plain screens, plain words", "Big buttons and simple labels. If your team can use WhatsApp, they can use NestHR."),
+    ("hand-pointer", "Plain screens, plain words", "Big buttons and simple labels. If your team can use WhatsApp, they can use Nest HR."),
     ("link", "Everything connected", "Attendance, leave and payroll are in one place, so you never type the same thing twice."),
     ("mobile-screen-button", "Same on phone and computer", "Use the mobile app or the website. You see the same data on both."),
     ("headset", "A real team to help", "Ask us for a demo and we will walk you through it, in simple steps, on a call."),
 ]
 
 FAQ = [
-    ("What is NestHR in one line?", "It is attendance, leave and payroll software that works together, so you stop doing the same work in registers, Excel and WhatsApp."),
-    ("Do I need to buy special machines?", "No. Employees can mark attendance on their phones with GPS or face recognition. If you already have biometric devices, NestHR can sync with them."),
-    ("Does it work for more than one branch?", "Yes. NestHR supports multiple branches and departments from one account."),
+    ("What is Nest HR in one line?", "It is attendance, leave and payroll software that works together, so you stop doing the same work in registers, Excel and WhatsApp."),
+    ("Do I need to buy special machines?", "No. Employees can mark attendance on their phones with GPS or face recognition. If you already have biometric devices, Nest HR can sync with them."),
+    ("Does it work for more than one branch?", "Yes. Nest HR supports multiple branches and departments from one account."),
     ("Is it only for big companies?", "No. It is made for growing businesses too. Pricing depends on the size of your team."),
-    ("How do I start?", "Tell us a little about your team. We show you NestHR and help you get started."),
+    ("How do I start?", "Tell us a little about your team. We show you Nest HR and help you get started."),
 ]
 
 
@@ -87,7 +87,7 @@ def block(city=None, state=None):
     problems = "".join(
         f'<div class="nhw-card"><div class="nhw-ic" aria-hidden="true"><i class="fas nhi-{ic}"></i></div><h4>{e(t)}</h4><p>{e(d)}</p></div>' for ic, t, d in PROBLEMS
     )
-    rows = '<div class="nhw-ba-row"><div></div><div>Before</div><div>With NestHR</div></div>' + "".join(
+    rows = '<div class="nhw-ba-row"><div></div><div>Before</div><div>With Nest HR</div></div>' + "".join(
         f"<div class=\"nhw-ba-row\"><div>{e(a)}</div><div>{e(b)}</div><div>{e(c)}</div></div>" for a, b, c in BEFORE_AFTER
     )
     steps = "".join(
@@ -104,11 +104,11 @@ def block(city=None, state=None):
 <section class="nhw" id="why-nesthr" aria-labelledby="nhw-h2">
   <div class="nhw-in">
     <span class="nhw-tag">WHY NESTHR</span>
-    <h2 id="nhw-h2">Why NestHR? Because managing your team should not take all week</h2>
-    <p class="lead">NestHR is one simple app that records who came to work, handles leave, and calculates salary. You enter things once, and everything else follows.</p>
+    <h2 id="nhw-h2">Why Nest HR? Because managing your team should not take all week</h2>
+    <p class="lead">Nest HR is one simple app that records who came to work, handles leave, and calculates salary. You enter things once, and everything else follows.</p>
     <p class="where">{where}</p>
 
-    <div class="nhw-flow" aria-label="How NestHR connects attendance, leave and salary">
+    <div class="nhw-flow" aria-label="How Nest HR connects attendance, leave and salary">
       <div class="nhw-step"><div class="nhw-ic" aria-hidden="true"><i class="fas nhi-user-check"></i></div><b>Attendance</b><span>Who came, when, and where</span></div>
       <div class="nhw-arrow" aria-hidden="true"><i class="fas nhi-arrow-right"></i></div>
       <div class="nhw-step"><div class="nhw-ic" aria-hidden="true"><i class="fas nhi-umbrella-beach"></i></div><b>Leave</b><span>Requests, approvals, balance</span></div>
@@ -149,7 +149,7 @@ def block(city=None, state=None):
       {faq}
     </div>
 
-    <div class="nhw-cta"><a href="{CONTACT}">See NestHR in action</a></div>
+    <div class="nhw-cta"><a href="{CONTACT}">See Nest HR in action</a></div>
   </div>
 {JS_BLOCK}</section>
 {END}

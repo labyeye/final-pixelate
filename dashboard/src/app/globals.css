@@ -2,6 +2,40 @@
 @tailwind components;
 @tailwind utilities;
 
+/* DM Sans is served from here, so the first paint does not wait for Google Fonts. The -ext files hold signs like ₹. */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/DMSans.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/DMSans-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/DMSans-Italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("/fonts/DMSans-Italic-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
 body {
   font-family: "DM Sans", var(--font-body), Arial, Helvetica, sans-serif;
 }
@@ -410,8 +444,8 @@ button[class*="border-2"]:not(
 /* sidebar groups slide in once; table rows fade in so new data feels live */
 @keyframes nav-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 .animate-nav-in { animation: nav-in 0.28s ease-out both; }
-@keyframes row-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-tbody tr { animation: row-in 0.22s ease-out both; }
+@keyframes row-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+tbody tr { animation: row-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(var(--i, 0) * 30ms); }
 @media (prefers-reduced-motion: reduce) { .animate-nav-in, tbody tr { animation: none; } }
 
 /* ===== NestHR design system (copied from hrms/frontend/src/index.css) ===== */
@@ -1070,7 +1104,7 @@ span[class*="border-2"]:is(
 
 /* ------------------------------------------------------------------
    Motion
-   Everything that appears on a page rises in with a short stagger; interactive
+   Everything that appears on a page slides in from the left with a short stagger; interactive
    tiles lift on hover; numbers count up (AnimatedValue); modals zoom in.
    `backwards` fill-mode (not `both`) so the final transform is released and
    hover/active transforms keep working once the entrance has played.
@@ -1078,7 +1112,7 @@ span[class*="border-2"]:is(
 @keyframes nb-rise {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.98);
+    transform: translateX(-28px);
   }
   to {
     opacity: 1;
@@ -1135,6 +1169,17 @@ main .grid > a > .border-2 {
   animation: nb-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   animation-delay: calc(var(--i, 0) * 60ms);
 }
+/* page parts that are not bordered cards: headings, toolbars, forms, lists, tab panels */
+main > * > *:not(.fixed, .absolute, .sticky, .no-nb, [role="status"], [aria-hidden]),
+main [role="tabpanel"] {
+  animation: nb-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+/* loading placeholders show at once; only real content slides in */
+main [role="status"] > .border-2:not(.animate-pulse),
+main [role="status"].border-2.border-black {
+  animation: none;
+}
 /* sibling index -> stagger step (capped at 12 so long grids don't crawl) */
 :nth-child(2) {
   --i: 1;
@@ -1180,6 +1225,17 @@ main .grid > a > .border-2 {
 .nb-chip {
   animation: nb-pop 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   animation-delay: calc(180ms + var(--i, 0) * 60ms);
+}
+
+/* the small line in a summary card draws itself */
+.nb-draw {
+  stroke-dasharray: 1;
+  animation: nb-draw 0.9s 0.3s ease-out backwards;
+}
+@keyframes nb-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
 }
 
 /* tiles that react to the pointer */
@@ -1232,6 +1288,7 @@ tbody tr:hover {
 @media (prefers-reduced-motion: reduce) {
   .nb-rise,
   .nb-list > *,
+  .nb-draw,
   .nb-chip,
   .nb-modal,
   .nb-backdrop,
@@ -1241,7 +1298,9 @@ tbody tr:hover {
   main
     :is(.grid, .space-y-3, .space-y-4, .space-y-6)
     > :is(.border-2, .nb-card, .nb-lift),
-  main .grid > a > .border-2 {
+  main .grid > a > .border-2,
+  main > * > *,
+  main [role="tabpanel"] {
     animation: none !important;
   }
   .nb-lift,
@@ -1299,7 +1358,7 @@ tbody tr:hover {
 
 /* ------------------------------------------------------------------
    Motion - every card on every page
-   Any bordered card inside <main> rises in (staggered by sibling index, see --i
+   Any bordered card inside <main> slides in (staggered by sibling index, see --i
    above) and the icon chip inside it pops in just after, then tilts on card hover.
    Modals, popovers, sticky/fixed/absolute boxes and tiny boxes are skipped.
    Add `no-nb` to opt a card out.
@@ -1389,3 +1448,10 @@ main
 .app-table tbody tr:nth-child(even) { background: #f8faff; }
 .app-table tbody tr:hover { background: rgb(2 75 171 / 0.05); }
 .app-table tbody td { padding: 0.75rem 1rem; }
+
+/* Rows stay thin: every cell is one line and the table scrolls sideways instead.
+   Long text gets `max-w-* truncate`; cells with only a max width, full-width rows and line-clamped text still wrap. */
+:is(.app-table, .one-line) :is(th, td) { white-space: nowrap; }
+:is(.app-table, .one-line) td:is([colspan], [class*="max-w-"]:not(.truncate)),
+:is(.app-table, .one-line) td :is([class*="line-clamp-"], [class*="max-w-"]:not(.truncate)) { white-space: normal; }
+

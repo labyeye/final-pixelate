@@ -84,6 +84,7 @@ const createBookingSchema = z.object({
   discount: z.coerce.number().finite().nonnegative().max(100000000).default(0),
   gstRate: z.coerce.number().finite().min(0).max(100).default(0),
   notes: z.string().trim().max(2000).default(""),
+  isDemo: z.boolean().default(false),
 });
 
 const roundMoney = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
@@ -207,6 +208,8 @@ export async function POST(request: Request) {
     const taxable = roundMoney(subtotal - input.discount);
     const tax = roundMoney(taxable * (input.gstRate / 100));
     const totalAmount = roundMoney(taxable + tax);
+    // a free demo has nothing to bill
+    const needsInvoice = !(input.isDemo && totalAmount === 0);
     const bookingId = new ObjectId();
     const createdAt = new Date();
     const booking = {
@@ -258,7 +261,10 @@ export async function POST(request: Request) {
       status: "pending",
       invoiceId: null,
       invoiceNo: null,
-      invoiceStatus: "pending",
+      invoiceStatus: needsInvoice ? "pending" : "not_needed",
+      isDemo: input.isDemo,
+      ...(input.isDemo && { demoOutcome: "waiting" }),
+      costs: [],
       notes: input.notes,
       createdBy: String((auth.decoded as any).id),
       createdAt,
@@ -270,6 +276,11 @@ export async function POST(request: Request) {
       await assertBookingResourcesAvailable(db, schedule);
       await db.collection("bookings").insertOne(booking);
     });
+    if (!needsInvoice) {
+      await writeAuditLog({ actorId: String((auth.decoded as any).id), action: "create", entityType: "booking", entityId: String(bookingId), after: booking })
+        .catch((e) => console.error("Failed to audit booking creation:", e));
+      return NextResponse.json(booking, { status: 201 });
+    }
     try {
       const invoice = await createDraftInvoiceForBooking(db, booking);
       if (!invoice) throw new Error("Invoice creation returned no invoice");

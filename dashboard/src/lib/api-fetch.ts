@@ -4,7 +4,10 @@ export function getAuthHeaders(): HeadersInit {
   return token ? { Authorization: `Bearer ${token}` } : {};
 }
 
-export function apiFetch(
+// Counts saves, so a list that was being read during a save knows its rows may be old (see lib/load-list.ts).
+export const writes = { count: 0, pending: 0 };
+
+export async function apiFetch(
   url: string,
   init: RequestInit = {},
 ): Promise<Response> {
@@ -12,5 +15,14 @@ export function apiFetch(
     ...getAuthHeaders(),
     ...((init.headers as Record<string, string>) || {}),
   };
-  return fetch(url, { ...init, headers });
+  if (["GET", "HEAD"].includes((init.method ?? "GET").toUpperCase())) return fetch(url, { ...init, headers });
+
+  writes.count++;
+  writes.pending++;
+  try {
+    return await fetch(url, { ...init, headers });
+  } finally {
+    writes.count++;
+    writes.pending--;
+  }
 }

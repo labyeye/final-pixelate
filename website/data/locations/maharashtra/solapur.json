@@ -1,0 +1,152 @@
+{
+  "name": "Solapur",
+  "profile": [
+    "Solapur is one of India's major textile towns, best known for Solapuri chaddars, cotton bedsheets with a GI tag, and for terry towels made on thousands of powerlooms. The textile industry, much of it run by Padmashali weaving families, employs a large share of the city's workers, alongside beedi rolling and garment units.",
+    "The district is also an important pilgrimage area: Pandharpur, home of the Vitthal temple, draws lakhs of warkaris on the Ashadhi Ekadashi wari, and Akkalkot and Tuljapur, nearby, are major shrines. Solapur sits on the border with Karnataka and is a key junction on the Mumbai-Hyderabad and Pune-Bengaluru routes."
+  ],
+  "sectors": [
+    "Textiles (chaddars, terry towels)",
+    "Powerlooms & garments",
+    "Pilgrimage (Pandharpur, Akkalkot)",
+    "Sugar & agriculture",
+    "Education",
+    "Healthcare"
+  ],
+  "areas": [
+    "Navi Peth",
+    "Akkalkot Road MIDC",
+    "Hotgi Road",
+    "Jule Solapur",
+    "Vijapur Road",
+    "Murarji Peth",
+    "Pandharpur",
+    "Akkalkot",
+    "Barshi"
+  ],
+  "nearby": ["pune", "latur", "sangli", "satara", "kolhapur"],
+  "visit_faq": [
+    "Do you work with Solapur businesses remotely?",
+    "Yes. Solapur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or factory visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Solapur's chaddar and terry towel makers mostly sell through wholesalers in Mumbai and elsewhere, but hotels, hospitals, retailers and importers now search for manufacturers directly. We build B2B catalogue and export websites with GSM, sizes and custom branding options, online stores for genuine Solapuri chaddars, booking sites for Pandharpur and Akkalkot stays, and local websites for clinics and schools.",
+      "faq": [
+        "Can a Solapur terry towel maker get hotel and export orders through a website?",
+        "Yes. A catalogue with GSM, sizes, colours, custom logo options, capacity and certifications, plus an RFQ form, helps hotel chains and importers find and trust you."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Solapur textile units take repeat orders from wholesalers and institutions, track job work across powerlooms, and help Pandharpur and Akkalkot service providers manage pilgrim bookings. We build Android apps with Marathi, Telugu and Kannada options for local users.",
+      "faq": [
+        "Can wholesalers reorder chaddars through an app?",
+        "Yes. Wholesalers can browse designs, place orders and track dispatch."
+      ]
+    },
+    "software-development": {
+      "angle": "Solapur's textile units manage yarn, weaving on many looms, job workers, finishing, packing and dispatch, often for custom institutional orders. We build custom ERP for powerloom and terry towel units, covering yarn stock, loom-wise production, job work, quality and orders.",
+      "faq": [
+        "Can software track production loom by loom?",
+        "Yes. Each loom's output, efficiency and downtime can be tracked."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Solapur is a multilingual city with Marathi, Telugu and Kannada speakers, and its products sell to buyers across India and abroad. We design multilingual local interfaces and professional B2B catalogues that present textiles clearly.",
+      "faq": [
+        "Can you design screens in Telugu for our weavers?",
+        "Yes. Multiple local languages can be supported."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Solapur textile businesses can reach hotels, hospitals, retailers and importers through search, B2B portals and LinkedIn, while pilgrimage and local businesses reach visitors and residents. We run B2B, ecommerce and local campaigns timed around the wari and festival seasons.",
+      "faq": [
+        "Can we reach hotel chains for towel orders?",
+        "Yes. B2B campaigns can target hospitality procurement teams."
+      ]
+    },
+    "content-creation": {
+      "angle": "Solapur's powerlooms, chaddar weaving and the Pandharpur wari offer powerful content. We create factory and product videos for textile units, wari and pilgrimage content, and reels for local businesses.",
+      "faq": [
+        "Can you photograph our towel range for a catalogue?",
+        "Yes. We shoot textiles with accurate colour and texture."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Solapur businesses need reliable websites, especially exporters and pilgrimage services with seasonal peaks. We provide hosting, backups, security, SSL and updates.",
+      "faq": [
+        "Can you handle traffic during Ashadhi wari?",
+        "Yes. Scalable hosting handles seasonal peaks."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Solapur's schools teach in Marathi, English, Telugu and Kannada media and serve families across the city and district. Our school software manages admissions, fees, attendance, exams, transport and multilingual parent communication.",
+      "faq": [
+        "Can we send notices in Telugu and Marathi?",
+        "Yes. Multilingual notices are supported."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Solapur coaching institutes prepare students for JEE, NEET and MPSC, and many students come from surrounding towns like Barshi and Pandharpur. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can students from Barshi take online tests?",
+        "Yes. Online tests are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Solapur clinics serve patients from the district and nearby Karnataka, including textile workers. Our clinic software manages appointments, records, prescriptions and billing, and sends SMS reminders in local languages.",
+      "faq": [
+        "Can we register patients from Karnataka?",
+        "Yes. Any address is supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Solapur's gyms serve students, young professionals and families from the textile community. Our gym software manages memberships, renewals, payments and attendance on a phone, with reminders before plans lapse.",
+      "faq": [
+        "Can we manage memberships on a phone?",
+        "Yes. All features work on mobile."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Solapur hotels host textile buyers, travellers on the Pune-Hyderabad highway and pilgrims heading to Pandharpur, Akkalkot and Tuljapur. Our hotel software handles bookings, group stays, billing and housekeeping, and manages the wari rush.",
+      "faq": [
+        "Can we manage pilgrim groups during the wari?",
+        "Yes. Group bookings are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Solapur serve students from Punyashlok Ahilyadevi Holkar Solapur University and MPSC aspirants from Barshi, Pandharpur and Akkalkot. Our library software manages seats by shift, fees, entry and book issue.",
+      "faq": [
+        "Can we manage separate shifts?",
+        "Yes. Any number of shifts can be set."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Solapur transporters carry textiles, sugar and agricultural produce to Mumbai, Hyderabad, Bengaluru and beyond. Our transport software tracks trips, vehicles, drivers, fuel, tolls and freight billing.",
+      "faq": [
+        "Can we track interstate trips to Karnataka and Telangana?",
+        "Yes. Interstate trips with tolls and permits are supported."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Solapur's powerloom and garment units employ many workers on shifts and piece rates. Our attendance software records attendance and output, handles shifts, and calculates wages.",
+      "faq": [
+        "Can we pay weavers by output?",
+        "Yes. Piece-rate wages are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Solapur distributors supply retailers across the district and border areas of Karnataka. Our FMCG software manages stock, orders, beat plans, schemes, credit and interstate deliveries.",
+      "faq": [
+        "Can we bill Karnataka retailers with correct GST?",
+        "Yes. Interstate GST is applied automatically."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Solapur businesses receive enquiries from wholesalers, hotels, importers, pilgrims and local customers. Our lead management software organises them, assigns follow-ups and tracks orders.",
+      "faq": [
+        "Can we track institutional orders separately?",
+        "Yes. B2B pipelines are supported."
+      ]
+    }
+  }
+}

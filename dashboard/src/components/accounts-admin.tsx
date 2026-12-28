@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton, ListSkeleton } from "@/components/ui/skeletons";
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DeleteAccount, ScheduledDeletions } from "@/components/account-delete-ui";
 import { Building2, Copy, KeyRound, Plus, RefreshCw, Search, Settings2, Trash2 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 // Uniform account control for every product (list, create, edit, subscription, users). The form fields come from the
 // `meta` each backend returns (utils/crmAdapter.js), so one screen serves Nest HR, Leads, Play, Gym and Care.
@@ -125,11 +127,11 @@ export function AccountsAdmin({ product, title }: { product: string; title: stri
                 {hasFeatures && <TableCell><div className="flex flex-wrap gap-1">{a.features?.length ? a.features.map((x: string) => <Badge key={x} className="font-bold bg-blue-100 text-blue-700 border-blue-300">{x.toUpperCase()}</Badge>) : <span className="text-xs text-muted-foreground">—</span>}</div></TableCell>}
                 <TableCell>{termsBadge(a.terms, a.termsCount)}</TableCell>
                 <TableCell className="text-xs text-muted-foreground">{fmtDate(a.lastLogin)}</TableCell>
-                <TableCell><Button size="sm" variant="outline" className="border-2 border-black font-bold" onClick={() => setManageId(a.id)}><Settings2 className="w-4 h-4 mr-1" /> Manage</Button></TableCell>
+                <TableCell><RowAction icon={Settings2} label="Manage" onClick={() => setManageId(a.id)} /></TableCell>
               </TableRow>
             ))}
             {!loading && accounts.length === 0 && <TableRow><TableCell colSpan={9} className="text-center py-10 text-muted-foreground font-semibold">No accounts found</TableCell></TableRow>}
-            {loading && accounts.length === 0 && <TableRow><TableCell colSpan={8} className="text-center py-10">Loading…</TableCell></TableRow>}
+            {loading && accounts.length === 0 && <TableRowsSkeleton cols={8} />}
           </TableBody>
         </Table>
       </div>
@@ -283,7 +285,7 @@ function ManageDialog({ id, product, call, onClose, onChanged }: { id: string; p
       <DialogContent className="border-2 border-black max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader><DialogTitle className="font-black">{acc.name ?? "Account"}</DialogTitle></DialogHeader>
         {msg && <p className={`text-sm font-bold break-all ${msg.ok ? "text-green-700" : "text-red-600"}`}>{msg.text}</p>}
-        {!d ? <p className="text-sm">Loading…</p> : (
+        {!d ? <ListSkeleton /> : (
           <div className="space-y-4">
             <Heading>{m.accountLabel}</Heading>
             <div className="grid grid-cols-2 gap-3">

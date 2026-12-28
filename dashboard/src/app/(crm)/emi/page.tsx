@@ -1,9 +1,12 @@
 "use client";
 
+import { useList } from "@/hooks/use-list";
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { Label } from "@/components/ui/label";
 import { FilterMenu } from "@/components/ui/toolbar-menus";
 import { apiFetch } from "@/lib/api-fetch";
-import { useEffect, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -59,19 +62,10 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import {
-  CreditCard,
-  PlusCircle,
-  Trash2,
-  ChevronDown,
-  ChevronUp,
-  CheckCircle2,
-  AlertCircle,
-  Clock,
-  TrendingDown,
-  Wallet,
-  CalendarDays,
-} from "lucide-react";
+import { CreditCard, PlusCircle, Trash2, ChevronDown, ChevronUp, CheckCircle2, AlertCircle, Clock, TrendingDown, Wallet, CalendarDays, Undo2 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
+import { StatCard } from "@/components/ui/stat-card";
+import { dueChanges, paidChanges, trendOf, trendOfChanges } from "@/lib/trend";
 
 const EMI_CATEGORIES = [
   { value: "equipment", label: "🛠️ Equipment & Hardware" },
@@ -530,7 +524,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
   );
 }
 
-function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
+function EmiCard({ emi, onSave, onDelete }: { emi: any; onSave: (patch: any) => Promise<unknown>; onDelete: () => Promise<unknown> }) {
   const [expanded, setExpanded] = useState(false);
   const [marking, setMarking] = useState<number | null>(null);
 
@@ -562,16 +556,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
       const newStatus =
         newPaidCount >= emi.totalMonths ? "completed" : "active";
 
-      await apiFetch(`/api/emi/${emi._id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          schedule: updatedSchedule,
-          paidMonths: newPaidCount,
-          status: newStatus,
-        }),
-      });
-      await onRefresh();
+      await onSave({ schedule: updatedSchedule, paidMonths: newPaidCount, status: newStatus });
     } catch (e) {
       alert("Failed to mark as paid");
     } finally {
@@ -592,16 +577,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
         (s) => s.status === "paid",
       ).length;
 
-      await apiFetch(`/api/emi/${emi._id}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          schedule: updatedSchedule,
-          paidMonths: newPaidCount,
-          status: "active",
-        }),
-      });
-      await onRefresh();
+      await onSave({ schedule: updatedSchedule, paidMonths: newPaidCount, status: "active" });
     } catch (e) {
       alert("Failed to undo");
     } finally {
@@ -611,8 +587,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
 
   const handleDelete = async () => {
     try {
-      await apiFetch(`/api/emi/${emi._id}`, { method: "DELETE" });
-      await onRefresh();
+      await onDelete();
     } catch (e) {
       alert("Failed to delete");
     }
@@ -641,13 +616,7 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
           <div className="flex items-center gap-1 shrink-0">
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8 hover:bg-destructive/10 hover:text-destructive"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+                <RowAction icon={Trash2} label="Delete EMI" tone="danger" />
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
@@ -808,25 +777,9 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
                       </TableCell>
                       <TableCell className="text-center">
                         {s.status === "paid" ? (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="text-xs h-7 hover:bg-destructive/10 hover:text-destructive"
-                            disabled={marking === idx}
-                            onClick={() => markEmiUnpaid(idx)}
-                          >
-                            Undo
-                          </Button>
+                          <RowAction icon={Undo2} label="Undo payment" busy={marking === idx} onClick={() => markEmiUnpaid(idx)} />
                         ) : (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="text-xs h-7 border-success text-success hover:bg-success hover:text-success-foreground"
-                            disabled={marking === idx}
-                            onClick={() => markEmiPaid(idx)}
-                          >
-                            {marking === idx ? "..." : "Mark Paid"}
-                          </Button>
+                          <RowAction icon={CheckCircle2} label="Mark paid" busy={marking === idx} onClick={() => markEmiPaid(idx)} />
                         )}
                       </TableCell>
                     </TableRow>
@@ -842,28 +795,10 @@ function EmiCard({ emi, onRefresh }: { emi: any; onRefresh: () => void }) {
 }
 
 export default function EmiPage() {
-  const [emis, setEmis] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { rows: emis, setRows: setEmis, reload: load, ready } = useList<any>("/api/emi");
   const [filterStatus, setFilterStatus] = useState<
     "all" | "active" | "completed"
   >("all");
-
-  const load = useCallback(async () => {
-    try {
-      setLoading(true);
-      const res = await apiFetch("/api/emi");
-      if (!res.ok) throw new Error();
-      setEmis(await res.json());
-    } catch {
-      console.error("Failed to load EMIs");
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   const stats = useMemo(() => {
     const active = emis.filter((e) => e.status === "active" || !e.status);
@@ -892,6 +827,14 @@ export default function EmiPage() {
     };
   }, [emis]);
 
+  const isActive = (e: any) => e.status === "active" || !e.status;
+  const emiPaid = (e: any) => (e.paidMonths || 0) * Number(e.emiAmount || 0) + Number(e.downPayment || 0);
+  // the paid months are its payments; the down payment counts from the day the plan was added
+  const asInvoice = (e: any) => ({
+    ...e,
+    paymentHistory: (e.schedule ?? []).filter((m: any) => m.status === "paid" && m.paidOn).map((m: any) => ({ date: m.paidOn, amount: Number(e.emiAmount || 0) })),
+  });
+
   const filtered = useMemo(() => {
     if (filterStatus === "all") return emis;
     if (filterStatus === "completed")
@@ -914,87 +857,13 @@ export default function EmiPage() {
 
       {}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="border-2 border-black">
-          <CardContent className="pt-4 pb-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
-                  Monthly Burden
-                </p>
-                <p className="text-2xl font-black mt-1">
-                  ₹{stats.monthlyBurden.toLocaleString()}
-                </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {stats.active} active EMIs
-                </p>
-              </div>
-              <div className="h-12 w-12 bg-primary rounded-xl flex items-center justify-center">
-                <CreditCard className="h-6 w-6 text-primary-foreground" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-2 border-black">
-          <CardContent className="pt-4 pb-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
-                  Total Outstanding
-                </p>
-                <p className="text-2xl font-black mt-1">
-                  ₹{stats.totalOutstanding.toLocaleString()}
-                </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Remaining to pay
-                </p>
-              </div>
-              <div className="h-12 w-12 bg-secondary rounded-xl flex items-center justify-center">
-                <TrendingDown className="h-6 w-6 text-secondary-foreground" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-2 border-black">
-          <CardContent className="pt-4 pb-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
-                  Total Paid So Far
-                </p>
-                <p className="text-2xl font-black mt-1">
-                  ₹{stats.totalInvested.toLocaleString()}
-                </p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Across all EMIs
-                </p>
-              </div>
-              <div className="h-12 w-12 bg-success rounded-xl flex items-center justify-center">
-                <Wallet className="h-6 w-6 text-success-foreground" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="border-2 border-black">
-          <CardContent className="pt-4 pb-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs text-muted-foreground font-semibold tracking-wide">
-                  Total Plans
-                </p>
-                <p className="text-2xl font-black mt-1">{stats.total}</p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {stats.active} active · {stats.total - stats.active} done
-                </p>
-              </div>
-              <div className="h-12 w-12 bg-accent rounded-xl flex items-center justify-center">
-                <CalendarDays className="h-6 w-6 text-accent-foreground" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <StatCard icon={CreditCard} label="Monthly Burden" value={`₹${stats.monthlyBurden.toLocaleString()}`} sub={`${stats.active} active EMIs`} loading={!ready} upIsBad
+          trend={trendOf(emis.filter(isActive), (e) => Number(e.emiAmount || 0))} />
+        <StatCard icon={TrendingDown} iconVariant="secondary" label="Total Outstanding" value={`₹${stats.totalOutstanding.toLocaleString()}`} sub="Remaining to pay" loading={!ready} upIsBad
+          trend={trendOfChanges(emis.filter(isActive).flatMap((e) => dueChanges(asInvoice(e), emiPaid(e), Math.max(0, Number(e.totalAmount || 0) - emiPaid(e)))))} />
+        <StatCard icon={Wallet} label="Total Paid So Far" value={`₹${stats.totalInvested.toLocaleString()}`} sub="Across all EMIs" loading={!ready}
+          trend={trendOfChanges(emis.flatMap((e) => paidChanges(asInvoice(e), emiPaid(e))))} />
+        <StatCard icon={CalendarDays} iconVariant="secondary" label="Total Plans" value={stats.total} sub={`${stats.active} active · ${stats.total - stats.active} done`} loading={!ready} trend={trendOf(emis)} />
       </div>
 
       {}
@@ -1017,10 +886,8 @@ export default function EmiPage() {
       </div>
 
       {}
-      {loading ? (
-        <div className="flex items-center justify-center h-48 text-muted-foreground">
-          Loading EMI plans...
-        </div>
+      {!ready ? (
+        <CardListSkeleton />
       ) : filtered.length === 0 ? (
         <Card className="border-2 border-black">
           <CardContent className="flex flex-col items-center justify-center h-48 gap-3 text-muted-foreground">
@@ -1034,7 +901,20 @@ export default function EmiPage() {
       ) : (
         <div className="space-y-4">
           {filtered.map((emi) => (
-            <EmiCard key={emi._id} emi={emi} onRefresh={load} />
+            <EmiCard
+              key={emi._id}
+              emi={emi}
+              onSave={(patch) =>
+                optimisticPatch(setEmis, (e) => e._id === emi._id, patch, () =>
+                  apiFetch(`/api/emi/${emi._id}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(patch),
+                  }),
+                )
+              }
+              onDelete={() => optimisticRemove(setEmis, (e) => e._id === emi._id, () => apiFetch(`/api/emi/${emi._id}`, { method: "DELETE" }))}
+            />
           ))}
         </div>
       )}

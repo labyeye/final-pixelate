@@ -27,8 +27,8 @@ export async function GET(
       svc.getCollection("users"),
     ]);
     const [clients, teamMembers] = await Promise.all([
-      clientCol.find().toArray(),
-      usersCol.find({ jobRole: { $exists: true } }).toArray(),
+      clientCol.find({}, { projection: { name: 1 } }).toArray(),
+      usersCol.find({ jobRole: { $exists: true } }, { projection: { name: 1 } }).toArray(),
     ]);
 
     let enriched: any = { ...item };
@@ -75,6 +75,14 @@ export async function PUT(
     const { id } = await params;
     const body = await request.json();
     const before = await svc.findById("projects", id);
+    delete body.quotationId; // set only when the quotation is converted
+    delete body.hasMilestones;
+    if ((before as any)?.hasMilestones) delete body.progress; // worked out from milestones
+    const canPrice = ["admin", "finance"].includes(String((auth.decoded as any).role).toLowerCase());
+    if (!canPrice) delete body.extraRevisions;
+    if (!canPrice && (before as any)?.quotationId && body.amount !== undefined && Number(body.amount) !== Number((before as any).amount)) {
+      return NextResponse.json({ error: "Only admin or finance can change the price of a quoted project." }, { status: 403 });
+    }
     if (String(body.status).toUpperCase() === "COMPLETED" && (before as any)?.quotationId) {
       const due = await unpaidOnProject(before);
       if (due > 0) return NextResponse.json({ error: `Rs.${due.toLocaleString("en-IN")} is still unpaid. Record the payment before marking this delivered.` }, { status: 409 });

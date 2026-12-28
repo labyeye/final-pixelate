@@ -1,0 +1,152 @@
+{
+  "name": "Prayagraj",
+  "profile": [
+    "Prayagraj, formerly Allahabad, stands at the Sangam, the confluence of the Ganga, Yamuna and mythical Saraswati, and hosts the Kumbh Mela, the largest religious gathering on earth, along with the annual Magh Mela. During these events, tent cities, transport, food and ritual services serve crores of pilgrims.",
+    "The city is home to the Allahabad High Court and the UP Public Service Commission, and it is one of India's best-known centres for civil services and government exam preparation, with thousands of students living in areas like Katra, Allahapur and Civil Lines. Allahabad University, MNNIT and many colleges add to a large student and education economy."
+  ],
+  "sectors": [
+    "Coaching & competitive exams",
+    "Legal services (High Court)",
+    "Pilgrimage & Mela services",
+    "Education",
+    "Healthcare",
+    "Retail"
+  ],
+  "areas": [
+    "Civil Lines",
+    "Katra",
+    "Allahapur",
+    "George Town",
+    "Teliyarganj",
+    "Jhunsi",
+    "Naini",
+    "Daraganj",
+    "Tagore Town"
+  ],
+  "nearby": ["varanasi", "kanpur", "lucknow", "gorakhpur"],
+  "visit_faq": [
+    "Do you work with Prayagraj businesses remotely?",
+    "Yes. Prayagraj projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots in Prayagraj at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Prayagraj's coaching institutes, lawyers practising at the High Court, and pilgrimage service providers all depend on being found online. We build admission-focused websites for UPSC, UPPSC and other coaching institutes, professional websites for advocates and law firms, booking sites for Mela and Sangam services, and local sites for clinics and shops in Civil Lines and Katra.",
+      "faq": [
+        "Can a Prayagraj advocate have a professional website?",
+        "Yes. We build professional, Bar Council-compliant websites that present practice areas, experience and contact details without advertising claims."
+      ]
+    },
+    "app-development": {
+      "angle": "Prayagraj's huge student population makes apps for test series, current affairs, notes and doubt solving very valuable, and Mela seasons create demand for booking and navigation apps. We build ed-tech apps for coaching institutes and booking apps for pilgrimage services.",
+      "faq": [
+        "Can a Prayagraj coaching institute launch a UPSC test series app?",
+        "Yes. We build apps with prelims and mains test series, answer writing submissions, current affairs and performance analytics."
+      ]
+    },
+    "software-development": {
+      "angle": "Prayagraj's coaching institutes, law firms and Mela service providers have specific operational needs. We build custom software for large institutes managing thousands of students and faculty, case management for law offices, and booking and resource management for tent cities and services during Kumbh and Magh Mela.",
+      "faq": [
+        "Can software manage case dates for a law office?",
+        "Yes. We build case management with hearing dates, documents, reminders and client communication."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Prayagraj's student users want fast, distraction-free study apps, while pilgrims need simple, large-text interfaces. We design ed-tech interfaces focused on tests and learning, and booking flows that work for elderly pilgrims and first-time smartphone users.",
+      "faq": [
+        "Can you design a test app that works well for long study sessions?",
+        "Yes. We focus on readability, dark mode, clear navigation and minimal distractions."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Prayagraj coaching institutes compete for aspirants across UP, Bihar and Madhya Pradesh, and pilgrimage services compete during Mela seasons. We run search, YouTube and Meta campaigns for coaching admissions, local SEO for clinics and businesses, and seasonal campaigns around Magh Mela and Kumbh.",
+      "faq": [
+        "Can we attract UPSC aspirants from Bihar and MP to our Prayagraj institute?",
+        "Yes. Targeted campaigns in those states, with results and faculty content, can bring students to Prayagraj."
+      ]
+    },
+    "content-creation": {
+      "angle": "Prayagraj's Sangam, Mela and student life provide powerful content. We create faculty lectures and short concept videos for coaching institutes, topper interviews, Mela and pilgrimage content, and promotional content for local businesses.",
+      "faq": [
+        "Can you create short concept videos for UPSC topics?",
+        "Yes. We script and edit short educational videos for YouTube and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Coaching websites in Prayagraj see heavy traffic around exam notifications and results, and Mela websites face huge seasonal spikes. We provide scalable hosting, backups, security, SSL and quick content updates.",
+      "faq": [
+        "Can our site handle result-day traffic?",
+        "Yes. Scalable hosting and caching keep it fast during spikes."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Prayagraj's schools, including long-established institutions in Civil Lines and George Town, serve families across the city and Naini and Jhunsi. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can we manage schools across the river in Jhunsi and Naini?",
+        "Yes. Multiple branches can be managed together."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Prayagraj is one of India's biggest civil services and government exam coaching centres, with institutes in Katra, Allahapur and Civil Lines running large batches. Our academy software manages enquiries, batches, fees, attendance, test series, answer writing evaluation and rankings.",
+      "faq": [
+        "Can we evaluate mains answer copies through the software?",
+        "Yes. Students submit answers, faculty evaluate them online and marks and feedback are recorded."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Prayagraj clinics serve the city, surrounding districts and pilgrims during Mela seasons. Our clinic software manages appointments, tokens, records, prescriptions and billing, and handles seasonal surges.",
+      "faq": [
+        "Can we handle extra patients during Magh Mela?",
+        "Yes. Quick registration and token queues help manage surges."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Prayagraj's gyms serve students, young professionals and aspirants preparing for physical tests. Our gym software manages memberships, renewals, attendance and payments.",
+      "faq": [
+        "Can we offer student discounts?",
+        "Yes. Discounted plans can be created and tracked."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Prayagraj hotels host pilgrims, lawyers and litigants visiting the High Court, exam candidates and wedding guests, with huge demand during Kumbh and Magh Mela. Our hotel software handles bookings, OTA channels, group stays, billing and housekeeping.",
+      "faq": [
+        "Can we manage Kumbh season bookings?",
+        "Yes. Advance bookings, deposits and group allocations are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Prayagraj has one of the densest self-study library markets in India, with reading halls in Katra, Allahapur and Teliyarganj serving civil services aspirants for long hours. Our library software manages seats, shifts, fees, biometric entry and book lending across multiple halls.",
+      "faq": [
+        "Can we run 18-hour libraries with multiple shifts?",
+        "Yes. Any number of shifts and long opening hours can be configured."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Prayagraj's transport businesses include pilgrim buses and taxis during Mela seasons and goods transporters serving the region. Our transport software tracks bookings, trips, vehicles, drivers, fuel and billing.",
+      "faq": [
+        "Can we manage pilgrim bus bookings for the Mela?",
+        "Yes. Seat bookings, routes and collections can be managed."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Coaching institutes, hospitals, schools and Mela service providers in Prayagraj employ permanent and seasonal staff. Our attendance software records attendance, handles shifts and leave, and produces salary reports.",
+      "faq": [
+        "Can we track temporary Mela staff?",
+        "Yes. Seasonal staff can be added with start and end dates."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Prayagraj distributors supply retailers across the city and region, with big demand spikes during Mela seasons. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries.",
+      "faq": [
+        "Can we plan stock for Magh Mela?",
+        "Yes. Past sales data helps plan stock for Mela periods."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Prayagraj coaching institutes, lawyers and service providers receive enquiries through calls, WhatsApp, ads and walk-ins. Our lead management software organises them, assigns follow-ups and tracks admissions or clients.",
+      "faq": [
+        "Can we track admission enquiries by course?",
+        "Yes. Leads can be tagged by course and tracked to admission."
+      ]
+    }
+  }
+}

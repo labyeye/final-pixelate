@@ -1,5 +1,7 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { Badge } from "@/components/ui/badge";
@@ -15,6 +17,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Clock, AlertCircle, CheckCircle2, MessageSquare, Search, Send, Headphones } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { trendOf } from "@/lib/trend";
 
 type Status = "new" | "in_progress" | "resolved" | "closed";
 
@@ -91,12 +94,8 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
     load();
   }, [source]);
 
-  const filtered = tickets.filter((t) => {
-    if (statusFilter !== "all" && t.status !== statusFilter) return false;
-    if (!search) return true;
-    const q = search.toLowerCase();
-    return [t.title, t.client, t.ticketNumber].some((v) => (v || "").toLowerCase().includes(q));
-  });
+  const found = useSearch(tickets, (t) => searchText(t.title, t.client, t.ticketNumber), search);
+  const filtered = statusFilter === "all" ? found : found.filter((t) => t.status === statusFilter);
 
   const counts = {
     new: tickets.filter((t) => t.status === "new").length,
@@ -118,6 +117,11 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
   };
 
   const changeStatus = async (ticket: Ticket, status: Status) => {
+    const show = (s: Status) => {
+      setTickets((prev) => prev.map((t) => (t._id === ticket._id ? { ...t, status: s } : t)));
+      setSelected((t) => (t && t._id === ticket._id ? { ...t, status: s } : t));
+    };
+    show(status); // at once; put back below if the server refuses
     try {
       await patch(ticket, {
         status,
@@ -132,6 +136,7 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
       });
       toast({ title: "Status updated", description: `${productName} will see this update.` });
     } catch {
+      show(ticket.status);
       toast({ title: "Failed to update status", variant: "destructive" });
     }
   };
@@ -170,9 +175,9 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="New" value={counts.new} icon={AlertCircle} />
-        <StatCard label="In Progress" value={counts.in_progress} icon={Clock} />
-        <StatCard label="Resolved" value={counts.resolved} icon={CheckCircle2} />
+        <StatCard loading={loading} label="New" value={counts.new} trend={trendOf(tickets.filter((t) => t.status === "new"))} upIsBad icon={AlertCircle} />
+        <StatCard loading={loading} label="In Progress" value={counts.in_progress} trend={trendOf(tickets.filter((t) => t.status === "in_progress"))} icon={Clock} />
+        <StatCard loading={loading} label="Resolved" value={counts.resolved} trend={trendOf(tickets.filter((t) => t.status === "resolved" || t.status === "closed"))} icon={CheckCircle2} />
       </div>
 
       <div className="flex flex-wrap gap-3">
@@ -197,7 +202,7 @@ export function ProductSupportPage({ source, productName }: { source: "hrms" | "
 
       <div className="border rounded-lg divide-y">
         {loading ? (
-          <p className="p-6 text-sm text-muted-foreground text-center">Loading…</p>
+          <ListSkeleton count={6} />
         ) : filtered.length === 0 ? (
           <p className="p-6 text-sm text-muted-foreground text-center">
             {tickets.length ? "No tickets match your filters." : `No ${productName} tickets yet.`}

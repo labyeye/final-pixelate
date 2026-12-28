@@ -1,0 +1,149 @@
+{
+  "name": "Aurangabad",
+  "profile": [
+    "Aurangabad, now officially renamed Chhatrapati Sambhajinagar, is the tourism capital of Maharashtra, the base for visiting the UNESCO World Heritage caves of Ajanta and Ellora, Bibi Ka Maqbara and Daulatabad Fort. Visitors from across India and abroad pass through its hotels, travel agencies and handicraft shops.",
+    "The city is also a major automotive and industrial hub, with vehicle and component plants in the Waluj, Chikalthana and Shendra MIDC areas and the new AURIC industrial city on the Delhi-Mumbai Industrial Corridor. Paithani silk sarees from nearby Paithan and Himroo weaving are traditional crafts of the region."
+  ],
+  "sectors": [
+    "Automotive & components (Waluj, Shendra)",
+    "Heritage tourism",
+    "Paithani & Himroo textiles",
+    "Pharma & manufacturing",
+    "Education",
+    "Healthcare"
+  ],
+  "areas": [
+    "Waluj",
+    "Shendra",
+    "Chikalthana",
+    "CIDCO",
+    "Jalna Road",
+    "Nirala Bazar",
+    "Osmanpura",
+    "Garkheda",
+    "Paithan"
+  ],
+  "nearby": ["jalgaon", "nashik", "pune", "latur", "nanded"],
+  "visit_faq": [
+    "Do you work with Aurangabad businesses remotely?",
+    "Yes. Aurangabad projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or factory visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Aurangabad has two strong business clusters that need websites: auto and engineering suppliers in Waluj and Shendra competing for OEM contracts, and tourism businesses serving visitors to Ajanta and Ellora. We build B2B capability websites, booking websites for hotels and tour operators, online stores for Paithani sarees, and local websites for clinics and schools.",
+      "faq": [
+        "Can a Paithani saree weaver sell online through a website?",
+        "Yes. We build stores with detailed weave photos, authenticity information and shipping across India and abroad."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Aurangabad's auto suppliers manage quality and production on the shop floor, tour operators manage Ajanta-Ellora bookings and guides, and schools and clinics stay in touch with families. We build Android and iOS apps tailored to each use.",
+      "faq": [
+        "Can tourists book Ajanta-Ellora tours through an app?",
+        "Yes. Tours, vehicles, guides and payments can be managed in an app."
+      ]
+    },
+    "software-development": {
+      "angle": "Waluj and Shendra's component suppliers need production planning, quality, traceability and supplier management systems that meet OEM requirements. We build custom ERP and MES, along with tour operations software and Paithani production tracking.",
+      "faq": [
+        "Can software help us meet OEM quality documentation?",
+        "Yes. We build systems for inspection records, traceability and quality reports."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Aurangabad's users include factory operators, international tourists and local families. We design practical shop-floor interfaces, multilingual booking flows for tourists, and rich product pages for Paithani silk.",
+      "faq": [
+        "Can you design booking flows for foreign tourists?",
+        "Yes. Multilingual, clear booking flows with international payments are supported."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Aurangabad businesses can reach OEMs and buyers nationally, tourists planning Ajanta and Ellora trips, and Paithani buyers across India. We run B2B, tourism and ecommerce campaigns, and local SEO for clinics, schools and shops.",
+      "faq": [
+        "Can we target tourists planning Ajanta and Ellora visits?",
+        "Yes. Search and social campaigns can reach travellers planning these trips."
+      ]
+    },
+    "content-creation": {
+      "angle": "Aurangabad's caves, monuments, Paithani looms and modern factories offer varied content. We create tourism videos, capability films, saree photography and reels for local businesses.",
+      "faq": [
+        "Can you film Paithani weaving in Paithan?",
+        "Yes. We create process videos showing the craft."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Auto component suppliers in Waluj and Shendra need their websites and supplier portals online when OEM buyers check them, and Ajanta-Ellora tour operators need booking pages working in peak season. We host and maintain websites with backups, SSL, security updates, uptime monitoring and fast content changes.",
+      "faq": [
+        "Can you update tour packages seasonally?",
+        "Yes. Seasonal updates are included."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Aurangabad's schools serve families of industrial employees and local residents across CIDCO, Waluj and the city. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can we manage school buses to industrial townships?",
+        "Yes. Routes and stops can be managed."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Aurangabad coaching institutes prepare students from Marathwada for JEE, NEET and MPSC. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run MPSC test series?",
+        "Yes. Online test series are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Aurangabad is a medical centre for Marathwada, and clinics see patients from surrounding districts. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can patients from nearby districts book in advance?",
+        "Yes. Online and phone bookings are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Chhatrapati Sambhajinagar serve engineers and staff from Waluj and Shendra plants on rotating shifts, students and professionals. Our gym software supports flexible plans and tracks memberships, payments and attendance.",
+      "faq": [
+        "Can shift workers use flexible plans?",
+        "Yes. Flexible plans are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Aurangabad hotels host international and domestic tourists visiting Ajanta and Ellora, business travellers to auto plants and wedding guests. Our hotel software handles OTA channels, foreign guest records, corporate billing and housekeeping.",
+      "faq": [
+        "Can we register foreign tourists?",
+        "Yes. Foreign guest records are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Chhatrapati Sambhajinagar serve students from Dr. Babasaheb Ambedkar Marathwada University and MPSC aspirants from across Marathwada. Our library software manages seats by shift, fees, entry and book issue.",
+      "faq": [
+        "Can we manage multiple shifts?",
+        "Yes. Any number of shifts can be set."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Transporters in Chhatrapati Sambhajinagar deliver auto components just in time to OEM plants in Pune, Chakan and beyond, and carry finished vehicles. Our transport software records trips, delivery times, fuel and freight.",
+      "faq": [
+        "Can we track just-in-time deliveries?",
+        "Yes. Delivery times are recorded for each trip."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Aurangabad's factories run multiple shifts with permanent and contract workers. Our attendance software supports biometric devices, shift rosters, contractor reports, overtime and leave.",
+      "faq": [
+        "Can we track contract labour?",
+        "Yes. Contractor-wise reports are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distributors in Chhatrapati Sambhajinagar supply kirana shops across the city, Jalna, Paithan and Marathwada towns. Our FMCG software manages stock, salesman orders, schemes and credit across districts.",
+      "faq": [
+        "Can we serve multiple districts?",
+        "Yes. Multi-district routes are supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Businesses in Chhatrapati Sambhajinagar receive RFQs from OEMs, tour enquiries from travellers planning Ajanta and Ellora, and Paithani orders. Our lead management software sorts B2B and tourism leads, assigns follow-ups and tracks results.",
+      "faq": ["Can we track OEM RFQs?", "Yes. B2B pipelines are supported."]
+    }
+  }
+}

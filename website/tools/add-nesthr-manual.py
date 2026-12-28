@@ -1,4 +1,4 @@
-"""Insert a "NestHR user manual" band (cover, read-as-flipbook, download PDF) right after the nesthr-why block in
+"""Insert a "Nest HR user manual" band (cover, read-as-flipbook, download PDF) right after the nesthr-why block in
   products/attendance-payroll-software.html and every locations/<state>/<city>/products/attendance-management-software-in-<city>.html
 Idempotent (markers). Run after build-city-pages.py and add-nesthr-why.py. Remove: strip between the nesthr-manual markers."""
 import glob, os, re, sys

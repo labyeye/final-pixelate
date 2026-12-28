@@ -1,6 +1,8 @@
 "use client";
 
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
 import { useState, useEffect } from "react";
 import {
   Table,
@@ -11,13 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import { MoreVertical, Star, Check, X, Edit, Trash2, Plus } from "lucide-react";
+import { Star, Check, X, Edit, Trash2, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -38,6 +34,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { SuccessModal } from "@/components/ui/success-modal";
+import { RowAction } from "@/components/ui/row-action";
 
 interface Review {
   _id: string;
@@ -51,6 +48,38 @@ interface Review {
   approved: boolean;
   createdAt: string;
   updatedAt?: string;
+}
+
+type ClientFeedback = { _id: string; clientName: string; phone: string; rating: string; score: number; about: string; createdAt: string };
+
+/** One-tap WhatsApp ratings after demo shoots and payments. Private: never shown on the website. */
+function WhatsAppFeedback() {
+  const [rows, setRows] = useState<ClientFeedback[]>([]);
+  useEffect(() => {
+    apiFetch("/api/client-feedback")
+      .then((r) => (r.ok ? r.json() : []))
+      .then(setRows)
+      .catch(() => setRows([]));
+  }, []);
+  if (!rows.length) return null;
+  return (
+    <section className="mb-6 rounded-md border bg-white p-4">
+      <h2 className="font-bold">WhatsApp feedback</h2>
+      <p className="mb-3 text-sm text-muted-foreground">From demo shoots and payments. Only your team sees this.</p>
+      <ul className="max-h-72 divide-y overflow-y-auto">
+        {rows.map((f) => (
+          <li key={f._id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+            <span>
+              <b>{f.clientName || f.phone}</b> · {f.about}
+            </span>
+            <span className={f.score < 3 ? "font-bold text-red-700" : "font-bold text-green-700"}>
+              {f.rating} · {new Date(f.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 export default function ReviewsPage() {
@@ -90,16 +119,12 @@ export default function ReviewsPage() {
 
   const handleApprove = async (review: Review) => {
     try {
-      const res = await apiFetch(`/api/reviews/${review._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ approved: true }),
-      });
-
-      if (!res.ok) throw new Error("Failed to approve review");
-
-      setReviews((prev) =>
-        prev.map((r) => (r._id === review._id ? { ...r, approved: true } : r)),
+      await optimisticPatch(setReviews, (r) => r._id === review._id, { approved: true }, () =>
+        apiFetch(`/api/reviews/${review._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ approved: true }),
+        }),
       );
 
       showSuccess("Review approved!");
@@ -119,16 +144,12 @@ export default function ReviewsPage() {
 
   const handleReject = async (review: Review) => {
     try {
-      const res = await apiFetch(`/api/reviews/${review._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ approved: false }),
-      });
-
-      if (!res.ok) throw new Error("Failed to reject review");
-
-      setReviews((prev) =>
-        prev.map((r) => (r._id === review._id ? { ...r, approved: false } : r)),
+      await optimisticPatch(setReviews, (r) => r._id === review._id, { approved: false }, () =>
+        apiFetch(`/api/reviews/${review._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ approved: false }),
+        }),
       );
 
       showSuccess("Review updated!");
@@ -251,13 +272,9 @@ export default function ReviewsPage() {
     }
 
     try {
-      const res = await apiFetch(`/api/reviews/${review._id}`, {
-        method: "DELETE",
-      });
-
-      if (!res.ok) throw new Error("Failed to delete review");
-
-      setReviews((prev) => prev.filter((r) => r._id !== review._id));
+      await optimisticRemove(setReviews, (r) => r._id === review._id, () =>
+        apiFetch(`/api/reviews/${review._id}`, { method: "DELETE" }),
+      );
 
       showSuccess("Review deleted!");
       toast({
@@ -326,6 +343,8 @@ export default function ReviewsPage() {
         </div>
       </div>
 
+      <WhatsAppFeedback />
+
       <div className="hidden md:block rounded-md border">
         <Table>
           <TableHeader>
@@ -342,11 +361,7 @@ export default function ReviewsPage() {
           </TableHeader>
           <TableBody>
             {isLoading ? (
-              <TableRow>
-                <TableCell colSpan={8} className="text-center py-8">
-                  Loading reviews...
-                </TableCell>
-              </TableRow>
+              <TableRowsSkeleton cols={8} />
             ) : reviews.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={8} className="text-center py-8">
@@ -359,7 +374,7 @@ export default function ReviewsPage() {
                   <TableCell>
                     <div className="flex items-center gap-3">
                       {review.photo && (
-                        <img src={review.photo} alt="" className="h-10 w-10 rounded-md object-cover" />
+                        <img loading="lazy" decoding="async" src={review.photo} alt="" className="h-10 w-10 rounded-md object-cover" />
                       )}
                       <div>
                         <div className="font-medium">{review.name}</div>
@@ -386,42 +401,15 @@ export default function ReviewsPage() {
                     {new Date(review.createdAt).toLocaleDateString()}
                   </TableCell>
                   <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                          <MoreVertical className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        {!review.approved && (
-                          <DropdownMenuItem
-                            onClick={() => handleApprove(review)}
-                          >
-                            <Check className="mr-2 h-4 w-4" />
-                            Approve
-                          </DropdownMenuItem>
-                        )}
-                        {review.approved && (
-                          <DropdownMenuItem
-                            onClick={() => handleReject(review)}
-                          >
-                            <X className="mr-2 h-4 w-4" />
-                            Reject
-                          </DropdownMenuItem>
-                        )}
-                        <DropdownMenuItem onClick={() => handleEdit(review)}>
-                          <Edit className="mr-2 h-4 w-4" />
-                          Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => handleDelete(review)}
-                          className="text-red-600"
-                        >
-                          <Trash2 className="mr-2 h-4 w-4" />
-                          Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <div className="flex items-center justify-end gap-2">
+                          {review.approved ? (
+                            <RowAction icon={X} label="Reject" onClick={() => handleReject(review)} />
+                          ) : (
+                            <RowAction icon={Check} label="Approve" onClick={() => handleApprove(review)} />
+                          )}
+                          <RowAction icon={Edit} label="Edit" onClick={() => handleEdit(review)} />
+                          <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDelete(review)} />
+                        </div>
                   </TableCell>
                 </TableRow>
               ))
@@ -438,7 +426,7 @@ export default function ReviewsPage() {
             <div className="divide-y divide-gray-100">
               <div className="px-3 py-2">
                 {review.photo && (
-                  <img src={review.photo} alt="" className="mb-2 h-12 w-12 rounded-md object-cover" />
+                  <img loading="lazy" decoding="async" src={review.photo} alt="" className="mb-2 h-12 w-12 rounded-md object-cover" />
                 )}
                 <div className="font-bold text-base">{review.name}</div>
                 <div className="text-xs text-muted-foreground">{review.email}</div>
@@ -465,10 +453,10 @@ export default function ReviewsPage() {
               </div>
             </div>
             <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2 flex-wrap">
-              {!review.approved && <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => handleApprove(review)}><Check className="h-3 w-3 mr-1" />Approve</Button>}
-              {review.approved && <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => handleReject(review)}><X className="h-3 w-3 mr-1" />Reject</Button>}
-              <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => handleEdit(review)}><Edit className="h-3 w-3 mr-1" />Edit</Button>
-              <Button size="sm" variant="destructive" className="h-8 text-xs ml-auto" onClick={() => handleDelete(review)}><Trash2 className="h-3 w-3 mr-1" />Delete</Button>
+              {!review.approved && <RowAction icon={Check} label="Approve" onClick={() => handleApprove(review)} />}
+              {review.approved && <RowAction icon={X} label="Reject" onClick={() => handleReject(review)} />}
+              <RowAction icon={Edit} label="Edit" onClick={() => handleEdit(review)} />
+              <RowAction icon={Trash2} label="Delete" tone="danger" className="ml-auto" onClick={() => handleDelete(review)} />
             </div>
           </div>
         ))}

@@ -1,8 +1,12 @@
 "use client";
 
+import { useList } from "@/hooks/use-list";
+import { optimisticRemove } from "@/lib/optimistic";
+import { searchText, useSearch } from "@/hooks/use-search";
+import { PageSkeleton } from "@/components/ui/skeletons";
 import { shrinkImage } from "@/lib/shrink-image";
 import { apiFetch } from "@/lib/api-fetch";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -33,9 +37,15 @@ import {
   Upload,
   Loader2,
   List as ListIcon,
+  Image as ImageIcon,
+  Tag,
+  CalendarDays,
 } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { RowAction } from "@/components/ui/row-action";
+import { StatCard } from "@/components/ui/stat-card";
+import { firstOf, trendOf } from "@/lib/trend";
 
 interface Photo {
   _id: string;
@@ -53,9 +63,7 @@ interface Photo {
 }
 
 export default function PhotoGalleriesPage() {
-  const [photos, setPhotos] = useState<Photo[]>([]);
-  const [filteredPhotos, setFilteredPhotos] = useState<Photo[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { rows: photos, setRows: setPhotos, ready } = useList<Photo>("/api/photos");
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -80,71 +88,17 @@ export default function PhotoGalleriesPage() {
   const categories = [...new Set(photos.map((p) => p.category).filter(Boolean))] as string[];
   const [editCategory, setEditCategory] = useState<{ from: string; name: string; ids: string[] } | null>(null);
 
-  useEffect(() => {
-    const loadPhotos = async () => {
-      try {
-        setLoading(true);
-        const token = localStorage.getItem("token");
-        const response = await apiFetch("/api/photos", {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        if (!response.ok) throw new Error("Failed to load photos");
-
-        const data = await response.json();
-        setPhotos(data);
-
-      } catch (error) {
-        console.error("Error loading photos:", error);
-        toast({
-          title: "Error",
-          description: "Failed to load photo galleries",
-          variant: "destructive",
-        });
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadPhotos();
-  }, [toast]);
-
-  useEffect(() => {
-    let filtered = photos;
-
-    if (selectedCategory !== "all") {
-      filtered = filtered.filter((p) => p.category === selectedCategory);
-    }
-
-    if (searchTerm) {
-      filtered = filtered.filter(
-        (p) =>
-          (p.title || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
-          p.description?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          p.category?.toLowerCase().includes(searchTerm.toLowerCase()),
-      );
-    }
-
-    setFilteredPhotos(filtered);
-  }, [photos, searchTerm, selectedCategory]);
+  const foundPhotos = useSearch(photos, (p) => searchText(p.title, p.description, p.category), searchTerm);
+  const filteredPhotos = selectedCategory === "all" ? foundPhotos : foundPhotos.filter((p) => p.category === selectedCategory);
 
   const handleDeletePhoto = async (photoId: string) => {
     if (!confirm("Are you sure you want to delete this photo?")) return;
 
     try {
       const token = localStorage.getItem("token");
-      const response = await apiFetch(`/api/photos/${photoId}`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
-      if (!response.ok) throw new Error("Failed to delete photo");
-
-      setPhotos(photos.filter((p) => p._id !== photoId));
+      await optimisticRemove(setPhotos, (p) => p._id === photoId, () =>
+        apiFetch(`/api/photos/${photoId}`, { method: "DELETE", headers: { Authorization: `Bearer ${token}` } }),
+      );
       toast({
         title: "Success",
         description: "Photo deleted successfully",
@@ -354,14 +308,9 @@ export default function PhotoGalleriesPage() {
       : "N/A",
   };
 
-  if (loading) {
+  if (!ready) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <Grid3x3 className="w-12 h-12 mx-auto mb-4 animate-spin text-primary" />
-          <p className="text-muted-foreground">Loading photo galleries...</p>
-        </div>
-      </div>
+      <PageSkeleton />
     );
   }
 
@@ -388,43 +337,9 @@ export default function PhotoGalleriesPage() {
 
       {}
       <div className="grid gap-4 md:grid-cols-3">
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total Photos
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.total}</div>
-            <p className="text-xs text-muted-foreground mt-1">In gallery</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Categories
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.categories}</div>
-            <p className="text-xs text-muted-foreground mt-1">Photo types</p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Latest Upload
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.latest}</div>
-            <p className="text-xs text-muted-foreground mt-1">
-              Most recent photo
-            </p>
-          </CardContent>
-        </Card>
+        <StatCard icon={ImageIcon} label="Total Photos" value={stats.total} sub="In gallery" trend={trendOf(photos)} loading={!ready} />
+        <StatCard icon={Tag} iconVariant="secondary" label="Categories" value={stats.categories} sub="Photo types" trend={trendOf(firstOf(photos.filter((p) => p.category), (p) => p.category!))} loading={!ready} />
+        <StatCard icon={CalendarDays} label="Latest Upload" value={stats.latest} sub="Most recent photo" loading={!ready} />
       </div>
 
       {}
@@ -539,7 +454,7 @@ export default function PhotoGalleriesPage() {
                     >
                       {}
                       <div className="aspect-square overflow-hidden bg-muted">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={getImageUrl(photo)}
                           alt={photo.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -547,35 +462,19 @@ export default function PhotoGalleriesPage() {
                       </div>
 
                       {}
-                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-wrap content-center items-center justify-center gap-1">
-                        <Button
-                          size="sm"
-                          variant="secondary"
+                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-wrap content-center items-center justify-center gap-2">
+                        <RowAction
+                          icon={Eye}
+                          label="View"
                           onClick={() => {
                             setSelectedPhoto(photo);
                             setShowPreview(true);
                           }}
-                        >
-                          <Eye className="w-4 h-4 mr-1" />
-                          View
-                        </Button>
+                        />
                         {user?.role === "admin" && (
                           <>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="bg-white/10 text-white border-white/20 hover:bg-white/20"
-                              onClick={() => handleOpenEditDialog(photo)}
-                            >
-                              <Edit2 className="w-4 h-4" />
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="destructive"
-                              onClick={() => handleDeletePhoto(photo._id)}
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </Button>
+                            <RowAction icon={Edit2} label="Edit" onClick={() => handleOpenEditDialog(photo)} />
+                            <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeletePhoto(photo._id)} />
                           </>
                         )}
                       </div>
@@ -602,7 +501,7 @@ export default function PhotoGalleriesPage() {
                       >
                         {}
                         <div className="w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden bg-muted">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={getImageUrl(photo)}
                             alt={photo.title}
                             className="w-full h-full object-cover"
@@ -628,32 +527,18 @@ export default function PhotoGalleriesPage() {
 
                         {}
                         <div className="flex gap-2">
-                          <Button
-                            size="sm"
-                            variant="outline"
+                          <RowAction
+                            icon={Eye}
+                            label="View"
                             onClick={() => {
                               setSelectedPhoto(photo);
                               setShowPreview(true);
                             }}
-                          >
-                            <Eye className="w-4 h-4" />
-                          </Button>
+                          />
                           {user?.role === "admin" && (
                             <>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => handleOpenEditDialog(photo)}
-                              >
-                                <Edit2 className="w-4 h-4" />
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="destructive"
-                                onClick={() => handleDeletePhoto(photo._id)}
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
+                              <RowAction icon={Edit2} label="Edit" onClick={() => handleOpenEditDialog(photo)} />
+                              <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeletePhoto(photo._id)} />
                             </>
                           )}
                         </div>
@@ -736,7 +621,7 @@ export default function PhotoGalleriesPage() {
                       key={idx}
                       className="relative aspect-square rounded-lg overflow-hidden bg-muted border group"
                     >
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={pf.preview}
                         alt="Preview"
                         className="w-full h-full object-cover"
@@ -763,7 +648,7 @@ export default function PhotoGalleriesPage() {
                   )}
                   {editingPhoto && pendingFiles.length === 0 && (
                     <div className="relative aspect-square rounded-lg overflow-hidden bg-muted border">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={formData.thumbnailBase64}
                         alt="Current"
                         className="w-full h-full object-cover"
@@ -851,7 +736,7 @@ export default function PhotoGalleriesPage() {
                       onClick={() => setEditCategory({ ...editCategory, ids: on ? editCategory.ids.filter((id) => id !== p._id) : [...editCategory.ids, p._id] })}
                       className={`relative aspect-square overflow-hidden border-2 ${on ? "border-[#024BAB]" : "border-transparent opacity-50"}`}
                     >
-                      <img src={getImageUrl(p)} alt={p.title} className="h-full w-full object-cover" />
+                      <img loading="lazy" decoding="async" src={getImageUrl(p)} alt={p.title} className="h-full w-full object-cover" />
                       {on && <span className="absolute right-0 top-0 bg-[#024BAB] px-1 text-xs font-bold text-white">✓</span>}
                     </button>
                   );
@@ -885,7 +770,7 @@ export default function PhotoGalleriesPage() {
             {selectedPhoto && (
               <div className="space-y-4">
                 <div className="aspect-video relative overflow-hidden rounded-lg bg-muted">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={getImageUrl(selectedPhoto)}
                     alt={selectedPhoto.title}
                     className="w-full h-full object-contain"

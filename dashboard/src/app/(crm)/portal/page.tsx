@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticRemove } from "@/lib/optimistic";
+import { CardListSkeleton, CardGridSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -15,6 +17,7 @@ const sel = "border-2 border-black bg-white px-2 py-2 text-sm font-bold";
 export default function PortalAdminPage() {
   const { toast } = useToast();
   const [assets, setAssets] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [passes, setPasses] = useState<any[]>([]);
   const [projects, setProjects] = useState<any[]>([]);
   const [a, setA] = useState<any>({ type: "stack", name: "", kinds: [], preview: "", code: "" });
@@ -29,7 +32,7 @@ export default function PortalAdminPage() {
     setPasses(Array.isArray(y) ? y : []);
     setProjects(Array.isArray(z) ? z : []);
   };
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load().finally(() => setReady(true)); }, []);
 
   const toggle = (arr: string[], v: string) => (arr.includes(v) ? arr.filter((i) => i !== v) : [...arr, v]);
 
@@ -87,6 +90,7 @@ export default function PortalAdminPage() {
           </div>
         )}
         <div className="space-y-1 pt-2">
+          {!ready && <CardListSkeleton count={2} />}
           {passes.map((x) => (
             <div key={x._id} className="flex flex-wrap items-center gap-3 border-2 border-black p-2 text-sm">
               <b>{projects.find((q) => q._id === x.projectId)?.title ?? x.projectId}</b>
@@ -95,7 +99,7 @@ export default function PortalAdminPage() {
               <span>{x.submittedAt ? "SUBMITTED" : "pending"}</span>
               <span className="text-xs">{Object.entries(x.selections || {}).map(([k, v]) => `${k}: ${assets.find((q) => q._id === v)?.name ?? v}`).join(" · ")}</span>
               {!x.revoked && (
-                <Button size="sm" variant="destructive" className="ml-auto" onClick={async () => { await apiFetch(`/api/portal-passes?id=${x._id}`, { method: "DELETE" }); load(); }}>
+                <Button size="sm" variant="destructive" className="ml-auto" onClick={() => optimisticRemove(setPasses, (p) => p._id === x._id, () => apiFetch(`/api/portal-passes?id=${x._id}`, { method: "DELETE" })).catch((e) => alert(e.message))}>
                   Revoke
                 </Button>
               )}
@@ -130,13 +134,14 @@ export default function PortalAdminPage() {
           <Textarea placeholder="Your code / notes — private, never shown to clients" value={a.code} onChange={(e) => setA({ ...a, code: e.target.value })} />
         </div>
         <Button onClick={addAsset}>{a._id ? "Save" : "Add asset"}</Button>
+        {!ready && <CardGridSkeleton count={3} />}
         <div className="grid gap-2 md:grid-cols-3">
           {assets.map((x) => (
             <div key={x._id} className="border-2 border-black p-2 text-sm">
               <b>{x.name}</b> <span className="text-xs">[{x.type}] {x.kinds?.join("/")}</span>
               <div className="flex gap-2 mt-1">
                 <Button size="sm" variant="outline" onClick={() => { setA(x); scrollTo({ top: document.body.scrollHeight }); }}>Edit</Button>
-                <Button size="sm" variant="destructive" onClick={async () => { await apiFetch(`/api/portal-assets?id=${x._id}`, { method: "DELETE" }); load(); }}>Delete</Button>
+                <Button size="sm" variant="destructive" onClick={() => optimisticRemove(setAssets, (p) => p._id === x._id, () => apiFetch(`/api/portal-assets?id=${x._id}`, { method: "DELETE" })).catch((e) => alert(e.message))}>Delete</Button>
               </div>
             </div>
           ))}

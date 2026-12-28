@@ -1,4 +1,5 @@
 import * as svc from "@/lib/services";
+import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
 import { syncClientSubscription } from "@/lib/product-sync";
 import { writeAuditLog } from "@/lib/audit";
 
@@ -18,7 +19,7 @@ export async function recordPayment(
     if (!invoice) throw new PaymentError("Invoice not found", 404);
 
     const currentPaid = Number(invoice.paidAmount || 0);
-    const totalAmount = Number(invoice.amount || 0) + Number(invoice.tax || 0);
+    const totalAmount = getInvoicePaymentSummary(invoice as any).total;
     const due = Math.max(0, totalAmount - currentPaid);
     if (!(amount > 0) || amount > due) throw new PaymentError(`Payment exceeds invoice balance (Rs.${due})`, 400);
     const newPaid = currentPaid + amount;
@@ -31,8 +32,9 @@ export async function recordPayment(
     }
 
     const invoicesCol = await svc.getCollection("invoices");
-    await invoicesCol.updateOne(
-      { _id: invoice._id },
+    const res = await invoicesCol.updateOne(
+      // only if nobody else recorded a payment since we read it
+      { _id: invoice._id, paidAmount: invoice.paidAmount ?? null } as any,
       {
         $set: {
           paidAmount: newPaid,
@@ -50,6 +52,7 @@ export async function recordPayment(
         } as any,
       },
     );
+    if (!res.modifiedCount) throw new PaymentError("Invoice changed, please try again", 409);
     const paymentsCol = await svc.getCollection("payments");
     await paymentsCol.insertOne({
       invoiceId: String(invoice._id),

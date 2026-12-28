@@ -11,21 +11,38 @@ export async function GET(request: NextRequest) {
   const invoices = await svc.getCollection("invoices");
   const tickets = await svc.getCollection("supportTickets");
   const now = new Date();
-  let rows;
-  if (clientId) {
-    const all = await clients.find({}).toArray();
-    rows = all.filter((client: any) => String(client._id) === clientId || String(client.id) === clientId);
-  } else {
-    rows = await clients.find({}).toArray();
-  }
+  const all = await clients.find({}, { projection: { id: 1, name: 1, brandName: 1, legalName: 1 } }).toArray();
+  const rows = clientId
+    ? all.filter((client: any) => String(client._id) === clientId || String(client.id) === clientId)
+    : all;
+
+  // One query per collection for every client, then grouped here (not three queries per client).
+  const byClient = { clientId: { $in: rows.flatMap((client: any) => [String(client._id), client._id]) } };
+  const [allProjects, allInvoices, allTickets] = await Promise.all([
+    projects.find(byClient, { projection: { clientId: 1, health: 1 } }).toArray(),
+    invoices.find(byClient, { projection: { clientId: 1, dueDate: 1, status: 1, amount: 1, paidAmount: 1 } }).toArray(),
+    tickets.find(byClient, { projection: { clientId: 1, status: 1 } }).toArray(),
+  ]);
+  const group = (docs: any[]) => {
+    const map = new Map<string, any[]>();
+    for (const doc of docs) {
+      const key = String(doc.clientId);
+      const list = map.get(key);
+      if (list) list.push(doc);
+      else map.set(key, [doc]);
+    }
+    return map;
+  };
+  const projectsOf = group(allProjects);
+  const invoicesOf = group(allInvoices);
+  const ticketsOf = group(allTickets);
+
   const result = [];
   for (const client of rows) {
     const id = String(client._id);
-    const [projectRows, invoiceRows, ticketRows] = await Promise.all([
-      projects.find({ clientId: { $in: [id, client._id] } }).toArray(),
-      invoices.find({ clientId: { $in: [id, client._id] } }).toArray(),
-      tickets.find({ clientId: { $in: [id, client._id] } }).toArray(),
-    ]);
+    const projectRows = projectsOf.get(id) ?? [];
+    const invoiceRows = invoicesOf.get(id) ?? [];
+    const ticketRows = ticketsOf.get(id) ?? [];
     let score = 100;
     const overdueBalance = invoiceRows.reduce((sum: number, invoice: any) => {
       if (!invoice.dueDate || !["PAID", "CANCELLED", "CANCELED"].includes(String(invoice.status).toUpperCase())) {

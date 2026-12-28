@@ -1,12 +1,15 @@
 "use client";
 
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { UsageInsights } from "@/components/usage-insights";
+import { WORDS, type ReportProduct } from "@/lib/product-words";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Activity, RefreshCw, Monitor, Smartphone, X } from "lucide-react";
+import { CardTrend, type CardTrendProps } from "@/components/ui/card-trend";
 
 const REFRESH_MS = 30_000;
 const RANGES = ["1h", "24h", "7d", "30d"];
@@ -25,12 +28,15 @@ const ago = (t: string) => {
 };
 const n = (v: number | null | undefined) => (v == null ? "—" : new Intl.NumberFormat("en-IN").format(v));
 
-function Stat({ label, value, sub, tone }: { label: string; value: string; sub?: string; tone?: "bad" | "good" }) {
+function Stat({ label, value, sub, tone, ...graph }: { label: string; value: string; sub?: string; tone?: "bad" | "good" } & CardTrendProps) {
   return (
-    <div className="border-2 border-black p-4 bg-white shadow-[4px_4px_0_0_#000]">
+    <div className="flex flex-wrap items-center gap-3 border-2 border-black p-4 bg-white shadow-[4px_4px_0_0_#000]">
+      <div className="min-w-[96px] max-w-full flex-1">
       <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">{label}</p>
-      <p className={`text-3xl font-black mt-1 ${tone === "bad" ? "text-red-600" : tone === "good" ? "text-green-700" : ""}`}>{value}</p>
-      {sub && <p className="text-xs text-muted-foreground mt-1">{sub}</p>}
+      <p className={`text-2xl sm:text-3xl font-black mt-1 ${tone === "bad" ? "text-red-600" : tone === "good" ? "text-green-700" : ""}`}>{value}</p>
+      {sub && <p className="text-xs text-muted-foreground mt-1 w-0 min-w-full">{sub}</p>}
+      </div>
+      <CardTrend {...graph} />
     </div>
   );
 }
@@ -39,8 +45,9 @@ export function ProductMetrics({ product, title }: { product: string; title: str
   const [platform, setPlatform] = useState<"web" | "app">("web");
   const [range, setRange] = useState("24h");
   const [liveMin, setLiveMin] = useState("10");
-  // Nest HR has one custom window (any number of minutes / hours / days) instead of the two preset rows.
-  const single = product === "hrms";
+  // Nest HR and Nest Leads have one custom window (any number of minutes / hours / days) instead of the two preset rows.
+  const single = product in WORDS;
+  const act = WORDS[(single ? product : "hrms") as ReportProduct].activity;
   const [view, setView] = useState<"live" | "insights">("live"); // insights: Nest HR only so far
   const [amount, setAmount] = useState("24");
   const [unit, setUnit] = useState("60"); // minutes per unit
@@ -80,6 +87,9 @@ export function ProductMetrics({ product, title }: { product: string; title: str
   const setFilter = (k: string, v: string) => setFilters((f) => ({ ...f, [k]: v }));
   const clearFilter = (k: string) => setFilters(({ [k]: _, ...rest }) => rest);
   const a = data?.api;
+  // only the page's standard view is saved, or a filter would mix other numbers into the graph
+  const standard = !Object.keys(filters).length && (single ? windowMin === 1440 : range === "24h" && liveMin === "10");
+  const daily = (name: string, value: number | null | undefined): CardTrendProps["history"] => [`${platform}-${name}`, standard ? value : null];
   const u = data?.users;
 
   return (
@@ -94,7 +104,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
         {view === "live" && <Button variant="outline" size="sm" onClick={load} className="border-2 border-black font-bold w-fit"><RefreshCw className="w-4 h-4 mr-1" /> Refresh</Button>}
       </div>
 
-      {single && (
+      {product === "hrms" && (
         <div className="flex border-2 border-black w-fit">
           {([["live", "Live"], ["insights", "Behaviour, retention & marketing"]] as const).map(([k, label]) => (
             <button key={k} onClick={() => setView(k)} aria-pressed={view === k} className={`px-4 py-2 text-sm font-black ${view === k ? "bg-black text-white" : "bg-white"}`}>{label}</button>
@@ -137,7 +147,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
         )}
       </div>
 
-      {loading && <p className="text-sm font-bold">Loading…</p>}
+      {loading && !data && <DashboardSkeleton />}
       {error && (
         <div className="border-2 border-red-400 bg-red-50 p-4 text-sm font-bold text-red-700">{error}</div>
       )}
@@ -160,13 +170,13 @@ export function ProductMetrics({ product, title }: { product: string; title: str
           {data.activity && (
             <Card className="border-2 border-black">
               <CardHeader>
-                <CardTitle className="font-black text-lg">Attendance activity by company (last {windowLabel}) · {data.activity.filter((c: any) => c.marked > 0).length} of {data.activity.length} active</CardTitle>
-                <p className="text-xs text-muted-foreground font-bold">Active = at least one employee checked in or out in this window. Employees = everyone except super admins. Covers web and app together.</p>
+                <CardTitle className="font-black text-lg">{act.title} (last {windowLabel}) · {data.activity.filter((c: any) => c.marked > 0).length} of {data.activity.length} active</CardTitle>
+                <p className="text-xs text-muted-foreground font-bold">{act.note}</p>
               </CardHeader>
               <CardContent className="overflow-auto max-h-[32rem]">
                 <Table>
                   <TableHeader><TableRow>
-                    {["Company", "Super admin", "Marked attendance", "Last marked", "Admin last login", "Usage"].map((h) => (
+                    {["Company", "Super admin", ...(act.newLeads ? [act.newLeads] : []), act.marked, act.last, "Admin last login", "Usage"].map((h) => (
                       <TableHead key={h} className="font-black text-xs uppercase whitespace-nowrap">{h}</TableHead>
                     ))}
                   </TableRow></TableHeader>
@@ -175,6 +185,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
                       <TableRow key={c.id} className="text-xs">
                         <TableCell className="font-black">{c.company}</TableCell>
                         <TableCell>{c.superAdmin ?? "—"}<span className="block text-muted-foreground">{c.email}</span></TableCell>
+                        {act.newLeads && <TableCell>{n(c.newLeads)}</TableCell>}
                         <TableCell className="font-black">{c.marked} of {c.employees}</TableCell>
                         <TableCell>{c.lastMarked ? new Date(c.lastMarked).toLocaleString("en-IN") : "—"}</TableCell>
                         <TableCell>{c.adminLastLogin ? new Date(c.adminLastLogin).toLocaleString("en-IN") : "—"}</TableCell>
@@ -230,14 +241,14 @@ export function ProductMetrics({ product, title }: { product: string; title: str
           </Card>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <Stat label="Active now" value={n(u.activeNow)} sub="last 5 minutes" tone="good" />
-            <Stat label="Active 24h / 7d / 30d" value={`${n(u.active24h)} / ${n(u.active7d)} / ${n(u.active30d)}`} />
-            <Stat label="Total users" value={n(u.total)} sub="all platforms" />
-            <Stat label="Inactive (30d)" value={n(u.inactive30d)} sub="no activity on this platform" />
-            <Stat label="API success rate" value={a.successRate == null ? "—" : `${a.successRate}%`} sub={`${n(a.requests24h)} requests in 24h`} tone={a.successRate != null && a.successRate < 98 ? "bad" : "good"} />
-            <Stat label="Avg response" value={a.avgMs == null ? "—" : `${n(a.avgMs)} ms`} sub={`${n(a.slowOver1s)} slower than 1 s`} />
-            <Stat label="Server errors (5xx)" value={n(a.serverErrors)} sub={`${n(a.clientErrors)} client errors (4xx)`} tone={a.serverErrors > 0 ? "bad" : undefined} />
-            <Stat label="Crashes / errors 24h" value={n(data.crashes.last24h)} tone={data.crashes.last24h > 0 ? "bad" : "good"} />
+            <Stat label="Active now" history={daily("active-now", u.activeNow)} value={n(u.activeNow)} sub="last 5 minutes" tone="good" />
+            <Stat label="Active 24h / 7d / 30d" history={daily("active-24h", u.active24h)} value={`${n(u.active24h)} / ${n(u.active7d)} / ${n(u.active30d)}`} />
+            <Stat label="Total users" history={daily("users", u.total)} value={n(u.total)} sub="all platforms" />
+            <Stat label="Inactive (30d)" upIsBad history={daily("inactive", u.inactive30d)} value={n(u.inactive30d)} sub="no activity on this platform" />
+            <Stat label="API success rate" history={daily("success-rate", a.successRate)} value={a.successRate == null ? "—" : `${a.successRate}%`} sub={`${n(a.requests24h)} requests in 24h`} tone={a.successRate != null && a.successRate < 98 ? "bad" : "good"} />
+            <Stat label="Avg response" upIsBad history={daily("response-ms", a.avgMs)} value={a.avgMs == null ? "—" : `${n(a.avgMs)} ms`} sub={`${n(a.slowOver1s)} slower than 1 s`} />
+            <Stat label="Server errors (5xx)" upIsBad history={daily("server-errors", a.serverErrors)} value={n(a.serverErrors)} sub={`${n(a.clientErrors)} client errors (4xx)`} tone={a.serverErrors > 0 ? "bad" : undefined} />
+            <Stat label="Crashes / errors 24h" upIsBad history={daily("crashes", data.crashes.last24h)} value={n(data.crashes.last24h)} tone={data.crashes.last24h > 0 ? "bad" : "good"} />
           </div>
 
           <Card className="border-2 border-black">

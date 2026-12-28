@@ -1,3 +1,4 @@
+import { getWhatsAppTemplates, invalidateCached } from "@/lib/cached-data";
 import { requireAuth } from "@/lib/require-auth";
 import { NextRequest, NextResponse } from "next/server";
 import getDb from "@/lib/mongodb";
@@ -9,25 +10,13 @@ export async function GET(req: NextRequest) {
   const auth = requireAuth(req);
   if (auth.error) return auth.error;
   try {
-    const db = await getDb();
     const { searchParams } = new URL(req.url);
     const category = searchParams.get("category");
     const status = searchParams.get("status");
 
-    const query: Record<string, string> = {};
-    if (category && category !== "all") query.category = category;
-    if (status && status !== "all") query.status = status;
-
-    const templates = await db
-      .collection(COLLECTION)
-      .find(query)
-      .sort({ createdAt: -1 })
-      .toArray();
-
-    const serialized = templates.map((t) => ({
-      ...t,
-      _id: t._id.toString(),
-    }));
+    const serialized = (await getWhatsAppTemplates())
+      .filter((t) => (!category || category === "all" || t.category === category) && (!status || status === "all" || t.status === status))
+      .map((t) => ({ ...t, _id: String(t._id) }));
 
     return NextResponse.json(serialized);
   } catch (err: any) {
@@ -98,6 +87,7 @@ export async function POST(req: NextRequest) {
     };
 
     const result = await db.collection(COLLECTION).insertOne(doc);
+    invalidateCached(COLLECTION);
     return NextResponse.json(
       { ...doc, _id: result.insertedId.toString() },
       { status: 201 },

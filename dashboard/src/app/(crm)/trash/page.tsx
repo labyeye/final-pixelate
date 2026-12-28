@@ -1,5 +1,7 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState, useMemo } from "react";
 import { useAuth } from "@/hooks/use-auth";
@@ -34,6 +36,7 @@ import {
   Filter,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { RowAction } from "@/components/ui/row-action";
 
 type TrashItem = {
   _id: string;
@@ -67,6 +70,11 @@ const COLLECTION_META: Record<
     label: "Quotation",
     colour: "bg-purple-100 text-purple-800",
     summary: (d) => d.quotationNo ?? d.id ?? "—",
+  },
+  social_plans: {
+    label: "Social Plan",
+    colour: "bg-orange-100 text-orange-800",
+    summary: (d) => [d.planId, d.title].filter(Boolean).join(" · ") || "—",
   },
   projects: {
     label: "Project",
@@ -197,24 +205,15 @@ export default function TrashPage() {
     return cols;
   }, [items]);
 
-  const filtered = useMemo(() => {
-    let list = items;
-    if (filterCol !== "all")
-      list = list.filter((i) => i.originalCollection === filterCol);
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      list = list.filter((i) => {
-        const meta = getMeta(i.originalCollection);
-        const summary = meta.summary(i.document).toLowerCase();
-        return (
-          summary.includes(q) ||
-          i.collectionLabel.toLowerCase().includes(q) ||
-          i.originalCollection.toLowerCase().includes(q)
-        );
-      });
-    }
-    return list;
-  }, [items, filterCol, search]);
+  const found = useSearch(
+    items,
+    (i) => searchText(getMeta(i.originalCollection).summary(i.document), i.collectionLabel, i.originalCollection),
+    search,
+  );
+  const filtered = useMemo(
+    () => (filterCol === "all" ? found : found.filter((i) => i.originalCollection === filterCol)),
+    [found, filterCol],
+  );
 
   const handleRestore = async (item: TrashItem) => {
     const id = String(item._id);
@@ -416,9 +415,7 @@ export default function TrashPage() {
 
       {}
       {loading ? (
-        <div className="py-20 text-center text-muted-foreground font-semibold animate-pulse">
-          Loading trash…
-        </div>
+        <CardListSkeleton count={6} />
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4 border-2 border-dashed border-black/20 rounded-xl">
           <Inbox className="w-14 h-14 text-muted-foreground/40" />
@@ -518,28 +515,11 @@ export default function TrashPage() {
                     {}
                     <TableCell className="py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="border-2 border-black font-bold gap-1.5 hover:bg-primary hover:text-primary-foreground"
-                          disabled={isRestoring || isDeleting}
-                          onClick={() => handleRestore(item)}
-                        >
-                          <RotateCcw className="w-3.5 h-3.5" />
-                          {isRestoring ? "Restoring…" : "Restore"}
-                        </Button>
+                        <RowAction icon={RotateCcw} label="Restore" busy={isRestoring} disabled={isRestoring || isDeleting} onClick={() => handleRestore(item)} />
 
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button
-                              size="sm"
-                              variant="destructive"
-                              className="font-bold gap-1.5"
-                              disabled={isRestoring || isDeleting}
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                              {isDeleting ? "Deleting…" : "Delete Forever"}
-                            </Button>
+                            <RowAction icon={Trash2} label="Delete forever" tone="danger" busy={isDeleting} disabled={isRestoring || isDeleting} />
                           </AlertDialogTrigger>
                           <AlertDialogContent className="border-2 border-black">
                             <AlertDialogHeader>
@@ -612,14 +592,10 @@ export default function TrashPage() {
                   </div>}
                 </div>
                 <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2">
-                  <Button size="sm" variant="outline" className="border-2 border-black font-bold h-8 text-xs gap-1" disabled={isRestoring || isDeleting} onClick={() => handleRestore(item)}>
-                    <RotateCcw className="w-3 h-3" />{isRestoring ? "Restoring…" : "Restore"}
-                  </Button>
+                  <RowAction icon={RotateCcw} label="Restore" busy={isRestoring} disabled={isRestoring || isDeleting} onClick={() => handleRestore(item)} />
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button size="sm" variant="destructive" className="font-bold h-8 text-xs gap-1 ml-auto" disabled={isRestoring || isDeleting}>
-                        <Trash2 className="w-3 h-3" />{isDeleting ? "Deleting…" : "Delete Forever"}
-                      </Button>
+                      <RowAction icon={Trash2} label="Delete forever" tone="danger" busy={isDeleting} disabled={isRestoring || isDeleting} className="ml-auto" />
                     </AlertDialogTrigger>
                     <AlertDialogContent className="border-2 border-black">
                       <AlertDialogHeader>

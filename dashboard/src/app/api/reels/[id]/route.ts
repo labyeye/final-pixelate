@@ -1,3 +1,5 @@
+import { mediaChanged } from "@/lib/media-cache";
+import { requireAuth } from "@/lib/require-auth";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { ObjectId } from "mongodb";
@@ -33,6 +35,8 @@ export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
     const { id } = await params;
     const body = await request.json();
@@ -47,6 +51,7 @@ export async function PUT(
         { error: "update failed" },
         { status: 500, headers: CORS },
       );
+    mediaChanged("reels");
     const updated = await col.findOne({ _id: new ObjectId(id) });
     return NextResponse.json(updated, { headers: CORS });
   } catch (e: any) {
@@ -61,6 +66,8 @@ export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
     const { id } = await params;
     const ok = await svc.softDeleteById("reels", id);
@@ -69,6 +76,7 @@ export async function DELETE(
         { error: "delete failed" },
         { status: 500, headers: CORS },
       );
+    mediaChanged("reels");
     return NextResponse.json({ success: true }, { headers: CORS });
   } catch (e: any) {
     return NextResponse.json(

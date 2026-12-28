@@ -1,4 +1,5 @@
 (async () => {})();
+import { pageOf, withMore } from "@/lib/page-of";
 import { creator } from "@/lib/created-by";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
@@ -13,15 +14,19 @@ export async function GET(request: Request) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
   try {
+    const me = auth.decoded as any;
+    // a client login sees only its own rows, picked below, so it reads in one part
+    const { skip, limit } = me.role === "client" ? { skip: 0, limit: 0 } : pageOf(request);
     const [col, clientCol, usersCol] = await Promise.all([
       svc.getCollection("projects"),
       svc.getCollection("clients"),
       svc.getCollection("users"),
     ]);
     const [items, clients, teamMembers] = await Promise.all([
-      col.find().sort({ createdAt: -1, _id: -1 }).toArray(),
-      clientCol.find().toArray(),
-      usersCol.find({ jobRole: { $exists: true } }).toArray(),
+      // brandLogo is base64 (MBs per project): the list never shows it, edit loads it via /api/projects/[id]
+      col.find({}, { projection: { brandLogo: 0 } }).sort({ createdAt: -1, _id: -1 }).skip(skip).limit(limit).toArray(),
+      clientCol.find({}, { projection: { name: 1 } }).toArray(),
+      usersCol.find({ jobRole: { $exists: true } }, { projection: { name: 1 } }).toArray(),
     ]);
 
     const enrichedItems = items.map((project) => {
@@ -56,12 +61,16 @@ export async function GET(request: Request) {
       return enriched;
     });
 
-    const me = auth.decoded as any;
-    const visible = me.role === "client" ? enrichedItems.filter((p: any) => me.clientId && String(p.clientId) === String(me.clientId)) : enrichedItems;
+    const visible = me.role === "client"
+      ? enrichedItems
+          .filter((p: any) => me.clientId && String(p.clientId) === String(me.clientId))
+          // team, payouts and internal notes are not for the client
+          .map(({ assignees, workflowSteps, createdBy, ...p }: any) => p)
+      : enrichedItems;
 
-    return NextResponse.json(visible, {
+    return withMore(NextResponse.json(visible, {
       headers: { "Cache-Control": "private, max-age=30, stale-while-revalidate=60" },
-    });
+    }), items.length, limit);
   } catch (e: any) {
     console.error("GET /api/projects error:", e);
     return NextResponse.json(

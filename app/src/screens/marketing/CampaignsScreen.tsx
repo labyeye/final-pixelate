@@ -61,15 +61,15 @@ const CampaignsScreen = () => {
         <View style={styles.statsRow}>
           <View style={[styles.statBox, { backgroundColor: Colors.primary }]}>
             <Text style={styles.statValue}>{totalSent}</Text>
-            <Text style={styles.statLabel}>SENT</Text>
+            <Text style={styles.statLabel}>Sent</Text>
           </View>
           <View style={[styles.statBox, { backgroundColor: Colors.success }]}>
             <Text style={styles.statValue}>{totalDelivered}</Text>
-            <Text style={styles.statLabel}>DELIVERED</Text>
+            <Text style={styles.statLabel}>Delivered</Text>
           </View>
           <View style={[styles.statBox, { backgroundColor: Colors.secondary }]}>
             <Text style={styles.statValue}>{totalRead}</Text>
-            <Text style={styles.statLabel}>READ</Text>
+            <Text style={styles.statLabel}>Read</Text>
           </View>
         </View>
 
@@ -96,7 +96,6 @@ const CampaignsScreen = () => {
             <Card
               style={[
                 styles.card,
-                { borderLeftColor: '#25D366', borderLeftWidth: 4 },
               ]}
               shadow="sm"
             >

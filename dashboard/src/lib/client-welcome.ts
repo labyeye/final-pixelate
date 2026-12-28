@@ -47,3 +47,34 @@ export async function sendClientWelcome(quote: any, opts: { reset?: boolean } = 
   }
   return `email ${r.email}, whatsapp ${r.whatsapp}${letter}`;
 }
+
+/** Runs when a client is added: portal login (the typed one, else generated) + envelope welcome mail. */
+export async function welcomeNewClient(client: any, loginEmail?: string, loginPassword?: string): Promise<{ userId?: string; loginEmail?: string; welcome: string }> {
+  const to = String(loginEmail || client.email || "").trim();
+  if (!/^\S+@\S+\.\S+$/.test(to)) return { welcome: "No welcome mail: the client has no email." };
+  if (await svc.getUserByEmail(to)) return { welcome: `No login or welcome mail: ${to} already has a login.` };
+  const base = (process.env.NEXT_PUBLIC_APP_URL || "").replace(/\/$/, "");
+  // without the site address the mail's links are dead, and a generated password would be lost
+  if (!base && !loginPassword) return { welcome: "No login or welcome mail: NEXT_PUBLIC_APP_URL is not set." };
+
+  const cid = String(client._id ?? client.id);
+  const password = loginPassword || genPassword();
+  const user = await svc.createUser({ name: client.name, email: to, password, role: "client", clientId: cid });
+  const userId = String(user._id);
+  await svc.updateById("clients", cid, { userId, loginEmail: to });
+  if (!base) return { userId, loginEmail: to, welcome: "Login created, but no mail: NEXT_PUBLIC_APP_URL is not set." };
+
+  // the client and login are already saved, so a mail problem must not fail the request
+  const result = await sendWelcome({
+    productId: "portal",
+    product: "Client Portal",
+    name: client.contactPerson || client.name || "there",
+    company: client.businessName || client.gstCompanyName || undefined,
+    email: to,
+    phone: String(client.phone || ""),
+    password,
+    web: `${base}/login`,
+    mailOnly: true,
+  }).then((r) => r.email, (e: Error) => `failed: ${e.message}`);
+  return { userId, loginEmail: to, welcome: result === "sent" ? `Welcome mail sent to ${to}.` : `Welcome mail ${result}` };
+}

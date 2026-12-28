@@ -1,0 +1,154 @@
+{
+  "name": "Howrah",
+  "profile": [
+    "Howrah sits across the Hooghly from Kolkata and is home to Howrah Station, one of India's busiest railway stations, and the Howrah Bridge. It has been an engineering and foundry centre for more than a century, with small and medium units in Liluah, Belur, Bally and the industrial belt producing castings, machine parts and fabricated goods.",
+    "Howrah's economy now also includes the Mangalahat garment market, one of eastern India's largest wholesale cloth markets, the Dhulagarh and Uluberia industrial areas, logistics hubs along NH-16, and growing residential areas in Santragachi and Domjur. Belur Math, the headquarters of the Ramakrishna Mission, draws visitors from around the world.",
+    "Howrah's businesses work across a district that stretches from the dense city around Howrah Maidan and Shibpur to industrial Bally and Liluah and the semi-rural belt of Uluberia, Amta and Bagnan. The Vidyasagar Setu and Howrah Bridge link it to Kolkata, and Howrah Station brings in traders from Bihar, Jharkhand and Odisha every day. Many Howrah firms are second or third-generation family businesses now moving from paper ledgers to digital systems."
+  ],
+  "sectors": [
+    "Engineering & foundries",
+    "Garment wholesale",
+    "Logistics",
+    "Manufacturing",
+    "Retail",
+    "Education"
+  ],
+  "areas": [
+    "Howrah Maidan",
+    "Shibpur",
+    "Liluah",
+    "Belur",
+    "Bally",
+    "Santragachi",
+    "Domjur",
+    "Uluberia",
+    "Dhulagarh",
+    "Mangalahat"
+  ],
+  "nearby": ["kolkata", "hooghly", "barasat", "kharagpur"],
+  "visit_faq": [
+    "Do you work with Howrah businesses remotely?",
+    "Yes. Howrah projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Howrah's foundries and engineering units sell to buyers across India, while Mangalahat garment wholesalers sell to retailers across eastern India. We build B2B websites with products, machines, certifications and RFQ forms, wholesale catalogue sites with WhatsApp ordering, and sites for schools and clinics.",
+      "faq": [
+        "Can a Howrah foundry get B2B enquiries through its website?",
+        "Yes. A site showing castings, capacity, quality certifications and past clients, with SEO for product keywords, brings enquiries from buyers across India."
+      ]
+    },
+    "app-development": {
+      "angle": "Howrah wholesalers and manufacturers use apps for orders, catalogues and field work. We build B2B ordering apps for Mangalahat traders and their retailers, maintenance and inspection apps for factories, and apps for schools and clinics.",
+      "faq": [
+        "Can Mangalahat wholesalers take orders through an app?",
+        "Yes. Retailers browse catalogues, place orders and see dues, and the wholesaler manages orders and dispatch."
+      ]
+    },
+    "software-development": {
+      "angle": "Howrah foundries and engineering units manage job orders, pattern records, production, quality and dispatch. We build custom production, inventory and order-tracking software for these units.",
+      "faq": [
+        "Can you build job-order tracking software for a Howrah engineering unit?",
+        "Yes. We track orders, drawings, production stages, quality checks and dispatch."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Howrah businesses need visibility with buyers outside Bengal and with local customers. We run SEO, Google Ads, Meta ads and IndiaMART optimisation for manufacturers and wholesalers, and local campaigns for retail and services.",
+      "faq": [
+        "Can digital marketing help Howrah manufacturers find buyers?",
+        "Yes. SEO, search ads and B2B portals bring enquiries from across India."
+      ]
+    },
+    "content-creation": {
+      "angle": "Howrah content can show its factories, Howrah Bridge, Belur Math and the riverside. We shoot factory videos, product shoots, reels and testimonials.",
+      "faq": [
+        "Can you shoot product catalogues for Mangalahat garment sellers?",
+        "Yes. We shoot garments for catalogues, WhatsApp and online stores."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Howrah users include factory supervisors, wholesale retailers and families. We design simple, bilingual interfaces in Bengali and English.",
+      "faq": [
+        "Do you design apps for retailers who prefer Bengali?",
+        "Yes. Bengali interfaces with clear, simple flows."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Howrah manufacturers and wholesalers need websites that stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you keep catalogues updated on a Howrah website?",
+        "Yes. We update products, prices and photos regularly."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Howrah's schools serve families in Shibpur, Bally, Liluah, Santragachi and Domjur, and many parents commute to Kolkata for work and want updates on their phones. Our school software manages admissions, fees, attendance, exams, report cards and bus routes, and keeps parents informed in Bengali and English.",
+      "faq": [
+        "Can Howrah schools share updates with working parents?",
+        "Yes. Attendance, homework, fees and notices go to parents through the app."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Howrah coaching centres prepare students for JEE, NEET, WBJEE, WBCS and banking exams, and IIEST Shibpur gives the area a strong engineering tradition. Our academy software manages enquiries, batches, fees, attendance and tests, and shares results with parents.",
+      "faq": [
+        "Can Howrah coaching centres run regular tests?",
+        "Yes. Tests, results and rankings are managed in the software."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Howrah clinics serve industrial workers, garment traders and families across the district. Our clinic software manages appointments, token queues, records, prescriptions and billing, and sends follow-up reminders.",
+      "faq": [
+        "Can Howrah clinics manage walk-in queues?",
+        "Yes. A token system manages walk-ins, and records are saved for follow-ups."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Howrah's gyms serve young professionals commuting to Kolkata, students and factory staff. Our gym software manages memberships, renewals, payments and attendance from a phone, and sends reminders before plans lapse.",
+      "faq": [
+        "Can Howrah gyms send renewal reminders?",
+        "Yes. Reminders go automatically by SMS or WhatsApp."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Howrah hotels near the station host travellers between trains, garment buyers visiting Mangalahat and visitors to Belur Math. Our hotel software handles short stays, hourly bookings where allowed, OTA sync, GST billing and housekeeping.",
+      "faq": [
+        "Can Howrah station-area hotels manage short stays?",
+        "Yes. Short and flexible stays are supported, with quick check-ins."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Howrah serve students preparing for WBCS, SSC, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Howrah reading rooms collect fees by UPI?",
+        "Yes. UPI payments and reminders are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Howrah transporters carry engineering goods, garments and goods from warehouses along NH-16 to destinations across India. Our transport software records consignments, trips, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can Howrah transporters track consignments?",
+        "Yes. Each consignment is tracked from booking to delivery and payment."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Howrah foundries and factories employ shift and contract workers. Our attendance software supports biometric devices, shifts, overtime and payroll reports.",
+      "faq": [
+        "Can Howrah foundries track overtime?",
+        "Yes. Overtime is calculated automatically by shift."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Howrah distributors supply kirana shops across the district, from Bally to Uluberia. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Howrah distributors track salesman orders?",
+        "Yes. Orders and collections are visible daily for each salesman."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Howrah manufacturers and wholesalers get enquiries from IndiaMART, calls and WhatsApp. Our lead management software organises enquiries, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can Howrah suppliers track IndiaMART leads?",
+        "Yes. IndiaMART leads are captured and followed up automatically."
+      ]
+    }
+  }
+}

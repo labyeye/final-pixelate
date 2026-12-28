@@ -1,11 +1,17 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
+import { useToast } from "@/hooks/use-toast";
+import { optimisticRemove } from "@/lib/optimistic";
+import { searchText, useSearch } from "@/hooks/use-search";
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ExportMenu, FilterMenu } from "@/components/ui/toolbar-menus";
 import { useAuth } from "@/hooks/use-auth";
 import { apiFetch } from "@/lib/api-fetch";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import type { Client } from "@/lib/data";
 import { clientStatusColors, clientStatuses } from "@/lib/constants";
@@ -32,6 +38,8 @@ import { AddClientDialog } from "@/components/clients/add-client-dialog";
 import Link from "next/link";
 import { ClientLogo } from "@/components/clients/client-logo";
 import { StatCard } from "@/components/ui/stat-card";
+import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 function SuccessModal({ message }: { message: string }) {
   return (
@@ -74,7 +82,8 @@ function SuccessModal({ message }: { message: string }) {
 export default function ClientsPage() {
   const { user } = useAuth();
   const router = useRouter();
-  const [clients, setClients] = useState<Client[]>([]);
+  const { toast } = useToast();
+  const { rows: clients, setRows: setClients, ready, complete, loadingMore } = useList<Client>("/api/clients");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingClient, setEditingClient] = useState<Client | null>(null);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -86,25 +95,8 @@ export default function ClientsPage() {
 
   const showSuccess = (msg: string) => {
     setSuccessMessage(msg);
-    setTimeout(() => setSuccessMessage(null), 2000);
+    setTimeout(() => setSuccessMessage(null), 8000);
   };
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const res = await apiFetch("/api/clients");
-        if (!res.ok) throw new Error(`Failed: ${res.status}`);
-        const items = await res.json();
-        if (mounted) setClients(items as Client[]);
-      } catch (err) {
-        console.error("Failed to load clients", err);
-      }
-    })();
-    return () => {
-      mounted = false;
-    };
-  }, []);
 
   const allTags = useMemo(() => {
     const tagSet = new Set<string>();
@@ -112,25 +104,14 @@ export default function ClientsPage() {
     return Array.from(tagSet).sort();
   }, [clients]);
 
-  const filtered = useMemo(() => {
-    return clients.filter((c) => {
-      if (search) {
-        const q = search.toLowerCase();
-        const match = [
-          c.name,
-          c.email,
-          c.phone,
-          c.city,
-          c.state,
-          c.gstNumber,
-        ].some((f) => f && String(f).toLowerCase().includes(q));
-        if (!match) return false;
-      }
-      if (statusFilter && (c.status || "active") !== statusFilter) return false;
-      if (tagFilter && !(c.tags || []).includes(tagFilter)) return false;
-      return true;
-    });
-  }, [clients, search, statusFilter, tagFilter]);
+  const found = useSearch(clients, (c) => searchText(c.name, c.email, c.phone, c.city, c.state, c.gstNumber), search);
+  const filtered = useMemo(
+    () =>
+      found.filter(
+        (c) => (!statusFilter || (c.status || "active") === statusFilter) && (!tagFilter || (c.tags || []).includes(tagFilter)),
+      ),
+    [found, statusFilter, tagFilter],
+  );
 
   const active = clients.filter(
     (c) => (c.status || "active") === "active",
@@ -149,7 +130,7 @@ export default function ClientsPage() {
       if (!res.ok) throw new Error(`Failed: ${res.status}`);
       const newClient = await res.json();
       setClients((prev) => [...prev, newClient as Client]);
-      showSuccess("Client created!");
+      showSuccess(["Client created!", (newClient as any).welcome].filter(Boolean).join(" "));
     } catch (err) {
       console.error("Failed to add client", err);
       throw err;
@@ -160,11 +141,10 @@ export default function ClientsPage() {
     if (!window.confirm(`Delete "${client.name}"?`)) return;
     try {
       const id = client._id ?? client.id;
-      const res = await apiFetch(`/api/clients/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error(`Failed: ${res.status}`);
-      setClients((prev) => prev.filter((c) => (c._id ?? c.id) !== id));
+      await optimisticRemove(setClients, (c) => (c._id ?? c.id) === id, () => apiFetch(`/api/clients/${id}`, { method: "DELETE" }));
     } catch (err) {
       console.error("Failed to delete client", err);
+      toast({ title: "Client not deleted", description: err instanceof Error ? err.message : undefined, variant: "destructive" });
     }
   };
 
@@ -247,24 +227,27 @@ export default function ClientsPage() {
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Clients</h1>
           <p className="text-muted-foreground text-lg">
-            {filtered.length} of {clients.length} clients
+            {complete ? `${filtered.length} of ${clients.length} clients` : "Your client list"}
           </p>
         </div>
       </header>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Active", value: active, icon: UserCheck, sub: `${clients.length} total`, filter: "active" },
-          { label: "Prospect", value: prospect, icon: TrendingUp, sub: "in pipeline", filter: "prospect" },
-          { label: "Inactive", value: inactive, icon: Users, sub: "paused", filter: "inactive" },
-          { label: "Churned", value: churned, icon: UserX, sub: "lost", filter: "churned" },
-        ].map(({ label, value, icon, sub, filter }, i) => (
+          { label: "Active", value: active, icon: UserCheck, sub: `${clients.length} total`, filter: "active", upIsBad: false },
+          { label: "Prospect", value: prospect, icon: TrendingUp, sub: "in pipeline", filter: "prospect", upIsBad: false },
+          { label: "Inactive", value: inactive, icon: Users, sub: "paused", filter: "inactive", upIsBad: true },
+          { label: "Churned", value: churned, icon: UserX, sub: "lost", filter: "churned", upIsBad: true },
+        ].map(({ label, value, icon, sub, filter, upIsBad }, i) => (
           <button key={label} onClick={() => setStatusFilter(statusFilter === filter ? "" : filter)} className="text-left">
             <StatCard
               icon={icon}
               label={label}
               value={value}
               sub={sub}
+              loading={!complete}
+              trend={trendOf(clients.filter((c) => (c.status || "active") === filter))}
+              upIsBad={upIsBad}
               iconVariant={i % 2 === 0 ? "primary" : "secondary"}
               className={statusFilter === filter ? "ring-2 ring-black" : ""}
             />
@@ -334,7 +317,7 @@ export default function ClientsPage() {
 
       {}
       <div className="hidden md:block border-2 border-black bg-white overflow-auto">
-        <table className="w-full text-sm">
+        <table className="one-line w-full text-sm">
           <thead>
             <tr className="border-b-2 border-black bg-[#024BAB]/5">
               {["Client", "Contact", "Location", "Status", "Tags", "Portal", "GST", ...(user?.role === "admin" ? ["Created by"] : []), "Actions"].map((h) => (
@@ -343,7 +326,8 @@ export default function ClientsPage() {
             </tr>
           </thead>
           <tbody>
-            {filtered.length === 0 && (
+            {!ready && <TableRowsSkeleton cols={user?.role === "admin" ? 9 : 8} />}
+            {ready && filtered.length === 0 && (
               <tr>
                 <td colSpan={9} className="text-center py-12 text-muted-foreground">No clients match your filters.</td>
               </tr>
@@ -351,7 +335,6 @@ export default function ClientsPage() {
             {filtered.map((c, i) => {
               const cid = String(c._id ?? c.id);
               const statusColor = clientStatusColors[c.status || "active"] || "bg-green-100 text-green-700";
-              const iconButton = "p-1.5 border-2 border-transparent hover:border-black hover:bg-[#024BAB]/10 transition-colors";
               return (
                 <tr
                   key={cid}
@@ -376,7 +359,7 @@ export default function ClientsPage() {
                     <span className={`text-[10px] font-bold capitalize px-2 py-0.5 border-2 ${statusColor}`}>{c.status || "active"}</span>
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex gap-1">
                       {(c.tags || []).slice(0, 3).map((tag) => (
                         <span key={tag} className="text-[10px] px-1.5 py-0.5 bg-purple-50 text-purple-700 border border-purple-200">#{tag}</span>
                       ))}
@@ -394,10 +377,10 @@ export default function ClientsPage() {
                   <td className="px-4 py-3">{c.hasGst ? <Badge>Registered</Badge> : <Badge variant="secondary">Not Registered</Badge>}</td>
                   {user?.role === "admin" && <td className="px-4 py-3 text-xs text-muted-foreground">{(c as any).createdByName || "—"}</td>}
                   <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
-                    <div className="flex items-center gap-1">
-                      <button className={iconButton} title="View" onClick={() => router.push(`/clients/${cid}`)}><Eye className="w-3.5 h-3.5" /></button>
-                      <button className={iconButton} title="Edit" onClick={() => { setEditingClient(c); setIsEditDialogOpen(true); }}><Pencil className="w-3.5 h-3.5" /></button>
-                      <button className={iconButton} title="Delete" onClick={() => handleDeleteClient(c)}><Trash2 className="w-3.5 h-3.5 text-red-600" /></button>
+                    <div className="flex items-center gap-2">
+                      <RowAction icon={Eye} label="View" onClick={() => router.push(`/clients/${cid}`)} />
+                      <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingClient(c); setIsEditDialogOpen(true); }} />
+                      <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteClient(c)} />
                     </div>
                   </td>
                 </tr>
@@ -408,8 +391,10 @@ export default function ClientsPage() {
       </div>
 
       {/* Mobile cards */}
+      <LoadingMore show={loadingMore} />
       <div className="md:hidden space-y-3">
-        {filtered.length === 0 && (
+        {!ready && <CardListSkeleton />}
+        {ready && filtered.length === 0 && (
           <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No clients match your filters.</div>
         )}
         {filtered.map((c) => {
@@ -455,8 +440,8 @@ export default function ClientsPage() {
                 {c.hasGst ? <span className="text-xs font-bold text-green-700 border border-green-300 px-2 py-0.5 rounded">GST Registered</span> : <span className="text-xs text-muted-foreground">No GST</span>}
                 {c.userId && <span className="text-xs font-bold text-blue-700 border border-blue-200 px-2 py-0.5 rounded">Portal Active</span>}
                 <div className="ml-auto flex gap-2">
-                  <button className="text-xs font-bold underline" onClick={() => { setEditingClient(c); setIsEditDialogOpen(true); }}>Edit</button>
-                  <button className="text-xs font-bold text-red-600 underline" onClick={() => handleDeleteClient(c)}>Delete</button>
+                  <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingClient(c); setIsEditDialogOpen(true); }} />
+                  <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteClient(c)} />
                 </div>
               </div>
             </div>

@@ -1,7 +1,9 @@
 "use client";
 
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticPatch, optimisticRemove } from "@/lib/optimistic";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -44,6 +46,8 @@ import {
   XCircle,
   Users,
 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -429,7 +433,7 @@ function UsagesModal({
           </DialogTitle>
         </DialogHeader>
         {loading ? (
-          <div className="py-8 text-center text-gray-500">Loading…</div>
+          <ListSkeleton />
         ) : usages.length === 0 ? (
           <div className="py-8 text-center text-gray-500">No usages yet.</div>
         ) : (
@@ -496,13 +500,13 @@ export default function OffersPage() {
   async function toggleActive(offer: Offer) {
     setTogglingId(offer._id);
     try {
-      const res = await apiFetch(`/api/hrms-offers/${offer._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ isActive: !offer.isActive }),
-      });
-      if (!res.ok) throw new Error("Failed");
-      await fetchOffers();
+      await optimisticPatch(setOffers, (o) => o._id === offer._id, { isActive: !offer.isActive }, () =>
+        apiFetch(`/api/hrms-offers/${offer._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ isActive: !offer.isActive }),
+        }),
+      );
       toast({ title: `Offer ${offer.isActive ? "deactivated" : "activated"}` });
     } catch {
       toast({ title: "Failed to update", variant: "destructive" });
@@ -513,12 +517,12 @@ export default function OffersPage() {
 
   async function deleteOffer() {
     if (!deleteId) return;
+    setDeleteId(null);
     try {
-      const res = await apiFetch(`/api/hrms-offers/${deleteId}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Failed");
+      await optimisticRemove(setOffers, (o) => o._id === deleteId, () =>
+        apiFetch(`/api/hrms-offers/${deleteId}`, { method: "DELETE" }),
+      );
       toast({ title: "Offer deleted" });
-      setDeleteId(null);
-      await fetchOffers();
     } catch {
       toast({ title: "Failed to delete", variant: "destructive" });
     }
@@ -551,9 +555,9 @@ export default function OffersPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <StatCard label="Total Offers" value={totalOffers} icon={Tag} />
-        <StatCard label="Active Offers" value={totalActive} icon={CheckCircle2} />
-        <StatCard label="Total Codes Used" value={totalUsed} icon={Gift} />
+        <StatCard loading={loading} label="Total Offers" value={totalOffers} trend={trendOf(offers)} icon={Tag} />
+        <StatCard loading={loading} label="Active Offers" value={totalActive} trend={trendOf(offers.filter((o) => getOfferStatus(o) === "active"))} icon={CheckCircle2} />
+        <StatCard loading={loading} label="Total Codes Used" value={totalUsed} history={["codes-used", offers.length ? totalUsed : null]} icon={Gift} />
       </div>
 
       {/* Table */}
@@ -563,7 +567,7 @@ export default function OffersPage() {
         </CardHeader>
         <CardContent className="p-0">
           {loading ? (
-            <div className="py-16 text-center text-gray-500">Loading offers…</div>
+            <ListSkeleton count={6} />
           ) : offers.length === 0 ? (
             <div className="py-16 text-center text-gray-500">No offers found. Create one to get started.</div>
           ) : (
@@ -624,37 +628,17 @@ export default function OffersPage() {
                         </button>
                       </TableCell>
                       <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-7 w-7 p-0 border-2 border-black"
+                        <div className="flex items-center justify-end gap-2">
+                          <RowAction
+                            icon={Eye}
+                            label="View usages"
                             onClick={() => {
                               setUsagesId(offer._id);
                               setUsagesCode(offer.code);
                             }}
-                            title="View usages"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-7 w-7 p-0 border-2 border-black"
-                            onClick={() => setEditOffer(offer)}
-                            title="Edit"
-                          >
-                            <Pencil className="h-3.5 w-3.5" />
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-7 w-7 p-0 border-2 border-red-500 text-red-600 hover:bg-red-50"
-                            onClick={() => setDeleteId(offer._id)}
-                            title="Delete"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </Button>
+                          />
+                          <RowAction icon={Pencil} label="Edit" onClick={() => setEditOffer(offer)} />
+                          <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => setDeleteId(offer._id)} />
                         </div>
                       </TableCell>
                     </TableRow>

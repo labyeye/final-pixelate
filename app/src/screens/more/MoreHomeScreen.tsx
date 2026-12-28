@@ -1,206 +1,133 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
-import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { SectionHeader } from '../../components/common';
+import React, { useEffect, useState } from 'react';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import { LayoutGrid, LogOut, Search, User } from 'lucide-react-native';
+import { EmptyState, SearchBar } from '../../components/common';
+import { ScreenHeader } from '../../components/ui';
+import { Avatar, BellButton, MenuGroup } from '../../components/ui/menu';
 import { useAuth } from '../../context/AuthContext';
-import { Colors, Typography, Spacing, Border } from '../../theme';
-import { MoreStackParams } from '../../navigation/types';
-import {
-  MessageCircle,
-  Send,
-  BarChart3,
-  FileEdit,
-  Inbox,
-  CalendarDays,
-  CalendarRange,
-  PenLine,
-  Mail,
-  Megaphone,
-  Headphones,
-  Briefcase,
-  Users,
-  Code2,
-  Image as ImageIcon,
-  Camera,
-  Film,
-  User,
-  Settings as SettingsIcon,
-  KeyRound,
-  FolderOpen,
-  Trash2,
-  Zap,
-  ChevronRight,
-  Palette,
-  Building2,
-  Receipt,
-  Tag,
-  Ticket,
-  LucideIcon,
-} from 'lucide-react-native';
+import { visibleGroups } from '../../navigation/nav-config';
+import { Box, Colors } from '../../theme';
+import { confirm } from '../../utils';
 
-type Nav = NativeStackNavigationProp<MoreStackParams>;
-
-type MoreItem = {
-  label: string;
-  icon: LucideIcon;
-  route: keyof MoreStackParams;
-  params?: object;
-  color: string;
-};
-
-type Section = { title: string; items: MoreItem[]; adminOnly?: boolean };
-
-const productSection = (
-  title: string,
-  product: 'hr' | 'leads',
-  color: string,
-): Section => ({
-  title,
-  adminOnly: true,
-  items: [
-    { label: 'Subscriptions', icon: Building2, route: 'ProductSubscriptions', params: { product }, color },
-    { label: 'Invoices', icon: Receipt, route: 'ProductInvoices', params: { product }, color },
-    { label: 'Offer Codes', icon: Tag, route: 'ProductOffers', params: { product }, color },
-    { label: 'Support', icon: Headphones, route: 'ProductSupport', params: { product }, color },
-  ],
-});
-
-const SECTIONS: Section[] = [
-  {
-    title: 'WhatsApp Marketing',
-    items: [
-      { label: 'WhatsApp Inbox', icon: MessageCircle, route: 'WhatsAppInbox', color: Colors.success },
-      { label: 'Send Template', icon: Send, route: 'WhatsAppSend', color: Colors.success },
-      { label: 'Bulk Messaging', icon: Send, route: 'BulkMessaging', color: Colors.success },
-      { label: 'Campaign Insights', icon: BarChart3, route: 'Campaigns', color: Colors.success },
-      { label: 'WA Templates', icon: FileEdit, route: 'WhatsAppTemplates', color: Colors.success },
-      { label: 'Delivery Log', icon: Inbox, route: 'WhatsAppWebhook', color: Colors.success },
-    ],
-  },
-  {
-    title: 'Social Media',
-    items: [
-      { label: 'Social Planner', icon: CalendarDays, route: 'SocialMediaPlanner', color: Colors.secondary },
-      { label: 'Content Calendar', icon: CalendarRange, route: 'SocialMediaCalendar', color: Colors.secondary },
-    ],
-  },
-  {
-    title: 'Content',
-    items: [
-      { label: 'Blogs', icon: PenLine, route: 'Blogs', color: Colors.accent },
-      { label: 'Newsletter', icon: Mail, route: 'Newsletter', color: Colors.accent },
-      { label: 'Announcements', icon: Megaphone, route: 'Announcements', color: Colors.accent },
-      { label: 'Brand Guides', icon: Palette, route: 'BrandGuide', color: Colors.accent },
-    ],
-  },
-  productSection('Nest HR', 'hr', Colors.primary),
-  productSection('Nest Leads', 'leads', '#7C3AED'),
-  {
-    title: 'Nest Academy',
-    adminOnly: true,
-    items: [
-      { label: 'Invoices', icon: Receipt, route: 'ProductInvoices', params: { product: 'play' }, color: Colors.success },
-      { label: 'Coupons', icon: Ticket, route: 'ProductOffers', params: { product: 'play' }, color: Colors.success },
-    ],
-  },
-  {
-    title: 'Support & HR',
-    items: [
-      { label: 'Support Tickets', icon: Headphones, route: 'Support', color: Colors.warning },
-      { label: 'Careers', icon: Briefcase, route: 'Careers', color: Colors.warning },
-      { label: 'About Us Team', icon: Users, route: 'AboutTeam', color: Colors.warning },
-      { label: 'Developers', icon: Code2, route: 'Developers', color: Colors.warning },
-    ],
-  },
-  {
-    title: 'Media',
-    items: [
-      { label: 'Work Gallery', icon: ImageIcon, route: 'WorkGallery', color: Colors.gray600 },
-      { label: 'Photos', icon: Camera, route: 'Photos', color: Colors.gray600 },
-      { label: 'Reels', icon: Film, route: 'Reels', color: Colors.gray600 },
-    ],
-  },
-  {
-    title: 'System',
-    items: [
-      { label: 'Profile', icon: User, route: 'Profile', color: Colors.gray700 },
-      { label: 'Settings', icon: SettingsIcon, route: 'Settings', color: Colors.gray700 },
-      { label: 'Login Users', icon: KeyRound, route: 'Users', color: Colors.gray700 },
-      { label: 'Client Portal', icon: FolderOpen, route: 'ClientPortal', color: Colors.gray700 },
-      { label: 'Trash', icon: Trash2, route: 'Trash', color: Colors.destructive },
-      { label: 'ERP Console', icon: Zap, route: 'ERPConsole', color: Colors.gray700 },
-    ],
-  },
-];
+const version: string = require('../../../package.json').version;
 
 const MoreHomeScreen = () => {
-  const navigation = useNavigation<Nav>();
-  const { isAdmin } = useAuth();
+  const navigation = useNavigation<any>();
+  const params = useRoute<any>().params;
+  const { user, logout } = useAuth();
+  const [searching, setSearching] = useState(false);
+  const [q, setQ] = useState('');
+  useEffect(() => {
+    if (params?.search) setSearching(true);
+  }, [params]);
+
+  const needle = q.trim().toLowerCase();
+  const groups = visibleGroups(user)
+    .map(g => ({
+      ...g,
+      items: g.items.filter(i => `${g.title} ${i.label}`.toLowerCase().includes(needle)),
+    }))
+    .filter(g => g.items.length);
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <ScrollView contentContainerStyle={styles.content}>
-        {SECTIONS.filter(s => isAdmin || !s.adminOnly).map(section => (
-          <View key={section.title}>
-            <SectionHeader title={section.title} style={styles.sectionHeader} />
-            <View style={styles.group}>
-              {section.items.map((item, i) => (
-                <TouchableOpacity
-                  key={item.label}
-                  style={[styles.row, i > 0 && styles.rowDivider]}
-                  onPress={() => (navigation.navigate as any)(item.route, item.params)}
-                  activeOpacity={0.6}
-                >
-                  <View style={[styles.iconChip, { backgroundColor: `${item.color}1A` }]}>
-                    <item.icon size={16} color={item.color} />
-                  </View>
-                  <Text style={styles.rowLabel}>{item.label}</Text>
-                  <ChevronRight size={16} color={Colors.gray400} />
-                </TouchableOpacity>
-              ))}
-            </View>
+    <View style={s.screen}>
+      <ScreenHeader
+        title="More"
+        icon={<LayoutGrid size={20} color={Colors.primary} />}
+        right={
+          <View style={s.headRight}>
+            <TouchableOpacity
+              hitSlop={10}
+              accessibilityLabel="Search pages"
+              onPress={() => {
+                setSearching(v => !v);
+                setQ('');
+              }}
+            >
+              <Search size={22} color={searching ? Colors.primary : Colors.black} />
+            </TouchableOpacity>
+            <BellButton />
           </View>
+        }
+      />
+      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
+        {searching && <SearchBar value={q} onChangeText={setQ} placeholder="Search pages…" />}
+        {!needle && (
+          <View style={s.hero}>
+            <Avatar size={56} />
+            <View style={s.flex}>
+              <Text style={s.name} numberOfLines={1}>
+                {user?.name || 'User'}
+              </Text>
+              <Text style={s.email} numberOfLines={1}>
+                {user?.email}
+              </Text>
+              <View style={s.role}>
+                <Text style={s.roleText}>
+                  {(user?.role || 'user').replace(/_/g, ' ').toUpperCase()}
+                </Text>
+              </View>
+            </View>
+            <TouchableOpacity
+              style={[s.heroBtn, { backgroundColor: '#eff6ff' }]}
+              accessibilityLabel="Profile"
+              onPress={() => navigation.navigate('Profile')}
+            >
+              <User size={18} color={Colors.primary} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[s.heroBtn, { backgroundColor: '#fef2f2' }]}
+              accessibilityLabel="Log out"
+              onPress={() =>
+                confirm('Log out?', 'You will need to sign in again.', 'Log out', logout)
+              }
+            >
+              <LogOut size={18} color={Colors.destructive} />
+            </TouchableOpacity>
+          </View>
+        )}
+        {groups.map(g => (
+          <MenuGroup key={g.title} group={g} />
         ))}
-        <View style={{ height: 24 }} />
+        {!groups.length && (
+          <EmptyState title={needle ? `No page matches "${q}"` : 'No pages are open to you'} />
+        )}
+        <Text style={s.version}>Pixelate Nest v{version}</Text>
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
-  content: { padding: Spacing.base },
-  sectionHeader: { marginTop: Spacing.lg, marginBottom: Spacing.sm },
-  group: {
-    backgroundColor: Colors.card,
-    borderRadius: Border['radius-lg'],
-    borderWidth: Border.width,
-    borderColor: Colors.border,
-    overflow: 'hidden',
+const s = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: Colors.background },
+  flex: { flex: 1 },
+  headRight: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  content: { padding: 16, gap: 22, paddingBottom: 60 },
+  hero: { ...Box, flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14 },
+  name: { fontSize: 16, color: Colors.black },
+  email: { fontSize: 12, color: Colors.mutedForeground, marginTop: 2 },
+  role: {
+    alignSelf: 'flex-start',
+    marginTop: 6,
+    backgroundColor: Colors.yellow,
+    borderWidth: 2,
+    borderColor: Colors.black,
+    borderRadius: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: Spacing.md,
-    paddingVertical: 11,
-    gap: Spacing.md,
-  },
-  rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: Colors.gray300 },
-  iconChip: {
-    width: 30,
-    height: 30,
-    borderRadius: 8,
+  roleText: { fontSize: 10, color: Colors.black },
+  heroBtn: {
+    width: 38,
+    height: 38,
     alignItems: 'center',
     justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: Colors.black,
+    borderRadius: 8,
   },
-  rowLabel: {
-    flex: 1,
-    fontSize: Typography.base,
-    fontWeight: Typography.medium,
-    color: Colors.foreground,
-  },
+  version: { textAlign: 'center', fontSize: 11, color: Colors.gray400 },
 });
 
 export default MoreHomeScreen;

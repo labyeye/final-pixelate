@@ -1,3 +1,4 @@
+import { requireAuth } from "@/lib/require-auth";
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 
@@ -25,6 +26,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const auth = requireAuth(request);
+  if (auth.error) return auth.error;
   try {
     const body = await request.json();
 

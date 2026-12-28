@@ -1,5 +1,7 @@
 "use client";
 
+import { optimisticPatch } from "@/lib/optimistic";
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { Combobox } from "@/components/ui/combobox";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -14,6 +16,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
+import { saveProspect } from "@/lib/save-prospect";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { StatCard } from "@/components/ui/stat-card";
@@ -32,6 +35,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
+import { trendOf } from "@/lib/trend";
 
 type BookingOption = {
   id: string;
@@ -82,7 +86,12 @@ type BookingDraft = {
   applyGst: boolean;
   gstRate: string;
   notes: string;
+  isDemo: boolean;
+  /** Set while the client is typed in by hand instead of picked. */
+  newClient: { name: string; phone: string } | null;
 };
+
+type Cost = { label: string; amount: string };
 
 type Booking = {
   _id: string;
@@ -106,6 +115,11 @@ type Booking = {
   invoiceNo?: string;
   invoiceStatus?: string;
   invoiceError?: string;
+  clientId: string;
+  isDemo?: boolean;
+  demoOutcome?: "waiting" | "converted" | "lost";
+  costs?: Array<{ label: string; amount: number }>;
+  feedback?: string;
   createdAt: string;
 };
 
@@ -135,7 +149,12 @@ const createBookingDraft = (): BookingDraft => ({
   applyGst: false,
   gstRate: "18",
   notes: "",
+  isDemo: false,
+  newClient: null,
 });
+
+const costOf = (booking: Booking) =>
+  (booking.costs || []).reduce((sum, cost) => sum + Number(cost.amount || 0), 0);
 
 const formatCurrency = (amount: number) =>
   `₹${Number(amount || 0).toLocaleString("en-IN", {
@@ -170,6 +189,8 @@ export default function BookingsPage() {
   const [form, setForm] = useState<BookingDraft>(createBookingDraft);
   const [saving, setSaving] = useState(false);
   const [busyBookingId, setBusyBookingId] = useState("");
+  const [costsFor, setCostsFor] = useState<Booking | null>(null);
+  const [costs, setCosts] = useState<Cost[]>([]);
   const { toast } = useToast();
 
   const loadData = async () => {
@@ -231,14 +252,17 @@ export default function BookingsPage() {
     ? (taxable * Math.max(0, Number(form.gstRate || 0))) / 100
     : 0;
   const total = taxable + tax;
-  const upcomingCount = bookings.filter(
+  const upcoming = bookings.filter(
     (booking) =>
       booking.status !== "cancelled" &&
       (booking.schedule || []).some((slot) => slot.date >= today()),
-  ).length;
+  );
+  const demos = bookings.filter((booking) => booking.isDemo && booking.status !== "cancelled");
+  const convertedDemos = demos.filter((booking) => booking.demoOutcome === "converted");
+  const demoCost = demos.reduce((sum, booking) => sum + costOf(booking), 0);
   const pendingInvoices = bookings.filter(
     (booking) => booking.invoiceStatus === "failed",
-  ).length;
+  );
 
   const updateSchedule = (index: number, patch: Partial<ScheduleDraft>) => {
     setForm((current) => ({
@@ -291,13 +315,28 @@ export default function BookingsPage() {
       });
       return;
     }
+    if (form.newClient ? !form.newClient.name.trim() : !form.clientId) {
+      toast({ title: "Client is missing", description: "Pick a client, or type the new client's name.", variant: "destructive" });
+      return;
+    }
     setSaving(true);
     try {
+      let clientId = form.clientId;
+      if (form.newClient) {
+        const list = await apiFetch("/api/clients?slim=1").then((r) => (r.ok ? r.json() : []));
+        const { client, existed } = await saveProspect(list, { name: form.newClient.name.trim(), phone: form.newClient.phone.trim(), source: form.isDemo ? "Demo shoot" : "Shoot booking" });
+        clientId = String(client._id || client.id);
+        if (existed) toast({ title: "Client already saved", description: `This phone belongs to ${client.name}, so the booking was linked to them.` });
+        // now a normal picked client, so saving again after an error can't add them twice
+        setOptions((current) => ({ ...current, clients: [...current.clients.filter((c) => c.id !== clientId), { id: clientId, name: client.name }] }));
+        setForm((current) => ({ ...current, clientId, newClient: null }));
+      }
       const response = await apiFetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          clientId: form.clientId,
+          clientId,
+          isDemo: form.isDemo,
           projectId: form.projectId || null,
           title: form.title,
           dueDate: form.dueDate,
@@ -332,7 +371,9 @@ export default function BookingsPage() {
       }
       toast({
         title: "Booking created",
-        description: `Draft invoice ${result.invoiceNo || ""} is ready in Invoicing.`,
+        description: result.invoiceNo
+          ? `Draft invoice ${result.invoiceNo} is ready in Invoicing.`
+          : "Free demo shoot, so no invoice was made. Set it to Confirmed to message the client.",
       });
       setDialogOpen(false);
       setForm(createBookingDraft());
@@ -352,16 +393,16 @@ export default function BookingsPage() {
   const updateStatus = async (booking: Booking, status: string) => {
     setBusyBookingId(booking._id);
     try {
-      const response = await apiFetch(`/api/bookings/${booking._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ status }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(result.error || "Booking status could not be updated.");
-      }
-      toast({ title: "Booking updated", description: `Status: ${status.replaceAll("_", " ")}.` });
+      const response = await optimisticPatch<any>(setBookings as any, (b) => b._id === booking._id, { status }, () =>
+        apiFetch(`/api/bookings/${booking._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        }),
+      );
+      const { notified } = await response.json().catch(() => ({}));
+      const messageNote = notified === true ? " WhatsApp message sent to the client." : notified === false ? " WhatsApp message was NOT sent: check the client's phone and the template approval." : "";
+      toast({ title: "Booking updated", description: `Status: ${status.replaceAll("_", " ")}.${messageNote}`, ...(notified === false && { variant: "destructive" as const }) });
       await loadData();
     } catch (error) {
       toast({
@@ -373,6 +414,35 @@ export default function BookingsPage() {
     } finally {
       setBusyBookingId("");
     }
+  };
+
+  /** Save the costs or the demo result of a booking. */
+  const patchBooking = async (booking: Booking, patch: Partial<Booking>) => {
+    setBusyBookingId(booking._id);
+    try {
+      await optimisticPatch<any>(setBookings as any, (b) => b._id === booking._id, patch, () =>
+        apiFetch(`/api/bookings/${booking._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(patch),
+        }),
+      );
+      setCostsFor(null);
+      toast({ title: "Saved" });
+    } catch (error) {
+      toast({ title: "Not saved", description: error instanceof Error ? error.message : "Please try again.", variant: "destructive" });
+    } finally {
+      setBusyBookingId("");
+    }
+  };
+
+  const openCosts = (booking: Booking) => {
+    setCosts(
+      booking.costs?.length
+        ? booking.costs.map((cost) => ({ label: cost.label, amount: String(cost.amount) }))
+        : ["Travel", "Team / freelancer", "Editing"].map((label) => ({ label, amount: "" })),
+    );
+    setCostsFor(booking);
   };
 
   const retryInvoice = async (booking: Booking) => {
@@ -422,7 +492,7 @@ export default function BookingsPage() {
             setForm(createBookingDraft());
             setDialogOpen(true);
           }}
-          disabled={!options.clients.length}
+          disabled={loading}
           className="font-bold"
         >
           <Plus className="mr-2 h-4 w-4" />
@@ -430,27 +500,39 @@ export default function BookingsPage() {
         </Button>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <StatCard loading={loading}
           icon={CalendarDays}
           label="Total bookings"
           value={bookings.length}
+          trend={trendOf(bookings)}
           sub="All booking records"
           iconVariant="primary"
         />
-        <StatCard
+        <StatCard loading={loading}
           icon={Clock3}
           label="Upcoming"
-          value={upcomingCount}
+          value={upcoming.length}
+          trend={trendOf(upcoming)}
           sub="Not cancelled"
           iconVariant="secondary"
         />
-        <StatCard
+        <StatCard loading={loading}
           icon={AlertCircle}
           label="Invoice retry needed"
-          value={pendingInvoices}
+          value={pendingInvoices.length}
+          trend={trendOf(pendingInvoices)}
+          upIsBad
           sub="Booking saved; invoice pending"
           iconVariant="primary"
+        />
+        <StatCard loading={loading}
+          icon={Video}
+          label="Demo shoots converted"
+          value={`${convertedDemos.length} / ${demos.length}`}
+          trend={trendOf(convertedDemos)}
+          sub={`${formatCurrency(demoCost)} spent on demos`}
+          iconVariant="secondary"
         />
       </div>
 
@@ -493,11 +575,7 @@ export default function BookingsPage() {
             </TableHeader>
             <TableBody>
               {loading ? (
-                <TableRow>
-                  <TableCell colSpan={6} className="py-12 text-center text-muted-foreground">
-                    Loading bookings…
-                  </TableCell>
-                </TableRow>
+                <TableRowsSkeleton cols={6} />
               ) : bookings.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={6} className="py-14 text-center">
@@ -532,6 +610,28 @@ export default function BookingsPage() {
                         <div className="max-w-48 truncate text-sm text-muted-foreground">
                           {booking.title}
                         </div>
+                        {booking.isDemo && (
+                          <div className="mt-1 flex flex-wrap items-center gap-2">
+                            <span className="rounded bg-orange-100 px-1.5 text-xs font-bold text-orange-800">Demo</span>
+                            <select
+                              aria-label={`Demo result for ${booking.title}`}
+                              value={booking.demoOutcome || "waiting"}
+                              disabled={busyBookingId === booking._id}
+                              onChange={(event) => void patchBooking(booking, { demoOutcome: event.target.value as Booking["demoOutcome"] })}
+                              className="h-7 rounded-md border border-black/20 bg-white px-1 text-xs"
+                            >
+                              <option value="waiting">Waiting for answer</option>
+                              <option value="converted">Converted</option>
+                              <option value="lost">Not interested</option>
+                            </select>
+                            {booking.demoOutcome === "converted" && (
+                              <Link href={`/quotations/create?client=${booking.clientId}`} className="text-xs font-bold text-[#024BAB] hover:underline">
+                                Make quotation
+                              </Link>
+                            )}
+                          </div>
+                        )}
+                        {booking.feedback && <div className="mt-1 text-xs text-muted-foreground">Feedback: {booking.feedback}</div>}
                       </TableCell>
                       <TableCell className="min-w-40">
                         <div className="font-medium">{booking.clientName}</div>
@@ -566,7 +666,9 @@ export default function BookingsPage() {
                       <TableCell className="min-w-36">
                         <div className="flex items-center gap-1.5 text-sm">
                           <Users className="h-3.5 w-3.5 text-muted-foreground" />
-                          {members.length ? members.map((member) => member.name).join(", ") : "No team assigned"}
+                          <span className="max-w-xs truncate" title={members.map((member) => member.name).join(", ")}>
+                            {members.length ? members.map((member) => member.name).join(", ") : "No team assigned"}
+                          </span>
                         </div>
                         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                           <Wrench className="h-3.5 w-3.5" />
@@ -588,9 +690,12 @@ export default function BookingsPage() {
                           </Button>
                         ) : (
                           <div className="text-xs text-muted-foreground">
-                            {booking.invoiceNo || "Draft invoice"}
+                            {booking.invoiceStatus === "not_needed" ? "Free, no invoice" : booking.invoiceNo || "Draft invoice"}
                           </div>
                         )}
+                        <button type="button" onClick={() => openCosts(booking)} className="mt-1 text-xs font-bold text-[#024BAB] hover:underline">
+                          {costOf(booking) ? `Cost ${formatCurrency(costOf(booking))} · Edit` : "+ Add costs"}
+                        </button>
                       </TableCell>
                       <TableCell>
                         <select
@@ -621,6 +726,47 @@ export default function BookingsPage() {
         </div>
       </section>
 
+      <Dialog open={!!costsFor} onOpenChange={(open) => !open && setCostsFor(null)}>
+        <DialogContent className="max-w-lg">
+          <DialogHeader>
+            <DialogTitle>Costs: {costsFor?.title}</DialogTitle>
+          </DialogHeader>
+          {costsFor && (
+            <form
+              className="space-y-3"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void patchBooking(costsFor, {
+                  costs: costs.filter((cost) => cost.label.trim() && Number(cost.amount) > 0).map((cost) => ({ label: cost.label.trim(), amount: Number(cost.amount) })),
+                });
+              }}
+            >
+              {costs.map((cost, index) => (
+                <div key={index} className="grid grid-cols-[1fr_8rem] gap-2">
+                  <Input aria-label="Cost name" placeholder="What was it for?" value={cost.label} onChange={(event) => setCosts((rows) => rows.map((row, i) => (i === index ? { ...row, label: event.target.value } : row)))} />
+                  <Input aria-label={`${cost.label || "Cost"} amount`} type="number" min={0} step="0.01" placeholder="₹" value={cost.amount} onChange={(event) => setCosts((rows) => rows.map((row, i) => (i === index ? { ...row, amount: event.target.value } : row)))} />
+                </div>
+              ))}
+              <Button type="button" size="sm" variant="outline" onClick={() => setCosts((rows) => [...rows, { label: "", amount: "" }])}>
+                <Plus className="mr-1 h-4 w-4" />
+                Add cost
+              </Button>
+              {(() => {
+                const spent = costs.reduce((sum, cost) => sum + Number(cost.amount || 0), 0);
+                return (
+                  <div className="space-y-1 border-t-2 border-black pt-3 text-sm">
+                    <div className="flex justify-between"><span>Charged to client</span><span>{formatCurrency(costsFor.totalAmount)}</span></div>
+                    <div className="flex justify-between"><span>Costs</span><span>{formatCurrency(spent)}</span></div>
+                    <div className="flex justify-between font-bold"><span>{costsFor.totalAmount >= spent ? "Left over" : "Our spend"}</span><span>{formatCurrency(Math.abs(costsFor.totalAmount - spent))}</span></div>
+                  </div>
+                );
+              })()}
+              <Button type="submit" className="w-full" disabled={busyBookingId === costsFor._id}>Save costs</Button>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
+
       <Dialog
         open={dialogOpen}
         onOpenChange={(open) => {
@@ -636,8 +782,39 @@ export default function BookingsPage() {
           </DialogHeader>
           <form onSubmit={handleCreate} className="space-y-6">
             <section className="grid gap-4 rounded-lg border border-black/10 bg-muted/20 p-4 md:grid-cols-2">
-              <label className="space-y-1.5 text-sm font-semibold">
-                Client
+              <label className="flex items-center gap-2 text-sm font-semibold md:col-span-2">
+                <input
+                  type="checkbox"
+                  checked={form.isDemo}
+                  onChange={(event) =>
+                    setForm((current) => ({
+                      ...current,
+                      isDemo: event.target.checked,
+                      // a demo is free unless a rate is typed in
+                      items: current.items.map((item) => ({ ...item, rate: event.target.checked ? item.rate || "0" : item.rate === "0" ? "" : item.rate })),
+                    }))
+                  }
+                  className="h-4 w-4 accent-[#024BAB]"
+                />
+                Demo shoot (free trial, no invoice unless you type a rate)
+              </label>
+              <div className="space-y-1.5 text-sm font-semibold">
+                <div className="flex items-center justify-between">
+                  {form.newClient ? "New client" : "Client"}
+                  <button
+                    type="button"
+                    className="text-xs font-bold text-[#024BAB] underline"
+                    onClick={() => setForm((current) => ({ ...current, clientId: "", projectId: "", newClient: current.newClient ? null : { name: "", phone: "" } }))}
+                  >
+                    {form.newClient ? "Choose from list" : "+ New client"}
+                  </button>
+                </div>
+                {form.newClient ? (
+                  <div className="grid grid-cols-2 gap-2">
+                    <Input aria-label="New client name" placeholder="Name *" value={form.newClient.name} onChange={(event) => setForm((current) => ({ ...current, newClient: { ...current.newClient!, name: event.target.value } }))} />
+                    <Input aria-label="New client phone" type="tel" placeholder="WhatsApp number" value={form.newClient.phone} onChange={(event) => setForm((current) => ({ ...current, newClient: { ...current.newClient!, phone: event.target.value } }))} />
+                  </div>
+                ) : (
                 <Combobox
                   options={options.clients.map((c: any) => ({ value: String(c.id), label: c.name, image: c.logo || "" }))}
                   value={form.clientId}
@@ -645,7 +822,8 @@ export default function BookingsPage() {
                   placeholder="Select a client"
                   searchPlaceholder="Search clients..."
                 />
-              </label>
+                )}
+              </div>
               <label className="space-y-1.5 text-sm font-semibold">
                 Link project (optional)
                 <select
@@ -1056,7 +1234,9 @@ export default function BookingsPage() {
 
             <div className="flex flex-col-reverse justify-between gap-3 border-t border-black/10 pt-4 sm:flex-row sm:items-center">
               <p className="text-xs text-muted-foreground">
-                Saves the booking and a draft invoice. Nothing is emailed or sent on WhatsApp.
+                {form.isDemo
+                  ? "The client gets a WhatsApp message when you set the demo to Confirmed, and a feedback request when it is Completed."
+                  : "Saves the booking and a draft invoice. Nothing is emailed or sent on WhatsApp."}
               </p>
               <div className="flex gap-2">
                 <Button
@@ -1068,7 +1248,7 @@ export default function BookingsPage() {
                   Cancel
                 </Button>
                 <Button type="submit" disabled={saving}>
-                  {saving ? "Saving…" : "Create booking & draft invoice"}
+                  {saving ? "Saving…" : form.isDemo && total === 0 ? "Create demo booking" : "Create booking & draft invoice"}
                 </Button>
               </div>
             </div>

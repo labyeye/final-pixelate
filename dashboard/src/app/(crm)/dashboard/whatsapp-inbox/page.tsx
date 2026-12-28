@@ -1,5 +1,7 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { Fragment } from "react";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { Textarea } from "@/components/ui/textarea";
@@ -161,17 +163,7 @@ export default function WhatsAppInboxPage() {
     }
   };
 
-  const filteredConvos = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return convos;
-    return convos.filter(
-      (c) =>
-        (c.contactName || "").toLowerCase().includes(q) ||
-        (c.phone || "").includes(q) ||
-        (c.lastMessage || "").toLowerCase().includes(q) ||
-        (c.lastTemplate || "").toLowerCase().includes(q),
-    );
-  }, [convos, search]);
+  const filteredConvos = useSearch(convos, (c) => searchText(c.contactName, c.phone, c.lastMessage, c.lastTemplate), search);
 
   // a run of content-less messages becomes one notice instead of a wall of identical bubbles
   const thread: (Message & { repeats?: number })[] = [];
@@ -226,7 +218,7 @@ export default function WhatsAppInboxPage() {
         </div>
         <div className="flex-1 overflow-y-auto">
           {loading ? (
-            <p className="p-6 text-sm text-muted-foreground">Loading inbox...</p>
+            <ListSkeleton count={7} />
           ) : listed.length === 0 ? (
             <p className="p-6 text-center text-sm text-muted-foreground">No conversations found.</p>
           ) : (

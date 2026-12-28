@@ -1,211 +1,107 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Alert,
-  Modal,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supportAPI } from '../../api';
-import {
-  Card,
-  Row,
-  StatusBadge,
-  Button,
-  Divider,
-  LoadingSpinner,
-} from '../../components/common';
-import { Colors, Typography, Spacing, Border } from '../../theme';
-import { MoreStackParams } from '../../navigation/types';
-import { format } from 'date-fns';
-
-type Route = RouteProp<MoreStackParams, 'SupportDetail'>;
+import { Button, Card, FilterChips, Input, LoadingSpinner, SectionHeader, StatusBadge } from '../../components/common';
+import { ErrorState, InfoRow } from '../../components/ui';
+import { useAuth } from '../../context/AuthContext';
+import { AppStackParams } from '../../navigation/types';
+import { Colors } from '../../theme';
+import { asList, fmtDate, fmtDateTime, showError, titleCase } from '../../utils';
+import { TICKET_STATUSES } from '../resources';
 
 const SupportDetailScreen = () => {
-  const { params } = useRoute<Route>();
+  const { id } = useRoute<RouteProp<AppStackParams, 'SupportDetail'>>().params;
+  const { user } = useAuth();
   const qc = useQueryClient();
-
-  const { data: ticket, isLoading } = useQuery({
-    queryKey: ['ticket', params.id],
-    queryFn: () => supportAPI.getById(params.id).then(r => r.data),
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const { data: t, isLoading, error, refetch } = useQuery({
+    queryKey: ['ticket', id],
+    queryFn: () => supportAPI.getById(id).then(r => r.data),
   });
-
-  const updateMutation = useMutation({
-    mutationFn: (data: any) => supportAPI.update(params.id, data),
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['support-tickets'] });
-      qc.invalidateQueries({ queryKey: ['ticket', params.id] });
-    },
-    onError: () => Alert.alert('Error', 'Update failed'),
-  });
-
   if (isLoading) return <LoadingSpinner />;
-  if (!ticket)
-    return (
-      <View style={styles.center}>
-        <Text>Ticket not found</Text>
-      </View>
-    );
+  if (!t) return <ErrorState error={error} onRetry={refetch} />;
+  const status = t.status || 'new';
 
-  const priorityColor = (p: string) =>
-    ({
-      urgent: Colors.destructive,
-      high: Colors.secondary,
-      medium: Colors.warning,
-      low: Colors.success,
-    })[p] || Colors.muted;
+  const save = async (activity: any, extra: any = {}) => {
+    setBusy(true);
+    try {
+      await supportAPI.update(id, {
+        ...extra,
+        activity: { user: user?.name || 'Staff', timestamp: new Date(), ...activity },
+      });
+      ['ticket', 'support-tickets', 'product-tickets'].forEach(k =>
+        qc.invalidateQueries({ queryKey: [k] }),
+      );
+      return true;
+    } catch (e) {
+      showError(e);
+      return false;
+    } finally {
+      setBusy(false);
+    }
+  };
 
   return (
-    <SafeAreaView style={styles.safe} edges={['bottom']}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Card
-          style={[
-            styles.heroCard,
-            {
-              borderLeftColor: priorityColor(ticket.priority),
-              borderLeftWidth: 3,
-            },
-          ]}
-          shadow="lg"
-        >
-          <Row justify="space-between" align="flex-start">
-            <View style={styles.heroLeft}>
-              <Text style={styles.subject}>{ticket.subject}</Text>
-              {ticket.clientName ? (
-                <Text style={styles.clientName}>{ticket.clientName}</Text>
-              ) : null}
-              {ticket.createdAt ? (
-                <Text style={styles.date}>
-                  {format(new Date(ticket.createdAt), 'dd MMM yyyy, HH:mm')}
-                </Text>
-              ) : null}
-            </View>
-            <StatusBadge status={ticket.status || 'open'} />
-          </Row>
-          <View
-            style={[
-              styles.priorityBadge,
-              { backgroundColor: priorityColor(ticket.priority) },
-            ]}
-          >
-            <Text style={styles.priorityText}>
-              {(ticket.priority || 'medium').toUpperCase()} PRIORITY
-            </Text>
-          </View>
+    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+      <Card style={s.card}>
+        <View style={s.top}>
+          <Text style={s.title}>{t.title || t.subject}</Text>
+          <StatusBadge status={status} />
+        </View>
+        <InfoRow label="Number" value={t.ticketNumber} />
+        <InfoRow label="Client" value={t.client || t.clientName} />
+        <InfoRow label="Priority" value={titleCase(t.priority)} />
+        <InfoRow label="Category" value={t.category} />
+        <InfoRow label="Assigned to" value={t.assignedTo} />
+        <InfoRow label="Due" value={t.dueDate && fmtDate(t.dueDate)} />
+        <Text style={s.text}>{t.description || t.message}</Text>
+      </Card>
+      <SectionHeader title="Status" />
+      <FilterChips
+        options={TICKET_STATUSES.map(v => ({ value: v, label: titleCase(v) }))}
+        value={status}
+        onChange={v => {
+          if (v !== status && !busy)
+            save(
+              { type: 'status_change', message: `Status changed to ${titleCase(v)}`, oldValue: status, newValue: v },
+              { status: v },
+            );
+        }}
+      />
+      <SectionHeader title="Activity" />
+      {asList(t.activity).map((a, i) => (
+        <Card key={i} style={s.card} padding={12}>
+          <Text style={s.text2}>{a.message}</Text>
+          <Text style={s.when}>{[a.user, fmtDateTime(a.timestamp)].filter(Boolean).join(' · ')}</Text>
         </Card>
-
-        {ticket.description ? (
-          <Card style={styles.card}>
-            <Text style={styles.sectionTitle}>DESCRIPTION</Text>
-            <Divider style={{ marginVertical: Spacing.sm }} />
-            <Text style={styles.description}>{ticket.description}</Text>
-          </Card>
-        ) : null}
-
-        <Card style={styles.card}>
-          <Text style={styles.sectionTitle}>UPDATE STATUS</Text>
-          <Divider style={{ marginVertical: Spacing.sm }} />
-          <View style={styles.statusGrid}>
-            {['open', 'in progress', 'resolved', 'closed'].map(s => (
-              <TouchableOpacity
-                key={s}
-                style={[
-                  styles.statusChip,
-                  ticket.status === s && styles.statusChipActive,
-                ]}
-                onPress={() => updateMutation.mutate({ status: s })}
-              >
-                <Text
-                  style={[
-                    styles.statusChipText,
-                    ticket.status === s && styles.statusChipTextActive,
-                  ]}
-                >
-                  {s.toUpperCase()}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </Card>
-      </ScrollView>
-    </SafeAreaView>
+      ))}
+      <Input label="Add a reply" multiline value={text} onChangeText={setText} style={{ minHeight: 90, textAlignVertical: 'top' }} />
+      <Button
+        label="Send"
+        loading={busy}
+        disabled={!text.trim()}
+        onPress={async () => {
+          const ok = await save(
+            { type: 'comment', message: text.trim() },
+            status === 'new' ? { status: 'in_progress' } : {},
+          );
+          if (ok) setText('');
+        }}
+      />
+    </ScrollView>
   );
 };
 
-const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.background },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  content: { padding: Spacing.base, paddingBottom: 24 },
-  heroCard: { padding: Spacing.lg, marginBottom: Spacing.sm },
-  heroLeft: { flex: 1 },
-  subject: {
-    fontSize: Typography.xl,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    lineHeight: 28,
-  },
-  clientName: {
-    fontSize: Typography.base,
-    color: Colors.primary,
-    fontWeight: Typography.bold,
-    marginTop: 4,
-  },
-  date: {
-    fontSize: Typography.sm,
-    color: Colors.mutedForeground,
-    fontWeight: Typography.medium,
-    marginTop: 4,
-  },
-  priorityBadge: {
-    alignSelf: 'flex-start',
-    marginTop: Spacing.sm,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderWidth: Border.width,
-    borderColor: Colors.border,
-  },
-  priorityText: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.white,
-    letterSpacing: 0.5,
-  },
-  card: { padding: Spacing.md, marginBottom: Spacing.sm },
-  sectionTitle: {
-    fontSize: Typography.xs,
-    fontWeight: Typography.black,
-    color: Colors.mutedForeground,
-    letterSpacing: 0.3,
-  },
-  description: {
-    fontSize: Typography.base,
-    color: Colors.foreground,
-    fontWeight: Typography.medium,
-    lineHeight: 22,
-  },
-  statusGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  statusChip: {
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderWidth: Border.width,
-    borderColor: Colors.border,
-  },
-  statusChipActive: {
-    backgroundColor: Colors.primary,
-    borderColor: Colors.primary,
-  },
-  statusChipText: {
-    fontSize: Typography.sm,
-    fontWeight: Typography.black,
-    color: Colors.foreground,
-    letterSpacing: 0.3,
-  },
-  statusChipTextActive: { color: Colors.white },
+const s = StyleSheet.create({
+  card: { marginBottom: 12 },
+  top: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', marginBottom: 8 },
+  title: { flex: 1, fontSize: 18, color: Colors.black },
+  text: { fontSize: 14, color: Colors.gray700, lineHeight: 21, marginTop: 10 },
+  text2: { fontSize: 14, color: Colors.black, lineHeight: 20 },
+  when: { fontSize: 11, color: Colors.mutedForeground, marginTop: 5 },
 });
 
 export default SupportDetailScreen;

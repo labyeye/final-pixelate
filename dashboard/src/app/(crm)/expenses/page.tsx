@@ -1,12 +1,18 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
+import { optimisticRemove } from "@/lib/optimistic";
+import { searchText, useSearch } from "@/hooks/use-search";
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { Label } from "@/components/ui/label";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { exportExcel, exportPdf } from "@/lib/expense-export";
+import { buildIndexMap } from "@/lib/dsa";
 import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { apiFetch } from "@/lib/api-fetch";
-import { useEffect, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo } from "react";
 import {
   Card,
   CardContent,
@@ -52,6 +58,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { RowAction } from "@/components/ui/row-action";
+import { trendOf } from "@/lib/trend";
 
 const STATUS_CONFIG: Record<
   string,
@@ -74,13 +82,16 @@ const STATUS_CONFIG: Record<
   },
 };
 
+const CATEGORY_MAP = buildIndexMap(EXPENSE_CATEGORIES, (c) => c.value);
+const PAYMENT_METHOD_MAP = buildIndexMap(PAYMENT_METHODS, (p) => p.value);
+
 function getCategoryLabel(value: string) {
-  return EXPENSE_CATEGORIES.find((c) => c.value === value)?.label || value;
+  return CATEGORY_MAP.get(value)?.label || value;
 }
 
 function getPaymentLabel(value: string | undefined) {
   if (!value) return null;
-  return PAYMENT_METHODS.find((p) => p.value === value)?.label || value;
+  return PAYMENT_METHOD_MAP.get(value)?.label || value;
 }
 
 function billHref(url: string) {
@@ -112,16 +123,14 @@ async function downloadVoucher(e: any) {
 
 function PdfButton({ expense }: { expense: any }) {
   return (
-    <Button variant="ghost" size="icon" className="h-8 w-8" title="Download PDF" aria-label="Download PDF" onClick={() => downloadVoucher(expense)}>
-      <FileDown className="h-4 w-4" />
-    </Button>
+    <RowAction icon={FileDown} label="Download PDF" onClick={() => downloadVoucher(expense)} />
   );
 }
 
-const categoryName = (value: string) => EXPENSE_CATEGORIES.find((c) => c.value === value)?.label ?? value;
+const categoryName = (value: string) => CATEGORY_MAP.get(value)?.label ?? value;
 
 function CategoryCell({ category }: { category: string }) {
-  const known = EXPENSE_CATEGORIES.find((c) => c.value === category);
+  const known = CATEGORY_MAP.get(category);
   if (known)
     return (
       <span className="inline-flex items-center gap-1.5 text-sm">
@@ -150,20 +159,19 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-/** Uploaded photo, else the staff member's picture for salary, else the title's initial. */
-function ExpenseThumb({ expense, team }: { expense: any; team: any[] }) {
-  const member = expense.staffMemberId ? team.find((m) => String(m._id || m.id) === expense.staffMemberId) : null;
+/** Uploaded photo, else the staff member's picture for salary, else the title's initial. O(1) lookup via Map. */
+function ExpenseThumb({ expense, teamById }: { expense: any; teamById: Map<string, any> }) {
+  const member = expense.staffMemberId ? teamById.get(String(expense.staffMemberId)) : null;
   const src = expense.photo || member?.avatar || member?.avatarUrl || "";
   return (
-    <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-[#024BAB] text-sm font-bold text-white">
-      {src ? <img src={src} alt="" className="h-full w-full bg-white object-cover" /> : (expense.staffName || expense.title || "?")[0].toUpperCase()}
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden !rounded-full border-2 border-black bg-[#024BAB] text-sm font-bold text-white">
+      {src ? <img loading="lazy" decoding="async" src={src} alt="" className="h-full w-full bg-white object-contain" /> : (expense.staffName || expense.title || "?")[0].toUpperCase()}
     </span>
   );
 }
 
 export default function ExpensesPage() {
-  const [expenses, setExpenses] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const { rows: expenses, setRows: setExpenses, reload: load, ready, complete, loadingMore } = useList<any>("/api/expenses");
   const [search, setSearch] = useState("");
   const [filterCategory, setFilterCategory] = useState("all");
   const [filterStatus, setFilterStatus] = useState("all");
@@ -172,6 +180,10 @@ export default function ExpensesPage() {
   const [adding, setAdding] = useState(false);
   const [importing, setImporting] = useState(false);
   const [team, setTeam] = useState<any[]>([]);
+  const teamById = useMemo(
+    () => buildIndexMap(team, (m) => String(m._id || m.id)),
+    [team],
+  );
   useEffect(() => {
     apiFetch("/api/team-members")
       .then((r) => (r.ok ? r.json() : []))
@@ -179,29 +191,9 @@ export default function ExpensesPage() {
       .catch(() => {});
   }, []);
 
-  const load = useCallback(async () => {
-    try {
-      setLoading(true);
-      const res = await apiFetch("/api/expenses");
-      if (!res.ok) throw new Error("Failed to fetch expenses");
-      const json = await res.json();
-      setExpenses(json || []);
-    } catch (e) {
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
   const handleDelete = async (id: string) => {
     try {
-      const res = await apiFetch(`/api/expenses/${id}`, { method: "DELETE" });
-      if (!res.ok) throw new Error("Failed to delete");
-      await load();
+      await optimisticRemove(setExpenses, (e: any) => String(e._id ?? e.id) === String(id), () => apiFetch(`/api/expenses/${id}`, { method: "DELETE" }));
     } catch (e) {
       console.error(e);
       alert("Failed to delete expense");
@@ -247,6 +239,12 @@ export default function ExpensesPage() {
     };
   }, [expenses]);
 
+  const spent = (rows: any[]) => trendOf(rows, (e) => Number(e.amount || 0), (e) => e.date || e.createdAt);
+  const inThisMonth = (e: any) => {
+    const [d, now] = [new Date(e.date || e.createdAt), new Date()];
+    return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  };
+
   const months = useMemo(() => {
     const set = new Set<string>();
     expenses.forEach((e) => {
@@ -259,13 +257,9 @@ export default function ExpensesPage() {
     return Array.from(set).sort().reverse();
   }, [expenses]);
 
+  const found = useSearch(expenses, (e) => searchText(e.title, e.vendor, e.reference), search);
   const filtered = useMemo(() => {
-    return expenses.filter((e) => {
-      const matchSearch =
-        !search ||
-        e.title?.toLowerCase().includes(search.toLowerCase()) ||
-        e.vendor?.toLowerCase().includes(search.toLowerCase()) ||
-        e.reference?.toLowerCase().includes(search.toLowerCase());
+    return found.filter((e) => {
       const matchCat =
         filterCategory === "all" || e.category === filterCategory;
       const matchStatus = filterStatus === "all" || e.status === filterStatus;
@@ -279,9 +273,9 @@ export default function ExpensesPage() {
           );
         })();
       const matchTab = activeTab === "all" || e.category === activeTab;
-      return matchSearch && matchCat && matchStatus && matchMonth && matchTab;
+      return matchCat && matchStatus && matchMonth && matchTab;
     });
-  }, [expenses, search, filterCategory, filterStatus, filterMonth, activeTab]);
+  }, [found, filterCategory, filterStatus, filterMonth, activeTab]);
 
   const filteredTotal = useMemo(
     () =>
@@ -386,7 +380,7 @@ export default function ExpensesPage() {
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" disabled={!filtered.length}>
+              <Button variant="outline" disabled={!complete || !filtered.length}>
                 <Download className="mr-2 h-4 w-4" /> Export <ChevronDown className="ml-1 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -403,36 +397,37 @@ export default function ExpensesPage() {
 
       {}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <StatCard
+        <StatCard loading={!complete}
           icon={Wallet}
-          label="Total Paid"
+          label="Total Paid" trend={spent(expenses.filter(isPaid))}
+          upIsBad
           value={`₹${stats.total.toLocaleString()}`}
           sub={`${stats.count} entries`}
           iconVariant="primary"
         />
-        <StatCard
+        <StatCard loading={!complete}
           icon={CalendarDays}
-          label="This Month"
+          label="This Month" trend={spent(expenses.filter((e) => isPaid(e) && inThisMonth(e)))}
+          upIsBad
           value={`₹${stats.thisMonthTotal.toLocaleString()}`}
           sub="paid expenses"
           iconVariant="secondary"
         />
-        <StatCard
+        <StatCard loading={!complete}
           icon={AlertCircle}
-          label="Pending"
+          label="Pending" trend={spent(expenses.filter(isPending))}
+          upIsBad
           value={`₹${stats.pendingTotal.toLocaleString()}`}
           sub="to be paid"
           iconVariant="primary"
         />
-        <StatCard
+        <StatCard loading={!complete}
           icon={TrendingUp}
-          label="Top Category"
+          label="Top Category" trend={spent(expenses.filter((e) => isPaid(e) && (e.category || "miscellaneous") === stats.topCategory?.[0]))}
+          upIsBad
           value={
             stats.topCategory
               ? getCategoryLabel(stats.topCategory[0])
-                  .split(" ")
-                  .slice(1)
-                  .join(" ") || getCategoryLabel(stats.topCategory[0])
               : "—"
           }
           sub={
@@ -446,21 +441,49 @@ export default function ExpensesPage() {
 
       {}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <div className="flex flex-wrap gap-3 mt-4">
-          <div className="relative flex-1 min-w-[200px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search by title, vendor, reference..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="pl-9 border-2 border-black"
-            />
+        <div className="flex flex-wrap items-center gap-3 mt-4">
+          <div className="inline-flex border-2 border-black bg-white">
+            <button
+              type="button"
+              onClick={() => setActiveTab("all")}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-black transition-colors ${
+                activeTab !== "fixed"
+                  ? "bg-[#024BAB] text-white"
+                  : "text-black hover:bg-muted"
+              }`}
+            >
+              <LayoutGrid className="h-4 w-4" />
+              All Expenses
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab("fixed")}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-black border-l-2 border-black transition-colors ${
+                activeTab === "fixed"
+                  ? "bg-[#024BAB] text-white"
+                  : "text-black hover:bg-muted"
+              }`}
+            >
+              <Repeat className="h-4 w-4" />
+              Fixed Expenses
+            </button>
           </div>
+          {activeTab !== "fixed" && (
+            <div className="relative flex-1 min-w-[200px]">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input
+                placeholder="Search by title, vendor, reference, txn ID..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-9 border-2 border-black"
+              />
+            </div>
+          )}
         </div>
 
         {}
         <TabsContent value="fixed" className="mt-4">
-          <FixedExpensesSection />
+          <FixedExpensesSection onChanged={load} />
         </TabsContent>
 
         {}
@@ -484,10 +507,8 @@ export default function ExpensesPage() {
                   </div>
                 </CardHeader>
                 <CardContent className="p-0">
-                  {loading ? (
-                    <div className="flex items-center justify-center h-40 text-muted-foreground">
-                      Loading expenses...
-                    </div>
+                  {!ready ? (
+                    <ListSkeleton count={6} />
                   ) : filtered.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-40 text-muted-foreground gap-2">
                       <TrendingDown className="h-10 w-10 opacity-30" />
@@ -537,10 +558,28 @@ export default function ExpensesPage() {
                               >
                                 <TableCell>
                                   <div className="flex items-center gap-3">
-                                    <ExpenseThumb expense={e} team={team} />
+                                    <ExpenseThumb expense={e} teamById={teamById} />
                                     <div>
-                                      <div className="font-bold">{e.title}</div>
+                                      <div className="flex items-center gap-1.5">
+                                        <span className="max-w-xs truncate font-bold" title={e.title}>{e.title}</span>
+                                        {(e.isFixedExpense || e.fixedExpenseId) && (
+                                          <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-black uppercase bg-blue-50 text-[#024BAB] border border-blue-200">
+                                            <Repeat className="h-2.5 w-2.5" />
+                                            Fixed
+                                          </span>
+                                        )}
+                                      </div>
                                       {e.staffName && <div className="text-xs text-muted-foreground">{e.staffName}</div>}
+                                      {(e.invoiceNumber || e.transactionId) && (
+                                        <div className="text-[11px] text-muted-foreground font-mono">
+                                          {[
+                                            e.invoiceNumber ? `Inv: ${e.invoiceNumber}` : "",
+                                            e.transactionId ? `Txn: ${e.transactionId}` : "",
+                                          ]
+                                            .filter(Boolean)
+                                            .join(" · ")}
+                                        </div>
+                                      )}
                                     </div>
                                   </div>
                                 </TableCell>
@@ -583,22 +622,9 @@ export default function ExpensesPage() {
                                 </TableCell>
                                 <CreatedByCell row={e} />
                                 <TableCell>
-                                  <div className="flex items-center justify-center gap-1">
+                                  <div className="flex items-center justify-center gap-2">
                                     {e.billUrl && (
-                                        <a
-                                          href={billHref(e.billUrl)}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          title="Download invoice PDF"
-                                        >
-                                          <Button
-                                            variant="ghost"
-                                            size="icon"
-                                            className="h-8 w-8 hover:bg-blue-50 hover:text-blue-600 text-blue-500"
-                                          >
-                                            <FileText className="h-4 w-4" />
-                                          </Button>
-                                        </a>
+                                        <RowAction icon={FileText} label="View bill" href={billHref(e.billUrl)} newTab />
                                       )}
                                     <PdfButton expense={e} />
                                     <AddExpenseDialog
@@ -606,24 +632,12 @@ export default function ExpensesPage() {
                                       editData={e}
                                       editId={e._id?.toString() || e.id}
                                       trigger={
-                                        <Button
-                                          variant="ghost"
-                                          size="icon"
-                                          className="h-8 w-8 hover:bg-primary/10 hover:text-primary"
-                                        >
-                                          <Pencil className="h-4 w-4" />
-                                        </Button>
+                                        <RowAction icon={Pencil} label="Edit" />
                                       }
                                     />
                                     <AlertDialog>
                                       <AlertDialogTrigger asChild>
-                                        <Button
-                                          variant="ghost"
-                                          size="icon"
-                                          className="h-8 w-8 hover:bg-destructive/10 hover:text-destructive"
-                                        >
-                                          <Trash2 className="h-4 w-4" />
-                                        </Button>
+                                        <RowAction icon={Trash2} label="Delete" tone="danger" />
                                       </AlertDialogTrigger>
                                       <AlertDialogContent>
                                         <AlertDialogHeader>
@@ -664,6 +678,7 @@ export default function ExpensesPage() {
                       </div>
 
                       {/* Mobile cards */}
+                      <LoadingMore show={loadingMore} />
                       <div className="md:hidden space-y-3 mt-3">
                         {filtered.map((e) => {
                           const eid = e._id?.toString() || e.id;
@@ -749,21 +764,9 @@ export default function ExpensesPage() {
                                   </span>
                                 </div>
                               </div>
-                              <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-1">
+                              <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2">
                                 {e.billUrl && (
-                                  <a
-                                    href={billHref(e.billUrl)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                  >
-                                    <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-8 w-8 hover:bg-blue-50 hover:text-blue-600 text-blue-500"
-                                    >
-                                      <FileText className="h-4 w-4" />
-                                    </Button>
-                                  </a>
+                                  <RowAction icon={FileText} label="View bill" href={billHref(e.billUrl)} newTab />
                                 )}
                                 <PdfButton expense={e} />
                                 <AddExpenseDialog
@@ -771,24 +774,12 @@ export default function ExpensesPage() {
                                   editData={e}
                                   editId={eid}
                                   trigger={
-                                    <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-8 w-8"
-                                    >
-                                      <Pencil className="h-4 w-4" />
-                                    </Button>
+                                    <RowAction icon={Pencil} label="Edit" />
                                   }
                                 />
                                 <AlertDialog>
                                   <AlertDialogTrigger asChild>
-                                    <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-8 w-8 hover:bg-destructive/10 hover:text-destructive"
-                                    >
-                                      <Trash2 className="h-4 w-4" />
-                                    </Button>
+                                    <RowAction icon={Trash2} label="Delete" tone="danger" />
                                   </AlertDialogTrigger>
                                   <AlertDialogContent>
                                     <AlertDialogHeader>

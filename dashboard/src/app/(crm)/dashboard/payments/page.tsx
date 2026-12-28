@@ -1,5 +1,10 @@
 "use client";
 
+import { LoadingMore } from "@/components/ui/skeletons";
+import { useList } from "@/hooks/use-list";
+import { searchText, useSearch } from "@/hooks/use-search";
+import { Skeleton } from "@/components/ui/skeleton";
+import { CardListSkeleton, TableRowsSkeleton } from "@/components/ui/skeletons";
 import { FilterMenu } from "@/components/ui/toolbar-menus";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
@@ -47,8 +52,6 @@ import { useToast } from "@/hooks/use-toast";
 import { ProofReview } from "@/components/payments/proof-review";
 import { pdf } from "@react-pdf/renderer";
 import { PaymentReceiptPDFDocument } from "@/components/payments/payment-receipt-pdf";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import {
   Dialog,
   DialogContent,
@@ -69,6 +72,9 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
+import { RowAction } from "@/components/ui/row-action";
+import { dueChanges, paidChanges, trendOf, trendOfChanges } from "@/lib/trend";
 
 function getFinancialYear(): string {
   const now = new Date();
@@ -115,8 +121,7 @@ export default function PaymentsPage() {
   const [clients, setClients] = useState<any[]>([]);
   const [selectedClient, setSelectedClient] = useState<string>("all");
   const [selectedClientObj, setSelectedClientObj] = useState<any>(null);
-  const [invoices, setInvoices] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
+  const { rows: invoices, setRows: setInvoices, reload: refreshInvoices, ready, complete, loadingMore } = useList<any>(user ? "/api/invoices" : null);
   const [settings, setSettings] = useState<any>(null);
 
   const [paymentAmount, setPaymentAmount] = useState<string>("");
@@ -293,12 +298,12 @@ export default function PaymentsPage() {
     }
     apiFetch("/api/clients")
       .then((res) => res.json())
-      .then((data) => setClients(data))
+      .then((data) => setClients(Array.isArray(data) ? data : []))
       .catch(console.error);
 
     apiFetch("/api/settings")
-      .then((res) => res.json())
-      .then((data) => setSettings(data))
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => data && setSettings(data))
       .catch(console.error);
   }, [user, isClient, myClientId]);
 
@@ -309,40 +314,6 @@ export default function PaymentsPage() {
     );
     setSelectedClientObj(found || null);
   }, [user, selectedClient, clients]);
-
-  useEffect(() => {
-    if (!user) return;
-    setLoading(true);
-    apiFetch("/api/invoices", { cache: "no-store" })
-      .then(async (res) => {
-        if (!res.ok) {
-          const error = await res.json().catch(() => ({}));
-          throw new Error(error.error || "Failed to load invoices");
-        }
-        const data = await res.json();
-        if (!Array.isArray(data)) throw new Error("Invoice response was invalid");
-        setInvoices(data);
-      })
-      .catch((error) => {
-        console.error("Failed to load payment invoices", error);
-        toast({
-          title: "Unable to load invoices",
-          description: error.message || "Please try again.",
-          variant: "destructive",
-        });
-      })
-      .finally(() => setLoading(false));
-  }, [user, toast]);
-
-  const refreshInvoices = async () => {
-    const response = await apiFetch("/api/invoices", { cache: "no-store" });
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({}));
-      throw new Error(error.error || "Failed to refresh invoices");
-    }
-    const data = await response.json();
-    setInvoices(Array.isArray(data) ? data : []);
-  };
 
   const handlePayClick = (invoice: any) => {
     setActiveInvoice(invoice);
@@ -644,12 +615,11 @@ export default function PaymentsPage() {
     }
   };
 
-  const query = search.trim().toLowerCase();
-  const shownPayments = !query
-    ? allPayments
-    : allPayments.filter((p: any) =>
-        [p.receiptNo, p.clientName, p.invoiceNo, p.projectTitle, p.mode, p.remarks].some((v) => String(v || "").toLowerCase().includes(query)),
-      );
+  const shownPayments = useSearch(
+    allPayments,
+    (p: any) => searchText(p.receiptNo, p.clientName, p.invoiceNo, p.projectTitle, p.mode, p.remarks),
+    search,
+  );
 
   const formatCurrency = (amount: number) =>
     new Intl.NumberFormat("en-IN", {
@@ -702,10 +672,10 @@ export default function PaymentsPage() {
 
       {!isClient && (
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <StatCard icon={Receipt} label="Total Billed" value={formatCurrency(clientSummary.billed)} sub={`${visibleInvoices.length} invoices`} iconVariant="primary" />
-          <StatCard icon={CheckCircle2} label="Received This Month" value={formatCurrency(receivedThisMonth)} sub="recorded this month" iconVariant="secondary" />
-          <StatCard icon={AlertCircle} label="Outstanding" value={formatCurrency(outstanding)} sub="balance still due" iconVariant="primary" />
-          <StatCard icon={DollarSign} label="Received to Date" value={formatCurrency(clientSummary.received)} sub={`${paidInvoiceCount} paid invoices`} iconVariant="secondary" />
+          <StatCard loading={!complete} icon={Receipt} label="Total Billed" value={formatCurrency(clientSummary.billed)} trend={trendOf(visibleInvoices, (i) => Number(i.amount || 0) + Number(i.tax || 0))} sub={`${visibleInvoices.length} invoices`} iconVariant="primary" />
+          <StatCard loading={!complete} icon={CheckCircle2} label="Received This Month" value={formatCurrency(receivedThisMonth)} trend={trendOf(allPayments.filter((p) => { const d = new Date(p.date); return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth(); }), (p) => p.amount, (p) => p.date)} sub="recorded this month" iconVariant="secondary" />
+          <StatCard loading={!complete} icon={AlertCircle} label="Outstanding" value={formatCurrency(outstanding)} upIsBad trend={trendOfChanges(visibleInvoices.flatMap((i) => dueChanges(i, Number(i.paidAmount || 0), getInvoiceBalance(i))))} sub="balance still due" iconVariant="primary" />
+          <StatCard loading={!complete} icon={DollarSign} label="Received to Date" value={formatCurrency(clientSummary.received)} trend={trendOfChanges(visibleInvoices.flatMap((i) => paidChanges(i, Number(i.paidAmount || 0))))} sub={`${paidInvoiceCount} paid invoices`} iconVariant="secondary" />
         </div>
       )}
 
@@ -717,7 +687,9 @@ export default function PaymentsPage() {
               <CardDescription>Payments received over the last six months</CardDescription>
             </CardHeader>
             <CardContent>
-              {allPayments.length === 0 ? (
+              {!complete ? (
+                <Skeleton className="h-48 w-full" />
+              ) : allPayments.length === 0 ? (
                 <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
                   No payment history to chart yet.
                 </div>
@@ -745,7 +717,9 @@ export default function PaymentsPage() {
               <CardDescription>Received amounts by method this month</CardDescription>
             </CardHeader>
             <CardContent>
-              {paymentMethodsThisMonth.length === 0 ? (
+              {!complete ? (
+                <Skeleton className="h-48 w-full" />
+              ) : paymentMethodsThisMonth.length === 0 ? (
                 <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
                   No payments received this month.
                 </div>
@@ -832,7 +806,8 @@ export default function PaymentsPage() {
                         </tr>
                       </thead>
                       <tbody>
-                        {shownPayments.length === 0 && (
+                        {!ready && <TableRowsSkeleton cols={8} />}
+                        {ready && shownPayments.length === 0 && (
                           <tr>
                             <td colSpan={8} className="px-4 py-10 text-center text-sm text-neutral-500">
                               No payments match.
@@ -893,48 +868,28 @@ export default function PaymentsPage() {
                                 </p>
                               </td>
                               <td className="px-4 py-3">
-                                <div className="flex items-center gap-1 whitespace-nowrap">
-                                  <button
+                                <div className="flex items-center gap-2 whitespace-nowrap">
+                                  <RowAction
+                                    icon={Download}
+                                    label={`Download receipt for ${payment.invoiceNo}`}
+                                    busy={isDownloading}
                                     onClick={() =>
                                       handleDownloadReceipt(payment)
                                     }
-                                    disabled={isDownloading}
-                                    aria-label={`Download receipt for ${payment.invoiceNo}`}
-                                    title="Download Payment Receipt (PDF)"
-                                    className="p-1.5 border-2 border-transparent hover:border-black hover:bg-[#024BAB]/10 disabled:opacity-40"
-                                  >
-                                    {isDownloading ? (
-                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                    ) : (
-                                      <Download className="h-3.5 w-3.5" />
-                                    )}
-                                                                      </button>
+                                  />
 
-                                  <button
-                                    onClick={() =>
-                                      handleWhatsAppReceipt(payment)
-                                    }
+                                  <RowAction
+                                    icon={WhatsAppIcon}
+                                    label={payment.clientPhone ? `Send receipt to ${payment.clientName} on WhatsApp` : `No phone number for ${payment.clientName}`}
+                                    tone="whatsapp"
+                                    busy={isSendingWA}
                                     disabled={
                                       isSendingWA || !payment.clientPhone
                                     }
-                                    title={
-                                      !payment.clientPhone
-                                        ? "No phone number for this client"
-                                        : "Send receipt via WhatsApp"
+                                    onClick={() =>
+                                      handleWhatsAppReceipt(payment)
                                     }
-                                    aria-label={
-                                      !payment.clientPhone
-                                        ? `No phone number for ${payment.clientName}`
-                                        : `Send receipt to ${payment.clientName} via WhatsApp`
-                                    }
-                                    className="p-1.5 border-2 border-transparent hover:border-black hover:bg-[#25D366]/10 text-[#128C4A] disabled:opacity-40"
-                                  >
-                                    {isSendingWA ? (
-                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                    ) : (
-                                      <FontAwesomeIcon icon={faWhatsapp} className="h-3.5 w-3.5" />
-                                    )}
-                                  </button>
+                                  />
                                 </div>
                               </td>
                             </tr>
@@ -955,10 +910,9 @@ export default function PaymentsPage() {
                 </div>
               </div>
 
-              {loading ? (
-                <div className="flex justify-center p-12">
-                  <Loader2 className="animate-spin w-10 h-10 text-neutral-400" />
-                </div>
+              <LoadingMore show={loadingMore} />
+              {!ready ? (
+                <CardListSkeleton />
               ) : visibleInvoices.length === 0 ? (
                 <div className="p-12 text-center border-2 border-dashed border-neutral-300 rounded-xl">
                   <p className="text-neutral-400 font-semibold">
@@ -1146,30 +1100,27 @@ export default function PaymentsPage() {
                                               </p>
                                             )}
                                           </div>
-                                          <div className="flex items-center gap-1 ml-2">
+                                          <div className="flex items-center gap-2 ml-2">
                                             {!isClient && (
                                               <>
-                                                <button
+                                                <RowAction
+                                                  icon={Edit}
+                                                  label="Edit payment"
                                                   onClick={() =>
                                                     handleEditPayment(inv, idx)
                                                   }
-                                                  className="p-1.5 hover:bg-blue-50 rounded border border-transparent hover:border-blue-200 transition-colors"
-                                                  title="Edit payment"
-                                                >
-                                                  <Edit className="w-3.5 h-3.5 text-blue-600" />
-                                                </button>
-                                                <button
+                                                />
+                                                <RowAction
+                                                  icon={Trash2}
+                                                  label="Delete payment"
+                                                  tone="danger"
                                                   onClick={() =>
                                                     handleDeletePayment(
                                                       inv,
                                                       idx,
                                                     )
                                                   }
-                                                  className="p-1.5 hover:bg-red-50 rounded border border-transparent hover:border-red-200 transition-colors"
-                                                  title="Delete payment"
-                                                >
-                                                  <Trash2 className="w-3.5 h-3.5 text-red-600" />
-                                                </button>
+                                                />
                                               </>
                                             )}
                                           </div>

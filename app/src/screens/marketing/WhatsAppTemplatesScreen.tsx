@@ -69,7 +69,6 @@ const WhatsAppTemplatesScreen = () => {
   const qc = useQueryClient();
   const [search, setSearch] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
-  const [filterStatus, setFilterStatus] = useState('all');
   const [showForm, setShowForm] = useState(false);
   const [editTarget, setEditTarget] = useState<any>(null);
   const [form, setForm] = useState(blankForm());
@@ -84,7 +83,7 @@ const WhatsAppTemplatesScreen = () => {
   });
 
   const syncMutation = useMutation({
-    mutationFn: () => apiClient.post('/whatsapp-templates/sync', {}),
+    mutationFn: () => apiClient.get('/whatsapp-templates/sync'),
     onSuccess: (res: any) => {
       qc.invalidateQueries({ queryKey: ['whatsapp-templates'] });
       Alert.alert('Synced', `${res.data?.total ?? 0} templates fetched.`);
@@ -192,8 +191,7 @@ const WhatsAppTemplatesScreen = () => {
       t.name?.toLowerCase().includes(q) ||
       t.body?.toLowerCase().includes(q);
     const matchCat = filterCategory === 'all' || t.category === filterCategory;
-    const matchStatus = filterStatus === 'all' || t.status === filterStatus;
-    return matchSearch && matchCat && matchStatus;
+    return matchSearch && matchCat;
   });
 
   const stats = {
@@ -215,7 +213,7 @@ const WhatsAppTemplatesScreen = () => {
             disabled={syncMutation.isPending}
           >
             <Text style={styles.syncBtnText}>
-              {syncMutation.isPending ? 'SYNCING...' : 'SYNC FROM META'}
+              {syncMutation.isPending ? 'Syncing...' : 'Sync from Meta'}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -262,7 +260,7 @@ const WhatsAppTemplatesScreen = () => {
           </Row>
         </ScrollView>
 
-        <Text style={styles.count}>{filtered.length} TEMPLATES</Text>
+        <Text style={styles.count}>{filtered.length} templates</Text>
 
         <FlatList
           style={{ flex: 1 }}
@@ -292,7 +290,7 @@ const WhatsAppTemplatesScreen = () => {
                       </View>
                       {item.syncedFromMeta && (
                         <View style={[styles.badge, { backgroundColor: '#25D366' }]}>
-                          <Text style={styles.badgeText}>META SYNCED</Text>
+                          <Text style={styles.badgeText}>Meta synced</Text>
                         </View>
                       )}
                     </Row>
@@ -311,10 +309,10 @@ const WhatsAppTemplatesScreen = () => {
                 )}
                 <Row gap={6} style={{ marginTop: 10 }}>
                   <TouchableOpacity style={styles.actionBtn} onPress={() => setShowPreview(item)}>
-                    <Text style={styles.actionBtnText}>PREVIEW</Text>
+                    <Text style={styles.actionBtnText}>Preview</Text>
                   </TouchableOpacity>
                   <TouchableOpacity style={styles.actionBtn} onPress={() => openEdit(item)}>
-                    <Text style={styles.actionBtnText}>EDIT</Text>
+                    <Text style={styles.actionBtnText}>Edit</Text>
                   </TouchableOpacity>
                   {canSubmit && (
                     <TouchableOpacity
@@ -326,7 +324,7 @@ const WhatsAppTemplatesScreen = () => {
                         ])
                       }
                     >
-                      <Text style={[styles.actionBtnText, { color: Colors.white }]}>SUBMIT</Text>
+                      <Text style={[styles.actionBtnText, { color: Colors.white }]}>Submit</Text>
                     </TouchableOpacity>
                   )}
                   <TouchableOpacity
@@ -338,7 +336,7 @@ const WhatsAppTemplatesScreen = () => {
                       ])
                     }
                   >
-                    <Text style={[styles.actionBtnText, { color: Colors.destructive }]}>DELETE</Text>
+                    <Text style={[styles.actionBtnText, { color: Colors.destructive }]}>Delete</Text>
                   </TouchableOpacity>
                 </Row>
               </Card>
@@ -350,19 +348,19 @@ const WhatsAppTemplatesScreen = () => {
       <Modal visible={showForm} animationType="slide" presentationStyle="pageSheet">
         <SafeAreaView style={styles.modal}>
           <Row justify="space-between" align="center" style={styles.modalHeader}>
-            <Text style={styles.modalTitle}>{editTarget ? 'EDIT TEMPLATE' : 'NEW TEMPLATE'}</Text>
+            <Text style={styles.modalTitle}>{editTarget ? 'Edit template' : 'New template'}</Text>
             <TouchableOpacity onPress={closeForm}>
-              <Text style={styles.modalClose}>CANCEL</Text>
+              <Text style={styles.modalClose}>Cancel</Text>
             </TouchableOpacity>
           </Row>
           <ScrollView style={styles.modalContent}>
             <Input
-              label="TEMPLATE NAME *"
+              label="Template name *"
               value={form.name}
               onChangeText={v => setForm(f => ({ ...f, name: v.toLowerCase().replace(/\s+/g, '_') }))}
               placeholder="e.g. payment_receipt"
             />
-            <Text style={styles.fieldLabel}>CATEGORY</Text>
+            <Text style={styles.fieldLabel}>Category</Text>
             <Row gap={6} style={{ marginBottom: Spacing.sm, flexWrap: 'wrap' }}>
               {CATEGORIES.map(c => (
                 <TouchableOpacity
@@ -374,7 +372,7 @@ const WhatsAppTemplatesScreen = () => {
                 </TouchableOpacity>
               ))}
             </Row>
-            <Text style={styles.fieldLabel}>LANGUAGE</Text>
+            <Text style={styles.fieldLabel}>Language</Text>
             <Row gap={6} style={{ marginBottom: Spacing.sm, flexWrap: 'wrap' }}>
               {LANGUAGES.map(l => (
                 <TouchableOpacity
@@ -386,7 +384,7 @@ const WhatsAppTemplatesScreen = () => {
                 </TouchableOpacity>
               ))}
             </Row>
-            <Text style={styles.fieldLabel}>HEADER TYPE</Text>
+            <Text style={styles.fieldLabel}>Header type</Text>
             <Row gap={6} style={{ marginBottom: Spacing.sm, flexWrap: 'wrap' }}>
               {HEADER_TYPES.map(h => (
                 <TouchableOpacity
@@ -400,16 +398,16 @@ const WhatsAppTemplatesScreen = () => {
             </Row>
             {form.headerType === 'TEXT' && (
               <Input
-                label="HEADER TEXT"
+                label="Header text"
                 value={form.headerText}
                 onChangeText={v => setForm(f => ({ ...f, headerText: v }))}
                 placeholder="Bold header text"
               />
             )}
             <Row justify="space-between" align="center">
-              <Text style={styles.fieldLabel}>BODY TEXT *</Text>
+              <Text style={styles.fieldLabel}>Body text *</Text>
               <TouchableOpacity onPress={insertVariable}>
-                <Text style={styles.insertVarBtn}>+ INSERT VARIABLE</Text>
+                <Text style={styles.insertVarBtn}>Insert variable</Text>
               </TouchableOpacity>
             </Row>
             <Input
@@ -418,7 +416,7 @@ const WhatsAppTemplatesScreen = () => {
               placeholder={'Hi {{1}},\n\nYour payment of {{2}} has been received.'}
               multiline
             />
-            <Text style={styles.fieldLabel}>VARIABLE LABELS</Text>
+            <Text style={styles.fieldLabel}>Variable labels</Text>
             <Row gap={6} style={{ marginBottom: Spacing.sm }}>
               <View style={{ flex: 1 }}>
                 <Input
@@ -428,7 +426,7 @@ const WhatsAppTemplatesScreen = () => {
                 />
               </View>
               <TouchableOpacity style={styles.addChipBtn} onPress={addVariable}>
-                <Text style={styles.addChipBtnText}>ADD</Text>
+                <Text style={styles.addChipBtnText}>Add</Text>
               </TouchableOpacity>
             </Row>
             {form.variables.length > 0 && (
@@ -460,10 +458,10 @@ const WhatsAppTemplatesScreen = () => {
                 />
               </View>
               <TouchableOpacity style={styles.addChipBtn} onPress={addButton} disabled={form.buttons.length >= 3}>
-                <Text style={styles.addChipBtnText}>ADD</Text>
+                <Text style={styles.addChipBtnText}>Add</Text>
               </TouchableOpacity>
             </Row>
-            <Text style={styles.fieldLabel}>BUTTON TYPE</Text>
+            <Text style={styles.fieldLabel}>Button type</Text>
             <Row gap={6} style={{ marginBottom: Spacing.sm, flexWrap: 'wrap' }}>
               {BUTTON_TYPES.map(bt => (
                 <TouchableOpacity
@@ -491,7 +489,7 @@ const WhatsAppTemplatesScreen = () => {
               placeholder="e.g. Used for payment confirmations"
             />
             <Button
-              label={saveMutation.isPending ? 'SAVING...' : editTarget ? 'SAVE CHANGES' : 'CREATE TEMPLATE'}
+              label={saveMutation.isPending ? 'Saving...' : editTarget ? 'Save changes' : 'Create template'}
               onPress={handleSave}
               loading={saveMutation.isPending}
               fullWidth
@@ -502,7 +500,7 @@ const WhatsAppTemplatesScreen = () => {
         </SafeAreaView>
       </Modal>
 
-      <Modal visible={!!showPreview} animationType="fade" transparent>
+      <Modal visible={!!showPreview} animationType="fade" transparent statusBarTranslucent navigationBarTranslucent>
         <TouchableOpacity style={styles.previewOverlay} activeOpacity={1} onPress={() => setShowPreview(null)}>
           <View style={styles.previewCard}>
             <Row justify="space-between" align="center" style={{ marginBottom: Spacing.sm }}>
@@ -536,7 +534,7 @@ const WhatsAppTemplatesScreen = () => {
                 openEdit(showPreview);
               }}
             >
-              <Text style={styles.addBtnText}>EDIT TEMPLATE</Text>
+              <Text style={styles.addBtnText}>Edit template</Text>
             </TouchableOpacity>
           </View>
         </TouchableOpacity>
@@ -677,7 +675,7 @@ const styles = StyleSheet.create({
   modalHeader: {
     padding: Spacing.base,
     borderBottomWidth: Border.widthBold,
-    borderBottomColor: Colors.border,
+    borderBottomColor: Colors.divider,
   },
   modalTitle: {
     fontSize: Typography.xl,

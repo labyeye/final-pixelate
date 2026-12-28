@@ -1,3 +1,4 @@
+import { invalidateCached } from "@/lib/cached-data";
 import { requireAuth } from "@/lib/require-auth";
 import { NextRequest, NextResponse } from "next/server";
 import getDb from "@/lib/mongodb";
@@ -245,6 +246,7 @@ export async function POST(
           },
         },
       );
+      invalidateCached(COLLECTION);
       return NextResponse.json({
         success: true,
         metaTemplateId: template.metaTemplateId ?? null,
@@ -286,6 +288,7 @@ export async function POST(
       },
     },
   );
+  invalidateCached(COLLECTION);
 
   return NextResponse.json({
     success: true,

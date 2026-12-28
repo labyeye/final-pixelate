@@ -1,0 +1,152 @@
+{
+  "name": "Nashik",
+  "profile": [
+    "Nashik is India's wine capital, with vineyards and wineries around Dindori and the Gangapur Road belt, and one of the country's largest grape-growing and exporting districts. Lasalgaon in Nashik district is Asia's largest onion market, so onion and grape prices here influence markets across India.",
+    "The city is one of the four sites of the Kumbh Mela, held at Nashik and Trimbakeshwar, and Panchavati and the Godavari ghats draw pilgrims throughout the year. MIDC Satpur and Ambad host engineering and auto component units, HAL has a major facility at Ozar, and good road links to Mumbai and Pune keep the city growing."
+  ],
+  "sectors": [
+    "Grapes & wine",
+    "Onion trade (Lasalgaon)",
+    "Engineering & auto components",
+    "Pilgrimage (Kumbh, Trimbakeshwar)",
+    "Education",
+    "Real estate"
+  ],
+  "areas": [
+    "College Road",
+    "Gangapur Road",
+    "Satpur",
+    "Ambad",
+    "Nashik Road",
+    "Panchavati",
+    "Indira Nagar",
+    "Dindori",
+    "Lasalgaon"
+  ],
+  "nearby": ["mumbai", "pune", "aurangabad", "jalgaon"],
+  "visit_faq": [
+    "Do you work with Nashik businesses remotely?",
+    "Yes. Nashik projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings, vineyard or factory visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Nashik's wineries want direct bookings for tastings and stays, grape and onion exporters need credibility with overseas buyers, and engineering units in Satpur and Ambad compete for OEM work. We build winery and vineyard websites with tasting and event booking, export-ready sites for agri exporters, B2B capability sites for manufacturers, and local websites for schools, clinics and shops.",
+      "faq": [
+        "Can a Nashik winery take tasting bookings through its website?",
+        "Yes. We build websites with tour and tasting booking, event calendars, online wine sales where permitted, and stay packages."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Nashik grape and onion traders record procurement from farmers, exporters manage packhouse operations, wineries handle bookings and memberships, and schools and clinics stay in touch with families. We build Android and iOS apps with Marathi and English support.",
+      "faq": [
+        "Can grape exporters record farmer purchases and residue tests in an app?",
+        "Yes. Purchases, plots, residue test results and grading can be recorded and synced."
+      ]
+    },
+    "software-development": {
+      "angle": "Nashik's grape exporters manage farmer registrations, residue testing, packhouse grading, cold storage and export documentation, while onion traders manage storage and price swings. We build custom software for these workflows, plus production and quality systems for engineering units.",
+      "faq": [
+        "Can software manage our grape packhouse and export documentation?",
+        "Yes. We build systems for intake, grading, packing, cold storage and export paperwork."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Nashik businesses serve farmers, international buyers, wine tourists and local families. We design Marathi-friendly interfaces for farmers and staff, premium experiences for wineries, and clean B2B catalogues for exporters and manufacturers.",
+      "faq": [
+        "Can you design an app in Marathi for farmers?",
+        "Yes. We design Marathi-first screens with simple flows and icons."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Nashik wineries compete for weekend visitors from Mumbai and Pune, exporters compete for global buyers, and local businesses compete across a fast-growing city. We run Instagram and search campaigns for wine tourism, B2B campaigns for exporters and manufacturers, and local SEO for clinics and schools.",
+      "faq": [
+        "Can we attract Mumbai and Pune visitors to our winery?",
+        "Yes. Targeted campaigns in those cities, timed for weekends and harvest season, bring visitors."
+      ]
+    },
+    "content-creation": {
+      "angle": "Nashik's vineyards, harvest festivals, Godavari ghats and Kumbh traditions offer rich content. We create winery and vineyard videos, export capability films, product photography and reels for local businesses.",
+      "faq": [
+        "Can you shoot during harvest season at our vineyard?",
+        "Yes. Harvest and crush content performs well for wine tourism."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Nashik websites with bookings and online sales need to stay secure and online, especially during harvest and festival seasons. We provide hosting, backups, security, SSL and regular updates.",
+      "faq": [
+        "Can you update our event calendar regularly?",
+        "Yes. Event and offer updates are part of maintenance."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Nashik's schools serve families across the city and nearby towns. Our school software manages admissions, fees, attendance, exams, transport and parent apps in Marathi and English.",
+      "faq": [
+        "Can notices be sent in Marathi?",
+        "Yes. Notices and messages can be sent in Marathi."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Nashik coaching institutes prepare students for JEE, NEET, MPSC and defence exams, and the city has a strong defence aspirant community. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run NDA coaching batches?",
+        "Yes. Dedicated defence batches and tests are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Nashik clinics serve patients from the city and surrounding rural districts. Our clinic software manages appointments, records, prescriptions, lab orders and billing.",
+      "faq": [
+        "Can patients receive reminders in Marathi?",
+        "Yes. SMS reminders can be sent in Marathi."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Nashik's gyms serve students, professionals and defence aspirants. Our gym software manages memberships, renewals, training, attendance and payments.",
+      "faq": [
+        "Can we track physical training for defence aspirants?",
+        "Yes. Trainers can log tests and progress."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Nashik hotels and vineyard resorts host wine tourists, pilgrims to Trimbakeshwar, business visitors and wedding guests, with huge demand during the Kumbh. Our hotel software handles bookings, OTA channels, packages, billing and housekeeping.",
+      "faq": [
+        "Can we sell vineyard stay packages?",
+        "Yes. Packages with tastings and meals can be created."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls near College Road and Gangapur Road serve students preparing for MPSC, banking and defence exams. Our library software manages seats by shift, fees, entry and book issue.",
+      "faq": [
+        "Can students reserve seats online?",
+        "Yes. Online reservations are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Nashik transporters carry onions, grapes and engineering goods to Mumbai, ports and across India. Our transport software tracks trips, reefer temperatures where needed, vehicles, fuel and billing.",
+      "faq": [
+        "Can we track refrigerated grape shipments?",
+        "Yes. Reefer trips can record temperature logs and delivery times."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Nashik's packhouses employ seasonal workers, and engineering units run shifts. Our attendance software handles seasonal staff, shifts, overtime and wages.",
+      "faq": [
+        "Can we track seasonal packhouse workers?",
+        "Yes. Seasonal staff are tracked with dates."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Nashik distributors supply kirana shops in the city and in Lasalgaon, Niphad, Sinnar and other towns. Our FMCG software manages stock, salesman orders, schemes and credit across rural beats.",
+      "faq": [
+        "Can we manage rural beats?",
+        "Yes. Rural routes and orders are supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Nashik businesses receive enquiries from wine tourists, export buyers, OEMs and local customers. Our lead management software organises them, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can we track export buyer enquiries?",
+        "Yes. Export leads can have their own pipeline."
+      ]
+    }
+  }
+}

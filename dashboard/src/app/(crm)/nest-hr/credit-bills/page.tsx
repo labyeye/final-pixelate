@@ -1,10 +1,12 @@
 "use client";
 
+import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { apiFetch } from "@/lib/api-fetch";
+import { Download } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 interface Bill {
   _id: string;
@@ -19,13 +21,15 @@ interface Bill {
 
 export default function NestHRCreditBillsPage() {
   const [bills, setBills] = useState<Bill[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const { toast } = useToast();
 
   useEffect(() => {
     apiFetch("/api/nesthr-credit-bills")
       .then((r) => r.json())
       .then((d) => (d.error ? Promise.reject(new Error(d.error)) : setBills(d.bills ?? [])))
-      .catch((e) => toast({ title: "Load failed", description: e.message, variant: "destructive" }));
+      .catch((e) => toast({ title: "Load failed", description: e.message, variant: "destructive" }))
+      .finally(() => setReady(true));
   }, [toast]);
 
   const download = async (id: string) => {
@@ -70,13 +74,12 @@ export default function NestHRCreditBillsPage() {
               <TableCell>{b.credits}</TableCell>
               <TableCell>₹{Number(b.total).toLocaleString("en-IN")}</TableCell>
               <TableCell>
-                <Button size="sm" variant="outline" onClick={() => download(b._id)}>
-                  Download
-                </Button>
+                <RowAction icon={Download} label="Download PDF" onClick={() => download(b._id)} />
               </TableCell>
             </TableRow>
           ))}
-          {bills.length === 0 && (
+          {!ready && <TableRowsSkeleton cols={6} />}
+          {ready && bills.length === 0 && (
             <TableRow>
               <TableCell colSpan={6} className="text-center text-muted-foreground">
                 No credit top-ups yet.

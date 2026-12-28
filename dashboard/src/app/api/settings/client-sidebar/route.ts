@@ -2,13 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { defaultClientAllowed } from "@/lib/nav-config";
 import { requireAuth } from "@/lib/require-auth";
+import { getAgencySettings, invalidateCached } from "@/lib/cached-data";
 
 export async function GET(request: NextRequest) {
   const auth = requireAuth(request);
   if (auth.error) return auth.error;
   try {
-    const col = await svc.getCollection("agencySettings");
-    const doc = await col.findOne({});
+    const doc = await getAgencySettings();
     const allowedClientPages: string[] =
       doc?.allowedClientPages ?? defaultClientAllowed;
     return NextResponse.json({ allowedClientPages });
@@ -49,6 +49,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
+    invalidateCached("agencySettings");
     return NextResponse.json({ success: true, allowedClientPages });
   } catch (error: any) {
     console.error("Error updating client sidebar settings:", error);

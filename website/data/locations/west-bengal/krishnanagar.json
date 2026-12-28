@@ -1,0 +1,154 @@
+{
+  "name": "Krishnanagar",
+  "profile": [
+    "Krishnanagar is the headquarters of Nadia district and is famous for the clay dolls of Ghurni, whose artisans make lifelike figures sold across India and abroad. The town was the seat of Maharaja Krishnachandra Roy, and its Jagaddhatri Puja is among Bengal's best known.",
+    "Nadia district includes Nabadwip and Mayapur, the birthplace of Sri Chaitanya and the international headquarters of ISKCON, which draw pilgrims from around the world. Agriculture, handloom weaving in Shantipur and Fulia, trade, education and pilgrimage tourism make up the district's economy.",
+    "Krishnanagar is roughly 100 km north of Kolkata on the Sealdah line, and the town draws customers from across Nadia, from Ranaghat and Shantipur to Nabadwip and Karimpur. Its famous sweets, including sarpuria and sarbhaja, are sold across Bengal, while Shantipur and Fulia's tant saris are known nationally. Mayapur's ISKCON temple brings international visitors throughout the year, so businesses here range from family craft units to guest houses serving pilgrims from Russia, the US and Europe."
+  ],
+  "sectors": [
+    "Clay crafts",
+    "Handloom",
+    "Pilgrimage tourism",
+    "Agriculture",
+    "Education",
+    "Retail"
+  ],
+  "areas": [
+    "Ghurni",
+    "High Street",
+    "Pottery Para",
+    "Nagendranagar",
+    "Bowbazar",
+    "Nabadwip",
+    "Mayapur",
+    "Shantipur",
+    "Ranaghat",
+    "Fulia"
+  ],
+  "nearby": ["barasat", "bardhaman", "kolkata", "hooghly"],
+  "visit_faq": [
+    "Do you work with Krishnanagar businesses remotely?",
+    "Yes. Krishnanagar projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Krishnanagar's clay artists, Shantipur and Fulia weavers, Mayapur's guest houses and Nadia's schools and clinics all benefit from websites. We build online stores for clay dolls and handloom saris, booking sites for Mayapur and Nabadwip guest houses, and local business sites.",
+      "faq": [
+        "Can Ghurni clay artists sell to buyers abroad?",
+        "Yes. An online store with product photos, custom orders and international shipping reaches collectors and buyers worldwide."
+      ]
+    },
+    "app-development": {
+      "angle": "Krishnanagar's pilgrims, students and shoppers use apps. We build Android and iOS apps for guest houses, craft stores, schools and clinics.",
+      "faq": [
+        "Can a Mayapur guest house get a booking app?",
+        "Yes. Pilgrims check rooms, book and pay online."
+      ]
+    },
+    "software-development": {
+      "angle": "Krishnanagar's weavers' cooperatives and traders manage looms, yarn, orders and payments. We build custom software for these workflows.",
+      "faq": [
+        "Can you build software for a Shantipur weaving business?",
+        "Yes. Looms, weavers, yarn, production and sales in one system."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Krishnanagar businesses can reach buyers across India and pilgrims worldwide. We run SEO, Google Ads, Meta ads and marketplace listings.",
+      "faq": [
+        "Can Mayapur guest houses reach international pilgrims?",
+        "Yes. Search and social ads target devotees planning visits."
+      ]
+    },
+    "content-creation": {
+      "angle": "Krishnanagar content can show clay artists at work, handlooms, Jagaddhatri Puja and Mayapur. We shoot reels, product videos and craft stories.",
+      "faq": [
+        "Can you shoot clay doll making videos?",
+        "Yes. Process videos and product shoots."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Krishnanagar users include pilgrims from around the world and local families. We design multilingual interfaces.",
+      "faq": [
+        "Can you design for international pilgrims?",
+        "Yes. English and other languages, with simple booking."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Krishnanagar online stores and guest house sites need to stay online. We host and maintain websites with backups, SSL, security updates and quick changes.",
+      "faq": [
+        "Can you maintain a guest house booking site?",
+        "Yes. Rooms, rates and bookings are kept working."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Krishnanagar's schools include historic institutions such as Krishnagar Collegiate School and many newer schools serving Nadia's towns and villages. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed in Bengali by app and SMS.",
+      "faq": [
+        "Can Krishnanagar schools use Bengali SMS?",
+        "Yes. Messages go in Bengali."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Krishnanagar coaching centres prepare students for WBJEE, NEET, WBCS, SSC and banking exams, serving students from across Nadia. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can Krishnanagar coaching centres share results?",
+        "Yes. Results go to parents by SMS or app."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Krishnanagar clinics serve patients from across Nadia and pilgrims at Mayapur and Nabadwip. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can Krishnanagar clinics send reminders?",
+        "Yes. Follow-up reminders go automatically."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Krishnanagar's gyms serve students, young professionals and recruitment aspirants. Our gym software manages memberships, renewals, payments and attendance.",
+      "faq": [
+        "Can Krishnanagar gyms track attendance?",
+        "Yes. Attendance is tracked automatically."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Mayapur and Nabadwip guest houses host pilgrims from across India and abroad, especially around Gaura Purnima, while Krishnanagar hotels host Jagaddhatri Puja visitors. Our hotel software handles bookings, festival rates, billing and housekeeping.",
+      "faq": [
+        "Can Mayapur guest houses manage festival bookings?",
+        "Yes. Advance bookings and festival rates are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading rooms in Krishnanagar serve students preparing for WBCS, SSC, banking and railway exams. Our library software manages seats by shift, fees, entry records and book issue.",
+      "faq": [
+        "Can Krishnanagar reading rooms collect fees online?",
+        "Yes. UPI payments are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Krishnanagar transporters carry vegetables, jute and goods to Kolkata, and run pilgrim vehicles to Mayapur. Our transport software records trips, fuel, tolls, driver advances and freight.",
+      "faq": [
+        "Can transporters manage pilgrim trips?",
+        "Yes. Passenger and goods trips are managed."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Nadia's weaving units and craft workshops pay artisans by piece. Our attendance software handles piece-rate, daily and monthly wages.",
+      "faq": [
+        "Can weavers be paid by piece rate?",
+        "Yes. Piece-rate wages are calculated automatically."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Krishnanagar distributors supply shops across Nadia. Our FMCG software manages stock, orders, schemes, credit and GST billing.",
+      "faq": [
+        "Can Krishnanagar distributors take mobile orders?",
+        "Yes. Mobile ordering is supported."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Krishnanagar craft sellers, guest houses and schools get enquiries from many channels. Our lead management software organises enquiries and tracks follow-ups.",
+      "faq": [
+        "Can guest houses track booking enquiries?",
+        "Yes. Every enquiry is tracked until booking."
+      ]
+    }
+  }
+}

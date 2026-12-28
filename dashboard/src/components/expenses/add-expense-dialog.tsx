@@ -30,11 +30,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useForm } from "react-hook-form";
+import { matchPerson, readPaymentScreenshot } from "@/lib/payment-screenshot";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
   PlusCircle,
   Pencil,
+  Loader2,
   Briefcase,
   FileUp,
   X,
@@ -124,7 +126,7 @@ const EMPTY_DEFAULTS: ExpenseFormValues = {
   status: "paid",
   vendor: "",
   reference: "",
-  date: new Date().toISOString().slice(0, 10),
+  date: new Date().toLocaleDateString("en-CA"),
   note: "",
   staffMemberId: "",
   linkedProjectId: "",
@@ -133,7 +135,7 @@ const EMPTY_DEFAULTS: ExpenseFormValues = {
 
 function buildDefaults(editData?: any): ExpenseFormValues {
   if (!editData)
-    return { ...EMPTY_DEFAULTS, date: new Date().toISOString().slice(0, 10) };
+    return { ...EMPTY_DEFAULTS, date: new Date().toLocaleDateString("en-CA") };
   return {
     title: editData.title || "",
     amount: editData.amount || 0,
@@ -147,7 +149,7 @@ function buildDefaults(editData?: any): ExpenseFormValues {
       ? String(editData.date).slice(0, 10)
       : editData.createdAt
         ? new Date(editData.createdAt).toISOString().slice(0, 10)
-        : new Date().toISOString().slice(0, 10),
+        : new Date().toLocaleDateString("en-CA"),
     note: editData.note || "",
     staffMemberId: editData.staffMemberId || "",
     linkedProjectId: editData.linkedProjectId || "",
@@ -171,6 +173,13 @@ export function AddExpenseDialog({
   const [billFile, setBillFile] = React.useState<File | null>(null);
   const [billUrl, setBillUrl] = React.useState<string>("");
   const [uploading, setUploading] = React.useState(false);
+  const [reading, setReading] = React.useState(false);
+  const [readNote, setReadNote] = React.useState("");
+  // what the last screenshot filled in, so a new one may replace it but never something typed by hand
+  const filled = React.useRef<Partial<Record<keyof ExpenseFormValues, string>>>({});
+  const readRun = React.useRef(0);
+  const team = React.useRef<any[]>([]);
+  team.current = teamMembers;
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const isEdit = !!editId;
 
@@ -189,6 +198,7 @@ export function AddExpenseDialog({
       form.reset(buildDefaults(editData));
       setBillFile(null);
       setBillUrl(editData?.billUrl || "");
+      resetReading();
 
       apiFetch("/api/team-members")
         .then((r) => r.json())
@@ -201,6 +211,73 @@ export function AddExpenseDialog({
     }
   }, [open]);
 
+  function resetReading() {
+    readRun.current++;
+    filled.current = {};
+    setReading(false);
+    setReadNote("");
+  }
+
+  /** Payment screenshot -> amount, date, transaction ID … in the form. */
+  const fillFromScreenshot = async (file: File) => {
+    if (!file.type.startsWith("image/")) return;
+    const run = ++readRun.current;
+    setReading(true);
+    setReadNote("");
+    let note = "";
+    try {
+      const paid = await readPaymentScreenshot(file);
+      if (run !== readRun.current) return; // closed, or another picture was chosen meanwhile
+      if (!paid) {
+        if (form.getValues("category") === "salary") note = "Could not find payment details in this picture. Please fill them in yourself.";
+      } else if (paid.status === "failed" || paid.status === "received") {
+        note = paid.status === "failed" ? "This screenshot shows a failed payment, so nothing was filled in." : "This screenshot shows money received, not paid, so nothing was filled in.";
+      } else {
+        const start = buildDefaults();
+        const done: string[] = [];
+        const put = (key: keyof ExpenseFormValues, value: string | undefined, label?: string) => {
+          if (!value) return;
+          const now = String(form.getValues(key) ?? "");
+          if (now !== String(start[key] ?? "") && now !== filled.current[key]) return;
+          form.setValue(key, value as any, { shouldDirty: true, shouldValidate: true });
+          filled.current[key] = value;
+          if (label) done.push(label);
+        };
+        const staff = matchPerson(paid.payee, team.current);
+        if (staff) put("category", "salary");
+        const isPay = form.getValues("category") === "salary";
+        put("amount", paid.amount ? String(paid.amount) : undefined, "amount");
+        put("date", paid.date, "date");
+        put("reference", paid.transactionId, "transaction ID");
+        put("vendor", paid.payee, "paid to");
+        put("paymentMethod", "upi", "payment method");
+        put("status", paid.status);
+        put("title", paid.payee && (isPay ? `Salary - ${staff?.name || paid.payee}` : `Payment to ${paid.payee}`), "title");
+        if (isPay && staff) put("staffMemberId", String(staff._id || staff.id), "staff member");
+        put(
+          "note",
+          [
+            paid.utr && paid.utr !== paid.transactionId && `UTR: ${paid.utr}`,
+            paid.upiId && `UPI ID: ${paid.upiId}`,
+            paid.time && `Time: ${paid.time}`,
+            paid.account && `Paid from account ending ${paid.account}`,
+          ].filter(Boolean).join("\n"),
+          "notes",
+        );
+        const missing = [!paid.amount && "amount", !paid.date && "date", !paid.transactionId && "transaction ID", isPay && !staff && "staff member"].filter(Boolean);
+        note =
+          (done.length ? `Filled from the screenshot: ${done.join(", ")}. Please check before saving.` : "Nothing new to fill in from this screenshot.") +
+          (missing.length ? ` Not found: ${missing.join(", ")}.` : "");
+      }
+    } catch (err) {
+      console.error("Reading the payment screenshot failed", err);
+      note = "Could not read this screenshot. Please fill in the details yourself.";
+    }
+    if (run !== readRun.current) return;
+    setReadNote(note);
+    setReading(false);
+  };
+
   const handleOpenChange = (val: boolean) => {
     setOpen(val);
     if (!val) {
@@ -208,6 +285,7 @@ export function AddExpenseDialog({
         form.reset(EMPTY_DEFAULTS);
         setBillFile(null);
         setBillUrl("");
+        resetReading();
       }, 200);
     }
   };
@@ -217,12 +295,25 @@ export function AddExpenseDialog({
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.type !== "application/pdf") {
-      alert("Only PDF files are allowed");
+    const allowed = [
+      "application/pdf",
+      "image/png",
+      "image/jpeg",
+      "image/webp",
+    ];
+    if (!allowed.includes(file.type)) {
+      alert("Only PDF, PNG, JPG, or WEBP files are allowed");
+      e.target.value = "";
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      alert("File size must be less than 10MB");
+      e.target.value = "";
       return;
     }
     setBillFile(file);
     setUploading(true);
+    void fillFromScreenshot(file);
     try {
       const fd = new FormData();
       fd.append("file", file);
@@ -234,7 +325,7 @@ export function AddExpenseDialog({
       if (!res.ok) throw new Error(data?.error || "Upload failed");
       setBillUrl(data.url);
     } catch (err: any) {
-      alert(err?.message || "Failed to upload bill");
+      alert(err?.message || "Failed to upload document");
       setBillFile(null);
     } finally {
       setUploading(false);
@@ -272,7 +363,7 @@ export function AddExpenseDialog({
         date: values.date,
         note: values.note || "",
         photo: values.photo || "",
-        ...(values.category === "inventory" && billUrl ? { billUrl } : {}),
+        billUrl: billUrl || "",
         ...(values.category === "salary"
           ? {
               staffMemberId: values.staffMemberId || "",
@@ -335,9 +426,17 @@ export function AddExpenseDialog({
                   name={form.watch("title")}
                   value={field.value}
                   onChange={field.onChange}
+                  onFile={isSalary || !watchedCategory ? fillFromScreenshot : undefined}
+                  hint={isSalary || !watchedCategory ? "Upload the payment screenshot. Amount, date, transaction ID and name fill in by themselves." : undefined}
                 />
               )}
             />
+            {(reading || readNote) && (
+              <p role="status" className="flex items-center gap-2 border-2 border-black bg-[#024BAB]/5 p-3 text-sm">
+                {reading && <Loader2 className="h-4 w-4 shrink-0 animate-spin" />}
+                {reading ? "Reading the screenshot…" : readNote}
+              </p>
+            )}
             <FormField
               name="title"
               control={form.control}
@@ -586,73 +685,88 @@ export function AddExpenseDialog({
             )}
 
             {}
-            {isInventory && (
-              <div className="border-2 border-black p-4 space-y-3 rounded-sm bg-blue-50/60">
-                <div className="flex items-center gap-2 mb-1">
-                  <FileUp className="h-4 w-4 text-blue-700" />
-                  <span className="text-sm font-black text-blue-800 uppercase tracking-widest">
-                    Inventory Bill (PDF)
+            <div className="border-2 border-black p-4 space-y-3 rounded-sm bg-blue-50/60">
+              <div className="flex items-center gap-2 mb-1">
+                <FileUp className="h-4 w-4 text-blue-700" />
+                <span className="text-sm font-black text-blue-800 uppercase tracking-widest">
+                  Bill / Receipt / Document (PDF or Photo)
+                </span>
+              </div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/pdf,image/png,image/jpeg,image/webp"
+                className="hidden"
+                onChange={handleBillFileChange}
+              />
+              {!billFile && !billUrl ? (
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  className="w-full border-2 border-dashed border-blue-300 rounded-sm p-6 flex flex-col items-center gap-2 text-blue-600 hover:border-blue-500 hover:bg-blue-50 transition-colors"
+                >
+                  <FileUp className="h-6 w-6" />
+                  <span className="text-sm font-semibold">
+                    Click to upload PDF, PNG, JPG, or WEBP
                   </span>
-                </div>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="application/pdf"
-                  className="hidden"
-                  onChange={handleBillFileChange}
-                />
-                {!billFile && !billUrl ? (
+                  <span className="text-xs text-blue-400">
+                    Works for all expense categories · Max size: 10MB
+                  </span>
+                </button>
+              ) : (
+                <div className="flex items-center gap-3 p-3 bg-white border border-blue-200 rounded-sm">
+                  {billUrl && /\.(png|jpe?g|webp)(\?|$)/i.test(billUrl) ? (
+                    <img
+                      src={
+                        billUrl.startsWith("http") || billUrl.startsWith("/uploads/")
+                          ? billUrl
+                          : `https://www.pixelatenest.com${billUrl}`
+                      }
+                      alt="Uploaded document preview"
+                      className="h-12 w-12 rounded-sm border border-blue-200 object-cover shrink-0 bg-white"
+                    />
+                  ) : (
+                    <FileText className="h-8 w-8 text-blue-600 shrink-0" />
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-semibold text-gray-800 truncate">
+                      {billFile?.name ||
+                        (billUrl ? billUrl.split("/").pop() : "Uploaded document")}
+                    </p>
+                    {uploading && (
+                      <p className="text-xs text-blue-500">Uploading...</p>
+                    )}
+                    {!uploading && billUrl && (
+                      <a
+                        href={
+                          billUrl.startsWith("http") || billUrl.startsWith("/uploads/")
+                            ? billUrl
+                            : `https://www.pixelatenest.com${billUrl}`
+                        }
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-blue-600 hover:underline"
+                      >
+                        View uploaded document
+                      </a>
+                    )}
+                  </div>
                   <button
                     type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="w-full border-2 border-dashed border-blue-300 rounded-sm p-6 flex flex-col items-center gap-2 text-blue-600 hover:border-blue-500 hover:bg-blue-50 transition-colors"
+                    onClick={() => {
+                      setBillFile(null);
+                      setBillUrl("");
+                      if (fileInputRef.current)
+                        fileInputRef.current.value = "";
+                    }}
+                    className="text-gray-400 hover:text-red-500 transition-colors"
+                    aria-label="Remove document"
                   >
-                    <FileUp className="h-6 w-6" />
-                    <span className="text-sm font-semibold">
-                      Click to upload PDF bill
-                    </span>
-                    <span className="text-xs text-blue-400">
-                      Max size: 10MB
-                    </span>
+                    <X className="h-4 w-4" />
                   </button>
-                ) : (
-                  <div className="flex items-center gap-3 p-3 bg-white border border-blue-200 rounded-sm">
-                    <FileText className="h-8 w-8 text-blue-600 shrink-0" />
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-gray-800 truncate">
-                        {billFile?.name || "Uploaded bill"}
-                      </p>
-                      {uploading && (
-                        <p className="text-xs text-blue-500">Uploading...</p>
-                      )}
-                      {!uploading && billUrl && (
-                        <a
-                          href={billUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs text-blue-600 hover:underline"
-                        >
-                          View uploaded PDF
-                        </a>
-                      )}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setBillFile(null);
-                        setBillUrl("");
-                        if (fileInputRef.current)
-                          fileInputRef.current.value = "";
-                      }}
-                      className="text-gray-400 hover:text-red-500 transition-colors"
-                      aria-label="Remove bill"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
-                  </div>
-                )}
-              </div>
-            )}
+                </div>
+              )}
+            </div>
 
             <div className="grid grid-cols-2 gap-4">
               {}
@@ -728,10 +842,12 @@ export function AddExpenseDialog({
                 type="submit"
                 size="lg"
                 className="gap-2"
-                disabled={saving || uploading}
+                disabled={saving || uploading || reading}
               >
                 {uploading ? (
                   "Uploading bill..."
+                ) : reading ? (
+                  "Reading screenshot..."
                 ) : saving ? (
                   "Saving..."
                 ) : isEdit ? (

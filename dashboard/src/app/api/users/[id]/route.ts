@@ -82,23 +82,16 @@ export async function DELETE(request: Request, context: RouteContext) {
     try {
       const projectsCol = await svc.getCollection("projects");
 
-      const affected = await projectsCol
-        .find({ "assignees.id": { $exists: true } })
-        .toArray();
-      for (const p of affected) {
-        const before = Array.isArray(p.assignees) ? p.assignees : [];
-        const after = before.filter((a: any) => String(a.id) !== String(id));
-        if (after.length !== before.length) {
-          await projectsCol.updateOne(
-            { _id: p._id },
-            { $set: { assignees: after, updatedAt: new Date() } },
-          );
-        }
-      }
-
-      const quotationsCol = await svc.getCollection("quotations");
+      // ids are stored as a string or an ObjectId (numbers in old records)
       const authorIds: any[] = [id];
       if (ObjectId.isValid(id)) authorIds.push(new ObjectId(id));
+      const assigneeIds = /^\d{1,15}$/.test(id) ? [...authorIds, Number(id)] : authorIds;
+      await projectsCol.updateMany(
+        { assignees: { $type: "array" }, "assignees.id": { $in: assigneeIds } },
+        { $pull: { assignees: { id: { $in: assigneeIds } } } as any, $set: { updatedAt: new Date() } },
+      );
+
+      const quotationsCol = await svc.getCollection("quotations");
       await quotationsCol.updateMany(
         { authorId: { $in: authorIds } },
         { $unset: { authorId: "" } },

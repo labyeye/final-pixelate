@@ -47,16 +47,19 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   } else if (action === "changes" && isClient) {
     const text = String(note || "").trim().slice(0, 2000);
     if (!text) return bad("Write what needs to change");
+    const allowed = FREE_REVISIONS + Number(project.extraRevisions || 0);
+    if ((project.revisions?.length || 0) >= allowed)
+      return bad("Your free revisions are used up. Please contact us so we can quote the extra changes.", 409);
     const r = await col.updateOne(
-      { _id, testStatus: "WAITING" },
+      // the second condition stops two quick clicks from going past the limit
+      { _id, testStatus: "WAITING", [`revisions.${allowed - 1}`]: { $exists: false } },
       { $set: { testStatus: "CHANGES", status: "IN PROGRESS", updatedAt: new Date() }, $push: { revisions: { note: text, at: new Date() } } as any },
     );
     if (!r.modifiedCount) return bad("Nothing is waiting for your feedback", 409);
     const round = (project.revisions?.length || 0) + 1;
-    // past the free rounds the plain text goes instead, because it carries the extra-charge warning
-    if (round <= FREE_REVISIONS) { template = "changes_noted"; vars = [project.title]; }
-    details = `Client asked for changes (round ${round}${round > FREE_REVISIONS ? ", beyond free revisions" : ""}): ${text}`;
-    message = `We have noted your changes for "${project.title}" (revision ${round}).${round > FREE_REVISIONS ? `\n\nThis is beyond the ${FREE_REVISIONS} free revisions, so our team will confirm any extra charge with you first.` : ""}\n\n— Pixelate Nest`;
+    template = "changes_noted"; vars = [project.title];
+    details = `Client asked for changes (round ${round}${round > FREE_REVISIONS ? ", paid extra revision" : ""}): ${text}`;
+    message = `We have noted your changes for "${project.title}" (revision ${round}).\n\n— Pixelate Nest`;
   } else {
     return bad("Not allowed", 403);
   }

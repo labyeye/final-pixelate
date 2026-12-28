@@ -24,7 +24,7 @@ export default function App() {
       <SafeAreaProvider>
         <QueryClientProvider client={queryClient}>
           <AuthProvider>
-            <StatusBar barStyle="light-content" backgroundColor="#0A3E91" />
+            <StatusBar barStyle="dark-content" />
             <RootNavigator />
           </AuthProvider>
         </QueryClientProvider>

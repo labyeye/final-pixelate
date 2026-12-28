@@ -62,7 +62,7 @@ const ProductInvoicesScreen = () => {
         keyExtractor={(i, idx) => String(i.invoiceNumber ?? idx)}
         contentContainerStyle={styles.content}
         refreshing={isRefetching}
-        onRefresh={refetch}
+        onRefresh={() => void refetch()}
         ListHeaderComponent={
           <>
             <View style={styles.grid}>
@@ -92,7 +92,7 @@ const ProductInvoicesScreen = () => {
           </>
         }
         ListEmptyComponent={
-          isLoading ? null : (
+          isLoading ? undefined : (
             <EmptyState
               title={error ? "Couldn't load invoices" : 'No invoices found'}
               subtitle={error ? apiError(error, '') : undefined}

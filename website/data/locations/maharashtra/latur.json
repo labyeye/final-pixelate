@@ -1,0 +1,145 @@
+{
+  "name": "Latur",
+  "profile": [
+    "Latur in Marathwada is famous across Maharashtra for its education model, often called the Latur pattern, which produced exceptional board exam and medical entrance results. Coaching institutes, schools and hostels attract students from across the state, and education is one of the city's biggest industries.",
+    "Latur is also a major trading centre for soybean, tur and other pulses, with a large market yard and many dal mills and oil mills. The city rebuilt after the 1993 earthquake in nearby Killari, and its agri processing and education sectors continue to grow."
+  ],
+  "sectors": [
+    "Coaching & education",
+    "Hostels & student services",
+    "Soybean & pulse trade",
+    "Dal & oil mills",
+    "Healthcare",
+    "Retail"
+  ],
+  "areas": [
+    "Shivaji Chowk",
+    "Ausa Road",
+    "Latur MIDC",
+    "Market Yard",
+    "Udgir",
+    "Nilanga",
+    "Ausa",
+    "Ambajogai Road"
+  ],
+  "nearby": ["nanded", "solapur", "aurangabad", "akola"],
+  "visit_faq": [
+    "Do you work with Latur businesses remotely?",
+    "Yes. Latur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Latur's coaching institutes and schools recruit students from all over Maharashtra, so parents in Pune, Mumbai or rural districts often judge them by their website and results pages. We build admission-focused websites with results, faculty, hostel information and enquiry forms, B2B sites for dal and oil mills, and local websites for clinics and shops.",
+      "faq": [
+        "Can a Latur coaching institute attract students from across Maharashtra online?",
+        "Yes. A website with results, faculty profiles, hostel details and easy enquiry forms, plus SEO and ads, reaches parents across the state."
+      ]
+    },
+    "app-development": {
+      "angle": "Latur's education industry benefits from apps for test series, study material, attendance and parent updates, especially for students living away from home. We also build procurement apps for dal mills. All apps support Marathi and English.",
+      "faq": [
+        "Can parents track their child's progress at a Latur institute through an app?",
+        "Yes. Attendance, test results and notices are shared with parents in real time."
+      ]
+    },
+    "software-development": {
+      "angle": "Large Latur institutes manage thousands of students, faculty, hostels and tests, while dal and oil mills manage procurement and processing. We build custom institute ERP, hostel management and mill software.",
+      "faq": [
+        "Can software manage hostels for coaching students?",
+        "Yes. Rooms, attendance, meals and fees are managed."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Latur's student apps must be simple and focused, while parent apps must be clear for Marathi-speaking families. We design student and parent interfaces built for daily use.",
+      "faq": [
+        "Can you design a distraction-free test app?",
+        "Yes. Focused, clean test interfaces are our approach."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Latur coaching institutes compete for admissions statewide, especially around board results and NEET season. We run search, YouTube and Meta campaigns with results-driven content, and B2B campaigns for mills.",
+      "faq": [
+        "When should Latur institutes advertise?",
+        "Right after board results and before NEET and JEE admission cycles."
+      ]
+    },
+    "content-creation": {
+      "angle": "Latur's results, toppers and faculty are its strongest marketing assets. We create topper interviews, faculty videos, campus and hostel tours, and reels.",
+      "faq": [
+        "Can you film topper interviews?",
+        "Yes. We shoot and edit topper and parent testimonials."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Latur education websites see traffic spikes around results. We provide scalable hosting, backups, security, SSL and quick updates.",
+      "faq": [
+        "Can our site handle results-day traffic?",
+        "Yes. Scalable hosting handles spikes."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Latur's schools are known for results and serve students from across Marathwada, many in hostels. Our school software manages admissions, fees, attendance, exams, hostels and parent apps.",
+      "faq": [
+        "Can we manage hostel students?",
+        "Yes. Hostel management is included."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Latur's coaching industry for NEET, JEE and board exams runs large batches with intense testing. Our academy software manages enquiries, batches, fees, attendance, test series, rankings and parent updates.",
+      "faq": [
+        "Can we publish weekly test rankings?",
+        "Yes. Rankings by batch and subject are generated automatically."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Latur serve patients from Osmanabad, Beed and villages across Marathwada, as well as thousands of students living in hostels. Our clinic software manages appointments, records, prescriptions and billing, and can link student patients to their institute.",
+      "faq": [
+        "Can we manage student patients from hostels?",
+        "Yes. Records can be linked to institutions."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Latur's gyms are full of coaching students who need a break from long study hours, along with young professionals. Our gym software offers flexible student plans, tracks memberships, payments and attendance, and sends reminders.",
+      "faq": ["Can we offer student plans?", "Yes. Custom plans are supported."]
+    },
+    "hotel-management-software": {
+      "angle": "Latur hotels host parents visiting children at coaching institutes and hostels, soybean and pulse traders, and wedding guests. Our hotel software handles short parent stays, trader bookings, billing and housekeeping.",
+      "faq": [
+        "Can we manage parents' short stays?",
+        "Yes. Short stays are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Study rooms in Latur serve thousands of students preparing for NEET, JEE and MPSC. Our library software manages seats, shifts, fees and attendance.",
+      "faq": [
+        "Can we manage long study hours?",
+        "Yes. Extended shifts are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Latur transporters carry soybean, tur and dal from the market yard and mills to processors and markets across India. Our transport software records consignments, trips, fuel, tolls and freight dues.",
+      "faq": [
+        "Can we track soybean shipments?",
+        "Yes. Consignments are tracked."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Latur's large coaching institutes employ many faculty and hostel staff, and dal and oil mills run shifts. Our attendance software records faculty lecture hours, staff shifts and mill attendance, and produces salary reports.",
+      "faq": [
+        "Can we track faculty lecture hours?",
+        "Yes. Lecture hours can be recorded."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Latur distributors supply kirana shops in the city, Udgir, Ausa and Nilanga, and stationery and food shops that serve the student population. Our FMCG software manages stock, salesman orders, schemes and credit.",
+      "faq": ["Can we manage rural routes?", "Yes. Rural beats are supported."]
+    },
+    "lead-management-software": {
+      "angle": "Latur institutes receive admission enquiries from across Maharashtra. Our lead management software organises them, assigns counsellors and tracks admissions.",
+      "faq": [
+        "Can we track enquiries by district?",
+        "Yes. Leads can be tagged by district."
+      ]
+    }
+  }
+}

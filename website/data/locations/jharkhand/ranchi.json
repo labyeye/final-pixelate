@@ -1,0 +1,154 @@
+{
+  "name": "Ranchi",
+  "profile": [
+    "Ranchi is the capital of Jharkhand and its main centre for government, education and healthcare. It is home to IIM Ranchi, BIT Mesra, RIMS and many state offices, as well as the headquarters of Central Coalfields, MECON and the Heavy Engineering Corporation in Dhurwa, which makes the city a base for engineering and mining services.",
+    "Ranchi's economy now also includes real estate along Ring Road and Kanke Road, hospitals in Bariatu, a busy coaching market around Lalpur, and tourism to the Hundru, Dassam and Jonha waterfalls. Its plateau climate and growing middle class keep demand rising for restaurants, gyms, schools and retail brands."
+  ],
+  "sectors": [
+    "Government & PSUs",
+    "Education & coaching",
+    "Healthcare",
+    "Engineering & mining services",
+    "Real estate",
+    "Tourism & hospitality",
+    "Retail"
+  ],
+  "areas": [
+    "Main Road",
+    "Lalpur",
+    "Kanke Road",
+    "Doranda",
+    "Harmu",
+    "Bariatu",
+    "Morabadi",
+    "Hatia",
+    "Namkum",
+    "Ratu Road"
+  ],
+  "nearby": ["ramgarh", "hazaribagh", "jamshedpur", "bokaro"],
+  "visit_faq": [
+    "Do you work with Ranchi businesses remotely?",
+    "Yes. Ranchi projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Ranchi businesses sell to government departments, PSUs, students and a fast-growing middle class, and each of these buyers checks a website first. We build sites for coaching institutes in Lalpur, hospitals and diagnostic centres in Bariatu, builders on Ring Road and Kanke Road, and vendors who supply CCL, MECON and HEC, with fast pages, Hindi options and clear enquiry forms.",
+      "faq": [
+        "Can a Ranchi vendor website help with PSU and tender work?",
+        "Yes. A clear website with company profile, certifications, past projects and downloadable documents makes a vendor look credible when PSU buyers and consultants check it before shortlisting."
+      ]
+    },
+    "app-development": {
+      "angle": "Ranchi's colleges, hospitals and growing delivery market create demand for apps: patient booking for Bariatu hospitals, attendance and test apps for coaching students, ordering apps for restaurants on Main Road and Harmu, and field apps for engineering contractors. We build Android and iOS apps with Hindi support and simple admin panels.",
+      "faq": [
+        "Can a Ranchi hospital get a patient booking app?",
+        "Yes. Patients can book appointments, see doctor schedules, download reports and pay online, while the front desk manages the queue from a dashboard."
+      ]
+    },
+    "software-development": {
+      "angle": "Ranchi has engineering consultancies, mining contractors, hospital groups and government suppliers with workflows that ready-made tools do not fit. We build custom software for project tracking, equipment and maintenance logs, tender management, hospital billing and multi-branch reporting.",
+      "faq": [
+        "Can you build project-tracking software for a Ranchi engineering contractor?",
+        "Yes. We build software for sites, work orders, materials, labour, billing milestones and documents, with dashboards for management."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Ranchi's market is competitive in coaching, healthcare, real estate and restaurants, and customers search on Google and Instagram before deciding. We run local SEO, Google Ads, Meta ads and Google Business Profile management aimed at areas such as Lalpur, Harmu, Kanke Road and Bariatu.",
+      "faq": [
+        "Which digital marketing works best for Ranchi coaching institutes?",
+        "Google search ads and local SEO for course searches, Instagram and YouTube content showing results and faculty, and lead forms that go straight to counsellors work best."
+      ]
+    },
+    "content-creation": {
+      "angle": "Ranchi has great material for content: the Hundru and Dassam falls, Patratu valley, tribal culture and festivals such as Sarhul, and a lively food scene. We shoot reels, product videos, doctor and faculty interviews and real estate walkthroughs for Ranchi brands, and write captions in Hindi and English.",
+      "faq": [
+        "Can you shoot real estate walkthrough videos in Ranchi?",
+        "Yes. We shoot project walkthroughs, drone footage where allowed, amenities and customer testimonials for builders and brokers."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Many Ranchi users include students, government staff and families who access services on mid-range phones with patchy data, while PSU and corporate users expect clean dashboards. We design interfaces that load fast, work in Hindi and English, and keep forms short.",
+      "faq": [
+        "Do you design bilingual interfaces for Ranchi users?",
+        "Yes. We design Hindi and English interfaces with clear typography and simple flows, tested on everyday Android phones."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Ranchi hospitals, schools and coaching institutes cannot afford their websites going down during admissions, results or emergencies. We host and maintain websites with daily backups, SSL, security updates, uptime monitoring and quick content changes such as results, notices and doctor schedules.",
+      "faq": [
+        "Can you update results and notices on a Ranchi school website quickly?",
+        "Yes. We make content changes within an agreed time, often the same day, and keep the site backed up and secure."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Ranchi has many CBSE and ICSE schools around Doranda, Hinoo, Kanke Road and Bariatu, along with residential schools on the city's edges. Families often include parents posted at PSUs or government offices who transfer often. Our school software manages admissions, transfers, fees, attendance, exams, bus routes and hostel records, and keeps parents informed through an app.",
+      "faq": [
+        "Can Ranchi schools manage transfer students and hostel boarders?",
+        "Yes. The software handles mid-year admissions, transfer certificates and hostel records along with fees, attendance and parent communication."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Lalpur and Kokar are Ranchi's coaching hubs, with institutes for JEE, NEET, JPSC, banking and SSC, and many students come from smaller Jharkhand towns and stay in lodges nearby. Our academy software manages enquiries, batches, fee instalments, attendance, test series and rankings, and keeps parents in their home towns informed by SMS and app.",
+      "faq": [
+        "Can a Lalpur coaching institute run online test series with this software?",
+        "Yes. Institutes can schedule tests, publish results and rankings, and share performance reports with students and parents."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Ranchi is Jharkhand's medical centre, and clinics around Bariatu, Lalpur and Main Road see patients who travel in from across the state. Our clinic software manages appointments, token queues, patient histories, prescriptions, lab orders and billing, and sends SMS reminders for follow-up visits.",
+      "faq": [
+        "Can the clinic software handle patients who travel from other districts?",
+        "Yes. Patients can book in advance, records stay available for follow-ups, and reminders reach them by SMS or WhatsApp."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Ranchi's gyms in Lalpur, Harmu, Kanke Road and Morabadi serve students, young professionals, PSU employees and athletes, and the city's cricket culture has grown since the JSCA stadium opened. Our gym software manages memberships, renewals, payments, attendance and trainer schedules, and sends reminders before plans lapse.",
+      "faq": [
+        "Can Ranchi gyms with several branches use one system?",
+        "Yes. Memberships, payments and attendance across branches are managed from one dashboard, and members can use any branch."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Ranchi hotels host government and PSU officials, corporate visitors, medical tourists, wedding guests and tourists heading to the waterfalls and Netarhat. Our hotel software handles OTA bookings, corporate accounts, GST billing, restaurant and banquet bills, and housekeeping, so front desks can deal with busy conference and wedding seasons.",
+      "faq": [
+        "Can Ranchi hotels manage corporate and government bookings?",
+        "Yes. The software supports corporate accounts, credit billing, GST invoices and group bookings for conferences and official visits."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls in Lalpur, Kokar, Morabadi and Bariatu are packed with students preparing for JPSC, SSC, banking, railway and medical entrance exams. Our library software manages seats by shift, monthly fees by UPI, entry records and book issue, and sends automatic fee reminders, so owners can run several halls from one phone.",
+      "faq": [
+        "Can Ranchi library owners manage seats by shift?",
+        "Yes. Seats can be booked by morning, day or night shift, with fees, renewals and attendance tracked automatically."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Ranchi transporters carry construction material for the city's growth, supply goods to mines and plants, and run tourist cabs to the waterfalls and Netarhat. Our transport software records trips, fuel, tolls, driver advances, vehicle documents and freight dues, and shows profit per vehicle.",
+      "faq": [
+        "Can Ranchi tourist cab operators manage bookings with this software?",
+        "Yes. Bookings, driver assignments, trip sheets, fuel and billing can all be managed, along with commercial goods vehicles."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Ranchi's engineering firms, hospitals, colleges and factories in Tupudana and Namkum employ shift workers and contract labour. Our attendance software supports biometric devices and phone check-ins with location, handles shifts, overtime and contract workers, and produces payroll-ready reports.",
+      "faq": [
+        "Can Ranchi hospitals use attendance software for rotating shifts?",
+        "Yes. It supports rotating and night shifts, leave rules, overtime and department-wise reports."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Ranchi distributors supply kirana shops and supermarkets across the city and in towns such as Khunti, Lohardaga, Gumla and Ramgarh. Our FMCG software manages stock, salesman orders by beat, schemes, retailer credit and GST billing, and shows daily orders and collections for each salesman.",
+      "faq": [
+        "Can Ranchi distributors track salesmen in nearby districts?",
+        "Yes. Salesmen take orders on a mobile app, and the distributor sees orders, collections and beat coverage in real time."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Ranchi businesses get leads from Google, JustDial, Instagram, walk-ins and WhatsApp, including builders, coaching institutes, hospitals and B2B suppliers. Our lead management software collects every enquiry in one place, assigns it to the right person, schedules follow-ups and shows conversion by source.",
+      "faq": [
+        "Which Ranchi businesses benefit most from lead management software?",
+        "Builders, coaching institutes, hospitals, car dealers and B2B suppliers who get many enquiries and lose track of follow-ups benefit the most."
+      ]
+    }
+  }
+}

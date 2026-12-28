@@ -1,8 +1,11 @@
 "use client";
 
+import { Skeleton } from "@/components/ui/skeleton";
+import { ListSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useMemo, useState } from "react";
 import { Loader2, Pencil, Plus, Trash2, Upload } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticRemove } from "@/lib/optimistic";
 import { useToast } from "@/hooks/use-toast";
 import { BRAND_LOGO_CATEGORIES } from "@/lib/brand-logo-categories";
 import { LogoCropper } from "@/components/logo-cropper";
@@ -27,6 +30,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { RowAction } from "@/components/ui/row-action";
 
 type Logo = {
   _id: string;
@@ -197,11 +201,14 @@ export default function BrandLogosPage() {
 
   const remove = async (l: Logo) => {
     if (!confirm(`Delete "${l.name}" from the logo strip?`)) return;
-    const res = await apiFetch(`/api/brand-logos/${l._id}`, { method: "DELETE" });
-    if (res.ok) {
-      setLogos((all) => all.filter((x) => x._id !== l._id));
+    try {
+      await optimisticRemove(setLogos, (x) => x._id === l._id, () =>
+        apiFetch(`/api/brand-logos/${l._id}`, { method: "DELETE" }),
+      );
       toast({ title: "Logo deleted" });
-    } else toast({ title: "Failed to delete", variant: "destructive" });
+    } catch {
+      toast({ title: "Failed to delete", variant: "destructive" });
+    }
   };
 
   const importDefaults = async () => {
@@ -270,7 +277,7 @@ export default function BrandLogosPage() {
               </optgroup>
             ))}
           </select>
-          <StripPreview logos={previewLogos} />
+          {loading ? <Skeleton className="h-20 w-full" /> : <StripPreview logos={previewLogos} />}
         </CardContent>
       </Card>
 
@@ -280,9 +287,7 @@ export default function BrandLogosPage() {
         </CardHeader>
         <CardContent>
           {loading ? (
-            <div className="flex justify-center py-10">
-              <Loader2 className="h-6 w-6 animate-spin" />
-            </div>
+            <ListSkeleton />
           ) : logos.length === 0 ? (
             <p className="py-6 text-center text-sm text-muted-foreground">
               No logos yet. Add one, or import the current website logos.
@@ -293,7 +298,7 @@ export default function BrandLogosPage() {
                 <div key={l._id} className={`rounded-lg border p-3 ${l.active === false ? "opacity-60" : ""}`}>
                   <div className="flex h-24 items-center justify-center rounded bg-muted/40">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={l.image} alt={l.name} className="max-h-20 max-w-full object-contain" />
+                    <img loading="lazy" decoding="async" src={l.image} alt={l.name} className="max-h-20 max-w-full object-contain" />
                   </div>
                   <div className="mt-2 font-medium">{l.name}</div>
                   <div className="mt-1 flex flex-wrap gap-1">
@@ -316,13 +321,9 @@ export default function BrandLogosPage() {
                       />
                       Visible
                     </label>
-                    <div className="flex gap-1">
-                      <Button size="icon" variant="ghost" onClick={() => openEdit(l)}>
-                        <Pencil className="h-4 w-4" />
-                      </Button>
-                      <Button size="icon" variant="ghost" onClick={() => remove(l)}>
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
+                    <div className="flex gap-2">
+                      <RowAction icon={Pencil} label="Edit" onClick={() => openEdit(l)} />
+                      <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => remove(l)} />
                     </div>
                   </div>
                 </div>

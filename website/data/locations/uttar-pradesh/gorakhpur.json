@@ -1,0 +1,152 @@
+{
+  "name": "Gorakhpur",
+  "profile": [
+    "Gorakhpur is the largest city of eastern UP's Purvanchal region, known for the Gorakhnath temple and Gita Press, the world's largest publisher of Hindu religious texts. It is the headquarters of the North Eastern Railway and has one of the longest railway platforms in the world.",
+    "The city has grown quickly as a medical, education and industrial centre, with AIIMS Gorakhpur, BRD Medical College, Gorakhpur University and the GIDA industrial area hosting new manufacturing units. Gorakhpur's terracotta craft has a GI tag, and the city is a gateway for travellers heading to Nepal through Sonauli and to Kushinagar, where the Buddha attained parinirvana."
+  ],
+  "sectors": [
+    "Healthcare (AIIMS, BRD)",
+    "GIDA manufacturing",
+    "Railways",
+    "Education & coaching",
+    "Terracotta & crafts",
+    "Retail & wholesale"
+  ],
+  "areas": [
+    "Golghar",
+    "Civil Lines",
+    "Medical College Road",
+    "Taramandal",
+    "Rapti Nagar",
+    "GIDA",
+    "Mohaddipur",
+    "Betiahata",
+    "Shahpur"
+  ],
+  "nearby": ["varanasi", "lucknow", "prayagraj"],
+  "visit_faq": [
+    "Do you work with Gorakhpur businesses remotely?",
+    "Yes. Gorakhpur projects mostly run over video calls, WhatsApp and shared dashboards. Gorakhpur is also within reach of our Bihar office, so in-person visits for larger projects are easier to arrange."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Gorakhpur serves patients, students and shoppers from across Purvanchal, western Bihar and Nepal, who search online before travelling. We build websites for hospitals and clinics near Medical College Road and AIIMS, coaching institutes, GIDA manufacturers seeking buyers, terracotta artisans selling to buyers nationwide, and hotels serving travellers to Nepal and Kushinagar.",
+      "faq": [
+        "Can a Gorakhpur hospital attract patients from Bihar and Nepal through its website?",
+        "Yes. A website with departments, doctors, facilities and directions, plus local SEO targeting nearby regions, helps patients find you before travelling."
+      ]
+    },
+    "app-development": {
+      "angle": "Gorakhpur's growing healthcare and education sectors benefit from apps for appointments, reports, test series and parent communication, and GIDA manufacturers need dealer ordering and field sales apps. We build Android and iOS apps with Hindi interfaces.",
+      "faq": [
+        "Can patients receive lab reports through an app?",
+        "Yes. Reports are uploaded to the app and patients are notified when they are ready."
+      ]
+    },
+    "software-development": {
+      "angle": "GIDA's manufacturing units, Gorakhpur's hospitals and its wholesale traders need software for production, inventory, patient records and billing. We build custom ERP, hospital information systems and trading software tailored to Purvanchal businesses.",
+      "faq": [
+        "Can you build a hospital information system for our Gorakhpur hospital?",
+        "Yes. We build systems covering OPD, IPD, pharmacy, lab, billing and reports."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Gorakhpur's users include patients from rural Purvanchal and Bihar, students and business owners. We design simple Hindi-first interfaces with large text and clear navigation, and professional dashboards for hospital and factory managers.",
+      "faq": [
+        "Can you design an app for rural patients?",
+        "Yes. We use simple Hindi, icons and minimal steps, and test with real users."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Gorakhpur businesses can reach customers across Purvanchal, western Bihar and Nepal's Terai. We run local SEO, Google Business Profile and targeted ads for hospitals, schools, coaching institutes and shops, and B2B campaigns for GIDA manufacturers and terracotta sellers.",
+      "faq": [
+        "Can we target patients in Nepal's border towns?",
+        "Yes. Ads can target locations across the border, such as Bhairahawa and Butwal."
+      ]
+    },
+    "content-creation": {
+      "angle": "Gorakhpur's terracotta craft, Gorakhnath temple, Gita Press heritage and growing city provide strong content. We create hospital and doctor videos, coaching content, terracotta process films and reels for local businesses.",
+      "faq": [
+        "Can you film terracotta artisans in Aurangabad village?",
+        "Yes. We create craft process videos that help artisans sell online."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Gorakhpur hospitals, schools and businesses need reliable, secure websites. We provide hosting, backups, security, SSL and quick content updates.",
+      "faq": [
+        "Can you update doctor schedules on our website?",
+        "Yes. Schedule updates are part of our maintenance service."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Gorakhpur's private schools serve families from the city and surrounding districts, many with transport routes into rural areas. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can we manage long rural bus routes?",
+        "Yes. Routes, stops and transport fees can be managed."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Gorakhpur is a coaching centre for Purvanchal students preparing for medical, engineering, railway and government exams. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run railway exam test series?",
+        "Yes. Online test series with rankings can be run."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Gorakhpur is the medical hub of Purvanchal, and clinics near Medical College Road and Golghar see patients from Bihar and Nepal. Our clinic software manages appointments, tokens, records, prescriptions and billing.",
+      "faq": [
+        "Can we register patients from Nepal?",
+        "Yes. Patient records support Nepali addresses and phone numbers."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gorakhpur's gyms serve students, professionals and recruitment aspirants. Our gym software manages memberships, renewals, attendance and payments.",
+      "faq": [
+        "Can we manage multiple branches?",
+        "Yes. Branches can be managed from one account."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Gorakhpur hotels host patients' families, railway and business travellers, and tourists heading to Nepal and Kushinagar. Our hotel software handles bookings, OTA channels, foreign guest records, billing and housekeeping.",
+      "faq": [
+        "Can we register guests travelling to Nepal?",
+        "Yes. Guest ID and travel details can be recorded."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Gorakhpur serve students preparing for competitive exams. Our library software manages seats, shifts, fees and attendance.",
+      "faq": [
+        "Can students pay library fees online?",
+        "Yes. UPI and online payments are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Gorakhpur is a transport hub for Purvanchal and trade with Nepal through Sonauli. Our transport software tracks trips, vehicles, drivers, fuel, permits and billing.",
+      "faq": [
+        "Can we track trips to the Nepal border?",
+        "Yes. Cross-border trips can record documents and charges."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "GIDA factories, hospitals and schools in Gorakhpur need accurate attendance records. Our attendance software records attendance by biometric device or mobile, handles shifts and produces salary reports.",
+      "faq": [
+        "Can GIDA factories track contract workers?",
+        "Yes. Contract workers can be tracked by contractor."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Gorakhpur distributors supply retailers across Purvanchal. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries.",
+      "faq": [
+        "Can we manage distribution across several districts?",
+        "Yes. Multiple districts and routes can be managed."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Gorakhpur businesses receive enquiries from Purvanchal, Bihar and Nepal through calls, WhatsApp and ads. Our lead management software organises them and tracks follow-ups.",
+      "faq": [
+        "Can we tag leads by region?",
+        "Yes. Leads can be tagged by district, state or country."
+      ]
+    }
+  }
+}

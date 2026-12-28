@@ -52,6 +52,32 @@
     document.querySelectorAll(".mzp-reveal").forEach(function (el) {
       io2.observe(el);
     });
+    // Ensure .slide-up / .slide-left / .slide-right / .section-animate never stay stuck at opacity:0
+    var slideEls = document.querySelectorAll(
+      ".slide-up, .slide-left, .slide-right, .section-animate",
+    );
+    if (slideEls.length) {
+      var io3 = new IntersectionObserver(
+        function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in-view");
+              io3.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" },
+      );
+      slideEls.forEach(function (el) {
+        if (el.classList.contains("in-view")) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+          el.classList.add("in-view");
+        } else {
+          io3.observe(el);
+        }
+      });
+    }
     secs.forEach(function (s, i) {
       s.classList.add("pn-slide", i % 2 ? "pn-r" : "pn-l");
       io.observe(s);

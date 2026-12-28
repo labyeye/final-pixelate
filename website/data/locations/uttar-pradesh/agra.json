@@ -1,0 +1,152 @@
+{
+  "name": "Agra",
+  "profile": [
+    "Agra is home to three UNESCO World Heritage Sites, the Taj Mahal, Agra Fort and nearby Fatehpur Sikri, and receives millions of domestic and international tourists every year. Hotels, travel agents, guides, handicraft emporiums and restaurants along Fatehabad Road and Tajganj depend on this steady flow of visitors.",
+    "Agra is also one of India's biggest footwear centres, with thousands of units and the Hing Ki Mandi market supplying shoes across the country and for export. The city is famous for marble inlay work in the Mughal pietra dura style and for petha sweets. Because Agra lies in the Taj Trapezium Zone, polluting industries are restricted, which shapes the kinds of businesses that grow here."
+  ],
+  "sectors": [
+    "Tourism & hotels",
+    "Footwear manufacturing & export",
+    "Marble inlay & handicrafts",
+    "Travel agents & guides",
+    "Petha & sweets",
+    "Education & healthcare"
+  ],
+  "areas": [
+    "Tajganj",
+    "Fatehabad Road",
+    "Sanjay Place",
+    "Kamla Nagar",
+    "Sikandra",
+    "Dayalbagh",
+    "Hing Ki Mandi",
+    "Shahganj",
+    "Civil Lines"
+  ],
+  "nearby": ["mathura", "firozabad", "aligarh", "noida", "kanpur"],
+  "visit_faq": [
+    "Do you work with Agra businesses remotely?",
+    "Yes. Most of our Agra projects run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots in Agra at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Agra businesses serve two very different audiences: international and domestic tourists planning trips weeks ahead, and footwear buyers looking for reliable manufacturers. We build multilingual booking websites for hotels, homestays, tour operators and guides near Tajganj and Fatehabad Road, and B2B catalogue sites for footwear manufacturers and exporters, along with local websites for schools, clinics and shops.",
+      "faq": [
+        "Can an Agra hotel take direct bookings instead of relying only on OTAs?",
+        "Yes. We build hotel websites with a booking engine, room galleries, Taj view details and direct-booking offers, which cuts OTA commissions and builds your own guest list."
+      ]
+    },
+    "app-development": {
+      "angle": "In Agra, apps can help tour operators manage bookings, guides and vehicles for Taj, Fort and Fatehpur Sikri circuits, help footwear manufacturers take orders from retailers and distributors across India, and help restaurants and sweet shops take online orders. We build Android and iOS apps tailored to each.",
+      "faq": [
+        "Can our footwear retailers place orders through an app?",
+        "Yes. Retailers can browse designs by size and colour, place orders, see schemes and track dispatch, while you manage everything centrally."
+      ]
+    },
+    "software-development": {
+      "angle": "Agra's footwear units manage designs, sizes, materials, job work, production and dispatch, often with many small contractors. We build custom software for footwear production planning, size-wise inventory, job work tracking and order management, as well as tour operations software for travel companies.",
+      "faq": [
+        "Can software manage size-wise stock for our footwear unit?",
+        "Yes. We build inventory that tracks each design by size and colour, with production and dispatch linked."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Agra's tourism businesses need interfaces that work for foreign visitors in several languages, while footwear businesses need practical ordering tools for retailers. We design multilingual booking flows that build trust, and clean B2B catalogues that show designs, sizes and pricing clearly.",
+      "faq": [
+        "Can you design a booking flow for foreign tourists?",
+        "Yes. We design multilingual flows with clear prices, international payments and reassurance about inclusions and cancellations."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Agra tourism businesses compete for travellers searching globally for Taj Mahal tours, hotels and day trips from Delhi. We run search and social campaigns, Google Business Profile optimisation and review strategies for hotels, guides and restaurants, and B2B campaigns for footwear and marble inlay businesses looking for buyers.",
+      "faq": [
+        "Can we target travellers planning Taj Mahal visits from abroad?",
+        "Yes. Search and social campaigns can target travellers in key countries searching for Agra tours and hotels."
+      ]
+    },
+    "content-creation": {
+      "angle": "Agra offers some of the most recognisable visuals in the world, but most local businesses use the same stock photos. We create original content for hotels, tour operators and restaurants, marble inlay process videos for handicraft sellers, and product photography for footwear brands.",
+      "faq": [
+        "Can you film marble inlay artisans at work?",
+        "Yes. We create process videos showing how inlay pieces are made, which builds trust with buyers and tourists."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Agra's tourism websites must load quickly for visitors worldwide and stay secure for online bookings. We provide hosting with a global CDN, booking and payment monitoring, backups, security, SSL and seasonal updates to rates and packages.",
+      "faq": [
+        "Can you update our tour packages before the winter season?",
+        "Yes. Seasonal updates to rates and packages are part of our maintenance plans."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Agra's private schools in Kamla Nagar, Dayalbagh, Sikandra and Civil Lines serve families who increasingly expect online communication. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can parents in Agra pay school fees online?",
+        "Yes. UPI, cards and net banking are supported, with automatic receipts."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Agra's academies include coaching institutes for JEE, NEET and government exams, and language and hospitality training centres serving the tourism sector. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we manage short hospitality and language courses?",
+        "Yes. Short courses with different fee structures can be managed alongside regular batches."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Agra serve local patients, people from surrounding districts and sometimes tourists who need care during their visit. Our clinic software manages appointments, records, prescriptions and billing.",
+      "faq": [
+        "Can we register foreign tourists as patients?",
+        "Yes. Patient records support international details and digital reports."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Agra's gyms serve a growing fitness-conscious population in areas like Kamla Nagar and Sanjay Place. Our gym software manages memberships, renewals, personal training, attendance and payments.",
+      "faq": [
+        "Can we send renewal reminders automatically?",
+        "Yes. Reminders are sent by SMS or WhatsApp before expiry."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Agra has hundreds of hotels, from luxury properties with Taj views to budget guesthouses in Tajganj, many dealing with OTAs, tour operators and walk-ins at once. Our hotel software handles front desk, OTA channels, foreign guest records, multi-currency billing, restaurant orders and housekeeping.",
+      "faq": [
+        "Can we sync rooms with OTAs and tour operators?",
+        "Yes. A channel manager syncs inventory with OTAs, and tour operator allotments can be managed separately."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries in Agra serve students preparing for competitive exams. Our library software manages seats, shifts, fees, attendance and book lending.",
+      "faq": [
+        "Can students book seats online?",
+        "Yes. Online reservation and payment are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Agra's transport businesses include tourist taxi and coach operators running circuits to Fatehpur Sikri, Mathura and Delhi, and goods transporters carrying footwear and handicrafts. Our transport software tracks bookings, trips, vehicles, drivers, fuel and billing.",
+      "faq": [
+        "Can we manage tourist cab bookings for Taj and Fatehpur Sikri?",
+        "Yes. Bookings, vehicles, drivers and trip status can be managed in one place."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Footwear units, hotels and restaurants in Agra employ many workers across shifts and seasons. Our attendance software records attendance by biometric device or mobile, handles shifts and overtime, and produces salary reports.",
+      "faq": [
+        "Can we track seasonal hotel staff?",
+        "Yes. Seasonal staff can be added with dates and paid separately."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Agra distributors supply retailers across the city and nearby districts. Our FMCG software manages stock, orders, beat plans, schemes, credit and deliveries.",
+      "faq": [
+        "Can we manage petha and sweets distribution?",
+        "Yes. Perishable stock with batch and expiry tracking can be managed."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Agra businesses receive enquiries from tourists, travel agents, footwear buyers and local customers through many channels. Our lead management software organises all leads, assigns follow-ups and tracks conversions.",
+      "faq": [
+        "Can we track tour enquiries from foreign travellers?",
+        "Yes. Leads can be tagged by country and assigned to staff who handle international bookings."
+      ]
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "name": "Aligarh",
+  "profile": [
+    "Aligarh is known across India as Taala Nagri, the lock city, where thousands of small units make locks, builder hardware, door fittings and brass and metal components. The Talanagri industrial area and the narrow lanes of the old city together supply hardware dealers across the country and export markets.",
+    "The city is also home to Aligarh Muslim University, one of India's major central universities, which shapes its education, healthcare and student economy. Dairy, agriculture and the Delhi-Kanpur highway corridor add to the local economy, and Aligarh is a regular stop for traders between Delhi, Agra and western UP."
+  ],
+  "sectors": [
+    "Locks & builder hardware",
+    "Brass & metal components",
+    "Education (AMU)",
+    "Healthcare",
+    "Dairy & agriculture",
+    "Wholesale trade"
+  ],
+  "areas": [
+    "Civil Lines",
+    "Marris Road",
+    "Ramghat Road",
+    "Talanagri",
+    "Sasni Gate",
+    "Quarsi",
+    "Dodhpur",
+    "Centre Point",
+    "Achal Taal"
+  ],
+  "nearby": ["agra", "mathura", "bareilly", "noida", "moradabad"],
+  "visit_faq": [
+    "Do you work with Aligarh businesses remotely?",
+    "Yes. Aligarh projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or factory visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Aligarh's lock and hardware makers increasingly compete with branded and imported products, and dealers and architects now look for suppliers online. We build product catalogue websites with specifications, finishes and dealer enquiry forms for lock and hardware manufacturers, and local websites for coaching centres, clinics and shops near AMU and Marris Road.",
+      "faq": [
+        "Can an Aligarh lock manufacturer find dealers through a website?",
+        "Yes. A catalogue website with product codes, specifications, finishes and a dealer enquiry form helps hardware dealers across India find and contact you."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Aligarh hardware manufacturers take repeat orders from dealers nationwide and track field sales, and help coaching institutes around AMU deliver tests and notes to students. We build dealer ordering, sales team and student apps.",
+      "faq": [
+        "Can our hardware dealers order from a catalogue app?",
+        "Yes. Dealers can browse products by category and finish, place orders and track dispatch."
+      ]
+    },
+    "software-development": {
+      "angle": "Aligarh's lock and hardware units manage castings, components, plating, assembly, job workers and many product variants. We build custom production, job work, inventory and order management software for these units, and billing and records systems for traders and clinics.",
+      "faq": [
+        "Can software track components sent to job workers for plating?",
+        "Yes. We record items sent, returned, rejected and payments for each job worker."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Aligarh's hardware businesses need catalogues that make hundreds of product variants easy to browse, and dealer tools that are quick to use. We design filterable catalogues, clear product pages and simple ordering screens, as well as student-friendly interfaces for AMU-area institutes.",
+      "faq": [
+        "Can you organise our large product range so dealers find items quickly?",
+        "Yes. We design category structures, filters and search that make large catalogues easy to navigate."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Aligarh manufacturers can reach hardware dealers, builders and architects nationwide, while local businesses serve AMU's large student and staff population. We run B2B search and portal campaigns for hardware brands, and local SEO and ads for coaching, clinics, restaurants and shops.",
+      "faq": [
+        "Can we promote our locks to builders and architects?",
+        "Yes. Search and LinkedIn campaigns can target construction professionals."
+      ]
+    },
+    "content-creation": {
+      "angle": "Aligarh's workshops, where locks are cast, machined, plated and assembled, make strong content for buyers. We create product photography, manufacturing videos and installation guides for hardware brands, and content for local businesses.",
+      "faq": [
+        "Can you create installation videos for our door hardware?",
+        "Yes. We make clear how-to videos that help dealers and customers install your products."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Aligarh manufacturers need catalogue websites that stay online and up to date with new products and prices. We provide hosting, backups, security, SSL and regular updates.",
+      "faq": [
+        "Can you add new products to our catalogue regularly?",
+        "Yes. Product additions are part of our maintenance service."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Aligarh's schools serve families in the city, AMU staff and surrounding villages. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can parents receive notices in Hindi and Urdu?",
+        "Yes. Notices can be sent in Hindi, Urdu or English."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coaching institutes around AMU prepare students for AMU entrance exams, NEET, JEE and government jobs. Our academy software manages enquiries, batches, fees, attendance and tests.",
+      "faq": [
+        "Can we run AMU entrance test series?",
+        "Yes. Dedicated tests and batches can be created."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Aligarh treat patients from the city and from Hathras, Etah, Kasganj and Bulandshahr. Our clinic software manages appointments, token queues with SMS alerts, patient histories, prescriptions and billing.",
+      "faq": [
+        "Can we run token queues for busy OPDs?",
+        "Yes. Token queues with SMS alerts are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Aligarh's gyms serve AMU students on semester schedules, young people preparing for recruitment tests and professionals around Civil Lines and Marris Road. Our gym software supports semester and short plans, tracks memberships, payments and attendance, and sends renewal reminders.",
+      "faq": [
+        "Can we offer semester plans for students?",
+        "Yes. Plans of any length can be created."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Aligarh hotels host lock and hardware buyers, visiting AMU faculty and parents during admissions and convocation, and wedding guests. Our hotel software handles advance and group bookings, corporate billing, banquets, restaurant orders and housekeeping.",
+      "faq": [
+        "Can we handle AMU convocation and admission rushes?",
+        "Yes. Advance bookings and group stays are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls around AMU and in Civil Lines serve students preparing for AMU entrances, UPSC, UPSSSC and banking exams. Our library software manages seats by shift, fees, entry and book issue, and catalogues Hindi, Urdu and English books.",
+      "faq": [
+        "Can we catalogue Urdu books?",
+        "Yes. Books can be catalogued in any language."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Aligarh transporters carry locks and hardware parcels to dealers across India, plus dairy products and goods along the Delhi-Kanpur highway. Our transport software tracks consignments by dealer, trips, fuel, tolls and freight dues.",
+      "faq": [
+        "Can we track parcel dispatches to dealers?",
+        "Yes. Dispatches can be tracked by dealer and destination."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Aligarh's lock and hardware units employ casting, machining, plating and assembly workers, many paid by piece. Our attendance software records attendance and output, calculates piece-rate and salaried wages and overtime, and produces payroll-ready reports.",
+      "faq": [
+        "Can we pay piece-rate workers accurately?",
+        "Yes. Output-based wages are calculated automatically."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Aligarh distributors supply kirana shops across the district and in Hathras, Etah and Kasganj. Our FMCG software manages stock, salesman orders, beat plans, schemes and retailer credit, and shows outstanding dues by retailer and route.",
+      "faq": [
+        "Can we track retailer dues?",
+        "Yes. Outstanding balances are tracked automatically."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Aligarh lock and hardware makers receive enquiries from dealers, builders, architects and IndiaMART, often for bulk quantities and custom finishes. Our lead management software captures every enquiry, assigns it, tracks quotes and samples, and shows which sources bring orders.",
+      "faq": [
+        "Can IndiaMART leads reach our team automatically?",
+        "Yes. IndiaMART leads flow in and are assigned automatically."
+      ]
+    }
+  }
+}

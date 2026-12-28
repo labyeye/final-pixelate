@@ -1,0 +1,152 @@
+{
+  "name": "Pune",
+  "profile": [
+    "Pune is one of India's leading IT and automotive cities. Hinjewadi, Kharadi and Magarpatta host large IT parks and global capability centres, while Pimpri-Chinchwad and Chakan form one of the country's biggest automotive and engineering clusters, with vehicle makers and hundreds of component suppliers.",
+    "Long known as the Oxford of the East, Pune has dozens of universities and colleges attracting students from across India, and a strong startup ecosystem in SaaS, fintech and EV. Rapid growth in Baner, Wakad and Hadapsar has made real estate, restaurants, fitness and services highly competitive."
+  ],
+  "sectors": [
+    "IT & GCCs",
+    "Automotive & engineering",
+    "Startups & SaaS",
+    "Education",
+    "Real estate",
+    "Restaurants & fitness"
+  ],
+  "areas": [
+    "Hinjewadi",
+    "Kharadi",
+    "Baner",
+    "Viman Nagar",
+    "Kothrud",
+    "Wakad",
+    "Hadapsar",
+    "Pimpri-Chinchwad",
+    "Chakan"
+  ],
+  "nearby": ["mumbai", "satara", "nashik", "solapur", "aurangabad", "kolhapur"],
+  "visit_faq": [
+    "Do you work with Pune companies remotely?",
+    "Yes. Our Pune clients work with us over video calls, shared project boards and WhatsApp, with regular sprint demos. For larger engagements we plan in-person workshops in Pune at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Pune buyers range from global procurement teams evaluating auto component suppliers to young professionals in Baner comparing restaurants and gyms. We build B2B websites for Chakan and Pimpri-Chinchwad manufacturers with capability, certification and RFQ pages, product websites for SaaS startups, and fast local websites for clinics, schools and businesses competing in Pune's busiest neighbourhoods.",
+      "faq": [
+        "Can a Chakan auto component supplier win OEM enquiries through a website?",
+        "Yes. A website showing capabilities, machinery, quality certifications such as IATF 16949, customers and an RFQ form helps procurement teams shortlist you."
+      ]
+    },
+    "app-development": {
+      "angle": "Pune's startups and digitally savvy residents make it a strong app market. We build MVPs and scalable apps for SaaS, fintech and EV startups, field service and dealer apps for engineering companies, booking apps for fitness studios and clinics, and student apps for coaching and training institutes.",
+      "faq": [
+        "Can you build an EV charging or service app for a Pune startup?",
+        "Yes. We build apps with location search, booking, payments and IoT integrations where needed."
+      ]
+    },
+    "software-development": {
+      "angle": "Pune's engineering firms need software for production planning, quality, traceability and supplier management, while IT and startups need custom platforms. We build custom ERP, MES and quality tracking for auto suppliers, SaaS platforms and internal tools for tech companies, with clean code and documentation.",
+      "faq": [
+        "Can software provide part traceability for our auto components?",
+        "Yes. We build traceability systems linking raw material lots, production batches, inspections and dispatches."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Pune's product companies and startups need design that holds up against global competitors. We provide UX research, wireframes, design systems and prototypes, and design industrial dashboards and shop-floor interfaces for manufacturers that are clear under real working conditions.",
+      "faq": [
+        "Can you design dashboards for our Pune factory?",
+        "Yes. We design dashboards that show production, quality and downtime clearly for managers and operators."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Pune marketing spans B2B lead generation for IT services, SaaS and engineering firms, admissions for colleges and institutes, and local campaigns for restaurants, gyms and real estate in fast-growing suburbs. We run search, LinkedIn and Meta campaigns with tracking tied to qualified leads.",
+      "faq": [
+        "Can you generate leads for a Pune IT services company?",
+        "Yes. We combine LinkedIn, search, SEO content and landing pages for specific services and industries."
+      ]
+    },
+    "content-creation": {
+      "angle": "Pune businesses need content for very different audiences. We create factory and capability videos for manufacturers, product demos and explainer videos for startups, campus content for colleges, and reels for restaurants, cafes and studios in Koregaon Park, Baner and Viman Nagar.",
+      "faq": [
+        "Can you create a capability video for our Pune factory?",
+        "Yes. We shoot machinery, processes, quality checks and team to present your capabilities to customers."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Pune companies depend on websites and web apps that stay fast and secure. We provide cloud hosting, monitoring, backups, security patching, SSL and CDN, along with ongoing updates and feature work under clear service levels.",
+      "faq": [
+        "Can you manage AWS hosting for our web app?",
+        "Yes. We set up and manage AWS with scaling, monitoring and backups."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Pune's schools serve families who expect digital communication, from international schools in Kharadi and Baner to established schools in Kothrud and Camp. Our school software manages admissions, fees, attendance, exams, transport and parent apps for single schools and groups.",
+      "faq": [
+        "Can the software support multiple boards across our Pune campuses?",
+        "Yes. Each campus can have its own board and assessment structure."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Pune has a large education and training market, from JEE, NEET and MPSC coaching to coding bootcamps, language institutes and professional certification courses for IT workers. Our academy software manages enquiries, batches, fees, online and offline classes, tests and certificates.",
+      "faq": [
+        "Can a Pune coding bootcamp manage cohorts and placements?",
+        "Yes. Cohorts, assignments, attendance and placement tracking can be managed."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Pune clinics serve professionals and families who expect online booking and digital records. Our clinic software manages appointments, patient records, e-prescriptions, lab orders, billing and teleconsultations for clinics across Pune and Pimpri-Chinchwad.",
+      "faq": [
+        "Can patients book appointments online for our Baner clinic?",
+        "Yes. Patients book through a link or app and receive reminders."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Pune has a large fitness market with gyms, CrossFit boxes and studios competing in Baner, Wakad, Kharadi and Viman Nagar. Our gym software manages memberships, class bookings, personal training, QR check-ins, renewals and payments, with a member app.",
+      "faq": [
+        "Can we run corporate memberships for IT companies?",
+        "Yes. Corporate plans and billing by company are supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Pune hotels and serviced apartments host IT consultants on long projects, business visitors to auto plants, students' families and weekend travellers. Our hotel software handles OTA channels, corporate accounts, long stays, GST billing, restaurant orders and housekeeping.",
+      "faq": [
+        "Can we bill IT companies monthly for long stays?",
+        "Yes. Monthly corporate invoices are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Study rooms and libraries in Pune, especially around Sadashiv Peth and Narayan Peth, serve thousands of MPSC and UPSC aspirants. Our library software manages seat bookings, shifts, memberships, payments and access control.",
+      "faq": [
+        "Can we manage several study rooms in Sadashiv Peth?",
+        "Yes. Multiple locations can be managed together."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Pune's auto and engineering clusters depend on component transport, and IT parks depend on employee transport. Our transport software tracks trips, vehicles, drivers, fuel, maintenance and billing, and manages employee cab routes.",
+      "faq": [
+        "Can we manage milk-run deliveries to auto plants?",
+        "Yes. Scheduled routes, pickups and deliveries can be planned and tracked."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Pune's factories run multiple shifts with permanent and contract workers, while IT firms manage hybrid teams. Our attendance software supports biometric terminals, mobile attendance, shift rosters, contractor reports, overtime and leave.",
+      "faq": [
+        "Can we track contract labour by contractor in our Chakan plant?",
+        "Yes. Workers are grouped by contractor with separate reports."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Pune distributors supply kirana stores, modern trade and quick-commerce across Pune and Pimpri-Chinchwad. Our FMCG software handles beat plans, mobile ordering, stock, schemes, credit and deliveries.",
+      "faq": [
+        "Can we supply quick-commerce dark stores?",
+        "Yes. Separate channels with their own pricing can be managed."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Pune businesses capture leads from Google, LinkedIn, Meta, portals and referrals. Our lead management software assigns them automatically, tracks follow-ups and pipeline stages, and integrates with existing tools.",
+      "faq": [
+        "Can the software integrate with our website and LinkedIn ads?",
+        "Yes. Leads from forms and ad platforms flow in automatically."
+      ]
+    }
+  }
+}

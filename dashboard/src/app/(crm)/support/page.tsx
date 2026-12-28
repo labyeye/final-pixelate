@@ -1,7 +1,10 @@
 "use client";
 
+import { searchText, useSearch } from "@/hooks/use-search";
+import { CardListSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
+import { optimisticPatch } from "@/lib/optimistic";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,6 +46,7 @@ import {
 } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
+import { trendOf } from "@/lib/trend";
 
 type TicketStatus = "new" | "in_progress" | "resolved";
 type TicketPriority = "low" | "medium" | "high" | "urgent";
@@ -83,6 +87,7 @@ export default function SupportPage() {
   const myClientName = (user as any)?.name ?? (user as any)?.email ?? "Client";
 
   const [tickets, setTickets] = useState<Ticket[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [clients, setClients] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
@@ -123,6 +128,8 @@ export default function SupportPage() {
       }
     } catch (error) {
       console.error("Failed to fetch tickets", error);
+    } finally {
+      setReady(true);
     }
   };
 
@@ -131,11 +138,11 @@ export default function SupportPage() {
     if (!isClient) {
       apiFetch("/api/clients")
         .then((r) => r.json())
-        .then(setClients)
+        .then((d) => setClients(Array.isArray(d) ? d : []))
         .catch(console.error);
       apiFetch("/api/users/directory")
         .then((r) => r.json())
-        .then(setUsers)
+        .then((d) => setUsers(Array.isArray(d) ? d : []))
         .catch(console.error);
     }
   }, [isClient, myClientId]);
@@ -200,29 +207,33 @@ export default function SupportPage() {
     ticketId: string,
     newStatus: TicketStatus,
   ) => {
+    const before = selectedTicket;
+    const isTicket = (t: Ticket | null) => !!t && (t._id || t.id) === ticketId;
+    setSelectedTicket((t) => (t && isTicket(t) ? { ...t, status: newStatus } : t));
     try {
-      const res = await apiFetch(`/api/support-tickets/${ticketId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          status: newStatus,
-          activity: {
-            type: "status_change",
-            user: "Admin",
-            message: `Status changed to ${newStatus.replace("_", " ")}`,
-            timestamp: new Date(),
-            oldValue: selectedTicket?.status,
-            newValue: newStatus,
-          },
+      const res = await optimisticPatch(setTickets, isTicket, { status: newStatus }, () =>
+        apiFetch(`/api/support-tickets/${ticketId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            status: newStatus,
+            activity: {
+              type: "status_change",
+              user: "Admin",
+              message: `Status changed to ${newStatus.replace("_", " ")}`,
+              timestamp: new Date(),
+              oldValue: before?.status,
+              newValue: newStatus,
+            },
+          }),
         }),
-      });
-      if (res.ok) {
-        toast({ title: "Updated", description: "Ticket status updated." });
-        const updated = await res.json();
-        setSelectedTicket(updated);
-        await fetchTickets();
-      }
+      );
+      toast({ title: "Updated", description: "Ticket status updated." });
+      const updated = await res.json();
+      setSelectedTicket((t) => (isTicket(t) ? updated : t));
+      setTickets((prev) => prev.map((t) => (isTicket(t) ? updated : t)));
     } catch (error) {
+      setSelectedTicket((t) => (isTicket(t) ? before : t));
       console.error(error);
       toast({
         title: "Error",
@@ -311,14 +322,8 @@ export default function SupportPage() {
       .toUpperCase()
       .slice(0, 2);
 
-  const filteredTickets = tickets.filter((ticket) => {
-    const matchesSearch =
-      ticket.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      ticket.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      ticket.client?.toLowerCase().includes(searchQuery.toLowerCase());
-    if (activeTab === "all") return matchesSearch;
-    return matchesSearch && ticket.status === activeTab;
-  });
+  const foundTickets = useSearch(tickets, (t) => searchText(t.title, t.description, t.client), searchQuery);
+  const filteredTickets = activeTab === "all" ? foundTickets : foundTickets.filter((t) => t.status === activeTab);
 
   const getTicketsByStatus = (status: TicketStatus) =>
     filteredTickets.filter((t) => t.status === status);
@@ -546,7 +551,7 @@ export default function SupportPage() {
           </Button>
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {([
             { s: "new" as const, icon: AlertCircle },
             { s: "in_progress" as const, icon: Clock },
@@ -557,7 +562,10 @@ export default function SupportPage() {
                 icon={icon}
                 label={getStatusLabel(s).toUpperCase()}
                 value={getTicketsByStatus(s).length}
+                trend={trendOf(getTicketsByStatus(s))}
+                upIsBad={s !== "resolved"}
                 sub="tickets"
+                loading={!ready}
                 iconVariant={i % 2 === 0 ? "primary" : "secondary"}
                 className={activeTab === s ? "ring-2 ring-black" : ""}
               />
@@ -595,7 +603,9 @@ export default function SupportPage() {
 
         {}
         <div className="space-y-3">
-          {filteredTickets.length === 0 ? (
+          {!ready ? (
+            <CardListSkeleton />
+          ) : filteredTickets.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center border-2 border-dashed border-gray-200 rounded-xl">
               <Headphones className="h-12 w-12 text-gray-300 mb-4" />
               <p className="text-gray-500 font-medium">No tickets found</p>
@@ -938,7 +948,8 @@ export default function SupportPage() {
                   {getTicketsByStatus(status).map((ticket) => (
                     <TicketCard key={ticket._id || ticket.id} ticket={ticket} />
                   ))}
-                  {getTicketsByStatus(status).length === 0 && (
+                  {!ready && <CardListSkeleton count={2} />}
+                  {ready && getTicketsByStatus(status).length === 0 && (
                     <div className="text-center py-8 text-gray-400 text-sm">
                       No {getStatusLabel(status).toLowerCase()} tickets
                     </div>

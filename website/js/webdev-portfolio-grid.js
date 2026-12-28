@@ -8,17 +8,27 @@
   function fetchGallery() {
     if (galPromise) return galPromise;
     var ctl = new AbortController();
-    var tm = setTimeout(function () { ctl.abort(); }, 8000);
+    var tm = setTimeout(function () {
+      ctl.abort();
+    }, 8000);
     galPromise = fetch(GAL_URL, { signal: ctl.signal })
       .then(function (r) {
         if (!r.ok) throw new Error("Failed to fetch gallery");
         return r.json();
       })
       .then(function (d) {
-        try { sessionStorage.setItem(GAL_KEY, JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+        try {
+          sessionStorage.setItem(
+            GAL_KEY,
+            JSON.stringify({ t: Date.now(), d: d }),
+          );
+        } catch (e) {}
         return d;
       })
-      .finally(function () { clearTimeout(tm); galPromise = null; });
+      .finally(function () {
+        clearTimeout(tm);
+        galPromise = null;
+      });
     return galPromise;
   }
 
@@ -34,8 +44,11 @@
   (function warm() {
     var conn = navigator.connection || {};
     if (conn.saveData || /2g/.test(conn.effectiveType || "")) return;
-    var go = function () { getGallery().catch(function () {}); };
-    if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 4000 });
+    var go = function () {
+      getGallery().catch(function () {});
+    };
+    if ("requestIdleCallback" in window)
+      requestIdleCallback(go, { timeout: 4000 });
     else setTimeout(go, 2000);
   })();
 

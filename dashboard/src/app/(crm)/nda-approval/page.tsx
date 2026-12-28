@@ -1,5 +1,6 @@
 "use client";
 
+import { TableRowsSkeleton, CardListSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
 import React, { useState, useEffect } from "react";
@@ -34,6 +35,7 @@ import { Plus, Download, User } from "lucide-react";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
+import { RowAction } from "@/components/ui/row-action";
 
 export default function NdaApprovalPage() {
   const { toast } = useToast();
@@ -44,6 +46,7 @@ export default function NdaApprovalPage() {
   const [loading, setLoading] = useState(false);
   const [clients, setClients] = useState<any[]>([]);
   const [ndaApprovals, setNdaApprovals] = useState<any[]>([]);
+  const [ready, setReady] = useState(false); // first load finished
   const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -79,6 +82,8 @@ export default function NdaApprovalPage() {
       }
     } catch (e) {
       console.error(e);
+    } finally {
+      setReady(true);
     }
   };
 
@@ -234,7 +239,9 @@ export default function NdaApprovalPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {ndaApprovals.length === 0 ? (
+            {!ready ? (
+              <TableRowsSkeleton cols={4} />
+            ) : ndaApprovals.length === 0 ? (
               <TableRow><TableCell colSpan={4} className="text-center h-24 text-muted-foreground">No NDA history found.</TableCell></TableRow>
             ) : (
               ndaApprovals.map((nda) => (
@@ -243,7 +250,7 @@ export default function NdaApprovalPage() {
                   <TableCell>{nda.signatureName || "-"}</TableCell>
                   <TableCell>{nda.date ? format(new Date(nda.date), "PP") : "-"}</TableCell>
                   <TableCell className="text-right">
-                    <Button variant="ghost" size="sm" onClick={() => generatePdf(nda)}><Download className="h-4 w-4 mr-2" />PDF</Button>
+                    <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(nda)} />
                   </TableCell>
                 </TableRow>
               ))
@@ -254,7 +261,8 @@ export default function NdaApprovalPage() {
 
       {/* Mobile cards */}
       <div className="md:hidden space-y-3">
-        {ndaApprovals.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No NDA history found.</div>}
+        {!ready && <CardListSkeleton />}
+        {ready && ndaApprovals.length === 0 && <div className="border-2 border-black p-8 text-center text-muted-foreground font-bold">No NDA history found.</div>}
         {ndaApprovals.map((nda) => (
           <div key={nda._id ?? nda.id} className="border-2 border-black bg-white">
             <div className="divide-y divide-gray-100">
@@ -271,7 +279,7 @@ export default function NdaApprovalPage() {
               </div>
             </div>
             <div className="border-t-2 border-black bg-gray-50 px-3 py-2">
-              <Button variant="outline" size="sm" className="h-8 text-xs border-2 border-black" onClick={() => generatePdf(nda)}><Download className="h-3 w-3 mr-1" />Download PDF</Button>
+              <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(nda)} />
             </div>
           </div>
         ))}

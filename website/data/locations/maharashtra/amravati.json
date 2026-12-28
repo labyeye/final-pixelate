@@ -1,0 +1,151 @@
+{
+  "name": "Amravati",
+  "profile": [
+    "Amravati is the second-largest city in Vidarbha and the centre of one of India's main cotton-growing regions. The district has been chosen for a PM MITRA mega textile park, intended to process cotton locally from fibre to garment, and ginning, spinning and textile units are expanding around Nandgaon Peth.",
+    "The city is known for the Ambadevi temple and for the Hanuman Vyayam Prasarak Mandal, a historic physical education institution, and Sant Gadge Baba Amravati University serves the region's students. Oranges from the Morshi and Warud belt, soybean and pulses also support the local economy."
+  ],
+  "sectors": [
+    "Cotton & textiles",
+    "Oranges (Warud, Morshi)",
+    "Soybean & pulses",
+    "Education",
+    "Sports & physical education",
+    "Healthcare"
+  ],
+  "areas": [
+    "Rajapeth",
+    "Camp",
+    "Badnera",
+    "Rajkamal Chowk",
+    "Nandgaon Peth MIDC",
+    "Achalpur",
+    "Warud",
+    "Morshi"
+  ],
+  "nearby": ["akola", "nagpur", "jalgaon", "nanded"],
+  "visit_faq": [
+    "Do you work with Amravati businesses remotely?",
+    "Yes. Amravati projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or visits at key stages."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "As the textile park at Nandgaon Peth brings new spinning, weaving and garment units, Amravati businesses need credible websites to attract buyers and partners. We build B2B websites for textile and ginning units, orange and agri sellers, and local websites for schools, coaching centres, clinics and shops in Rajapeth and Camp.",
+      "faq": [
+        "Can an Amravati textile unit attract garment buyers online?",
+        "Yes. A website showing capacity, products, certifications and contact details helps buyers find and evaluate you."
+      ]
+    },
+    "app-development": {
+      "angle": "Apps help Amravati cotton and orange traders record procurement, textile units manage production and dealers, and schools stay in touch with parents. We build Android apps with Marathi interfaces.",
+      "faq": [
+        "Can orange traders record orchard purchases in an app?",
+        "Yes. Purchases, grades and payments are recorded."
+      ]
+    },
+    "software-development": {
+      "angle": "Amravati's ginning and textile units manage cotton procurement, ginning, spinning, production and dispatch. We build custom ERP and production software for these units.",
+      "faq": [
+        "Can software track cotton from bales to yarn?",
+        "Yes. Production stages and yields are tracked."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Amravati users are mainly Marathi-speaking farmers, traders and families. We design Marathi-first interfaces and professional B2B pages.",
+      "faq": [
+        "Can you design in Marathi?",
+        "Yes. Marathi-first designs are supported."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Amravati businesses can reach textile buyers, orange customers nationwide and families across Vidarbha. We run B2B, ecommerce and local campaigns.",
+      "faq": [
+        "Can we sell Warud oranges online?",
+        "Yes. Seasonal ecommerce campaigns can reach buyers."
+      ]
+    },
+    "content-creation": {
+      "angle": "Amravati's cotton fields, orange orchards and new textile units offer strong content. We create factory and farm videos, product photos and reels.",
+      "faq": [
+        "Can you film our ginning unit?",
+        "Yes. Process videos are supported."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Amravati textile units, orange sellers from Warud and coaching institutes near the university rely on their websites for buyers and admissions. We host and maintain websites with backups, SSL, security updates, uptime monitoring and quick content changes for prices, products and admission notices.",
+      "faq": [
+        "Can you maintain our site monthly?",
+        "Yes. Monthly maintenance plans are available."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Amravati's schools serve families across the city, Badnera and the district. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
+      "faq": [
+        "Can we manage school buses to Badnera?",
+        "Yes. Routes and stops are managed."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Amravati has coaching institutes and a strong physical education and sports tradition. Our academy software manages enquiries, batches, fees, attendance and progress for both academic and sports academies.",
+      "faq": [
+        "Can sports academies use the software?",
+        "Yes. Training batches and progress tracking are supported."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Amravati treat patients from across eastern Vidarbha, including Yavatmal and the Melghat tribal area. Our clinic software manages appointments, token queues, patient histories, prescriptions and billing, and sends SMS reminders for follow-ups.",
+      "faq": [
+        "Can patients book appointments online?",
+        "Yes. Online bookings are supported."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Amravati has a strong sports and physical education tradition around the Hanuman Vyayam Prasarak Mandal, and gyms serve students, athletes and recruitment aspirants. Our gym software manages memberships, renewals, payments and attendance, and lets trainers record athletic progress.",
+      "faq": [
+        "Can trainers track athletes?",
+        "Yes. Progress tracking is supported."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Amravati hotels host cotton and textile buyers, investors visiting the textile park, students' families, visitors to the Ambadevi temple and wedding guests. Our hotel software handles bookings, corporate and buyer stays, restaurant and room billing, banquets and housekeeping.",
+      "faq": [
+        "Can we manage buyer group stays?",
+        "Yes. Group stays are supported."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Reading halls near Sant Gadge Baba Amravati University and in Rajapeth serve students preparing for MPSC, banking, police and university exams. Our library software manages seats by shift, monthly fees by UPI, entry records and book issue across multiple halls.",
+      "faq": [
+        "Can we manage several halls?",
+        "Yes. Multiple halls are supported."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Amravati transporters carry cotton bales and yarn to mills, oranges from Warud and Morshi to markets across India, and soybean to processors. Our transport software records trips, loads, fuel, driver advances and freight dues, and tracks perishable orange trips by loading and delivery time.",
+      "faq": [
+        "Can we track orange season trips?",
+        "Yes. Seasonal trips are tracked."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "New spinning and weaving units around Nandgaon Peth run round-the-clock shifts, while ginning factories hire seasonal workers. Our attendance software supports biometric devices, shift rosters, night shifts, overtime and seasonal staff, and produces payroll-ready reports.",
+      "faq": [
+        "Can we track spinning mill shifts?",
+        "Yes. Shift rosters are supported."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Amravati distributors supply kirana shops in the city, Badnera, Achalpur, Warud and villages across the district. Our FMCG software manages stock, salesman orders by route, schemes and retailer credit, and shows outstanding dues before salesmen set out.",
+      "faq": [
+        "Can we track retailer dues?",
+        "Yes. Dues are tracked automatically."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Amravati textile and ginning units receive enquiries from garment makers, yarn buyers and investors, while orange sellers get seasonal leads from across India. Our lead management software organises every enquiry, tags it by product, assigns follow-ups and tracks orders.",
+      "faq": [
+        "Can we track B2B textile enquiries?",
+        "Yes. B2B pipelines are supported."
+      ]
+    }
+  }
+}
