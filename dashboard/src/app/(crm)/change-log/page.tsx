@@ -7,6 +7,8 @@ import { useAuth } from "@/hooks/use-auth";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Eye, EyeOff } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 const ACTIONS: Record<string, string> = { POST: "Added / did", PUT: "Edited", PATCH: "Edited", DELETE: "Deleted" };
 const show = (v: unknown) => (v === null || v === undefined || v === "" ? "—" : typeof v === "object" ? JSON.stringify(v) : String(v));
@@ -97,14 +99,16 @@ export default function ChangeLogPage() {
                   </TableCell>
                   <TableCell className={`text-sm font-bold ${r.method === "DELETE" ? "text-red-600" : ""}`}>{ACTIONS[r.method]}</TableCell>
                   <TableCell>
-                    <p className="text-sm">{r.label || r.path.replace("/api/", "")}</p>
+                    <p className="max-w-xs truncate text-sm" title={r.label || r.path}>{r.label || r.path.replace("/api/", "")}</p>
                     <p className="text-xs text-muted-foreground">{r.entity}</p>
                   </TableCell>
                   <TableCell className="text-xs">{r.ip || "—"}</TableCell>
                   <TableCell className="text-right">
-                    <Button size="sm" variant="outline" onClick={() => setOpen(open === r._id ? "" : r._id)}>
-                      {open === r._id ? "Hide" : "View"}
-                    </Button>
+                    <RowAction
+                      icon={open === r._id ? EyeOff : Eye}
+                      label={open === r._id ? "Hide details" : "View details"}
+                      onClick={() => setOpen(open === r._id ? "" : r._id)}
+                    />
                   </TableCell>
                 </TableRow>
                 {open === r._id && (

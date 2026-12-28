@@ -10,6 +10,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { useWhatsAppInvoice } from "@/hooks/use-whatsapp-invoice";
 import { apiFetch } from "@/lib/api-fetch";
+import { WhatsAppIcon as WaLogo } from "@/components/nest-hr-wa/wa-icon";
+import { Check, MessageCircleOff } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 const WA_GREEN = "#25D366";
 
@@ -121,53 +124,13 @@ export function WhatsAppOptInToggle({
   };
 
   return (
-    <button
-      type="button"
-      title={
-        optedIn
-          ? "WhatsApp opted in — click to revoke"
-          : "Click to opt this client in to WhatsApp messages"
-      }
+    <RowAction
+      icon={optedIn ? Check : MessageCircleOff}
+      label={optedIn ? "WhatsApp allowed. Click to stop" : "WhatsApp not allowed yet. Click to allow"}
+      tone="whatsapp"
+      busy={toggling}
       onClick={toggle}
-      disabled={toggling}
-      className={`h-8 w-8 flex items-center justify-center rounded border-2 text-xs font-bold transition-colors disabled:opacity-50 ${
-        optedIn
-          ? "border-[#25D366] bg-green-50 text-[#25D366]"
-          : "border-gray-300 bg-white text-gray-400 hover:border-[#25D366] hover:text-[#25D366]"
-      }`}
-    >
-      {toggling ? (
-        <svg
-          className="animate-spin w-3.5 h-3.5"
-          viewBox="0 0 24 24"
-          fill="none"
-        >
-          <circle
-            className="opacity-25"
-            cx="12"
-            cy="12"
-            r="10"
-            stroke="currentColor"
-            strokeWidth="4"
-          />
-          <path
-            className="opacity-75"
-            fill="currentColor"
-            d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
-          />
-        </svg>
-      ) : optedIn ? (
-        <svg viewBox="0 0 20 20" className="w-3.5 h-3.5" fill="currentColor">
-          <path
-            fillRule="evenodd"
-            d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-            clipRule="evenodd"
-          />
-        </svg>
-      ) : (
-        <WhatsAppIcon className="w-3.5 h-3.5" />
-      )}
-    </button>
+    />
   );
 }
 
@@ -218,21 +181,14 @@ export function WhatsAppInvoiceSendButton({
 
   return (
     <>
-      <Button
-        size="sm"
-        variant="outline"
-        className="h-8 w-8 p-0 border-[#25D366] disabled:opacity-60 disabled:cursor-not-allowed text-[#25D366] hover:bg-[#25D366] hover:text-white"
-        title={
-          disabledReason ??
-          (alreadySent
-            ? `Resend invoice to ${phone} via WhatsApp (already sent${invoice?.whatsapp_sent_at ? ` on ${new Date(invoice.whatsapp_sent_at).toLocaleDateString("en-IN")}` : ""})`
-            : `Send invoice to ${phone} via WhatsApp`)
-        }
+      <RowAction
+        icon={WaLogo}
+        label={disabledReason ?? (alreadySent ? `Resend invoice to ${phone} on WhatsApp (already sent${invoice?.whatsapp_sent_at ? ` on ${new Date(invoice.whatsapp_sent_at).toLocaleDateString("en-IN")}` : ""})` : `Send invoice to ${phone} on WhatsApp`)}
+        tone="whatsapp"
+        busy={sending}
         disabled={isDisabled}
         onClick={handleSend}
-      >
-        {sending ? <Spinner /> : <WhatsAppIcon />}
-      </Button>
+      />
       <Dialog
         open={resultModalOpen}
         onOpenChange={(open) => {

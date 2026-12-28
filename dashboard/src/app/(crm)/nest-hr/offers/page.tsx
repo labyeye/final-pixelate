@@ -46,6 +46,7 @@ import {
   XCircle,
   Users,
 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -626,37 +627,17 @@ export default function OffersPage() {
                         </button>
                       </TableCell>
                       <TableCell className="text-right">
-                        <div className="flex items-center justify-end gap-1">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-7 w-7 p-0 border-2 border-black"
+                        <div className="flex items-center justify-end gap-2">
+                          <RowAction
+                            icon={Eye}
+                            label="View usages"
                             onClick={() => {
                               setUsagesId(offer._id);
                               setUsagesCode(offer.code);
                             }}
-                            title="View usages"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-7 w-7 p-0 border-2 border-black"
-                            onClick={() => setEditOffer(offer)}
-                            title="Edit"
-                          >
-                            <Pencil className="h-3.5 w-3.5" />
-                          </Button>
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-7 w-7 p-0 border-2 border-red-500 text-red-600 hover:bg-red-50"
-                            onClick={() => setDeleteId(offer._id)}
-                            title="Delete"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </Button>
+                          />
+                          <RowAction icon={Pencil} label="Edit" onClick={() => setEditOffer(offer)} />
+                          <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => setDeleteId(offer._id)} />
                         </div>
                       </TableCell>
                     </TableRow>

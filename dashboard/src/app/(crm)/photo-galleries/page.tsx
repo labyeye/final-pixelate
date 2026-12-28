@@ -40,6 +40,7 @@ import {
 } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
+import { RowAction } from "@/components/ui/row-action";
 
 interface Photo {
   _id: string;
@@ -490,35 +491,19 @@ export default function PhotoGalleriesPage() {
                       </div>
 
                       {}
-                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-wrap content-center items-center justify-center gap-1">
-                        <Button
-                          size="sm"
-                          variant="secondary"
+                      <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-wrap content-center items-center justify-center gap-2">
+                        <RowAction
+                          icon={Eye}
+                          label="View"
                           onClick={() => {
                             setSelectedPhoto(photo);
                             setShowPreview(true);
                           }}
-                        >
-                          <Eye className="w-4 h-4 mr-1" />
-                          View
-                        </Button>
+                        />
                         {user?.role === "admin" && (
                           <>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="bg-white/10 text-white border-white/20 hover:bg-white/20"
-                              onClick={() => handleOpenEditDialog(photo)}
-                            >
-                              <Edit2 className="w-4 h-4" />
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="destructive"
-                              onClick={() => handleDeletePhoto(photo._id)}
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </Button>
+                            <RowAction icon={Edit2} label="Edit" onClick={() => handleOpenEditDialog(photo)} />
+                            <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeletePhoto(photo._id)} />
                           </>
                         )}
                       </div>
@@ -571,32 +556,18 @@ export default function PhotoGalleriesPage() {
 
                         {}
                         <div className="flex gap-2">
-                          <Button
-                            size="sm"
-                            variant="outline"
+                          <RowAction
+                            icon={Eye}
+                            label="View"
                             onClick={() => {
                               setSelectedPhoto(photo);
                               setShowPreview(true);
                             }}
-                          >
-                            <Eye className="w-4 h-4" />
-                          </Button>
+                          />
                           {user?.role === "admin" && (
                             <>
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => handleOpenEditDialog(photo)}
-                              >
-                                <Edit2 className="w-4 h-4" />
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="destructive"
-                                onClick={() => handleDeletePhoto(photo._id)}
-                              >
-                                <Trash2 className="w-4 h-4" />
-                              </Button>
+                              <RowAction icon={Edit2} label="Edit" onClick={() => handleOpenEditDialog(photo)} />
+                              <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeletePhoto(photo._id)} />
                             </>
                           )}
                         </div>

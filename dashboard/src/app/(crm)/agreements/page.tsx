@@ -4,6 +4,13 @@ import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
 import { Download, FileSignature, Loader2, Pencil, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -25,8 +32,9 @@ import {
 import { apiFetch } from "@/lib/api-fetch";
 import { useToast } from "@/hooks/use-toast";
 import { ROLES, fmtDMY } from "@/lib/agreement-templates";
+import { RowAction } from "@/components/ui/row-action";
 
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => new Date().toLocaleDateString("en-CA"); // yyyy-mm-dd, local day
 
 const emptyForm = () => ({
   name: "",
@@ -45,6 +53,7 @@ export default function AgreementsPage() {
   const [items, setItems] = useState<any[]>([]);
   const [ready, setReady] = useState(false); // first load finished
   const [form, setForm] = useState(emptyForm());
+  const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [customRole, setCustomRole] = useState(false);
   const [editing, setEditing] = useState<any>(null);
@@ -78,13 +87,17 @@ export default function AgreementsPage() {
     setForm(f);
     setCustomRole(!ROLES.includes(a.role));
     setEditing(a);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    setOpen(true);
   };
 
-  const cancelEdit = () => {
-    setEditing(null);
-    setForm(emptyForm());
-    setCustomRole(false);
+  const startNew = () => {
+    // a half-filled new agreement is kept if the form was closed by mistake
+    if (editing) {
+      setEditing(null);
+      setForm(emptyForm());
+      setCustomRole(false);
+    }
+    setOpen(true);
   };
 
   const create = async () => {
@@ -102,6 +115,7 @@ export default function AgreementsPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed");
       toast({ title: `${editing ? "Updated" : "Created"} ${data.agreementNo}` });
+      setOpen(false);
       await download(data);
       setEditing(null);
       setForm(emptyForm());
@@ -116,78 +130,12 @@ export default function AgreementsPage() {
 
   return (
     <div className="space-y-6 p-4 md:p-6">
-      <div className="flex items-center gap-2">
-        <FileSignature className="h-6 w-6" />
-        <h1 className="text-2xl font-bold">Agreements</h1>
-      </div>
-
-      <div className="grid grid-cols-1 gap-4 rounded-lg border p-4 md:grid-cols-3">
-        <div className="space-y-1.5">
-          <Label>Recipient name</Label>
-          <Input placeholder="Enter recipient name" value={form.name} onChange={(e) => set("name", e.target.value)} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <FileSignature className="h-6 w-6" />
+          <h1 className="text-2xl font-bold">Agreements</h1>
         </div>
-        <div className="space-y-1.5">
-          <Label>Role</Label>
-          {customRole ? (
-            <div className="flex gap-2">
-              <Input autoFocus value={form.role} onChange={(e) => set("role", e.target.value)} placeholder="Type role" />
-              <Button type="button" variant="outline" onClick={() => { setCustomRole(false); set("role", ""); }}>
-                List
-              </Button>
-            </div>
-          ) : (
-            <Select
-              value={form.role}
-              onValueChange={(v) => {
-                if (v === "__other") { setCustomRole(true); set("role", ""); }
-                else set("role", v);
-              }}
-            >
-              <SelectTrigger><SelectValue placeholder="Select role" /></SelectTrigger>
-              <SelectContent>
-                {ROLES.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
-                <SelectItem value="__other">Other…</SelectItem>
-              </SelectContent>
-            </Select>
-          )}
-        </div>
-        <div className="space-y-1.5">
-          <Label>Agreement date</Label>
-          <Input type="date" value={form.date} onChange={(e) => set("date", e.target.value)} />
-        </div>
-        <div className="space-y-1.5">
-          <Label>Start date</Label>
-          <Input type="date" value={form.startDate} onChange={(e) => set("startDate", e.target.value)} />
-        </div>
-        <div className="space-y-1.5">
-          <Label>End date</Label>
-          <Input type="date" value={form.endDate} onChange={(e) => set("endDate", e.target.value)} />
-        </div>
-        <div className="space-y-1.5">
-          <Label>Compensation (₹)</Label>
-          <Input placeholder="Enter compensation" type="number" value={form.compensation} onChange={(e) => set("compensation", e.target.value)} />
-        </div>
-        <div className="space-y-1.5 md:col-span-3">
-          <Label>Payment terms</Label>
-          <Input placeholder="0" value={form.paymentTerms} onChange={(e) => set("paymentTerms", e.target.value)} />
-        </div>
-        <div className="space-y-1.5 md:col-span-3">
-          <Label>Work deliverables (one bullet per line)</Label>
-          <Textarea placeholder="Enter work deliverables" rows={4} value={form.deliverables} onChange={(e) => set("deliverables", e.target.value)} />
-        </div>
-        <div className="space-y-1.5 md:col-span-3">
-          <Label>Responsibilities / terms (one bullet per line)</Label>
-          <Textarea placeholder="Enter responsibilities / terms" rows={6} value={form.responsibilities} onChange={(e) => set("responsibilities", e.target.value)} />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 md:col-span-3">
-          {editing && <span className="text-sm font-medium">Editing {editing.agreementNo}</span>}
-          <Button onClick={create} disabled={busy}>
-            {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : editing ? <Pencil className="mr-2 h-4 w-4" /> : <Plus className="mr-2 h-4 w-4" />}
-            {editing ? "Save changes + PDF" : "Generate Work + NDA PDF"}
-          </Button>
-          {editing && <Button variant="outline" onClick={cancelEdit} disabled={busy}>Cancel</Button>}
-        </div>
+        <Button onClick={startNew}><Plus className="mr-2 h-4 w-4" /> New Agreement</Button>
       </div>
 
       <div className="rounded-lg border">
@@ -198,7 +146,7 @@ export default function AgreementsPage() {
               <TableHead>Name</TableHead>
               <TableHead>Role</TableHead>
               <TableHead>Date</TableHead>
-              <TableHead className="text-right">PDF</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -209,12 +157,8 @@ export default function AgreementsPage() {
                 <TableCell>{a.role}</TableCell>
                 <TableCell>{fmtDMY(a.date)}</TableCell>
                 <TableCell className="space-x-2 text-right">
-                  <Button size="sm" variant="outline" onClick={() => startEdit(a)}>
-                    <Pencil className="mr-1 h-4 w-4" /> Edit
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => download(a)}>
-                    <Download className="mr-1 h-4 w-4" /> Download
-                  </Button>
+                  <RowAction icon={Pencil} label="Edit" onClick={() => startEdit(a)} />
+                  <RowAction icon={Download} label="Download PDF" onClick={() => download(a)} />
                 </TableCell>
               </TableRow>
             ))}
@@ -229,6 +173,80 @@ export default function AgreementsPage() {
           </TableBody>
         </Table>
       </div>
+
+      <Dialog open={open} onOpenChange={(v) => !busy && setOpen(v)}>
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>{editing ? `Edit ${editing.agreementNo}` : "New Agreement"}</DialogTitle>
+          </DialogHeader>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="space-y-1.5">
+              <Label>Recipient name</Label>
+              <Input placeholder="Enter recipient name" value={form.name} onChange={(e) => set("name", e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Role</Label>
+              {customRole ? (
+                <div className="flex gap-2">
+                  <Input autoFocus value={form.role} onChange={(e) => set("role", e.target.value)} placeholder="Type role" />
+                  <Button type="button" variant="outline" onClick={() => { setCustomRole(false); set("role", ""); }}>
+                    List
+                  </Button>
+                </div>
+              ) : (
+                <Select
+                  value={form.role}
+                  onValueChange={(v) => {
+                    if (v === "__other") { setCustomRole(true); set("role", ""); }
+                    else set("role", v);
+                  }}
+                >
+                  <SelectTrigger><SelectValue placeholder="Select role" /></SelectTrigger>
+                  <SelectContent>
+                    {ROLES.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
+                    <SelectItem value="__other">Other…</SelectItem>
+                  </SelectContent>
+                </Select>
+              )}
+            </div>
+            <div className="space-y-1.5">
+              <Label>Agreement date</Label>
+              <Input type="date" value={form.date} onChange={(e) => set("date", e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Start date</Label>
+              <Input type="date" value={form.startDate} onChange={(e) => set("startDate", e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>End date</Label>
+              <Input type="date" value={form.endDate} onChange={(e) => set("endDate", e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label>Compensation (₹)</Label>
+              <Input placeholder="Enter compensation" type="number" value={form.compensation} onChange={(e) => set("compensation", e.target.value)} />
+            </div>
+            <div className="space-y-1.5 md:col-span-3">
+              <Label>Payment terms</Label>
+              <Input placeholder="0" value={form.paymentTerms} onChange={(e) => set("paymentTerms", e.target.value)} />
+            </div>
+            <div className="space-y-1.5 md:col-span-3">
+              <Label>Work deliverables (one bullet per line)</Label>
+              <Textarea placeholder="Enter work deliverables" rows={4} value={form.deliverables} onChange={(e) => set("deliverables", e.target.value)} />
+            </div>
+            <div className="space-y-1.5 md:col-span-3">
+              <Label>Responsibilities / terms (one bullet per line)</Label>
+              <Textarea placeholder="Enter responsibilities / terms" rows={6} value={form.responsibilities} onChange={(e) => set("responsibilities", e.target.value)} />
+            </div>
+          </div>
+          <DialogFooter className="gap-2 sm:space-x-0">
+            <Button variant="outline" onClick={() => setOpen(false)} disabled={busy}>Cancel</Button>
+            <Button onClick={create} disabled={busy}>
+              {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : editing ? <Pencil className="mr-2 h-4 w-4" /> : <Plus className="mr-2 h-4 w-4" />}
+              {editing ? "Save changes + PDF" : "Generate Work + NDA PDF"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

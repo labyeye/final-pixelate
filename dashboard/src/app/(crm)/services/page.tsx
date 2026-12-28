@@ -25,16 +25,11 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import { MoreVertical } from "lucide-react";
+import { Check, Pencil, Trash2, X } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SuccessModal } from "@/components/ui/success-modal";
+import { RowAction } from "@/components/ui/row-action";
 
 const formSchema = z.object({
   name: z
@@ -256,12 +251,8 @@ export default function ServicesPage() {
                     </TableCell>
                     <TableCell className="py-4">
                       <div className="flex items-center gap-2">
-                        <Button size="sm" onClick={saveEdit}>
-                          Save
-                        </Button>
-                        <Button size="sm" variant="ghost" onClick={cancelEdit}>
-                          Cancel
-                        </Button>
+                        <RowAction icon={Check} label="Save" onClick={saveEdit} />
+                        <RowAction icon={X} label="Cancel" onClick={cancelEdit} />
                       </div>
                     </TableCell>
                   </>
@@ -274,28 +265,10 @@ export default function ServicesPage() {
                       {s.hsnCode || "—"}
                     </TableCell>
                     <TableCell className="py-4">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-8 w-8"
-                          >
-                            <MoreVertical className="h-5 w-5" />
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => startEdit(s)}>
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => deleteService(s)}
-                            className="text-destructive"
-                          >
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                      <div className="flex items-center gap-2">
+                          <RowAction icon={Pencil} label="Edit" onClick={() => startEdit(s)} />
+                          <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => deleteService(s)} />
+                        </div>
                     </TableCell>
                   </>
                 )}
@@ -316,8 +289,8 @@ export default function ServicesPage() {
                   <Input value={editingValue} onChange={(e) => setEditingValue(e.target.value)} className="border-2 border-black" />
                   <Input value={editingHsn} onChange={(e) => setEditingHsn(e.target.value)} placeholder="HSN/SAC code" className="border-2 border-black" />
                   <div className="flex items-center gap-2">
-                    <Button size="sm" onClick={saveEdit}>Save</Button>
-                    <Button size="sm" variant="ghost" onClick={cancelEdit}>Cancel</Button>
+                    <RowAction icon={Check} label="Save" onClick={saveEdit} />
+                    <RowAction icon={X} label="Cancel" onClick={cancelEdit} />
                   </div>
                 </div>
               ) : (
@@ -326,13 +299,10 @@ export default function ServicesPage() {
                     <div className="font-bold text-sm">{s.name}</div>
                     <div className="text-xs text-muted-foreground">{s.hsnCode || "—"}</div>
                   </div>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="h-8 w-8"><MoreVertical className="h-5 w-5" /></Button></DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem onClick={() => startEdit(s)}>Edit</DropdownMenuItem>
-                      <DropdownMenuItem onClick={() => deleteService(s)} className="text-destructive">Delete</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                  <div className="flex items-center gap-2">
+                          <RowAction icon={Pencil} label="Edit" onClick={() => startEdit(s)} />
+                          <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => deleteService(s)} />
+                        </div>
                 </>
               )}
             </div>

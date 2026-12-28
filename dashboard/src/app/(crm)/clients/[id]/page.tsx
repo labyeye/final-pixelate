@@ -39,6 +39,7 @@ import {
   Download,
 } from "lucide-react";
 import Link from "next/link";
+import { RowAction } from "@/components/ui/row-action";
 
 function getToken() {
   return typeof window !== "undefined"
@@ -798,16 +799,7 @@ export default function ClientDetailPage() {
                           {statusPresentation.label}
                         </span>
                       </div>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="gap-1 shrink-0"
-                        disabled={!!downloadingInv[invId]}
-                        onClick={() => downloadInvoicePdf(inv)}
-                      >
-                        <Download className="h-3.5 w-3.5" />
-                        {downloadingInv[invId] ? "..." : "PDF"}
-                      </Button>
+                      <RowAction icon={Download} label="Download PDF" busy={!!downloadingInv[invId]} onClick={() => downloadInvoicePdf(inv)} />
                     </div>
                   </div>
                 );

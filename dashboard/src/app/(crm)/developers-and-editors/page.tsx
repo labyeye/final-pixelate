@@ -15,17 +15,12 @@ import {
 } from "@/components/ui/table";
 import type { TeamMember } from "@/lib/data";
 import { AddMemberDialog } from "@/components/developers-and-editors/add-member-dialog";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import { MoreVertical } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SuccessModal } from "@/components/ui/success-modal";
+import { RowAction } from "@/components/ui/row-action";
 
 export default function DevelopersAndEditorsPage() {
   const { user } = useAuth();
@@ -271,7 +266,7 @@ export default function DevelopersAndEditorsPage() {
                 <TableCell className="text-base py-4 text-md">
                   {member.phone}
                 </TableCell>
-                <TableCell className="text-base py-4 text-md">
+                <TableCell className="max-w-xs truncate text-base py-4 text-md" title={member.address}>
                   {member.address}
                 </TableCell>
                 <TableCell className="text-base py-4 text-md">
@@ -282,29 +277,10 @@ export default function DevelopersAndEditorsPage() {
                 <TableCell className="text-right py-4 text-base font-bold uppercase">
                   <div className="flex items-center justify-end gap-2">
                     <div>{member.role ?? "staff"}</div>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8">
-                          <MoreVertical className="h-5 w-5" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem
-                          onClick={() => {
-                            setEditingMember(member);
-                            setIsEditDialogOpen(true);
-                          }}
-                        >
-                          Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => handleDeleteUser(member)}
-                          className="text-destructive"
-                        >
-                          Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <div className="flex items-center gap-2">
+                          <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingMember(member); setIsEditDialogOpen(true); }} />
+                          <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteUser(member)} />
+                        </div>
                   </div>
                 </TableCell>
               </TableRow>
@@ -346,8 +322,8 @@ export default function DevelopersAndEditorsPage() {
                 </div>}
               </div>
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2">
-                <Button size="sm" variant="outline" className="border-2 border-black font-bold text-xs h-8" onClick={() => { setEditingMember(member); setIsEditDialogOpen(true); }}>Edit</Button>
-                <Button size="sm" variant="destructive" className="font-bold text-xs h-8" onClick={() => handleDeleteUser(member)}>Delete</Button>
+                <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingMember(member); setIsEditDialogOpen(true); }} />
+                <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteUser(member)} />
               </div>
             </div>
           );

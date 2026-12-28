@@ -25,6 +25,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { SuccessModal } from "@/components/ui/success-modal";
+import { RowAction } from "@/components/ui/row-action";
 
 interface AboutTeamMember {
   _id?: string;
@@ -712,8 +713,8 @@ export default function AboutUsTeamPage() {
                           </TableCell>
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-2">
-                              <Button variant="ghost" size="sm" onClick={() => handleEdit(member)}><Pencil className="h-4 w-4" /></Button>
-                              <Button variant="ghost" size="sm" onClick={() => member._id && handleDelete(member._id)}><Trash2 className="h-4 w-4 text-red-500" /></Button>
+                              <RowAction icon={Pencil} label="Edit" onClick={() => handleEdit(member)} />
+                              <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => member._id && handleDelete(member._id)} />
                             </div>
                           </TableCell>
                         </TableRow>
@@ -760,8 +761,8 @@ export default function AboutUsTeamPage() {
                       </div>
                     </div>
                     <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2">
-                      <Button variant="outline" size="sm" className="h-8 text-xs border-2 border-black" onClick={() => handleEdit(member)}><Pencil className="h-3 w-3 mr-1" />Edit</Button>
-                      <Button variant="destructive" size="sm" className="h-8 text-xs ml-auto" onClick={() => member._id && handleDelete(member._id)}><Trash2 className="h-3 w-3 mr-1" />Delete</Button>
+                      <RowAction icon={Pencil} label="Edit" onClick={() => handleEdit(member)} />
+                      <RowAction icon={Trash2} label="Delete" tone="danger" className="ml-auto" onClick={() => member._id && handleDelete(member._id)} />
                     </div>
                   </div>
                 ))}

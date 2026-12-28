@@ -72,6 +72,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { RowAction } from "@/components/ui/row-action";
 
 export default function ProjectsPage() {
   const router = useRouter();
@@ -437,7 +438,7 @@ export default function ProjectsPage() {
                           href={`/projects/${project._id ?? project.id}`}
                           className="font-black text-sm hover:underline text-black"
                         >
-                          {project.title}
+                          <span className="block max-w-xs truncate" title={project.title}>{project.title}</span>
                         </Link>
                         <div className="text-xs text-muted-foreground">{getClientName(project.client, project)}</div>
                       </div>
@@ -478,7 +479,7 @@ export default function ProjectsPage() {
                   {}
                   <TableCell className="py-3">
                     {project.assignees && project.assignees.length > 0 ? (
-                      <div className="flex flex-wrap gap-1">
+                      <div className="flex gap-1">
                         {project.assignees
                           .slice(0, 3)
                           .map((a: any, i: number) => (
@@ -505,24 +506,11 @@ export default function ProjectsPage() {
                   {}
                       <CreatedByCell row={project} />
                   <TableCell className="text-right py-3">
-                    <div className="flex items-center justify-end gap-1.5">
-                      <Button
-                        asChild
-                        size="sm"
-                        variant="outline"
-                        className="h-8 px-2.5 border-2 border-black hover:bg-black hover:text-white text-xs font-bold"
-                        title="Open Project Flow & Action Logs"
-                      >
-                        <Link href={`/projects/${project._id ?? project.id}`}>
-                          <ListChecks className="h-3.5 w-3.5 mr-1" />
-                          Flow
-                        </Link>
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        className="h-8 w-8 p-0 border-2 border-black hover:bg-black hover:text-white"
-                        title="Edit"
+                    <div className="flex items-center justify-end gap-2.5">
+                      <RowAction icon={ListChecks} label="Flow and action logs" href={`/projects/${project._id ?? project.id}`} />
+                      <RowAction
+                        icon={Pencil}
+                        label="Edit"
                         onClick={async () => {
                           try {
                             const res = await apiFetch(
@@ -540,33 +528,15 @@ export default function ProjectsPage() {
                             console.error(err);
                           }
                         }}
-                      >
-                        <Pencil className="h-3.5 w-3.5" />
-                      </Button>
+                      />
 
                       {}
                       {project.status !== "COMPLETED" && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="h-8 w-8 p-0 border-2 border-green-600 text-green-600 hover:bg-green-600 hover:text-white"
-                          title="Mark as Complete"
-                          onClick={() => completeProject(project)}
-                        >
-                          <CheckCheck className="h-3.5 w-3.5" />
-                        </Button>
+                        <RowAction icon={CheckCheck} label="Mark as complete" onClick={() => completeProject(project)} />
                       )}
 
                       {}
-                      <Button
-                        size="sm"
-                        variant="destructive"
-                        className="h-8 w-8 p-0"
-                        title="Delete"
-                        onClick={() => deleteProject(project)}
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </Button>
+                      <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => deleteProject(project)} />
                     </div>
                   </TableCell>
                 </TableRow>
@@ -629,12 +599,10 @@ export default function ProjectsPage() {
                 )}
               </div>
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2 flex-wrap">
-                <Button asChild size="sm" variant="outline" className="h-8 px-3 border-2 border-black hover:bg-black hover:text-white text-xs font-bold">
-                  <Link href={`/projects/${pid}`}>
-                    <ListChecks className="h-3 w-3 mr-1" /> Flow
-                  </Link>
-                </Button>
-                <Button size="sm" variant="outline" className="h-8 px-3 border-2 border-black hover:bg-black hover:text-white text-xs font-bold"
+                <RowAction icon={ListChecks} label="Flow and action logs" href={`/projects/${pid}`} />
+                <RowAction
+                  icon={Pencil}
+                  label="Edit"
                   onClick={async () => {
                     try {
                       const res = await apiFetch(`/api/projects/${project._id ?? project.id}`);
@@ -643,19 +611,12 @@ export default function ProjectsPage() {
                       setEditing({ ...data, id: data._id ? String(data._id) : data.id });
                       setFormOpen(true);
                     } catch (err) { console.error(err); }
-                  }}>
-                  <Pencil className="h-3 w-3 mr-1" /> Edit
-                </Button>
+                  }}
+                />
                 {project.status !== "COMPLETED" && (
-                  <Button size="sm" variant="outline" className="h-8 px-3 border-2 border-green-600 text-green-600 hover:bg-green-600 hover:text-white text-xs font-bold"
-                    onClick={() => completeProject(project)}>
-                    <CheckCheck className="h-3 w-3 mr-1" /> Complete
-                  </Button>
+                  <RowAction icon={CheckCheck} label="Mark as complete" onClick={() => completeProject(project)} />
                 )}
-                <Button size="sm" variant="destructive" className="h-8 px-3 text-xs font-bold ml-auto"
-                  onClick={() => deleteProject(project)}>
-                  <Trash2 className="h-3 w-3 mr-1" /> Delete
-                </Button>
+                <RowAction icon={Trash2} label="Delete" tone="danger" className="ml-auto" onClick={() => deleteProject(project)} />
               </div>
             </div>
           );
@@ -737,9 +698,9 @@ export default function ProjectsPage() {
                           )}
                         </TableCell>
                         <TableCell className="py-2.5 text-xs max-w-[360px]">
-                          <div>{log.details || "—"}</div>
+                          <div className="truncate" title={log.details}>{log.details || "—"}</div>
                           {log.note && (
-                            <div className="text-[11px] text-muted-foreground mt-0.5">Note: {log.note}</div>
+                            <div className="text-[11px] text-muted-foreground mt-0.5 truncate" title={log.note}>Note: {log.note}</div>
                           )}
                         </TableCell>
                       </TableRow>

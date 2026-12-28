@@ -52,8 +52,6 @@ import { useToast } from "@/hooks/use-toast";
 import { ProofReview } from "@/components/payments/proof-review";
 import { pdf } from "@react-pdf/renderer";
 import { PaymentReceiptPDFDocument } from "@/components/payments/payment-receipt-pdf";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faWhatsapp } from "@fortawesome/free-brands-svg-icons";
 import {
   Dialog,
   DialogContent,
@@ -74,6 +72,8 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
+import { RowAction } from "@/components/ui/row-action";
 
 function getFinancialYear(): string {
   const now = new Date();
@@ -867,48 +867,28 @@ export default function PaymentsPage() {
                                 </p>
                               </td>
                               <td className="px-4 py-3">
-                                <div className="flex items-center gap-1 whitespace-nowrap">
-                                  <button
+                                <div className="flex items-center gap-2 whitespace-nowrap">
+                                  <RowAction
+                                    icon={Download}
+                                    label={`Download receipt for ${payment.invoiceNo}`}
+                                    busy={isDownloading}
                                     onClick={() =>
                                       handleDownloadReceipt(payment)
                                     }
-                                    disabled={isDownloading}
-                                    aria-label={`Download receipt for ${payment.invoiceNo}`}
-                                    title="Download Payment Receipt (PDF)"
-                                    className="p-1.5 border-2 border-transparent hover:border-black hover:bg-[#024BAB]/10 disabled:opacity-40"
-                                  >
-                                    {isDownloading ? (
-                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                    ) : (
-                                      <Download className="h-3.5 w-3.5" />
-                                    )}
-                                                                      </button>
+                                  />
 
-                                  <button
-                                    onClick={() =>
-                                      handleWhatsAppReceipt(payment)
-                                    }
+                                  <RowAction
+                                    icon={WhatsAppIcon}
+                                    label={payment.clientPhone ? `Send receipt to ${payment.clientName} on WhatsApp` : `No phone number for ${payment.clientName}`}
+                                    tone="whatsapp"
+                                    busy={isSendingWA}
                                     disabled={
                                       isSendingWA || !payment.clientPhone
                                     }
-                                    title={
-                                      !payment.clientPhone
-                                        ? "No phone number for this client"
-                                        : "Send receipt via WhatsApp"
+                                    onClick={() =>
+                                      handleWhatsAppReceipt(payment)
                                     }
-                                    aria-label={
-                                      !payment.clientPhone
-                                        ? `No phone number for ${payment.clientName}`
-                                        : `Send receipt to ${payment.clientName} via WhatsApp`
-                                    }
-                                    className="p-1.5 border-2 border-transparent hover:border-black hover:bg-[#25D366]/10 text-[#128C4A] disabled:opacity-40"
-                                  >
-                                    {isSendingWA ? (
-                                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                    ) : (
-                                      <FontAwesomeIcon icon={faWhatsapp} className="h-3.5 w-3.5" />
-                                    )}
-                                  </button>
+                                  />
                                 </div>
                               </td>
                             </tr>
@@ -1119,30 +1099,27 @@ export default function PaymentsPage() {
                                               </p>
                                             )}
                                           </div>
-                                          <div className="flex items-center gap-1 ml-2">
+                                          <div className="flex items-center gap-2 ml-2">
                                             {!isClient && (
                                               <>
-                                                <button
+                                                <RowAction
+                                                  icon={Edit}
+                                                  label="Edit payment"
                                                   onClick={() =>
                                                     handleEditPayment(inv, idx)
                                                   }
-                                                  className="p-1.5 hover:bg-blue-50 rounded border border-transparent hover:border-blue-200 transition-colors"
-                                                  title="Edit payment"
-                                                >
-                                                  <Edit className="w-3.5 h-3.5 text-blue-600" />
-                                                </button>
-                                                <button
+                                                />
+                                                <RowAction
+                                                  icon={Trash2}
+                                                  label="Delete payment"
+                                                  tone="danger"
                                                   onClick={() =>
                                                     handleDeletePayment(
                                                       inv,
                                                       idx,
                                                     )
                                                   }
-                                                  className="p-1.5 hover:bg-red-50 rounded border border-transparent hover:border-red-200 transition-colors"
-                                                  title="Delete payment"
-                                                >
-                                                  <Trash2 className="w-3.5 h-3.5 text-red-600" />
-                                                </button>
+                                                />
                                               </>
                                             )}
                                           </div>

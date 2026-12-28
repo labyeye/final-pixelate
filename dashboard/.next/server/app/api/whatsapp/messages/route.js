@@ -1,5 +1,5 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/whatsapp/messages/route.js")
-R.c("server/chunks/[root-of-the-server]__bf47e6df._.js")
+R.c("server/chunks/[root-of-the-server]__8aa09bc4._.js")
 R.c("server/chunks/c729b_b8117980._.js")
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_05011096._.js")
 R.c("server/chunks/[root-of-the-server]__449ef85d._.js")

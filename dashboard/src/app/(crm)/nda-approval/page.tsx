@@ -35,6 +35,7 @@ import { Plus, Download, User } from "lucide-react";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
+import { RowAction } from "@/components/ui/row-action";
 
 export default function NdaApprovalPage() {
   const { toast } = useToast();
@@ -249,7 +250,7 @@ export default function NdaApprovalPage() {
                   <TableCell>{nda.signatureName || "-"}</TableCell>
                   <TableCell>{nda.date ? format(new Date(nda.date), "PP") : "-"}</TableCell>
                   <TableCell className="text-right">
-                    <Button variant="ghost" size="sm" onClick={() => generatePdf(nda)}><Download className="h-4 w-4 mr-2" />PDF</Button>
+                    <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(nda)} />
                   </TableCell>
                 </TableRow>
               ))
@@ -278,7 +279,7 @@ export default function NdaApprovalPage() {
               </div>
             </div>
             <div className="border-t-2 border-black bg-gray-50 px-3 py-2">
-              <Button variant="outline" size="sm" className="h-8 text-xs border-2 border-black" onClick={() => generatePdf(nda)}><Download className="h-3 w-3 mr-1" />Download PDF</Button>
+              <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(nda)} />
             </div>
           </div>
         ))}

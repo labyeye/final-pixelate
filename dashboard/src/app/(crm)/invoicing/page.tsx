@@ -51,9 +51,10 @@ import {
   DialogTitle,
   DialogFooter,
 } from "@/components/ui/dialog";
-import { Eye, Download, Trash2, FileText, CheckCircle2, Clock, AlertCircle, IndianRupee } from "lucide-react";
+import { Eye, Download, Trash2, FileText, CheckCircle2, Clock, AlertCircle, IndianRupee, Mail } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { getStatusPresentation } from "@/lib/status-presentation";
+import { RowAction } from "@/components/ui/row-action";
 
 type Invoice = any;
 
@@ -760,7 +761,7 @@ export default function InvoicingPage() {
         <Table>
           <TableHeader>
             <TableRow className="border-b-2 border-black">
-              <TableHead className="text-sm font-bold">Invoice No</TableHead>
+              <TableHead className="text-sm font-bold whitespace-nowrap">Invoice No</TableHead>
               <TableHead className="text-sm font-bold">Client</TableHead>
               <TableHead className="text-sm font-bold">
                 Project / Title
@@ -787,7 +788,7 @@ export default function InvoicingPage() {
                 <TableCell className="font-bold text-sm py-2">
                   {invoice.invoiceNo ?? invoice.id ?? invoice._id}
                 </TableCell>
-                <TableCell className="text-sm py-2">
+                <TableCell className="text-sm py-2 whitespace-nowrap">
                   {clientCell(invoice)}
                 </TableCell>
                 <TableCell className="text-sm py-2 max-w-[220px] truncate" title={invoice.title ?? invoice.projectTitle ?? ""}>
@@ -796,7 +797,7 @@ export default function InvoicingPage() {
                 <TableCell className="text-sm py-2">
                   ₹{(invoice.amount ?? 0).toLocaleString()}
                 </TableCell>
-                <TableCell className="text-sm py-2">
+                <TableCell className="text-sm py-2 whitespace-nowrap">
                   <div className="font-medium">₹{(invoice.paidAmount ?? 0).toLocaleString()}</div>
                   {invoice.status !== "PAID" && (invoice.amount ?? 0) > (invoice.paidAmount ?? 0) && (
                     <div className="text-[11px] font-bold text-destructive">Balance ₹{((invoice.amount ?? 0) - (invoice.paidAmount ?? 0)).toLocaleString()}</div>
@@ -842,43 +843,13 @@ export default function InvoicingPage() {
                       />
                     )}
 
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="h-8 w-8 p-0"
-                      title="Preview"
-                      aria-label="Preview"
-                      onClick={() => setPreviewInvoice(invoice)}
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="h-8 w-8 p-0"
-                      title="Download PDF"
-                      aria-label="Download PDF"
+                    <RowAction icon={Eye} label="Preview" onClick={() => setPreviewInvoice(invoice)} />
+                    <RowAction
+                      icon={Download}
+                      label="Download PDF"
+                      busy={!!downloading[String(invoice.invoiceNo ?? invoice._id ?? invoice.id ?? "")]}
                       onClick={() => generatePdfAndSave(invoice)}
-                      disabled={
-                        !!downloading[
-                          String(
-                            invoice.invoiceNo ??
-                              invoice._id ??
-                              invoice.id ??
-                              "",
-                          )
-                        ]
-                      }
-                    >
-                      {downloading[
-                        String(
-                          invoice.invoiceNo ?? invoice._id ?? invoice.id ?? "",
-                        )
-                      ] ? (
-                        <span className="text-[10px]">...</span>
-                      ) : (
-                        <Download className="w-3.5 h-3.5" />
-                      )}
-                    </Button>
+                    />
                     {!isClient && (
                       <>
                         {}
@@ -903,80 +874,27 @@ export default function InvoicingPage() {
                         />
 
                         {}
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="h-8 w-8 p-0 border-[#EA4335] text-[#EA4335] hover:bg-[#EA4335] hover:text-white disabled:opacity-50"
-                          title="Send via Gmail"
-                          disabled={
-                            !!gmailSending[
-                              String(invoice._id ?? invoice.id ?? "")
-                            ]
-                          }
+                        <RowAction
+                          icon={Mail}
+                          label="Send by email"
+                          busy={!!gmailSending[String(invoice._id ?? invoice.id ?? "")]}
                           onClick={() => sendGmailInvoice(invoice)}
-                        >
-                          {gmailSending[
-                            String(invoice._id ?? invoice.id ?? "")
-                          ] ? (
-                            <svg
-                              className="w-3.5 h-3.5 animate-spin"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                            >
-                              <circle
-                                className="opacity-25"
-                                cx="12"
-                                cy="12"
-                                r="10"
-                                stroke="currentColor"
-                                strokeWidth="4"
-                              />
-                              <path
-                                className="opacity-75"
-                                fill="currentColor"
-                                d="M4 12a8 8 0 018-8v8z"
-                              />
-                            </svg>
-                          ) : (
-                            <svg
-                              viewBox="0 0 24 24"
-                              className="w-4 h-4"
-                              xmlns="http://www.w3.org/2000/svg"
-                            >
-                              <path
-                                d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.272H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.908 1.528-1.148C21.69 2.28 24 3.434 24 5.457z"
-                                fill="currentColor"
-                              />
-                            </svg>
-                          )}
-                        </Button>
+                        />
                       </>
                     )}
                     {!isClient && (
-                      <Button
-                        size="sm"
-                        variant="destructive"
-                        className="h-8 w-8 p-0"
-                        title="Delete invoice"
-                        aria-label="Delete invoice"
-                        disabled={deletingInvoices.has(
-                          String(invoice._id ?? invoice.id ?? ""),
-                        )}
+                      <RowAction
+                        icon={Trash2}
+                        label="Delete invoice"
+                        tone="danger"
+                        busy={deletingInvoices.has(String(invoice._id ?? invoice.id ?? ""))}
                         onClick={() =>
                           handleDeleteInvoice(
                             String(invoice._id ?? invoice.id ?? ""),
                             String(invoice.invoiceNo ?? invoice.id ?? ""),
                           )
                         }
-                      >
-                        {deletingInvoices.has(
-                          String(invoice._id ?? invoice.id ?? ""),
-                        ) ? (
-                          <span className="text-[10px]">...</span>
-                        ) : (
-                          <Trash2 className="w-3.5 h-3.5" />
-                        )}
-                      </Button>
+                      />
                     )}
                   </div>
                 </TableCell>
@@ -1021,38 +939,25 @@ export default function InvoicingPage() {
                   <span className="text-sm">{new Date(invoice.dueDate).toLocaleDateString()}</span>
                 </div>}
               </div>
-              <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-1.5">
+              <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2.5">
                 {!isClient && <EditInvoiceDialog invoice={invoice} clients={clients} services={services} projects={projects} onUpdated={refresh} iconOnly />}
-                <Button size="sm" variant="outline" className="h-8 w-8 p-0 border-2 border-black" onClick={() => setPreviewInvoice(invoice)} title="Preview"><Eye className="w-3.5 h-3.5" /></Button>
-                <Button size="sm" className="h-8 w-8 p-0" onClick={() => generatePdfAndSave(invoice)} disabled={!!downloading[iid]} title="Download">
-                  {downloading[iid] ? <span className="text-[10px]">...</span> : <Download className="w-3.5 h-3.5" />}
-                </Button>
+                <RowAction icon={Eye} label="Preview" onClick={() => setPreviewInvoice(invoice)} />
+                <RowAction icon={Download} label="Download PDF" busy={!!downloading[iid]} onClick={() => generatePdfAndSave(invoice)} />
                 {!isClient && (
                   <>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="h-8 w-8 p-0 border-[#EA4335] text-[#EA4335] hover:bg-[#EA4335] hover:text-white disabled:opacity-50"
-                      title="Send via Gmail"
-                      disabled={!!gmailSending[iid]}
-                      onClick={() => sendGmailInvoice(invoice)}
-                    >
-                      {gmailSending[iid] ? (
-                        <svg className="w-3.5 h-3.5 animate-spin" viewBox="0 0 24 24" fill="none">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-                        </svg>
-                      ) : (
-                        <svg viewBox="0 0 24 24" className="w-4 h-4" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.272H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.908 1.528-1.148C21.69 2.28 24 3.434 24 5.457z" fill="currentColor" />
-                        </svg>
-                      )}
-                    </Button>
+                    <RowAction icon={Mail} label="Send by email" busy={!!gmailSending[iid]} onClick={() => sendGmailInvoice(invoice)} />
                     <WhatsAppOptInToggle client={clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))} onClientUpdate={refreshClients} />
                     <WhatsAppInvoiceSendButton invoice={invoice} client={clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))} onClientUpdate={refreshClients} />
                   </>
                 )}
-                {!isClient && <Button size="sm" variant="destructive" className="h-8 w-8 p-0 ml-auto" disabled={deletingInvoices.has(iid)} onClick={() => handleDeleteInvoice(iid, String(invoice.invoiceNo ?? invoice.id ?? ""))} title="Delete">{deletingInvoices.has(iid) ? <span className="text-[10px]">...</span> : <Trash2 className="w-3.5 h-3.5" />}</Button>}
+                {!isClient && <RowAction
+                  icon={Trash2}
+                  label="Delete invoice"
+                  tone="danger"
+                  busy={deletingInvoices.has(iid)}
+                  className="ml-auto"
+                  onClick={() => handleDeleteInvoice(iid, String(invoice.invoiceNo ?? invoice.id ?? ""))}
+                />}
               </div>
             </div>
           );

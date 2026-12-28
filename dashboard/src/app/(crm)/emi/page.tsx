@@ -62,19 +62,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import {
-  CreditCard,
-  PlusCircle,
-  Trash2,
-  ChevronDown,
-  ChevronUp,
-  CheckCircle2,
-  AlertCircle,
-  Clock,
-  TrendingDown,
-  Wallet,
-  CalendarDays,
-} from "lucide-react";
+import { CreditCard, PlusCircle, Trash2, ChevronDown, ChevronUp, CheckCircle2, AlertCircle, Clock, TrendingDown, Wallet, CalendarDays, Undo2 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 const EMI_CATEGORIES = [
   { value: "equipment", label: "🛠️ Equipment & Hardware" },
@@ -625,13 +614,7 @@ function EmiCard({ emi, onSave, onDelete }: { emi: any; onSave: (patch: any) => 
           <div className="flex items-center gap-1 shrink-0">
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8 hover:bg-destructive/10 hover:text-destructive"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </Button>
+                <RowAction icon={Trash2} label="Delete EMI" tone="danger" />
               </AlertDialogTrigger>
               <AlertDialogContent>
                 <AlertDialogHeader>
@@ -792,25 +775,9 @@ function EmiCard({ emi, onSave, onDelete }: { emi: any; onSave: (patch: any) => 
                       </TableCell>
                       <TableCell className="text-center">
                         {s.status === "paid" ? (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="text-xs h-7 hover:bg-destructive/10 hover:text-destructive"
-                            disabled={marking === idx}
-                            onClick={() => markEmiUnpaid(idx)}
-                          >
-                            Undo
-                          </Button>
+                          <RowAction icon={Undo2} label="Undo payment" busy={marking === idx} onClick={() => markEmiUnpaid(idx)} />
                         ) : (
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            className="text-xs h-7 border-success text-success hover:bg-success hover:text-success-foreground"
-                            disabled={marking === idx}
-                            onClick={() => markEmiPaid(idx)}
-                          >
-                            {marking === idx ? "..." : "Mark Paid"}
-                          </Button>
+                          <RowAction icon={CheckCircle2} label="Mark paid" busy={marking === idx} onClick={() => markEmiPaid(idx)} />
                         )}
                       </TableCell>
                     </TableRow>

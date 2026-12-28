@@ -2,10 +2,11 @@
 
 import { TableRowsSkeleton } from "@/components/ui/skeletons";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { apiFetch } from "@/lib/api-fetch";
+import { Download } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 interface Bill {
   _id: string;
@@ -73,9 +74,7 @@ export default function NestHRCreditBillsPage() {
               <TableCell>{b.credits}</TableCell>
               <TableCell>₹{Number(b.total).toLocaleString("en-IN")}</TableCell>
               <TableCell>
-                <Button size="sm" variant="outline" onClick={() => download(b._id)}>
-                  Download
-                </Button>
+                <RowAction icon={Download} label="Download PDF" onClick={() => download(b._id)} />
               </TableCell>
             </TableRow>
           ))}

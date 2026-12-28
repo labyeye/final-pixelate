@@ -30,11 +30,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useForm } from "react-hook-form";
+import { matchPerson, readPaymentScreenshot } from "@/lib/payment-screenshot";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import {
   PlusCircle,
   Pencil,
+  Loader2,
   Briefcase,
   FileUp,
   X,
@@ -124,7 +126,7 @@ const EMPTY_DEFAULTS: ExpenseFormValues = {
   status: "paid",
   vendor: "",
   reference: "",
-  date: new Date().toISOString().slice(0, 10),
+  date: new Date().toLocaleDateString("en-CA"),
   note: "",
   staffMemberId: "",
   linkedProjectId: "",
@@ -133,7 +135,7 @@ const EMPTY_DEFAULTS: ExpenseFormValues = {
 
 function buildDefaults(editData?: any): ExpenseFormValues {
   if (!editData)
-    return { ...EMPTY_DEFAULTS, date: new Date().toISOString().slice(0, 10) };
+    return { ...EMPTY_DEFAULTS, date: new Date().toLocaleDateString("en-CA") };
   return {
     title: editData.title || "",
     amount: editData.amount || 0,
@@ -147,7 +149,7 @@ function buildDefaults(editData?: any): ExpenseFormValues {
       ? String(editData.date).slice(0, 10)
       : editData.createdAt
         ? new Date(editData.createdAt).toISOString().slice(0, 10)
-        : new Date().toISOString().slice(0, 10),
+        : new Date().toLocaleDateString("en-CA"),
     note: editData.note || "",
     staffMemberId: editData.staffMemberId || "",
     linkedProjectId: editData.linkedProjectId || "",
@@ -171,6 +173,13 @@ export function AddExpenseDialog({
   const [billFile, setBillFile] = React.useState<File | null>(null);
   const [billUrl, setBillUrl] = React.useState<string>("");
   const [uploading, setUploading] = React.useState(false);
+  const [reading, setReading] = React.useState(false);
+  const [readNote, setReadNote] = React.useState("");
+  // what the last screenshot filled in, so a new one may replace it but never something typed by hand
+  const filled = React.useRef<Partial<Record<keyof ExpenseFormValues, string>>>({});
+  const readRun = React.useRef(0);
+  const team = React.useRef<any[]>([]);
+  team.current = teamMembers;
   const fileInputRef = React.useRef<HTMLInputElement>(null);
   const isEdit = !!editId;
 
@@ -189,6 +198,7 @@ export function AddExpenseDialog({
       form.reset(buildDefaults(editData));
       setBillFile(null);
       setBillUrl(editData?.billUrl || "");
+      resetReading();
 
       apiFetch("/api/team-members")
         .then((r) => r.json())
@@ -201,6 +211,73 @@ export function AddExpenseDialog({
     }
   }, [open]);
 
+  function resetReading() {
+    readRun.current++;
+    filled.current = {};
+    setReading(false);
+    setReadNote("");
+  }
+
+  /** Payment screenshot -> amount, date, transaction ID … in the form. */
+  const fillFromScreenshot = async (file: File) => {
+    if (!file.type.startsWith("image/")) return;
+    const run = ++readRun.current;
+    setReading(true);
+    setReadNote("");
+    let note = "";
+    try {
+      const paid = await readPaymentScreenshot(file);
+      if (run !== readRun.current) return; // closed, or another picture was chosen meanwhile
+      if (!paid) {
+        if (form.getValues("category") === "salary") note = "Could not find payment details in this picture. Please fill them in yourself.";
+      } else if (paid.status === "failed" || paid.status === "received") {
+        note = paid.status === "failed" ? "This screenshot shows a failed payment, so nothing was filled in." : "This screenshot shows money received, not paid, so nothing was filled in.";
+      } else {
+        const start = buildDefaults();
+        const done: string[] = [];
+        const put = (key: keyof ExpenseFormValues, value: string | undefined, label?: string) => {
+          if (!value) return;
+          const now = String(form.getValues(key) ?? "");
+          if (now !== String(start[key] ?? "") && now !== filled.current[key]) return;
+          form.setValue(key, value as any, { shouldDirty: true, shouldValidate: true });
+          filled.current[key] = value;
+          if (label) done.push(label);
+        };
+        const staff = matchPerson(paid.payee, team.current);
+        if (staff) put("category", "salary");
+        const isPay = form.getValues("category") === "salary";
+        put("amount", paid.amount ? String(paid.amount) : undefined, "amount");
+        put("date", paid.date, "date");
+        put("reference", paid.transactionId, "transaction ID");
+        put("vendor", paid.payee, "paid to");
+        put("paymentMethod", "upi", "payment method");
+        put("status", paid.status);
+        put("title", paid.payee && (isPay ? `Salary - ${staff?.name || paid.payee}` : `Payment to ${paid.payee}`), "title");
+        if (isPay && staff) put("staffMemberId", String(staff._id || staff.id), "staff member");
+        put(
+          "note",
+          [
+            paid.utr && paid.utr !== paid.transactionId && `UTR: ${paid.utr}`,
+            paid.upiId && `UPI ID: ${paid.upiId}`,
+            paid.time && `Time: ${paid.time}`,
+            paid.account && `Paid from account ending ${paid.account}`,
+          ].filter(Boolean).join("\n"),
+          "notes",
+        );
+        const missing = [!paid.amount && "amount", !paid.date && "date", !paid.transactionId && "transaction ID", isPay && !staff && "staff member"].filter(Boolean);
+        note =
+          (done.length ? `Filled from the screenshot: ${done.join(", ")}. Please check before saving.` : "Nothing new to fill in from this screenshot.") +
+          (missing.length ? ` Not found: ${missing.join(", ")}.` : "");
+      }
+    } catch (err) {
+      console.error("Reading the payment screenshot failed", err);
+      note = "Could not read this screenshot. Please fill in the details yourself.";
+    }
+    if (run !== readRun.current) return;
+    setReadNote(note);
+    setReading(false);
+  };
+
   const handleOpenChange = (val: boolean) => {
     setOpen(val);
     if (!val) {
@@ -208,6 +285,7 @@ export function AddExpenseDialog({
         form.reset(EMPTY_DEFAULTS);
         setBillFile(null);
         setBillUrl("");
+        resetReading();
       }, 200);
     }
   };
@@ -235,6 +313,7 @@ export function AddExpenseDialog({
     }
     setBillFile(file);
     setUploading(true);
+    void fillFromScreenshot(file);
     try {
       const fd = new FormData();
       fd.append("file", file);
@@ -347,9 +426,17 @@ export function AddExpenseDialog({
                   name={form.watch("title")}
                   value={field.value}
                   onChange={field.onChange}
+                  onFile={isSalary || !watchedCategory ? fillFromScreenshot : undefined}
+                  hint={isSalary || !watchedCategory ? "Upload the payment screenshot. Amount, date, transaction ID and name fill in by themselves." : undefined}
                 />
               )}
             />
+            {(reading || readNote) && (
+              <p role="status" className="flex items-center gap-2 border-2 border-black bg-[#024BAB]/5 p-3 text-sm">
+                {reading && <Loader2 className="h-4 w-4 shrink-0 animate-spin" />}
+                {reading ? "Reading the screenshot…" : readNote}
+              </p>
+            )}
             <FormField
               name="title"
               control={form.control}
@@ -755,10 +842,12 @@ export function AddExpenseDialog({
                 type="submit"
                 size="lg"
                 className="gap-2"
-                disabled={saving || uploading}
+                disabled={saving || uploading || reading}
               >
                 {uploading ? (
                   "Uploading bill..."
+                ) : reading ? (
+                  "Reading screenshot..."
                 ) : saving ? (
                   "Saving..."
                 ) : isEdit ? (

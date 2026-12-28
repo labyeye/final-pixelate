@@ -38,6 +38,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
+import { RowAction } from "@/components/ui/row-action";
 
 interface WaButton {
   type: "QUICK_REPLY" | "URL" | "PHONE_NUMBER";
@@ -750,40 +751,11 @@ export default function WhatsAppTemplatesPage() {
 
                 {}
                 <div className="flex items-center gap-2 p-3 border-t-2 border-black bg-neutral-50">
-                  <button
-                    onClick={() => copyName(t.name)}
-                    title="Copy template name"
-                    className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-black px-2 py-1.5 rounded hover:bg-neutral-200 transition-colors border border-neutral-200 hover:border-black"
-                  >
-                    <Copy className="w-3 h-3" /> Copy Name
-                  </button>
-                  <button
-                    onClick={() => setPreviewTemplate(t)}
-                    title="Full preview"
-                    className="flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-black px-2 py-1.5 rounded hover:bg-neutral-200 transition-colors border border-neutral-200 hover:border-black"
-                  >
-                    <Eye className="w-3 h-3" /> Preview
-                  </button>
+                  <RowAction icon={Copy} label="Copy template name" onClick={() => copyName(t.name)} />
+                  <RowAction icon={Eye} label="Preview" onClick={() => setPreviewTemplate(t)} />
                   <div className="flex-1" />
-                  <button
-                    onClick={() => openEdit(t)}
-                    title="Edit"
-                    className="p-1.5 rounded hover:bg-blue-50 border border-transparent hover:border-blue-200 transition-colors"
-                  >
-                    <Edit className="w-3.5 h-3.5 text-blue-600" />
-                  </button>
-                  <button
-                    onClick={() => handleDelete(t)}
-                    disabled={isDel}
-                    title="Delete"
-                    className="p-1.5 rounded hover:bg-red-50 border border-transparent hover:border-red-200 transition-colors disabled:opacity-40"
-                  >
-                    {isDel ? (
-                      <Loader2 className="w-3.5 h-3.5 text-red-500 animate-spin" />
-                    ) : (
-                      <Trash2 className="w-3.5 h-3.5 text-red-500" />
-                    )}
-                  </button>
+                  <RowAction icon={Edit} label="Edit" onClick={() => openEdit(t)} />
+                  <RowAction icon={Trash2} label="Delete" tone="danger" busy={isDel} onClick={() => handleDelete(t)} />
                 </div>
               </div>
             );

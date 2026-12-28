@@ -13,13 +13,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import { MoreVertical, Star, Check, X, Edit, Trash2, Plus } from "lucide-react";
+import { Star, Check, X, Edit, Trash2, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -40,6 +34,7 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { SuccessModal } from "@/components/ui/success-modal";
+import { RowAction } from "@/components/ui/row-action";
 
 interface Review {
   _id: string;
@@ -406,42 +401,15 @@ export default function ReviewsPage() {
                     {new Date(review.createdAt).toLocaleDateString()}
                   </TableCell>
                   <TableCell className="text-right">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                          <MoreVertical className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        {!review.approved && (
-                          <DropdownMenuItem
-                            onClick={() => handleApprove(review)}
-                          >
-                            <Check className="mr-2 h-4 w-4" />
-                            Approve
-                          </DropdownMenuItem>
-                        )}
-                        {review.approved && (
-                          <DropdownMenuItem
-                            onClick={() => handleReject(review)}
-                          >
-                            <X className="mr-2 h-4 w-4" />
-                            Reject
-                          </DropdownMenuItem>
-                        )}
-                        <DropdownMenuItem onClick={() => handleEdit(review)}>
-                          <Edit className="mr-2 h-4 w-4" />
-                          Edit
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => handleDelete(review)}
-                          className="text-red-600"
-                        >
-                          <Trash2 className="mr-2 h-4 w-4" />
-                          Delete
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <div className="flex items-center justify-end gap-2">
+                          {review.approved ? (
+                            <RowAction icon={X} label="Reject" onClick={() => handleReject(review)} />
+                          ) : (
+                            <RowAction icon={Check} label="Approve" onClick={() => handleApprove(review)} />
+                          )}
+                          <RowAction icon={Edit} label="Edit" onClick={() => handleEdit(review)} />
+                          <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDelete(review)} />
+                        </div>
                   </TableCell>
                 </TableRow>
               ))
@@ -485,10 +453,10 @@ export default function ReviewsPage() {
               </div>
             </div>
             <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2 flex-wrap">
-              {!review.approved && <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => handleApprove(review)}><Check className="h-3 w-3 mr-1" />Approve</Button>}
-              {review.approved && <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => handleReject(review)}><X className="h-3 w-3 mr-1" />Reject</Button>}
-              <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => handleEdit(review)}><Edit className="h-3 w-3 mr-1" />Edit</Button>
-              <Button size="sm" variant="destructive" className="h-8 text-xs ml-auto" onClick={() => handleDelete(review)}><Trash2 className="h-3 w-3 mr-1" />Delete</Button>
+              {!review.approved && <RowAction icon={Check} label="Approve" onClick={() => handleApprove(review)} />}
+              {review.approved && <RowAction icon={X} label="Reject" onClick={() => handleReject(review)} />}
+              <RowAction icon={Edit} label="Edit" onClick={() => handleEdit(review)} />
+              <RowAction icon={Trash2} label="Delete" tone="danger" className="ml-auto" onClick={() => handleDelete(review)} />
             </div>
           </div>
         ))}

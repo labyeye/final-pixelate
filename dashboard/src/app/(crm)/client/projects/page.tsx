@@ -45,7 +45,7 @@ export default function ClientProjectsPage() {
                 href={`/client-portal/projects/${id}`}
                 className="group flex items-center gap-4 border-2 border-black bg-white p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-transform hover:-translate-y-0.5"
               >
-                <div className="h-10 w-10 shrink-0 grid place-items-center border-2 border-black bg-primary text-primary-foreground">
+                <div className="h-8 w-8 shrink-0 grid place-items-center !rounded-full border-2 border-black bg-primary text-primary-foreground">
                   <Briefcase className="h-4 w-4" />
                 </div>
                 <div className="flex-1 min-w-0 space-y-2">

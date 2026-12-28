@@ -1,5 +1,5 @@
 var R=require("../../../chunks/ssr/[turbopack]_runtime.js")("server/app/welcome/[token]/page.js")
-R.c("server/chunks/ssr/[root-of-the-server]__4d9f0598._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__b18e01af._.js")
 R.c("server/chunks/ssr/Desktop_Projects_final-pixelate_dashboard_9db7fb91._.js")
 R.c("server/chunks/ssr/c729b_next_dist_33596478._.js")
 R.c("server/chunks/ssr/Desktop_Projects_final-pixelate_dashboard_89b242f2._.js")

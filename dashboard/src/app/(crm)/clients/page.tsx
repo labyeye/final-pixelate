@@ -38,6 +38,7 @@ import { AddClientDialog } from "@/components/clients/add-client-dialog";
 import Link from "next/link";
 import { ClientLogo } from "@/components/clients/client-logo";
 import { StatCard } from "@/components/ui/stat-card";
+import { RowAction } from "@/components/ui/row-action";
 
 function SuccessModal({ message }: { message: string }) {
   return (
@@ -313,7 +314,7 @@ export default function ClientsPage() {
 
       {}
       <div className="hidden md:block border-2 border-black bg-white overflow-auto">
-        <table className="w-full text-sm">
+        <table className="one-line w-full text-sm">
           <thead>
             <tr className="border-b-2 border-black bg-[#024BAB]/5">
               {["Client", "Contact", "Location", "Status", "Tags", "Portal", "GST", ...(user?.role === "admin" ? ["Created by"] : []), "Actions"].map((h) => (
@@ -331,7 +332,6 @@ export default function ClientsPage() {
             {filtered.map((c, i) => {
               const cid = String(c._id ?? c.id);
               const statusColor = clientStatusColors[c.status || "active"] || "bg-green-100 text-green-700";
-              const iconButton = "p-1.5 border-2 border-transparent hover:border-black hover:bg-[#024BAB]/10 transition-colors";
               return (
                 <tr
                   key={cid}
@@ -356,7 +356,7 @@ export default function ClientsPage() {
                     <span className={`text-[10px] font-bold capitalize px-2 py-0.5 border-2 ${statusColor}`}>{c.status || "active"}</span>
                   </td>
                   <td className="px-4 py-3">
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex gap-1">
                       {(c.tags || []).slice(0, 3).map((tag) => (
                         <span key={tag} className="text-[10px] px-1.5 py-0.5 bg-purple-50 text-purple-700 border border-purple-200">#{tag}</span>
                       ))}
@@ -374,10 +374,10 @@ export default function ClientsPage() {
                   <td className="px-4 py-3">{c.hasGst ? <Badge>Registered</Badge> : <Badge variant="secondary">Not Registered</Badge>}</td>
                   {user?.role === "admin" && <td className="px-4 py-3 text-xs text-muted-foreground">{(c as any).createdByName || "—"}</td>}
                   <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
-                    <div className="flex items-center gap-1">
-                      <button className={iconButton} title="View" onClick={() => router.push(`/clients/${cid}`)}><Eye className="w-3.5 h-3.5" /></button>
-                      <button className={iconButton} title="Edit" onClick={() => { setEditingClient(c); setIsEditDialogOpen(true); }}><Pencil className="w-3.5 h-3.5" /></button>
-                      <button className={iconButton} title="Delete" onClick={() => handleDeleteClient(c)}><Trash2 className="w-3.5 h-3.5 text-red-600" /></button>
+                    <div className="flex items-center gap-2">
+                      <RowAction icon={Eye} label="View" onClick={() => router.push(`/clients/${cid}`)} />
+                      <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingClient(c); setIsEditDialogOpen(true); }} />
+                      <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteClient(c)} />
                     </div>
                   </td>
                 </tr>
@@ -437,8 +437,8 @@ export default function ClientsPage() {
                 {c.hasGst ? <span className="text-xs font-bold text-green-700 border border-green-300 px-2 py-0.5 rounded">GST Registered</span> : <span className="text-xs text-muted-foreground">No GST</span>}
                 {c.userId && <span className="text-xs font-bold text-blue-700 border border-blue-200 px-2 py-0.5 rounded">Portal Active</span>}
                 <div className="ml-auto flex gap-2">
-                  <button className="text-xs font-bold underline" onClick={() => { setEditingClient(c); setIsEditDialogOpen(true); }}>Edit</button>
-                  <button className="text-xs font-bold text-red-600 underline" onClick={() => handleDeleteClient(c)}>Delete</button>
+                  <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingClient(c); setIsEditDialogOpen(true); }} />
+                  <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteClient(c)} />
                 </div>
               </div>
             </div>

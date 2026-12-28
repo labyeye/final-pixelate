@@ -38,10 +38,10 @@ export function StatCard({ icon: Icon, label, value, sub, iconVariant = "primary
       style={active ? { backgroundColor: `${accent}12` } : undefined}
     >
       <div
-        className="nb-chip nb-chip-hover w-10 h-10 border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center shrink-0"
+        className="nb-chip nb-chip-hover w-8 h-8 !rounded-full border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center shrink-0"
         style={{ backgroundColor: accent }}
       >
-        <Icon className="w-5 h-5 text-white" />
+        <Icon className="w-4 h-4 text-white" />
       </div>
       <div className="min-w-0">
         <div className={cn("text-2xl font-bold text-black leading-tight tabular-nums", valueClassName)}>

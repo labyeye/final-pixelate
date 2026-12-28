@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { CheckCircle2, FileText, Send, Trash2 } from "lucide-react";
+import { CheckCircle2, FileText, Send, Trash2, Eye, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CreatedByCell, CreatedByHead } from "@/components/ui/created-by";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -14,6 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiFetch } from "@/lib/api-fetch";
 import { cn } from "@/lib/utils";
 import { PLAN_STATUSES, type SocialPlan, type SocialPlanStatus } from "@/lib/social-plan";
+import { RowAction } from "@/components/ui/row-action";
 
 const LABEL: Record<SocialPlanStatus, string> = { DRAFT: "Draft", SENT: "Sent", APPROVED: "Approved", REJECTED: "Rejected" };
 const COLOUR: Record<SocialPlanStatus, string> = {
@@ -135,12 +136,10 @@ export default function SocialPlansPage() {
                 <CreatedByCell row={plan} />
                 <TableCell>
                   <div className="flex justify-end gap-2">
-                    <Button size="sm" variant="outline" onClick={() => router.push(`/social-plans/${plan._id}/view`)}>View</Button>
-                    <Button size="sm" variant="outline" onClick={() => router.push(`/social-plans/create?edit=${plan._id}`)}>Edit</Button>
+                    <RowAction icon={Eye} label="View" onClick={() => router.push(`/social-plans/${plan._id}/view`)} />
+                    <RowAction icon={Pencil} label="Edit" onClick={() => router.push(`/social-plans/create?edit=${plan._id}`)} />
                     {user?.role === "admin" && (
-                      <Button size="sm" variant="ghost" aria-label="Delete plan" onClick={() => remove(plan)}>
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
+                      <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => remove(plan)} />
                     )}
                   </div>
                 </TableCell>

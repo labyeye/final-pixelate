@@ -834,7 +834,7 @@ export default function ReportsPage() {
                         </TableCell>
                         <TableCell>{row.reference || "—"}</TableCell>
                         <TableCell>{row.party || "—"}</TableCell>
-                        <TableCell>
+                        <TableCell className="max-w-xs truncate" title={row.description}>
                           {formatSentenceLabel(row.description)}
                         </TableCell>
                         <TableCell className="text-right tabular-nums whitespace-nowrap">
@@ -903,7 +903,7 @@ export default function ReportsPage() {
                                 : "—"}
                             </TableCell>
                             <TableCell>{row.invoiceNo || "—"}</TableCell>
-                            <TableCell>
+                            <TableCell className="max-w-xs truncate" title={row.description}>
                               {formatSentenceLabel(row.description)}
                             </TableCell>
                             <TableCell>
@@ -1336,7 +1336,7 @@ export default function ReportsPage() {
                               <TableCell>
                                 <StatusPill status={row.status} />
                               </TableCell>
-                              <TableCell className="text-muted-foreground">
+                              <TableCell className="max-w-xs truncate text-muted-foreground" title={row.note}>
                                 {row.note || "—"}
                               </TableCell>
                               <TableCell className="text-right text-amber-700 tabular-nums">

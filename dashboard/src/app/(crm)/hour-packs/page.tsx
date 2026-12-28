@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { CardListSkeleton } from "@/components/ui/skeletons";
 import { StatCard } from "@/components/ui/stat-card";
+import { RowAction } from "@/components/ui/row-action";
 
 const LOW = 2;
 
@@ -92,9 +93,7 @@ export default function HourPacksPage() {
               <HourLedger
                 entries={account.entries}
                 action={(entry) => (
-                  <Button size="icon" variant="ghost" aria-label={`Remove ${entry.note}`} onClick={() => setUndo({ account, entry })}>
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                  <RowAction icon={Trash2} label={`Remove ${entry.note}`} tone="danger" onClick={() => setUndo({ account, entry })} />
                 )}
               />
             </section>

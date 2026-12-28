@@ -16,18 +16,12 @@ import {
 } from "@/components/ui/table";
 import type { User } from "@/lib/models";
 import EditUserDialog from "../../../components/developers-and-editors/edit-user-dialog";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-} from "@/components/ui/dropdown-menu";
-import { MoreVertical, Users, ShieldCheck, UserCog, UserX } from "lucide-react";
+import { Users, ShieldCheck, UserCog, UserX, Pencil, Trash2 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { StatCard } from "@/components/ui/stat-card";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { SuccessModal } from "@/components/ui/success-modal";
+import { RowAction } from "@/components/ui/row-action";
 
 export default function UsersPage() {
   const { user } = useAuth();
@@ -130,15 +124,10 @@ export default function UsersPage() {
                 <TableCell className="text-base py-4">{u.role}</TableCell>
                 <TableCell className="text-right py-4">
                   <div className="flex items-center justify-end gap-2">
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button variant="ghost" size="icon" className="h-8 w-8"><MoreVertical className="h-5 w-5" /></Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => { setEditingUser(u); setIsEditOpen(true); }}>Edit</DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleDelete(u)} className="text-destructive">Delete</DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                    <div className="flex items-center gap-2">
+                          <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingUser(u); setIsEditOpen(true); }} />
+                          <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDelete(u)} />
+                        </div>
                   </div>
                 </TableCell>
               </TableRow>
@@ -164,8 +153,8 @@ export default function UsersPage() {
                 </div>
               </div>
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2">
-                <Button size="sm" variant="outline" className="border-2 border-black font-bold text-xs h-8" onClick={() => { setEditingUser(u); setIsEditOpen(true); }}>Edit</Button>
-                <Button size="sm" variant="destructive" className="font-bold text-xs h-8" onClick={() => handleDelete(u)}>Delete</Button>
+                <RowAction icon={Pencil} label="Edit" onClick={() => { setEditingUser(u); setIsEditOpen(true); }} />
+                <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDelete(u)} />
               </div>
             </div>
           );

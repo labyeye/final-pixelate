@@ -59,7 +59,7 @@ export default function LoginAuditPage() {
                 <TableCell className="whitespace-nowrap">{new Date(r.at).toLocaleString("en-IN")}</TableCell>
                 <TableCell><span className={`inline-block border-2 border-black px-2 py-0.5 text-[11px] font-bold ${TYPES[r.type]?.cls || ""}`}>{TYPES[r.type]?.label || r.type}</span></TableCell>
                 <TableCell>{r.email}</TableCell>
-                <TableCell>{r.message}</TableCell>
+                <TableCell className="max-w-xs truncate" title={r.message}>{r.message}</TableCell>
                 <TableCell className="font-mono">{r.ip || "-"}</TableCell>
                 <TableCell className="max-w-[240px] truncate" title={r.ua}>{r.ua || "-"}</TableCell>
               </TableRow>

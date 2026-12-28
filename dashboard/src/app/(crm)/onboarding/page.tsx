@@ -35,6 +35,7 @@ import { Plus, Download, Pencil, Trash2, User } from "lucide-react";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
+import { RowAction } from "@/components/ui/row-action";
 
 export default function OnboardingPage() {
   const { toast } = useToast();
@@ -402,10 +403,10 @@ export default function OnboardingPage() {
                   <TableCell>{onb.contactName || onb.email}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <Button variant="ghost" size="sm" onClick={() => generatePdf(onb)}><Download className="h-4 w-4 mr-2" />PDF</Button>
+                      <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(onb)} />
                       {!isClient && <>
-                        <Button variant="ghost" size="sm" onClick={() => handleEditOnboarding(onb)}><Pencil className="h-4 w-4 mr-2" />Edit</Button>
-                        <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => handleDeleteOnboarding(onb)}><Trash2 className="h-4 w-4 mr-2" />Delete</Button>
+                        <RowAction icon={Pencil} label="Edit" onClick={() => handleEditOnboarding(onb)} />
+                        <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteOnboarding(onb)} />
                       </>}
                     </div>
                   </TableCell>
@@ -441,10 +442,10 @@ export default function OnboardingPage() {
               </div>}
             </div>
             <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2 flex-wrap">
-              <Button variant="outline" size="sm" className="h-8 text-xs border-2 border-black" onClick={() => generatePdf(onb)}><Download className="h-3 w-3 mr-1" />PDF</Button>
+              <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(onb)} />
               {!isClient && <>
-                <Button variant="outline" size="sm" className="h-8 text-xs" onClick={() => handleEditOnboarding(onb)}><Pencil className="h-3 w-3 mr-1" />Edit</Button>
-                <Button variant="destructive" size="sm" className="h-8 text-xs ml-auto" onClick={() => handleDeleteOnboarding(onb)}><Trash2 className="h-3 w-3 mr-1" />Delete</Button>
+                <RowAction icon={Pencil} label="Edit" onClick={() => handleEditOnboarding(onb)} />
+                <RowAction icon={Trash2} label="Delete" tone="danger" className="ml-auto" onClick={() => handleDeleteOnboarding(onb)} />
               </>}
             </div>
           </div>

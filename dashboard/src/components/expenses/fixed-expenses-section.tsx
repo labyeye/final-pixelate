@@ -45,11 +45,13 @@ import {
   History,
   X,
   CalendarPlus,
+  FilePen,
   Receipt,
   CreditCard,
 } from "lucide-react";
 import { EXPENSE_CATEGORIES, PAYMENT_METHODS } from "./add-expense-dialog";
 import { buildIndexMap } from "@/lib/dsa";
+import { RowAction } from "@/components/ui/row-action";
 
 const CATEGORY_MAP = buildIndexMap(EXPENSE_CATEGORIES, (c) => c.value);
 const PAYMENT_METHOD_MAP = buildIndexMap(PAYMENT_METHODS, (p) => p.value);
@@ -110,19 +112,19 @@ function FixedExpenseLogo({
 }) {
   const cls =
     size === "sm"
-      ? "h-9 w-9 text-xs"
+      ? "h-8 w-8 text-xs"
       : size === "lg"
         ? "h-14 w-14 text-xl"
-        : "h-12 w-12 text-base";
+        : "h-9 w-9 text-sm";
   return (
     <span
-      className={`flex ${cls} shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-[#024BAB] font-black text-white`}
+      className={`flex ${cls} shrink-0 items-center justify-center overflow-hidden !rounded-full border-2 border-black bg-[#024BAB] font-black text-white`}
     >
       {logo ? (
         <img loading="lazy" decoding="async"
           src={logo}
           alt={title || "Expense logo"}
-          className="h-full w-full bg-white object-contain p-0.5"
+          className="h-full w-full bg-white object-contain p-1"
         />
       ) : (
         (title || "?")[0].toUpperCase()
@@ -771,7 +773,7 @@ function HistoryDialog({
           </div>
         ) : (
           <div className="overflow-x-auto border-2 border-black">
-            <table className="w-full text-sm">
+            <table className="one-line w-full text-sm">
               <thead className="bg-muted/60 border-b-2 border-black">
                 <tr>
                   <th className="p-2.5 text-left font-black">Month</th>
@@ -874,25 +876,9 @@ function HistoryDialog({
                           : "—"}
                       </td>
                       <td className="p-2.5 whitespace-nowrap text-right">
-                        <div className="inline-flex items-center gap-1">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-8 w-8"
-                            title="Edit payment details"
-                            onClick={() => onEditPayment(p)}
-                          >
-                            <Pencil className="h-3.5 w-3.5" />
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-8 w-8 text-destructive hover:bg-destructive/10"
-                            title="Delete month entry"
-                            onClick={() => onDeletePayment(p.month)}
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </Button>
+                        <div className="inline-flex items-center gap-2">
+                          <RowAction icon={Pencil} label="Edit payment details" onClick={() => onEditPayment(p)} />
+                          <RowAction icon={Trash2} label="Delete month entry" tone="danger" onClick={() => onDeletePayment(p.month)} />
                         </div>
                       </td>
                     </tr>
@@ -1167,30 +1153,15 @@ export function FixedExpensesSection({
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
                     {isPaid ? (
                       <>
                         {payment?.invoiceUrl && (
-                          <a
-                            href={billHref(payment.invoiceUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="gap-1 text-[#024BAB]"
-                              title="View invoice"
-                            >
-                              <FileText className="h-3.5 w-3.5" />
-                              Invoice
-                            </Button>
-                          </a>
+                          <RowAction icon={FileText} label="View invoice" href={billHref(payment.invoiceUrl)} newTab />
                         )}
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="gap-1"
+                        <RowAction
+                          icon={FilePen}
+                          label="Edit bill"
                           onClick={() =>
                             setPaymentModal({
                               item,
@@ -1199,15 +1170,12 @@ export function FixedExpensesSection({
                               allowMonthEdit: false,
                             })
                           }
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                          Edit Bill
-                        </Button>
+                        />
                       </>
                     ) : (
-                      <Button
-                        size="sm"
-                        className="gap-1"
+                      <RowAction
+                        icon={CheckCircle2}
+                        label="Mark paid"
                         onClick={() =>
                           setPaymentModal({
                             item,
@@ -1216,16 +1184,12 @@ export function FixedExpensesSection({
                             allowMonthEdit: false,
                           })
                         }
-                      >
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Mark Paid
-                      </Button>
+                      />
                     )}
 
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="gap-1"
+                    <RowAction
+                      icon={CalendarPlus}
+                      label="Add an earlier month"
                       onClick={() =>
                         setPaymentModal({
                           item,
@@ -1234,42 +1198,15 @@ export function FixedExpensesSection({
                           allowMonthEdit: true,
                         })
                       }
-                      title="Add previous monthly expense"
-                    >
-                      <CalendarPlus className="h-3.5 w-3.5" />
-                      Add Month
-                    </Button>
+                    />
 
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="gap-1"
-                      onClick={() => setHistoryItemId(id)}
-                    >
-                      <History className="h-3.5 w-3.5" />
-                      History ({paidHistoryCount})
-                    </Button>
+                    <RowAction icon={History} label={`History (${paidHistoryCount})`} onClick={() => setHistoryItemId(id)} />
 
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 hover:bg-primary/10 hover:text-primary"
-                      title="Edit fixed expense & logo"
-                      onClick={() => setEditItem(item)}
-                    >
-                      <Pencil className="h-4 w-4" />
-                    </Button>
+                    <RowAction icon={Pencil} label="Edit fixed expense and logo" onClick={() => setEditItem(item)} />
 
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-8 w-8 hover:bg-destructive/10 hover:text-destructive"
-                          title="Delete fixed expense"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <RowAction icon={Trash2} label="Delete fixed expense" tone="danger" />
                       </AlertDialogTrigger>
                       <AlertDialogContent>
                         <AlertDialogHeader>

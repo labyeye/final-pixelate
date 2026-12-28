@@ -16,11 +16,11 @@ import {
   TableHead,
   TableCell,
 } from "@/components/ui/table";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Pencil, Trash2, Package, Search } from "lucide-react";
 import InventoryModal from "./inventory-modal";
+import { RowAction } from "@/components/ui/row-action";
 
 export default function InventoryList() {
   const { rows: items, setRows: setItems, reload: load, ready, loadingMore } = useList<any>("/api/inventory");
@@ -117,7 +117,7 @@ export default function InventoryList() {
               >
                 <TableCell className="font-bold text-sm py-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-white">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden !rounded-full border-2 border-black bg-white">
                       {it.photo ? <img loading="lazy" decoding="async" src={it.photo} alt="" className="h-full w-full object-cover" /> : <Package className="h-4 w-4 opacity-40" />}
                     </span>
                     {it.itemName}
@@ -168,21 +168,12 @@ export default function InventoryList() {
                 </TableCell>
                 <CreatedByCell row={it} />
                 <TableCell className="text-right py-3">
-                  <div className="flex items-center justify-end gap-1.5">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      className="h-8 w-8 p-0 border-2 border-black hover:bg-black hover:text-white"
-                      onClick={() => setEditingItem(it)}
-                      title="Edit"
-                    >
-                      <Pencil className="h-3.5 w-3.5" />
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="destructive"
-                      className="h-8 w-8 p-0"
-                      title="Delete"
+                  <div className="flex items-center justify-end gap-2.5">
+                    <RowAction icon={Pencil} label="Edit" onClick={() => setEditingItem(it)} />
+                    <RowAction
+                      icon={Trash2}
+                      label="Delete"
+                      tone="danger"
                       onClick={async () => {
                         if (!window.confirm("Delete this inventory item?"))
                           return;
@@ -197,9 +188,7 @@ export default function InventoryList() {
                           );
                         }
                       }}
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </Button>
+                    />
                   </div>
                 </TableCell>
               </TableRow>

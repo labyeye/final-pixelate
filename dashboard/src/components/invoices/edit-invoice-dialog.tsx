@@ -22,6 +22,7 @@ import {
   FormLabel,
 } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
+import { RowAction } from "@/components/ui/row-action";
 
 const HSN_OPTIONS = [
   { value: "998313", label: "998313 – Management Consulting Services" },
@@ -228,7 +229,7 @@ export function EditInvoiceDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         {iconOnly ? (
-          <Button size="sm" variant="outline" className="h-8 w-8 p-0 border-2 border-black"><Pencil className="w-3.5 h-3.5" /></Button>
+          <RowAction icon={Pencil} label="Edit" />
         ) : (
           <Button size="sm">Edit</Button>
         )}

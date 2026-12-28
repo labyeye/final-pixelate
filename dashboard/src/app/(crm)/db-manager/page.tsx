@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Database, Folder, RefreshCw, Plus, Pencil, Trash2 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 const PRODUCT: Record<string, string> = {
   hrms: "Nest HR", nesthr: "Nest HR", leads: "Nest Leads", nestleads: "Nest Leads",
@@ -123,8 +124,8 @@ export default function DbManagerPage() {
                           <tr key={i} className="border-t">
                             {keys.map((k) => <td key={k} className="p-2 font-mono max-w-[260px] truncate" title={typeof d[k] === "object" ? JSON.stringify(d[k]) : String(d[k] ?? "")}>{cell(d[k])}</td>)}
                             <td className="p-2 whitespace-nowrap text-right">
-                              <Button size="icon" variant="ghost" onClick={() => setEditor({ id: d._id, text: pretty(d) })}><Pencil className="h-4 w-4" /></Button>
-                              <Button size="icon" variant="ghost" onClick={() => remove(d)}><Trash2 className="h-4 w-4 text-red-600" /></Button>
+                              <RowAction icon={Pencil} label="Edit" onClick={() => setEditor({ id: d._id, text: pretty(d) })} />
+                              <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => remove(d)} />
                             </td>
                           </tr>
                         ))}

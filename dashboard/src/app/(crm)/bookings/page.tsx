@@ -660,7 +660,9 @@ export default function BookingsPage() {
                       <TableCell className="min-w-36">
                         <div className="flex items-center gap-1.5 text-sm">
                           <Users className="h-3.5 w-3.5 text-muted-foreground" />
-                          {members.length ? members.map((member) => member.name).join(", ") : "No team assigned"}
+                          <span className="max-w-xs truncate" title={members.map((member) => member.name).join(", ")}>
+                            {members.length ? members.map((member) => member.name).join(", ") : "No team assigned"}
+                          </span>
                         </div>
                         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                           <Wrench className="h-3.5 w-3.5" />

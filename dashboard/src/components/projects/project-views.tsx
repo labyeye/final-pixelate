@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import type { Project } from "@/lib/data";
+import { RowAction } from "@/components/ui/row-action";
 
 export const PROJECT_STATUSES = ["BACKLOG", "PENDING", "IN PROGRESS", "TESTING", "COMPLETED", "CANCELLED"];
 
@@ -27,9 +28,7 @@ function ProjectCard({ p, clientName, onEdit, children }: { p: any; clientName: 
         <Link href={`/projects/${idOf(p)}`} className="min-w-0 text-sm font-bold hover:underline">
           {p.title}
         </Link>
-        <button type="button" aria-label={`Edit ${p.title}`} onClick={() => onEdit(p)} className="p-1 hover:bg-[#024BAB]/10">
-          <Pencil className="h-3.5 w-3.5" />
-        </button>
+        <RowAction icon={Pencil} label={`Edit ${p.title}`} onClick={() => onEdit(p)} />
       </div>
       <p className="text-xs text-muted-foreground">{clientName(p)}</p>
       <div className="flex items-center gap-2">

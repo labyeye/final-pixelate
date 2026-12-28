@@ -1,5 +1,5 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/send-quotation-email/route.js")
-R.c("server/chunks/[root-of-the-server]__259e3483._.js")
+R.c("server/chunks/[root-of-the-server]__8aa09bc4._.js")
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_9c96537f._.js")
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_0a20f2d1._.js")
 R.c("server/chunks/[root-of-the-server]__449ef85d._.js")

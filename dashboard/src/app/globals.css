@@ -444,8 +444,8 @@ button[class*="border-2"]:not(
 /* sidebar groups slide in once; table rows fade in so new data feels live */
 @keyframes nav-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 .animate-nav-in { animation: nav-in 0.28s ease-out both; }
-@keyframes row-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-tbody tr { animation: row-in 0.22s ease-out both; }
+@keyframes row-in { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+tbody tr { animation: row-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards; animation-delay: calc(var(--i, 0) * 30ms); }
 @media (prefers-reduced-motion: reduce) { .animate-nav-in, tbody tr { animation: none; } }
 
 /* ===== NestHR design system (copied from hrms/frontend/src/index.css) ===== */
@@ -1104,7 +1104,7 @@ span[class*="border-2"]:is(
 
 /* ------------------------------------------------------------------
    Motion
-   Everything that appears on a page rises in with a short stagger; interactive
+   Everything that appears on a page slides in from the left with a short stagger; interactive
    tiles lift on hover; numbers count up (AnimatedValue); modals zoom in.
    `backwards` fill-mode (not `both`) so the final transform is released and
    hover/active transforms keep working once the entrance has played.
@@ -1112,7 +1112,7 @@ span[class*="border-2"]:is(
 @keyframes nb-rise {
   from {
     opacity: 0;
-    transform: translateY(16px) scale(0.98);
+    transform: translateX(-28px);
   }
   to {
     opacity: 1;
@@ -1169,7 +1169,13 @@ main .grid > a > .border-2 {
   animation: nb-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   animation-delay: calc(var(--i, 0) * 60ms);
 }
-/* loading placeholders show at once; only real content rises in */
+/* page parts that are not bordered cards: headings, toolbars, forms, lists, tab panels */
+main > * > *:not(.fixed, .absolute, .sticky, .no-nb, [role="status"], [aria-hidden]),
+main [role="tabpanel"] {
+  animation: nb-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+/* loading placeholders show at once; only real content slides in */
 main [role="status"] > .border-2:not(.animate-pulse),
 main [role="status"].border-2.border-black {
   animation: none;
@@ -1280,7 +1286,9 @@ tbody tr:hover {
   main
     :is(.grid, .space-y-3, .space-y-4, .space-y-6)
     > :is(.border-2, .nb-card, .nb-lift),
-  main .grid > a > .border-2 {
+  main .grid > a > .border-2,
+  main > * > *,
+  main [role="tabpanel"] {
     animation: none !important;
   }
   .nb-lift,
@@ -1338,7 +1346,7 @@ tbody tr:hover {
 
 /* ------------------------------------------------------------------
    Motion - every card on every page
-   Any bordered card inside <main> rises in (staggered by sibling index, see --i
+   Any bordered card inside <main> slides in (staggered by sibling index, see --i
    above) and the icon chip inside it pops in just after, then tilts on card hover.
    Modals, popovers, sticky/fixed/absolute boxes and tiny boxes are skipped.
    Add `no-nb` to opt a card out.
@@ -1428,3 +1436,10 @@ main
 .app-table tbody tr:nth-child(even) { background: #f8faff; }
 .app-table tbody tr:hover { background: rgb(2 75 171 / 0.05); }
 .app-table tbody td { padding: 0.75rem 1rem; }
+
+/* Rows stay thin: every cell is one line and the table scrolls sideways instead.
+   Long text gets `max-w-* truncate`; cells with only a max width, full-width rows and line-clamped text still wrap. */
+:is(.app-table, .one-line) :is(th, td) { white-space: nowrap; }
+:is(.app-table, .one-line) td:is([colspan], [class*="max-w-"]:not(.truncate)),
+:is(.app-table, .one-line) td :is([class*="line-clamp-"], [class*="max-w-"]:not(.truncate)) { white-space: normal; }
+

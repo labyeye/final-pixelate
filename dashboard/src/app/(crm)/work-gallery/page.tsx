@@ -34,6 +34,8 @@ import { toast } from "@/hooks/use-toast";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { LocationPicker } from "@/components/work-gallery/location-picker";
 import { formatDate } from "@/lib/format-date";
+import { ExternalLink, Pencil, Trash2 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 const formSchema = z.object({
   title: z.string().min(1),
@@ -394,9 +396,9 @@ export default function WorkGalleryPage() {
                 <TableCell>{it.createdByName || "-"}</TableCell>
                 <TableCell>
                   <div className="flex gap-2">
-                    <Button size="sm" onClick={() => window.open(it.link || "#", "_blank")}>Open</Button>
-                    <Button size="sm" onClick={() => startEdit(it)}>Edit</Button>
-                    {isAdmin ? <Button size="sm" variant="destructive" onClick={() => deleteItem(String(it._id ?? it.id))}>Delete</Button> : null}
+                    <RowAction icon={ExternalLink} label="Open" onClick={() => window.open(it.link || "#", "_blank")} />
+                    <RowAction icon={Pencil} label="Edit" onClick={() => startEdit(it)} />
+                    {isAdmin ? <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => deleteItem(String(it._id ?? it.id))} /> : null}
                   </div>
                 </TableCell>
               </TableRow>
@@ -438,9 +440,9 @@ export default function WorkGalleryPage() {
               </div>}
             </div>
             <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2">
-              <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black" onClick={() => window.open(it.link || "#", "_blank")}>Open</Button>
-              <Button size="sm" variant="outline" className="h-8 text-xs" onClick={() => startEdit(it)}>Edit</Button>
-              {isAdmin && <Button size="sm" variant="destructive" className="h-8 text-xs ml-auto" onClick={() => deleteItem(String(it._id ?? it.id))}>Delete</Button>}
+              <RowAction icon={ExternalLink} label="Open" onClick={() => window.open(it.link || "#", "_blank")} />
+              <RowAction icon={Pencil} label="Edit" onClick={() => startEdit(it)} />
+              {isAdmin && <RowAction icon={Trash2} label="Delete" tone="danger" className="ml-auto" onClick={() => deleteItem(String(it._id ?? it.id))} />}
             </div>
           </div>
         ))}

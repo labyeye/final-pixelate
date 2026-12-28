@@ -356,7 +356,7 @@ export default function NestAcademyCouponsPage() {
                 <TableCell className="font-bold text-sm py-2">
                   {offer.code}
                   {offer.description && (
-                    <div className="text-xs text-muted-foreground font-normal">
+                    <div className="max-w-xs truncate text-xs text-muted-foreground font-normal" title={offer.description}>
                       {offer.description}
                     </div>
                   )}

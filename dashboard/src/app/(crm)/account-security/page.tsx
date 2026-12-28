@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { RowAction } from "@/components/ui/row-action";
 
 const authHeaders = (): Record<string, string> => {
   const t = typeof window !== "undefined" ? localStorage.getItem("auth_token") : null;
@@ -158,7 +159,7 @@ export default function AccountSecurityPage() {
           {passkeys.map((p) => (
             <div key={p.id} className="flex items-center justify-between border-2 border-black px-3 py-2 text-sm">
               <span>{p.kind === "phone" ? <Smartphone className="mr-1.5 inline h-4 w-4" /> : <Laptop className="mr-1.5 inline h-4 w-4" />}<b>{p.name}</b> <span className="text-xs text-muted-foreground">added {new Date(p.createdAt).toLocaleDateString("en-IN")}</span></span>
-              <Button size="sm" variant="destructive" className="h-8 w-8 p-0" title="Remove passkey" onClick={() => removePasskey(p.id)}><Trash2 className="h-3.5 w-3.5" /></Button>
+              <RowAction icon={Trash2} label="Remove passkey" tone="danger" onClick={() => removePasskey(p.id)} />
             </div>
           ))}
           <div className="flex flex-wrap gap-2">

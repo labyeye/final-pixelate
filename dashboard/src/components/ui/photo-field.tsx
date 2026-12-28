@@ -4,11 +4,12 @@ import { toast } from "@/hooks/use-toast";
 import { shrinkImage } from "@/lib/shrink-image";
 
 /** Photo / logo box shown at the top of a form (same layout as the Nest HR employee form). */
-export function PhotoField({ value, onChange, name, title = "Profile Photo", max }: { value?: string; onChange: (dataUrl: string) => void; name?: string; title?: string; max?: number }) {
+export function PhotoField({ value, onChange, name, title = "Profile Photo", max, hint = "Click the upload icon. PNG, JPG or WEBP.", onFile }: { value?: string; onChange: (dataUrl: string) => void; name?: string; title?: string; max?: number; hint?: string; /** The untouched picture, before it is shrunk. */ onFile?: (file: File) => void }) {
   async function pick(file?: File) {
     if (!file) return;
     try {
       onChange(await shrinkImage(file, max));
+      onFile?.(file);
     } catch {
       toast({ title: "Could not read the picture", description: "Use a PNG, JPG or WEBP image.", variant: "destructive" });
     }
@@ -27,7 +28,7 @@ export function PhotoField({ value, onChange, name, title = "Profile Photo", max
       </div>
       <div className="flex-1">
         <p className="text-xs font-bold uppercase tracking-wider text-black mb-1">{title}</p>
-        <p className="text-xs text-muted-foreground">Click the upload icon. PNG, JPG or WEBP.</p>
+        <p className="text-xs text-muted-foreground">{hint}</p>
         {value && (
           <button type="button" onClick={() => onChange("")} className="mt-2 text-xs font-bold text-red-600 flex items-center gap-1 hover:underline">
             <X className="w-3 h-3" /> Remove photo

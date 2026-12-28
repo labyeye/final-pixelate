@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { RowAction } from "@/components/ui/row-action";
 
 type Module = { _id: string; name: string; description?: string };
 
@@ -105,15 +106,11 @@ export default function ModulesPage() {
           {modules.map((m) => (
             <TableRow key={m._id}>
               <TableCell className="font-bold">{m.name}</TableCell>
-              <TableCell>{m.description || "—"}</TableCell>
+              <TableCell className="max-w-md truncate" title={m.description}>{m.description || "—"}</TableCell>
               <TableCell>
-                <div className="flex gap-1">
-                  <button type="button" title="Edit" className="p-1.5 border-2 border-transparent hover:border-black" onClick={() => { setEditId(m._id); setName(m.name); setDescription(m.description || ""); }}>
-                    <Pencil className="w-3.5 h-3.5" />
-                  </button>
-                  <button type="button" title="Delete" className="p-1.5 border-2 border-transparent hover:border-black" onClick={() => confirm(`Delete "${m.name}"?`) && remove(m)}>
-                    <Trash2 className="w-3.5 h-3.5 text-red-600" />
-                  </button>
+                <div className="flex gap-2">
+                  <RowAction icon={Pencil} label="Edit" onClick={() => { setEditId(m._id); setName(m.name); setDescription(m.description || ""); }} />
+                  <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => confirm(`Delete "${m.name}"?`) && remove(m)} />
                 </div>
               </TableCell>
             </TableRow>

@@ -58,6 +58,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { RowAction } from "@/components/ui/row-action";
 
 const STATUS_CONFIG: Record<
   string,
@@ -121,9 +122,7 @@ async function downloadVoucher(e: any) {
 
 function PdfButton({ expense }: { expense: any }) {
   return (
-    <Button variant="ghost" size="icon" className="h-8 w-8" title="Download PDF" aria-label="Download PDF" onClick={() => downloadVoucher(expense)}>
-      <FileDown className="h-4 w-4" />
-    </Button>
+    <RowAction icon={FileDown} label="Download PDF" onClick={() => downloadVoucher(expense)} />
   );
 }
 
@@ -164,7 +163,7 @@ function ExpenseThumb({ expense, teamById }: { expense: any; teamById: Map<strin
   const member = expense.staffMemberId ? teamById.get(String(expense.staffMemberId)) : null;
   const src = expense.photo || member?.avatar || member?.avatarUrl || "";
   return (
-    <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-[#024BAB] text-sm font-bold text-white">
+    <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden !rounded-full border-2 border-black bg-[#024BAB] text-sm font-bold text-white">
       {src ? <img loading="lazy" decoding="async" src={src} alt="" className="h-full w-full bg-white object-contain" /> : (expense.staffName || expense.title || "?")[0].toUpperCase()}
     </span>
   );
@@ -418,9 +417,6 @@ export default function ExpensesPage() {
           value={
             stats.topCategory
               ? getCategoryLabel(stats.topCategory[0])
-                  .split(" ")
-                  .slice(1)
-                  .join(" ") || getCategoryLabel(stats.topCategory[0])
               : "—"
           }
           sub={
@@ -553,8 +549,8 @@ export default function ExpensesPage() {
                                   <div className="flex items-center gap-3">
                                     <ExpenseThumb expense={e} teamById={teamById} />
                                     <div>
-                                      <div className="flex items-center gap-1.5 flex-wrap">
-                                        <span className="font-bold">{e.title}</span>
+                                      <div className="flex items-center gap-1.5">
+                                        <span className="max-w-xs truncate font-bold" title={e.title}>{e.title}</span>
                                         {(e.isFixedExpense || e.fixedExpenseId) && (
                                           <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-black uppercase bg-blue-50 text-[#024BAB] border border-blue-200">
                                             <Repeat className="h-2.5 w-2.5" />
@@ -615,22 +611,9 @@ export default function ExpensesPage() {
                                 </TableCell>
                                 <CreatedByCell row={e} />
                                 <TableCell>
-                                  <div className="flex items-center justify-center gap-1">
+                                  <div className="flex items-center justify-center gap-2">
                                     {e.billUrl && (
-                                        <a
-                                          href={billHref(e.billUrl)}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          title="View attached document (PDF / Photo)"
-                                        >
-                                          <Button
-                                            variant="ghost"
-                                            size="icon"
-                                            className="h-8 w-8 hover:bg-blue-50 hover:text-blue-600 text-blue-500"
-                                          >
-                                            <FileText className="h-4 w-4" />
-                                          </Button>
-                                        </a>
+                                        <RowAction icon={FileText} label="View bill" href={billHref(e.billUrl)} newTab />
                                       )}
                                     <PdfButton expense={e} />
                                     <AddExpenseDialog
@@ -638,24 +621,12 @@ export default function ExpensesPage() {
                                       editData={e}
                                       editId={e._id?.toString() || e.id}
                                       trigger={
-                                        <Button
-                                          variant="ghost"
-                                          size="icon"
-                                          className="h-8 w-8 hover:bg-primary/10 hover:text-primary"
-                                        >
-                                          <Pencil className="h-4 w-4" />
-                                        </Button>
+                                        <RowAction icon={Pencil} label="Edit" />
                                       }
                                     />
                                     <AlertDialog>
                                       <AlertDialogTrigger asChild>
-                                        <Button
-                                          variant="ghost"
-                                          size="icon"
-                                          className="h-8 w-8 hover:bg-destructive/10 hover:text-destructive"
-                                        >
-                                          <Trash2 className="h-4 w-4" />
-                                        </Button>
+                                        <RowAction icon={Trash2} label="Delete" tone="danger" />
                                       </AlertDialogTrigger>
                                       <AlertDialogContent>
                                         <AlertDialogHeader>
@@ -782,21 +753,9 @@ export default function ExpensesPage() {
                                   </span>
                                 </div>
                               </div>
-                              <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-1">
+                              <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2">
                                 {e.billUrl && (
-                                  <a
-                                    href={billHref(e.billUrl)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                  >
-                                    <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-8 w-8 hover:bg-blue-50 hover:text-blue-600 text-blue-500"
-                                    >
-                                      <FileText className="h-4 w-4" />
-                                    </Button>
-                                  </a>
+                                  <RowAction icon={FileText} label="View bill" href={billHref(e.billUrl)} newTab />
                                 )}
                                 <PdfButton expense={e} />
                                 <AddExpenseDialog
@@ -804,24 +763,12 @@ export default function ExpensesPage() {
                                   editData={e}
                                   editId={eid}
                                   trigger={
-                                    <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-8 w-8"
-                                    >
-                                      <Pencil className="h-4 w-4" />
-                                    </Button>
+                                    <RowAction icon={Pencil} label="Edit" />
                                   }
                                 />
                                 <AlertDialog>
                                   <AlertDialogTrigger asChild>
-                                    <Button
-                                      variant="ghost"
-                                      size="icon"
-                                      className="h-8 w-8 hover:bg-destructive/10 hover:text-destructive"
-                                    >
-                                      <Trash2 className="h-4 w-4" />
-                                    </Button>
+                                    <RowAction icon={Trash2} label="Delete" tone="danger" />
                                   </AlertDialogTrigger>
                                   <AlertDialogContent>
                                     <AlertDialogHeader>

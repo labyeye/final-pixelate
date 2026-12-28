@@ -36,6 +36,7 @@ import {
   Filter,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { RowAction } from "@/components/ui/row-action";
 
 type TrashItem = {
   _id: string;
@@ -514,28 +515,11 @@ export default function TrashPage() {
                     {}
                     <TableCell className="py-3 text-right">
                       <div className="flex items-center justify-end gap-2">
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          className="border-2 border-black font-bold gap-1.5 hover:bg-primary hover:text-primary-foreground"
-                          disabled={isRestoring || isDeleting}
-                          onClick={() => handleRestore(item)}
-                        >
-                          <RotateCcw className="w-3.5 h-3.5" />
-                          {isRestoring ? "Restoring…" : "Restore"}
-                        </Button>
+                        <RowAction icon={RotateCcw} label="Restore" busy={isRestoring} disabled={isRestoring || isDeleting} onClick={() => handleRestore(item)} />
 
                         <AlertDialog>
                           <AlertDialogTrigger asChild>
-                            <Button
-                              size="sm"
-                              variant="destructive"
-                              className="font-bold gap-1.5"
-                              disabled={isRestoring || isDeleting}
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                              {isDeleting ? "Deleting…" : "Delete Forever"}
-                            </Button>
+                            <RowAction icon={Trash2} label="Delete forever" tone="danger" busy={isDeleting} disabled={isRestoring || isDeleting} />
                           </AlertDialogTrigger>
                           <AlertDialogContent className="border-2 border-black">
                             <AlertDialogHeader>
@@ -608,14 +592,10 @@ export default function TrashPage() {
                   </div>}
                 </div>
                 <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2">
-                  <Button size="sm" variant="outline" className="border-2 border-black font-bold h-8 text-xs gap-1" disabled={isRestoring || isDeleting} onClick={() => handleRestore(item)}>
-                    <RotateCcw className="w-3 h-3" />{isRestoring ? "Restoring…" : "Restore"}
-                  </Button>
+                  <RowAction icon={RotateCcw} label="Restore" busy={isRestoring} disabled={isRestoring || isDeleting} onClick={() => handleRestore(item)} />
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
-                      <Button size="sm" variant="destructive" className="font-bold h-8 text-xs gap-1 ml-auto" disabled={isRestoring || isDeleting}>
-                        <Trash2 className="w-3 h-3" />{isDeleting ? "Deleting…" : "Delete Forever"}
-                      </Button>
+                      <RowAction icon={Trash2} label="Delete forever" tone="danger" busy={isDeleting} disabled={isRestoring || isDeleting} className="ml-auto" />
                     </AlertDialogTrigger>
                     <AlertDialogContent className="border-2 border-black">
                       <AlertDialogHeader>

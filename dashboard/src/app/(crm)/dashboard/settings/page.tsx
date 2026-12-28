@@ -219,7 +219,7 @@ function StaffPermissions() {
           </div>
         </div>
         <div className="max-h-[65vh] overflow-auto">
-          <table className="w-full text-sm">
+          <table className="one-line w-full text-sm">
             <thead className="sticky top-0 z-10 bg-[#EEF3FB]">
               <tr className="border-b-2 border-black text-xs uppercase tracking-wider">
                 <th className="px-4 py-3 text-left">Page</th>

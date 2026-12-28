@@ -644,7 +644,7 @@ export function ExpenseFeasibilitySection({
                     key={f.id}
                     className="border-2 border-black p-3 flex items-center gap-3 bg-white"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border-2 border-black bg-[#024BAB] text-sm font-black text-white">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden !rounded-full border-2 border-black bg-[#024BAB] text-sm font-black text-white">
                       {f.logo ? (
                         <img loading="lazy" decoding="async"
                           src={f.logo}

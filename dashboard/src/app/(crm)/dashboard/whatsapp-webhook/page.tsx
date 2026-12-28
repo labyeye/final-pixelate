@@ -21,23 +21,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  RefreshCw,
-  CheckCheck,
-  Check,
-  XCircle,
-  Reply,
-  RotateCcw,
-  FileText,
-  Send,
-  Search,
-} from "lucide-react";
+import { RefreshCw, CheckCheck, Check, XCircle, Reply, RotateCcw, FileText, Send, Search, Eye, EyeOff } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { ExportMenu, FilterMenu } from "@/components/ui/toolbar-menus";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
+import { RowAction } from "@/components/ui/row-action";
 
 interface LogEntry {
   _id: string;
@@ -397,10 +388,8 @@ export default function WhatsAppLogPage() {
                     )}
                   </TableCell>
                   <TableCell className="text-right">
-                    <div className="flex justify-end gap-1">
-                      <Button size="sm" variant="outline" onClick={() => setOpen(expanded ? "" : entry._id)}>
-                        {expanded ? "Less" : "View"}
-                      </Button>
+                    <div className="flex justify-end gap-2">
+                      <RowAction icon={expanded ? EyeOff : Eye} label={expanded ? "Show less" : "View full"} onClick={() => setOpen(expanded ? "" : entry._id)} />
                     </div>
                   </TableCell>
                 </TableRow>

@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { DeleteAccount, ScheduledDeletions } from "@/components/account-delete-ui";
 import { Building2, Copy, KeyRound, Plus, RefreshCw, Search, Settings2, Trash2 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 // Uniform account control for every product (list, create, edit, subscription, users). The form fields come from the
 // `meta` each backend returns (utils/crmAdapter.js), so one screen serves Nest HR, Leads, Play, Gym and Care.
@@ -126,7 +127,7 @@ export function AccountsAdmin({ product, title }: { product: string; title: stri
                 {hasFeatures && <TableCell><div className="flex flex-wrap gap-1">{a.features?.length ? a.features.map((x: string) => <Badge key={x} className="font-bold bg-blue-100 text-blue-700 border-blue-300">{x.toUpperCase()}</Badge>) : <span className="text-xs text-muted-foreground">—</span>}</div></TableCell>}
                 <TableCell>{termsBadge(a.terms, a.termsCount)}</TableCell>
                 <TableCell className="text-xs text-muted-foreground">{fmtDate(a.lastLogin)}</TableCell>
-                <TableCell><Button size="sm" variant="outline" className="border-2 border-black font-bold" onClick={() => setManageId(a.id)}><Settings2 className="w-4 h-4 mr-1" /> Manage</Button></TableCell>
+                <TableCell><RowAction icon={Settings2} label="Manage" onClick={() => setManageId(a.id)} /></TableCell>
               </TableRow>
             ))}
             {!loading && accounts.length === 0 && <TableRow><TableCell colSpan={9} className="text-center py-10 text-muted-foreground font-semibold">No accounts found</TableCell></TableRow>}

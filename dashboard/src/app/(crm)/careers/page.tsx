@@ -17,6 +17,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { useToast } from "@/hooks/use-toast";
+import { RowAction } from "@/components/ui/row-action";
 
 interface JobPosting {
   _id: string;
@@ -211,15 +212,9 @@ export default function CareersPage() {
                   </Button>
                 </TableCell>
                 <TableCell className="text-right">
-                  <div className="flex justify-end gap-1">
-                    <Button asChild variant="ghost" size="sm" aria-label={`Edit ${job.title}`}>
-                      <Link href={`/careers/edit/${job._id}`}>
-                        <Edit className="h-4 w-4" />
-                      </Link>
-                    </Button>
-                    <Button variant="ghost" size="sm" aria-label={`Delete ${job.title}`} onClick={() => deleteJob(job._id)}>
-                      <Trash2 className="h-4 w-4 text-red-600" />
-                    </Button>
+                  <div className="flex justify-end gap-2">
+                    <RowAction icon={Edit} label={`Edit ${job.title}`} href={`/careers/edit/${job._id}`} />
+                    <RowAction icon={Trash2} label={`Delete ${job.title}`} tone="danger" onClick={() => deleteJob(job._id)} />
                   </div>
                 </TableCell>
               </TableRow>

@@ -30,6 +30,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { RowAction } from "@/components/ui/row-action";
 
 type Logo = {
   _id: string;
@@ -320,13 +321,9 @@ export default function BrandLogosPage() {
                       />
                       Visible
                     </label>
-                    <div className="flex gap-1">
-                      <Button size="icon" variant="ghost" onClick={() => openEdit(l)}>
-                        <Pencil className="h-4 w-4" />
-                      </Button>
-                      <Button size="icon" variant="ghost" onClick={() => remove(l)}>
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
+                    <div className="flex gap-2">
+                      <RowAction icon={Pencil} label="Edit" onClick={() => openEdit(l)} />
+                      <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => remove(l)} />
                     </div>
                   </div>
                 </div>

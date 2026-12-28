@@ -128,7 +128,7 @@ export function ProductOverview({ product, title }: { product: ReportProduct; ti
                         <TableCell className="whitespace-nowrap">{date(c.createdAt)}</TableCell>
                         <TableCell className="whitespace-nowrap">{c.lastUsed ? date(c.lastUsed) : "Never"}</TableCell>
                         <TableCell>
-                          <div className="flex flex-wrap gap-x-4 gap-y-1">
+                          <div className="flex gap-x-4">
                             {wa && <a href={wa} target="_blank" rel="noreferrer" className="flex items-center gap-1 whitespace-nowrap underline"><MessageCircle className="w-4 h-4" aria-label="WhatsApp" />{c.phone}</a>}
                             {c.email && <a href={`mailto:${c.email}`} className="flex items-center gap-1 underline"><Mail className="w-4 h-4" aria-label="Email" />{c.email}</a>}
                           </div>

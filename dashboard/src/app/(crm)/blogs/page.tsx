@@ -7,6 +7,8 @@ import React, { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { Copy, Trash2 } from "lucide-react";
+import { RowAction } from "@/components/ui/row-action";
 
 type BlogPost = {
   id: number;
@@ -306,7 +308,9 @@ export default function BlogsAdminPage() {
                       </td>
                       <td className="px-2 py-2">
                         <div className="flex gap-2">
-                          <Button
+                          <RowAction
+                            icon={Copy}
+                            label="Copy JSON"
                             onClick={() => {
                               navigator.clipboard?.writeText(
                                 JSON.stringify(sp),
@@ -316,11 +320,12 @@ export default function BlogsAdminPage() {
                                 description: "Post JSON copied to clipboard.",
                               });
                             }}
-                          >
-                            Copy JSON
-                          </Button>
+                          />
                           {isAdmin ? (
-                            <Button
+                            <RowAction
+                              icon={Trash2}
+                              label="Delete"
+                              tone="danger"
                               onClick={() => {
                                 if (window.confirm("Delete server post?"))
                                   optimisticRemove(
@@ -329,9 +334,7 @@ export default function BlogsAdminPage() {
                                     () => apiFetch("/api/blogs/" + ((sp as any)._id || sp.id), { method: "DELETE" }),
                                   ).catch((e) => toast({ title: "Post not deleted", description: e.message, variant: "destructive" }));
                               }}
-                            >
-                              Delete
-                            </Button>
+                            />
                           ) : null}
                         </div>
                       </td>
@@ -364,16 +367,16 @@ export default function BlogsAdminPage() {
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <Button
+                    <RowAction
+                      icon={Copy}
+                      label="Copy JSON"
                       onClick={() => {
                         navigator.clipboard?.writeText(JSON.stringify(p));
                         alert("Copied post JSON to clipboard");
                       }}
-                    >
-                      Copy JSON
-                    </Button>
+                    />
                     {isAdmin ? (
-                      <Button onClick={() => removePost(p.id)}>Delete</Button>
+                      <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => removePost(p.id)} />
                     ) : null}
                   </div>
                 </div>

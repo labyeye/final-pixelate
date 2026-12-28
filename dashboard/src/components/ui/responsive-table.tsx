@@ -48,7 +48,7 @@ export function ResponsiveTable<T = any>({
     <>
       {/* ── Desktop table ── */}
       <div className={cn("hidden md:block border-2 border-black overflow-x-auto", className)}>
-        <table className="w-full text-sm">
+        <table className="one-line w-full text-sm">
           <thead>
             <tr className="border-b-2 border-black bg-white">
               {columns.map((col, i) => (

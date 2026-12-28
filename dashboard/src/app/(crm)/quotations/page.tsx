@@ -18,7 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { MoreVertical, Download, FileText, CheckCircle2, Clock, IndianRupee, Loader2, Check, X } from "lucide-react";
+import { MoreVertical, Download, FileText, CheckCircle2, Clock, IndianRupee, Loader2, Check, X, Eye, Mail, Trash2 } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import { useToast } from "@/hooks/use-toast";
@@ -40,30 +40,23 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
+import { RowAction } from "@/components/ui/row-action";
 
-
-function WhatsAppLogo({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="24" cy="24" r="24" fill="#25D366" />
-      <path d="M34.5 13.4C32 10.9 28.7 9.5 25.2 9.5c-7.3 0-13.2 5.9-13.2 13.2 0 2.3.6 4.6 1.8 6.6L12 38.5l9.4-2.5c1.9 1 4 1.6 6.2 1.6h.1c7.3 0 13.2-5.9 13.2-13.2-.1-3.5-1.5-6.8-4.4-9zm-9.3 20.3h-.1c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.2 1.1 1.1-4.1-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8 0-5.9 4.8-10.7 10.7-10.7 2.9 0 5.5 1.1 7.5 3.1s3.1 4.7 3.1 7.5c0 5.9-4.8 10.7-10.7 10.7l.6.3zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.8.7.8.2 1.5.2 2 .1.6-.1 1.9-.8 2.1-1.5.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.5z" fill="white"/>
-    </svg>
-  );
-}
-
-function GmailLogo({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-      <path d="M4.5 39.5h7V23.3L2 14.5v21A4 4 0 0 0 4.5 39.5z" fill="#4285F4"/>
-      <path d="M36.5 39.5h7a4 4 0 0 0 2.5-3.7v-21l-9.5 8.8z" fill="#34A853"/>
-      <path d="M36.5 10.5v12.8L46 14.5V12a6 6 0 0 0-9.5-4.8z" fill="#FBBC05"/>
-      <path d="M11.5 23.3V10.5L24 20.3l12.5-9.8v12.8L24 33.1z" fill="#EA4335"/>
-      <path d="M2 12v2.5l9.5 8.8V10.5L9.5 7.2A6 6 0 0 0 2 12z" fill="#C5221F"/>
-    </svg>
-  );
-}
 
 /** First name plus a "+N" count on one line; hover shows them all. */
+/** Extra steps for an approved quotation, kept behind one button. */
+function QuoteMenu({ items }: { items: [label: string, run: () => void][] }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild><RowAction icon={MoreVertical} label="More actions" /></DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        {items.map(([label, run]) => <DropdownMenuItem key={label} onClick={run}>{label}</DropdownMenuItem>)}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function Chips({ names, variant }: { names: string[]; variant: "secondary" | "outline" }) {
   if (!names.length) return null;
   return (
@@ -548,8 +541,8 @@ export default function QuotationsPage() {
                         )}
                       </TableCell>
 
-                      <TableCell className="py-4 max-w-[165px]">
-                        <div className="font-bold text-gray-900 line-clamp-2">
+                      <TableCell className="py-4">
+                        <div className="font-bold text-gray-900">
                           {(quote.clientId &&
                             clientsMap[String(quote.clientId)]?.businessName) ||
                             (quote.clientId &&
@@ -645,10 +638,9 @@ export default function QuotationsPage() {
 
                       <TableCell className="text-right py-4">
                         <div className="flex items-center justify-end gap-2">
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            className="h-8"
+                          <RowAction
+                            icon={Eye}
+                            label="View"
                             onClick={() =>
                               router.push(
                                 `/quotations/${
@@ -656,63 +648,31 @@ export default function QuotationsPage() {
                                 }/view`,
                               )
                             }
-                          >
-                            View
-                          </Button>
+                          />
 
                           {!isClient && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="h-8 w-8 p-0 border-[#25D366] hover:bg-[#f0fff4] disabled:opacity-50"
-                              title="Send quotation via WhatsApp"
+                            <RowAction
+                              icon={WhatsAppIcon}
+                              label="Send on WhatsApp"
+                              tone="whatsapp"
                               disabled={waModal.open && waModal.step !== "done" && waModal.step !== "error"}
                               onClick={() => sendWhatsApp(quote)}
-                            >
-                              <WhatsAppLogo size={16} />
-                            </Button>
+                            />
                           )}
 
                           {!isClient && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="h-8 w-8 p-0 border-gray-300 hover:bg-gray-50 disabled:opacity-50"
-                              title="Send quotation via Email"
-                              disabled={sendingEmail === String((quote as any)._id || (quote as any).id)}
+                            <RowAction
+                              icon={Mail}
+                              label="Send by email"
+                              busy={sendingEmail === String((quote as any)._id || (quote as any).id)}
                               onClick={() => sendEmail(quote)}
-                            >
-                              {sendingEmail === String((quote as any)._id || (quote as any).id) ? (
-                                <div className="w-3 h-3 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                              ) : (
-                                <GmailLogo size={16} />
-                              )}
-                            </Button>
+                            />
                           )}
 
                           {!isClient && (
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button
-                                  variant="ghost"
-                                  size="icon"
-                                  className="h-8 w-8"
-                                >
-                                  <MoreVertical className="h-4 w-4" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                {quote.status === "APPROVED" && (
-                                  <>
-                                    <DropdownMenuItem onClick={() => createProjectFromQuote(quote)}>Create project</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => viewLetter(quote)}>View welcome letter</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => sendLetter(quote, "email")}>Email welcome letter</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => sendLetter(quote, "whatsapp")}>WhatsApp welcome letter</DropdownMenuItem>
-                                    <DropdownMenuItem onClick={() => sendLogin(quote)}>Send login</DropdownMenuItem>
-                                  </>
-                                )}
-                                <DropdownMenuItem
-                                  onClick={() => {
+                            <>
+                                {quote.status === "APPROVED" && <QuoteMenu items={[["Create project", () => createProjectFromQuote(quote)], ["View welcome letter", () => viewLetter(quote)], ["Email welcome letter", () => sendLetter(quote, "email")], ["WhatsApp welcome letter", () => sendLetter(quote, "whatsapp")], ["Send login", () => sendLogin(quote)]]} />}
+                                <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => {
                                     const id =
                                       (quote as any)._id || (quote as any).id;
                                     if (
@@ -723,13 +683,8 @@ export default function QuotationsPage() {
                                     ) {
                                       deleteQuotation(String(id));
                                     }
-                                  }}
-                                  className="text-destructive font-semibold"
-                                >
-                                  Delete
-                                </DropdownMenuItem>
-                              </DropdownMenuContent>
-                            </DropdownMenu>
+                                  }} />
+                              </>
                           )}
                         </div>
                       </TableCell>
@@ -794,13 +749,15 @@ export default function QuotationsPage() {
                 </div>
               </div>
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2 flex-wrap">
-                <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => router.push(`/quotations/${qid}/view`)}>View</Button>
-                {!isClient && quote.status === "APPROVED" && <Button size="sm" className="bg-[#F36F21] hover:bg-[#d85e1a] h-8 text-xs" onClick={() => createProjectFromQuote(quote)}>Create Project</Button>}
-                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => sendLogin(quote)}>Send Login</Button>}
-                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => viewLetter(quote)}>View Letter</Button>}
-                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => sendLetter(quote, "email")}>Email Letter</Button>}
-                {!isClient && quote.status === "APPROVED" && <Button size="sm" variant="outline" className="h-8 text-xs border-2 border-black font-bold" onClick={() => sendLetter(quote, "whatsapp")}>WhatsApp Letter</Button>}
-                {!isClient && <Button size="sm" variant="ghost" className="h-8 text-xs text-red-600 hover:text-red-700 ml-auto" onClick={() => { if (qid && window.confirm("Delete this quotation?")) deleteQuotation(String(qid)); }}>Delete</Button>}
+                <RowAction icon={Eye} label="View" onClick={() => router.push(`/quotations/${qid}/view`)} />
+                {!isClient && quote.status === "APPROVED" && <QuoteMenu items={[["Create project", () => createProjectFromQuote(quote)], ["View welcome letter", () => viewLetter(quote)], ["Email welcome letter", () => sendLetter(quote, "email")], ["WhatsApp welcome letter", () => sendLetter(quote, "whatsapp")], ["Send login", () => sendLogin(quote)]]} />}
+                  {!isClient && <RowAction
+                    icon={Trash2}
+                    label="Delete"
+                    tone="danger"
+                    className="ml-auto"
+                    onClick={() => { if (qid && window.confirm("Delete this quotation?")) deleteQuotation(String(qid)); }}
+                  />}
               </div>
             </div>
           );
