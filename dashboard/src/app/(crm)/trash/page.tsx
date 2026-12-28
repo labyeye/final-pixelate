@@ -296,7 +296,6 @@ export default function TrashPage() {
       toast({
         title: "Permanently Deleted",
         description: `${item.collectionLabel} has been permanently removed.`,
-        variant: "destructive",
       });
     } catch (e: any) {
       toast({

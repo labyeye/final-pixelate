@@ -2093,6 +2093,12 @@
       "namedRegex": "^/reels(?:/)?$"
     },
     {
+      "page": "/review-insights",
+      "regex": "^/review\\-insights(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/review\\-insights(?:/)?$"
+    },
+    {
       "page": "/reviews",
       "regex": "^/reviews(?:/)?$",
       "routeKeys": {},

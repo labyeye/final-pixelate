@@ -130,7 +130,7 @@ export default function WhatsAppInboxPage() {
     await loadThread(c.phone);
     if ((c.unreadCount ?? 0) > 0) {
       await apiFetch("/api/whatsapp/messages", {
-        method: "PATCH",
+        quiet: true, method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone: c.phone }),
       }).catch(() => {});
@@ -143,7 +143,7 @@ export default function WhatsAppInboxPage() {
     setSending(true);
     try {
       const res = await apiFetch("/api/whatsapp/messages", {
-        method: "POST",
+        quiet: true, method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           phone: active.phone,

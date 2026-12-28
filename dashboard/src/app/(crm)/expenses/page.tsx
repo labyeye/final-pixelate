@@ -60,6 +60,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { RowAction } from "@/components/ui/row-action";
 import { trendOf } from "@/lib/trend";
+import { showResult } from "@/lib/action-flow";
 
 const STATUS_CONFIG: Record<
   string,
@@ -117,7 +118,7 @@ async function downloadVoucher(e: any) {
     URL.revokeObjectURL(url);
   } catch (err) {
     console.error(err);
-    alert("Could not create the PDF");
+    showResult(false, "Could not create the PDF");
   }
 }
 
@@ -196,7 +197,7 @@ export default function ExpensesPage() {
       await optimisticRemove(setExpenses, (e: any) => String(e._id ?? e.id) === String(id), () => apiFetch(`/api/expenses/${id}`, { method: "DELETE" }));
     } catch (e) {
       console.error(e);
-      alert("Failed to delete expense");
+      showResult(false, "Failed to delete expense");
     }
   };
 

@@ -21,6 +21,7 @@ import {
   FormControl,
 } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
+import { showResult } from "@/lib/action-flow";
 
 export default function InventoryModal({
   onSaved,
@@ -100,7 +101,7 @@ export default function InventoryModal({
       if (onSaved) onSaved();
     } catch (e) {
       console.error(e);
-      alert(e instanceof Error ? e.message : "Failed to save inventory item");
+      showResult(false, e instanceof Error ? e.message : "Failed to save inventory item");
     }
   };
 

@@ -36,6 +36,7 @@ import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { RowAction } from "@/components/ui/row-action";
+import { showResult } from "@/lib/action-flow";
 
 export default function NdaApprovalPage() {
   const { toast } = useToast();
@@ -168,7 +169,7 @@ export default function NdaApprovalPage() {
       }
     } catch (e) {
       console.error(e);
-      alert("Failed to generate PDF");
+      showResult(false, "Failed to generate PDF");
     } finally {
       setLoading(false);
     }
@@ -196,7 +197,7 @@ export default function NdaApprovalPage() {
       setIsModalOpen(false);
     } catch (e) {
       console.error(e);
-      alert("Failed to save NDA");
+      showResult(false, "Failed to save NDA");
     } finally {
       setLoading(false);
     }

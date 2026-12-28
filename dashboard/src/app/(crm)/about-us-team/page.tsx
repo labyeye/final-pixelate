@@ -26,6 +26,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm } from "@/lib/action-flow";
 
 interface AboutTeamMember {
   _id?: string;
@@ -259,7 +260,7 @@ export default function AboutUsTeamPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this team member?"))
+    if (!(await askConfirm("Are you sure you want to delete this team member?")))
       return;
 
     try {

@@ -11,11 +11,12 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Mail, RefreshCw, Send } from "lucide-react";
 import { WhatsAppIcon } from "./wa-icon";
 import type { Filters, Playbook } from "./playbooks";
+import { askConfirm } from "@/lib/action-flow";
 
 const sel = "border-2 border-black h-9 px-2 text-sm bg-white";
 const day = 86400000;
 const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "");
-const jpost = (body: unknown) => apiFetch("/api/nest-hr-wa", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const jpost = (body: unknown, quiet = false) => apiFetch("/api/nest-hr-wa", { quiet, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 export function PageShell({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   return (
@@ -96,9 +97,9 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
 
   async function send() {
     if (wa && recipients.length > 1 && kind === "template" && (params as string[]).some((p) => p && !/\{\w+\}/.test(p))) {
-      if (!confirm(`WARNING: a template field has fixed text with no {name}/{plan} placeholder. All ${recipients.length} customers will get the SAME text. Send anyway?`)) return;
+      if (!(await askConfirm(`WARNING: a template field has fixed text with no {name}/{plan} placeholder. All ${recipients.length} customers will get the SAME text. Send anyway?`))) return;
     }
-    if (!confirm(`Send${wa ? ` WhatsApp to ${recipients.length}` : ""}${wa && em ? " and" : ""}${em ? ` Email to ${mailTo.length}` : ""}?`)) return;
+    if (!(await askConfirm(`Send${wa ? ` WhatsApp to ${recipients.length}` : ""}${wa && em ? " and" : ""}${em ? ` Email to ${mailTo.length}` : ""}?`))) return;
     setBusy(true); setResult("");
     try {
     const cname = single ? `Single: ${picked.size ? filtered.find((a) => picked.has(a.id))?.name : ""}` : name;
@@ -292,10 +293,10 @@ export function Inbox() {
 
   async function open(c: any) {
     setActive(c); setErr(""); await loadThread(c.phone);
-    if (c.unread) { await jpost({ action: "seen", phone: c.phone }); loadConvos(); }
+    if (c.unread) { await jpost({ action: "seen", phone: c.phone }, true); loadConvos(); }
   }
   async function send() {
-    const res = await jpost({ action: "reply", phone: active.phone, name: active.name, text: reply });
+    const res = await jpost({ action: "reply", phone: active.phone, name: active.name, text: reply }, true);
     const j = await res.json().catch(() => ({}));
     if (!res.ok) return setErr(j.error ?? "Failed");
     setReply(""); setErr(""); loadThread(active.phone);

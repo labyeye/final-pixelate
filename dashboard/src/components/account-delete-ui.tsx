@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Trash2, Undo2 } from "lucide-react";
+import { askText } from "@/lib/action-flow";
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 
@@ -95,7 +96,7 @@ export function ScheduledDeletions({ product, refreshKey, onChanged }: { product
   useEffect(() => { load(); }, [load, refreshKey]);
 
   async function act(action: "restore" | "hard", r: any) {
-    if (action === "hard" && prompt(`Permanently delete "${r.name}" now? Type its name to confirm:`)?.trim() !== r.name.trim()) return;
+    if (action === "hard" && (await askText({ title: `Permanently delete "${r.name}" now?`, body: "This cannot be undone.", danger: true, yes: "Yes, delete", input: { label: "Type its name to confirm", mustEqual: r.name } })) === null) return;
     setBusy(true); setMsg(null);
     try { await api("POST", "", { action, product, id: r.id, confirm: r.name }); await load(); onChanged(); }
     catch (e: any) { setMsg(e.message); }

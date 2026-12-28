@@ -31,6 +31,7 @@ import { getStatusPresentation } from "@/lib/status-presentation";
 import html2canvas from "html2canvas";
 import { PDFDocument } from "pdf-lib";
 import logo from "@/assets/images/logo-transparent.png";
+import { showResult } from "@/lib/action-flow";
 
 type ReportType =
   | "income"
@@ -309,7 +310,7 @@ export default function ReportsPage() {
       URL.revokeObjectURL(url);
     } catch (err) {
       console.error("Failed to generate PDF:", err);
-      alert("Failed to generate PDF. Please try again.");
+      showResult(false, "Failed to generate PDF. Please try again.");
     } finally {
       setDownloadingPdf(false);
     }

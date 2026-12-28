@@ -6,6 +6,7 @@ import { toast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { askConfirm } from "@/lib/action-flow";
 
 const LABEL: Record<string, string> = {
   planned: "Not started",
@@ -100,7 +101,7 @@ export function MilestoneCard({
           </label>
           <Button
             size="sm" variant="ghost" className="text-destructive" disabled={busy}
-            onClick={async () => window.confirm(`Delete "${m.title}"?`) && (await call(url, "DELETE")) && onChange()}
+            onClick={async () => (await askConfirm(`Delete "${m.title}"?`)) && (await call(url, "DELETE")) && onChange()}
           >
             Delete
           </Button>

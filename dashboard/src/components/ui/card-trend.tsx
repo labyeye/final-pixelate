@@ -40,13 +40,15 @@ export function CardTrend({ trend, history, upIsBad, className }: CardTrendProps
   const n = (v: number) => v.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
   return (
-    <div className={cn("ml-auto flex shrink-0 flex-col items-end", tone, className)} title={`${points.length > 7 ? "7 days ago" : "First saved"}: ${n(points[0])} → now: ${n(points[points.length - 1])}`}>
+    <div className={cn("flex shrink-0 grow basis-[72px] flex-col items-end", tone, className)} title={`${points.length > 7 ? "7 days ago" : "First saved"}: ${n(points[0])} → now: ${n(points[points.length - 1])}`}>
       <span className="text-xs font-bold leading-none tabular-nums">{percentText(percent)}</span>
-      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} fill="none" aria-hidden className="my-1">
+      <div className="nb-draw relative my-1 w-full">
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" fill="none" aria-hidden className="block h-[26px] w-full">
         <path d={`${line} L${x(points.length - 1)} ${H} L${x(0)} ${H} Z`} fill="currentColor" opacity={0.12} />
-        <path d={line} pathLength={1} className="nb-draw" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={x(points.length - 1)} cy={y(points[points.length - 1])} r={2.5} fill="currentColor" />
-      </svg>
+        <path d={line} stroke="currentColor" strokeWidth={2} vectorEffect="non-scaling-stroke" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="absolute h-[5px] w-[5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-current" style={{ left: `${(x(points.length - 1) / W) * 100}%`, top: y(points[points.length - 1]) }} />
+      </div>
       <span className="text-[10px] leading-none text-muted-foreground">Last {points.length - 1 === 1 ? "day" : `${points.length - 1} days`}</span>
     </div>
   );

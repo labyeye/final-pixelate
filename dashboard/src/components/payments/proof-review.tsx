@@ -4,6 +4,7 @@ import { apiFetch } from "@/lib/api-fetch";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "@/hooks/use-toast";
+import { askText, resultSeen } from "@/lib/action-flow";
 
 /** Screenshots clients uploaded, waiting for approve / reject. Hidden when there are none. */
 export function ProofReview() {
@@ -28,7 +29,7 @@ export function ProofReview() {
   }
 
   async function review(p: any, action: "approve" | "reject") {
-    const reason = action === "reject" ? window.prompt("Reason to tell the client (optional)") : "";
+    const reason = action === "reject" ? await askText({ title: "Reject this payment?", body: "The client gets a WhatsApp message.", danger: true, yes: "Yes, reject", input: { label: "Reason to tell the client (optional)" } }) : "";
     if (reason === null) return;
     setBusy(p._id);
     const res = await apiFetch(`/api/payment-proofs/${p._id}`, {
@@ -43,7 +44,10 @@ export function ProofReview() {
       title: action === "approve" ? "Payment recorded" : "Rejected",
       description: data.notified ? "Client informed on WhatsApp." : "WhatsApp message did not go (no number, or client has not messaged in 24h).",
     });
-    if (action === "approve") window.location.reload(); // refresh invoice totals
+    if (action === "approve") {
+      await resultSeen();
+      window.location.reload();
+    } // refresh invoice totals
     else load();
   }
 

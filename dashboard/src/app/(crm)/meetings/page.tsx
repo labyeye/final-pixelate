@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { askConfirm } from "@/lib/action-flow";
 
 type Meeting = {
   _id: string;
@@ -214,8 +215,8 @@ export default function MeetingsPage() {
               size="sm"
               variant="outline"
               disabled={saving}
-              onClick={() =>
-                window.confirm(`Cancel "${m.title}" and tell everyone?`) &&
+              onClick={async () =>
+                (await askConfirm(`Cancel "${m.title}" and tell everyone?`)) &&
                 send(`/api/meetings/${m._id}`, "PATCH", { action: "cancel" }, "Meeting cancelled")
               }
             >

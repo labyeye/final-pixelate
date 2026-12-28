@@ -32,6 +32,7 @@ import {
   Video,
   Megaphone,
 } from "lucide-react";
+import { askConfirm } from "@/lib/action-flow";
 
 type ReelEntry = { thumbnailBase64?: string; link?: string; title?: string };
 type CinematicEntry = {
@@ -222,7 +223,7 @@ export default function ReelsPage() {
   };
 
   const deleteItem = async (id: string) => {
-    if (!window.confirm("Delete this item?")) return;
+    if (!(await askConfirm("Delete this item?"))) return;
     try {
       await optimisticRemove(setItems, (x) => String(x._id ?? x.id) === String(id), () =>
         apiFetch(`/api/reels/${id}`, { method: "DELETE" }),

@@ -56,6 +56,7 @@ import { StatCard } from "@/components/ui/stat-card";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import { RowAction } from "@/components/ui/row-action";
 import { paidOn, trendOf, type Trend } from "@/lib/trend";
+import { askConfirm } from "@/lib/action-flow";
 
 type Invoice = any;
 
@@ -160,7 +161,7 @@ export default function InvoicingPage() {
 
   const handleDeleteInvoice = async (invoiceId: string, invoiceNo: string) => {
     if (deletingInvoices.has(invoiceId)) return;
-    if (!window.confirm("Delete this invoice? This cannot be undone.")) return;
+    if (!(await askConfirm("Delete this invoice? This cannot be undone."))) return;
 
     setDeletingInvoices((prev) => new Set(prev).add(invoiceId));
     try {

@@ -36,6 +36,7 @@ import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm } from "@/lib/action-flow";
 
 export default function OnboardingPage() {
   const { toast } = useToast();
@@ -330,9 +331,9 @@ export default function OnboardingPage() {
     const id = String(item?._id ?? item?.id ?? "").trim();
     if (!id) return;
 
-    const confirmed = window.confirm(
+    const confirmed = (await askConfirm(
       `Delete onboarding for ${item?.clientName || "this client"}?`,
-    );
+    ));
     if (!confirmed) return;
 
     try {

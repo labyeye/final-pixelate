@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Copy, Trash2 } from "lucide-react";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm, showResult, wasCancelled } from "@/lib/action-flow";
 
 type BlogPost = {
   id: number;
@@ -68,7 +69,7 @@ export default function BlogsAdminPage() {
   }
 
   async function addPost() {
-    if (!title) return alert("title required");
+    if (!title) return showResult(false, "title required");
     const newPost: BlogPost = {
       id: Date.now(),
       title,
@@ -90,6 +91,7 @@ export default function BlogsAdminPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newPost),
       });
+      if (wasCancelled(res)) return;
       if (res.ok) {
         const saved = await res.json();
 
@@ -114,7 +116,7 @@ export default function BlogsAdminPage() {
     setExcerpt("");
     setContent("");
     setImagePreview("");
-    alert("Saved locally (server unreachable).");
+    showResult(false, "Saved locally (server unreachable).");
   }
 
   function removePost(id: number) {
@@ -128,6 +130,7 @@ export default function BlogsAdminPage() {
         const res = await apiFetch(`${API_BASE}/api/blogs/${id}`, {
           method: "DELETE",
         });
+        if (wasCancelled(res)) return;
         if (res.ok) {
           const p = posts.filter((x) => x.id !== id);
           setPosts(p);
@@ -144,14 +147,14 @@ export default function BlogsAdminPage() {
 
   async function publishLocalPosts() {
     const raw = localStorage.getItem("pn_posts");
-    if (!raw) return alert("No local posts found");
+    if (!raw) return showResult(false, "No local posts found");
     let local: BlogPost[] = [];
     try {
       local = JSON.parse(raw);
     } catch (e) {
-      return alert("Invalid local posts JSON");
+      return showResult(false, "Invalid local posts JSON");
     }
-    if (!local.length) return alert("No local posts to publish");
+    if (!local.length) return showResult(false, "No local posts to publish");
 
     const API_BASE =
       window.location.hostname === "localhost" ||
@@ -166,6 +169,7 @@ export default function BlogsAdminPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(post),
         });
+        if (wasCancelled(res)) return;
         if (res.ok) {
           const saved = await res.json();
           published.unshift({ ...post, ...saved });
@@ -178,16 +182,16 @@ export default function BlogsAdminPage() {
     }
     setPosts(published);
     persist(published);
-    alert("Publish attempt finished. Check public site or API to confirm.");
+    showResult(true, "Publish attempt finished. Check public site or API to confirm.");
   }
 
   async function importJsonAndPublish() {
-    if (!importText) return alert("Paste JSON into the import box first");
+    if (!importText) return showResult(false, "Paste JSON into the import box first");
     let parsed: BlogPost[] | BlogPost;
     try {
       parsed = JSON.parse(importText);
     } catch (e) {
-      return alert("Invalid JSON");
+      return showResult(false, "Invalid JSON");
     }
     const arr: BlogPost[] = Array.isArray(parsed) ? parsed : [parsed];
     const API_BASE =
@@ -203,6 +207,7 @@ export default function BlogsAdminPage() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(post),
         });
+        if (wasCancelled(res)) return;
         if (res.ok) {
           const saved = await res.json();
           published.unshift({ ...post, ...saved });
@@ -216,7 +221,7 @@ export default function BlogsAdminPage() {
     setPosts(published);
     persist(published);
     setImportText("");
-    alert("Import finished. Check public site or API to confirm.");
+    showResult(true, "Import finished. Check public site or API to confirm.");
   }
 
   return (
@@ -326,8 +331,8 @@ export default function BlogsAdminPage() {
                               icon={Trash2}
                               label="Delete"
                               tone="danger"
-                              onClick={() => {
-                                if (window.confirm("Delete server post?"))
+                              onClick={async () => {
+                                if ((await askConfirm("Delete server post?")))
                                   optimisticRemove(
                                     setServerPosts,
                                     (x) => ((x as any)._id || x.id) === ((sp as any)._id || sp.id),
@@ -372,7 +377,7 @@ export default function BlogsAdminPage() {
                       label="Copy JSON"
                       onClick={() => {
                         navigator.clipboard?.writeText(JSON.stringify(p));
-                        alert("Copied post JSON to clipboard");
+                        showResult(true, "Copied post JSON to clipboard");
                       }}
                     />
                     {isAdmin ? (

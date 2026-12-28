@@ -1229,12 +1229,11 @@ main [role="status"].border-2.border-black {
 
 /* the small line in a summary card draws itself */
 .nb-draw {
-  stroke-dasharray: 1;
   animation: nb-draw 0.9s 0.3s ease-out backwards;
 }
 @keyframes nb-draw {
   from {
-    stroke-dashoffset: 1;
+    clip-path: inset(0 100% 0 0);
   }
 }
 

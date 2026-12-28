@@ -55,6 +55,7 @@ import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
 import { StatCard } from "@/components/ui/stat-card";
 import { firstOf, trendOf } from "@/lib/trend";
+import { askConfirm } from "@/lib/action-flow";
 
 interface BrandGuide {
   _id?: string;
@@ -328,7 +329,7 @@ export default function BrandGuidePage() {
           const uploadFormData = new FormData();
           uploadFormData.append("file", file);
           const uploadRes = await apiFetch("/api/upload-brand-guide-pdf", {
-            method: "POST",
+            quiet: true, method: "POST",
             body: uploadFormData,
           });
           uploadData = await safeJson(uploadRes);
@@ -346,7 +347,7 @@ export default function BrandGuidePage() {
             chunkForm.append("filename", file.name);
             chunkForm.append("chunk", file.slice(start, end), file.name);
             const chunkRes = await apiFetch("/api/upload-brand-guide-pdf", {
-              method: "POST",
+              quiet: true, method: "POST",
               body: chunkForm,
             });
             uploadData = await safeJson(chunkRes);
@@ -366,7 +367,7 @@ export default function BrandGuidePage() {
         // Step 3 — AI analysis
         setParseStep(3);
         const parseRes = await apiFetch("/api/parse-brand-guide-pdf", {
-          method: "POST",
+          quiet: true, method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ pdfUrl }),
         });
@@ -421,18 +422,20 @@ export default function BrandGuidePage() {
       // Never store pdfBase64 in DB — use pdfUrl (server file) instead
       const { pdfBase64: _drop, ...savePayload } = form;
       if (editingId) {
-        await apiFetch(`/api/brand-guides/${editingId}`, {
+        const res = await apiFetch(`/api/brand-guides/${editingId}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(savePayload),
         });
+        if (!res.ok) throw new Error("Not saved");
         toast({ title: "Saved", description: "Brand guide updated." });
       } else {
-        await apiFetch("/api/brand-guides", {
+        const res = await apiFetch("/api/brand-guides", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(savePayload),
         });
+        if (!res.ok) throw new Error("Not saved");
         toast({ title: "Created", description: "Brand guide created." });
       }
       setShowForm(false);
@@ -446,7 +449,7 @@ export default function BrandGuidePage() {
 
   async function handleDelete(guide: BrandGuide) {
     const id = String(guide._id ?? guide.id ?? "");
-    if (!confirm(`Delete brand guide for "${guide.brandName}"?`)) return;
+    if (!(await askConfirm(`Delete brand guide for "${guide.brandName}"?`))) return;
     try {
       await optimisticRemove(setGuides, (g) => String(g._id ?? g.id ?? "") === id, () =>
         apiFetch(`/api/brand-guides/${id}`, { method: "DELETE" }),
@@ -540,7 +543,7 @@ export default function BrandGuidePage() {
       let uploadRes: Response;
       if (isInternalFile) {
         uploadRes = await apiFetch("/api/upload-whatsapp-media", {
-          method: "POST",
+          more: true, method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ pdfUrl: guide.pdfUrl, filename: fileName }),
         });
@@ -551,7 +554,7 @@ export default function BrandGuidePage() {
         const waForm = new FormData();
         waForm.append("file", new File([pdfBlob], fileName, { type: "application/pdf" }));
         uploadRes = await apiFetch("/api/upload-whatsapp-media", {
-          method: "POST",
+          more: true, method: "POST",
           body: waForm,
         });
       }

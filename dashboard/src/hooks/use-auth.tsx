@@ -169,7 +169,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         (async () => {
           try {
             await apiFetch("/api/erp-events", {
-              method: "POST",
+              quiet: true, method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 type: "logout",

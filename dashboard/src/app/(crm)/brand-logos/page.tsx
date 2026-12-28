@@ -31,6 +31,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm } from "@/lib/action-flow";
 
 type Logo = {
   _id: string;
@@ -200,7 +201,7 @@ export default function BrandLogosPage() {
   };
 
   const remove = async (l: Logo) => {
-    if (!confirm(`Delete "${l.name}" from the logo strip?`)) return;
+    if (!(await askConfirm(`Delete "${l.name}" from the logo strip?`))) return;
     try {
       await optimisticRemove(setLogos, (x) => x._id === l._id, () =>
         apiFetch(`/api/brand-logos/${l._id}`, { method: "DELETE" }),
@@ -215,7 +216,7 @@ export default function BrandLogosPage() {
     setSaving(true);
     try {
       for (const [n, i] of DEFAULT_LOGOS) {
-        await apiFetch("/api/brand-logos", {
+        const res = await apiFetch("/api/brand-logos", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -224,6 +225,10 @@ export default function BrandLogosPage() {
             categories: BRAND_LOGO_CATEGORIES.map((c) => c.value),
           }),
         });
+        if (!res.ok) {
+          toast({ title: "Import stopped", description: `"${n}" could not be added.`, variant: "destructive" });
+          return load();
+        }
       }
       toast({ title: "Imported the 8 current website logos into every category" });
       await load();

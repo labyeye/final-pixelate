@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { DeleteAccount, ScheduledDeletions } from "@/components/account-delete-ui";
 import { Building2, Copy, KeyRound, Plus, RefreshCw, Search, Settings2, Trash2 } from "lucide-react";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm, askText } from "@/lib/action-flow";
 
 // Uniform account control for every product (list, create, edit, subscription, users). The form fields come from the
 // `meta` each backend returns (utils/crmAdapter.js), so one screen serves Nest HR, Leads, Play, Gym and Care.
@@ -362,9 +363,9 @@ function ManageDialog({ id, product, call, onClose, onChanged }: { id: string; p
                   <Button size="sm" variant="outline" className="col-span-1 border-2 border-black text-xs px-1" disabled={busy} title="Turn login on/off"
                     onClick={() => run(u.status === "active" ? "Login turned off" : "Login turned on", () => call(`/users/${u.id}`, "PATCH", { status: u.status === "active" ? "inactive" : "active" }))}>{u.status === "active" ? "On" : "Off"}</Button>
                   <Button size="sm" variant="outline" className="col-span-1 border-2 border-black px-1" title="Reset password" disabled={busy}
-                    onClick={() => { const pw = prompt(`New password for ${u.email} (8+ chars, upper, lower, number):`); if (pw) run("Password reset", () => call(`/users/${u.id}`, "PATCH", { password: pw })); }}><KeyRound className="w-4 h-4" /></Button>
+                    onClick={async () => { const pw = await askText({ title: "Set a new password?", body: u.email, yes: "Set password", input: { label: "New password (8+ letters, with capital, small and number)", required: true } }); if (pw) run("Password reset", () => call(`/users/${u.id}`, "PATCH", { password: pw })); }}><KeyRound className="w-4 h-4" /></Button>
                   <Button size="sm" variant="outline" className="col-span-1 border-2 border-red-500 text-red-600 px-1" title="Delete login" disabled={busy || u.isOwner}
-                    onClick={() => { if (confirm(`Delete login ${u.email}? This cannot be undone.`)) run("Login deleted", () => call(`/users/${u.id}`, "DELETE")); }}><Trash2 className="w-4 h-4" /></Button>
+                    onClick={async () => { if ((await askConfirm(`Delete login ${u.email}? This cannot be undone.`))) run("Login deleted", () => call(`/users/${u.id}`, "DELETE")); }}><Trash2 className="w-4 h-4" /></Button>
                 </div>
               ))}
             </div>

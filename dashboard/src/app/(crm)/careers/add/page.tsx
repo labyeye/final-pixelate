@@ -17,6 +17,7 @@ import {
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Plus, X } from "lucide-react";
 import Link from "next/link";
+import { showResult } from "@/lib/action-flow";
 
 export default function AddJobPage() {
   const router = useRouter();
@@ -61,11 +62,11 @@ export default function AddJobPage() {
       if (response.ok) {
         router.push("/careers");
       } else {
-        alert("Failed to create job posting");
+        showResult(false, "Failed to create job posting");
       }
     } catch (error) {
       console.error("Error creating job:", error);
-      alert("Failed to create job posting");
+      showResult(false, "Failed to create job posting");
     } finally {
       setLoading(false);
     }

@@ -35,6 +35,7 @@ import {
 import type { TeamMember } from "@/lib/data";
 import { Textarea } from "../ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { showResult } from "@/lib/action-flow";
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name is required." }),
@@ -161,7 +162,7 @@ export function AddMemberDialog({
           await onSave(id as any, updatePayload as Partial<TeamMember>);
         } catch (e) {
           console.error("onSave failed", e);
-          alert(
+          showResult(false, 
             "Failed to save team member: " + ((e as any)?.message || String(e)),
           );
           return;
@@ -210,7 +211,7 @@ export function AddMemberDialog({
           if (onCreated) onCreated(createdMember);
         } catch (e) {
           console.error("Failed to create team member via API", e);
-          alert(
+          showResult(false, 
             "Failed to create team member: " +
               ((e as any)?.message || String(e)),
           );

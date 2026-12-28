@@ -67,7 +67,8 @@ export default function ProfilePage() {
       const form = new FormData();
       form.append("file", compressed);
 
-      const uploadRes = await fetch("/api/upload/avatar", {
+      const uploadRes = await apiFetch("/api/upload/avatar", {
+        more: true,
         method: "POST",
         headers: token ? { Authorization: "Bearer " + token } : {},
         body: form,

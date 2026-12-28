@@ -74,6 +74,7 @@ import {
 } from "@/components/ui/table";
 import { RowAction } from "@/components/ui/row-action";
 import { trendOf } from "@/lib/trend";
+import { askConfirm } from "@/lib/action-flow";
 
 export default function ProjectsPage() {
   const router = useRouter();
@@ -218,7 +219,7 @@ export default function ProjectsPage() {
   };
 
   const deleteProject = async (project: any) => {
-    if (!window.confirm("Delete this project?")) return;
+    if (!(await askConfirm("Delete this project?"))) return;
     const id = project._id ?? project.id;
     try {
       await optimisticRemove(setProjects, isProject(id), () => apiFetch(`/api/projects/${id}`, { method: "DELETE" }));

@@ -19,6 +19,7 @@ import { SuccessModal } from "@/components/ui/success-modal";
 import { useToast } from "@/hooks/use-toast";
 import { RowAction } from "@/components/ui/row-action";
 import { trendOf } from "@/lib/trend";
+import { askConfirm } from "@/lib/action-flow";
 
 interface JobPosting {
   _id: string;
@@ -72,7 +73,7 @@ export default function CareersPage() {
   };
 
   const deleteJob = async (id: string) => {
-    if (!window.confirm("Are you sure you want to delete this job posting?"))
+    if (!(await askConfirm("Are you sure you want to delete this job posting?")))
       return;
 
     try {

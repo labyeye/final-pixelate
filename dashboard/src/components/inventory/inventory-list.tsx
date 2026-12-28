@@ -21,6 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Pencil, Trash2, Package, Search } from "lucide-react";
 import InventoryModal from "./inventory-modal";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm, showResult } from "@/lib/action-flow";
 
 export default function InventoryList() {
   const { rows: items, setRows: setItems, reload: load, ready, loadingMore } = useList<any>("/api/inventory");
@@ -175,7 +176,7 @@ export default function InventoryList() {
                       label="Delete"
                       tone="danger"
                       onClick={async () => {
-                        if (!window.confirm("Delete this inventory item?"))
+                        if (!(await askConfirm("Delete this inventory item?")))
                           return;
                         try {
                           await optimisticRemove(setItems, (x: any) => (x._id ?? x.id) === (it._id ?? it.id), () =>
@@ -183,7 +184,7 @@ export default function InventoryList() {
                           );
                         } catch (e) {
                           console.error(e);
-                          alert(
+                          showResult(false, 
                             e instanceof Error ? e.message : "Failed to delete item",
                           );
                         }

@@ -46,6 +46,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { RowAction } from "@/components/ui/row-action";
 import { StatCard } from "@/components/ui/stat-card";
 import { firstOf, trendOf } from "@/lib/trend";
+import { askConfirm } from "@/lib/action-flow";
 
 interface Photo {
   _id: string;
@@ -92,7 +93,7 @@ export default function PhotoGalleriesPage() {
   const filteredPhotos = selectedCategory === "all" ? foundPhotos : foundPhotos.filter((p) => p.category === selectedCategory);
 
   const handleDeletePhoto = async (photoId: string) => {
-    if (!confirm("Are you sure you want to delete this photo?")) return;
+    if (!(await askConfirm("Are you sure you want to delete this photo?"))) return;
 
     try {
       const token = localStorage.getItem("token");

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
+import { askConfirm, resultSeen, showResult } from "@/lib/action-flow";
 
 /** Testing round: staff send the test link, the client approves it or asks for changes. */
 export function ProjectReview({ project, client = false }: { project: any; client?: boolean }) {
@@ -25,7 +26,8 @@ export function ProjectReview({ project, client = false }: { project: any; clien
     const data = await res.json().catch(() => ({}));
     setBusy(false);
     if (!res.ok) return toast({ title: "Failed", description: data.error, variant: "destructive" });
-    if (!client && !data.notified) window.alert("Saved, but the WhatsApp message did not go (no number, or client has not messaged in 24h). Send them the link yourself.");
+    if (!client && !data.notified) showResult(true, "Saved", "But the WhatsApp message did not go (no number, or client has not messaged in 24h). Send them the link yourself.");
+    await resultSeen();
     window.location.reload();
   }
 
@@ -46,7 +48,7 @@ export function ProjectReview({ project, client = false }: { project: any; clien
         <div className="space-y-2">
           <Textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="What needs to change?" />
           <div className="flex gap-2">
-            <Button disabled={busy} onClick={() => window.confirm("Approve this project as complete?") && send({ action: "approve" })}>Approve</Button>
+            <Button disabled={busy} onClick={async () => (await askConfirm("Approve this project as complete?")) && send({ action: "approve" })}>Approve</Button>
             <Button variant="outline" disabled={busy || !note.trim()} onClick={() => send({ action: "changes", note })}>Request changes</Button>
           </div>
         </div>
