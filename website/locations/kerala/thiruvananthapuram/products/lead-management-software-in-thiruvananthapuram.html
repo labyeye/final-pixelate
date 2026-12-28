@@ -2205,9 +2205,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/kerala/thiruvananthapuram.html"
-                >Website Development Agency in Thiruvananthapuram</a
-              ><a
                 href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/services/website-development-in-thiruvananthapuram.html"
                 >Website Development in Thiruvananthapuram</a
               ><a
@@ -2255,18 +2252,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/products/transport-management-software-in-thiruvananthapuram.html"
                 >Transport Management Software in Thiruvananthapuram</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/thrissur/products/lead-management-software-in-thrissur.html"
-                >Lead management software (crm) in Thrissur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/alappuzha/products/lead-management-software-in-alappuzha.html"
-                >Lead management software (crm) in Alappuzha</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/idukki/products/lead-management-software-in-idukki.html"
-                >Lead management software (crm) in Idukki</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kannur/products/lead-management-software-in-kannur.html"
-                >Lead management software (crm) in Kannur</a
               >
             </div>
           </div>
@@ -2452,22 +2437,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/kerala/thrissur/products/lead-management-software-in-thrissur.html"
-                  >Thrissur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/alappuzha/products/lead-management-software-in-alappuzha.html"
-                  >Alappuzha</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/idukki/products/lead-management-software-in-idukki.html"
-                  >Idukki</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kannur/products/lead-management-software-in-kannur.html"
-                  >Kannur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kasaragod/products/lead-management-software-in-kasaragod.html"
-                  >Kasaragod</a
-                ><a
+                <li>Thrissur</li><li>Alappuzha</li><li>Idukki</li><li>Kannur</li><li>Kasaragod</li><a
                   href="https://www.pixelatenest.com/locations/kerala/kochi/products/lead-management-software-in-kochi.html"
                   >Kochi</a
                 >
@@ -3228,7 +3198,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

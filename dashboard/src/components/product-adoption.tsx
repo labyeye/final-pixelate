@@ -5,12 +5,13 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ChartLine, X } from "lucide-react";
 import { BLUE, ORANGE, TrendChart, type Series } from "@/components/trend-chart";
 import { loadReport } from "@/lib/load-list";
+import { WORDS, type PlanKey, type ReportProduct } from "@/lib/product-words";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 type Week = { end: string; clients: number; wau: number | null; app: number | null; web: number | null; retention: number | null };
 type Customer = {
-  id: string; name: string; plan: "paid" | "free" | "trial"; location: string; employees: number;
+  id: string; name: string; plan: PlanKey; location: string; employees: number;
   wau: number; prevWau: number; retained: number; retention: number | null; lastActive: string | null;
 };
 type Data = { weeks: Week[]; customers: Customer[]; locations: string[]; trackedSince: string | null };
@@ -74,7 +75,8 @@ function Trend({ title, series, weeks, unit = "" }: { title: string; series: (Se
   );
 }
 
-export function ProductAdoption({ title }: { title: string }) {
+export function ProductAdoption({ product, title }: { product: ReportProduct; title: string }) {
+  const words = WORDS[product];
   const [platform, setPlatform] = useState("all");
   const [plan, setPlan] = useState("all");
   const [location, setLocation] = useState("");
@@ -89,12 +91,12 @@ export function ProductAdoption({ title }: { title: string }) {
   useEffect(() => {
     let stale = false; // a slower answer for older filters must not replace the current one
     setLoading(true);
-    const qs = new URLSearchParams({ platform, plan, location, company, end });
+    const qs = new URLSearchParams({ product, platform, plan, location, company, end });
     loadReport<Data>(`/api/product-adoption?${qs}`, (d) => { if (!stale) { setData(d); setError(null); setLoading(false); } })
       .catch((e) => { if (!stale) { setData(null); setError(e.message); } })
       .finally(() => { if (!stale) setLoading(false); });
     return () => { stale = true; };
-  }, [platform, plan, location, company, end]);
+  }, [product, platform, plan, location, company, end]);
 
   const customers = data?.customers ?? [];
   const weeks = data?.weeks.slice(-span) ?? [];
@@ -123,7 +125,7 @@ export function ProductAdoption({ title }: { title: string }) {
         </Filter>
         <Filter label="Plan">
           <select className={control} value={plan} onChange={narrow(setPlan)}>
-            <option value="all">All plans</option><option value="paid">Paid</option><option value="free">Free</option><option value="trial">Trial</option>
+            <option value="all">All plans</option>{(Object.keys(words.plans) as PlanKey[]).map((p) => <option key={p} value={p}>{words.plans[p]}</option>)}
           </select>
         </Filter>
         <Filter label="Location">
@@ -196,7 +198,7 @@ export function ProductAdoption({ title }: { title: string }) {
             <CardContent className="overflow-auto max-h-[36rem]">
               <Table className="tabular-nums">
                 <TableHeader><TableRow>
-                  {["Customer", "Plan", "Location", "Employees", "Active users", "Week before", "Retention", "Last active"].map((h) => (
+                  {["Customer", "Plan", "Location", words.people, "Active users", "Week before", "Retention", "Last active"].map((h) => (
                     <TableHead key={h} className="font-black text-xs whitespace-nowrap">{h}</TableHead>
                   ))}
                 </TableRow></TableHeader>
@@ -208,7 +210,7 @@ export function ProductAdoption({ title }: { title: string }) {
                           <ArrowRight className="w-4 h-4 shrink-0" />{c.name}
                         </button>
                       </TableCell>
-                      <TableCell className="capitalize">{c.plan}</TableCell>
+                      <TableCell>{words.plans[c.plan]}</TableCell>
                       <TableCell>{c.location}</TableCell>
                       <TableCell>{n(c.employees)}</TableCell>
                       <TableCell className="font-black">{n(c.wau)}</TableCell>

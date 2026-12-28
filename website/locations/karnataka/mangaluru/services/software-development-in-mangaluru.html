@@ -1891,7 +1891,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2171,9 +2171,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/karnataka/mangaluru.html"
-                >Website Development Agency in Mangaluru</a
-              ><a
                 href="https://www.pixelatenest.com/locations/karnataka/mangaluru/services/website-development-in-mangaluru.html"
                 >Website Development in Mangaluru</a
               ><a
@@ -2224,15 +2221,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/karnataka/mysuru/services/software-development-in-mysuru.html"
                 >Custom software development in Mysuru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/shivamogga/services/software-development-in-shivamogga.html"
-                >Custom software development in Shivamogga</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/tumakuru/services/software-development-in-tumakuru.html"
-                >Custom software development in Tumakuru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/udupi/services/software-development-in-udupi.html"
-                >Custom software development in Udupi</a
               >
             </div>
           </div>
@@ -2336,22 +2324,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/karnataka/mysuru/services/software-development-in-mysuru.html"
                   >Mysuru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/shivamogga/services/software-development-in-shivamogga.html"
-                  >Shivamogga</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/tumakuru/services/software-development-in-tumakuru.html"
-                  >Tumakuru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/udupi/services/software-development-in-udupi.html"
-                  >Udupi</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/vijayapura/services/software-development-in-vijayapura.html"
-                  >Vijayapura</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/ballari/services/software-development-in-ballari.html"
-                  >Ballari</a
-                >
+                ><li>Shivamogga</li><li>Tumakuru</li><li>Udupi</li><li>Vijayapura</li><li>Ballari</li>
               </ul>
             </div>
           </div>
@@ -2917,7 +2890,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

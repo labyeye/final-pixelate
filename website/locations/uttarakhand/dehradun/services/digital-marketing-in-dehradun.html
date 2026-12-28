@@ -1879,42 +1879,30 @@
               gap: 14px;
             "
           >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../haldwani/services/digital-marketing-in-haldwani.html"
-              >Digital Marketing in Haldwani</a
-            >
-            <a
+              >Digital Marketing in Haldwani</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../rudrapur/services/digital-marketing-in-rudrapur.html"
-              >Digital Marketing in Rudrapur</a
-            >
-            <a
+              >Digital Marketing in Rudrapur</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../haridwar/services/digital-marketing-in-haridwar.html"
-              >Digital Marketing in Haridwar</a
-            >
-            <a
+              >Digital Marketing in Haridwar</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../roorkee/services/digital-marketing-in-roorkee.html"
-              >Digital Marketing in Roorkee</a
-            >
-            <a
+              >Digital Marketing in Roorkee</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../kashipur/services/digital-marketing-in-kashipur.html"
-              >Digital Marketing in Kashipur</a
-            >
-            <a
+              >Digital Marketing in Kashipur</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../rishikesh/services/digital-marketing-in-rishikesh.html"
-              >Digital Marketing in Rishikesh</a
-            >
+              >Digital Marketing in Rishikesh</div>
           </div>
         </div>
       </section>
@@ -1947,25 +1935,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/haldwani/services/digital-marketing-in-haldwani.html"
-                  >Haldwani</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/haridwar/services/digital-marketing-in-haridwar.html"
-                  >Haridwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/kashipur/services/digital-marketing-in-kashipur.html"
-                  >Kashipur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/kotdwar/services/digital-marketing-in-kotdwar.html"
-                  >Kotdwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/mussoorie/services/digital-marketing-in-mussoorie.html"
-                  >Mussoorie</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/nainital/services/digital-marketing-in-nainital.html"
-                  >Nainital</a
-                >
+                <li>Haldwani</li><li>Haridwar</li><li>Kashipur</li><li>Kotdwar</li><li>Mussoorie</li><li>Nainital</li>
               </ul>
             </div>
           </div>
@@ -2488,7 +2458,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

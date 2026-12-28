@@ -1890,7 +1890,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2168,9 +2168,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/kerala/kochi.html"
-                >Website Development Agency in Kochi</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/kerala/kochi/services/website-development-in-kochi.html"
                 >Website Development in Kochi</a
               ><a
@@ -2218,18 +2216,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/kerala/kochi/products/lead-management-software-in-kochi.html"
                 >Lead Management Software in Kochi</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kollam/services/software-development-in-kollam.html"
-                >Custom software development in Kollam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kottayam/services/software-development-in-kottayam.html"
-                >Custom software development in Kottayam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kozhikode/services/software-development-in-kozhikode.html"
-                >Custom software development in Kozhikode</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/malappuram/services/software-development-in-malappuram.html"
-                >Custom software development in Malappuram</a
               >
             </div>
           </div>
@@ -2329,22 +2315,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/kerala/kollam/services/software-development-in-kollam.html"
-                  >Kollam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kottayam/services/software-development-in-kottayam.html"
-                  >Kottayam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kozhikode/services/software-development-in-kozhikode.html"
-                  >Kozhikode</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/malappuram/services/software-development-in-malappuram.html"
-                  >Malappuram</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/palakkad/services/software-development-in-palakkad.html"
-                  >Palakkad</a
-                ><a
+                <li>Kollam</li><li>Kottayam</li><li>Kozhikode</li><li>Malappuram</li><li>Palakkad</li><a
                   href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/services/software-development-in-thiruvananthapuram.html"
                   >Thiruvananthapuram</a
                 >
@@ -2913,7 +2884,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

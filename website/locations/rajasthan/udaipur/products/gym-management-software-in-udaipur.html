@@ -1592,9 +1592,6 @@
             <h3>Related services in Udaipur</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/rajasthan/udaipur.html"
-                >Website Development Agency in Udaipur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/udaipur/services/website-development-in-udaipur.html"
                 >Website Development in Udaipur</a
               ><a
@@ -1650,25 +1647,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/rajasthan/ajmer/products/gym-management-software-in-ajmer.html"
-                  >Ajmer</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/alwar/products/gym-management-software-in-alwar.html"
-                  >Alwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/bharatpur/products/gym-management-software-in-bharatpur.html"
-                  >Bharatpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/bhilwara/products/gym-management-software-in-bhilwara.html"
-                  >Bhilwara</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/bikaner/products/gym-management-software-in-bikaner.html"
-                  >Bikaner</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/chittorgarh/products/gym-management-software-in-chittorgarh.html"
-                  >Chittorgarh</a
-                >
+                <li>Ajmer</li><li>Alwar</li><li>Bharatpur</li><li>Bhilwara</li><li>Bikaner</li><li>Chittorgarh</li>
               </ul>
             </div>
           </div>
@@ -2365,7 +2344,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

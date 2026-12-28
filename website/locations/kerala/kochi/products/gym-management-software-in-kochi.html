@@ -1307,9 +1307,7 @@
           <div class="vg-sub">
             <h3>Related services in Kochi</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/kerala/kochi.html"
-                >Website Development Agency in Kochi</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/kerala/kochi/services/website-development-in-kochi.html"
                 >Website Development in Kochi</a
               ><a
@@ -1364,22 +1362,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/kerala/kollam/products/gym-management-software-in-kollam.html"
-                  >Kollam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kottayam/products/gym-management-software-in-kottayam.html"
-                  >Kottayam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kozhikode/products/gym-management-software-in-kozhikode.html"
-                  >Kozhikode</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/malappuram/products/gym-management-software-in-malappuram.html"
-                  >Malappuram</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/palakkad/products/gym-management-software-in-palakkad.html"
-                  >Palakkad</a
-                ><a
+                <li>Kollam</li><li>Kottayam</li><li>Kozhikode</li><li>Malappuram</li><li>Palakkad</li><a
                   href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/products/gym-management-software-in-thiruvananthapuram.html"
                   >Thiruvananthapuram</a
                 >
@@ -2075,7 +2058,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

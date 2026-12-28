@@ -1851,9 +1851,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/kerala/thiruvananthapuram.html"
-                >Website Development Agency in Thiruvananthapuram</a
-              ><a
                 href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/services/website-development-in-thiruvananthapuram.html"
                 >Website Development in Thiruvananthapuram</a
               ><a
@@ -1901,18 +1898,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/products/lead-management-software-in-thiruvananthapuram.html"
                 >Lead Management Software in Thiruvananthapuram</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/thrissur/services/website-hosting-maintenance-in-thrissur.html"
-                >Website hosting and maintenance in Thrissur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/alappuzha/services/website-hosting-maintenance-in-alappuzha.html"
-                >Website hosting and maintenance in Alappuzha</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/idukki/services/website-hosting-maintenance-in-idukki.html"
-                >Website hosting and maintenance in Idukki</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kannur/services/website-hosting-maintenance-in-kannur.html"
-                >Website hosting and maintenance in Kannur</a
               >
             </div>
           </div>
@@ -2008,22 +1993,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/kerala/thrissur/services/website-hosting-maintenance-in-thrissur.html"
-                  >Thrissur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/alappuzha/services/website-hosting-maintenance-in-alappuzha.html"
-                  >Alappuzha</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/idukki/services/website-hosting-maintenance-in-idukki.html"
-                  >Idukki</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kannur/services/website-hosting-maintenance-in-kannur.html"
-                  >Kannur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kasaragod/services/website-hosting-maintenance-in-kasaragod.html"
-                  >Kasaragod</a
-                ><a
+                <li>Thrissur</li><li>Alappuzha</li><li>Idukki</li><li>Kannur</li><li>Kasaragod</li><a
                   href="https://www.pixelatenest.com/locations/kerala/kochi/services/website-hosting-maintenance-in-kochi.html"
                   >Kochi</a
                 >
@@ -2592,7 +2562,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

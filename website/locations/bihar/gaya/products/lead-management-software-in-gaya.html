@@ -2203,9 +2203,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/bihar/gaya.html"
-                >Website Development Agency in Gaya</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/bihar/gaya/services/website-development-in-gaya.html"
                 >Website Development in Gaya</a
               ><a
@@ -2253,12 +2251,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/gaya/products/transport-management-software-in-gaya.html"
                 >Transport Management Software in Gaya</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/hajipur/products/lead-management-software-in-hajipur.html"
-                >Lead management software (crm) in Hajipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/jehanabad/products/lead-management-software-in-jehanabad.html"
-                >Lead management software (crm) in Jehanabad</a
               >
             </div>
           </div>
@@ -2502,30 +2494,15 @@
               </p>
               <h3>Lead management software in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/jehanabad/products/lead-management-software-in-jehanabad.html"
-                    >Jehanabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/bihar-sharif/products/lead-management-software-in-bihar-sharif.html"
-                    >Bihar Sharif</a
-                  >
-                </li>
+                <li>Jehanabad</li>
+                <li>Bihar Sharif</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/patna/products/lead-management-software-in-patna.html"
                     >Patna</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/sasaram/products/lead-management-software-in-sasaram.html"
-                    >Sasaram</a
-                  >
-                </li>
+                <li>Sasaram</li>
               </ul>
             </div>
           </div>
@@ -3291,7 +3268,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
 import { getCollection } from "@/lib/services";
 import { handleQuotationReply } from "@/lib/quotation-reply";
+import { handleFeedbackReply } from "@/lib/client-feedback";
 
 interface WAStatusError {
   code: number;
@@ -318,6 +319,9 @@ async function handleInboundMessage(
   if (msg.context?.id) {
     await handleQuotationReply(msg.from, inboundText(msg), msg.context.id).catch((e) =>
       console.error("[WA Webhook] quotation reply failed:", e),
+    );
+    await handleFeedbackReply(msg.from, inboundText(msg), msg.context.id).catch((e) =>
+      console.error("[WA Webhook] feedback reply failed:", e),
     );
   }
 

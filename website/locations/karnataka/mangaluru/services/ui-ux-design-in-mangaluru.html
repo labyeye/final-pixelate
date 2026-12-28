@@ -1850,9 +1850,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/karnataka/mangaluru.html"
-                >Website Development Agency in Mangaluru</a
-              ><a
                 href="https://www.pixelatenest.com/locations/karnataka/mangaluru/services/website-development-in-mangaluru.html"
                 >Website Development in Mangaluru</a
               ><a
@@ -1903,15 +1900,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/karnataka/mysuru/services/ui-ux-design-in-mysuru.html"
                 >Ui/ux design and branding in Mysuru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/shivamogga/services/ui-ux-design-in-shivamogga.html"
-                >Ui/ux design and branding in Shivamogga</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/tumakuru/services/ui-ux-design-in-tumakuru.html"
-                >Ui/ux design and branding in Tumakuru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/udupi/services/ui-ux-design-in-udupi.html"
-                >Ui/ux design and branding in Udupi</a
               >
             </div>
           </div>
@@ -2007,22 +1995,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/karnataka/mysuru/services/ui-ux-design-in-mysuru.html"
                   >Mysuru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/shivamogga/services/ui-ux-design-in-shivamogga.html"
-                  >Shivamogga</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/tumakuru/services/ui-ux-design-in-tumakuru.html"
-                  >Tumakuru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/udupi/services/ui-ux-design-in-udupi.html"
-                  >Udupi</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/vijayapura/services/ui-ux-design-in-vijayapura.html"
-                  >Vijayapura</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/ballari/services/ui-ux-design-in-ballari.html"
-                  >Ballari</a
-                >
+                ><li>Shivamogga</li><li>Tumakuru</li><li>Udupi</li><li>Vijayapura</li><li>Ballari</li>
               </ul>
             </div>
           </div>
@@ -2588,7 +2561,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

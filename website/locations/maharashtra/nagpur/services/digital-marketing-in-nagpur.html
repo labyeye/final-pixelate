@@ -1919,9 +1919,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/maharashtra/nagpur.html"
-                >Website Development Agency in Nagpur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/nagpur/services/website-development-in-nagpur.html"
                 >Website Development in Nagpur</a
               ><a
@@ -1970,17 +1967,11 @@
                 href="https://www.pixelatenest.com/locations/maharashtra/nagpur/products/lead-management-software-in-nagpur.html"
                 >Lead Management Software in Nagpur</a
               ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/nanded/services/digital-marketing-in-nanded.html"
-                >Digital marketing in Nanded</a
-              ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/nashik/services/digital-marketing-in-nashik.html"
                 >Digital marketing in Nashik</a
               ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/pune/services/digital-marketing-in-pune.html"
                 >Digital marketing in Pune</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/ratnagiri/services/digital-marketing-in-ratnagiri.html"
-                >Digital marketing in Ratnagiri</a
               >
             </div>
           </div>
@@ -2086,24 +2077,18 @@
               href="../../nashik/services/digital-marketing-in-nashik.html"
               >Digital Marketing in Nashik</a
             >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../aurangabad/services/digital-marketing-in-aurangabad.html"
-              >Digital Marketing in Aurangabad</a
-            >
-            <a
+              >Digital Marketing in Aurangabad</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../solapur/services/digital-marketing-in-solapur.html"
-              >Digital Marketing in Solapur</a
-            >
-            <a
+              >Digital Marketing in Solapur</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../kolhapur/services/digital-marketing-in-kolhapur.html"
-              >Digital Marketing in Kolhapur</a
-            >
+              >Digital Marketing in Kolhapur</div>
           </div>
         </div>
       </section>
@@ -2172,36 +2157,11 @@
               </ul>
               <h3>Digital marketing in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/amravati/services/digital-marketing-in-amravati.html"
-                    >Amravati</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/akola/services/digital-marketing-in-akola.html"
-                    >Akola</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/nanded/services/digital-marketing-in-nanded.html"
-                    >Nanded</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/aurangabad/services/digital-marketing-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/jalgaon/services/digital-marketing-in-jalgaon.html"
-                    >Jalgaon</a
-                  >
-                </li>
+                <li>Amravati</li>
+                <li>Akola</li>
+                <li>Nanded</li>
+                <li>Aurangabad</li>
+                <li>Jalgaon</li>
               </ul>
             </div>
           </div>
@@ -2742,7 +2702,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

@@ -1592,9 +1592,6 @@
             <h3>Related services in Raipur</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/chhattisgarh/raipur.html"
-                >Website Development Agency in Raipur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/chhattisgarh/raipur/services/website-development-in-raipur.html"
                 >Website Development in Raipur</a
               ><a
@@ -1650,25 +1647,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/rajnandgaon/products/gym-management-software-in-rajnandgaon.html"
-                  >Rajnandgaon</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/ambikapur/products/gym-management-software-in-ambikapur.html"
-                  >Ambikapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/bhilai/products/gym-management-software-in-bhilai.html"
-                  >Bhilai</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/bilaspur/products/gym-management-software-in-bilaspur.html"
-                  >Bilaspur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/dhamtari/products/gym-management-software-in-dhamtari.html"
-                  >Dhamtari</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/durg/products/gym-management-software-in-durg.html"
-                  >Durg</a
-                >
+                <li>Rajnandgaon</li><li>Ambikapur</li><li>Bhilai</li><li>Bilaspur</li><li>Dhamtari</li><li>Durg</li>
               </ul>
             </div>
           </div>
@@ -2363,7 +2342,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

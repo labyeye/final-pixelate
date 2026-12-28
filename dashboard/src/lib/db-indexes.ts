@@ -92,6 +92,7 @@ export function ensureDbIndexes(db: Db): void {
     { collection: "portal_passes", index: { codeHash: 1 } },
     // WhatsApp: the webhook looks up every message by its id
     { collection: "whatsapp_messages", index: { messageId: 1 } },
+    { collection: "whatsapp_messages", index: { quotationId: 1 } },
     { collection: "whatsapp_messages", index: { phone: 1, timestamp: 1 } },
     { collection: "whatsapp_messages", index: { timestamp: -1 } },
     { collection: "whatsapp_messages", index: { campaignId: 1, status: 1 } },

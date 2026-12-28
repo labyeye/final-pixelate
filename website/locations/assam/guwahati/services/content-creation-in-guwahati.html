@@ -2402,9 +2402,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/assam/guwahati.html"
-                >Website Development Agency in Guwahati</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/assam/guwahati/services/website-development-in-guwahati.html"
                 >Website Development in Guwahati</a
               ><a
@@ -2452,18 +2450,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/assam/guwahati/products/lead-management-software-in-guwahati.html"
                 >Lead Management Software in Guwahati</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/jorhat/services/content-creation-in-jorhat.html"
-                >Video production and editing in Jorhat</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/nagaon/services/content-creation-in-nagaon.html"
-                >Video production and editing in Nagaon</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/north-lakhimpur/services/content-creation-in-north-lakhimpur.html"
-                >Video production and editing in North Lakhimpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/silchar/services/content-creation-in-silchar.html"
-                >Video production and editing in Silchar</a
               >
             </div>
           </div>
@@ -2558,25 +2544,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/assam/jorhat/services/content-creation-in-jorhat.html"
-                  >Jorhat</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/nagaon/services/content-creation-in-nagaon.html"
-                  >Nagaon</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/north-lakhimpur/services/content-creation-in-north-lakhimpur.html"
-                  >North Lakhimpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/silchar/services/content-creation-in-silchar.html"
-                  >Silchar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/sivasagar/services/content-creation-in-sivasagar.html"
-                  >Sivasagar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/tezpur/services/content-creation-in-tezpur.html"
-                  >Tezpur</a
-                >
+                <li>Jorhat</li><li>Nagaon</li><li>North Lakhimpur</li><li>Silchar</li><li>Sivasagar</li><li>Tezpur</li>
               </ul>
             </div>
           </div>
@@ -3141,7 +3109,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3198,7 +3166,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

@@ -5,7 +5,7 @@ R.c("server/chunks/c729b_next_064dfbbb._.js")
 R.c("server/chunks/[root-of-the-server]__449ef85d._.js")
 R.c("server/chunks/c729b_b8117980._.js")
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_6ecf9822._.js")
-R.c("server/chunks/[root-of-the-server]__838eebf5._.js")
+R.c("server/chunks/[root-of-the-server]__f2eeeae7._.js")
 R.c("server/chunks/333bf__next-internal_server_app_api_work-gallery_[id]_route_actions_1b21680f.js")
 R.m(650369)
 module.exports=R.m(650369).exports

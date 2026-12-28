@@ -2100,9 +2100,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/andhra-pradesh/visakhapatnam.html"
-                >Website Development Agency in Visakhapatnam</a
-              ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/website-development-in-visakhapatnam.html"
                 >Website Development in Visakhapatnam</a
               ><a
@@ -2150,18 +2147,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/products/lead-management-software-in-visakhapatnam.html"
                 >Lead Management Software in Visakhapatnam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/products/attendance-management-software-in-anantapur.html"
-                >Attendance and hr management software in Anantapur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/products/attendance-management-software-in-chittoor.html"
-                >Attendance and hr management software in Chittoor</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/products/attendance-management-software-in-eluru.html"
-                >Attendance and hr management software in Eluru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/guntur/products/attendance-management-software-in-guntur.html"
-                >Attendance and hr management software in Guntur</a
               >
             </div>
           </div>
@@ -2197,25 +2182,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/products/attendance-management-software-in-anantapur.html"
-                  >Anantapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/products/attendance-management-software-in-chittoor.html"
-                  >Chittoor</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/products/attendance-management-software-in-eluru.html"
-                  >Eluru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/guntur/products/attendance-management-software-in-guntur.html"
-                  >Guntur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/kadapa/products/attendance-management-software-in-kadapa.html"
-                  >Kadapa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/kakinada/products/attendance-management-software-in-kakinada.html"
-                  >Kakinada</a
-                >
+                <li>Anantapur</li><li>Chittoor</li><li>Eluru</li><li>Guntur</li><li>Kadapa</li><li>Kakinada</li>
               </ul>
             </div>
           </div>
@@ -2263,12 +2230,7 @@
                 cities:
               </p>
               <ul class="lc-chips">
-                <li>
-                  <a
-                    href="../../tirupati/products/attendance-management-software-in-tirupati.html"
-                    >Tirupati</a
-                  >
-                </li>
+                <li>Tirupati</li>
                 <li>
                   <a
                     href="../../vijayawada/products/attendance-management-software-in-vijayawada.html"
@@ -3087,7 +3049,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

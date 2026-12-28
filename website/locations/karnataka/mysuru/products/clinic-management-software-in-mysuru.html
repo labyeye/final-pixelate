@@ -2144,9 +2144,6 @@
             <h3>Related services in Mysuru</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/karnataka/mysuru.html"
-                >Website Development Agency in Mysuru</a
-              ><a
                 href="https://www.pixelatenest.com/locations/karnataka/mysuru/services/website-development-in-mysuru.html"
                 >Website Development in Mysuru</a
               ><a
@@ -2202,25 +2199,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/karnataka/shivamogga/products/clinic-management-software-in-shivamogga.html"
-                  >Shivamogga</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/tumakuru/products/clinic-management-software-in-tumakuru.html"
-                  >Tumakuru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/udupi/products/clinic-management-software-in-udupi.html"
-                  >Udupi</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/vijayapura/products/clinic-management-software-in-vijayapura.html"
-                  >Vijayapura</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/ballari/products/clinic-management-software-in-ballari.html"
-                  >Ballari</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/belagavi/products/clinic-management-software-in-belagavi.html"
-                  >Belagavi</a
-                >
+                <li>Shivamogga</li><li>Tumakuru</li><li>Udupi</li><li>Vijayapura</li><li>Ballari</li><li>Belagavi</li>
               </ul>
             </div>
           </div>
@@ -2973,7 +2952,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

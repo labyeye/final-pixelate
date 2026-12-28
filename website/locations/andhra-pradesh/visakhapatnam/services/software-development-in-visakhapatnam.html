@@ -1891,7 +1891,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2170,9 +2170,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/andhra-pradesh/visakhapatnam.html"
-                >Website Development Agency in Visakhapatnam</a
-              ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/website-development-in-visakhapatnam.html"
                 >Website Development in Visakhapatnam</a
               ><a
@@ -2220,18 +2217,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/products/lead-management-software-in-visakhapatnam.html"
                 >Lead Management Software in Visakhapatnam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/services/software-development-in-anantapur.html"
-                >Custom software development in Anantapur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/services/software-development-in-chittoor.html"
-                >Custom software development in Chittoor</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/services/software-development-in-eluru.html"
-                >Custom software development in Eluru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/guntur/services/software-development-in-guntur.html"
-                >Custom software development in Guntur</a
               >
             </div>
           </div>
@@ -2333,25 +2318,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/services/software-development-in-anantapur.html"
-                  >Anantapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/services/software-development-in-chittoor.html"
-                  >Chittoor</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/services/software-development-in-eluru.html"
-                  >Eluru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/guntur/services/software-development-in-guntur.html"
-                  >Guntur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/kadapa/services/software-development-in-kadapa.html"
-                  >Kadapa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/kakinada/services/software-development-in-kakinada.html"
-                  >Kakinada</a
-                >
+                <li>Anantapur</li><li>Chittoor</li><li>Eluru</li><li>Guntur</li><li>Kadapa</li><li>Kakinada</li>
               </ul>
             </div>
           </div>
@@ -2917,7 +2884,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

@@ -863,6 +863,12 @@
       "namedRegex": "^/api/change\\-log(?:/)?$"
     },
     {
+      "page": "/api/client-feedback",
+      "regex": "^/api/client\\-feedback(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/client\\-feedback(?:/)?$"
+    },
+    {
       "page": "/api/clients",
       "regex": "^/api/clients(?:/)?$",
       "routeKeys": {},
@@ -1011,6 +1017,12 @@
       "regex": "^/api/google/connect(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/google/connect(?:/)?$"
+    },
+    {
+      "page": "/api/hour-packs",
+      "regex": "^/api/hour\\-packs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/hour\\-packs(?:/)?$"
     },
     {
       "page": "/api/hrms/support-tickets",
@@ -1293,6 +1305,12 @@
       "regex": "^/api/reels(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/reels(?:/)?$"
+    },
+    {
+      "page": "/api/reminders",
+      "regex": "^/api/reminders(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/reminders(?:/)?$"
     },
     {
       "page": "/api/reports",
@@ -1743,6 +1761,12 @@
       "regex": "^/expenses(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/expenses(?:/)?$"
+    },
+    {
+      "page": "/hour-packs",
+      "regex": "^/hour\\-packs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hour\\-packs(?:/)?$"
     },
     {
       "page": "/inventory",

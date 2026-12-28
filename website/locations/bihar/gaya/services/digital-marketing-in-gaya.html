@@ -1895,9 +1895,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/bihar/gaya.html"
-                >Website Development Agency in Gaya</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/bihar/gaya/services/website-development-in-gaya.html"
                 >Website Development in Gaya</a
               ><a
@@ -1945,18 +1943,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/gaya/products/lead-management-software-in-gaya.html"
                 >Lead Management Software in Gaya</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/gopalganj/services/digital-marketing-in-gopalganj.html"
-                >Digital marketing in Gopalganj</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/hajipur/services/digital-marketing-in-hajipur.html"
-                >Digital marketing in Hajipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/jamui/services/digital-marketing-in-jamui.html"
-                >Digital marketing in Jamui</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/jehanabad/services/digital-marketing-in-jehanabad.html"
-                >Digital marketing in Jehanabad</a
               >
             </div>
           </div>
@@ -2043,42 +2029,30 @@
               gap: 14px;
             "
           >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../gopalganj/services/digital-marketing-in-gopalganj.html"
-              >Digital Marketing in Gopalganj</a
-            >
-            <a
+              >Digital Marketing in Gopalganj</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../darbhanga/services/digital-marketing-in-darbhanga.html"
-              >Digital Marketing in Darbhanga</a
-            >
-            <a
+              >Digital Marketing in Darbhanga</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../hajipur/services/digital-marketing-in-hajipur.html"
-              >Digital Marketing in Hajipur</a
-            >
-            <a
+              >Digital Marketing in Hajipur</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../chhapra/services/digital-marketing-in-chhapra.html"
-              >Digital Marketing in Chhapra</a
-            >
-            <a
+              >Digital Marketing in Chhapra</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../jamui/services/digital-marketing-in-jamui.html"
-              >Digital Marketing in Jamui</a
-            >
-            <a
+              >Digital Marketing in Jamui</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../buxar/services/digital-marketing-in-buxar.html"
-              >Digital Marketing in Buxar</a
-            >
+              >Digital Marketing in Buxar</div>
           </div>
         </div>
       </section>
@@ -2171,42 +2145,17 @@
               </p>
               <h3>Digital marketing in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/jehanabad/services/digital-marketing-in-jehanabad.html"
-                    >Jehanabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/aurangabad/services/digital-marketing-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/nawada/services/digital-marketing-in-nawada.html"
-                    >Nawada</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/bihar-sharif/services/digital-marketing-in-bihar-sharif.html"
-                    >Bihar Sharif</a
-                  >
-                </li>
+                <li>Jehanabad</li>
+                <li>Aurangabad</li>
+                <li>Nawada</li>
+                <li>Bihar Sharif</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/patna/services/digital-marketing-in-patna.html"
                     >Patna</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/sasaram/services/digital-marketing-in-sasaram.html"
-                    >Sasaram</a
-                  >
-                </li>
+                <li>Sasaram</li>
               </ul>
             </div>
           </div>
@@ -2753,7 +2702,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

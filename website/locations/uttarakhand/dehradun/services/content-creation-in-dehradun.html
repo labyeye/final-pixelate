@@ -2374,25 +2374,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/haldwani/services/content-creation-in-haldwani.html"
-                  >Haldwani</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/haridwar/services/content-creation-in-haridwar.html"
-                  >Haridwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/kashipur/services/content-creation-in-kashipur.html"
-                  >Kashipur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/kotdwar/services/content-creation-in-kotdwar.html"
-                  >Kotdwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/mussoorie/services/content-creation-in-mussoorie.html"
-                  >Mussoorie</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/nainital/services/content-creation-in-nainital.html"
-                  >Nainital</a
-                >
+                <li>Haldwani</li><li>Haridwar</li><li>Kashipur</li><li>Kotdwar</li><li>Mussoorie</li><li>Nainital</li>
               </ul>
             </div>
           </div>
@@ -2957,7 +2939,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3014,7 +2996,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

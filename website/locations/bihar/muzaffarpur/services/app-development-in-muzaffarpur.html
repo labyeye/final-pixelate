@@ -1828,7 +1828,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2052,7 +2052,7 @@
           async function fetchAndRender(grid, isBackground = false) {
             try {
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 {
                   cache: "no-cache",
                 },
@@ -2404,17 +2404,14 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/bihar/muzaffarpur.html"
-                >Website Development Agency in Muzaffarpur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/website-development-in-muzaffarpur.html"
-                >Website Development in Muzaffarpur</a
+                >Website Design Company in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/software-development-in-muzaffarpur.html"
-                >Software Development in Muzaffarpur</a
+                >Software Company in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/digital-marketing-in-muzaffarpur.html"
-                >Digital Marketing &amp; SEO in Muzaffarpur</a
+                >Digital Marketing Agency in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/content-creation-in-muzaffarpur.html"
                 >Video Production in Muzaffarpur</a
@@ -2455,17 +2452,8 @@
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/products/lead-management-software-in-muzaffarpur.html"
                 >Lead Management Software in Muzaffarpur</a
               ><a
-                href="https://www.pixelatenest.com/locations/bihar/nawada/services/app-development-in-nawada.html"
-                >Mobile app development in Nawada</a
-              ><a
                 href="https://www.pixelatenest.com/locations/bihar/patna/services/app-development-in-patna.html"
                 >Mobile app development in Patna</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/purnia/services/app-development-in-purnia.html"
-                >Mobile app development in Purnia</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/saharsa/services/app-development-in-saharsa.html"
-                >Mobile app development in Saharsa</a
               >
             </div>
           </div>
@@ -2623,42 +2611,12 @@
               </p>
               <h3>App development in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/hajipur/services/app-development-in-hajipur.html"
-                    >Hajipur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/sitamarhi/services/app-development-in-sitamarhi.html"
-                    >Sitamarhi</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/darbhanga/services/app-development-in-darbhanga.html"
-                    >Darbhanga</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/samastipur/services/app-development-in-samastipur.html"
-                    >Samastipur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/motihari/services/app-development-in-motihari.html"
-                    >Motihari</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/sheohar/services/app-development-in-sheohar.html"
-                    >Sheohar</a
-                  >
-                </li>
+                <li>Hajipur</li>
+                <li>Sitamarhi</li>
+                <li>Darbhanga</li>
+                <li>Samastipur</li>
+                <li>Motihari</li>
+                <li>Sheohar</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/patna/services/app-development-in-patna.html"
@@ -3081,22 +3039,6 @@
           node.textContent = state;
         });
 
-        const titleNode = document.getElementById("meta-title");
-        if (titleNode) {
-          titleNode.textContent =
-            "App Development in " + city + " | Pixelate Nest";
-          document.title = titleNode.textContent;
-        }
-
-        const descNode = document.getElementById("meta-description");
-        if (descNode) {
-          descNode.setAttribute(
-            "content",
-            "Pixelate Nest delivers app development in " +
-              city +
-              ", tailored to your business goals with measurable results.",
-          );
-        }
       })();
     </script>
 
@@ -3253,7 +3195,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

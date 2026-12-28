@@ -53,12 +53,15 @@ module.exports = mod;
  * - Range slice (`rangeSliceByNumber`): O(log n + k) where k is number of matching items.
  * - `RingBuffer`: O(1) push/evict circular buffer (avoids O(n) Array.shift()).
  * - `topK`: O(n log k) binary min-heap extraction (beats O(n log n) full sort for small k).
+ * - `SearchIndex`: O(log n + k) "contains" text search (used by every search box through `useSearch`).
  * - `LruCache`: O(1) get/set with TTL eviction via Map insertion order.
  */ __turbopack_context__.s([
     "LruCache",
     ()=>LruCache,
     "RingBuffer",
     ()=>RingBuffer,
+    "SearchIndex",
+    ()=>SearchIndex,
     "binarySearchBy",
     ()=>binarySearchBy,
     "buildIndexMap",
@@ -252,6 +255,79 @@ class LruCache {
     }
     clear() {
         this.store.clear();
+    }
+}
+class SearchIndex {
+    items;
+    texts;
+    suffixes;
+    /** Row numbers holding each suffix, same order as `suffixes`. */ rowsOf;
+    constructor(items, textOf){
+        this.items = items;
+        this.texts = items.map((item)=>textOf(item).toLowerCase());
+        const wordRows = new Map();
+        this.texts.forEach((text, row)=>{
+            for (const word of new Set(text.split(/\s+/))){
+                if (!word) continue;
+                const rows = wordRows.get(word);
+                if (rows) rows.push(row);
+                else wordRows.set(word, [
+                    row
+                ]);
+            }
+        });
+        const bySuffix = new Map();
+        for (const [word, rows] of wordRows){
+            for(let i = 0; i < word.length; i++){
+                const suffix = word.slice(i);
+                const lists = bySuffix.get(suffix);
+                if (lists) lists.push(rows);
+                else bySuffix.set(suffix, [
+                    rows
+                ]);
+            }
+        }
+        this.suffixes = [
+            ...bySuffix.keys()
+        ].sort();
+        this.rowsOf = this.suffixes.map((s)=>{
+            const lists = bySuffix.get(s);
+            return lists.length === 1 ? lists[0] : lists.flat();
+        });
+    }
+    /** First suffix from `lo` on for which `before` is false. O(log n). */ firstNot(lo, before) {
+        let hi = this.suffixes.length;
+        while(lo < hi){
+            const mid = lo + hi >>> 1;
+            if (before(this.suffixes[mid])) lo = mid + 1;
+            else hi = mid;
+        }
+        return lo;
+    }
+    rowsWith(word) {
+        const start = this.firstNot(0, (s)=>s < word);
+        const end = this.firstNot(start, (s)=>s.startsWith(word));
+        const rows = new Set();
+        for(let i = start; i < end; i++)for (const row of this.rowsOf[i])rows.add(row);
+        return rows;
+    }
+    /** Matching items in their original order. An empty query matches everything. */ search(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return [
+            ...this.items
+        ];
+        const words = q.split(/\s+/);
+        let rows = this.rowsWith(words[0]);
+        for(let i = 1; i < words.length && rows.size; i++){
+            const next = this.rowsWith(words[i]);
+            if (next.size < rows.size) rows = next;
+        }
+        let found = [
+            ...rows
+        ];
+        // Several words: they must also stand together, exactly as typed.
+        if (words.length > 1) found = found.filter((row)=>this.texts[row].includes(q));
+        return found.sort((a, b)=>a - b).map((row)=>this.items[row]);
     }
 }
 }),
@@ -458,7 +534,8 @@ function ensureDbIndexes(db) {
             collection: "expenses",
             index: {
                 date: -1,
-                createdAt: -1
+                createdAt: -1,
+                _id: -1
             }
         },
         {
@@ -636,14 +713,16 @@ function ensureDbIndexes(db) {
         {
             collection: "tasks",
             index: {
-                createdAt: -1
+                createdAt: -1,
+                _id: -1
             }
         },
         {
             collection: "tasks",
             index: {
                 assigneeId: 1,
-                createdAt: -1
+                createdAt: -1,
+                _id: -1
             }
         },
         {
@@ -921,6 +1000,12 @@ function ensureDbIndexes(db) {
         {
             collection: "whatsapp_messages",
             index: {
+                quotationId: 1
+            }
+        },
+        {
+            collection: "whatsapp_messages",
+            index: {
                 phone: 1,
                 timestamp: 1
             }
@@ -1012,7 +1097,153 @@ function ensureDbIndexes(db) {
                 clientId: 1,
                 scheduledAt: 1
             }
-        }
+        },
+        // Older records are looked up by their own `id`
+        ...[
+            "clients",
+            "users",
+            "projects",
+            "invoices",
+            "quotations",
+            "supportTickets",
+            "inventory",
+            "tasks",
+            "services"
+        ].map((collection)=>({
+                collection,
+                index: {
+                    id: 1
+                }
+            })),
+        {
+            collection: "inventory",
+            index: {
+                itemName: 1
+            }
+        },
+        {
+            collection: "erp_events",
+            index: {
+                type: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                "paymentHistory.receiptNo": 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                whatsapp_sent_at: -1
+            }
+        },
+        {
+            collection: "payment_proofs",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "retainers",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "milestones",
+            index: {
+                projectId: 1,
+                kind: 1,
+                order: 1
+            }
+        },
+        {
+            collection: "users",
+            index: {
+                "passkeys.id": 1
+            }
+        },
+        {
+            collection: "socialMediaAccounts",
+            index: {
+                clientId: 1,
+                platform: 1
+            }
+        },
+        {
+            collection: "ad_campaigns",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "account_deletions",
+            index: {
+                product: 1,
+                state: 1,
+                purgeAt: 1
+            }
+        },
+        {
+            collection: "agreements",
+            index: {
+                seq: -1
+            }
+        },
+        {
+            collection: "aboutTeam",
+            index: {
+                order: 1
+            }
+        },
+        {
+            collection: "brandLogos",
+            index: {
+                order: 1,
+                createdAt: 1
+            }
+        },
+        {
+            collection: "goals",
+            index: {
+                period: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "sops",
+            index: {
+                updatedAt: -1
+            }
+        },
+        {
+            collection: "_trash",
+            index: {
+                deletedAt: -1
+            }
+        },
+        ...[
+            "campaigns",
+            "emi",
+            "social_plans",
+            "photoGalleries",
+            "portal_assets",
+            "portal_passes",
+            "onboardings",
+            "nda_approvals",
+            "brand_guides",
+            "whatsapp_templates"
+        ].map((collection)=>({
+                collection,
+                index: {
+                    createdAt: -1
+                }
+            }))
     ];
     Promise.allSettled(specs.map((s)=>db.collection(s.collection).createIndex(s.index, {
             background: true,
@@ -1083,8 +1314,24 @@ function ensureClientInitialized() {
         if (!uri) {
             return Promise.reject(new Error("MONGODB_URI is not defined."));
         }
-        client = new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["MongoClient"](uri);
-        clientPromise = client.connect();
+        // Without these limits a dead connection keeps every request waiting forever.
+        const c = new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["MongoClient"](uri, {
+            serverSelectionTimeoutMS: 8000,
+            connectTimeoutMS: 10000,
+            socketTimeoutMS: 45000
+        });
+        client = c;
+        clientPromise = c.connect().catch((e)=>{
+            // Forget the failed client so the next request connects again.
+            if (client === c) {
+                client = undefined;
+                clientPromise = undefined;
+                global._mongoClient = undefined;
+                global._mongoClientPromise = undefined;
+            }
+            c.close().catch(()=>{});
+            throw e;
+        });
         try {
             global._mongoClient = client;
             global._mongoClientPromise = clientPromise;
@@ -1204,12 +1451,16 @@ const __TURBOPACK__default__export__ = {
 "use strict";
 
 __turbopack_context__.s([
+    "getAboutTeam",
+    ()=>getAboutTeam,
     "getAgencySettings",
     ()=>getAgencySettings,
     "getModules",
     ()=>getModules,
     "getServiceList",
     ()=>getServiceList,
+    "getWhatsAppTemplates",
+    ()=>getWhatsAppTemplates,
     "invalidateCached",
     ()=>invalidateCached
 ]);
@@ -1223,7 +1474,9 @@ const TTL_SECONDS = 60;
 const CACHED = [
     "agencySettings",
     "modules",
-    "services"
+    "services",
+    "aboutTeam",
+    "whatsapp_templates"
 ];
 const tagOf = (collection)=>`db:${collection}`;
 const getAgencySettings = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$next$2f$cache$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["unstable_cache"])(async ()=>(await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["getDb"])()).collection("agencySettings").findOne({}), [
@@ -1254,6 +1507,26 @@ const getServiceList = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Deskt
 ], {
     tags: [
         tagOf("services")
+    ],
+    revalidate: TTL_SECONDS
+});
+const getAboutTeam = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$next$2f$cache$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["unstable_cache"])(async ()=>(await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["getDb"])()).collection("aboutTeam").find().sort({
+        order: 1
+    }).toArray(), [
+    "aboutTeam"
+], {
+    tags: [
+        tagOf("aboutTeam")
+    ],
+    revalidate: TTL_SECONDS
+});
+const getWhatsAppTemplates = (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$node_modules$2f$next$2f$cache$2e$js__$5b$app$2d$route$5d$__$28$ecmascript$29$__["unstable_cache"])(async ()=>(await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["getDb"])()).collection("whatsapp_templates").find().sort({
+        createdAt: -1
+    }).toArray(), [
+    "whatsapp_templates"
+], {
+    tags: [
+        tagOf("whatsapp_templates")
     ],
     revalidate: TTL_SECONDS
 });
@@ -1294,6 +1567,8 @@ __turbopack_context__.s([
     ()=>deleteInventory,
     "findById",
     ()=>findById,
+    "findManyByIds",
+    ()=>findManyByIds,
     "getClients",
     ()=>getClients,
     "getCollection",
@@ -1352,7 +1627,7 @@ async function getCollection(name) {
     const db = await (0, __TURBOPACK__imported__module__$5b$project$5d2f$Desktop$2f$Projects$2f$final$2d$pixelate$2f$dashboard$2f$src$2f$lib$2f$mongodb$2e$ts__$5b$app$2d$route$5d$__$28$ecmascript$29$__["getDb"])();
     return db.collection(name);
 }
-async function getClients(projection) {
+async function getClients(projection, { skip = 0, limit = 0 } = {}) {
     const col = await getCollection("clients");
     return col.find({}, {
         projection
@@ -1360,8 +1635,9 @@ async function getClients(projection) {
         locale: "en",
         strength: 2
     }).sort({
-        name: 1
-    }).toArray();
+        name: 1,
+        _id: 1
+    }).skip(skip).limit(limit).toArray();
 }
 async function createClient(client) {
     const col = await getCollection("clients");
@@ -1389,12 +1665,12 @@ async function createService(service) {
         _id: res.insertedId
     };
 }
-async function getInventory() {
+async function getInventory({ skip = 0, limit = 0 } = {}) {
     const col = await getCollection("inventory");
     return col.find().sort({
         createdAt: -1,
         _id: -1
-    }).toArray();
+    }).skip(skip).limit(limit).toArray();
 }
 async function createInventory(item) {
     const col = await getCollection("inventory");
@@ -1624,33 +1900,70 @@ async function permanentlyDestroyTrashItem(trashId) {
 }
 async function adjustInventoryQuantities(items, direction) {
     if (!Array.isArray(items) || items.length === 0) return;
-    const col = await getCollection("inventory");
+    // Total change per item first, then one bulk write. The new quantity is worked out inside the database, so two
+    // bookings saved at the same moment cannot overwrite each other.
+    const changes = new Map();
     for (const it of items){
-        try {
-            const id = it.inventoryId || it._id || it.id;
-            const qty = Number(it.quantity || 0);
-            if (!id || qty === 0) continue;
-            const hex24 = typeof id === "string" && /^[a-fA-F0-9]{24}$/.test(id);
-            const filter = hex24 ? {
-                _id: new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"](id)
-            } : {
-                id
-            };
-            const doc = await col.findOne(filter);
-            if (!doc) continue;
-            const current = Number(doc.quantityAvailable || 0);
-            const next = direction === "decrement" ? current - qty : current + qty;
-            const status = next > 0 ? "Available" : "Booked";
-            await col.updateOne(filter, {
-                $set: {
-                    quantityAvailable: next,
-                    status,
-                    updatedAt: new Date()
+        const id = it.inventoryId || it._id || it.id;
+        const qty = Number(it.quantity || 0);
+        if (!id || !qty) continue;
+        changes.set(String(id), (changes.get(String(id)) ?? 0) + (direction === "decrement" ? -qty : qty));
+    }
+    if (!changes.size) return;
+    try {
+        const col = await getCollection("inventory");
+        const current = {
+            $convert: {
+                input: "$quantityAvailable",
+                to: "double",
+                onError: 0,
+                onNull: 0
+            }
+        };
+        await col.bulkWrite([
+            ...changes
+        ].map(([id, change])=>({
+                updateOne: {
+                    filter: /^[a-fA-F0-9]{24}$/.test(id) ? {
+                        _id: new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"](id)
+                    } : {
+                        id
+                    },
+                    update: [
+                        {
+                            $set: {
+                                quantityAvailable: {
+                                    $add: [
+                                        current,
+                                        change
+                                    ]
+                                },
+                                updatedAt: new Date()
+                            }
+                        },
+                        {
+                            $set: {
+                                status: {
+                                    $cond: [
+                                        {
+                                            $gt: [
+                                                "$quantityAvailable",
+                                                0
+                                            ]
+                                        },
+                                        "Available",
+                                        "Booked"
+                                    ]
+                                }
+                            }
+                        }
+                    ]
                 }
-            });
-        } catch (e) {
-            console.error("Error adjusting inventory", e);
-        }
+            })), {
+            ordered: false
+        });
+    } catch (e) {
+        console.error("Error adjusting inventory", e);
     }
 }
 async function getTeamMembers() {
@@ -1744,6 +2057,35 @@ async function findById(collectionName, id) {
         id: id
     });
     return byCustomId;
+}
+async function findManyByIds(collectionName, ids) {
+    const wanted = [
+        ...new Set(ids.filter(Boolean).map(String))
+    ];
+    if (!wanted.length) return new Map();
+    const hex = wanted.filter((id)=>/^[a-fA-F0-9]{24}$/.test(id));
+    const col = await getCollection(collectionName);
+    const docs = await col.find({
+        $or: [
+            {
+                _id: {
+                    $in: [
+                        ...wanted,
+                        ...hex.map((id)=>new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"](id))
+                    ]
+                }
+            },
+            {
+                id: {
+                    $in: wanted
+                }
+            }
+        ]
+    }).toArray();
+    const byId = new Map();
+    for (const doc of docs)if (doc.id !== undefined) byId.set(String(doc.id), doc);
+    for (const doc of docs)byId.set(String(doc._id), doc); // _id wins, as in findById
+    return byId;
 }
 async function updateById(collectionName, id, update) {
     const col = await getCollection(collectionName);

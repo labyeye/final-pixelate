@@ -2095,9 +2095,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/madhya-pradesh/gwalior.html"
-                >Website Development Agency in Gwalior</a
-              ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/gwalior/services/website-development-in-gwalior.html"
                 >Website Development in Gwalior</a
               ><a
@@ -2148,15 +2145,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/products/attendance-management-software-in-indore.html"
                 >Attendance and hr management software in Indore</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/products/attendance-management-software-in-jabalpur.html"
-                >Attendance and hr management software in Jabalpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/products/attendance-management-software-in-katni.html"
-                >Attendance and hr management software in Katni</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/products/attendance-management-software-in-khandwa.html"
-                >Attendance and hr management software in Khandwa</a
               >
             </div>
           </div>
@@ -2195,22 +2183,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/products/attendance-management-software-in-indore.html"
                   >Indore</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/products/attendance-management-software-in-jabalpur.html"
-                  >Jabalpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/products/attendance-management-software-in-katni.html"
-                  >Katni</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/products/attendance-management-software-in-khandwa.html"
-                  >Khandwa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/products/attendance-management-software-in-ratlam.html"
-                  >Ratlam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/rewa/products/attendance-management-software-in-rewa.html"
-                  >Rewa</a
-                >
+                ><li>Jabalpur</li><li>Katni</li><li>Khandwa</li><li>Ratlam</li><li>Rewa</li>
               </ul>
             </div>
           </div>
@@ -2257,30 +2230,15 @@
                 cities:
               </p>
               <ul class="lc-chips">
-                <li>
-                  <a
-                    href="../../chhindwara/products/attendance-management-software-in-chhindwara.html"
-                    >Chhindwara</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../dewas/products/attendance-management-software-in-dewas.html"
-                    >Dewas</a
-                  >
-                </li>
+                <li>Chhindwara</li>
+                <li>Dewas</li>
                 <li>
                   <a
                     href="../../indore/products/attendance-management-software-in-indore.html"
                     >Indore</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="../../jabalpur/products/attendance-management-software-in-jabalpur.html"
-                    >Jabalpur</a
-                  >
-                </li>
+                <li>Jabalpur</li>
               </ul>
             </div>
           </div>
@@ -3091,7 +3049,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

@@ -1922,9 +1922,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/madhya-pradesh/bhopal.html"
-                >Website Development Agency in Bhopal</a
-              ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/bhopal/services/website-development-in-bhopal.html"
                 >Website Development in Bhopal</a
               ><a
@@ -1972,15 +1969,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/bhopal/products/lead-management-software-in-bhopal.html"
                 >Lead Management Software in Bhopal</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/burhanpur/services/digital-marketing-in-burhanpur.html"
-                >Digital marketing in Burhanpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/chhindwara/services/digital-marketing-in-chhindwara.html"
-                >Digital marketing in Chhindwara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/dewas/services/digital-marketing-in-dewas.html"
-                >Digital marketing in Dewas</a
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/gwalior/services/digital-marketing-in-gwalior.html"
                 >Digital marketing in Gwalior</a
@@ -2080,36 +2068,28 @@
               href="../../indore/services/digital-marketing-in-indore.html"
               >Digital Marketing in Indore</a
             >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../jabalpur/services/digital-marketing-in-jabalpur.html"
-              >Digital Marketing in Jabalpur</a
-            >
+              >Digital Marketing in Jabalpur</div>
             <a
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
               href="../../gwalior/services/digital-marketing-in-gwalior.html"
               >Digital Marketing in Gwalior</a
             >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../ujjain/services/digital-marketing-in-ujjain.html"
-              >Digital Marketing in Ujjain</a
-            >
-            <a
+              >Digital Marketing in Ujjain</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../sagar/services/digital-marketing-in-sagar.html"
-              >Digital Marketing in Sagar</a
-            >
-            <a
+              >Digital Marketing in Sagar</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../dewas/services/digital-marketing-in-dewas.html"
-              >Digital Marketing in Dewas</a
-            >
+              >Digital Marketing in Dewas</div>
           </div>
         </div>
       </section>
@@ -2141,25 +2121,13 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/burhanpur/services/digital-marketing-in-burhanpur.html"
-                  >Burhanpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/chhindwara/services/digital-marketing-in-chhindwara.html"
-                  >Chhindwara</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/dewas/services/digital-marketing-in-dewas.html"
-                  >Dewas</a
-                ><a
+                <li>Burhanpur</li><li>Chhindwara</li><li>Dewas</li><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/gwalior/services/digital-marketing-in-gwalior.html"
                   >Gwalior</a
                 ><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/digital-marketing-in-indore.html"
                   >Indore</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/digital-marketing-in-jabalpur.html"
-                  >Jabalpur</a
-                >
+                ><li>Jabalpur</li>
               </ul>
             </div>
           </div>
@@ -2682,7 +2650,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

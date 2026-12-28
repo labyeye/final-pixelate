@@ -1595,9 +1595,6 @@
             <h3>Related services in Visakhapatnam</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/andhra-pradesh/visakhapatnam.html"
-                >Website Development Agency in Visakhapatnam</a
-              ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/website-development-in-visakhapatnam.html"
                 >Website Development in Visakhapatnam</a
               ><a
@@ -1653,25 +1650,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/products/gym-management-software-in-anantapur.html"
-                  >Anantapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/products/gym-management-software-in-chittoor.html"
-                  >Chittoor</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/products/gym-management-software-in-eluru.html"
-                  >Eluru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/guntur/products/gym-management-software-in-guntur.html"
-                  >Guntur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/kadapa/products/gym-management-software-in-kadapa.html"
-                  >Kadapa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/kakinada/products/gym-management-software-in-kakinada.html"
-                  >Kakinada</a
-                >
+                <li>Anantapur</li><li>Chittoor</li><li>Eluru</li><li>Guntur</li><li>Kadapa</li><li>Kakinada</li>
               </ul>
             </div>
           </div>
@@ -2375,7 +2354,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

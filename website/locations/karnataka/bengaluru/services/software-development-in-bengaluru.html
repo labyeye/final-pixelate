@@ -1891,7 +1891,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2171,9 +2171,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/karnataka/bengaluru.html"
-                >Website Development Agency in Bengaluru</a
-              ><a
                 href="https://www.pixelatenest.com/locations/karnataka/bengaluru/services/website-development-in-bengaluru.html"
                 >Website Development in Bengaluru</a
               ><a
@@ -2221,18 +2218,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/karnataka/bengaluru/products/lead-management-software-in-bengaluru.html"
                 >Lead Management Software in Bengaluru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/bidar/services/software-development-in-bidar.html"
-                >Custom software development in Bidar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/davangere/services/software-development-in-davangere.html"
-                >Custom software development in Davangere</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/dharwad/services/software-development-in-dharwad.html"
-                >Custom software development in Dharwad</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/hassan/services/software-development-in-hassan.html"
-                >Custom software development in Hassan</a
               >
             </div>
           </div>
@@ -2904,7 +2889,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

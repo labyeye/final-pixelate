@@ -6,13 +6,14 @@ import { LayoutGrid, Trophy } from "lucide-react";
 import { control, Filter, Summary } from "@/components/product-adoption";
 import { BLUE, ORANGE, TEAL, TrendChart } from "@/components/trend-chart";
 import { loadReport } from "@/lib/load-list";
+import { WORDS, type PlanKey, type ReportProduct } from "@/lib/product-words";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-type Feature = { key: string; label: string; unit: string };
+type Feature = { key: string; label: string; unit: string; auto?: boolean }; // auto: done by the system, not by a person
 // Arrays hold one value per month, oldest first. status: 0 no account yet, 1 not used, 2 active, 3 using properly.
 type Client = {
-  id: string; name: string; plan: string; location: string; employees: number; createdMonth: number;
+  id: string; name: string; plan: PlanKey; location: string; employees: number; createdMonth: number;
   usage: Record<string, number[]>; days: number[]; used: number[]; status: number[];
 };
 type Data = { months: string[]; features: Feature[]; clients: Client[]; locations: string[] };
@@ -29,12 +30,13 @@ const VIEWS: Record<View, { label: string; keep: (c: Client, i: number) => boole
   new: { label: "New", keep: (c, i) => c.createdMonth === i },
 };
 
-export function ProductFeatures({ title }: { title: string }) {
+export function ProductFeatures({ product, title }: { product: ReportProduct; title: string }) {
+  const words = WORDS[product];
   const [plan, setPlan] = useState("all");
   const [location, setLocation] = useState("");
   const [company, setCompany] = useState("");
   const [picked, setPicked] = useState(""); // "" = the latest month
-  const [feature, setFeature] = useState("attendance");
+  const [feature, setFeature] = useState(words.firstFeature);
   const [measure, setMeasure] = useState<"clients" | "records">("clients");
   const [view, setView] = useState<View>("all");
   const [data, setData] = useState<Data | null>(null);
@@ -45,11 +47,11 @@ export function ProductFeatures({ title }: { title: string }) {
   useEffect(() => {
     let stale = false; // a slower answer for older filters must not replace the current one
     setLoading(true);
-    loadReport<Data>(`/api/product-adoption?${new URLSearchParams({ report: "features", plan, location })}`, (d) => { if (!stale) { setData(d); setError(null); setLoading(false); } })
+    loadReport<Data>(`/api/product-adoption?${new URLSearchParams({ product, report: "features", plan, location })}`, (d) => { if (!stale) { setData(d); setError(null); setLoading(false); } })
       .catch((e) => { if (!stale) { setData(null); setError(e.message); } })
       .finally(() => { if (!stale) setLoading(false); });
     return () => { stale = true; };
-  }, [plan, location]);
+  }, [product, plan, location]);
 
   const months = data?.months ?? [];
   const i = Math.max(0, picked ? months.indexOf(picked) : months.length - 1);
@@ -92,7 +94,7 @@ export function ProductFeatures({ title }: { title: string }) {
         </Filter>
         <Filter label="Plan">
           <select className={control} value={plan} onChange={narrow(setPlan)}>
-            <option value="all">All plans</option><option value="paid">Paid</option><option value="free">Free</option><option value="trial">Trial</option>
+            <option value="all">All plans</option>{(Object.keys(words.plans) as PlanKey[]).map((p) => <option key={p} value={p}>{words.plans[p]}</option>)}
           </select>
         </Filter>
         <Filter label="Location">
@@ -118,7 +120,7 @@ export function ProductFeatures({ title }: { title: string }) {
             <Summary label="Total accounts" value={n(count("all", i))} delta={diff("all")} against={before} active={view === "all"} onClick={() => setView("all")} note={running ? `${month(now, true)} so far` : month(now, true)} />
             <Summary label="New accounts" value={n(count("new", i))} delta={diff("new")} against={before} active={view === "new"} onClick={() => setView("new")} note={`${shown.filter((c) => c.createdMonth === i && c.status[i] >= 2).length} of them started using it`} />
             <Summary label="Active accounts" value={n(count("active", i))} delta={diff("active")} against={before} active={view === "active"} onClick={() => setView("active")} note={`${share(count("active", i), count("all", i))} of accounts used at least one feature`} />
-            <Summary label="Using properly" value={n(count("proper", i))} delta={diff("proper")} against={before} active={view === "proper"} onClick={() => setView("proper")} note="Attendance on a third of days, plus one more feature" />
+            <Summary label="Using properly" value={n(count("proper", i))} delta={diff("proper")} against={before} active={view === "proper"} onClick={() => setView("proper")} note={words.proper} />
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6">
@@ -214,7 +216,7 @@ export function ProductFeatures({ title }: { title: string }) {
             </CardHeader>
             <CardContent className="overflow-auto max-h-[36rem]">
               <Table className="tabular-nums">
-                <TableHeader><TableRow>{["Rank", "Client", "Status", "Features used", "Attendance days", "Employees", "Plan", "Most used"].map((h) => <TableHead key={h} className="font-black text-xs whitespace-nowrap">{h}</TableHead>)}</TableRow></TableHeader>
+                <TableHeader><TableRow>{["Rank", "Client", "Status", "Features used", words.days, words.people, "Plan", "Most used"].map((h) => <TableHead key={h} className="font-black text-xs whitespace-nowrap">{h}</TableHead>)}</TableRow></TableHeader>
                 <TableBody>
                   {ranked.map((c, k) => (
                     <TableRow key={c.id}>
@@ -224,8 +226,8 @@ export function ProductFeatures({ title }: { title: string }) {
                       <TableCell>{c.used[i]}</TableCell>
                       <TableCell>{c.days[i]}</TableCell>
                       <TableCell>{n(c.employees)}</TableCell>
-                      <TableCell className="capitalize">{c.plan}</TableCell>
-                      <TableCell>{data.features.filter((f) => !["selfie", "device"].includes(f.key) && c.usage[f.key]?.[i]).sort((a, b) => c.usage[b.key][i] - c.usage[a.key][i]).slice(0, 3).map((f) => f.label).join(", ") || "—"}</TableCell>
+                      <TableCell>{words.plans[c.plan]}</TableCell>
+                      <TableCell>{data.features.filter((f) => !f.auto && !["selfie", "device"].includes(f.key) && c.usage[f.key]?.[i]).sort((a, b) => c.usage[b.key][i] - c.usage[a.key][i]).slice(0, 3).map((f) => f.label).join(", ") || "—"}</TableCell>
                     </TableRow>
                   ))}
                   {ranked.length === 0 && <TableRow><TableCell colSpan={8} className="text-center text-muted-foreground py-6">No clients match</TableCell></TableRow>}

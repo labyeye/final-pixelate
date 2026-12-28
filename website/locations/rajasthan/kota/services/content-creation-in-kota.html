@@ -2401,9 +2401,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/rajasthan/kota.html"
-                >Website Development Agency in Kota</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/rajasthan/kota/services/website-development-in-kota.html"
                 >Website Development in Kota</a
               ><a
@@ -2451,18 +2449,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/kota/products/lead-management-software-in-kota.html"
                 >Lead Management Software in Kota</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/nagaur/services/content-creation-in-nagaur.html"
-                >Video production and editing in Nagaur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/pali/services/content-creation-in-pali.html"
-                >Video production and editing in Pali</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/sikar/services/content-creation-in-sikar.html"
-                >Video production and editing in Sikar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/tonk/services/content-creation-in-tonk.html"
-                >Video production and editing in Tonk</a
               >
             </div>
           </div>
@@ -2556,25 +2542,10 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/rajasthan/nagaur/services/content-creation-in-nagaur.html"
-                  >Nagaur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/pali/services/content-creation-in-pali.html"
-                  >Pali</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/sikar/services/content-creation-in-sikar.html"
-                  >Sikar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/tonk/services/content-creation-in-tonk.html"
-                  >Tonk</a
-                ><a
+                <li>Nagaur</li><li>Pali</li><li>Sikar</li><li>Tonk</li><a
                   href="https://www.pixelatenest.com/locations/rajasthan/udaipur/services/content-creation-in-udaipur.html"
                   >Udaipur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/ajmer/services/content-creation-in-ajmer.html"
-                  >Ajmer</a
-                >
+                ><li>Ajmer</li>
               </ul>
             </div>
           </div>
@@ -3139,7 +3110,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3196,7 +3167,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

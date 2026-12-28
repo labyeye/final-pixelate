@@ -1828,7 +1828,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2052,7 +2052,7 @@
           async function fetchAndRender(grid, isBackground = false) {
             try {
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 {
                   cache: "no-cache",
                 },
@@ -2405,9 +2405,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/chhattisgarh/raipur.html"
-                >Website Development Agency in Raipur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/chhattisgarh/raipur/services/website-development-in-raipur.html"
                 >Website Development in Raipur</a
               ><a
@@ -2455,18 +2452,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/chhattisgarh/raipur/products/lead-management-software-in-raipur.html"
                 >Lead Management Software in Raipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/rajnandgaon/services/app-development-in-rajnandgaon.html"
-                >Mobile app development in Rajnandgaon</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/ambikapur/services/app-development-in-ambikapur.html"
-                >Mobile app development in Ambikapur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/bhilai/services/app-development-in-bhilai.html"
-                >Mobile app development in Bhilai</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/bilaspur/services/app-development-in-bilaspur.html"
-                >Mobile app development in Bilaspur</a
               >
             </div>
           </div>
@@ -2566,25 +2551,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/rajnandgaon/services/app-development-in-rajnandgaon.html"
-                  >Rajnandgaon</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/ambikapur/services/app-development-in-ambikapur.html"
-                  >Ambikapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/bhilai/services/app-development-in-bhilai.html"
-                  >Bhilai</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/bilaspur/services/app-development-in-bilaspur.html"
-                  >Bilaspur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/dhamtari/services/app-development-in-dhamtari.html"
-                  >Dhamtari</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/durg/services/app-development-in-durg.html"
-                  >Durg</a
-                >
+                <li>Rajnandgaon</li><li>Ambikapur</li><li>Bhilai</li><li>Bilaspur</li><li>Dhamtari</li><li>Durg</li>
               </ul>
             </div>
           </div>
@@ -3150,7 +3117,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

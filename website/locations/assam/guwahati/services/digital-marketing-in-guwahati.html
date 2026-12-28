@@ -1920,9 +1920,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/assam/guwahati.html"
-                >Website Development Agency in Guwahati</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/assam/guwahati/services/website-development-in-guwahati.html"
                 >Website Development in Guwahati</a
               ><a
@@ -1970,18 +1968,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/assam/guwahati/products/lead-management-software-in-guwahati.html"
                 >Lead Management Software in Guwahati</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/jorhat/services/digital-marketing-in-jorhat.html"
-                >Digital marketing in Jorhat</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/nagaon/services/digital-marketing-in-nagaon.html"
-                >Digital marketing in Nagaon</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/north-lakhimpur/services/digital-marketing-in-north-lakhimpur.html"
-                >Digital marketing in North Lakhimpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/silchar/services/digital-marketing-in-silchar.html"
-                >Digital marketing in Silchar</a
               >
             </div>
           </div>
@@ -2069,42 +2055,30 @@
               gap: 14px;
             "
           >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../silchar/services/digital-marketing-in-silchar.html"
-              >Digital Marketing in Silchar</a
-            >
-            <a
+              >Digital Marketing in Silchar</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../dibrugarh/services/digital-marketing-in-dibrugarh.html"
-              >Digital Marketing in Dibrugarh</a
-            >
-            <a
+              >Digital Marketing in Dibrugarh</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../jorhat/services/digital-marketing-in-jorhat.html"
-              >Digital Marketing in Jorhat</a
-            >
-            <a
+              >Digital Marketing in Jorhat</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../nagaon/services/digital-marketing-in-nagaon.html"
-              >Digital Marketing in Nagaon</a
-            >
-            <a
+              >Digital Marketing in Nagaon</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../tinsukia/services/digital-marketing-in-tinsukia.html"
-              >Digital Marketing in Tinsukia</a
-            >
-            <a
+              >Digital Marketing in Tinsukia</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../tezpur/services/digital-marketing-in-tezpur.html"
-              >Digital Marketing in Tezpur</a
-            >
+              >Digital Marketing in Tezpur</div>
           </div>
         </div>
       </section>
@@ -2136,25 +2110,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/assam/jorhat/services/digital-marketing-in-jorhat.html"
-                  >Jorhat</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/nagaon/services/digital-marketing-in-nagaon.html"
-                  >Nagaon</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/north-lakhimpur/services/digital-marketing-in-north-lakhimpur.html"
-                  >North Lakhimpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/silchar/services/digital-marketing-in-silchar.html"
-                  >Silchar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/sivasagar/services/digital-marketing-in-sivasagar.html"
-                  >Sivasagar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/tezpur/services/digital-marketing-in-tezpur.html"
-                  >Tezpur</a
-                >
+                <li>Jorhat</li><li>Nagaon</li><li>North Lakhimpur</li><li>Silchar</li><li>Sivasagar</li><li>Tezpur</li>
               </ul>
             </div>
           </div>
@@ -2677,7 +2633,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

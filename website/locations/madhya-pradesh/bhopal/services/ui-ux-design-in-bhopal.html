@@ -1851,9 +1851,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/madhya-pradesh/bhopal.html"
-                >Website Development Agency in Bhopal</a
-              ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/bhopal/services/website-development-in-bhopal.html"
                 >Website Development in Bhopal</a
               ><a
@@ -1901,15 +1898,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/bhopal/products/lead-management-software-in-bhopal.html"
                 >Lead Management Software in Bhopal</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/burhanpur/services/ui-ux-design-in-burhanpur.html"
-                >Ui/ux design and branding in Burhanpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/chhindwara/services/ui-ux-design-in-chhindwara.html"
-                >Ui/ux design and branding in Chhindwara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/dewas/services/ui-ux-design-in-dewas.html"
-                >Ui/ux design and branding in Dewas</a
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/gwalior/services/ui-ux-design-in-gwalior.html"
                 >Ui/ux design and branding in Gwalior</a
@@ -2005,25 +1993,13 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/burhanpur/services/ui-ux-design-in-burhanpur.html"
-                  >Burhanpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/chhindwara/services/ui-ux-design-in-chhindwara.html"
-                  >Chhindwara</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/dewas/services/ui-ux-design-in-dewas.html"
-                  >Dewas</a
-                ><a
+                <li>Burhanpur</li><li>Chhindwara</li><li>Dewas</li><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/gwalior/services/ui-ux-design-in-gwalior.html"
                   >Gwalior</a
                 ><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/ui-ux-design-in-indore.html"
                   >Indore</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/ui-ux-design-in-jabalpur.html"
-                  >Jabalpur</a
-                >
+                ><li>Jabalpur</li>
               </ul>
             </div>
           </div>
@@ -2589,7 +2565,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

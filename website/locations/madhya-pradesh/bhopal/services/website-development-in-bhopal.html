@@ -2505,25 +2505,13 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/burhanpur/services/website-development-in-burhanpur.html"
-                  >Burhanpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/chhindwara/services/website-development-in-chhindwara.html"
-                  >Chhindwara</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/dewas/services/website-development-in-dewas.html"
-                  >Dewas</a
-                ><a
+                <li>Burhanpur</li><li>Chhindwara</li><li>Dewas</li><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/gwalior/services/website-development-in-gwalior.html"
                   >Gwalior</a
                 ><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/website-development-in-indore.html"
                   >Indore</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/website-development-in-jabalpur.html"
-                  >Jabalpur</a
-                >
+                ><li>Jabalpur</li>
               </ul>
             </div>
           </div>
@@ -3069,7 +3057,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

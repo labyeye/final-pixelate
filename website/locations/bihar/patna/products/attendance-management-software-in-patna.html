@@ -2218,9 +2218,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/bihar/patna.html"
-                >Website Development Agency in Patna</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/bihar/patna/services/website-development-in-patna.html"
                 >Website Development in Patna</a
               ><a
@@ -2268,18 +2266,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/patna/products/lead-management-software-in-patna.html"
                 >Lead Management Software in Patna</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/purnia/products/attendance-management-software-in-purnia.html"
-                >Attendance and hr management software in Purnia</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/saharsa/products/attendance-management-software-in-saharsa.html"
-                >Attendance and hr management software in Saharsa</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/samastipur/products/attendance-management-software-in-samastipur.html"
-                >Attendance and hr management software in Samastipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/sasaram/products/attendance-management-software-in-sasaram.html"
-                >Attendance and hr management software in Sasaram</a
               >
             </div>
           </div>
@@ -2627,36 +2613,11 @@
               </p>
               <h3>Attendance management in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/hajipur/products/attendance-management-software-in-hajipur.html"
-                    >Hajipur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/arrah/products/attendance-management-software-in-arrah.html"
-                    >Arrah</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/jehanabad/products/attendance-management-software-in-jehanabad.html"
-                    >Jehanabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/bihar-sharif/products/attendance-management-software-in-bihar-sharif.html"
-                    >Bihar Sharif</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/chhapra/products/attendance-management-software-in-chhapra.html"
-                    >Chhapra</a
-                  >
-                </li>
+                <li>Hajipur</li>
+                <li>Arrah</li>
+                <li>Jehanabad</li>
+                <li>Bihar Sharif</li>
+                <li>Chhapra</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/products/attendance-management-software-in-muzaffarpur.html"
@@ -2747,24 +2708,9 @@
                     >Muzaffarpur</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="../../nawada/products/attendance-management-software-in-nawada.html"
-                    >Nawada</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../purnia/products/attendance-management-software-in-purnia.html"
-                    >Purnia</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../saharsa/products/attendance-management-software-in-saharsa.html"
-                    >Saharsa</a
-                  >
-                </li>
+                <li>Nawada</li>
+                <li>Purnia</li>
+                <li>Saharsa</li>
               </ul>
             </div>
           </div>
@@ -3578,7 +3524,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

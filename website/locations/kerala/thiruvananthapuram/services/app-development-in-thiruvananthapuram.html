@@ -1828,7 +1828,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2052,7 +2052,7 @@
           async function fetchAndRender(grid, isBackground = false) {
             try {
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 {
                   cache: "no-cache",
                 },
@@ -2406,9 +2406,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/kerala/thiruvananthapuram.html"
-                >Website Development Agency in Thiruvananthapuram</a
-              ><a
                 href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/services/website-development-in-thiruvananthapuram.html"
                 >Website Development in Thiruvananthapuram</a
               ><a
@@ -2456,18 +2453,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/products/lead-management-software-in-thiruvananthapuram.html"
                 >Lead Management Software in Thiruvananthapuram</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/thrissur/services/app-development-in-thrissur.html"
-                >Mobile app development in Thrissur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/alappuzha/services/app-development-in-alappuzha.html"
-                >Mobile app development in Alappuzha</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/idukki/services/app-development-in-idukki.html"
-                >Mobile app development in Idukki</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kannur/services/app-development-in-kannur.html"
-                >Mobile app development in Kannur</a
               >
             </div>
           </div>
@@ -2567,22 +2552,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/kerala/thrissur/services/app-development-in-thrissur.html"
-                  >Thrissur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/alappuzha/services/app-development-in-alappuzha.html"
-                  >Alappuzha</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/idukki/services/app-development-in-idukki.html"
-                  >Idukki</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kannur/services/app-development-in-kannur.html"
-                  >Kannur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kasaragod/services/app-development-in-kasaragod.html"
-                  >Kasaragod</a
-                ><a
+                <li>Thrissur</li><li>Alappuzha</li><li>Idukki</li><li>Kannur</li><li>Kasaragod</li><a
                   href="https://www.pixelatenest.com/locations/kerala/kochi/services/app-development-in-kochi.html"
                   >Kochi</a
                 >
@@ -3151,7 +3121,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

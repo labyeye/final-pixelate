@@ -1,25 +1,25 @@
 {
   "version": 1,
   "functions": {
-    "/api/brand-guides/file/[id]": {},
-    "/api/cron/task-alerts": {
-      "maxDuration": 300
-    },
-    "/api/bills/analyze": {},
-    "/api/generate-quotation-pdf": {},
     "/api/agreements/[id]/pdf": {},
+    "/api/bills/analyze": {},
+    "/api/brand-guides/file/[id]": {},
     "/api/cron/deactivate-expired-subscriptions": {
       "maxDuration": 300
     },
+    "/api/cron/task-alerts": {
+      "maxDuration": 300
+    },
+    "/api/generate-quotation-pdf": {},
     "/api/parse-brand-guide-pdf": {
       "maxDuration": 120
     },
     "/api/send-brand-guide-email": {},
     "/api/tasks/upload": {},
-    "/api/upload-brand-guide-pdf": {},
     "/api/upload-whatsapp-media": {
       "maxDuration": 120
     },
+    "/api/upload-brand-guide-pdf": {},
     "/uploads/expense-bills/[name]": {},
     "/uploads/tasks/[name]": {},
     "/_middleware": {

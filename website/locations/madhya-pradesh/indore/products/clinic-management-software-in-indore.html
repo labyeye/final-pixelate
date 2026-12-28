@@ -2146,9 +2146,6 @@
             <h3>Related services in Indore</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/madhya-pradesh/indore.html"
-                >Website Development Agency in Indore</a
-              ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/website-development-in-indore.html"
                 >Website Development in Indore</a
               ><a
@@ -2204,25 +2201,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/products/clinic-management-software-in-jabalpur.html"
-                  >Jabalpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/products/clinic-management-software-in-katni.html"
-                  >Katni</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/products/clinic-management-software-in-khandwa.html"
-                  >Khandwa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/products/clinic-management-software-in-ratlam.html"
-                  >Ratlam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/rewa/products/clinic-management-software-in-rewa.html"
-                  >Rewa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/sagar/products/clinic-management-software-in-sagar.html"
-                  >Sagar</a
-                >
+                <li>Jabalpur</li><li>Katni</li><li>Khandwa</li><li>Ratlam</li><li>Rewa</li><li>Sagar</li>
               </ul>
             </div>
           </div>
@@ -2975,7 +2954,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

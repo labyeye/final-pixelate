@@ -1849,9 +1849,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/madhya-pradesh/indore.html"
-                >Website Development Agency in Indore</a
-              ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/website-development-in-indore.html"
                 >Website Development in Indore</a
               ><a
@@ -1899,18 +1896,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/products/lead-management-software-in-indore.html"
                 >Lead Management Software in Indore</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/website-hosting-maintenance-in-jabalpur.html"
-                >Website hosting and maintenance in Jabalpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/services/website-hosting-maintenance-in-katni.html"
-                >Website hosting and maintenance in Katni</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/services/website-hosting-maintenance-in-khandwa.html"
-                >Website hosting and maintenance in Khandwa</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/services/website-hosting-maintenance-in-ratlam.html"
-                >Website hosting and maintenance in Ratlam</a
               >
             </div>
           </div>
@@ -2004,25 +1989,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/website-hosting-maintenance-in-jabalpur.html"
-                  >Jabalpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/services/website-hosting-maintenance-in-katni.html"
-                  >Katni</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/services/website-hosting-maintenance-in-khandwa.html"
-                  >Khandwa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/services/website-hosting-maintenance-in-ratlam.html"
-                  >Ratlam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/rewa/services/website-hosting-maintenance-in-rewa.html"
-                  >Rewa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/sagar/services/website-hosting-maintenance-in-sagar.html"
-                  >Sagar</a
-                >
+                <li>Jabalpur</li><li>Katni</li><li>Khandwa</li><li>Ratlam</li><li>Rewa</li><li>Sagar</li>
               </ul>
             </div>
           </div>
@@ -2588,7 +2555,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

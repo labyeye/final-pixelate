@@ -1850,9 +1850,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/rajasthan/jodhpur.html"
-                >Website Development Agency in Jodhpur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/jodhpur/services/website-development-in-jodhpur.html"
                 >Website Development in Jodhpur</a
               ><a
@@ -1903,15 +1900,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/kota/services/website-hosting-maintenance-in-kota.html"
                 >Website hosting and maintenance in Kota</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/nagaur/services/website-hosting-maintenance-in-nagaur.html"
-                >Website hosting and maintenance in Nagaur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/pali/services/website-hosting-maintenance-in-pali.html"
-                >Website hosting and maintenance in Pali</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/sikar/services/website-hosting-maintenance-in-sikar.html"
-                >Website hosting and maintenance in Sikar</a
               >
             </div>
           </div>
@@ -2008,19 +1996,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/rajasthan/kota/services/website-hosting-maintenance-in-kota.html"
                   >Kota</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/nagaur/services/website-hosting-maintenance-in-nagaur.html"
-                  >Nagaur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/pali/services/website-hosting-maintenance-in-pali.html"
-                  >Pali</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/sikar/services/website-hosting-maintenance-in-sikar.html"
-                  >Sikar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/tonk/services/website-hosting-maintenance-in-tonk.html"
-                  >Tonk</a
-                ><a
+                ><li>Nagaur</li><li>Pali</li><li>Sikar</li><li>Tonk</li><a
                   href="https://www.pixelatenest.com/locations/rajasthan/udaipur/services/website-hosting-maintenance-in-udaipur.html"
                   >Udaipur</a
                 >
@@ -2589,7 +2565,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

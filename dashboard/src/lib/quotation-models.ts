@@ -88,6 +88,7 @@ export type Quotation = {
 
   notes?: string;
   paymentTerms?: string;
+  validUntil?: string;
   customTerms?: string[];
 
   projectId?: string;

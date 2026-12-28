@@ -1922,9 +1922,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/andhra-pradesh/vijayawada.html"
-                >Website Development Agency in Vijayawada</a
-              ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/vijayawada/services/website-development-in-vijayawada.html"
                 >Website Development in Vijayawada</a
               ><a
@@ -1975,15 +1972,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/digital-marketing-in-visakhapatnam.html"
                 >Digital marketing in Visakhapatnam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/services/digital-marketing-in-anantapur.html"
-                >Digital marketing in Anantapur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/services/digital-marketing-in-chittoor.html"
-                >Digital marketing in Chittoor</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/services/digital-marketing-in-eluru.html"
-                >Digital marketing in Eluru</a
               >
             </div>
           </div>
@@ -2082,36 +2070,26 @@
               href="../../visakhapatnam/services/digital-marketing-in-visakhapatnam.html"
               >Digital Marketing in Visakhapatnam</a
             >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../guntur/services/digital-marketing-in-guntur.html"
-              >Digital Marketing in Guntur</a
-            >
-            <a
+              >Digital Marketing in Guntur</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../tirupati/services/digital-marketing-in-tirupati.html"
-              >Digital Marketing in Tirupati</a
-            >
-            <a
+              >Digital Marketing in Tirupati</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../nellore/services/digital-marketing-in-nellore.html"
-              >Digital Marketing in Nellore</a
-            >
-            <a
+              >Digital Marketing in Nellore</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../kurnool/services/digital-marketing-in-kurnool.html"
-              >Digital Marketing in Kurnool</a
-            >
-            <a
+              >Digital Marketing in Kurnool</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../rajahmundry/services/digital-marketing-in-rajahmundry.html"
-              >Digital Marketing in Rajahmundry</a
-            >
+              >Digital Marketing in Rajahmundry</div>
           </div>
         </div>
       </section>
@@ -2146,22 +2124,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/digital-marketing-in-visakhapatnam.html"
                   >Visakhapatnam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/services/digital-marketing-in-anantapur.html"
-                  >Anantapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/services/digital-marketing-in-chittoor.html"
-                  >Chittoor</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/services/digital-marketing-in-eluru.html"
-                  >Eluru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/guntur/services/digital-marketing-in-guntur.html"
-                  >Guntur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/kadapa/services/digital-marketing-in-kadapa.html"
-                  >Kadapa</a
-                >
+                ><li>Anantapur</li><li>Chittoor</li><li>Eluru</li><li>Guntur</li><li>Kadapa</li>
               </ul>
             </div>
           </div>
@@ -2684,7 +2647,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

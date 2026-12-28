@@ -1325,9 +1325,6 @@
             <h3>Related services in Bhopal</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/madhya-pradesh/bhopal.html"
-                >Website Development Agency in Bhopal</a
-              ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/bhopal/services/website-development-in-bhopal.html"
                 >Website Development in Bhopal</a
               ><a
@@ -1382,25 +1379,13 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/burhanpur/products/gym-management-software-in-burhanpur.html"
-                  >Burhanpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/chhindwara/products/gym-management-software-in-chhindwara.html"
-                  >Chhindwara</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/dewas/products/gym-management-software-in-dewas.html"
-                  >Dewas</a
-                ><a
+                <li>Burhanpur</li><li>Chhindwara</li><li>Dewas</li><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/gwalior/products/gym-management-software-in-gwalior.html"
                   >Gwalior</a
                 ><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/products/gym-management-software-in-indore.html"
                   >Indore</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/products/gym-management-software-in-jabalpur.html"
-                  >Jabalpur</a
-                >
+                ><li>Jabalpur</li>
               </ul>
             </div>
           </div>
@@ -2095,7 +2080,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

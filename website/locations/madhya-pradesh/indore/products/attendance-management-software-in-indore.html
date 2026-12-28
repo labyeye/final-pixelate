@@ -2132,9 +2132,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/madhya-pradesh/indore.html"
-                >Website Development Agency in Indore</a
-              ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/website-development-in-indore.html"
                 >Website Development in Indore</a
               ><a
@@ -2182,18 +2179,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/products/lead-management-software-in-indore.html"
                 >Lead Management Software in Indore</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/products/attendance-management-software-in-jabalpur.html"
-                >Attendance and hr management software in Jabalpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/products/attendance-management-software-in-katni.html"
-                >Attendance and hr management software in Katni</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/products/attendance-management-software-in-khandwa.html"
-                >Attendance and hr management software in Khandwa</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/products/attendance-management-software-in-ratlam.html"
-                >Attendance and hr management software in Ratlam</a
               >
             </div>
           </div>
@@ -2229,25 +2214,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/products/attendance-management-software-in-jabalpur.html"
-                  >Jabalpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/products/attendance-management-software-in-katni.html"
-                  >Katni</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/products/attendance-management-software-in-khandwa.html"
-                  >Khandwa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/products/attendance-management-software-in-ratlam.html"
-                  >Ratlam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/rewa/products/attendance-management-software-in-rewa.html"
-                  >Rewa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/sagar/products/attendance-management-software-in-sagar.html"
-                  >Sagar</a
-                >
+                <li>Jabalpur</li><li>Katni</li><li>Khandwa</li><li>Ratlam</li><li>Rewa</li><li>Sagar</li>
               </ul>
             </div>
           </div>
@@ -2294,30 +2261,15 @@
                 cities:
               </p>
               <ul class="lc-chips">
-                <li>
-                  <a
-                    href="../../dewas/products/attendance-management-software-in-dewas.html"
-                    >Dewas</a
-                  >
-                </li>
+                <li>Dewas</li>
                 <li>
                   <a
                     href="../../gwalior/products/attendance-management-software-in-gwalior.html"
                     >Gwalior</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="../../jabalpur/products/attendance-management-software-in-jabalpur.html"
-                    >Jabalpur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../katni/products/attendance-management-software-in-katni.html"
-                    >Katni</a
-                  >
-                </li>
+                <li>Jabalpur</li>
+                <li>Katni</li>
               </ul>
             </div>
           </div>
@@ -3128,7 +3080,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

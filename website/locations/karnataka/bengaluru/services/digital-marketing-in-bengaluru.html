@@ -1939,9 +1939,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/karnataka/bengaluru.html"
-                >Website Development Agency in Bengaluru</a
-              ><a
                 href="https://www.pixelatenest.com/locations/karnataka/bengaluru/services/website-development-in-bengaluru.html"
                 >Website Development in Bengaluru</a
               ><a
@@ -1989,18 +1986,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/karnataka/bengaluru/products/lead-management-software-in-bengaluru.html"
                 >Lead Management Software in Bengaluru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/bidar/services/digital-marketing-in-bidar.html"
-                >Digital marketing in Bidar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/davangere/services/digital-marketing-in-davangere.html"
-                >Digital marketing in Davangere</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/dharwad/services/digital-marketing-in-dharwad.html"
-                >Digital marketing in Dharwad</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/hassan/services/digital-marketing-in-hassan.html"
-                >Digital marketing in Hassan</a
               >
             </div>
           </div>
@@ -2088,42 +2073,30 @@
               gap: 14px;
             "
           >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../bidar/services/digital-marketing-in-bidar.html"
-              >Digital Marketing in Bidar</a
-            >
-            <a
+              >Digital Marketing in Bidar</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../belagavi/services/digital-marketing-in-belagavi.html"
-              >Digital Marketing in Belagavi</a
-            >
-            <a
+              >Digital Marketing in Belagavi</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../davangere/services/digital-marketing-in-davangere.html"
-              >Digital Marketing in Davangere</a
-            >
-            <a
+              >Digital Marketing in Davangere</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../ballari/services/digital-marketing-in-ballari.html"
-              >Digital Marketing in Ballari</a
-            >
-            <a
+              >Digital Marketing in Ballari</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../dharwad/services/digital-marketing-in-dharwad.html"
-              >Digital Marketing in Dharwad</a
-            >
-            <a
+              >Digital Marketing in Dharwad</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../vijayapura/services/digital-marketing-in-vijayapura.html"
-              >Digital Marketing in Vijayapura</a
-            >
+              >Digital Marketing in Vijayapura</div>
           </div>
         </div>
       </section>
@@ -2683,7 +2656,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

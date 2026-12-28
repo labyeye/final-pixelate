@@ -1890,7 +1890,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2170,9 +2170,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/jharkhand/ranchi.html"
-                >Website Development Agency in Ranchi</a
-              ><a
                 href="https://www.pixelatenest.com/locations/jharkhand/ranchi/services/website-development-in-ranchi.html"
                 >Website Development in Ranchi</a
               ><a
@@ -2220,18 +2217,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/jharkhand/ranchi/products/lead-management-software-in-ranchi.html"
                 >Lead Management Software in Ranchi</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/bokaro/services/software-development-in-bokaro.html"
-                >Custom software development in Bokaro</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/chaibasa/services/software-development-in-chaibasa.html"
-                >Custom software development in Chaibasa</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/deoghar/services/software-development-in-deoghar.html"
-                >Custom software development in Deoghar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/dhanbad/services/software-development-in-dhanbad.html"
-                >Custom software development in Dhanbad</a
               >
             </div>
           </div>
@@ -2369,30 +2354,10 @@
               </ul>
               <h3>Software development in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/ramgarh/services/software-development-in-ramgarh.html"
-                    >Ramgarh</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/hazaribagh/services/software-development-in-hazaribagh.html"
-                    >Hazaribagh</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/jamshedpur/services/software-development-in-jamshedpur.html"
-                    >Jamshedpur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/bokaro/services/software-development-in-bokaro.html"
-                    >Bokaro</a
-                  >
-                </li>
+                <li>Ramgarh</li>
+                <li>Hazaribagh</li>
+                <li>Jamshedpur</li>
+                <li>Bokaro</li>
               </ul>
             </div>
           </div>
@@ -2981,7 +2946,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

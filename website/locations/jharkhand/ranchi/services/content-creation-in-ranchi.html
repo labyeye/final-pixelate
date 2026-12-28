@@ -2403,9 +2403,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/jharkhand/ranchi.html"
-                >Website Development Agency in Ranchi</a
-              ><a
                 href="https://www.pixelatenest.com/locations/jharkhand/ranchi/services/website-development-in-ranchi.html"
                 >Website Development in Ranchi</a
               ><a
@@ -2453,18 +2450,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/jharkhand/ranchi/products/lead-management-software-in-ranchi.html"
                 >Lead Management Software in Ranchi</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/bokaro/services/content-creation-in-bokaro.html"
-                >Video production and editing in Bokaro</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/chaibasa/services/content-creation-in-chaibasa.html"
-                >Video production and editing in Chaibasa</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/deoghar/services/content-creation-in-deoghar.html"
-                >Video production and editing in Deoghar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/dhanbad/services/content-creation-in-dhanbad.html"
-                >Video production and editing in Dhanbad</a
               >
             </div>
           </div>
@@ -2596,30 +2581,10 @@
               </ul>
               <h3>Content creation in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/ramgarh/services/content-creation-in-ramgarh.html"
-                    >Ramgarh</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/hazaribagh/services/content-creation-in-hazaribagh.html"
-                    >Hazaribagh</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/jamshedpur/services/content-creation-in-jamshedpur.html"
-                    >Jamshedpur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/bokaro/services/content-creation-in-bokaro.html"
-                    >Bokaro</a
-                  >
-                </li>
+                <li>Ramgarh</li>
+                <li>Hazaribagh</li>
+                <li>Jamshedpur</li>
+                <li>Bokaro</li>
               </ul>
             </div>
           </div>
@@ -3205,7 +3170,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3262,7 +3227,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

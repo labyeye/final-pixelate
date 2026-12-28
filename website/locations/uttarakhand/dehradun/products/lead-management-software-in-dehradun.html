@@ -2278,25 +2278,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/haldwani/products/lead-management-software-in-haldwani.html"
-                  >Haldwani</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/haridwar/products/lead-management-software-in-haridwar.html"
-                  >Haridwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/kashipur/products/lead-management-software-in-kashipur.html"
-                  >Kashipur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/kotdwar/products/lead-management-software-in-kotdwar.html"
-                  >Kotdwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/mussoorie/products/lead-management-software-in-mussoorie.html"
-                  >Mussoorie</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/nainital/products/lead-management-software-in-nainital.html"
-                  >Nainital</a
-                >
+                <li>Haldwani</li><li>Haridwar</li><li>Kashipur</li><li>Kotdwar</li><li>Mussoorie</li><li>Nainital</li>
               </ul>
             </div>
           </div>
@@ -3047,7 +3029,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

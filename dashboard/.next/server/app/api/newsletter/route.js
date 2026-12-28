@@ -2,7 +2,7 @@ var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/newslett
 R.c("server/chunks/c729b_next_dist_esm_build_templates_app-route_681a8ecd.js")
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_src_lib_e8a880b4._.js")
 R.c("server/chunks/c729b_next_064dfbbb._.js")
-R.c("server/chunks/[root-of-the-server]__354ef3f6._.js")
+R.c("server/chunks/[root-of-the-server]__259e3483._.js")
 R.c("server/chunks/c729b_b8117980._.js")
 R.c("server/chunks/[root-of-the-server]__449ef85d._.js")
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_6ecf9822._.js")

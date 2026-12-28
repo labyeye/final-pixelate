@@ -1219,7 +1219,7 @@
                   ><div class="footer-link-text">Software Company Patna</div></a
                 >
                 <a
-                  href="https://www.pixelatenest.com/states/bihar/muzaffarpur.html"
+                  href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/software-development-in-muzaffarpur.html"
                   class="footer-link w-inline-block"
                   ><div class="footer-link-text">
                     Software Company Muzaffarpur
@@ -1420,7 +1420,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

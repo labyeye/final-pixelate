@@ -2095,9 +2095,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/rajasthan/kota.html"
-                >Website Development Agency in Kota</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/rajasthan/kota/services/website-development-in-kota.html"
                 >Website Development in Kota</a
               ><a
@@ -2145,18 +2143,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/kota/products/lead-management-software-in-kota.html"
                 >Lead Management Software in Kota</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/nagaur/products/attendance-management-software-in-nagaur.html"
-                >Attendance and hr management software in Nagaur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/pali/products/attendance-management-software-in-pali.html"
-                >Attendance and hr management software in Pali</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/sikar/products/attendance-management-software-in-sikar.html"
-                >Attendance and hr management software in Sikar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/tonk/products/attendance-management-software-in-tonk.html"
-                >Attendance and hr management software in Tonk</a
               >
             </div>
           </div>
@@ -2192,25 +2178,10 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/rajasthan/nagaur/products/attendance-management-software-in-nagaur.html"
-                  >Nagaur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/pali/products/attendance-management-software-in-pali.html"
-                  >Pali</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/sikar/products/attendance-management-software-in-sikar.html"
-                  >Sikar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/tonk/products/attendance-management-software-in-tonk.html"
-                  >Tonk</a
-                ><a
+                <li>Nagaur</li><li>Pali</li><li>Sikar</li><li>Tonk</li><a
                   href="https://www.pixelatenest.com/locations/rajasthan/udaipur/products/attendance-management-software-in-udaipur.html"
                   >Udaipur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/ajmer/products/attendance-management-software-in-ajmer.html"
-                  >Ajmer</a
-                >
+                ><li>Ajmer</li>
               </ul>
             </div>
           </div>
@@ -2256,30 +2227,15 @@
                 cities:
               </p>
               <ul class="lc-chips">
-                <li>
-                  <a
-                    href="../../jhunjhunu/products/attendance-management-software-in-jhunjhunu.html"
-                    >Jhunjhunu</a
-                  >
-                </li>
+                <li>Jhunjhunu</li>
                 <li>
                   <a
                     href="../../jodhpur/products/attendance-management-software-in-jodhpur.html"
                     >Jodhpur</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="../../nagaur/products/attendance-management-software-in-nagaur.html"
-                    >Nagaur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../pali/products/attendance-management-software-in-pali.html"
-                    >Pali</a
-                  >
-                </li>
+                <li>Nagaur</li>
+                <li>Pali</li>
               </ul>
             </div>
           </div>
@@ -3088,7 +3044,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

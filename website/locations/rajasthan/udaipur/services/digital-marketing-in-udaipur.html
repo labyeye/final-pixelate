@@ -1919,9 +1919,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/rajasthan/udaipur.html"
-                >Website Development Agency in Udaipur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/udaipur/services/website-development-in-udaipur.html"
                 >Website Development in Udaipur</a
               ><a
@@ -1969,18 +1966,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/udaipur/products/lead-management-software-in-udaipur.html"
                 >Lead Management Software in Udaipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/ajmer/services/digital-marketing-in-ajmer.html"
-                >Digital marketing in Ajmer</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/alwar/services/digital-marketing-in-alwar.html"
-                >Digital marketing in Alwar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/bharatpur/services/digital-marketing-in-bharatpur.html"
-                >Digital marketing in Bharatpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/bhilwara/services/digital-marketing-in-bhilwara.html"
-                >Digital marketing in Bhilwara</a
               >
             </div>
           </div>
@@ -2068,42 +2053,30 @@
               gap: 14px;
             "
           >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../ajmer/services/digital-marketing-in-ajmer.html"
-              >Digital Marketing in Ajmer</a
-            >
-            <a
+              >Digital Marketing in Ajmer</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../tonk/services/digital-marketing-in-tonk.html"
-              >Digital Marketing in Tonk</a
-            >
-            <a
+              >Digital Marketing in Tonk</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../alwar/services/digital-marketing-in-alwar.html"
-              >Digital Marketing in Alwar</a
-            >
-            <a
+              >Digital Marketing in Alwar</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../sikar/services/digital-marketing-in-sikar.html"
-              >Digital Marketing in Sikar</a
-            >
-            <a
+              >Digital Marketing in Sikar</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../bharatpur/services/digital-marketing-in-bharatpur.html"
-              >Digital Marketing in Bharatpur</a
-            >
-            <a
+              >Digital Marketing in Bharatpur</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../pali/services/digital-marketing-in-pali.html"
-              >Digital Marketing in Pali</a
-            >
+              >Digital Marketing in Pali</div>
           </div>
         </div>
       </section>
@@ -2135,25 +2108,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/rajasthan/ajmer/services/digital-marketing-in-ajmer.html"
-                  >Ajmer</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/alwar/services/digital-marketing-in-alwar.html"
-                  >Alwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/bharatpur/services/digital-marketing-in-bharatpur.html"
-                  >Bharatpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/bhilwara/services/digital-marketing-in-bhilwara.html"
-                  >Bhilwara</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/bikaner/services/digital-marketing-in-bikaner.html"
-                  >Bikaner</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/chittorgarh/services/digital-marketing-in-chittorgarh.html"
-                  >Chittorgarh</a
-                >
+                <li>Ajmer</li><li>Alwar</li><li>Bharatpur</li><li>Bhilwara</li><li>Bikaner</li><li>Chittorgarh</li>
               </ul>
             </div>
           </div>
@@ -2676,7 +2631,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

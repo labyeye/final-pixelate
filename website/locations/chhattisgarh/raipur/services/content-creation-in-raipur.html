@@ -2403,9 +2403,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/chhattisgarh/raipur.html"
-                >Website Development Agency in Raipur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/chhattisgarh/raipur/services/website-development-in-raipur.html"
                 >Website Development in Raipur</a
               ><a
@@ -2453,18 +2450,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/chhattisgarh/raipur/products/lead-management-software-in-raipur.html"
                 >Lead Management Software in Raipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/rajnandgaon/services/content-creation-in-rajnandgaon.html"
-                >Video production and editing in Rajnandgaon</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/ambikapur/services/content-creation-in-ambikapur.html"
-                >Video production and editing in Ambikapur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/bhilai/services/content-creation-in-bhilai.html"
-                >Video production and editing in Bhilai</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/bilaspur/services/content-creation-in-bilaspur.html"
-                >Video production and editing in Bilaspur</a
               >
             </div>
           </div>
@@ -2558,25 +2543,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/rajnandgaon/services/content-creation-in-rajnandgaon.html"
-                  >Rajnandgaon</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/ambikapur/services/content-creation-in-ambikapur.html"
-                  >Ambikapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/bhilai/services/content-creation-in-bhilai.html"
-                  >Bhilai</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/bilaspur/services/content-creation-in-bilaspur.html"
-                  >Bilaspur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/dhamtari/services/content-creation-in-dhamtari.html"
-                  >Dhamtari</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/durg/services/content-creation-in-durg.html"
-                  >Durg</a
-                >
+                <li>Rajnandgaon</li><li>Ambikapur</li><li>Bhilai</li><li>Bilaspur</li><li>Dhamtari</li><li>Durg</li>
               </ul>
             </div>
           </div>
@@ -3141,7 +3108,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3198,7 +3165,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

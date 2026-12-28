@@ -2846,9 +2846,6 @@
               <h3>Related services and nearby cities</h3>
               <div class="vg-links">
                 <a
-                  href="https://www.pixelatenest.com/states/andhra-pradesh/vijayawada.html"
-                  >Website Development Agency in Vijayawada</a
-                ><a
                   href="https://www.pixelatenest.com/locations/andhra-pradesh/vijayawada/services/app-development-in-vijayawada.html"
                   >Mobile App Development in Vijayawada</a
                 ><a
@@ -2899,15 +2896,6 @@
                 ><a
                   href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/website-development-in-visakhapatnam.html"
                   >Website development in Visakhapatnam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/services/website-development-in-anantapur.html"
-                  >Website development in Anantapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/services/website-development-in-chittoor.html"
-                  >Website development in Chittoor</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/services/website-development-in-eluru.html"
-                  >Website development in Eluru</a
                 >
               </div>
             </div>
@@ -3106,22 +3094,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/website-development-in-visakhapatnam.html"
                   >Visakhapatnam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/services/website-development-in-anantapur.html"
-                  >Anantapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/services/website-development-in-chittoor.html"
-                  >Chittoor</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/services/website-development-in-eluru.html"
-                  >Eluru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/guntur/services/website-development-in-guntur.html"
-                  >Guntur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/kadapa/services/website-development-in-kadapa.html"
-                  >Kadapa</a
-                >
+                ><li>Anantapur</li><li>Chittoor</li><li>Eluru</li><li>Guntur</li><li>Kadapa</li>
               </ul>
             </div>
           </div>
@@ -3667,7 +3640,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

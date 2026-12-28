@@ -55,6 +55,38 @@ interface Review {
   updatedAt?: string;
 }
 
+type ClientFeedback = { _id: string; clientName: string; phone: string; rating: string; score: number; about: string; createdAt: string };
+
+/** One-tap WhatsApp ratings after demo shoots and payments. Private: never shown on the website. */
+function WhatsAppFeedback() {
+  const [rows, setRows] = useState<ClientFeedback[]>([]);
+  useEffect(() => {
+    apiFetch("/api/client-feedback")
+      .then((r) => (r.ok ? r.json() : []))
+      .then(setRows)
+      .catch(() => setRows([]));
+  }, []);
+  if (!rows.length) return null;
+  return (
+    <section className="mb-6 rounded-md border bg-white p-4">
+      <h2 className="font-bold">WhatsApp feedback</h2>
+      <p className="mb-3 text-sm text-muted-foreground">From demo shoots and payments. Only your team sees this.</p>
+      <ul className="max-h-72 divide-y overflow-y-auto">
+        {rows.map((f) => (
+          <li key={f._id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+            <span>
+              <b>{f.clientName || f.phone}</b> · {f.about}
+            </span>
+            <span className={f.score < 3 ? "font-bold text-red-700" : "font-bold text-green-700"}>
+              {f.rating} · {new Date(f.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
@@ -315,6 +347,8 @@ export default function ReviewsPage() {
           </Button>
         </div>
       </div>
+
+      <WhatsAppFeedback />
 
       <div className="hidden md:block rounded-md border">
         <Table>

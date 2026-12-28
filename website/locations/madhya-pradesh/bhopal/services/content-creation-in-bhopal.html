@@ -2404,9 +2404,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/madhya-pradesh/bhopal.html"
-                >Website Development Agency in Bhopal</a
-              ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/bhopal/services/website-development-in-bhopal.html"
                 >Website Development in Bhopal</a
               ><a
@@ -2454,15 +2451,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/bhopal/products/lead-management-software-in-bhopal.html"
                 >Lead Management Software in Bhopal</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/burhanpur/services/content-creation-in-burhanpur.html"
-                >Video production and editing in Burhanpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/chhindwara/services/content-creation-in-chhindwara.html"
-                >Video production and editing in Chhindwara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/dewas/services/content-creation-in-dewas.html"
-                >Video production and editing in Dewas</a
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/gwalior/services/content-creation-in-gwalior.html"
                 >Video production and editing in Gwalior</a
@@ -2559,25 +2547,13 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/burhanpur/services/content-creation-in-burhanpur.html"
-                  >Burhanpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/chhindwara/services/content-creation-in-chhindwara.html"
-                  >Chhindwara</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/dewas/services/content-creation-in-dewas.html"
-                  >Dewas</a
-                ><a
+                <li>Burhanpur</li><li>Chhindwara</li><li>Dewas</li><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/gwalior/services/content-creation-in-gwalior.html"
                   >Gwalior</a
                 ><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/content-creation-in-indore.html"
                   >Indore</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/content-creation-in-jabalpur.html"
-                  >Jabalpur</a
-                >
+                ><li>Jabalpur</li>
               </ul>
             </div>
           </div>
@@ -3142,7 +3118,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3199,7 +3175,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

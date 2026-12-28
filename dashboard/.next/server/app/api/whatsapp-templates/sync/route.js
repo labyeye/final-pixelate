@@ -1,6 +1,6 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/whatsapp-templates/sync/route.js")
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_7c22973c._.js")
-R.c("server/chunks/[root-of-the-server]__0fd3dacc._.js")
+R.c("server/chunks/[root-of-the-server]__bf47e6df._.js")
 R.c("server/chunks/c729b_next_064dfbbb._.js")
 R.c("server/chunks/Desktop_Projects_final-pixelate_dashboard_9c96537f._.js")
 R.c("server/chunks/c729b_nodemailer_lib_178487d1._.js")

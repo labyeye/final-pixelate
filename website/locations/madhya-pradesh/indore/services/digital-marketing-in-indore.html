@@ -1921,9 +1921,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/madhya-pradesh/indore.html"
-                >Website Development Agency in Indore</a
-              ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/website-development-in-indore.html"
                 >Website Development in Indore</a
               ><a
@@ -1971,18 +1968,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/products/lead-management-software-in-indore.html"
                 >Lead Management Software in Indore</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/digital-marketing-in-jabalpur.html"
-                >Digital marketing in Jabalpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/services/digital-marketing-in-katni.html"
-                >Digital marketing in Katni</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/services/digital-marketing-in-khandwa.html"
-                >Digital marketing in Khandwa</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/services/digital-marketing-in-ratlam.html"
-                >Digital marketing in Ratlam</a
               >
             </div>
           </div>
@@ -2078,36 +2063,28 @@
               href="../../bhopal/services/digital-marketing-in-bhopal.html"
               >Digital Marketing in Bhopal</a
             >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../jabalpur/services/digital-marketing-in-jabalpur.html"
-              >Digital Marketing in Jabalpur</a
-            >
+              >Digital Marketing in Jabalpur</div>
             <a
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
               href="../../gwalior/services/digital-marketing-in-gwalior.html"
               >Digital Marketing in Gwalior</a
             >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../ujjain/services/digital-marketing-in-ujjain.html"
-              >Digital Marketing in Ujjain</a
-            >
-            <a
+              >Digital Marketing in Ujjain</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../sagar/services/digital-marketing-in-sagar.html"
-              >Digital Marketing in Sagar</a
-            >
-            <a
+              >Digital Marketing in Sagar</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../dewas/services/digital-marketing-in-dewas.html"
-              >Digital Marketing in Dewas</a
-            >
+              >Digital Marketing in Dewas</div>
           </div>
         </div>
       </section>
@@ -2139,25 +2116,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/digital-marketing-in-jabalpur.html"
-                  >Jabalpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/services/digital-marketing-in-katni.html"
-                  >Katni</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/services/digital-marketing-in-khandwa.html"
-                  >Khandwa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/services/digital-marketing-in-ratlam.html"
-                  >Ratlam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/rewa/services/digital-marketing-in-rewa.html"
-                  >Rewa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/sagar/services/digital-marketing-in-sagar.html"
-                  >Sagar</a
-                >
+                <li>Jabalpur</li><li>Katni</li><li>Khandwa</li><li>Ratlam</li><li>Rewa</li><li>Sagar</li>
               </ul>
             </div>
           </div>
@@ -2680,7 +2639,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

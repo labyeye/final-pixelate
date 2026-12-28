@@ -1929,9 +1929,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/kerala/thiruvananthapuram.html"
-                >Website Development Agency in Thiruvananthapuram</a
-              ><a
                 href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/services/website-development-in-thiruvananthapuram.html"
                 >Website Development in Thiruvananthapuram</a
               ><a
@@ -1979,18 +1976,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/products/lead-management-software-in-thiruvananthapuram.html"
                 >Lead Management Software in Thiruvananthapuram</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/thrissur/services/digital-marketing-in-thrissur.html"
-                >Digital marketing in Thrissur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/alappuzha/services/digital-marketing-in-alappuzha.html"
-                >Digital marketing in Alappuzha</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/idukki/services/digital-marketing-in-idukki.html"
-                >Digital marketing in Idukki</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kannur/services/digital-marketing-in-kannur.html"
-                >Digital marketing in Kannur</a
               >
             </div>
           </div>
@@ -2089,36 +2074,26 @@
               href="../../kochi/services/digital-marketing-in-kochi.html"
               >Digital Marketing in Kochi</a
             >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../kozhikode/services/digital-marketing-in-kozhikode.html"
-              >Digital Marketing in Kozhikode</a
-            >
-            <a
+              >Digital Marketing in Kozhikode</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../thrissur/services/digital-marketing-in-thrissur.html"
-              >Digital Marketing in Thrissur</a
-            >
-            <a
+              >Digital Marketing in Thrissur</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../kollam/services/digital-marketing-in-kollam.html"
-              >Digital Marketing in Kollam</a
-            >
-            <a
+              >Digital Marketing in Kollam</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../kannur/services/digital-marketing-in-kannur.html"
-              >Digital Marketing in Kannur</a
-            >
-            <a
+              >Digital Marketing in Kannur</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../alappuzha/services/digital-marketing-in-alappuzha.html"
-              >Digital Marketing in Alappuzha</a
-            >
+              >Digital Marketing in Alappuzha</div>
           </div>
         </div>
       </section>
@@ -2151,22 +2126,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/kerala/thrissur/services/digital-marketing-in-thrissur.html"
-                  >Thrissur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/alappuzha/services/digital-marketing-in-alappuzha.html"
-                  >Alappuzha</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/idukki/services/digital-marketing-in-idukki.html"
-                  >Idukki</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kannur/services/digital-marketing-in-kannur.html"
-                  >Kannur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kasaragod/services/digital-marketing-in-kasaragod.html"
-                  >Kasaragod</a
-                ><a
+                <li>Thrissur</li><li>Alappuzha</li><li>Idukki</li><li>Kannur</li><li>Kasaragod</li><a
                   href="https://www.pixelatenest.com/locations/kerala/kochi/services/digital-marketing-in-kochi.html"
                   >Kochi</a
                 >
@@ -2694,7 +2654,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

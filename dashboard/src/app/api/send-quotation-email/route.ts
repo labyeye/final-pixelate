@@ -2,6 +2,8 @@ import { priceRows, quotationTotal } from "@/lib/quotation-total";
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { requireAuth } from "@/lib/require-auth";
+import { ObjectId } from "mongodb";
+import { getDb } from "@/lib/mongodb";
 
 export async function POST(request: NextRequest) {
   const auth = requireAuth(request);
@@ -194,6 +196,12 @@ export async function POST(request: NextRequest) {
     }
 
     await transporter.sendMail(mailOptions);
+
+    // the follow-up reminders count from the first time it was sent
+    if (ObjectId.isValid(String(body.quotationId || "")))
+      await (await getDb()).collection("quotations")
+        .updateOne({ _id: new ObjectId(String(body.quotationId)), emailedAt: { $exists: false } }, { $set: { emailedAt: new Date() } })
+        .catch((e) => console.error("emailedAt not saved:", e));
 
     return NextResponse.json({ success: true });
   } catch (e: any) {

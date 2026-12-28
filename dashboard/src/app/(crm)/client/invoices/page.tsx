@@ -5,10 +5,13 @@ import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { ProofUpload } from "@/components/payments/proof-upload";
 import { InvoicePdfButton } from "@/components/client/invoice-pdf-button";
+import { HourLedger } from "@/components/clients/hour-ledger";
+import { hoursText, type HourAccount } from "@/lib/hour-packs";
 
 const rs = (n: number) => `₹${Number(n || 0).toLocaleString("en-IN")}`;
 const totalOf = (i: any) => Number(i.amount || 0) + Number(i.tax || 0);
 const isPaid = (i: any) => String(i.status).toUpperCase() === "PAID";
+const isCancelled = (i: any) => ["CANCELLED", "CANCELED"].includes(String(i.status).toUpperCase());
 const paidOf = (i: any) => (isPaid(i) ? totalOf(i) : Number(i.paidAmount || 0));
 
 const STATUS_STYLE: Record<string, string> = {
@@ -20,15 +23,20 @@ const STATUS_STYLE: Record<string, string> = {
 /** All invoices for this client: what's due, PDF download, and payment-proof upload. */
 export default function ClientInvoicesPage() {
   const [invoices, setInvoices] = useState<any[] | null>(null);
+  const [hours, setHours] = useState<HourAccount | null>(null);
 
   useEffect(() => {
     apiFetch("/api/invoices")
       .then((r) => (r.ok ? r.json() : []))
       .then((rows) => setInvoices(Array.isArray(rows) ? rows : []))
       .catch(() => setInvoices([]));
+    apiFetch("/api/hour-packs")
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows) => setHours(rows[0] ?? null))
+      .catch(() => {});
   }, []);
 
-  const list = invoices ?? [];
+  const list = (invoices ?? []).filter((i) => !isCancelled(i));
   const billed = list.reduce((s, i) => s + totalOf(i), 0);
   const paid = list.reduce((s, i) => s + paidOf(i), 0);
   const due = Math.max(0, billed - paid);
@@ -58,6 +66,16 @@ export default function ClientInvoicesPage() {
         ))}
       </div>
 
+      {hours && (
+        <section className="border-2 border-black bg-white">
+          <div className="flex items-center justify-between gap-3 p-4">
+            <h2 className="text-lg font-black">Prepaid hours</h2>
+            <p className="font-black tabular-nums">{hoursText(hours.balance)} left</p>
+          </div>
+          <HourLedger entries={hours.entries} />
+        </section>
+      )}
+
       {invoices === null ? (
         <CardListSkeleton />
       ) : invoices.length === 0 ? (
@@ -74,7 +92,7 @@ export default function ClientInvoicesPage() {
                     {[
                       inv.title && inv.invoiceNo,
                       inv.issueDate && `Issued ${new Date(inv.issueDate).toLocaleDateString("en-IN")}`,
-                      inv.dueDate && !isPaid(inv) && `Due ${new Date(inv.dueDate).toLocaleDateString("en-IN")}`,
+                      inv.dueDate && !isPaid(inv) && !isCancelled(inv) && `Due ${new Date(inv.dueDate).toLocaleDateString("en-IN")}`,
                     ]
                       .filter(Boolean)
                       .join(" · ")}
@@ -84,7 +102,7 @@ export default function ClientInvoicesPage() {
                 <span className={`text-xs font-bold border-2 border-black px-2 py-0.5 ${STATUS_STYLE[status] ?? "bg-white"}`}>
                   {status}
                 </span>
-                {!isPaid(inv) && <ProofUpload invoice={inv} />}
+                {!isPaid(inv) && !isCancelled(inv) && <ProofUpload invoice={inv} />}
                 <InvoicePdfButton invoice={inv} />
               </div>
             );

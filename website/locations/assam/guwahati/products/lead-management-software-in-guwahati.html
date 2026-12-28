@@ -2201,9 +2201,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/assam/guwahati.html"
-                >Website Development Agency in Guwahati</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/assam/guwahati/services/website-development-in-guwahati.html"
                 >Website Development in Guwahati</a
               ><a
@@ -2251,18 +2249,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/assam/guwahati/products/transport-management-software-in-guwahati.html"
                 >Transport Management Software in Guwahati</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/jorhat/products/lead-management-software-in-jorhat.html"
-                >Lead management software (crm) in Jorhat</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/nagaon/products/lead-management-software-in-nagaon.html"
-                >Lead management software (crm) in Nagaon</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/north-lakhimpur/products/lead-management-software-in-north-lakhimpur.html"
-                >Lead management software (crm) in North Lakhimpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/assam/silchar/products/lead-management-software-in-silchar.html"
-                >Lead management software (crm) in Silchar</a
               >
             </div>
           </div>
@@ -2448,25 +2434,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/assam/jorhat/products/lead-management-software-in-jorhat.html"
-                  >Jorhat</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/nagaon/products/lead-management-software-in-nagaon.html"
-                  >Nagaon</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/north-lakhimpur/products/lead-management-software-in-north-lakhimpur.html"
-                  >North Lakhimpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/silchar/products/lead-management-software-in-silchar.html"
-                  >Silchar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/sivasagar/products/lead-management-software-in-sivasagar.html"
-                  >Sivasagar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/assam/tezpur/products/lead-management-software-in-tezpur.html"
-                  >Tezpur</a
-                >
+                <li>Jorhat</li><li>Nagaon</li><li>North Lakhimpur</li><li>Silchar</li><li>Sivasagar</li><li>Tezpur</li>
               </ul>
             </div>
           </div>
@@ -3217,7 +3185,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

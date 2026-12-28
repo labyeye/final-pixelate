@@ -1920,9 +1920,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/chhattisgarh/raipur.html"
-                >Website Development Agency in Raipur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/chhattisgarh/raipur/services/website-development-in-raipur.html"
                 >Website Development in Raipur</a
               ><a
@@ -1970,18 +1967,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/chhattisgarh/raipur/products/lead-management-software-in-raipur.html"
                 >Lead Management Software in Raipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/rajnandgaon/services/digital-marketing-in-rajnandgaon.html"
-                >Digital marketing in Rajnandgaon</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/ambikapur/services/digital-marketing-in-ambikapur.html"
-                >Digital marketing in Ambikapur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/bhilai/services/digital-marketing-in-bhilai.html"
-                >Digital marketing in Bhilai</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/bilaspur/services/digital-marketing-in-bilaspur.html"
-                >Digital marketing in Bilaspur</a
               >
             </div>
           </div>
@@ -2072,42 +2057,30 @@
               gap: 14px;
             "
           >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../bhilai/services/digital-marketing-in-bhilai.html"
-              >Digital Marketing in Bhilai</a
-            >
-            <a
+              >Digital Marketing in Bhilai</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../bilaspur/services/digital-marketing-in-bilaspur.html"
-              >Digital Marketing in Bilaspur</a
-            >
-            <a
+              >Digital Marketing in Bilaspur</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../korba/services/digital-marketing-in-korba.html"
-              >Digital Marketing in Korba</a
-            >
-            <a
+              >Digital Marketing in Korba</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../durg/services/digital-marketing-in-durg.html"
-              >Digital Marketing in Durg</a
-            >
-            <a
+              >Digital Marketing in Durg</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../raigarh/services/digital-marketing-in-raigarh.html"
-              >Digital Marketing in Raigarh</a
-            >
-            <a
+              >Digital Marketing in Raigarh</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../jagdalpur/services/digital-marketing-in-jagdalpur.html"
-              >Digital Marketing in Jagdalpur</a
-            >
+              >Digital Marketing in Jagdalpur</div>
           </div>
         </div>
       </section>
@@ -2139,25 +2112,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/rajnandgaon/services/digital-marketing-in-rajnandgaon.html"
-                  >Rajnandgaon</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/ambikapur/services/digital-marketing-in-ambikapur.html"
-                  >Ambikapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/bhilai/services/digital-marketing-in-bhilai.html"
-                  >Bhilai</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/bilaspur/services/digital-marketing-in-bilaspur.html"
-                  >Bilaspur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/dhamtari/services/digital-marketing-in-dhamtari.html"
-                  >Dhamtari</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/durg/services/digital-marketing-in-durg.html"
-                  >Durg</a
-                >
+                <li>Rajnandgaon</li><li>Ambikapur</li><li>Bhilai</li><li>Bilaspur</li><li>Dhamtari</li><li>Durg</li>
               </ul>
             </div>
           </div>
@@ -2680,7 +2635,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

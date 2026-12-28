@@ -1890,7 +1890,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2169,9 +2169,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/maharashtra/nagpur.html"
-                >Website Development Agency in Nagpur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/nagpur/services/website-development-in-nagpur.html"
                 >Website Development in Nagpur</a
               ><a
@@ -2220,17 +2217,11 @@
                 href="https://www.pixelatenest.com/locations/maharashtra/nagpur/products/lead-management-software-in-nagpur.html"
                 >Lead Management Software in Nagpur</a
               ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/nanded/services/software-development-in-nanded.html"
-                >Custom software development in Nanded</a
-              ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/nashik/services/software-development-in-nashik.html"
                 >Custom software development in Nashik</a
               ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/pune/services/software-development-in-pune.html"
                 >Custom software development in Pune</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/ratnagiri/services/software-development-in-ratnagiri.html"
-                >Custom software development in Ratnagiri</a
               >
             </div>
           </div>
@@ -2367,36 +2358,11 @@
               </ul>
               <h3>Software development in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/amravati/services/software-development-in-amravati.html"
-                    >Amravati</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/akola/services/software-development-in-akola.html"
-                    >Akola</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/nanded/services/software-development-in-nanded.html"
-                    >Nanded</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/aurangabad/services/software-development-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/jalgaon/services/software-development-in-jalgaon.html"
-                    >Jalgaon</a
-                  >
-                </li>
+                <li>Amravati</li>
+                <li>Akola</li>
+                <li>Nanded</li>
+                <li>Aurangabad</li>
+                <li>Jalgaon</li>
               </ul>
             </div>
           </div>
@@ -2983,7 +2949,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

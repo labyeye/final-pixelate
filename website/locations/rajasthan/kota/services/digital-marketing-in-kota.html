@@ -1918,9 +1918,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/rajasthan/kota.html"
-                >Website Development Agency in Kota</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/rajasthan/kota/services/website-development-in-kota.html"
                 >Website Development in Kota</a
               ><a
@@ -1968,18 +1966,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/kota/products/lead-management-software-in-kota.html"
                 >Lead Management Software in Kota</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/nagaur/services/digital-marketing-in-nagaur.html"
-                >Digital marketing in Nagaur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/pali/services/digital-marketing-in-pali.html"
-                >Digital marketing in Pali</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/sikar/services/digital-marketing-in-sikar.html"
-                >Digital marketing in Sikar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/tonk/services/digital-marketing-in-tonk.html"
-                >Digital marketing in Tonk</a
               >
             </div>
           </div>
@@ -2068,36 +2054,28 @@
               gap: 14px;
             "
           >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../nagaur/services/digital-marketing-in-nagaur.html"
-              >Digital Marketing in Nagaur</a
-            >
+              >Digital Marketing in Nagaur</div>
             <a
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
               href="../../jodhpur/services/digital-marketing-in-jodhpur.html"
               >Digital Marketing in Jodhpur</a
             >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../pali/services/digital-marketing-in-pali.html"
-              >Digital Marketing in Pali</a
-            >
-            <a
+              >Digital Marketing in Pali</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../jhunjhunu/services/digital-marketing-in-jhunjhunu.html"
-              >Digital Marketing in Jhunjhunu</a
-            >
-            <a
+              >Digital Marketing in Jhunjhunu</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../sikar/services/digital-marketing-in-sikar.html"
-              >Digital Marketing in Sikar</a
-            >
+              >Digital Marketing in Sikar</div>
             <a
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
@@ -2135,25 +2113,10 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/rajasthan/nagaur/services/digital-marketing-in-nagaur.html"
-                  >Nagaur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/pali/services/digital-marketing-in-pali.html"
-                  >Pali</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/sikar/services/digital-marketing-in-sikar.html"
-                  >Sikar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/tonk/services/digital-marketing-in-tonk.html"
-                  >Tonk</a
-                ><a
+                <li>Nagaur</li><li>Pali</li><li>Sikar</li><li>Tonk</li><a
                   href="https://www.pixelatenest.com/locations/rajasthan/udaipur/services/digital-marketing-in-udaipur.html"
                   >Udaipur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/ajmer/services/digital-marketing-in-ajmer.html"
-                  >Ajmer</a
-                >
+                ><li>Ajmer</li>
               </ul>
             </div>
           </div>
@@ -2676,7 +2639,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

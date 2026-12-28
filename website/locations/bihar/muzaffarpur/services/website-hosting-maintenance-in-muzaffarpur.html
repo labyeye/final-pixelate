@@ -1850,20 +1850,17 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/bihar/muzaffarpur.html"
-                >Website Development Agency in Muzaffarpur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/website-development-in-muzaffarpur.html"
-                >Website Development in Muzaffarpur</a
+                >Website Design Company in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/app-development-in-muzaffarpur.html"
                 >Mobile App Development in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/software-development-in-muzaffarpur.html"
-                >Software Development in Muzaffarpur</a
+                >Software Company in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/digital-marketing-in-muzaffarpur.html"
-                >Digital Marketing &amp; SEO in Muzaffarpur</a
+                >Digital Marketing Agency in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/content-creation-in-muzaffarpur.html"
                 >Video Production in Muzaffarpur</a
@@ -1901,17 +1898,8 @@
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/products/lead-management-software-in-muzaffarpur.html"
                 >Lead Management Software in Muzaffarpur</a
               ><a
-                href="https://www.pixelatenest.com/locations/bihar/nawada/services/website-hosting-maintenance-in-nawada.html"
-                >Website hosting and maintenance in Nawada</a
-              ><a
                 href="https://www.pixelatenest.com/locations/bihar/patna/services/website-hosting-maintenance-in-patna.html"
                 >Website hosting and maintenance in Patna</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/purnia/services/website-hosting-maintenance-in-purnia.html"
-                >Website hosting and maintenance in Purnia</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/saharsa/services/website-hosting-maintenance-in-saharsa.html"
-                >Website hosting and maintenance in Saharsa</a
               >
             </div>
           </div>
@@ -2065,42 +2053,12 @@
               </p>
               <h3>Website hosting and maintenance in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/hajipur/services/website-hosting-maintenance-in-hajipur.html"
-                    >Hajipur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/sitamarhi/services/website-hosting-maintenance-in-sitamarhi.html"
-                    >Sitamarhi</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/darbhanga/services/website-hosting-maintenance-in-darbhanga.html"
-                    >Darbhanga</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/samastipur/services/website-hosting-maintenance-in-samastipur.html"
-                    >Samastipur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/motihari/services/website-hosting-maintenance-in-motihari.html"
-                    >Motihari</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/sheohar/services/website-hosting-maintenance-in-sheohar.html"
-                    >Sheohar</a
-                  >
-                </li>
+                <li>Hajipur</li>
+                <li>Sitamarhi</li>
+                <li>Darbhanga</li>
+                <li>Samastipur</li>
+                <li>Motihari</li>
+                <li>Sheohar</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/patna/services/website-hosting-maintenance-in-patna.html"
@@ -2523,22 +2481,6 @@
           node.textContent = state;
         });
 
-        const titleNode = document.getElementById("meta-title");
-        if (titleNode) {
-          titleNode.textContent =
-            "Hosting & Maintenance in " + city + " | Pixelate Nest";
-          document.title = titleNode.textContent;
-        }
-
-        const descNode = document.getElementById("meta-description");
-        if (descNode) {
-          descNode.setAttribute(
-            "content",
-            "Pixelate Nest delivers hosting & maintenance in " +
-              city +
-              ", tailored to your business goals with measurable results.",
-          );
-        }
       })();
     </script>
 
@@ -2695,7 +2637,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

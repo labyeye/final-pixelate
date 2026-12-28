@@ -1828,7 +1828,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2052,7 +2052,7 @@
           async function fetchAndRender(grid, isBackground = false) {
             try {
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 {
                   cache: "no-cache",
                 },
@@ -2359,25 +2359,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/haldwani/services/app-development-in-haldwani.html"
-                  >Haldwani</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/haridwar/services/app-development-in-haridwar.html"
-                  >Haridwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/kashipur/services/app-development-in-kashipur.html"
-                  >Kashipur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/kotdwar/services/app-development-in-kotdwar.html"
-                  >Kotdwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/mussoorie/services/app-development-in-mussoorie.html"
-                  >Mussoorie</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/nainital/services/app-development-in-nainital.html"
-                  >Nainital</a
-                >
+                <li>Haldwani</li><li>Haridwar</li><li>Kashipur</li><li>Kotdwar</li><li>Mussoorie</li><li>Nainital</li>
               </ul>
             </div>
           </div>
@@ -2943,7 +2925,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

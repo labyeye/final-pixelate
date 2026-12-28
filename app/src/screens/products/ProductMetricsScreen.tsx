@@ -96,17 +96,18 @@ const ProductMetricsScreen = () => {
         {activity.length > 0 && (
           <>
             <SectionHeader
-              title={`Attendance (${activity.filter(c => c.marked > 0).length} of ${activity.length} companies)`}
+              title={`${product === 'leads' ? 'Lead follow-ups' : 'Attendance'} (${activity.filter(c => c.marked > 0).length} of ${activity.length} companies)`}
             />
             {activity.map(c => (
               <Card key={c.id} style={s.card} padding={12}>
                 <Text style={s.title}>{c.company}</Text>
                 <Text style={[s.sub, { color: c.marked ? Colors.success : Colors.destructive }]}>
-                  {c.marked ? `${c.marked} of ${c.employees} marked` : `Not used, ${c.employees} employees`}
+                  {c.marked ? `${c.marked} of ${c.employees} ${product === 'leads' ? 'worked on leads' : 'marked'}` : `Not used, ${c.employees} ${product === 'leads' ? 'team members' : 'employees'}`}
                 </Text>
                 <Text style={s.sub}>
                   {[
-                    c.lastMarked && `last marked ${fmtDateTime(c.lastMarked)}`,
+                    c.newLeads > 0 && `${n(c.newLeads)} new leads`,
+                    c.lastMarked && `last ${product === 'leads' ? 'follow-up' : 'marked'} ${fmtDateTime(c.lastMarked)}`,
                     c.adminLastLogin && `admin login ${fmtDateTime(c.adminLastLogin)}`,
                   ]
                     .filter(Boolean)

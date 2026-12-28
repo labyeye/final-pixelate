@@ -41,12 +41,13 @@ export async function POST(request: Request) {
   if (auth.error) return auth.error;
   try {
     const body = await request.json();
-    const { loginEmail, loginPassword, ...clientData } = body;
+    // skipWelcome: a prospect added from a quotation gets no login or mail until the quotation is approved
+    const { loginEmail, loginPassword, skipWelcome, ...clientData } = body;
 
     const created = await svc.createClient({ ...clientData, ...(await creator(auth)) });
     const clientId = String(created._id ?? created.id);
 
-    const welcome = await welcomeNewClient({ ...created, _id: clientId }, loginEmail, loginPassword);
+    const welcome = skipWelcome ? {} : await welcomeNewClient({ ...created, _id: clientId }, loginEmail, loginPassword);
     return NextResponse.json({ ...created, ...welcome }, { status: 201 });
   } catch (e: any) {
     return NextResponse.json(

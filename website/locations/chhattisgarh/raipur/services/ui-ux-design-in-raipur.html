@@ -1851,9 +1851,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/chhattisgarh/raipur.html"
-                >Website Development Agency in Raipur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/chhattisgarh/raipur/services/website-development-in-raipur.html"
                 >Website Development in Raipur</a
               ><a
@@ -1901,18 +1898,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/chhattisgarh/raipur/products/lead-management-software-in-raipur.html"
                 >Lead Management Software in Raipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/rajnandgaon/services/ui-ux-design-in-rajnandgaon.html"
-                >Ui/ux design and branding in Rajnandgaon</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/ambikapur/services/ui-ux-design-in-ambikapur.html"
-                >Ui/ux design and branding in Ambikapur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/bhilai/services/ui-ux-design-in-bhilai.html"
-                >Ui/ux design and branding in Bhilai</a
-              ><a
-                href="https://www.pixelatenest.com/locations/chhattisgarh/bilaspur/services/ui-ux-design-in-bilaspur.html"
-                >Ui/ux design and branding in Bilaspur</a
               >
             </div>
           </div>
@@ -2005,25 +1990,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/rajnandgaon/services/ui-ux-design-in-rajnandgaon.html"
-                  >Rajnandgaon</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/ambikapur/services/ui-ux-design-in-ambikapur.html"
-                  >Ambikapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/bhilai/services/ui-ux-design-in-bhilai.html"
-                  >Bhilai</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/bilaspur/services/ui-ux-design-in-bilaspur.html"
-                  >Bilaspur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/dhamtari/services/ui-ux-design-in-dhamtari.html"
-                  >Dhamtari</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/chhattisgarh/durg/services/ui-ux-design-in-durg.html"
-                  >Durg</a
-                >
+                <li>Rajnandgaon</li><li>Ambikapur</li><li>Bhilai</li><li>Bilaspur</li><li>Dhamtari</li><li>Durg</li>
               </ul>
             </div>
           </div>
@@ -2589,7 +2556,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

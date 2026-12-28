@@ -2403,9 +2403,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/andhra-pradesh/vijayawada.html"
-                >Website Development Agency in Vijayawada</a
-              ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/vijayawada/services/website-development-in-vijayawada.html"
                 >Website Development in Vijayawada</a
               ><a
@@ -2456,15 +2453,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/content-creation-in-visakhapatnam.html"
                 >Video production and editing in Visakhapatnam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/services/content-creation-in-anantapur.html"
-                >Video production and editing in Anantapur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/services/content-creation-in-chittoor.html"
-                >Video production and editing in Chittoor</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/services/content-creation-in-eluru.html"
-                >Video production and editing in Eluru</a
               >
             </div>
           </div>
@@ -2562,22 +2550,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/content-creation-in-visakhapatnam.html"
                   >Visakhapatnam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/services/content-creation-in-anantapur.html"
-                  >Anantapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/services/content-creation-in-chittoor.html"
-                  >Chittoor</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/services/content-creation-in-eluru.html"
-                  >Eluru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/guntur/services/content-creation-in-guntur.html"
-                  >Guntur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/kadapa/services/content-creation-in-kadapa.html"
-                  >Kadapa</a
-                >
+                ><li>Anantapur</li><li>Chittoor</li><li>Eluru</li><li>Guntur</li><li>Kadapa</li>
               </ul>
             </div>
           </div>
@@ -3143,7 +3116,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3200,7 +3173,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

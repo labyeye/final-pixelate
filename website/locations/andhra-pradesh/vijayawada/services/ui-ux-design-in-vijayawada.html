@@ -1853,9 +1853,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/andhra-pradesh/vijayawada.html"
-                >Website Development Agency in Vijayawada</a
-              ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/vijayawada/services/website-development-in-vijayawada.html"
                 >Website Development in Vijayawada</a
               ><a
@@ -1906,15 +1903,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/ui-ux-design-in-visakhapatnam.html"
                 >Ui/ux design and branding in Visakhapatnam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/services/ui-ux-design-in-anantapur.html"
-                >Ui/ux design and branding in Anantapur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/services/ui-ux-design-in-chittoor.html"
-                >Ui/ux design and branding in Chittoor</a
-              ><a
-                href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/services/ui-ux-design-in-eluru.html"
-                >Ui/ux design and branding in Eluru</a
               >
             </div>
           </div>
@@ -2010,22 +1998,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/andhra-pradesh/visakhapatnam/services/ui-ux-design-in-visakhapatnam.html"
                   >Visakhapatnam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/anantapur/services/ui-ux-design-in-anantapur.html"
-                  >Anantapur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/chittoor/services/ui-ux-design-in-chittoor.html"
-                  >Chittoor</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/eluru/services/ui-ux-design-in-eluru.html"
-                  >Eluru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/guntur/services/ui-ux-design-in-guntur.html"
-                  >Guntur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/andhra-pradesh/kadapa/services/ui-ux-design-in-kadapa.html"
-                  >Kadapa</a
-                >
+                ><li>Anantapur</li><li>Chittoor</li><li>Eluru</li><li>Guntur</li><li>Kadapa</li>
               </ul>
             </div>
           </div>
@@ -2591,7 +2564,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

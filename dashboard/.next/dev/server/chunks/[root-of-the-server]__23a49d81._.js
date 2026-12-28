@@ -53,12 +53,15 @@ module.exports = mod;
  * - Range slice (`rangeSliceByNumber`): O(log n + k) where k is number of matching items.
  * - `RingBuffer`: O(1) push/evict circular buffer (avoids O(n) Array.shift()).
  * - `topK`: O(n log k) binary min-heap extraction (beats O(n log n) full sort for small k).
+ * - `SearchIndex`: O(log n + k) "contains" text search (used by every search box through `useSearch`).
  * - `LruCache`: O(1) get/set with TTL eviction via Map insertion order.
  */ __turbopack_context__.s([
     "LruCache",
     ()=>LruCache,
     "RingBuffer",
     ()=>RingBuffer,
+    "SearchIndex",
+    ()=>SearchIndex,
     "binarySearchBy",
     ()=>binarySearchBy,
     "buildIndexMap",
@@ -252,6 +255,79 @@ class LruCache {
     }
     clear() {
         this.store.clear();
+    }
+}
+class SearchIndex {
+    items;
+    texts;
+    suffixes;
+    /** Row numbers holding each suffix, same order as `suffixes`. */ rowsOf;
+    constructor(items, textOf){
+        this.items = items;
+        this.texts = items.map((item)=>textOf(item).toLowerCase());
+        const wordRows = new Map();
+        this.texts.forEach((text, row)=>{
+            for (const word of new Set(text.split(/\s+/))){
+                if (!word) continue;
+                const rows = wordRows.get(word);
+                if (rows) rows.push(row);
+                else wordRows.set(word, [
+                    row
+                ]);
+            }
+        });
+        const bySuffix = new Map();
+        for (const [word, rows] of wordRows){
+            for(let i = 0; i < word.length; i++){
+                const suffix = word.slice(i);
+                const lists = bySuffix.get(suffix);
+                if (lists) lists.push(rows);
+                else bySuffix.set(suffix, [
+                    rows
+                ]);
+            }
+        }
+        this.suffixes = [
+            ...bySuffix.keys()
+        ].sort();
+        this.rowsOf = this.suffixes.map((s)=>{
+            const lists = bySuffix.get(s);
+            return lists.length === 1 ? lists[0] : lists.flat();
+        });
+    }
+    /** First suffix from `lo` on for which `before` is false. O(log n). */ firstNot(lo, before) {
+        let hi = this.suffixes.length;
+        while(lo < hi){
+            const mid = lo + hi >>> 1;
+            if (before(this.suffixes[mid])) lo = mid + 1;
+            else hi = mid;
+        }
+        return lo;
+    }
+    rowsWith(word) {
+        const start = this.firstNot(0, (s)=>s < word);
+        const end = this.firstNot(start, (s)=>s.startsWith(word));
+        const rows = new Set();
+        for(let i = start; i < end; i++)for (const row of this.rowsOf[i])rows.add(row);
+        return rows;
+    }
+    /** Matching items in their original order. An empty query matches everything. */ search(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) return [
+            ...this.items
+        ];
+        const words = q.split(/\s+/);
+        let rows = this.rowsWith(words[0]);
+        for(let i = 1; i < words.length && rows.size; i++){
+            const next = this.rowsWith(words[i]);
+            if (next.size < rows.size) rows = next;
+        }
+        let found = [
+            ...rows
+        ];
+        // Several words: they must also stand together, exactly as typed.
+        if (words.length > 1) found = found.filter((row)=>this.texts[row].includes(q));
+        return found.sort((a, b)=>a - b).map((row)=>this.items[row]);
     }
 }
 }),
@@ -458,7 +534,8 @@ function ensureDbIndexes(db) {
             collection: "expenses",
             index: {
                 date: -1,
-                createdAt: -1
+                createdAt: -1,
+                _id: -1
             }
         },
         {
@@ -636,14 +713,16 @@ function ensureDbIndexes(db) {
         {
             collection: "tasks",
             index: {
-                createdAt: -1
+                createdAt: -1,
+                _id: -1
             }
         },
         {
             collection: "tasks",
             index: {
                 assigneeId: 1,
-                createdAt: -1
+                createdAt: -1,
+                _id: -1
             }
         },
         {
@@ -921,6 +1000,12 @@ function ensureDbIndexes(db) {
         {
             collection: "whatsapp_messages",
             index: {
+                quotationId: 1
+            }
+        },
+        {
+            collection: "whatsapp_messages",
+            index: {
                 phone: 1,
                 timestamp: 1
             }
@@ -1012,7 +1097,153 @@ function ensureDbIndexes(db) {
                 clientId: 1,
                 scheduledAt: 1
             }
-        }
+        },
+        // Older records are looked up by their own `id`
+        ...[
+            "clients",
+            "users",
+            "projects",
+            "invoices",
+            "quotations",
+            "supportTickets",
+            "inventory",
+            "tasks",
+            "services"
+        ].map((collection)=>({
+                collection,
+                index: {
+                    id: 1
+                }
+            })),
+        {
+            collection: "inventory",
+            index: {
+                itemName: 1
+            }
+        },
+        {
+            collection: "erp_events",
+            index: {
+                type: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                "paymentHistory.receiptNo": 1
+            }
+        },
+        {
+            collection: "invoices",
+            index: {
+                whatsapp_sent_at: -1
+            }
+        },
+        {
+            collection: "payment_proofs",
+            index: {
+                createdAt: -1
+            }
+        },
+        {
+            collection: "retainers",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "milestones",
+            index: {
+                projectId: 1,
+                kind: 1,
+                order: 1
+            }
+        },
+        {
+            collection: "users",
+            index: {
+                "passkeys.id": 1
+            }
+        },
+        {
+            collection: "socialMediaAccounts",
+            index: {
+                clientId: 1,
+                platform: 1
+            }
+        },
+        {
+            collection: "ad_campaigns",
+            index: {
+                clientId: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "account_deletions",
+            index: {
+                product: 1,
+                state: 1,
+                purgeAt: 1
+            }
+        },
+        {
+            collection: "agreements",
+            index: {
+                seq: -1
+            }
+        },
+        {
+            collection: "aboutTeam",
+            index: {
+                order: 1
+            }
+        },
+        {
+            collection: "brandLogos",
+            index: {
+                order: 1,
+                createdAt: 1
+            }
+        },
+        {
+            collection: "goals",
+            index: {
+                period: 1,
+                createdAt: -1
+            }
+        },
+        {
+            collection: "sops",
+            index: {
+                updatedAt: -1
+            }
+        },
+        {
+            collection: "_trash",
+            index: {
+                deletedAt: -1
+            }
+        },
+        ...[
+            "campaigns",
+            "emi",
+            "social_plans",
+            "photoGalleries",
+            "portal_assets",
+            "portal_passes",
+            "onboardings",
+            "nda_approvals",
+            "brand_guides",
+            "whatsapp_templates"
+        ].map((collection)=>({
+                collection,
+                index: {
+                    createdAt: -1
+                }
+            }))
     ];
     Promise.allSettled(specs.map((s)=>db.collection(s.collection).createIndex(s.index, {
             background: true,

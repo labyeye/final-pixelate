@@ -2203,9 +2203,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/bihar/patna.html"
-                >Website Development Agency in Patna</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/bihar/patna/services/website-development-in-patna.html"
                 >Website Development in Patna</a
               ><a
@@ -2253,15 +2251,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/patna/products/transport-management-software-in-patna.html"
                 >Transport Management Software in Patna</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/purnia/products/lead-management-software-in-purnia.html"
-                >Lead management software (crm) in Purnia</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/samastipur/products/lead-management-software-in-samastipur.html"
-                >Lead management software (crm) in Samastipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/sasaram/products/lead-management-software-in-sasaram.html"
-                >Lead management software (crm) in Sasaram</a
               >
             </div>
           </div>
@@ -2507,36 +2496,11 @@
               </p>
               <h3>Lead management software in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/hajipur/products/lead-management-software-in-hajipur.html"
-                    >Hajipur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/arrah/products/lead-management-software-in-arrah.html"
-                    >Arrah</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/jehanabad/products/lead-management-software-in-jehanabad.html"
-                    >Jehanabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/bihar-sharif/products/lead-management-software-in-bihar-sharif.html"
-                    >Bihar Sharif</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/chhapra/products/lead-management-software-in-chhapra.html"
-                    >Chhapra</a
-                  >
-                </li>
+                <li>Hajipur</li>
+                <li>Arrah</li>
+                <li>Jehanabad</li>
+                <li>Bihar Sharif</li>
+                <li>Chhapra</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/products/lead-management-software-in-muzaffarpur.html"
@@ -3317,7 +3281,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

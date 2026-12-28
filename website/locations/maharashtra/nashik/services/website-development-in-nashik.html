@@ -2840,9 +2840,6 @@
               <h3>Related services and nearby cities</h3>
               <div class="vg-links">
                 <a
-                  href="https://www.pixelatenest.com/states/maharashtra/nashik.html"
-                  >Website Development Agency in Nashik</a
-                ><a
                   href="https://www.pixelatenest.com/locations/maharashtra/nashik/services/app-development-in-nashik.html"
                   >Mobile App Development in Nashik</a
                 ><a
@@ -2893,15 +2890,6 @@
                 ><a
                   href="https://www.pixelatenest.com/locations/maharashtra/pune/services/website-development-in-pune.html"
                   >Website development in Pune</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/maharashtra/ratnagiri/services/website-development-in-ratnagiri.html"
-                  >Website development in Ratnagiri</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/maharashtra/sangli/services/website-development-in-sangli.html"
-                  >Website development in Sangli</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/maharashtra/satara/services/website-development-in-satara.html"
-                  >Website development in Satara</a
                 >
               </div>
             </div>
@@ -3147,18 +3135,8 @@
                     >Pune</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/aurangabad/services/website-development-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/jalgaon/services/website-development-in-jalgaon.html"
-                    >Jalgaon</a
-                  >
-                </li>
+                <li>Aurangabad</li>
+                <li>Jalgaon</li>
               </ul>
             </div>
           </div>
@@ -3724,7 +3702,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

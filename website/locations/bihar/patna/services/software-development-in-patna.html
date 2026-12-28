@@ -1890,7 +1890,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2169,9 +2169,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/bihar/patna.html"
-                >Website Development Agency in Patna</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/bihar/patna/services/website-development-in-patna.html"
                 >Website Development in Patna</a
               ><a
@@ -2219,18 +2217,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/patna/products/lead-management-software-in-patna.html"
                 >Lead Management Software in Patna</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/purnia/services/software-development-in-purnia.html"
-                >Custom software development in Purnia</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/saharsa/services/software-development-in-saharsa.html"
-                >Custom software development in Saharsa</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/samastipur/services/software-development-in-samastipur.html"
-                >Custom software development in Samastipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/sasaram/services/software-development-in-sasaram.html"
-                >Custom software development in Sasaram</a
               >
             </div>
           </div>
@@ -2392,36 +2378,11 @@
               </p>
               <h3>Software development in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/hajipur/services/software-development-in-hajipur.html"
-                    >Hajipur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/arrah/services/software-development-in-arrah.html"
-                    >Arrah</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/jehanabad/services/software-development-in-jehanabad.html"
-                    >Jehanabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/bihar-sharif/services/software-development-in-bihar-sharif.html"
-                    >Bihar Sharif</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/chhapra/services/software-development-in-chhapra.html"
-                    >Chhapra</a
-                  >
-                </li>
+                <li>Hajipur</li>
+                <li>Arrah</li>
+                <li>Jehanabad</li>
+                <li>Bihar Sharif</li>
+                <li>Chhapra</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/software-development-in-muzaffarpur.html"
@@ -3024,7 +2985,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

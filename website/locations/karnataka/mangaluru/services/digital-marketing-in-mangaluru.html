@@ -1915,9 +1915,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/karnataka/mangaluru.html"
-                >Website Development Agency in Mangaluru</a
-              ><a
                 href="https://www.pixelatenest.com/locations/karnataka/mangaluru/services/website-development-in-mangaluru.html"
                 >Website Development in Mangaluru</a
               ><a
@@ -1968,15 +1965,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/karnataka/mysuru/services/digital-marketing-in-mysuru.html"
                 >Digital marketing in Mysuru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/shivamogga/services/digital-marketing-in-shivamogga.html"
-                >Digital marketing in Shivamogga</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/tumakuru/services/digital-marketing-in-tumakuru.html"
-                >Digital marketing in Tumakuru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/udupi/services/digital-marketing-in-udupi.html"
-                >Digital marketing in Udupi</a
               >
             </div>
           </div>
@@ -2070,36 +2058,26 @@
               href="../../mysuru/services/digital-marketing-in-mysuru.html"
               >Digital Marketing in Mysuru</a
             >
-            <a
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../kalaburagi/services/digital-marketing-in-kalaburagi.html"
-              >Digital Marketing in Kalaburagi</a
-            >
-            <a
+              >Digital Marketing in Kalaburagi</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../shivamogga/services/digital-marketing-in-shivamogga.html"
-              >Digital Marketing in Shivamogga</a
-            >
-            <a
+              >Digital Marketing in Shivamogga</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../hubli/services/digital-marketing-in-hubli.html"
-              >Digital Marketing in Hubballi</a
-            >
-            <a
+              >Digital Marketing in Hubballi</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../tumakuru/services/digital-marketing-in-tumakuru.html"
-              >Digital Marketing in Tumakuru</a
-            >
-            <a
+              >Digital Marketing in Tumakuru</div>
+            <div
               class="crm-card"
               style="display: block; padding: 14px 18px; text-decoration: none"
-              href="../../hassan/services/digital-marketing-in-hassan.html"
-              >Digital Marketing in Hassan</a
-            >
+              >Digital Marketing in Hassan</div>
           </div>
         </div>
       </section>
@@ -2134,22 +2112,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/karnataka/mysuru/services/digital-marketing-in-mysuru.html"
                   >Mysuru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/shivamogga/services/digital-marketing-in-shivamogga.html"
-                  >Shivamogga</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/tumakuru/services/digital-marketing-in-tumakuru.html"
-                  >Tumakuru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/udupi/services/digital-marketing-in-udupi.html"
-                  >Udupi</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/vijayapura/services/digital-marketing-in-vijayapura.html"
-                  >Vijayapura</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/ballari/services/digital-marketing-in-ballari.html"
-                  >Ballari</a
-                >
+                ><li>Shivamogga</li><li>Tumakuru</li><li>Udupi</li><li>Vijayapura</li><li>Ballari</li>
               </ul>
             </div>
           </div>
@@ -2672,7 +2635,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

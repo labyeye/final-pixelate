@@ -2203,9 +2203,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/jharkhand/ranchi.html"
-                >Website Development Agency in Ranchi</a
-              ><a
                 href="https://www.pixelatenest.com/locations/jharkhand/ranchi/services/website-development-in-ranchi.html"
                 >Website Development in Ranchi</a
               ><a
@@ -2253,18 +2250,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/jharkhand/ranchi/products/transport-management-software-in-ranchi.html"
                 >Transport Management Software in Ranchi</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/bokaro/products/lead-management-software-in-bokaro.html"
-                >Lead management software (crm) in Bokaro</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/chaibasa/products/lead-management-software-in-chaibasa.html"
-                >Lead management software (crm) in Chaibasa</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/deoghar/products/lead-management-software-in-deoghar.html"
-                >Lead management software (crm) in Deoghar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/jharkhand/dhanbad/products/lead-management-software-in-dhanbad.html"
-                >Lead management software (crm) in Dhanbad</a
               >
             </div>
           </div>
@@ -2487,30 +2472,10 @@
               </ul>
               <h3>Lead management software in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/ramgarh/products/lead-management-software-in-ramgarh.html"
-                    >Ramgarh</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/hazaribagh/products/lead-management-software-in-hazaribagh.html"
-                    >Hazaribagh</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/jamshedpur/products/lead-management-software-in-jamshedpur.html"
-                    >Jamshedpur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/bokaro/products/lead-management-software-in-bokaro.html"
-                    >Bokaro</a
-                  >
-                </li>
+                <li>Ramgarh</li>
+                <li>Hazaribagh</li>
+                <li>Jamshedpur</li>
+                <li>Bokaro</li>
               </ul>
             </div>
           </div>
@@ -3280,7 +3245,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

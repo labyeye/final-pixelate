@@ -2404,9 +2404,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/karnataka/bengaluru.html"
-                >Website Development Agency in Bengaluru</a
-              ><a
                 href="https://www.pixelatenest.com/locations/karnataka/bengaluru/services/website-development-in-bengaluru.html"
                 >Website Development in Bengaluru</a
               ><a
@@ -2454,18 +2451,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/karnataka/bengaluru/products/lead-management-software-in-bengaluru.html"
                 >Lead Management Software in Bengaluru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/bidar/services/content-creation-in-bidar.html"
-                >Video production and editing in Bidar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/davangere/services/content-creation-in-davangere.html"
-                >Video production and editing in Davangere</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/dharwad/services/content-creation-in-dharwad.html"
-                >Video production and editing in Dharwad</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/hassan/services/content-creation-in-hassan.html"
-                >Video production and editing in Hassan</a
               >
             </div>
           </div>
@@ -3130,7 +3115,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3187,7 +3172,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

@@ -1813,25 +1813,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/haldwani/services/ui-ux-design-in-haldwani.html"
-                  >Haldwani</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/haridwar/services/ui-ux-design-in-haridwar.html"
-                  >Haridwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/kashipur/services/ui-ux-design-in-kashipur.html"
-                  >Kashipur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/kotdwar/services/ui-ux-design-in-kotdwar.html"
-                  >Kotdwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/mussoorie/services/ui-ux-design-in-mussoorie.html"
-                  >Mussoorie</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/uttarakhand/nainital/services/ui-ux-design-in-nainital.html"
-                  >Nainital</a
-                >
+                <li>Haldwani</li><li>Haridwar</li><li>Kashipur</li><li>Kotdwar</li><li>Mussoorie</li><li>Nainital</li>
               </ul>
             </div>
           </div>
@@ -2397,7 +2379,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

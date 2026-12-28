@@ -1890,7 +1890,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2169,9 +2169,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/bihar/gaya.html"
-                >Website Development Agency in Gaya</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/bihar/gaya/services/website-development-in-gaya.html"
                 >Website Development in Gaya</a
               ><a
@@ -2219,18 +2217,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/gaya/products/lead-management-software-in-gaya.html"
                 >Lead Management Software in Gaya</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/gopalganj/services/software-development-in-gopalganj.html"
-                >Custom software development in Gopalganj</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/hajipur/services/software-development-in-hajipur.html"
-                >Custom software development in Hajipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/jamui/services/software-development-in-jamui.html"
-                >Custom software development in Jamui</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/jehanabad/services/software-development-in-jehanabad.html"
-                >Custom software development in Jehanabad</a
               >
             </div>
           </div>
@@ -2390,42 +2376,17 @@
               </p>
               <h3>Software development in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/jehanabad/services/software-development-in-jehanabad.html"
-                    >Jehanabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/aurangabad/services/software-development-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/nawada/services/software-development-in-nawada.html"
-                    >Nawada</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/bihar-sharif/services/software-development-in-bihar-sharif.html"
-                    >Bihar Sharif</a
-                  >
-                </li>
+                <li>Jehanabad</li>
+                <li>Aurangabad</li>
+                <li>Nawada</li>
+                <li>Bihar Sharif</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/patna/services/software-development-in-patna.html"
                     >Patna</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/sasaram/services/software-development-in-sasaram.html"
-                    >Sasaram</a
-                  >
-                </li>
+                <li>Sasaram</li>
               </ul>
             </div>
           </div>
@@ -3015,7 +2976,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

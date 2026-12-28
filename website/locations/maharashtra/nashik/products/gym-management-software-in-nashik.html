@@ -1592,9 +1592,6 @@
             <h3>Related services in Nashik</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/maharashtra/nashik.html"
-                >Website Development Agency in Nashik</a
-              ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/nashik/services/website-development-in-nashik.html"
                 >Website Development in Nashik</a
               ><a
@@ -1695,18 +1692,8 @@
                     >Pune</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/aurangabad/products/gym-management-software-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/jalgaon/products/gym-management-software-in-jalgaon.html"
-                    >Jalgaon</a
-                  >
-                </li>
+                <li>Aurangabad</li>
+                <li>Jalgaon</li>
               </ul>
             </div>
           </div>
@@ -2419,7 +2406,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

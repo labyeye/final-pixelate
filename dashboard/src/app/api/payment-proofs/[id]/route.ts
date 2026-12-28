@@ -5,6 +5,7 @@ import { getDb } from "@/lib/mongodb";
 import { requireAuth, requireRole } from "@/lib/require-auth";
 import { recordPayment, PaymentError } from "@/lib/payments";
 import { tellClient } from "@/lib/wa-text";
+import { askFeedback } from "@/lib/client-feedback";
 
 type Ctx = { params: Promise<{ id: string }> };
 const bad = (error: string, status = 400) => NextResponse.json({ error }, { status });
@@ -60,5 +61,7 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
     action === "approve" ? "payment_verified" : "payment_rejected",
     action === "approve" ? [value.toLocaleString("en-IN"), p.invoiceNo] : [p.invoiceNo],
   ).catch(() => false);
+  if (action === "approve")
+    await askFeedback({ kind: "payment", refId: String(p.invoiceId), about: `our work so far (invoice ${p.invoiceNo})`, clientId: String(p.clientId || "") });
   return NextResponse.json({ ok: true, status, notified });
 }

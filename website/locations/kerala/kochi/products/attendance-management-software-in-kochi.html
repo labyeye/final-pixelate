@@ -2095,9 +2095,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/kerala/kochi.html"
-                >Website Development Agency in Kochi</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/kerala/kochi/services/website-development-in-kochi.html"
                 >Website Development in Kochi</a
               ><a
@@ -2145,18 +2143,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/kerala/kochi/products/lead-management-software-in-kochi.html"
                 >Lead Management Software in Kochi</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kollam/products/attendance-management-software-in-kollam.html"
-                >Attendance and hr management software in Kollam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kottayam/products/attendance-management-software-in-kottayam.html"
-                >Attendance and hr management software in Kottayam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kozhikode/products/attendance-management-software-in-kozhikode.html"
-                >Attendance and hr management software in Kozhikode</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/malappuram/products/attendance-management-software-in-malappuram.html"
-                >Attendance and hr management software in Malappuram</a
               >
             </div>
           </div>
@@ -2192,22 +2178,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/kerala/kollam/products/attendance-management-software-in-kollam.html"
-                  >Kollam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kottayam/products/attendance-management-software-in-kottayam.html"
-                  >Kottayam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kozhikode/products/attendance-management-software-in-kozhikode.html"
-                  >Kozhikode</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/malappuram/products/attendance-management-software-in-malappuram.html"
-                  >Malappuram</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/palakkad/products/attendance-management-software-in-palakkad.html"
-                  >Palakkad</a
-                ><a
+                <li>Kollam</li><li>Kottayam</li><li>Kozhikode</li><li>Malappuram</li><li>Palakkad</li><a
                   href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/products/attendance-management-software-in-thiruvananthapuram.html"
                   >Thiruvananthapuram</a
                 >
@@ -2257,30 +2228,10 @@
                 cities:
               </p>
               <ul class="lc-chips">
-                <li>
-                  <a
-                    href="../../kannur/products/attendance-management-software-in-kannur.html"
-                    >Kannur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../kasaragod/products/attendance-management-software-in-kasaragod.html"
-                    >Kasaragod</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../kollam/products/attendance-management-software-in-kollam.html"
-                    >Kollam</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../kottayam/products/attendance-management-software-in-kottayam.html"
-                    >Kottayam</a
-                  >
-                </li>
+                <li>Kannur</li>
+                <li>Kasaragod</li>
+                <li>Kollam</li>
+                <li>Kottayam</li>
               </ul>
             </div>
           </div>
@@ -3089,7 +3040,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

@@ -2144,9 +2144,6 @@
             <h3>Related services in Jaipur</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/rajasthan/jaipur.html"
-                >Website Development Agency in Jaipur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/jaipur/services/website-development-in-jaipur.html"
                 >Website Development in Jaipur</a
               ><a
@@ -2202,25 +2199,13 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/rajasthan/jhunjhunu/products/clinic-management-software-in-jhunjhunu.html"
-                  >Jhunjhunu</a
-                ><a
+                <li>Jhunjhunu</li><a
                   href="https://www.pixelatenest.com/locations/rajasthan/jodhpur/products/clinic-management-software-in-jodhpur.html"
                   >Jodhpur</a
                 ><a
                   href="https://www.pixelatenest.com/locations/rajasthan/kota/products/clinic-management-software-in-kota.html"
                   >Kota</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/nagaur/products/clinic-management-software-in-nagaur.html"
-                  >Nagaur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/pali/products/clinic-management-software-in-pali.html"
-                  >Pali</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/sikar/products/clinic-management-software-in-sikar.html"
-                  >Sikar</a
-                >
+                ><li>Nagaur</li><li>Pali</li><li>Sikar</li>
               </ul>
             </div>
           </div>
@@ -2973,7 +2958,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

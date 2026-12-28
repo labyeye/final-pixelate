@@ -1592,9 +1592,6 @@
             <h3>Related services in Ranchi</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/jharkhand/ranchi.html"
-                >Website Development Agency in Ranchi</a
-              ><a
                 href="https://www.pixelatenest.com/locations/jharkhand/ranchi/services/website-development-in-ranchi.html"
                 >Website Development in Ranchi</a
               ><a
@@ -1688,30 +1685,10 @@
               </ul>
               <h3>Gym management in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/ramgarh/products/gym-management-software-in-ramgarh.html"
-                    >Ramgarh</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/hazaribagh/products/gym-management-software-in-hazaribagh.html"
-                    >Hazaribagh</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/jamshedpur/products/gym-management-software-in-jamshedpur.html"
-                    >Jamshedpur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/jharkhand/bokaro/products/gym-management-software-in-bokaro.html"
-                    >Bokaro</a
-                  >
-                </li>
+                <li>Ramgarh</li>
+                <li>Hazaribagh</li>
+                <li>Jamshedpur</li>
+                <li>Bokaro</li>
               </ul>
             </div>
           </div>
@@ -2427,7 +2404,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

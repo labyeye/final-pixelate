@@ -2841,9 +2841,6 @@
               <h3>Related services and nearby cities</h3>
               <div class="vg-links">
                 <a
-                  href="https://www.pixelatenest.com/states/madhya-pradesh/gwalior.html"
-                  >Website Development Agency in Gwalior</a
-                ><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/gwalior/services/app-development-in-gwalior.html"
                   >Mobile App Development in Gwalior</a
                 ><a
@@ -2894,15 +2891,6 @@
                 ><a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/website-development-in-indore.html"
                   >Website development in Indore</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/website-development-in-jabalpur.html"
-                  >Website development in Jabalpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/services/website-development-in-katni.html"
-                  >Website development in Katni</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/services/website-development-in-khandwa.html"
-                  >Website development in Khandwa</a
                 >
               </div>
             </div>
@@ -3101,22 +3089,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/website-development-in-indore.html"
                   >Indore</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/website-development-in-jabalpur.html"
-                  >Jabalpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/services/website-development-in-katni.html"
-                  >Katni</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/services/website-development-in-khandwa.html"
-                  >Khandwa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/services/website-development-in-ratlam.html"
-                  >Ratlam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/rewa/services/website-development-in-rewa.html"
-                  >Rewa</a
-                >
+                ><li>Jabalpur</li><li>Katni</li><li>Khandwa</li><li>Ratlam</li><li>Rewa</li>
               </ul>
             </div>
           </div>
@@ -3662,7 +3635,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

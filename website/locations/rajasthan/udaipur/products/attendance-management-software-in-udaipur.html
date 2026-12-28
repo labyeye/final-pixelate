@@ -2100,9 +2100,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/rajasthan/udaipur.html"
-                >Website Development Agency in Udaipur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/udaipur/services/website-development-in-udaipur.html"
                 >Website Development in Udaipur</a
               ><a
@@ -2150,18 +2147,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/udaipur/products/lead-management-software-in-udaipur.html"
                 >Lead Management Software in Udaipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/ajmer/products/attendance-management-software-in-ajmer.html"
-                >Attendance and hr management software in Ajmer</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/alwar/products/attendance-management-software-in-alwar.html"
-                >Attendance and hr management software in Alwar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/bharatpur/products/attendance-management-software-in-bharatpur.html"
-                >Attendance and hr management software in Bharatpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/bhilwara/products/attendance-management-software-in-bhilwara.html"
-                >Attendance and hr management software in Bhilwara</a
               >
             </div>
           </div>
@@ -2197,25 +2182,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/rajasthan/ajmer/products/attendance-management-software-in-ajmer.html"
-                  >Ajmer</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/alwar/products/attendance-management-software-in-alwar.html"
-                  >Alwar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/bharatpur/products/attendance-management-software-in-bharatpur.html"
-                  >Bharatpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/bhilwara/products/attendance-management-software-in-bhilwara.html"
-                  >Bhilwara</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/bikaner/products/attendance-management-software-in-bikaner.html"
-                  >Bikaner</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/chittorgarh/products/attendance-management-software-in-chittorgarh.html"
-                  >Chittorgarh</a
-                >
+                <li>Ajmer</li><li>Alwar</li><li>Bharatpur</li><li>Bhilwara</li><li>Bikaner</li><li>Chittorgarh</li>
               </ul>
             </div>
           </div>
@@ -2262,18 +2229,8 @@
                 cities:
               </p>
               <ul class="lc-chips">
-                <li>
-                  <a
-                    href="../../sikar/products/attendance-management-software-in-sikar.html"
-                    >Sikar</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../tonk/products/attendance-management-software-in-tonk.html"
-                    >Tonk</a
-                  >
-                </li>
+                <li>Sikar</li>
+                <li>Tonk</li>
               </ul>
             </div>
           </div>
@@ -3084,7 +3041,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

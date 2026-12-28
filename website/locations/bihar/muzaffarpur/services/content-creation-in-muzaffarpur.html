@@ -2404,20 +2404,17 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/bihar/muzaffarpur.html"
-                >Website Development Agency in Muzaffarpur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/website-development-in-muzaffarpur.html"
-                >Website Development in Muzaffarpur</a
+                >Website Design Company in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/app-development-in-muzaffarpur.html"
                 >Mobile App Development in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/software-development-in-muzaffarpur.html"
-                >Software Development in Muzaffarpur</a
+                >Software Company in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/digital-marketing-in-muzaffarpur.html"
-                >Digital Marketing &amp; SEO in Muzaffarpur</a
+                >Digital Marketing Agency in Muzaffarpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/services/ui-ux-design-in-muzaffarpur.html"
                 >UI/UX Design &amp; Branding in Muzaffarpur</a
@@ -2455,17 +2452,8 @@
                 href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/products/lead-management-software-in-muzaffarpur.html"
                 >Lead Management Software in Muzaffarpur</a
               ><a
-                href="https://www.pixelatenest.com/locations/bihar/nawada/services/content-creation-in-nawada.html"
-                >Video production and editing in Nawada</a
-              ><a
                 href="https://www.pixelatenest.com/locations/bihar/patna/services/content-creation-in-patna.html"
                 >Video production and editing in Patna</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/purnia/services/content-creation-in-purnia.html"
-                >Video production and editing in Purnia</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/saharsa/services/content-creation-in-saharsa.html"
-                >Video production and editing in Saharsa</a
               >
             </div>
           </div>
@@ -2618,42 +2606,12 @@
               </p>
               <h3>Content creation in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/hajipur/services/content-creation-in-hajipur.html"
-                    >Hajipur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/sitamarhi/services/content-creation-in-sitamarhi.html"
-                    >Sitamarhi</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/darbhanga/services/content-creation-in-darbhanga.html"
-                    >Darbhanga</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/samastipur/services/content-creation-in-samastipur.html"
-                    >Samastipur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/motihari/services/content-creation-in-motihari.html"
-                    >Motihari</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/sheohar/services/content-creation-in-sheohar.html"
-                    >Sheohar</a
-                  >
-                </li>
+                <li>Hajipur</li>
+                <li>Sitamarhi</li>
+                <li>Darbhanga</li>
+                <li>Samastipur</li>
+                <li>Motihari</li>
+                <li>Sheohar</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/patna/services/content-creation-in-patna.html"
@@ -3075,22 +3033,6 @@
           node.textContent = state;
         });
 
-        const titleNode = document.getElementById("meta-title");
-        if (titleNode) {
-          titleNode.textContent =
-            "Content Creation in " + city + " | Pixelate Nest";
-          document.title = titleNode.textContent;
-        }
-
-        const descNode = document.getElementById("meta-description");
-        if (descNode) {
-          descNode.setAttribute(
-            "content",
-            "Pixelate Nest delivers content creation in " +
-              city +
-              ", tailored to your business goals with measurable results.",
-          );
-        }
       })();
     </script>
 
@@ -3247,7 +3189,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3304,7 +3246,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

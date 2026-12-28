@@ -2037,9 +2037,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/maharashtra/nashik.html"
-                >Website Development Agency in Nashik</a
-              ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/nashik/services/website-development-in-nashik.html"
                 >Website Development in Nashik</a
               ><a
@@ -2084,15 +2081,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/pune/products/academy-management-software-in-pune.html"
                 >Sports academy management software in Pune</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/ratnagiri/products/academy-management-software-in-ratnagiri.html"
-                >Sports academy management software in Ratnagiri</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/sangli/products/academy-management-software-in-sangli.html"
-                >Sports academy management software in Sangli</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/satara/products/academy-management-software-in-satara.html"
-                >Sports academy management software in Satara</a
               >
             </div>
           </div>
@@ -2303,18 +2291,8 @@
                     >Pune</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/aurangabad/products/academy-management-software-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/jalgaon/products/academy-management-software-in-jalgaon.html"
-                    >Jalgaon</a
-                  >
-                </li>
+                <li>Aurangabad</li>
+                <li>Jalgaon</li>
               </ul>
             </div>
           </div>
@@ -3068,7 +3046,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

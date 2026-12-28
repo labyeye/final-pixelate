@@ -2144,9 +2144,6 @@
             <h3>Related services in Bengaluru</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/karnataka/bengaluru.html"
-                >Website Development Agency in Bengaluru</a
-              ><a
                 href="https://www.pixelatenest.com/locations/karnataka/bengaluru/services/website-development-in-bengaluru.html"
                 >Website Development in Bengaluru</a
               ><a
@@ -2964,7 +2961,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

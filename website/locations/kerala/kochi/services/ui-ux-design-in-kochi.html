@@ -1850,9 +1850,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/kerala/kochi.html"
-                >Website Development Agency in Kochi</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/kerala/kochi/services/website-development-in-kochi.html"
                 >Website Development in Kochi</a
               ><a
@@ -1900,18 +1898,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/kerala/kochi/products/lead-management-software-in-kochi.html"
                 >Lead Management Software in Kochi</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kollam/services/ui-ux-design-in-kollam.html"
-                >Ui/ux design and branding in Kollam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kottayam/services/ui-ux-design-in-kottayam.html"
-                >Ui/ux design and branding in Kottayam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kozhikode/services/ui-ux-design-in-kozhikode.html"
-                >Ui/ux design and branding in Kozhikode</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/malappuram/services/ui-ux-design-in-malappuram.html"
-                >Ui/ux design and branding in Malappuram</a
               >
             </div>
           </div>
@@ -2004,22 +1990,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/kerala/kollam/services/ui-ux-design-in-kollam.html"
-                  >Kollam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kottayam/services/ui-ux-design-in-kottayam.html"
-                  >Kottayam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kozhikode/services/ui-ux-design-in-kozhikode.html"
-                  >Kozhikode</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/malappuram/services/ui-ux-design-in-malappuram.html"
-                  >Malappuram</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/palakkad/services/ui-ux-design-in-palakkad.html"
-                  >Palakkad</a
-                ><a
+                <li>Kollam</li><li>Kottayam</li><li>Kozhikode</li><li>Malappuram</li><li>Palakkad</li><a
                   href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/services/ui-ux-design-in-thiruvananthapuram.html"
                   >Thiruvananthapuram</a
                 >
@@ -2588,7 +2559,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

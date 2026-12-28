@@ -3,6 +3,7 @@
 import { DashboardSkeleton } from "@/components/ui/skeletons";
 import { useCallback, useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
+import { WORDS, type ReportProduct } from "@/lib/product-words";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -39,8 +40,9 @@ export function ProductMetrics({ product, title }: { product: string; title: str
   const [platform, setPlatform] = useState<"web" | "app">("web");
   const [range, setRange] = useState("24h");
   const [liveMin, setLiveMin] = useState("10");
-  // Nest HR has one custom window (any number of minutes / hours / days) instead of the two preset rows.
-  const single = product === "hrms";
+  // Nest HR and Nest Leads have one custom window (any number of minutes / hours / days) instead of the two preset rows.
+  const single = product in WORDS;
+  const act = WORDS[(single ? product : "hrms") as ReportProduct].activity;
   const [amount, setAmount] = useState("24");
   const [unit, setUnit] = useState("60"); // minutes per unit
   const windowMin = Math.max(1, Math.round((Number(amount) || 1) * Number(unit)));
@@ -147,13 +149,13 @@ export function ProductMetrics({ product, title }: { product: string; title: str
           {data.activity && (
             <Card className="border-2 border-black">
               <CardHeader>
-                <CardTitle className="font-black text-lg">Attendance activity by company (last {windowLabel}) · {data.activity.filter((c: any) => c.marked > 0).length} of {data.activity.length} active</CardTitle>
-                <p className="text-xs text-muted-foreground font-bold">Active = at least one employee checked in or out in this window. Employees = everyone except super admins. Covers web and app together.</p>
+                <CardTitle className="font-black text-lg">{act.title} (last {windowLabel}) · {data.activity.filter((c: any) => c.marked > 0).length} of {data.activity.length} active</CardTitle>
+                <p className="text-xs text-muted-foreground font-bold">{act.note}</p>
               </CardHeader>
               <CardContent className="overflow-auto max-h-[32rem]">
                 <Table>
                   <TableHeader><TableRow>
-                    {["Company", "Super admin", "Marked attendance", "Last marked", "Admin last login", "Usage"].map((h) => (
+                    {["Company", "Super admin", ...(act.newLeads ? [act.newLeads] : []), act.marked, act.last, "Admin last login", "Usage"].map((h) => (
                       <TableHead key={h} className="font-black text-xs uppercase whitespace-nowrap">{h}</TableHead>
                     ))}
                   </TableRow></TableHeader>
@@ -162,6 +164,7 @@ export function ProductMetrics({ product, title }: { product: string; title: str
                       <TableRow key={c.id} className="text-xs">
                         <TableCell className="font-black">{c.company}</TableCell>
                         <TableCell>{c.superAdmin ?? "—"}<span className="block text-muted-foreground">{c.email}</span></TableCell>
+                        {act.newLeads && <TableCell>{n(c.newLeads)}</TableCell>}
                         <TableCell className="font-black">{c.marked} of {c.employees}</TableCell>
                         <TableCell>{c.lastMarked ? new Date(c.lastMarked).toLocaleString("en-IN") : "—"}</TableCell>
                         <TableCell>{c.adminLastLogin ? new Date(c.adminLastLogin).toLocaleString("en-IN") : "—"}</TableCell>

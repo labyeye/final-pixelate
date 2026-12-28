@@ -1828,7 +1828,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2052,7 +2052,7 @@
           async function fetchAndRender(grid, isBackground = false) {
             try {
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 {
                   cache: "no-cache",
                 },
@@ -2404,9 +2404,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/maharashtra/pune.html"
-                >Website Development Agency in Pune</a
-              ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/pune/services/website-development-in-pune.html"
                 >Website Development in Pune</a
               ><a
@@ -2454,18 +2451,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/pune/products/lead-management-software-in-pune.html"
                 >Lead Management Software in Pune</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/ratnagiri/services/app-development-in-ratnagiri.html"
-                >Mobile app development in Ratnagiri</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/sangli/services/app-development-in-sangli.html"
-                >Mobile app development in Sangli</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/satara/services/app-development-in-satara.html"
-                >Mobile app development in Satara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/solapur/services/app-development-in-solapur.html"
-                >Mobile app development in Solapur</a
               >
             </div>
           </div>
@@ -2606,36 +2591,16 @@
                     >Mumbai</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/satara/services/app-development-in-satara.html"
-                    >Satara</a
-                  >
-                </li>
+                <li>Satara</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/maharashtra/nashik/services/app-development-in-nashik.html"
                     >Nashik</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/solapur/services/app-development-in-solapur.html"
-                    >Solapur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/aurangabad/services/app-development-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/kolhapur/services/app-development-in-kolhapur.html"
-                    >Kolhapur</a
-                  >
-                </li>
+                <li>Solapur</li>
+                <li>Aurangabad</li>
+                <li>Kolhapur</li>
               </ul>
             </div>
           </div>
@@ -3222,7 +3187,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

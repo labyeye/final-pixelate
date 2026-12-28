@@ -2401,9 +2401,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/bihar/gaya.html"
-                >Website Development Agency in Gaya</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/bihar/gaya/services/website-development-in-gaya.html"
                 >Website Development in Gaya</a
               ><a
@@ -2451,18 +2449,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/bihar/gaya/products/lead-management-software-in-gaya.html"
                 >Lead Management Software in Gaya</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/gopalganj/services/content-creation-in-gopalganj.html"
-                >Video production and editing in Gopalganj</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/hajipur/services/content-creation-in-hajipur.html"
-                >Video production and editing in Hajipur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/jamui/services/content-creation-in-jamui.html"
-                >Video production and editing in Jamui</a
-              ><a
-                href="https://www.pixelatenest.com/locations/bihar/jehanabad/services/content-creation-in-jehanabad.html"
-                >Video production and editing in Jehanabad</a
               >
             </div>
           </div>
@@ -2616,42 +2602,17 @@
               </p>
               <h3>Content creation in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/jehanabad/services/content-creation-in-jehanabad.html"
-                    >Jehanabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/aurangabad/services/content-creation-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/nawada/services/content-creation-in-nawada.html"
-                    >Nawada</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/bihar-sharif/services/content-creation-in-bihar-sharif.html"
-                    >Bihar Sharif</a
-                  >
-                </li>
+                <li>Jehanabad</li>
+                <li>Aurangabad</li>
+                <li>Nawada</li>
+                <li>Bihar Sharif</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/patna/services/content-creation-in-patna.html"
                     >Patna</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/sasaram/services/content-creation-in-sasaram.html"
-                    >Sasaram</a
-                  >
-                </li>
+                <li>Sasaram</li>
               </ul>
             </div>
           </div>
@@ -3241,7 +3202,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3298,7 +3259,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

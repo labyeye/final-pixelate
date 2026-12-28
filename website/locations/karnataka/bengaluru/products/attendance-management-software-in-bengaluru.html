@@ -2099,9 +2099,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/karnataka/bengaluru.html"
-                >Website Development Agency in Bengaluru</a
-              ><a
                 href="https://www.pixelatenest.com/locations/karnataka/bengaluru/services/website-development-in-bengaluru.html"
                 >Website Development in Bengaluru</a
               ><a
@@ -2149,18 +2146,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/karnataka/bengaluru/products/lead-management-software-in-bengaluru.html"
                 >Lead Management Software in Bengaluru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/bidar/products/attendance-management-software-in-bidar.html"
-                >Attendance and hr management software in Bidar</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/davangere/products/attendance-management-software-in-davangere.html"
-                >Attendance and hr management software in Davangere</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/dharwad/products/attendance-management-software-in-dharwad.html"
-                >Attendance and hr management software in Dharwad</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/hassan/products/attendance-management-software-in-hassan.html"
-                >Attendance and hr management software in Hassan</a
               >
             </div>
           </div>
@@ -2249,30 +2234,10 @@
                 cities:
               </p>
               <ul class="lc-chips">
-                <li>
-                  <a
-                    href="../../ballari/products/attendance-management-software-in-ballari.html"
-                    >Ballari</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../belagavi/products/attendance-management-software-in-belagavi.html"
-                    >Belagavi</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../bidar/products/attendance-management-software-in-bidar.html"
-                    >Bidar</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../davangere/products/attendance-management-software-in-davangere.html"
-                    >Davangere</a
-                  >
-                </li>
+                <li>Ballari</li>
+                <li>Belagavi</li>
+                <li>Bidar</li>
+                <li>Davangere</li>
               </ul>
             </div>
           </div>
@@ -3083,7 +3048,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

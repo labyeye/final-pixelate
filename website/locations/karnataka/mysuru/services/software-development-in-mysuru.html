@@ -1890,7 +1890,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2169,9 +2169,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/karnataka/mysuru.html"
-                >Website Development Agency in Mysuru</a
-              ><a
                 href="https://www.pixelatenest.com/locations/karnataka/mysuru/services/website-development-in-mysuru.html"
                 >Website Development in Mysuru</a
               ><a
@@ -2219,18 +2216,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/karnataka/mysuru/products/lead-management-software-in-mysuru.html"
                 >Lead Management Software in Mysuru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/shivamogga/services/software-development-in-shivamogga.html"
-                >Custom software development in Shivamogga</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/tumakuru/services/software-development-in-tumakuru.html"
-                >Custom software development in Tumakuru</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/udupi/services/software-development-in-udupi.html"
-                >Custom software development in Udupi</a
-              ><a
-                href="https://www.pixelatenest.com/locations/karnataka/vijayapura/services/software-development-in-vijayapura.html"
-                >Custom software development in Vijayapura</a
               >
             </div>
           </div>
@@ -2330,25 +2315,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/karnataka/shivamogga/services/software-development-in-shivamogga.html"
-                  >Shivamogga</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/tumakuru/services/software-development-in-tumakuru.html"
-                  >Tumakuru</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/udupi/services/software-development-in-udupi.html"
-                  >Udupi</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/vijayapura/services/software-development-in-vijayapura.html"
-                  >Vijayapura</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/ballari/services/software-development-in-ballari.html"
-                  >Ballari</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/karnataka/belagavi/services/software-development-in-belagavi.html"
-                  >Belagavi</a
-                >
+                <li>Shivamogga</li><li>Tumakuru</li><li>Udupi</li><li>Vijayapura</li><li>Ballari</li><li>Belagavi</li>
               </ul>
             </div>
           </div>
@@ -2914,7 +2881,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

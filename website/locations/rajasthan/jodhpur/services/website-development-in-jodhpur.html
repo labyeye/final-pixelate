@@ -2840,9 +2840,6 @@
               <h3>Related services and nearby cities</h3>
               <div class="vg-links">
                 <a
-                  href="https://www.pixelatenest.com/states/rajasthan/jodhpur.html"
-                  >Website Development Agency in Jodhpur</a
-                ><a
                   href="https://www.pixelatenest.com/locations/rajasthan/jodhpur/services/app-development-in-jodhpur.html"
                   >Mobile App Development in Jodhpur</a
                 ><a
@@ -2893,15 +2890,6 @@
                 ><a
                   href="https://www.pixelatenest.com/locations/rajasthan/kota/services/website-development-in-kota.html"
                   >Website development in Kota</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/nagaur/services/website-development-in-nagaur.html"
-                  >Website development in Nagaur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/pali/services/website-development-in-pali.html"
-                  >Website development in Pali</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/sikar/services/website-development-in-sikar.html"
-                  >Website development in Sikar</a
                 >
               </div>
             </div>
@@ -3100,19 +3088,7 @@
                 <a
                   href="https://www.pixelatenest.com/locations/rajasthan/kota/services/website-development-in-kota.html"
                   >Kota</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/nagaur/services/website-development-in-nagaur.html"
-                  >Nagaur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/pali/services/website-development-in-pali.html"
-                  >Pali</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/sikar/services/website-development-in-sikar.html"
-                  >Sikar</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/tonk/services/website-development-in-tonk.html"
-                  >Tonk</a
-                ><a
+                ><li>Nagaur</li><li>Pali</li><li>Sikar</li><li>Tonk</li><a
                   href="https://www.pixelatenest.com/locations/rajasthan/udaipur/services/website-development-in-udaipur.html"
                   >Udaipur</a
                 >
@@ -3661,7 +3637,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

@@ -1325,9 +1325,7 @@
           <div class="vg-sub">
             <h3>Related services in Patna</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/bihar/patna.html"
-                >Website Development Agency in Patna</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/bihar/patna/services/website-development-in-patna.html"
                 >Website Development in Patna</a
               ><a
@@ -1443,36 +1441,11 @@
               </p>
               <h3>Gym management in nearby cities</h3>
               <ul class="lc-chips lc-links">
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/hajipur/products/gym-management-software-in-hajipur.html"
-                    >Hajipur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/arrah/products/gym-management-software-in-arrah.html"
-                    >Arrah</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/jehanabad/products/gym-management-software-in-jehanabad.html"
-                    >Jehanabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/bihar-sharif/products/gym-management-software-in-bihar-sharif.html"
-                    >Bihar Sharif</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/bihar/chhapra/products/gym-management-software-in-chhapra.html"
-                    >Chhapra</a
-                  >
-                </li>
+                <li>Hajipur</li>
+                <li>Arrah</li>
+                <li>Jehanabad</li>
+                <li>Bihar Sharif</li>
+                <li>Chhapra</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/bihar/muzaffarpur/products/gym-management-software-in-muzaffarpur.html"
@@ -2202,7 +2175,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

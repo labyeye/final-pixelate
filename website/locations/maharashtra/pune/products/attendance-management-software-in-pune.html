@@ -2100,9 +2100,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/maharashtra/pune.html"
-                >Website Development Agency in Pune</a
-              ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/pune/services/website-development-in-pune.html"
                 >Website Development in Pune</a
               ><a
@@ -2150,18 +2147,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/pune/products/lead-management-software-in-pune.html"
                 >Lead Management Software in Pune</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/ratnagiri/products/attendance-management-software-in-ratnagiri.html"
-                >Attendance and hr management software in Ratnagiri</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/sangli/products/attendance-management-software-in-sangli.html"
-                >Attendance and hr management software in Sangli</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/satara/products/attendance-management-software-in-satara.html"
-                >Attendance and hr management software in Satara</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/solapur/products/attendance-management-software-in-solapur.html"
-                >Attendance and hr management software in Solapur</a
               >
             </div>
           </div>
@@ -2236,36 +2221,16 @@
                     >Mumbai</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/satara/products/attendance-management-software-in-satara.html"
-                    >Satara</a
-                  >
-                </li>
+                <li>Satara</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/maharashtra/nashik/products/attendance-management-software-in-nashik.html"
                     >Nashik</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/solapur/products/attendance-management-software-in-solapur.html"
-                    >Solapur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/aurangabad/products/attendance-management-software-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/kolhapur/products/attendance-management-software-in-kolhapur.html"
-                    >Kolhapur</a
-                  >
-                </li>
+                <li>Solapur</li>
+                <li>Aurangabad</li>
+                <li>Kolhapur</li>
               </ul>
             </div>
           </div>
@@ -2332,30 +2297,15 @@
                 cities:
               </p>
               <ul class="lc-chips">
-                <li>
-                  <a
-                    href="../../nanded/products/attendance-management-software-in-nanded.html"
-                    >Nanded</a
-                  >
-                </li>
+                <li>Nanded</li>
                 <li>
                   <a
                     href="../../nashik/products/attendance-management-software-in-nashik.html"
                     >Nashik</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="../../ratnagiri/products/attendance-management-software-in-ratnagiri.html"
-                    >Ratnagiri</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="../../sangli/products/attendance-management-software-in-sangli.html"
-                    >Sangli</a
-                  >
-                </li>
+                <li>Ratnagiri</li>
+                <li>Sangli</li>
               </ul>
             </div>
           </div>
@@ -3165,7 +3115,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

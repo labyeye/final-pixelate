@@ -35,6 +35,7 @@ import {
   Tag,
   Send,
   Ticket,
+  Clock,
 } from "lucide-react";
 
 export const defaultStaffAllowed = [
@@ -134,6 +135,12 @@ export const navGroups = [
         label: "Invoicing",
         adminOnly: true,
         icon: Receipt,
+      },
+      {
+        href: "/hour-packs",
+        label: "Hour Packs",
+        adminOnly: true,
+        icon: Clock,
       },
       {
         href: "/trash",

@@ -2401,9 +2401,7 @@
           <div class="vg-sub">
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
-              <a href="https://www.pixelatenest.com/states/kerala/kochi.html"
-                >Website Development Agency in Kochi</a
-              ><a
+              <a
                 href="https://www.pixelatenest.com/locations/kerala/kochi/services/website-development-in-kochi.html"
                 >Website Development in Kochi</a
               ><a
@@ -2451,18 +2449,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/kerala/kochi/products/lead-management-software-in-kochi.html"
                 >Lead Management Software in Kochi</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kollam/services/content-creation-in-kollam.html"
-                >Video production and editing in Kollam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kottayam/services/content-creation-in-kottayam.html"
-                >Video production and editing in Kottayam</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/kozhikode/services/content-creation-in-kozhikode.html"
-                >Video production and editing in Kozhikode</a
-              ><a
-                href="https://www.pixelatenest.com/locations/kerala/malappuram/services/content-creation-in-malappuram.html"
-                >Video production and editing in Malappuram</a
               >
             </div>
           </div>
@@ -2556,22 +2542,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/kerala/kollam/services/content-creation-in-kollam.html"
-                  >Kollam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kottayam/services/content-creation-in-kottayam.html"
-                  >Kottayam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/kozhikode/services/content-creation-in-kozhikode.html"
-                  >Kozhikode</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/malappuram/services/content-creation-in-malappuram.html"
-                  >Malappuram</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/kerala/palakkad/services/content-creation-in-palakkad.html"
-                  >Palakkad</a
-                ><a
+                <li>Kollam</li><li>Kottayam</li><li>Kozhikode</li><li>Malappuram</li><li>Palakkad</li><a
                   href="https://www.pixelatenest.com/locations/kerala/thiruvananthapuram/services/content-creation-in-thiruvananthapuram.html"
                   >Thiruvananthapuram</a
                 >
@@ -3139,7 +3110,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -3196,7 +3167,7 @@
                   const tm = ctl ? setTimeout(() => ctl.abort(), 10000) : null;
                   try {
                     const res = await fetch(
-                      "http://localhost:9002/api/reels",
+                      "https://backend.pixelatenest.com/api/reels",
                       ctl ? { signal: ctl.signal } : undefined,
                     );
                     if (!res.ok) throw new Error("Reels fetch failed");

@@ -2144,9 +2144,6 @@
             <h3>Related services in Pune</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/maharashtra/pune.html"
-                >Website Development Agency in Pune</a
-              ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/pune/services/website-development-in-pune.html"
                 >Website Development in Pune</a
               ><a
@@ -2242,36 +2239,16 @@
                     >Mumbai</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/satara/products/clinic-management-software-in-satara.html"
-                    >Satara</a
-                  >
-                </li>
+                <li>Satara</li>
                 <li>
                   <a
                     href="https://www.pixelatenest.com/locations/maharashtra/nashik/products/clinic-management-software-in-nashik.html"
                     >Nashik</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/solapur/products/clinic-management-software-in-solapur.html"
-                    >Solapur</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/aurangabad/products/clinic-management-software-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/kolhapur/products/clinic-management-software-in-kolhapur.html"
-                    >Kolhapur</a
-                  >
-                </li>
+                <li>Solapur</li>
+                <li>Aurangabad</li>
+                <li>Kolhapur</li>
               </ul>
             </div>
           </div>
@@ -3040,7 +3017,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

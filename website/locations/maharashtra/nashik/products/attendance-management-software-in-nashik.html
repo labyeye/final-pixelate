@@ -2095,9 +2095,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/maharashtra/nashik.html"
-                >Website Development Agency in Nashik</a
-              ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/nashik/services/website-development-in-nashik.html"
                 >Website Development in Nashik</a
               ><a
@@ -2148,15 +2145,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/maharashtra/pune/products/attendance-management-software-in-pune.html"
                 >Attendance and hr management software in Pune</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/ratnagiri/products/attendance-management-software-in-ratnagiri.html"
-                >Attendance and hr management software in Ratnagiri</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/sangli/products/attendance-management-software-in-sangli.html"
-                >Attendance and hr management software in Sangli</a
-              ><a
-                href="https://www.pixelatenest.com/locations/maharashtra/satara/products/attendance-management-software-in-satara.html"
-                >Attendance and hr management software in Satara</a
               >
             </div>
           </div>
@@ -2237,18 +2225,8 @@
                     >Pune</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/aurangabad/products/attendance-management-software-in-aurangabad.html"
-                    >Aurangabad</a
-                  >
-                </li>
-                <li>
-                  <a
-                    href="https://www.pixelatenest.com/locations/maharashtra/jalgaon/products/attendance-management-software-in-jalgaon.html"
-                    >Jalgaon</a
-                  >
-                </li>
+                <li>Aurangabad</li>
+                <li>Jalgaon</li>
               </ul>
             </div>
           </div>
@@ -2316,24 +2294,14 @@
                     >Nagpur</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="../../nanded/products/attendance-management-software-in-nanded.html"
-                    >Nanded</a
-                  >
-                </li>
+                <li>Nanded</li>
                 <li>
                   <a
                     href="../../pune/products/attendance-management-software-in-pune.html"
                     >Pune</a
                   >
                 </li>
-                <li>
-                  <a
-                    href="../../ratnagiri/products/attendance-management-software-in-ratnagiri.html"
-                    >Ratnagiri</a
-                  >
-                </li>
+                <li>Ratnagiri</li>
               </ul>
             </div>
           </div>
@@ -3145,7 +3113,7 @@
             selectedPlan: formData.get("selected-plan"),
             budget: formData.get("budget"),
           };
-          var API_BASE = "http://localhost:9002" || "";
+          var API_BASE = "https://backend.pixelatenest.com" || "";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

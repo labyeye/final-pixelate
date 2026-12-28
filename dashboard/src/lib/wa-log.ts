@@ -1,5 +1,7 @@
 import getDb from "@/lib/mongodb";
 
+export type FeedbackFor = { kind: "booking" | "payment"; refId: string; about: string; clientId: string };
+
 type Param = { type?: string; parameter_name?: string; text?: string };
 
 /** Fill a template's stored body text ({{name}} or {{1}}) with the params that were sent. */
@@ -30,6 +32,8 @@ export async function logWaSent(m: {
   templateName?: string | null;
   attachment?: string | null;
   quotationId?: string | null;
+  /** Set on a feedback request, so the answer can be tied back to it. */
+  feedbackFor?: FeedbackFor;
 }) {
   try {
     const db = await getDb();
@@ -42,6 +46,7 @@ export async function logWaSent(m: {
       attachment: m.attachment ?? null,
       updatedAt: now,
       ...(m.quotationId && { quotationId: m.quotationId }),
+      ...(m.feedbackFor && { feedbackFor: m.feedbackFor }),
     };
     const onInsert = { messageType: "sent", status: "sent", timestamp: now, createdAt: now };
     if (m.messageId) {

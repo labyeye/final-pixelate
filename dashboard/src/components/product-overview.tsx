@@ -6,16 +6,17 @@ import { createPortal } from "react-dom";
 import { Check, Copy, Gauge, Mail, MessageCircle, Presentation, X } from "lucide-react";
 import { BLUE, TrendChart } from "@/components/trend-chart";
 import { loadReport } from "@/lib/load-list";
+import { WORDS, type PlanKey, type ReportProduct } from "@/lib/product-words";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-type Client = { id: string; name: string; email?: string; phone?: string; plan: string; employees: number; createdAt: string; lastUsed: string | null };
+type Client = { id: string; name: string; email?: string; phone?: string; plan: PlanKey; employees: number; createdAt: string; lastUsed: string | null };
 type List = "quiet" | "notStarted" | "upgrade" | "oneFeature" | "happy";
 type Data = {
   companies: number; companiesActive: number; employees: number; employeesActive: number;
   plans: { paid: number; free: number; trial: number };
-  records: { checkIns: number; payslips: number; leaves: number; tasks: number; km: number };
+  records: Record<string, number>;
   months: string[]; companiesByMonth: number[]; employeesAdded: Record<string, number>; lists: Record<List, Client[]>;
 };
 
@@ -27,25 +28,23 @@ const waLink = (phone?: string) => {
   return d.length < 10 ? null : `https://wa.me/${d.length === 10 ? `91${d}` : d}`;
 };
 
-const LISTS: Record<List, { label: string; todo: string }> = {
+// Lists without a `todo` here have one per product in lib/product-words.ts.
+const LISTS: Record<List, { label: string; todo?: string }> = {
   quiet: { label: "Stopped using", todo: "Used it before, but nothing for 14 days. Call and ask what went wrong." },
-  notStarted: { label: "Never started", todo: "Signed up but recorded nothing in the last 12 months. Offer help with setup." },
-  upgrade: { label: "Ready to pay", todo: "On free or trial and using it properly. Pitch the paid plan." },
-  oneFeature: { label: "Using one feature", todo: "Active, but on a single feature. Show them payroll, leave or tasks." },
+  notStarted: { label: "Never started" },
+  upgrade: { label: "Ready to pay" },
+  oneFeature: { label: "Using one feature" },
   happy: { label: "Happy clients", todo: "Paid and using it properly. Ask for a review, a testimonial or a referral." },
 };
 
 // The figures that are safe to show outside: totals only, never a client's name.
-const publicFigures = (d: Data) => [
-  { value: d.companies, label: "companies registered" },
-  { value: d.employees, label: "employees managed" },
-  { value: d.employeesActive, label: "employees marked attendance in the last 30 days" },
-  { value: d.records.checkIns, label: "attendance check-ins recorded" },
-  { value: d.records.payslips, label: "payslips processed" },
-  { value: d.records.leaves, label: "leave requests handled" },
-].filter((f) => f.value > 0);
+const publicFigures = (product: ReportProduct, d: Data) => {
+  const all: Record<string, number> = { ...d.records, companies: d.companies, employees: d.employees, employeesActive: d.employeesActive };
+  return WORDS[product].publicFigures.map(([key, label]) => ({ value: all[key] ?? 0, label })).filter((f) => f.value > 0);
+};
 
-export function ProductOverview({ title }: { title: string }) {
+export function ProductOverview({ product, title }: { product: ReportProduct; title: string }) {
+  const words = WORDS[product];
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [list, setList] = useState<List>("quiet");
@@ -54,14 +53,14 @@ export function ProductOverview({ title }: { title: string }) {
 
   useEffect(() => {
     let gone = false;
-    loadReport<Data>("/api/product-adoption?report=overview", (d) => { if (!gone) setData(d); })
+    loadReport<Data>(`/api/product-adoption?product=${product}&report=overview`, (d) => { if (!gone) setData(d); })
       .catch((e) => { if (!gone) setError(e.message); });
     return () => { gone = true; };
-  }, []);
+  }, [product]);
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(`${title} in numbers\n${publicFigures(data!).map((f) => `• ${n(f.value)} ${f.label}`).join("\n")}`);
+      await navigator.clipboard.writeText(`${title} in numbers\n${publicFigures(product, data!).map((f) => `• ${n(f.value)} ${f.label}`).join("\n")}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch { setError("Could not copy. Your browser blocked the clipboard."); }
@@ -69,14 +68,12 @@ export function ProductOverview({ title }: { title: string }) {
 
   const trend = data?.months.map((m, i) => ({ month: m, companies: data.companiesByMonth[i] ?? 0, employees: data.employeesAdded[m] ?? 0 })) ?? [];
   const tiles = data ? [
-    { label: "Companies", value: data.companies, note: `${n(data.plans.paid)} paid, ${n(data.plans.trial)} trial, ${n(data.plans.free)} free` },
-    { label: "Employees", value: data.employees, note: "In all companies, without super admins" },
+    { label: "Companies", value: data.companies, note: (["paid", "trial", "free"] as const).map((p) => `${n(data.plans[p])} ${words.plans[p].toLowerCase()}`).join(", ") },
+    { label: words.people, value: data.employees, note: words.peopleNote },
     { label: "Companies active", value: data.companiesActive, note: "Used at least one feature in the last 30 days" },
-    { label: "Employees active", value: data.employeesActive, note: "Marked attendance in the last 30 days" },
+    { label: `${words.people} active`, value: data.employeesActive, note: words.activeNote },
   ] : [];
-  const records = data ? [
-    ["Check-ins", data.records.checkIns], ["Payslips", data.records.payslips], ["Leave requests", data.records.leaves], ["Tasks", data.records.tasks], ["Km tracked by GPS", data.records.km],
-  ] as [string, number][] : [];
+  const records = data ? words.records.map(([key, label]) => [label, data.records[key] ?? 0] as const) : [];
 
   return (
     <div className="p-6 md:p-8 space-y-6">
@@ -115,11 +112,11 @@ export function ProductOverview({ title }: { title: string }) {
                     className={`border-2 border-black rounded-lg px-3 py-1.5 text-sm font-black ${list === k ? "bg-[#024BAB] text-white" : "bg-white"}`}>{LISTS[k].label} ({n(data.lists[k].length)})</button>
                 ))}
               </div>
-              <p className="text-sm">{LISTS[list].todo}</p>
+              <p className="text-sm">{LISTS[list].todo ?? words.todo[list as keyof typeof words.todo]}</p>
             </CardHeader>
             <CardContent className="overflow-auto max-h-[28rem]">
               <Table className="tabular-nums">
-                <TableHeader><TableRow>{["Company", "Employees", "Plan", "Joined", "Last used", "Contact"].map((h) => <TableHead key={h} className="font-black text-xs whitespace-nowrap">{h}</TableHead>)}</TableRow></TableHeader>
+                <TableHeader><TableRow>{["Company", words.people, "Plan", "Joined", "Last used", "Contact"].map((h) => <TableHead key={h} className="font-black text-xs whitespace-nowrap">{h}</TableHead>)}</TableRow></TableHeader>
                 <TableBody>
                   {data.lists[list].map((c) => {
                     const wa = waLink(c.phone);
@@ -127,7 +124,7 @@ export function ProductOverview({ title }: { title: string }) {
                       <TableRow key={c.id}>
                         <TableCell className="font-black">{c.name}</TableCell>
                         <TableCell>{n(c.employees)}</TableCell>
-                        <TableCell className="capitalize">{c.plan}</TableCell>
+                        <TableCell>{words.plans[c.plan]}</TableCell>
                         <TableCell className="whitespace-nowrap">{date(c.createdAt)}</TableCell>
                         <TableCell className="whitespace-nowrap">{c.lastUsed ? date(c.lastUsed) : "Never"}</TableCell>
                         <TableCell>
@@ -151,8 +148,8 @@ export function ProductOverview({ title }: { title: string }) {
               <CardContent><TrendChart data={trend} x="month" xLabel={month} series={[{ key: "companies", name: "Companies", color: BLUE }]} /></CardContent>
             </Card>
             <Card>
-              <CardHeader className="pb-2"><CardTitle className="font-black text-lg">Employees added each month</CardTitle></CardHeader>
-              <CardContent><TrendChart data={trend} x="month" xLabel={month} series={[{ key: "employees", name: "Employees added", color: BLUE }]} /></CardContent>
+              <CardHeader className="pb-2"><CardTitle className="font-black text-lg">{words.peopleAdded} each month</CardTitle></CardHeader>
+              <CardContent><TrendChart data={trend} x="month" xLabel={month} series={[{ key: "employees", name: words.peopleAdded, color: BLUE }]} /></CardContent>
             </Card>
           </div>
 
@@ -164,20 +161,20 @@ export function ProductOverview({ title }: { title: string }) {
               </dl>
             </CardContent>
           </Card>
-          {present && <ClientScreen title={title} data={data} onClose={() => setPresent(false)} />}
+          {present && <ClientScreen product={product} title={title} data={data} onClose={() => setPresent(false)} />}
         </>
       )}
     </div>
   );
 }
 
-function ClientScreen({ title, data, onClose }: { title: string; data: Data; onClose: () => void }) {
+function ClientScreen({ product, title, data, onClose }: { product: ReportProduct; title: string; data: Data; onClose: () => void }) {
   useEffect(() => {
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, [onClose]);
-  const [first, second, ...rest] = publicFigures(data);
+  const [first, second, ...rest] = publicFigures(product, data);
   // Rendered on <body> so it covers the sidebar too, whatever the page around it does.
   return createPortal(
     <div role="dialog" aria-modal="true" aria-label={`${title} in numbers`} className="fixed inset-0 z-[100] overflow-auto bg-[#024BAB] text-white">

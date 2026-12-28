@@ -1890,7 +1890,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2169,9 +2169,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/rajasthan/jaipur.html"
-                >Website Development Agency in Jaipur</a
-              ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/jaipur/services/website-development-in-jaipur.html"
                 >Website Development in Jaipur</a
               ><a
@@ -2220,17 +2217,11 @@
                 href="https://www.pixelatenest.com/locations/rajasthan/jaipur/products/lead-management-software-in-jaipur.html"
                 >Lead Management Software in Jaipur</a
               ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/jhunjhunu/services/software-development-in-jhunjhunu.html"
-                >Custom software development in Jhunjhunu</a
-              ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/jodhpur/services/software-development-in-jodhpur.html"
                 >Custom software development in Jodhpur</a
               ><a
                 href="https://www.pixelatenest.com/locations/rajasthan/kota/services/software-development-in-kota.html"
                 >Custom software development in Kota</a
-              ><a
-                href="https://www.pixelatenest.com/locations/rajasthan/nagaur/services/software-development-in-nagaur.html"
-                >Custom software development in Nagaur</a
               >
             </div>
           </div>
@@ -2330,25 +2321,13 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/rajasthan/jhunjhunu/services/software-development-in-jhunjhunu.html"
-                  >Jhunjhunu</a
-                ><a
+                <li>Jhunjhunu</li><a
                   href="https://www.pixelatenest.com/locations/rajasthan/jodhpur/services/software-development-in-jodhpur.html"
                   >Jodhpur</a
                 ><a
                   href="https://www.pixelatenest.com/locations/rajasthan/kota/services/software-development-in-kota.html"
                   >Kota</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/nagaur/services/software-development-in-nagaur.html"
-                  >Nagaur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/pali/services/software-development-in-pali.html"
-                  >Pali</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/rajasthan/sikar/services/software-development-in-sikar.html"
-                  >Sikar</a
-                >
+                ><li>Nagaur</li><li>Pali</li><li>Sikar</li>
               </ul>
             </div>
           </div>
@@ -2914,7 +2893,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },

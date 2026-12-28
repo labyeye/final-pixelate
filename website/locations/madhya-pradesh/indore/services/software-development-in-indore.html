@@ -1890,7 +1890,7 @@
               const ctl = new AbortController();
               const tm = setTimeout(() => ctl.abort(), 8000);
               const res = await fetch(
-                "http://localhost:9002/api/work-gallery",
+                "https://backend.pixelatenest.com/api/work-gallery",
                 { signal: ctl.signal },
               ).finally(() => clearTimeout(tm));
               if (!res.ok) throw new Error("Failed to fetch gallery");
@@ -2169,9 +2169,6 @@
             <h3>Related services and nearby cities</h3>
             <div class="vg-links">
               <a
-                href="https://www.pixelatenest.com/states/madhya-pradesh/indore.html"
-                >Website Development Agency in Indore</a
-              ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/services/website-development-in-indore.html"
                 >Website Development in Indore</a
               ><a
@@ -2219,18 +2216,6 @@
               ><a
                 href="https://www.pixelatenest.com/locations/madhya-pradesh/indore/products/lead-management-software-in-indore.html"
                 >Lead Management Software in Indore</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/software-development-in-jabalpur.html"
-                >Custom software development in Jabalpur</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/services/software-development-in-katni.html"
-                >Custom software development in Katni</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/services/software-development-in-khandwa.html"
-                >Custom software development in Khandwa</a
-              ><a
-                href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/services/software-development-in-ratlam.html"
-                >Custom software development in Ratlam</a
               >
             </div>
           </div>
@@ -2330,25 +2315,7 @@
             <div class="lc-card">
               <h3>Also serving nearby</h3>
               <ul class="lc-chips">
-                <a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/jabalpur/services/software-development-in-jabalpur.html"
-                  >Jabalpur</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/katni/services/software-development-in-katni.html"
-                  >Katni</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/khandwa/services/software-development-in-khandwa.html"
-                  >Khandwa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/ratlam/services/software-development-in-ratlam.html"
-                  >Ratlam</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/rewa/services/software-development-in-rewa.html"
-                  >Rewa</a
-                ><a
-                  href="https://www.pixelatenest.com/locations/madhya-pradesh/sagar/services/software-development-in-sagar.html"
-                  >Sagar</a
-                >
+                <li>Jabalpur</li><li>Katni</li><li>Khandwa</li><li>Ratlam</li><li>Rewa</li><li>Sagar</li>
               </ul>
             </div>
           </div>
@@ -2914,7 +2881,7 @@
           var API_BASE =
             window.DASHBOARD_API_BASE && window.DASHBOARD_API_BASE.trim()
               ? window.DASHBOARD_API_BASE.replace(/\/$/, "")
-              : "http://localhost:9002";
+              : "https://backend.pixelatenest.com";
           fetch((API_BASE || "") + "/api/enquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
