@@ -54,6 +54,7 @@ import {
   MoreHorizontal,
   type LucideIcon,
 } from "lucide-react";
+import { showResult } from "@/lib/action-flow";
 
 export const EXPENSE_CATEGORIES: {
   value: string;
@@ -302,12 +303,12 @@ export function AddExpenseDialog({
       "image/webp",
     ];
     if (!allowed.includes(file.type)) {
-      alert("Only PDF, PNG, JPG, or WEBP files are allowed");
+      showResult(false, "Only PDF, PNG, JPG, or WEBP files are allowed");
       e.target.value = "";
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      alert("File size must be less than 10MB");
+      showResult(false, "File size must be less than 10MB");
       e.target.value = "";
       return;
     }
@@ -318,14 +319,14 @@ export function AddExpenseDialog({
       const fd = new FormData();
       fd.append("file", file);
       const res = await apiFetch("/api/upload-expense-bill", {
-        method: "POST",
+        quiet: true, method: "POST",
         body: fd,
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Upload failed");
       setBillUrl(data.url);
     } catch (err: any) {
-      alert(err?.message || "Failed to upload document");
+      showResult(false, err?.message || "Failed to upload document");
       setBillFile(null);
     } finally {
       setUploading(false);
@@ -389,7 +390,7 @@ export function AddExpenseDialog({
       if (onCreated) await onCreated();
     } catch (e: any) {
       console.error(e);
-      alert(e?.message || "Failed to save expense");
+      showResult(false, e?.message || "Failed to save expense");
     } finally {
       setSaving(false);
     }

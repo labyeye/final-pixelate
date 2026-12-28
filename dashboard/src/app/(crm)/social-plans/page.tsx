@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { PLAN_STATUSES, type SocialPlan, type SocialPlanStatus } from "@/lib/social-plan";
 import { RowAction } from "@/components/ui/row-action";
 import { trendOf } from "@/lib/trend";
+import { askConfirm } from "@/lib/action-flow";
 
 const LABEL: Record<SocialPlanStatus, string> = { DRAFT: "Draft", SENT: "Sent", APPROVED: "Approved", REJECTED: "Rejected" };
 const COLOUR: Record<SocialPlanStatus, string> = {
@@ -66,7 +67,7 @@ export default function SocialPlansPage() {
   };
 
   const remove = async (plan: SocialPlan) => {
-    if (!window.confirm("Move this plan to Trash?")) return;
+    if (!(await askConfirm("Move this plan to Trash?"))) return;
     const res = await apiFetch(`/api/social-plans/${plan._id}`, { method: "DELETE" }).catch(() => null);
     if (res?.ok) setPlans((all) => all.filter((p) => p._id !== plan._id));
     else toast({ title: "Plan not deleted", description: "Please try again.", variant: "destructive" });

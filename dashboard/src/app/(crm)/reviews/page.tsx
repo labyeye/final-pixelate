@@ -35,6 +35,9 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { SuccessModal } from "@/components/ui/success-modal";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm } from "@/lib/action-flow";
+import Link from "next/link";
+import { useAuth } from "@/hooks/use-auth";
 
 interface Review {
   _id: string;
@@ -50,44 +53,13 @@ interface Review {
   updatedAt?: string;
 }
 
-type ClientFeedback = { _id: string; clientName: string; phone: string; rating: string; score: number; about: string; createdAt: string };
-
-/** One-tap WhatsApp ratings after demo shoots and payments. Private: never shown on the website. */
-function WhatsAppFeedback() {
-  const [rows, setRows] = useState<ClientFeedback[]>([]);
-  useEffect(() => {
-    apiFetch("/api/client-feedback")
-      .then((r) => (r.ok ? r.json() : []))
-      .then(setRows)
-      .catch(() => setRows([]));
-  }, []);
-  if (!rows.length) return null;
-  return (
-    <section className="mb-6 rounded-md border bg-white p-4">
-      <h2 className="font-bold">WhatsApp feedback</h2>
-      <p className="mb-3 text-sm text-muted-foreground">From demo shoots and payments. Only your team sees this.</p>
-      <ul className="max-h-72 divide-y overflow-y-auto">
-        {rows.map((f) => (
-          <li key={f._id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
-            <span>
-              <b>{f.clientName || f.phone}</b> · {f.about}
-            </span>
-            <span className={f.score < 3 ? "font-bold text-red-700" : "font-bold text-green-700"}>
-              {f.rating} · {new Date(f.createdAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 export default function ReviewsPage() {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [editingReview, setEditingReview] = useState<Review | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
+  const { user } = useAuth();
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const showSuccess = (msg: string) => {
     setSuccessMessage(msg);
@@ -264,9 +236,9 @@ export default function ReviewsPage() {
 
   const handleDelete = async (review: Review) => {
     if (
-      !window.confirm(
+      !(await askConfirm(
         `Are you sure you want to delete the review from ${review.name}?`,
-      )
+      ))
     ) {
       return;
     }
@@ -337,13 +309,16 @@ export default function ReviewsPage() {
             <Plus className="h-4 w-4 mr-1" />
             Add Review
           </Button>
+          {user?.role === "admin" && (
+            <Button asChild variant="outline">
+              <Link href="/review-insights">Review Insights</Link>
+            </Button>
+          )}
           <Button onClick={loadReviews} variant="outline">
             Refresh
           </Button>
         </div>
       </div>
-
-      <WhatsAppFeedback />
 
       <div className="hidden md:block rounded-md border">
         <Table>

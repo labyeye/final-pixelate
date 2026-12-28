@@ -20,6 +20,7 @@ import {
   FormLabel,
 } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
+import { showResult } from "@/lib/action-flow";
 
 export function RecordPaymentDialog({
   invoice,
@@ -45,7 +46,7 @@ export function RecordPaymentDialog({
     try {
       const amt = Number(values.amount || 0);
       if (!amt || amt <= 0) {
-        alert("Enter a valid amount");
+        showResult(false, "Enter a valid amount");
         return;
       }
       const existingPayments = Array.isArray(invoice.payments)
@@ -71,7 +72,7 @@ export function RecordPaymentDialog({
       if (onRecorded) onRecorded();
     } catch (e) {
       console.error("Record payment failed", e);
-      alert("Failed to record payment");
+      showResult(false, "Failed to record payment");
     }
   };
 

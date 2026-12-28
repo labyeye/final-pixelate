@@ -36,6 +36,7 @@ import { LocationPicker } from "@/components/work-gallery/location-picker";
 import { formatDate } from "@/lib/format-date";
 import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm } from "@/lib/action-flow";
 
 const formSchema = z.object({
   title: z.string().min(1),
@@ -155,7 +156,7 @@ export default function WorkGalleryPage() {
 
   const deleteItem = async (id: string) => {
     try {
-      if (!window.confirm("Delete this gallery item?")) return;
+      if (!(await askConfirm("Delete this gallery item?"))) return;
       const token =
         typeof window !== "undefined" ? localStorage.getItem("auth_token") : "";
       const headers: Record<string, string> = {};

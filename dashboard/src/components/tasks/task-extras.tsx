@@ -40,7 +40,7 @@ export function ReferencesEditor({ value, onChange }: { value: TaskReference[]; 
     for (const f of Array.from(files)) {
       const fd = new FormData();
       fd.append("file", f);
-      const res = await apiFetch("/api/tasks/upload", { method: "POST", body: fd });
+      const res = await apiFetch("/api/tasks/upload", { quiet: true, method: "POST", body: fd });
       const d = await res.json().catch(() => ({}));
       if (res.ok) add({ kind: d.kind, url: d.url, title: d.title });
       else setErr(d.error || `Could not upload ${f.name}`);

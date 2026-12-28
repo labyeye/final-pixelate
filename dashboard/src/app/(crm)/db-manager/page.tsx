@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Database, Folder, RefreshCw, Plus, Pencil, Trash2 } from "lucide-react";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm } from "@/lib/action-flow";
 
 const PRODUCT: Record<string, string> = {
   hrms: "Nest HR", nesthr: "Nest HR", leads: "Nest Leads", nestleads: "Nest Leads",
@@ -69,8 +70,8 @@ export default function DbManagerPage() {
     setEditor(null); await load();
   });
 
-  const remove = (d: any) => {
-    if (!confirm(`Delete this document from ${db}.${col}?\n\n${pretty(d._id)}\n\nThe previous version is saved in the audit log.`)) return;
+  const remove = async (d: any) => {
+    if (!(await askConfirm(`Delete this document from ${db}.${col}?\n\n${pretty(d._id)}\n\nThe previous version is saved in the audit log.`))) return;
     post({ op: "delete", id: pretty(d._id) });
   };
 

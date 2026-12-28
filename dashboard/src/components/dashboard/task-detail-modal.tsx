@@ -37,6 +37,7 @@ import {
 import { apiFetch } from "@/lib/api-fetch";
 import { Task, TaskStatus, TaskUpdate } from "@/lib/task-models";
 import { ReferencesEditor, ReferenceCard, AlertRulesEditor } from "@/components/tasks/task-extras";
+import { showResult } from "@/lib/action-flow";
 
 const STATUS_LABEL: Record<TaskStatus, string> = {
   "not-started": "Not Started",
@@ -232,7 +233,7 @@ export function TaskDetailModal({
         setExtrasOpen(false);
       } else {
         const err = await res.json().catch(() => ({}));
-        alert(err?.error || "Failed to save");
+        showResult(false, err?.error || "Failed to save");
       }
     } finally {
       setSavingExtras(false);
@@ -278,7 +279,7 @@ export function TaskDetailModal({
         setIsEditing(false);
       } else {
         const err = await res.json().catch(() => ({}));
-        alert(err?.error || "Failed to update task");
+        showResult(false, err?.error || "Failed to update task");
       }
     } catch (e) {
       console.error("Failed to edit task", e);

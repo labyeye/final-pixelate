@@ -75,6 +75,7 @@ import {
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
 import { dueChanges, paidChanges, trendOf, trendOfChanges } from "@/lib/trend";
+import { askConfirm } from "@/lib/action-flow";
 
 function getFinancialYear(): string {
   const now = new Date();
@@ -444,7 +445,7 @@ export default function PaymentsPage() {
   };
 
   const handleDeletePayment = async (invoice: any, index: number) => {
-    if (!window.confirm("Delete this payment entry? This cannot be undone."))
+    if (!(await askConfirm("Delete this payment entry? This cannot be undone.")))
       return;
     try {
       const res = await apiFetch(
@@ -558,7 +559,7 @@ export default function PaymentsPage() {
       );
 
       const uploadRes = await apiFetch("/api/upload-whatsapp-media", {
-        method: "POST",
+        more: true, method: "POST",
         body: formData,
       });
 

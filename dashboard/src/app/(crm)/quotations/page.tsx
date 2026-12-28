@@ -43,6 +43,7 @@ import {
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
 import { trendOf } from "@/lib/trend";
+import { askConfirm } from "@/lib/action-flow";
 
 
 /** First name plus a "+N" count on one line; hover shows them all. */
@@ -115,7 +116,7 @@ export default function QuotationsPage() {
 
   const sendLogin = async (quote: any) => {
     const id = quote.id || quote._id;
-    if (!window.confirm("Email the client their portal login? This resets their portal password.")) return;
+    if (!(await askConfirm("Email the client their portal login? This resets their portal password."))) return;
     const res = await apiFetch(`/api/quotations/${id}/welcome`, { method: "POST" });
     const j = await res.json().catch(() => ({}));
     toast({ title: res.ok ? "Login mail sent" : "Not sent", description: j.result || j.error });
@@ -229,7 +230,7 @@ export default function QuotationsPage() {
   const generateQuotationPdf = async (quote: Quotation, _clientData: any): Promise<{ blob: Blob; base64: string; filename: string }> => {
     const quotationId = (quote as any)._id || (quote as any).id || quote.id;
     const res = await apiFetch("/api/generate-quotation-pdf", {
-      method: "POST",
+      quiet: true, method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ quotationId }),
     });
@@ -269,7 +270,7 @@ export default function QuotationsPage() {
       setWaModal({ open: true, step: "uploading" });
       const form = new FormData();
       form.append("file", new Blob([blob], { type: "application/pdf" }), filename);
-      const uploadRes = await apiFetch("/api/upload-whatsapp-media", { method: "POST", body: form });
+      const uploadRes = await apiFetch("/api/upload-whatsapp-media", { more: true, method: "POST", body: form });
       if (!uploadRes.ok) {
         const err = await uploadRes.json().catch(() => ({}));
         throw new Error((err as any)?.error || "Failed to upload PDF to WhatsApp");
@@ -673,14 +674,14 @@ export default function QuotationsPage() {
                           {!isClient && (
                             <>
                                 {quote.status === "APPROVED" && <QuoteMenu items={[["Create project", () => createProjectFromQuote(quote)], ["View welcome letter", () => viewLetter(quote)], ["Email welcome letter", () => sendLetter(quote, "email")], ["WhatsApp welcome letter", () => sendLetter(quote, "whatsapp")], ["Send login", () => sendLogin(quote)]]} />}
-                                <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => {
+                                <RowAction icon={Trash2} label="Delete" tone="danger" onClick={async () => {
                                     const id =
                                       (quote as any)._id || (quote as any).id;
                                     if (
                                       id &&
-                                      window.confirm(
+                                      (await askConfirm(
                                         "Are you sure you want to delete this quotation?",
-                                      )
+                                      ))
                                     ) {
                                       deleteQuotation(String(id));
                                     }
@@ -757,7 +758,7 @@ export default function QuotationsPage() {
                     label="Delete"
                     tone="danger"
                     className="ml-auto"
-                    onClick={() => { if (qid && window.confirm("Delete this quotation?")) deleteQuotation(String(qid)); }}
+                    onClick={async () => { if (qid && (await askConfirm("Delete this quotation?"))) deleteQuotation(String(qid)); }}
                   />}
               </div>
             </div>

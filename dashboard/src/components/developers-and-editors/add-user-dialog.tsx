@@ -24,6 +24,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { PhotoField } from "@/components/ui/photo-field";
+import { showResult } from "@/lib/action-flow";
 
 const schema = z.object({
   name: z.string().min(2),
@@ -64,7 +65,7 @@ export function AddUserDialog({
       form.reset();
       setIsOpen(false);
     } catch (e) {
-      alert((e as any)?.message || "Error");
+      showResult(false, (e as any)?.message || "Error");
     }
   }
 

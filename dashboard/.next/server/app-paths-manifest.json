@@ -91,6 +91,7 @@
   "/(crm)/quotations/create/page": "app/(crm)/quotations/create/page.js",
   "/(crm)/quotations/page": "app/(crm)/quotations/page.js",
   "/(crm)/reels/page": "app/(crm)/reels/page.js",
+  "/(crm)/review-insights/page": "app/(crm)/review-insights/page.js",
   "/(crm)/reviews/page": "app/(crm)/reviews/page.js",
   "/(crm)/services/page": "app/(crm)/services/page.js",
   "/(crm)/social-plans/[id]/view/page": "app/(crm)/social-plans/[id]/view/page.js",

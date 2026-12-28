@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { showResult } from "@/lib/action-flow";
 
 const TYPES = ["stack", "template", "palette", "font"];
 const KINDS = ["web", "software", "app"];
@@ -99,7 +100,7 @@ export default function PortalAdminPage() {
               <span>{x.submittedAt ? "SUBMITTED" : "pending"}</span>
               <span className="text-xs">{Object.entries(x.selections || {}).map(([k, v]) => `${k}: ${assets.find((q) => q._id === v)?.name ?? v}`).join(" · ")}</span>
               {!x.revoked && (
-                <Button size="sm" variant="destructive" className="ml-auto" onClick={() => optimisticRemove(setPasses, (p) => p._id === x._id, () => apiFetch(`/api/portal-passes?id=${x._id}`, { method: "DELETE" })).catch((e) => alert(e.message))}>
+                <Button size="sm" variant="destructive" className="ml-auto" onClick={() => optimisticRemove(setPasses, (p) => p._id === x._id, () => apiFetch(`/api/portal-passes?id=${x._id}`, { method: "DELETE" })).catch((e) => showResult(false, e.message))}>
                   Revoke
                 </Button>
               )}
@@ -141,7 +142,7 @@ export default function PortalAdminPage() {
               <b>{x.name}</b> <span className="text-xs">[{x.type}] {x.kinds?.join("/")}</span>
               <div className="flex gap-2 mt-1">
                 <Button size="sm" variant="outline" onClick={() => { setA(x); scrollTo({ top: document.body.scrollHeight }); }}>Edit</Button>
-                <Button size="sm" variant="destructive" onClick={() => optimisticRemove(setAssets, (p) => p._id === x._id, () => apiFetch(`/api/portal-assets?id=${x._id}`, { method: "DELETE" })).catch((e) => alert(e.message))}>Delete</Button>
+                <Button size="sm" variant="destructive" onClick={() => optimisticRemove(setAssets, (p) => p._id === x._id, () => apiFetch(`/api/portal-assets?id=${x._id}`, { method: "DELETE" })).catch((e) => showResult(false, e.message))}>Delete</Button>
               </div>
             </div>
           ))}

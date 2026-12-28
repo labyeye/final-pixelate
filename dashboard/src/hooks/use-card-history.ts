@@ -16,7 +16,7 @@ function ask(key: string, value: number): Promise<number[]> {
       const cards = waiting;
       waiting = {};
       sending = null;
-      apiFetch("/api/card-history", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cards }) })
+      apiFetch("/api/card-history", { quiet: true, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cards }) })
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`Card history: ${r.status}`))))
         .then(resolve, reject);
     }, 200),

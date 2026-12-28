@@ -66,6 +66,7 @@ import { CreditCard, PlusCircle, Trash2, ChevronDown, ChevronUp, CheckCircle2, A
 import { RowAction } from "@/components/ui/row-action";
 import { StatCard } from "@/components/ui/stat-card";
 import { dueChanges, paidChanges, trendOf, trendOfChanges } from "@/lib/trend";
+import { showResult } from "@/lib/action-flow";
 
 const EMI_CATEGORIES = [
   { value: "equipment", label: "🛠️ Equipment & Hardware" },
@@ -210,7 +211,7 @@ function AddEmiDialog({ onCreated }: { onCreated: () => void }) {
       handleOpenChange(false);
       await onCreated();
     } catch (e: any) {
-      alert(e?.message || "Failed to save");
+      showResult(false, e?.message || "Failed to save");
     } finally {
       setSaving(false);
     }
@@ -558,7 +559,7 @@ function EmiCard({ emi, onSave, onDelete }: { emi: any; onSave: (patch: any) => 
 
       await onSave({ schedule: updatedSchedule, paidMonths: newPaidCount, status: newStatus });
     } catch (e) {
-      alert("Failed to mark as paid");
+      showResult(false, "Failed to mark as paid");
     } finally {
       setMarking(null);
     }
@@ -579,7 +580,7 @@ function EmiCard({ emi, onSave, onDelete }: { emi: any; onSave: (patch: any) => 
 
       await onSave({ schedule: updatedSchedule, paidMonths: newPaidCount, status: "active" });
     } catch (e) {
-      alert("Failed to undo");
+      showResult(false, "Failed to undo");
     } finally {
       setMarking(null);
     }
@@ -589,7 +590,7 @@ function EmiCard({ emi, onSave, onDelete }: { emi: any; onSave: (patch: any) => 
     try {
       await onDelete();
     } catch (e) {
-      alert("Failed to delete");
+      showResult(false, "Failed to delete");
     }
   };
 

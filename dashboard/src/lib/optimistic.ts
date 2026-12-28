@@ -1,5 +1,7 @@
 import type { Dispatch, SetStateAction } from "react";
 
+import { ActionCancelled, allowWrite } from "@/lib/action-flow";
+
 type SetList<T> = Dispatch<SetStateAction<T[]>>;
 
 async function check(request: Promise<Response>) {
@@ -18,6 +20,7 @@ export async function optimisticPatch<T>(
   patch: Partial<T>,
   send: () => Promise<Response>,
 ) {
+  if (!(await allowWrite("PATCH"))) throw new ActionCancelled();
   let before: T | undefined;
   setList((list) => {
     before = list.find(isRow);
@@ -33,6 +36,7 @@ export async function optimisticPatch<T>(
 
 /** Removes one row on screen now, then sends the request. If it fails, the row returns to its place, and this throws. */
 export async function optimisticRemove<T>(setList: SetList<T>, isRow: (row: T) => boolean, send: () => Promise<Response>) {
+  if (!(await allowWrite("DELETE"))) throw new ActionCancelled();
   let index = -1;
   let before: T | undefined;
   setList((list) => {

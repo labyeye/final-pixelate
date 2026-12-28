@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { FileSpreadsheet } from "lucide-react";
 import { readExpenseFile, type ImportedExpense } from "@/lib/expense-import";
 import { EXPENSE_CATEGORIES, PAYMENT_METHODS } from "@/components/expenses/add-expense-dialog";
+import { showResult } from "@/lib/action-flow";
 
 type Row = ImportedExpense & { pick: boolean; duplicate: boolean; kind?: "expense" | "inventory"; gstNumber?: string };
 const cell = "w-full border border-black/30 rounded-sm px-1.5 py-1 text-xs bg-white";
@@ -47,7 +48,7 @@ export function ImportExpenseDialog({ existing, onImported, open: controlledOpen
   const readPdf = async (file: File): Promise<Row[]> => {
     const fd = new FormData();
     fd.append("file", file);
-    const res = await apiFetch("/api/bills/analyze", { method: "POST", body: fd });
+    const res = await apiFetch("/api/bills/analyze", { quiet: true, method: "POST", body: fd });
     const b = await res.json();
     if (!res.ok) throw new Error(b.error || "failed");
     // keep the original PDF so the invoice can be downloaded from the expense later
@@ -55,7 +56,7 @@ export function ImportExpenseDialog({ existing, onImported, open: controlledOpen
     if (file.type === "application/pdf") {
       const up = new FormData();
       up.append("file", file);
-      const r2 = await apiFetch("/api/upload-expense-bill", { method: "POST", body: up });
+      const r2 = await apiFetch("/api/upload-expense-bill", { quiet: true, method: "POST", body: up });
       if (r2.ok) billUrl = (await r2.json()).url;
     }
     return [{ ...b, billUrl, status: "paid", pick: true, duplicate: false }];
@@ -83,7 +84,7 @@ export function ImportExpenseDialog({ existing, onImported, open: controlledOpen
           const lines = body.items?.length ? body.items : [{ name: body.title, qty: 1, amount: body.amount }];
           for (const it of lines) {
             const qty = it.qty || 1;
-            await apiFetch("/api/inventory", {
+            const added = await apiFetch("/api/inventory", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
@@ -94,6 +95,7 @@ export function ImportExpenseDialog({ existing, onImported, open: controlledOpen
                 vendorGstNumber: gstNumber || null,
               }),
             });
+            if (!added.ok) showResult(false, "Expense saved, but not the stock", `Add "${it.name}" in Inventory by hand.`);
           }
         }
         done++;

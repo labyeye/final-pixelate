@@ -2,6 +2,7 @@
 
 import * as React from "react";
 
+import { reportToast } from "@/lib/action-flow";
 import type { ToastActionElement, ToastProps } from "@/components/ui/toast";
 
 const TOAST_LIMIT = 1;
@@ -138,6 +139,8 @@ type Toast = Omit<ToasterToast, "id">;
 
 function toast({ ...props }: Toast) {
   const id = genId();
+  // the result of a confirmed action is shown in the action modal instead
+  if (reportToast(props)) return { id, dismiss: () => {}, update: () => {} };
 
   const update = (props: ToasterToast) =>
     dispatch({

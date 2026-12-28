@@ -52,6 +52,7 @@ import {
 import { EXPENSE_CATEGORIES, PAYMENT_METHODS } from "./add-expense-dialog";
 import { buildIndexMap } from "@/lib/dsa";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm, showResult } from "@/lib/action-flow";
 
 const CATEGORY_MAP = buildIndexMap(EXPENSE_CATEGORIES, (c) => c.value);
 const PAYMENT_METHOD_MAP = buildIndexMap(PAYMENT_METHODS, (p) => p.value);
@@ -199,7 +200,7 @@ function FixedExpenseFormDialog({
       onSaved();
     } catch (e) {
       console.error(e);
-      alert("Failed to save fixed expense");
+      showResult(false, "Failed to save fixed expense");
     } finally {
       setSaving(false);
     }
@@ -381,11 +382,11 @@ function RecordPaymentDialog({
       "image/webp",
     ];
     if (!allowed.includes(file.type)) {
-      alert("Only PDF, PNG, JPG, or WEBP files are allowed");
+      showResult(false, "Only PDF, PNG, JPG, or WEBP files are allowed");
       return;
     }
     if (file.size > 10 * 1024 * 1024) {
-      alert("File size must be less than 10MB");
+      showResult(false, "File size must be less than 10MB");
       return;
     }
     setUploading(true);
@@ -393,7 +394,7 @@ function RecordPaymentDialog({
       const fd = new FormData();
       fd.append("file", file);
       const res = await apiFetch("/api/upload-expense-bill", {
-        method: "POST",
+        quiet: true, method: "POST",
         body: fd,
       });
       const data = await res.json();
@@ -401,7 +402,7 @@ function RecordPaymentDialog({
       setInvoiceUrl(data.url);
       setInvoiceName(file.name);
     } catch (err: any) {
-      alert(err?.message || "Failed to upload invoice");
+      showResult(false, err?.message || "Failed to upload invoice");
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -410,11 +411,11 @@ function RecordPaymentDialog({
 
   const handleConfirm = async () => {
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) {
-      alert("Please pick a valid month.");
+      showResult(false, "Please pick a valid month.");
       return;
     }
     if (!amount || Number(amount) <= 0) {
-      alert("Please enter a valid amount.");
+      showResult(false, "Please enter a valid amount.");
       return;
     }
     setSaving(true);
@@ -443,7 +444,7 @@ function RecordPaymentDialog({
       onOpenChange(false);
     } catch (e: any) {
       console.error(e);
-      alert(e?.message || "Failed to save payment details");
+      showResult(false, e?.message || "Failed to save payment details");
     } finally {
       setSaving(false);
     }
@@ -973,9 +974,9 @@ export function FixedExpensesSection({
 
   const handleDeletePayment = async (item: any, targetMonth: string) => {
     if (
-      !window.confirm(
+      !(await askConfirm(
         `Delete ${monthLabelFromKey(targetMonth)} entry for "${item.title}"? This will also remove its linked expense record.`,
-      )
+      ))
     )
       return;
     try {
@@ -989,7 +990,7 @@ export function FixedExpensesSection({
       replaceItem(updated);
     } catch (e) {
       console.error(e);
-      alert("Failed to remove monthly entry");
+      showResult(false, "Failed to remove monthly entry");
     }
   };
 
@@ -1000,7 +1001,7 @@ export function FixedExpensesSection({
       onChanged?.();
     } catch (e) {
       console.error(e);
-      alert("Failed to delete");
+      showResult(false, "Failed to delete");
     }
   };
 

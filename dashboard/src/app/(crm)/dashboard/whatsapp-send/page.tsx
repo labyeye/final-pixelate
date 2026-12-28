@@ -153,7 +153,7 @@ export default function WhatsAppSendPage() {
       const fd = new FormData();
       fd.append("file", file);
       const res = await apiFetch("/api/whatsapp/upload-media", {
-        method: "POST",
+        quiet: true, method: "POST",
         body: fd,
       });
       const data = await res.json().catch(() => ({}));

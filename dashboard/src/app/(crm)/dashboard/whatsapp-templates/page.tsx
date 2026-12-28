@@ -40,6 +40,7 @@ import { useToast } from "@/hooks/use-toast";
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
 import { trendOf } from "@/lib/trend";
+import { askConfirm } from "@/lib/action-flow";
 
 interface WaButton {
   type: "QUICK_REPLY" | "URL" | "PHONE_NUMBER";
@@ -305,7 +306,7 @@ export default function WhatsAppTemplatesPage() {
       const fd = new FormData();
       fd.append("file", file);
       const res = await apiFetch("/api/whatsapp-templates/upload-media", {
-        method: "POST",
+        quiet: true, method: "POST",
         body: fd,
       });
       const data = await res.json();
@@ -332,9 +333,9 @@ export default function WhatsAppTemplatesPage() {
 
   const handleSubmitToMeta = async (t: WaTemplate) => {
     if (
-      !window.confirm(
+      !(await askConfirm(
         `Submit "${t.name}" to Meta for approval?\n\nMake sure your example values are filled in — Meta requires them for templates with variables.`,
-      )
+      ))
     )
       return;
 
@@ -429,7 +430,7 @@ export default function WhatsAppTemplatesPage() {
   };
 
   const handleDelete = async (t: WaTemplate) => {
-    if (!window.confirm(`Delete template "${t.name}"? This cannot be undone.`))
+    if (!(await askConfirm(`Delete template "${t.name}"? This cannot be undone.`)))
       return;
     setDeletingId(t._id);
     try {

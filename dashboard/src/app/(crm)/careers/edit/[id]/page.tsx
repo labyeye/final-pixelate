@@ -19,6 +19,7 @@ import {
 import { useRouter, useParams } from "next/navigation";
 import { ArrowLeft, Plus, X } from "lucide-react";
 import Link from "next/link";
+import { showResult } from "@/lib/action-flow";
 
 export default function EditJobPage() {
   const router = useRouter();
@@ -95,11 +96,11 @@ export default function EditJobPage() {
       if (response.ok) {
         router.push("/careers");
       } else {
-        alert("Failed to update job posting");
+        showResult(false, "Failed to update job posting");
       }
     } catch (error) {
       console.error("Error updating job:", error);
-      alert("Failed to update job posting");
+      showResult(false, "Failed to update job posting");
     } finally {
       setLoading(false);
     }

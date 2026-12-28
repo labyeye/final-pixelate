@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { RowAction } from "@/components/ui/row-action";
+import { askConfirm } from "@/lib/action-flow";
 
 type Module = { _id: string; name: string; description?: string };
 
@@ -110,7 +111,7 @@ export default function ModulesPage() {
               <TableCell>
                 <div className="flex gap-2">
                   <RowAction icon={Pencil} label="Edit" onClick={() => { setEditId(m._id); setName(m.name); setDescription(m.description || ""); }} />
-                  <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => confirm(`Delete "${m.name}"?`) && remove(m)} />
+                  <RowAction icon={Trash2} label="Delete" tone="danger" onClick={async () => (await askConfirm(`Delete "${m.name}"?`)) && remove(m)} />
                 </div>
               </TableCell>
             </TableRow>

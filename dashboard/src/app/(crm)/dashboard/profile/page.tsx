@@ -121,7 +121,7 @@ export default function ProfilePage() {
       formData.append("file", profilePictureFile);
 
       const uploadRes = await apiFetch("/api/upload/avatar", {
-        method: "POST",
+        more: true, method: "POST",
         body: formData,
       });
 
@@ -203,7 +203,7 @@ export default function ProfilePage() {
 
     setUpdatingPassword(true);
     try {
-      const res = await fetch(
+      const res = await apiFetch(
         `/api/users/${user?.id || user?._id}/change-password`,
         {
           method: "POST",

@@ -10,7 +10,7 @@ R.c("server/chunks/ssr/Desktop_Projects_final-pixelate_dashboard_src_3becdac7._.
 R.c("server/chunks/ssr/c729b_next_dist_client_components_51727e70._.js")
 R.c("server/chunks/ssr/c729b_next_dist_client_components_builtin_forbidden_6557e82b.js")
 R.c("server/chunks/ssr/c729b_next_dist_client_components_builtin_unauthorized_8ff04975.js")
-R.c("server/chunks/ssr/Desktop_Projects_final-pixelate_dashboard_src_62ad7ddf._.js")
+R.c("server/chunks/ssr/Desktop_Projects_final-pixelate_dashboard_src_5cbf1161._.js")
 R.c("server/chunks/ssr/Desktop_Projects_final-pixelate_dashboard_src_app_(crm)_loading_tsx_c4dc856a._.js")
 R.c("server/chunks/ssr/09130_dashboard__next-internal_server_app_(crm)_reviews_page_actions_69e8e15c.js")
 R.m(746306)

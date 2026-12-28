@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { apiFetch } from "@/lib/api-fetch";
 import { blankPlan, jewelleryPlan, planError, type SocialPlan } from "@/lib/social-plan";
+import { askConfirm } from "@/lib/action-flow";
 
 type Row = Record<string, any>;
 type Column = { key: string; label: string; width?: string; long?: boolean };
@@ -149,7 +150,7 @@ function PlanForm() {
         </div>
         <div className="flex gap-2">
           {!editId && (
-            <Button type="button" size="lg" variant="outline" onClick={() => window.confirm("Clear everything and start with an empty plan?") && setPlan({ ...blankPlan(), clientId: plan.clientId })}>
+            <Button type="button" size="lg" variant="outline" onClick={async () => (await askConfirm("Clear everything and start with an empty plan?")) && setPlan({ ...blankPlan(), clientId: plan.clientId })}>
               Start empty
             </Button>
           )}

@@ -49,7 +49,7 @@ export default function AccountSecurityPage() {
   async function addPasskey(kind: "device" | "phone") {
     setBusy(true);
     try {
-      const o = await apiFetch("/api/auth/passkey", { method: "POST", headers: authHeaders(), body: JSON.stringify({ action: "register-options", attachment: kind === "phone" ? "cross-platform" : "platform" }) });
+      const o = await apiFetch("/api/auth/passkey", { more: true, method: "POST", headers: authHeaders(), body: JSON.stringify({ action: "register-options", attachment: kind === "phone" ? "cross-platform" : "platform" }) });
       const opts = await o.json();
       if (!o.ok) throw new Error(opts.error || "Passkeys are not available here");
       const response = await startRegistration({ optionsJSON: opts });

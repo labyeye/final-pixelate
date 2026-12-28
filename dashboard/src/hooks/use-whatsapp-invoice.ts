@@ -151,7 +151,7 @@ export function useWhatsAppInvoice(): WhatsAppInvoiceResult {
           // are called server-to-server, and this is a client-side call.
           // Remove the secret from the client entirely.
           const uploadRes = await apiFetch("/api/upload-whatsapp-media", {
-            method: "POST",
+            more: true, method: "POST",
             body: form,
           });
 

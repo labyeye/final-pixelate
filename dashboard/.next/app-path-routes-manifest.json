@@ -91,6 +91,7 @@
   "/(crm)/quotations/create/page": "/quotations/create",
   "/(crm)/quotations/page": "/quotations",
   "/(crm)/reels/page": "/reels",
+  "/(crm)/review-insights/page": "/review-insights",
   "/(crm)/reviews/page": "/reviews",
   "/(crm)/services/page": "/services",
   "/(crm)/social-plans/[id]/view/page": "/social-plans/[id]/view",

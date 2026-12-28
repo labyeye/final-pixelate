@@ -30,7 +30,7 @@ const n = (v: number | null | undefined) => (v == null ? "—" : new Intl.Number
 function Stat({ label, value, sub, tone, ...graph }: { label: string; value: string; sub?: string; tone?: "bad" | "good" } & CardTrendProps) {
   return (
     <div className="flex flex-wrap items-center gap-3 border-2 border-black p-4 bg-white shadow-[4px_4px_0_0_#000]">
-      <div className="min-w-[96px] max-w-full flex-1">
+      <div className="min-w-[96px] max-w-full flex-[999_1_0%]">
       <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">{label}</p>
       <p className={`text-2xl sm:text-3xl font-black mt-1 ${tone === "bad" ? "text-red-600" : tone === "good" ? "text-green-700" : ""}`}>{value}</p>
       {sub && <p className="text-xs text-muted-foreground mt-1 w-0 min-w-full">{sub}</p>}

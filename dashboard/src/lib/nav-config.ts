@@ -237,6 +237,12 @@ export const navGroups = [
         icon: Star,
       },
       {
+        href: "/review-insights",
+        label: "Review Insights",
+        adminOnly: true,
+        icon: BarChartIcon,
+      },
+      {
         href: "/newsletter",
         label: "Newsletter",
         adminOnly: true,
