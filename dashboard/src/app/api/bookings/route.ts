@@ -32,6 +32,7 @@ const scheduleSchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(isValidDate),
   startTime: z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/).or(z.literal("")),
   endTime: z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d$/).or(z.literal("")),
+  functionName: z.string().trim().max(120).default(""),
   venueName: z.string().trim().max(160).default(""),
   venueAddress: z.string().trim().max(500).default(""),
   teamMemberIds: z.array(z.string().regex(/^[a-f\d]{24}$/i)).max(30),
@@ -85,6 +86,8 @@ const createBookingSchema = z.object({
   gstRate: z.coerce.number().finite().min(0).max(100).default(0),
   notes: z.string().trim().max(2000).default(""),
   isDemo: z.boolean().default(false),
+  shootType: z.enum(["social", "event"]).default("social"),
+  eventType: z.string().trim().max(80).default(""),
 });
 
 const roundMoney = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
@@ -263,6 +266,8 @@ export async function POST(request: Request) {
       invoiceNo: null,
       invoiceStatus: needsInvoice ? "pending" : "not_needed",
       isDemo: input.isDemo,
+      shootType: input.shootType,
+      eventType: input.shootType === "event" ? input.eventType : "",
       ...(input.isDemo && { demoOutcome: "waiting" }),
       costs: [],
       notes: input.notes,

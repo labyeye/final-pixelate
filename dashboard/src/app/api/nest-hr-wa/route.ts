@@ -3,6 +3,7 @@ import nodemailer from "nodemailer";
 import getDb from "@/lib/mongodb";
 import { requireAuth } from "@/lib/require-auth";
 import { productConfig, backendRoot } from "@/lib/product-config";
+import { optedOutPhones } from "@/lib/wa-text";
 
 // Nest HR WhatsApp CRM: campaigns + inbox, scoped to Nest HR accounts only.
 // Reuses the shared `whatsapp_messages` collection (webhook already fills it); our sends are tagged product:"hrms".
@@ -19,7 +20,6 @@ const full = (p: string) => {
   const d = String(p ?? "").replace(/\D/g, "");
   return d.length === 10 ? `91${d}` : d;
 };
-const OPT_OUT = /^(stop|unsubscribe|cancel|opt out|optout|quit|end)$/i;
 
 async function graph(payload: object) {
   const { META_ACCESS_TOKEN: token, WHATSAPP_PHONE_NUMBER_ID: id } =
@@ -270,15 +270,7 @@ export async function POST(req: NextRequest) {
     if (kind === "template" ? !templateName : !String(text).trim())
       return NextResponse.json({ error: "message is empty" }, { status: 400 });
 
-    const optedOut = new Set(
-      (
-        await db
-          .collection(MSGS)
-          .find({ messageType: "received", message: { $regex: OPT_OUT } })
-          .project({ phone: 1 })
-          .toArray()
-      ).map((m) => l10(m.phone)),
-    );
+    const optedOut = await optedOutPhones(db);
     const now = new Date();
     const ins = await db
       .collection(CAMPAIGNS)

@@ -1,6 +1,7 @@
 import { ObjectId, type Db } from "mongodb";
 import { getDb } from "@/lib/mongodb";
 import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
+import { toldKey } from "@/lib/shoot-team";
 import { tellClient, tellPhone, type StageTemplate } from "@/lib/wa-text";
 
 /**
@@ -24,7 +25,7 @@ type Reminder = {
   template: StageTemplate;
   vars: string[];
 };
-type LogRow = { _id: string; ok: boolean | null; at: Date };
+export type LogRow = { _id: string; ok: boolean | null; at: Date };
 
 const oid = (id: any) => (ObjectId.isValid(String(id)) ? new ObjectId(String(id)) : null);
 const sign = "\n\n— Pixelate Nest";
@@ -49,7 +50,7 @@ async function shootReminders(db: Db, now: Date): Promise<Reminder[]> {
 
   const out: Reminder[] = [];
   for (const b of bookings) {
-    for (const s of b.schedule) {
+    for (const [i, s] of b.schedule.entries()) {
       const isToday = s.date === today;
       if (!isToday && !ahead.includes(s.date)) continue;
       if (isToday ? hour < 7 || (s.startTime && s.startTime <= time) : hour < 9) continue;
@@ -66,6 +67,9 @@ async function shootReminders(db: Db, now: Date): Promise<Reminder[]> {
       for (const id of s.teamMemberIds || []) {
         const u = userById.get(String(id));
         if (!u) continue;
+        // assigned in the last day: the assignment message already said all this
+        const toldAt = b.teamTold?.[toldKey(i, String(id))];
+        if (!isToday && toldAt && now.getTime() - new Date(toldAt).getTime() < DAY) continue;
         out.push({
           key: `${slot}:${id}:${isToday ? "day" : "ahead"}`, kind: "shoot", person: { name: u.name || "Team", phone: String(u.phone || u.mobile || u.whatsapp || "") }, name: `${u.name} (team)`,
           template: "shoot_reminder_team", vars: [`${b.title} (${b.clientName})`, when, where],
@@ -154,7 +158,7 @@ export async function dueReminders(now = new Date()): Promise<Reminder[]> {
 }
 
 /** Claim a message so two runs can't both send it. A failed one may be tried again after 6 hours. */
-async function claim(db: Db, key: string, now: Date) {
+export async function claim(db: Db, key: string, now: Date) {
   const log = db.collection<LogRow>("reminder_log");
   const retry = await log.updateOne({ _id: key, ok: false, at: { $lte: new Date(now.getTime() - RETRY_AFTER) } }, { $set: { ok: null, at: now } });
   if (retry.modifiedCount) return true;

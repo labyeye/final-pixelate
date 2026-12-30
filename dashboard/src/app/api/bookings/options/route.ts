@@ -9,7 +9,7 @@ export async function GET(request: Request) {
 
   try {
     const db = await getDb();
-    const [clients, projects, teamMembers, inventory, services] =
+    const [clients, projects, teamMembers, inventory, services, teamTemplates] =
       await Promise.all([
         db.collection("clients")
           .find({}, { projection: { name: 1, logo: 1 } })
@@ -22,7 +22,7 @@ export async function GET(request: Request) {
         db.collection("users")
           .find(
             { jobRole: { $exists: true, $ne: "" } },
-            { projection: { name: 1, jobRole: 1, avatar: 1, avatarUrl: 1 } },
+            { projection: { name: 1, jobRole: 1, avatar: 1, avatarUrl: 1, phone: 1, mobile: 1, whatsapp: 1 } },
           )
           .sort({ name: 1 })
           .toArray(),
@@ -41,9 +41,13 @@ export async function GET(request: Request) {
           .sort({ itemName: 1 })
           .toArray(),
         getServiceList(),
+        db.collection("whatsapp_templates")
+          .find({ name: { $in: ["shoot_assigned_team", "shoot_unassigned_team"] } }, { projection: { name: 1, status: 1 } })
+          .toArray(),
       ]);
 
     return NextResponse.json({
+      teamTemplates: teamTemplates.map((t) => ({ name: String(t.name), status: String(t.status || "") })),
       clients: clients.map((client) => ({
         id: String(client._id),
         name: String(client.name || "Unnamed client"),
@@ -59,6 +63,7 @@ export async function GET(request: Request) {
         id: String(member._id),
         name: String(member.name || "Team member"),
         jobRole: String(member.jobRole || ""),
+        hasPhone: !!(member.phone || member.mobile || member.whatsapp),
         avatar: member.avatar || member.avatarUrl || "",
       })),
       inventory: inventory.map((item) => ({

@@ -5,10 +5,13 @@ import { getDb } from "@/lib/mongodb";
 import { requireRole } from "@/lib/require-auth";
 import { writeAuditLog } from "@/lib/audit";
 import { tellClient } from "@/lib/wa-text";
+import { notifyShootTeam } from "@/lib/shoot-team";
 import { askFeedback } from "@/lib/client-feedback";
 import {
   assertBookingResourcesAvailable,
   BookingConflictError,
+  BookingValidationError,
+  withBookingResourceLocks,
 } from "@/lib/booking-workflow";
 
 const patchSchema = z.object({
@@ -18,7 +21,27 @@ const patchSchema = z.object({
     amount: z.coerce.number().finite().nonnegative().max(100000000),
   })).max(30).optional(),
   demoOutcome: z.enum(["waiting", "converted", "lost"]).optional(),
-}).refine((b) => b.status || b.costs || b.demoOutcome);
+  /** The people on each slot, in slot order. Sending the same people again retries messages that did not go out. */
+  team: z.array(z.array(z.string().regex(/^[a-f\d]{24}$/i)).max(30)).max(20).optional(),
+}).refine((b) => b.status || b.costs || b.demoOutcome || b.team);
+
+/** Put other people on the slots, checking that they are free at that time. */
+async function changeTeam(db: Awaited<ReturnType<typeof getDb>>, booking: any, team: string[][]) {
+  if (["cancelled", "completed"].includes(booking.status)) throw new BookingConflictError(`The team of a ${booking.status} booking cannot be changed`);
+  if (team.length !== booking.schedule?.length) throw new BookingValidationError("Send the team for every slot of this booking");
+  const ids = [...new Set(team.flat())];
+  const users = await db.collection("users").find({ _id: { $in: ids.map((id) => new ObjectId(id)) }, jobRole: { $exists: true, $ne: "" } }).project({ name: 1, jobRole: 1 }).toArray();
+  if (users.length !== ids.length) throw new BookingValidationError("One or more selected team members are unavailable");
+  const byId = new Map(users.map((u) => [String(u._id), u]));
+  const schedule = booking.schedule.map((slot: any, i: number) => {
+    const teamMemberIds = [...new Set(team[i])];
+    return { ...slot, teamMemberIds, teamMembers: teamMemberIds.map((id) => ({ memberId: id, name: String(byId.get(id)?.name || "Team member"), jobRole: String(byId.get(id)?.jobRole || "") })) };
+  });
+  await withBookingResourceLocks(db, schedule, async () => {
+    await assertBookingResourcesAvailable(db, schedule, booking._id);
+    await db.collection("bookings").updateOne({ _id: booking._id }, { $set: { schedule, updatedAt: new Date() } });
+  });
+}
 
 /** Demo shoots only: tell the client once when it is confirmed, and ask for feedback once when it is done. */
 async function messageDemoClient(db: Awaited<ReturnType<typeof getDb>>, booking: any, status: string): Promise<boolean | undefined> {
@@ -77,7 +100,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     if (!before) {
       return NextResponse.json({ error: "Booking not found" }, { status: 404 });
     }
-    const { status, costs, demoOutcome } = parsed.data;
+    const { status, costs, demoOutcome, team } = parsed.data;
     if (
       status &&
       before.status === "cancelled" &&
@@ -96,6 +119,8 @@ export async function PATCH(request: Request, { params }: RouteContext) {
         bookingId,
       );
     }
+
+    if (team) await changeTeam(db, before, team.map((ids) => ids.map((memberId) => memberId.toLowerCase())));
 
     const updatedAt = new Date();
     await bookings.updateOne(
@@ -131,10 +156,11 @@ export async function PATCH(request: Request, { params }: RouteContext) {
       console.error("Failed to audit booking status update:", auditError);
     }
     const notified = status && status !== before.status ? await messageDemoClient(db, after, status) : undefined;
-    return NextResponse.json({ ...after, notified });
+    const teamNotice = after && (team || (status && status !== before.status)) ? await notifyShootTeam(db, after) : undefined;
+    return NextResponse.json({ ...after, notified, teamNotice });
   } catch (error) {
-    if (error instanceof BookingConflictError) {
-      return NextResponse.json({ error: error.message }, { status: 409 });
+    if (error instanceof BookingConflictError || error instanceof BookingValidationError) {
+      return NextResponse.json({ error: error.message }, { status: error.status });
     }
     console.error("PATCH /api/bookings/[id] failed:", error);
     return NextResponse.json(

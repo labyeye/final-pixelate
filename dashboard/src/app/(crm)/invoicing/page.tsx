@@ -764,6 +764,7 @@ export default function InvoicingPage() {
           <TableHeader>
             <TableRow className="border-b-2 border-black">
               <TableHead className="text-sm font-bold whitespace-nowrap">Invoice No</TableHead>
+              <TableHead className="text-sm font-bold whitespace-nowrap">Invoice Date</TableHead>
               <TableHead className="text-sm font-bold">Client</TableHead>
               <TableHead className="text-sm font-bold">
                 Project / Title
@@ -781,7 +782,7 @@ export default function InvoicingPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {!ready && <TableRowsSkeleton cols={9} />}
+            {!ready && <TableRowsSkeleton cols={10} />}
             {shownInvoices.map((invoice) => (
               <TableRow
                 key={invoice._id ?? invoice.id ?? invoice.invoiceNo}
@@ -789,6 +790,9 @@ export default function InvoicingPage() {
               >
                 <TableCell className="font-bold text-sm py-2">
                   {invoice.invoiceNo ?? invoice.id ?? invoice._id}
+                </TableCell>
+                <TableCell className="text-sm py-2 whitespace-nowrap">
+                  {invoice.createdAt ? new Date(invoice.createdAt).toLocaleDateString("en-IN") : "-"}
                 </TableCell>
                 <TableCell className="text-sm py-2 whitespace-nowrap">
                   {clientCell(invoice)}
@@ -936,6 +940,10 @@ export default function InvoicingPage() {
                   <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Paid</span>
                   <span className="text-sm font-bold text-green-700">₹{(invoice.paidAmount ?? 0).toLocaleString()}</span>
                 </div>
+                {invoice.createdAt && <div className="flex justify-between items-center px-3 py-2">
+                  <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Invoice Date</span>
+                  <span className="text-sm">{new Date(invoice.createdAt).toLocaleDateString("en-IN")}</span>
+                </div>}
                 {invoice.dueDate && <div className="flex justify-between items-center px-3 py-2">
                   <span className="text-xs font-bold tracking-wide text-muted-foreground min-w-[80px]">Due</span>
                   <span className="text-sm">{new Date(invoice.dueDate).toLocaleDateString()}</span>

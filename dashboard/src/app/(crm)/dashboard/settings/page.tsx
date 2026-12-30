@@ -23,6 +23,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { WhatsAppRemindersCard } from "@/components/whatsapp-reminders-card";
+import { InactiveClientsCard } from "@/components/inactive-clients-card";
 import { Switch } from "@/components/ui/switch";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { useToast } from "@/hooks/use-toast";
@@ -529,7 +530,10 @@ export default function SettingsPage() {
           <DocumentSettings />
         </TabsContent>
         <TabsContent value="reminders">
-          <WhatsAppRemindersCard />
+          <div className="space-y-4">
+            <WhatsAppRemindersCard />
+            <InactiveClientsCard />
+          </div>
         </TabsContent>
       </Tabs>
     </div>

@@ -68,6 +68,10 @@ export async function register() {
     const remind = () => import("@/lib/reminders").then((m) => m.runReminders()).then((r) => (r.sent || r.failed) && console.log("reminders:", r)).catch((e) => console.log("reminders:", e?.message ?? e));
     setTimeout(remind, 90_000).unref?.();
     setInterval(remind, 3_600_000).unref?.();
+    // Monday message to product customers who stopped using it
+    const nudge = () => import("@/lib/inactive-clients").then((m) => m.runInactive()).then((r) => (r.sent || r.failed) && console.log("inactive clients:", r)).catch((e) => console.log("inactive clients:", e?.message ?? e));
+    setTimeout(nudge, 120_000).unref?.();
+    setInterval(nudge, 3_600_000).unref?.();
   }
 
   console.log("— Checking connected product backends —");

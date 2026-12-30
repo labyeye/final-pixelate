@@ -1,9 +1,10 @@
+import type { Db } from "mongodb";
 import * as svc from "@/lib/services";
 import { getDb } from "@/lib/mongodb";
 import { logWaSent, renderTemplate, type FeedbackFor } from "@/lib/wa-log";
 
 export type StageTemplate = "invoice_due" | "payment_verified" | "payment_rejected" | "ready_for_testing" | "changes_noted" | "project_approved" | "demo_shoot_confirmed" | "feedback_request"
-  | "shoot_reminder" | "shoot_reminder_team" | "quotation_followup" | "payment_reminder";
+  | "shoot_reminder" | "shoot_reminder_team" | "shoot_assigned_team" | "shoot_unassigned_team" | "quotation_followup" | "payment_reminder";
 
 type SendOptions = { buttons?: string[]; feedbackFor?: FeedbackFor };
 
@@ -56,6 +57,14 @@ export async function tellPhone(person: { name?: string; phone?: string }, text:
   if (!sent) return false;
   await logWaSent({ phone: to, messageId: sent.wamid, contactName: name, message: text, feedbackFor });
   return true;
+}
+
+const OPT_OUT = /^\s*(stop|unsubscribe|cancel|opt out|optout|quit|end)\s*$/i;
+
+/** Last 10 digits of everyone who ever replied STOP. */
+export async function optedOutPhones(db: Db): Promise<Set<string>> {
+  const rows = await db.collection("whatsapp_messages").find({ messageType: "received", message: { $regex: OPT_OUT } }).project({ phone: 1 }).toArray();
+  return new Set(rows.map((m) => String(m.phone ?? "").replace(/\D/g, "").slice(-10)));
 }
 
 /** "Your invoice is ready" for invoices the system raises itself. Never throws. */

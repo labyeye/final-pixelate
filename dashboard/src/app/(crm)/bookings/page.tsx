@@ -43,6 +43,7 @@ type BookingOption = {
   title?: string;
   clientId?: string;
   jobRole?: string;
+  hasPhone?: boolean;
   itemName?: string;
   category?: string;
   quantityAvailable?: number;
@@ -56,9 +57,12 @@ type BookingOptions = {
   teamMembers: BookingOption[];
   inventory: BookingOption[];
   services: BookingOption[];
+  teamTemplates: Array<{ name: string; status: string }>;
 };
 
 type ScheduleDraft = {
+  /** Event shoots: which part of the event this slot covers. */
+  functionName: string;
   date: string;
   startTime: string;
   endTime: string;
@@ -87,9 +91,13 @@ type BookingDraft = {
   gstRate: string;
   notes: string;
   isDemo: boolean;
+  shootType: "social" | "event";
+  eventType: string;
   /** Set while the client is typed in by hand instead of picked. */
   newClient: { name: string; phone: string } | null;
 };
+
+type TeamNotice = { sent: string[]; failed: string[] };
 
 type Cost = { label: string; amount: string };
 
@@ -117,6 +125,10 @@ type Booking = {
   invoiceError?: string;
   clientId: string;
   isDemo?: boolean;
+  shootType?: "social" | "event";
+  eventType?: string;
+  /** Who has been told on WhatsApp, by "s<slot>_<member id>". */
+  teamTold?: Record<string, string>;
   demoOutcome?: "waiting" | "converted" | "lost";
   costs?: Array<{ label: string; amount: number }>;
   feedback?: string;
@@ -129,6 +141,7 @@ const today = () => {
 };
 
 const createScheduleDraft = (): ScheduleDraft => ({
+  functionName: "",
   date: today(),
   startTime: "",
   endTime: "",
@@ -150,8 +163,35 @@ const createBookingDraft = (): BookingDraft => ({
   gstRate: "18",
   notes: "",
   isDemo: false,
+  shootType: "social",
+  eventType: "",
   newClient: null,
 });
+
+const EVENT_TYPES = ["Wedding", "Pre-wedding", "Engagement", "Birthday", "Corporate event", "Product launch", "Conference", "Concert", "Religious event"];
+const SERVICE_NAME = { social: "Social media shoot", event: "Event shoot" };
+
+/** The two messages Meta must approve before the team can be messaged any time. */
+const TEAM_TEMPLATES = [
+  {
+    name: "shoot_assigned_team", category: "UTILITY", language: "en", footer: "Pixelate Nest | pixelatenest.com",
+    body: "Hello {{1}},\n\nYou have been assigned to the following shoot.\n\n*Shoot:* {{2}}\n*Type:* {{3}}\n*Date and time:* {{4}}\n*Venue:* {{5}}\n\n*Client:* {{6}}\n*Client phone:* {{7}}\n*Equipment:* {{8}}\n\nPlease check your equipment and reach the venue on time. If you are not available, reply to this message as soon as possible.\n\nThank you,\nTeam Pixelate Nest",
+    variables: ["name", "shoot", "type", "when", "where", "client", "client_phone", "gear"],
+    exampleValues: ["Rahul", "Sharma wedding, Reception", "Event shoot: Wedding", "12 Jan 2027, 17:00 to 23:00", "Hotel Maurya, Patna", "Amit Sharma", "9876543210", "Sony A7 x1, Tripod x2"],
+  },
+  {
+    name: "shoot_unassigned_team", category: "UTILITY", language: "en", footer: "Pixelate Nest | pixelatenest.com",
+    body: "Hello {{1}},\n\nPlease note that you are no longer required for the following shoot.\n\n*Shoot:* {{2}}\n*Date and time:* {{3}}\n*Reason:* {{4}}\n\nNo action is needed from you. For any question, please contact the office.\n\nThank you,\nTeam Pixelate Nest",
+    variables: ["name", "shoot", "when", "reason"],
+    exampleValues: ["Rahul", "Sharma wedding, Reception", "12 Jan 2027, 17:00 to 23:00", "The team was changed"],
+  },
+];
+
+const teamNote = (notice?: TeamNotice) =>
+  [
+    notice?.sent.length && `WhatsApp sent to ${notice.sent.join(", ")}.`,
+    notice?.failed.length && `WhatsApp NOT sent to ${notice.failed.join(", ")}.`,
+  ].filter(Boolean).join(" ");
 
 const costOf = (booking: Booking) =>
   (booking.costs || []).reduce((sum, cost) => sum + Number(cost.amount || 0), 0);
@@ -182,6 +222,7 @@ export default function BookingsPage() {
     teamMembers: [],
     inventory: [],
     services: [],
+    teamTemplates: [],
   });
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -191,6 +232,9 @@ export default function BookingsPage() {
   const [busyBookingId, setBusyBookingId] = useState("");
   const [costsFor, setCostsFor] = useState<Booking | null>(null);
   const [costs, setCosts] = useState<Cost[]>([]);
+  const [teamFor, setTeamFor] = useState<Booking | null>(null);
+  const [team, setTeam] = useState<string[][]>([]);
+  const [typeFilter, setTypeFilter] = useState<"all" | "social" | "event">("all");
   const { toast } = useToast();
 
   const loadData = async () => {
@@ -218,6 +262,7 @@ export default function BookingsPage() {
           ? optionsData.inventory
           : [],
         services: Array.isArray(optionsData.services) ? optionsData.services : [],
+        teamTemplates: Array.isArray(optionsData.teamTemplates) ? optionsData.teamTemplates : [],
       });
     } catch (error) {
       const message =
@@ -263,6 +308,10 @@ export default function BookingsPage() {
   const pendingInvoices = bookings.filter(
     (booking) => booking.invoiceStatus === "failed",
   );
+
+  const shown = bookings.filter((booking) => typeFilter === "all" || (booking.shootType || "social") === typeFilter);
+  const missingTemplates = TEAM_TEMPLATES.filter((t) => !options.teamTemplates.some((saved) => saved.name === t.name));
+  const unapprovedTemplates = options.teamTemplates.filter((t) => t.status !== "APPROVED");
 
   const updateSchedule = (index: number, patch: Partial<ScheduleDraft>) => {
     setForm((current) => ({
@@ -337,10 +386,12 @@ export default function BookingsPage() {
         body: JSON.stringify({
           clientId,
           isDemo: form.isDemo,
+          shootType: form.shootType,
+          eventType: form.eventType,
           projectId: form.projectId || null,
           title: form.title,
           dueDate: form.dueDate,
-          schedule: form.schedule,
+          schedule: form.schedule.map((slot) => (form.shootType === "event" ? slot : { ...slot, functionName: "" })),
           items: form.items.map((item) => ({
             ...item,
             quantity: Number(item.quantity || 0),
@@ -372,8 +423,8 @@ export default function BookingsPage() {
       toast({
         title: "Booking created",
         description: result.invoiceNo
-          ? `Draft invoice ${result.invoiceNo} is ready in Invoicing.`
-          : "Free demo shoot, so no invoice was made. Set it to Confirmed to message the client.",
+          ? `Draft invoice ${result.invoiceNo} is ready in Invoicing. Set the booking to Confirmed to message the team.`
+          : "Free demo shoot, so no invoice was made. Set it to Confirmed to message the client and the team.",
       });
       setDialogOpen(false);
       setForm(createBookingDraft());
@@ -400,9 +451,9 @@ export default function BookingsPage() {
           body: JSON.stringify({ status }),
         }),
       );
-      const { notified } = await response.json().catch(() => ({}));
+      const { notified, teamNotice } = await response.json().catch(() => ({}));
       const messageNote = notified === true ? " WhatsApp message sent to the client." : notified === false ? " WhatsApp message was NOT sent: check the client's phone and the template approval." : "";
-      toast({ title: "Booking updated", description: `Status: ${status.replaceAll("_", " ")}.${messageNote}`, ...(notified === false && { variant: "destructive" as const }) });
+      toast({ title: "Booking updated", description: `Status: ${status.replaceAll("_", " ")}.${messageNote} ${teamNote(teamNotice)}`, ...((notified === false || teamNotice?.failed.length) && { variant: "destructive" as const }) });
       await loadData();
     } catch (error) {
       toast({
@@ -434,6 +485,46 @@ export default function BookingsPage() {
     } finally {
       setBusyBookingId("");
     }
+  };
+
+  const openTeam = (booking: Booking) => {
+    setTeam(booking.schedule.map((slot) => slot.teamMemberIds || []));
+    setTeamFor(booking);
+  };
+
+  const saveTeam = async (booking: Booking) => {
+    setBusyBookingId(booking._id);
+    try {
+      const response = await apiFetch(`/api/bookings/${booking._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ team }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Please try again.");
+      setTeamFor(null);
+      toast({
+        title: "Team saved",
+        description: teamNote(result.teamNotice) || (booking.status === "pending" ? "The team gets the message when you set the booking to Confirmed." : "Nobody needed a new message."),
+        ...(result.teamNotice?.failed.length && { variant: "destructive" as const }),
+      });
+      await loadData();
+    } catch (error) {
+      toast({ title: "Team not saved", description: error instanceof Error ? error.message : "Please try again.", variant: "destructive" });
+    } finally {
+      setBusyBookingId("");
+    }
+  };
+
+  const addTeamTemplates = async () => {
+    const results = await Promise.all(
+      missingTemplates.map((t) =>
+        apiFetch("/api/whatsapp-templates", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(t) }).catch(() => null),
+      ),
+    );
+    if (results.every((res) => res?.ok || res?.status === 409)) toast({ title: "Messages added", description: "Open WhatsApp Templates and submit both to Meta." });
+    else toast({ title: "Not added", description: "Please try again.", variant: "destructive" });
+    await loadData();
   };
 
   const openCosts = (booking: Booking) => {
@@ -546,6 +637,19 @@ export default function BookingsPage() {
         </div>
       )}
 
+      {!loading && !loadError && (missingTemplates.length > 0 || unapprovedTemplates.length > 0) && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+          <span>
+            Team WhatsApp messages need Meta&apos;s approval. Until then they only reach people who messaged your business number in the last 24 hours.
+          </span>
+          {missingTemplates.length > 0 ? (
+            <Button variant="outline" size="sm" onClick={() => void addTeamTemplates()}>Add the messages</Button>
+          ) : (
+            <Link href="/dashboard/whatsapp-templates" className="font-bold text-[#024BAB] hover:underline">Submit or sync in WhatsApp Templates</Link>
+          )}
+        </div>
+      )}
+
       <section className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm">
         <div className="flex flex-col gap-3 border-b border-black/10 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -554,12 +658,19 @@ export default function BookingsPage() {
               Draft invoices are created automatically and are never sent.
             </p>
           </div>
-          <Link
-            href="/invoicing"
-            className="text-sm font-bold text-[#024BAB] hover:underline"
-          >
-            Open invoicing
-          </Link>
+          <div className="flex items-center gap-4">
+            <select aria-label="Shoot type" value={typeFilter} onChange={(event) => setTypeFilter(event.target.value as typeof typeFilter)} className="h-9 rounded-md border border-black/20 bg-white px-2 text-sm">
+              <option value="all">All shoots</option>
+              <option value="social">Social media</option>
+              <option value="event">Events</option>
+            </select>
+            <Link
+              href="/invoicing"
+              className="text-sm font-bold text-[#024BAB] hover:underline"
+            >
+              Open invoicing
+            </Link>
+          </div>
         </div>
         <div className="overflow-x-auto">
           <Table>
@@ -576,18 +687,18 @@ export default function BookingsPage() {
             <TableBody>
               {loading ? (
                 <TableRowsSkeleton cols={6} />
-              ) : bookings.length === 0 ? (
+              ) : shown.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={6} className="py-14 text-center">
                     <div className="mx-auto flex max-w-sm flex-col items-center gap-2 text-muted-foreground">
                       <Video className="h-9 w-9 opacity-40" />
-                      <p className="font-semibold">No bookings yet</p>
-                      <p className="text-sm">Create your first shoot or production booking.</p>
+                      <p className="font-semibold">{bookings.length ? "No bookings of this type" : "No bookings yet"}</p>
+                      {!bookings.length && <p className="text-sm">Create your first shoot or production booking.</p>}
                     </div>
                   </TableCell>
                 </TableRow>
               ) : (
-                bookings.map((booking) => {
+                shown.map((booking) => {
                   const schedule = booking.schedule || [];
                   const members = Array.from(
                     new Map(
@@ -596,6 +707,11 @@ export default function BookingsPage() {
                         .map((member) => [member.memberId, member]),
                     ).values(),
                   );
+                  const open = !["cancelled", "completed"].includes(booking.status);
+                  // only slots still to come: nobody is messaged about a day that is over
+                  const notTold = ["confirmed", "in_progress"].includes(booking.status)
+                    ? schedule.flatMap((slot, index) => (slot.date >= today() ? (slot.teamMembers || []).filter((member) => !booking.teamTold?.[`s${index}_${member.memberId}`]) : []))
+                    : [];
                   const equipment = Array.from(
                     new Set(
                       schedule.flatMap((slot) =>
@@ -610,6 +726,11 @@ export default function BookingsPage() {
                         <div className="max-w-48 truncate text-sm text-muted-foreground">
                           {booking.title}
                         </div>
+                        {booking.shootType === "event" && (
+                          <span className="mt-1 inline-block rounded bg-blue-100 px-1.5 text-xs font-bold text-blue-900">
+                            {booking.eventType ? `Event: ${booking.eventType}` : "Event"}
+                          </span>
+                        )}
                         {booking.isDemo && (
                           <div className="mt-1 flex flex-wrap items-center gap-2">
                             <span className="rounded bg-orange-100 px-1.5 text-xs font-bold text-orange-800">Demo</span>
@@ -650,6 +771,7 @@ export default function BookingsPage() {
                                 {" "}· {slot.startTime}–{slot.endTime}
                               </span>
                             )}
+                            {slot.functionName && <div className="truncate text-xs">{slot.functionName}</div>}
                             {slot.venueName && (
                               <div className="truncate text-xs text-muted-foreground">
                                 {slot.venueName}
@@ -674,6 +796,16 @@ export default function BookingsPage() {
                           <Wrench className="h-3.5 w-3.5" />
                           {equipment.length ? equipment.join(", ") : "No gear"}
                         </div>
+                        {notTold.length > 0 && (
+                          <div className="mt-1 text-xs font-medium text-amber-800">
+                            Not told on WhatsApp: {Array.from(new Set(notTold.map((member) => member.name))).join(", ")}
+                          </div>
+                        )}
+                        {open && (
+                          <button type="button" onClick={() => openTeam(booking)} className="mt-1 text-xs font-bold text-[#024BAB] hover:underline">
+                            {members.length ? "Change team" : "+ Assign team"}
+                          </button>
+                        )}
                       </TableCell>
                       <TableCell className="min-w-36">
                         <div className="font-bold">{formatCurrency(booking.totalAmount)}</div>
@@ -767,6 +899,45 @@ export default function BookingsPage() {
         </DialogContent>
       </Dialog>
 
+      <Dialog open={!!teamFor} onOpenChange={(open) => !open && setTeamFor(null)}>
+        <DialogContent className="max-h-[92vh] max-w-2xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Team: {teamFor?.title}</DialogTitle>
+          </DialogHeader>
+          {teamFor && (
+            <form
+              className="space-y-4"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void saveTeam(teamFor);
+              }}
+            >
+              {teamFor.schedule.map((slot, index) => (
+                <fieldset key={index} className="space-y-2">
+                  <legend className="text-sm font-bold">
+                    {[slot.functionName, formatDate(slot.date), slot.startTime && `${slot.startTime} to ${slot.endTime}`, slot.venueName].filter(Boolean).join(" · ")}
+                  </legend>
+                  <TeamPicker
+                    members={options.teamMembers}
+                    selected={team[index] || []}
+                    onToggle={(id) => setTeam((rows) => rows.map((ids, i) => (i !== index ? ids : ids.includes(id) ? ids.filter((x) => x !== id) : [...ids, id])))}
+                    told={(id) => !!teamFor.teamTold?.[`s${index}_${id}`]}
+                  />
+                </fieldset>
+              ))}
+              <p className="text-xs text-muted-foreground">
+                {teamFor.status === "pending"
+                  ? "Nobody is messaged yet. The team gets the shoot details on WhatsApp when you set the booking to Confirmed."
+                  : "On save, new people get the shoot details on WhatsApp and removed people are told not to come. Anyone not told yet is tried again."}
+              </p>
+              <Button type="submit" className="w-full" disabled={busyBookingId === teamFor._id}>
+                {busyBookingId === teamFor._id ? "Saving…" : teamFor.status === "pending" ? "Save team" : "Save team and send messages"}
+              </Button>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
+
       <Dialog
         open={dialogOpen}
         onOpenChange={(open) => {
@@ -782,6 +953,44 @@ export default function BookingsPage() {
           </DialogHeader>
           <form onSubmit={handleCreate} className="space-y-6">
             <section className="grid gap-4 rounded-lg border border-black/10 bg-muted/20 p-4 md:grid-cols-2">
+              <fieldset className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold md:col-span-2">
+                <legend className="mb-1.5">Type of shoot</legend>
+                {(["social", "event"] as const).map((type) => (
+                  <label key={type} className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="shootType"
+                      checked={form.shootType === type}
+                      onChange={() =>
+                        setForm((current) => ({
+                          ...current,
+                          shootType: type,
+                          // swap the ready-filled service name, but keep one that was typed in
+                          items: current.items.map((item) => (item.name === SERVICE_NAME[current.shootType] ? { ...item, name: SERVICE_NAME[type] } : item)),
+                        }))
+                      }
+                      className="h-4 w-4 accent-[#024BAB]"
+                    />
+                    {type === "social" ? "Social media shoot" : "Event shoot"}
+                  </label>
+                ))}
+              </fieldset>
+              {form.shootType === "event" && (
+                <label className="space-y-1.5 text-sm font-semibold md:col-span-2">
+                  Which event?
+                  <Input
+                    required
+                    maxLength={80}
+                    list="booking-event-types"
+                    value={form.eventType}
+                    onChange={(event) => setForm((current) => ({ ...current, eventType: event.target.value }))}
+                    placeholder="Wedding, birthday, corporate event…"
+                  />
+                  <datalist id="booking-event-types">
+                    {EVENT_TYPES.map((type) => <option key={type} value={type} />)}
+                  </datalist>
+                </label>
+              )}
               <label className="flex items-center gap-2 text-sm font-semibold md:col-span-2">
                 <input
                   type="checkbox"
@@ -852,7 +1061,7 @@ export default function BookingsPage() {
                   onChange={(event) =>
                     setForm((current) => ({ ...current, title: event.target.value }))
                   }
-                  placeholder="e.g. Product launch shoot"
+                  placeholder={form.shootType === "event" ? "e.g. Sharma family wedding" : "e.g. Product launch shoot"}
                 />
               </label>
             </section>
@@ -900,6 +1109,17 @@ export default function BookingsPage() {
                     )}
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {form.shootType === "event" && (
+                      <label className="space-y-1.5 text-sm font-medium sm:col-span-2 lg:col-span-4">
+                        Function (optional)
+                        <Input
+                          maxLength={120}
+                          value={slot.functionName}
+                          onChange={(event) => updateSchedule(index, { functionName: event.target.value })}
+                          placeholder="Haldi, reception, award night…"
+                        />
+                      </label>
+                    )}
                     <label className="space-y-1.5 text-sm font-medium">
                       Date
                       <Input
@@ -954,33 +1174,7 @@ export default function BookingsPage() {
                   <div className="grid gap-4 lg:grid-cols-2">
                     <div className="space-y-2">
                       <h5 className="text-sm font-bold">Assign team members</h5>
-                      {options.teamMembers.length ? (
-                        <div className="grid gap-2 sm:grid-cols-2">
-                          {options.teamMembers.map((member) => (
-                            <label
-                              key={member.id}
-                              className="flex cursor-pointer items-center gap-2 rounded-md border border-black/10 p-2 text-sm hover:bg-muted/40"
-                            >
-                              <input
-                                type="checkbox"
-                                checked={slot.teamMemberIds.includes(member.id)}
-                                onChange={() => toggleTeamMember(index, member.id)}
-                                className="h-4 w-4 accent-[#024BAB]"
-                              />
-                              <span className="min-w-0">
-                                <span className="block truncate font-medium">{member.name}</span>
-                                <span className="block truncate text-xs text-muted-foreground">
-                                  {member.jobRole}
-                                </span>
-                              </span>
-                            </label>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="text-sm text-muted-foreground">
-                          No team members with a job role are available.
-                        </p>
-                      )}
+                      <TeamPicker members={options.teamMembers} selected={slot.teamMemberIds} onToggle={(id) => toggleTeamMember(index, id)} />
                     </div>
                     <div className="space-y-2">
                       <h5 className="text-sm font-bold">Reserve equipment</h5>
@@ -1234,9 +1428,10 @@ export default function BookingsPage() {
 
             <div className="flex flex-col-reverse justify-between gap-3 border-t border-black/10 pt-4 sm:flex-row sm:items-center">
               <p className="text-xs text-muted-foreground">
+                The team gets the shoot details on WhatsApp when you set the booking to Confirmed.{" "}
                 {form.isDemo
-                  ? "The client gets a WhatsApp message when you set the demo to Confirmed, and a feedback request when it is Completed."
-                  : "Saves the booking and a draft invoice. Nothing is emailed or sent on WhatsApp."}
+                  ? "The client is messaged then too, and gets a feedback request when it is Completed."
+                  : "Nothing is sent to the client."}
               </p>
               <div className="flex gap-2">
                 <Button
@@ -1255,6 +1450,25 @@ export default function BookingsPage() {
           </form>
         </DialogContent>
       </Dialog>
+    </div>
+  );
+}
+
+function TeamPicker({ members, selected, onToggle, told }: { members: BookingOption[]; selected: string[]; onToggle: (id: string) => void; told?: (id: string) => boolean }) {
+  if (!members.length) return <p className="text-sm text-muted-foreground">No team members with a job role are available.</p>;
+  return (
+    <div className="grid gap-2 sm:grid-cols-2">
+      {members.map((member) => (
+        <label key={member.id} className="flex cursor-pointer items-center gap-2 rounded-md border border-black/10 p-2 text-sm hover:bg-muted/40">
+          <input type="checkbox" checked={selected.includes(member.id)} onChange={() => onToggle(member.id)} className="h-4 w-4 accent-[#024BAB]" />
+          <span className="min-w-0">
+            <span className="block truncate font-medium">{member.name}</span>
+            <span className="block truncate text-xs text-muted-foreground">{member.jobRole}</span>
+            {!member.hasPhone && <span className="block text-xs font-medium text-red-700">No phone number saved</span>}
+            {told?.(member.id) && <span className="block text-xs text-green-800">Told on WhatsApp</span>}
+          </span>
+        </label>
+      ))}
     </div>
   );
 }

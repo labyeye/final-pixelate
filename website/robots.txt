@@ -1,6 +1,6 @@
 # Pixelate Nest - Robots.txt
 # https://www.pixelatenest.com/robots.txt
-# Last Updated: May 4, 2026
+# Last Updated: December 29, 2026
 
 # === GOOGLEBOT (explicit for SEO audits & rendering) ===
 User-agent: Googlebot
@@ -11,9 +11,6 @@ Allow: /assets/
 Allow: /*.css$
 Allow: /*.js$
 
-# Block legacy redirect-only pages (now deleted; prevent re-crawling old URLs)
-Disallow: /detailed-services.html
-Disallow: /state.html
 Disallow: /server/
 Disallow: /.vscode/
 Disallow: /api/
@@ -61,8 +58,6 @@ Allow: /assets/
 Allow: /*.css$
 Allow: /*.js$
 
-Disallow: /detailed-services.html
-Disallow: /state.html
 Disallow: /server/
 Disallow: /.vscode/
 Disallow: /api/

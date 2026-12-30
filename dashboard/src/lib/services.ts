@@ -489,13 +489,15 @@ export async function createInvoice(invoice: any) {
     const padded = String(nextNum).padStart(4, "0");
     const invoiceNo = `${prefix}${padded}`;
     const id = `PN-${padded}`;
+    // "Invoice Date" chosen in the form; the list and the PDF both print createdAt
+    const pickedDate = invoice.createdAt ? new Date(invoice.createdAt) : null;
     const res = await col.insertOne({
       ...invoice,
       id,
       invoiceNo,
       paidAmount: Number(invoice.paidAmount || 0),
       balance: Math.max(0, Number(invoice.amount || 0) - Number(invoice.paidAmount || 0)),
-      createdAt: new Date(),
+      createdAt: pickedDate && !isNaN(+pickedDate) ? pickedDate : new Date(),
     });
     const created = {
       ...invoice,
