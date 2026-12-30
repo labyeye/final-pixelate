@@ -1043,6 +1043,24 @@
       "namedRegex": "^/api/hrms\\-offers(?:/)?$"
     },
     {
+      "page": "/api/inactive-clients",
+      "regex": "^/api/inactive\\-clients(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/inactive\\-clients(?:/)?$"
+    },
+    {
+      "page": "/api/infrastructure",
+      "regex": "^/api/infrastructure(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/infrastructure(?:/)?$"
+    },
+    {
+      "page": "/api/infrastructure/history",
+      "regex": "^/api/infrastructure/history(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/infrastructure/history(?:/)?$"
+    },
+    {
       "page": "/api/inventory",
       "regex": "^/api/inventory(?:/)?$",
       "routeKeys": {},
@@ -1101,6 +1119,12 @@
       "regex": "^/api/my/dashboard(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/my/dashboard(?:/)?$"
+    },
+    {
+      "page": "/api/my/shoots",
+      "regex": "^/api/my/shoots(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/my/shoots(?:/)?$"
     },
     {
       "page": "/api/my-work",
@@ -1667,6 +1691,12 @@
       "namedRegex": "^/client/quotations(?:/)?$"
     },
     {
+      "page": "/client/shoots",
+      "regex": "^/client/shoots(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/client/shoots(?:/)?$"
+    },
+    {
       "page": "/client/support",
       "regex": "^/client/support(?:/)?$",
       "routeKeys": {},
@@ -1769,10 +1799,22 @@
       "namedRegex": "^/expenses(?:/)?$"
     },
     {
+      "page": "/hosting",
+      "regex": "^/hosting(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hosting(?:/)?$"
+    },
+    {
       "page": "/hour-packs",
       "regex": "^/hour\\-packs(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/hour\\-packs(?:/)?$"
+    },
+    {
+      "page": "/infrastructure",
+      "regex": "^/infrastructure(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/infrastructure(?:/)?$"
     },
     {
       "page": "/inventory",
