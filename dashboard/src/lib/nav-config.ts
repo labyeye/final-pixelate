@@ -143,6 +143,12 @@ export const navGroups = [
         icon: Clock,
       },
       {
+        href: "/hosting",
+        label: "Hosting",
+        adminOnly: true,
+        icon: BoxIcon,
+      },
+      {
         href: "/trash",
         label: "Trash",
         adminOnly: true,

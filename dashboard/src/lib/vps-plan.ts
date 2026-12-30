@@ -3,6 +3,8 @@ import { z } from "zod";
 
 export const CYCLES = { monthly: 1, quarterly: 3, "half-yearly": 6, yearly: 12 } as const;
 
+const limit = z.number().finite().min(0).max(1_000_000).default(0);
+
 export const planSchema = z.object({
   vmid: z.number().int().positive(),
   vmName: z.string().trim().min(1).max(100),
@@ -13,16 +15,66 @@ export const planSchema = z.object({
   cycle: z.enum(["monthly", "quarterly", "half-yearly", "yearly"]),
   renewsOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Renewal date is required").refine((d) => !Number.isNaN(Date.parse(d)), "Invalid date"),
   notes: z.string().max(1000).default(""),
+  // What was sold. 0 = no limit agreed.
+  vcpu: limit, ramGB: limit, diskGB: limit, transferGB: limit,
+  autoInvoice: z.boolean().default(false),
 });
-export type VpsPlan = z.infer<typeof planSchema>;
+/** One billed period. `from` is the date the period started and the invoice fell due. */
+export type HostingBill = { from: string; to: string; due: string; price: number; invoiceId?: string; invoiceNo?: string; status?: string };
+export type VpsPlan = z.infer<typeof planSchema> & { bills?: HostingBill[] };
 
 export const todayIST = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 
+const planDays = (date: string, today: string) => Math.round((Date.parse(date) - Date.parse(today)) / 86_400_000);
+
 export function planState(renewsOn: string, today = todayIST()) {
-  const days = Math.round((Date.parse(renewsOn) - Date.parse(today)) / 86_400_000);
+  const days = planDays(renewsOn, today);
   if (days < 0) return { key: "overdue", label: `Overdue ${-days}d` } as const;
   if (days <= 7) return { key: "due", label: days ? `Due in ${days}d` : "Due today" } as const;
   return { key: "active", label: "Active" } as const;
+}
+
+/** Same day n months later; 31 Jan + 1 month = 28 Feb. */
+export function addMonths(date: string, n: number) {
+  const [y, m, d] = date.split("-").map(Number);
+  const last = new Date(Date.UTC(y, m + n, 0)).getUTCDate();
+  return new Date(Date.UTC(y, m - 1 + n, Math.min(d, last))).toISOString().slice(0, 10);
+}
+
+const unpaid = (b: HostingBill) => b.status === "DUE" || b.status === "PARTIAL";
+
+/** Money side of a plan: an unpaid invoice matters more than the next renewal. */
+export function payState(p: Pick<VpsPlan, "renewsOn" | "bills">, today = todayIST()) {
+  const open = (p.bills ?? []).filter(unpaid).map((b) => b.due).sort();
+  if (open[0] < today) return { key: "overdue", label: `Payment late ${-planDays(open[0], today)}d` } as const;
+  if (p.renewsOn < today) return { key: "overdue", label: `Not invoiced, ${-planDays(p.renewsOn, today)}d late` } as const;
+  if (open.length) return { key: "due", label: "Invoice unpaid" } as const;
+  return planState(p.renewsOn, today);
+}
+
+const GB = 1024 ** 3;
+type Usage = { diskUsed: number | null; netMonth: number | null; cores: number; maxmem: number };
+
+/** Sold against used, in bytes. used null = could not be read, which is never the same as 0. */
+export function planUsage(p: Pick<VpsPlan, "diskGB" | "transferGB" | "vcpu" | "ramGB">, g: Usage) {
+  const rows = [
+    { label: "Disk", used: g.diskUsed, limit: (p.diskGB || 0) * GB },
+    { label: "Data this month", used: g.netMonth, limit: (p.transferGB || 0) * GB },
+  ];
+  const known = rows.filter((r) => r.limit && r.used !== null).map((r) => r.used! / r.limit);
+  const worst = Math.max(0, ...known);
+  const missing = rows.some((r) => r.limit && r.used === null);
+  const state = !rows.some((r) => r.limit) ? { key: "none", label: "No limit set" } as const
+    : worst >= 1 ? { key: "over", label: "Over limit" } as const
+    : worst >= 0.8 ? { key: "near", label: "Near limit" } as const
+    : missing ? { key: "unknown", label: "Usage unknown" } as const
+    : { key: "ok", label: "Within plan" } as const;
+  // The VM itself is bigger than what the customer pays for
+  const extra = [
+    p.vcpu && g.cores > p.vcpu ? `${g.cores} vCPU given, ${p.vcpu} sold` : "",
+    p.ramGB && g.maxmem > p.ramGB * GB ? `${+(g.maxmem / GB).toFixed(1)} GB RAM given, ${p.ramGB} GB sold` : "",
+  ].filter(Boolean);
+  return { rows, state, extra };
 }
 
 export const monthly = (p: Pick<VpsPlan, "price" | "cycle">) => p.price / CYCLES[p.cycle];

@@ -70,6 +70,12 @@ export async function register() {
     setInterval(remind, 3_600_000).unref?.();
     // Monday message to product customers who stopped using it
     const nudge = () => import("@/lib/inactive-clients").then((m) => m.runInactive()).then((r) => (r.sent || r.failed) && console.log("inactive clients:", r)).catch((e) => console.log("inactive clients:", e?.message ?? e));
+    // Hosting: one disk reading a day per VM, and renewal invoices for plans that asked for them
+    if (process.env.PROXMOX_URL) {
+      const hosting = () => import("@/lib/hosting").then((m) => m.runHosting()).then((r) => (r.made.length || r.failed.length) && console.log("hosting:", r)).catch((e) => console.log("hosting:", e?.message ?? e));
+      setTimeout(hosting, 150_000).unref?.();
+      setInterval(hosting, 3_600_000).unref?.();
+    }
     setTimeout(nudge, 120_000).unref?.();
     setInterval(nudge, 3_600_000).unref?.();
   }

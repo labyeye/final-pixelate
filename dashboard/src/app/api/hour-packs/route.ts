@@ -5,7 +5,7 @@ import * as svc from "@/lib/services";
 import { requireRole } from "@/lib/require-auth";
 import { creator } from "@/lib/created-by";
 import { writeAuditLog } from "@/lib/audit";
-import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
+import { getInvoicePaymentSummary, invoiceStatus, isCancelled } from "@/lib/invoice-payments";
 import { HOUR_PACK_GST, HOUR_PACK_SERVICE, chargedHours, type HourAccount, type HourEntry } from "@/lib/hour-packs";
 
 // One document per client: the balance and its ledger change in a single atomic update, so they cannot drift apart.
@@ -22,15 +22,6 @@ const Body = z.discriminatedUnion("type", [
 ]);
 
 const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
-const isCancelled = (status: unknown) => ["CANCELLED", "CANCELED"].includes(String(status).toUpperCase());
-
-function invoiceStatus(invoice: any) {
-  if (!invoice) return "DELETED";
-  if (isCancelled(invoice.status)) return "CANCELLED";
-  const { paid, due } = getInvoicePaymentSummary(invoice);
-  return due <= 0 ? "PAID" : paid > 0 ? "PARTIAL" : "DUE";
-}
-
 export async function GET(request: NextRequest) {
   const auth = requireRole(request, ["admin", "finance", "client"]);
   if (auth.error) return auth.error;

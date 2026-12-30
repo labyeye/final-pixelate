@@ -1,21 +1,32 @@
-// Admin-only. GET -> live Proxmox data + customer plans. PUT -> save the plan of one VM. DELETE ?vmid= -> remove it.
+// Admin-only. GET -> live Proxmox data + customer plans. POST -> invoice the next period of a plan. PUT -> save the plan of one VM. DELETE ?vmid= -> remove it.
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/require-auth";
-import { getDb } from "@/lib/mongodb";
+import { creator } from "@/lib/created-by";
 import { loadInfra } from "@/lib/proxmox";
-import { planSchema, type VpsPlan } from "@/lib/vps-plan";
-
-// The VM id is the _id, so a VM can never hold two plans.
-const plans = async () => (await getDb()).collection<Omit<VpsPlan, "vmid"> & { _id: number; updatedAt: Date; updatedBy: string }>("vps_subscriptions");
+import { planSchema } from "@/lib/vps-plan";
+import { HostingError, billPlan, invoicedAlready, listPlans, plans } from "@/lib/hosting";
 
 export async function GET(request: Request) {
   const auth = requireRole(request, ["admin"]);
   if (auth.error) return auth.error;
+  const [infra, saved] = await Promise.allSettled([loadInfra(), listPlans()]);
+  if (saved.status === "rejected") return NextResponse.json({ error: "Could not read the plans" }, { status: 503 });
+  // The plans and bills are ours, so they stay visible while Proxmox is down.
+  if (infra.status === "rejected") return NextResponse.json({ error: infra.reason?.message || "Could not reach Proxmox", plans: saved.value }, { status: 503 });
+  return NextResponse.json({ ...infra.value, plans: saved.value });
+}
+
+export async function POST(request: Request) {
+  const auth = requireRole(request, ["admin"]);
+  if (auth.error) return auth.error;
+  const body = await request.json().catch(() => null);
+  if (!Number.isInteger(body?.vmid) || typeof body?.from !== "string") return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   try {
-    const [infra, saved] = await Promise.all([loadInfra(), plans().then((c) => c.find().toArray())]);
-    return NextResponse.json({ ...infra, plans: saved.map(({ _id, ...p }) => ({ vmid: _id, ...p })) });
+    return NextResponse.json(await billPlan(body.vmid, body.from, await creator(auth)), { status: 201 });
   } catch (e: any) {
-    return NextResponse.json({ error: e.message || "Could not reach Proxmox" }, { status: 503 });
+    if (e instanceof HostingError) return NextResponse.json({ error: e.message }, { status: e.status });
+    console.error("Hosting invoice failed:", e);
+    return NextResponse.json({ error: "The invoice could not be made" }, { status: 500 });
   }
 }
 
@@ -27,6 +38,9 @@ export async function PUT(request: Request) {
   const { vmid, ...plan } = parsed.data;
   const who = auth.decoded as any;
   try {
+    // A form left open while the period was invoiced would otherwise move the date back.
+    const done = await invoicedAlready(vmid, plan.renewsOn);
+    if (done) return NextResponse.json({ error: `The period from ${done.from} is already on invoice ${done.invoiceNo}. Next bill date is ${done.to}.` }, { status: 409 });
     await (await plans()).updateOne({ _id: vmid }, { $set: { ...plan, updatedAt: new Date(), updatedBy: String(who.email ?? who.id ?? "admin") } }, { upsert: true });
     return NextResponse.json({ ok: true });
   } catch (e: any) {

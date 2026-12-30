@@ -58,3 +58,13 @@ export function getInvoicePaymentSummary(
     due: isCancelled ? 0 : Math.max(0, total - paid),
   };
 }
+
+export const isCancelled = (status: unknown) => ["CANCELLED", "CANCELED"].includes(String(status).toUpperCase());
+
+/** Where the invoice made by an hour pack or a hosting plan stands now. */
+export function invoiceStatus(invoice: any) {
+  if (!invoice) return "DELETED";
+  if (isCancelled(invoice.status)) return "CANCELLED";
+  const { paid, due } = getInvoicePaymentSummary(invoice);
+  return due <= 0 ? "PAID" : paid > 0 ? "PARTIAL" : "DUE";
+}
