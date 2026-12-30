@@ -63,7 +63,7 @@ export default function SocialPlansPage() {
     if (!res?.ok) {
       apply(plan.status);
       toast({ title: "Status not saved", description: "Please try again.", variant: "destructive" });
-    }
+    } else if (status === "APPROVED" && !plan.monthly) toast({ title: "Plan approved", description: "Now open Shoot Bookings and set its monthly shoots." });
   };
 
   const remove = async (plan: SocialPlan) => {

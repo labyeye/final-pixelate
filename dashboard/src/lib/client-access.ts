@@ -3,7 +3,7 @@ const ALLOWED: Array<[methods: string, path: RegExp]> = [
   ["GET POST PATCH PUT DELETE", /^\/api\/auth(\/|$)/],
   ["GET PATCH POST", /^\/api\/me$/],
   ["POST", /^\/api\/upload\/avatar$/],
-  ["GET", /^\/api\/(projects|invoices|quotations|clients|tasks|my\/dashboard|settings\/client-sidebar|hour-packs)$/],
+  ["GET", /^\/api\/(projects|invoices|quotations|clients|tasks|my\/dashboard|my\/shoots|settings\/client-sidebar|hour-packs)$/],
   ["POST", /^\/api\/erp-events$/],
   ["GET POST", /^\/api\/support-tickets$/],
   ["GET POST", /^\/api\/payment-proofs$/],

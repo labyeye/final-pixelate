@@ -36,6 +36,9 @@ import {
 } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
 import { trendOf } from "@/lib/trend";
+import { BookingCostRows, costsProblem, costsToSave, newCost, type CostRow } from "@/components/booking-cost-rows";
+import { PlanShootsPanel } from "@/components/plan-shoots-panel";
+import { monthOf, planRoomError, shootDays, type PlanRow } from "@/lib/plan-usage";
 
 type BookingOption = {
   id: string;
@@ -58,6 +61,7 @@ type BookingOptions = {
   inventory: BookingOption[];
   services: BookingOption[];
   teamTemplates: Array<{ name: string; status: string }>;
+  plans: PlanRow[];
 };
 
 type ScheduleDraft = {
@@ -90,16 +94,17 @@ type BookingDraft = {
   applyGst: boolean;
   gstRate: string;
   notes: string;
+  costs: CostRow[];
   isDemo: boolean;
   shootType: "social" | "event";
   eventType: string;
+  /** "" until chosen by hand: then the plan is used while it has room. */
+  planUse: "" | "included" | "extra";
   /** Set while the client is typed in by hand instead of picked. */
   newClient: { name: string; phone: string } | null;
 };
 
 type TeamNotice = { sent: string[]; failed: string[] };
-
-type Cost = { label: string; amount: string };
 
 type Booking = {
   _id: string;
@@ -127,10 +132,12 @@ type Booking = {
   isDemo?: boolean;
   shootType?: "social" | "event";
   eventType?: string;
+  planUse?: "included" | "extra";
+  reelsDone?: number;
   /** Who has been told on WhatsApp, by "s<slot>_<member id>". */
   teamTold?: Record<string, string>;
   demoOutcome?: "waiting" | "converted" | "lost";
-  costs?: Array<{ label: string; amount: number }>;
+  costs?: Array<Partial<Omit<CostRow, "amount">> & { label: string; amount: number }>;
   feedback?: string;
   createdAt: string;
 };
@@ -162,9 +169,11 @@ const createBookingDraft = (): BookingDraft => ({
   applyGst: false,
   gstRate: "18",
   notes: "",
+  costs: [],
   isDemo: false,
   shootType: "social",
   eventType: "",
+  planUse: "",
   newClient: null,
 });
 
@@ -223,6 +232,7 @@ export default function BookingsPage() {
     inventory: [],
     services: [],
     teamTemplates: [],
+    plans: [],
   });
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
@@ -231,7 +241,7 @@ export default function BookingsPage() {
   const [saving, setSaving] = useState(false);
   const [busyBookingId, setBusyBookingId] = useState("");
   const [costsFor, setCostsFor] = useState<Booking | null>(null);
-  const [costs, setCosts] = useState<Cost[]>([]);
+  const [costs, setCosts] = useState<CostRow[]>([]);
   const [teamFor, setTeamFor] = useState<Booking | null>(null);
   const [team, setTeam] = useState<string[][]>([]);
   const [typeFilter, setTypeFilter] = useState<"all" | "social" | "event">("all");
@@ -263,6 +273,7 @@ export default function BookingsPage() {
           : [],
         services: Array.isArray(optionsData.services) ? optionsData.services : [],
         teamTemplates: Array.isArray(optionsData.teamTemplates) ? optionsData.teamTemplates : [],
+        plans: Array.isArray(optionsData.plans) ? optionsData.plans : [],
       });
     } catch (error) {
       const message =
@@ -282,6 +293,13 @@ export default function BookingsPage() {
     () => options.projects.filter((project) => project.clientId === form.clientId),
     [form.clientId, options.projects],
   );
+  const days = shootDays(form.schedule);
+  const plan = form.shootType === "social" && !form.isDemo && form.clientId
+    ? options.plans.find((p) => p.clientId === form.clientId && p.monthly && days.some((d) => monthOf(p.months, d)))
+    : undefined;
+  const planProblem = plan ? planRoomError(plan.monthly!, plan.months, days) : "";
+  const planUse = !plan ? "" : planProblem ? "extra" : form.planUse || "included";
+  const included = planUse === "included";
   const subtotal = useMemo(
     () =>
       form.items.reduce(
@@ -356,7 +374,12 @@ export default function BookingsPage() {
   const handleCreate = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (saving) return;
-    if (discount > subtotal) {
+    const problem = costsProblem(form.costs);
+    if (problem) {
+      toast({ title: problem, variant: "destructive" });
+      return;
+    }
+    if (!included && discount > subtotal) {
       toast({
         title: "Check the discount",
         description: "Discount cannot be greater than the service subtotal.",
@@ -388,6 +411,7 @@ export default function BookingsPage() {
           isDemo: form.isDemo,
           shootType: form.shootType,
           eventType: form.eventType,
+          ...(plan && { planId: plan.planId, planUse }),
           projectId: form.projectId || null,
           title: form.title,
           dueDate: form.dueDate,
@@ -400,9 +424,12 @@ export default function BookingsPage() {
           discount,
           gstRate: form.applyGst ? Number(form.gstRate || 0) : 0,
           notes: form.notes,
+          costs: costsToSave(form.costs),
         }),
       });
       const result = await response.json().catch(() => ({}));
+      if (result.expensesSaved === false)
+        toast({ title: "Rent not added to Expenses", description: "The booking is saved. Open its costs and press Save costs to try again.", variant: "destructive" });
       if (!response.ok) {
         if (result.bookingId) {
           await loadData();
@@ -424,6 +451,8 @@ export default function BookingsPage() {
         title: "Booking created",
         description: result.invoiceNo
           ? `Draft invoice ${result.invoiceNo} is ready in Invoicing. Set the booking to Confirmed to message the team.`
+          : included
+          ? "Part of the monthly plan, so no invoice was made. Set it to Confirmed to message the team."
           : "Free demo shoot, so no invoice was made. Set it to Confirmed to message the client and the team.",
       });
       setDialogOpen(false);
@@ -487,6 +516,21 @@ export default function BookingsPage() {
     }
   };
 
+  /** A new booking with the same client, day and place. */
+  const bookSameDay = (booking: Booking) => {
+    const slot = booking.schedule.find((s) => s.date >= today()) || booking.schedule[0];
+    setForm({
+      ...createBookingDraft(),
+      clientId: booking.clientId,
+      title: booking.title,
+      shootType: booking.shootType || "social",
+      eventType: booking.eventType || "",
+      items: [{ name: SERVICE_NAME[booking.shootType || "social"], description: "", quantity: "1", rate: "" }],
+      schedule: [{ ...createScheduleDraft(), date: slot.date, venueName: slot.venueName, venueAddress: slot.venueAddress }],
+    });
+    setDialogOpen(true);
+  };
+
   const openTeam = (booking: Booking) => {
     setTeam(booking.schedule.map((slot) => slot.teamMemberIds || []));
     setTeamFor(booking);
@@ -530,8 +574,8 @@ export default function BookingsPage() {
   const openCosts = (booking: Booking) => {
     setCosts(
       booking.costs?.length
-        ? booking.costs.map((cost) => ({ label: cost.label, amount: String(cost.amount) }))
-        : ["Travel", "Team / freelancer", "Editing"].map((label) => ({ label, amount: "" })),
+        ? booking.costs.map((cost) => ({ ...newCost(cost.kind || "other"), ...cost, amount: String(cost.amount) }))
+        : ["Travel", "Editing"].map((label) => newCost("other", label)),
     );
     setCostsFor(booking);
   };
@@ -650,6 +694,17 @@ export default function BookingsPage() {
         </div>
       )}
 
+      <PlanShootsPanel
+        plans={options.plans}
+        onSaved={loadData}
+        onBook={(row) => {
+          const draft = createBookingDraft();
+          const start = row.monthly!.start;
+          setForm({ ...draft, clientId: row.clientId, title: `${row.clientName} shoot`, schedule: [{ ...draft.schedule[0], date: start > today() ? start : today() }] });
+          setDialogOpen(true);
+        }}
+      />
+
       <section className="overflow-hidden rounded-xl border border-black/10 bg-white shadow-sm">
         <div className="flex flex-col gap-3 border-b border-black/10 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -731,6 +786,29 @@ export default function BookingsPage() {
                             {booking.eventType ? `Event: ${booking.eventType}` : "Event"}
                           </span>
                         )}
+                        {booking.planUse && (
+                          <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                            <span className="rounded bg-green-100 px-1.5 font-bold text-green-900">{booking.planUse === "included" ? "Plan shoot" : "Extra shoot"}</span>
+                            {booking.planUse === "included" && ["in_progress", "completed"].includes(booking.status) && (
+                              <label className="flex items-center gap-1">
+                                Reels shot
+                                <input
+                                  key={booking.reelsDone || 0}
+                                  type="number"
+                                  min={0}
+                                  max={500}
+                                  defaultValue={booking.reelsDone || ""}
+                                  disabled={busyBookingId === booking._id}
+                                  onBlur={(event) => {
+                                    const reelsDone = Math.min(500, Math.max(0, Math.floor(Number(event.target.value) || 0)));
+                                    if (reelsDone !== (booking.reelsDone || 0)) void patchBooking(booking, { reelsDone }).then(loadData);
+                                  }}
+                                  className="h-7 w-14 rounded-md border border-black/20 bg-white px-1"
+                                />
+                              </label>
+                            )}
+                          </div>
+                        )}
                         {booking.isDemo && (
                           <div className="mt-1 flex flex-wrap items-center gap-2">
                             <span className="rounded bg-orange-100 px-1.5 text-xs font-bold text-orange-800">Demo</span>
@@ -801,6 +879,11 @@ export default function BookingsPage() {
                             Not told on WhatsApp: {Array.from(new Set(notTold.map((member) => member.name))).join(", ")}
                           </div>
                         )}
+                        {open && schedule.some((slot) => slot.date >= today()) && (
+                          <button type="button" onClick={() => bookSameDay(booking)} className="mr-3 mt-1 text-xs font-bold text-[#024BAB] hover:underline">
+                            + Another shoot that day
+                          </button>
+                        )}
                         {open && (
                           <button type="button" onClick={() => openTeam(booking)} className="mt-1 text-xs font-bold text-[#024BAB] hover:underline">
                             {members.length ? "Change team" : "+ Assign team"}
@@ -822,7 +905,7 @@ export default function BookingsPage() {
                           </Button>
                         ) : (
                           <div className="text-xs text-muted-foreground">
-                            {booking.invoiceStatus === "not_needed" ? "Free, no invoice" : booking.invoiceNo || "Draft invoice"}
+                            {booking.planUse === "included" ? "In the plan, no invoice" : booking.invoiceStatus === "not_needed" ? "Free, no invoice" : booking.invoiceNo || "Draft invoice"}
                           </div>
                         )}
                         <button type="button" onClick={() => openCosts(booking)} className="mt-1 text-xs font-bold text-[#024BAB] hover:underline">
@@ -859,7 +942,7 @@ export default function BookingsPage() {
       </section>
 
       <Dialog open={!!costsFor} onOpenChange={(open) => !open && setCostsFor(null)}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-h-[92vh] max-w-lg overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Costs: {costsFor?.title}</DialogTitle>
           </DialogHeader>
@@ -868,21 +951,13 @@ export default function BookingsPage() {
               className="space-y-3"
               onSubmit={(event) => {
                 event.preventDefault();
-                void patchBooking(costsFor, {
-                  costs: costs.filter((cost) => cost.label.trim() && Number(cost.amount) > 0).map((cost) => ({ label: cost.label.trim(), amount: Number(cost.amount) })),
-                });
+                const problem = costsProblem(costs);
+                if (problem) return void toast({ title: problem, variant: "destructive" });
+                void patchBooking(costsFor, { costs: costsToSave(costs) }).then(loadData);
               }}
             >
-              {costs.map((cost, index) => (
-                <div key={index} className="grid grid-cols-[1fr_8rem] gap-2">
-                  <Input aria-label="Cost name" placeholder="What was it for?" value={cost.label} onChange={(event) => setCosts((rows) => rows.map((row, i) => (i === index ? { ...row, label: event.target.value } : row)))} />
-                  <Input aria-label={`${cost.label || "Cost"} amount`} type="number" min={0} step="0.01" placeholder="₹" value={cost.amount} onChange={(event) => setCosts((rows) => rows.map((row, i) => (i === index ? { ...row, amount: event.target.value } : row)))} />
-                </div>
-              ))}
-              <Button type="button" size="sm" variant="outline" onClick={() => setCosts((rows) => [...rows, { label: "", amount: "" }])}>
-                <Plus className="mr-1 h-4 w-4" />
-                Add cost
-              </Button>
+              <BookingCostRows rows={costs} onChange={setCosts} kinds={["rent", "person", "other"]} />
+              <p className="text-xs text-muted-foreground">Rent and outside people are added to Expenses as Pending. Other costs stay only on this booking.</p>
               {(() => {
                 const spent = costs.reduce((sum, cost) => sum + Number(cost.amount || 0), 0);
                 return (
@@ -1093,6 +1168,19 @@ export default function BookingsPage() {
                 <div key={index} className="space-y-4 rounded-lg border border-black/10 p-4">
                   <div className="flex items-center justify-between">
                     <h4 className="font-semibold">Slot {index + 1}</h4>
+                    <button
+                      type="button"
+                      className="ml-auto mr-4 text-sm font-semibold text-[#024BAB] hover:underline"
+                      onClick={() =>
+                        setForm((current) => ({
+                          ...current,
+                          // same day, place, team and gear; the time is asked for, as two shoots can't overlap
+                          schedule: current.schedule.flatMap((s, i) => (i === index ? [s, { ...s, functionName: "", startTime: "", endTime: "" }] : [s])),
+                        }))
+                      }
+                    >
+                      + Another shoot this day
+                    </button>
                     {form.schedule.length > 1 && (
                       <button
                         type="button"
@@ -1133,6 +1221,7 @@ export default function BookingsPage() {
                       Start time
                       <Input
                         type="time"
+                        required={form.schedule.some((s, i) => i !== index && s.date === slot.date)}
                         value={slot.startTime}
                         onChange={(event) =>
                           updateSchedule(index, { startTime: event.target.value })
@@ -1143,6 +1232,7 @@ export default function BookingsPage() {
                       End time
                       <Input
                         type="time"
+                        required={form.schedule.some((s, i) => i !== index && s.date === slot.date)}
                         value={slot.endTime}
                         onChange={(event) =>
                           updateSchedule(index, { endTime: event.target.value })
@@ -1239,7 +1329,34 @@ export default function BookingsPage() {
               ))}
             </section>
 
-            <section className="space-y-4 rounded-lg border border-black/10 p-4">
+            <section className="space-y-3 rounded-lg border border-black/10 p-4">
+              <div>
+                <h3 className="font-bold">Rent and outside people (optional)</h3>
+                <p className="text-sm text-muted-foreground">Anything rented or anyone called from outside. The amount is added to Expenses as Pending, and the client does not see it.</p>
+              </div>
+              <BookingCostRows rows={form.costs} onChange={(costs) => setForm((current) => ({ ...current, costs }))} kinds={["rent", "person"]} />
+            </section>
+
+            {plan && (
+              <fieldset className="space-y-2 rounded-lg border border-black/10 p-4 text-sm">
+                <legend className="px-1 font-bold">This client has a monthly plan</legend>
+                <label className="flex items-start gap-2">
+                  <input type="radio" name="planUse" checked={included} disabled={!!planProblem} onChange={() => setForm((current) => ({ ...current, planUse: "included" }))} className="mt-0.5 h-4 w-4 accent-[#024BAB]" />
+                  <span>
+                    <b>Part of the plan</b>, no invoice
+                    <span className="block text-xs text-muted-foreground">
+                      {planProblem || `${monthOf(plan.months, days[0])?.shootsUsed ?? 0} of ${plan.monthly!.shoots} shoot days of that plan month are booked.`}
+                    </span>
+                  </span>
+                </label>
+                <label className="flex items-start gap-2">
+                  <input type="radio" name="planUse" checked={planUse === "extra"} onChange={() => setForm((current) => ({ ...current, planUse: "extra" }))} className="mt-0.5 h-4 w-4 accent-[#024BAB]" />
+                  <span><b>Extra shoot</b>, charged separately with an invoice</span>
+                </label>
+              </fieldset>
+            )}
+
+            {!included && <section className="space-y-4 rounded-lg border border-black/10 p-4">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <h3 className="font-bold">Services & pricing</h3>
@@ -1410,7 +1527,7 @@ export default function BookingsPage() {
                   </div>
                 </div>
               </div>
-            </section>
+            </section>}
 
             <label className="block space-y-1.5 text-sm font-medium">
               Internal notes
@@ -1431,7 +1548,7 @@ export default function BookingsPage() {
                 The team gets the shoot details on WhatsApp when you set the booking to Confirmed.{" "}
                 {form.isDemo
                   ? "The client is messaged then too, and gets a feedback request when it is Completed."
-                  : "Nothing is sent to the client."}
+                  : "The client sees the shoot in their portal under My Shoots."}
               </p>
               <div className="flex gap-2">
                 <Button
@@ -1443,7 +1560,7 @@ export default function BookingsPage() {
                   Cancel
                 </Button>
                 <Button type="submit" disabled={saving}>
-                  {saving ? "Saving…" : form.isDemo && total === 0 ? "Create demo booking" : "Create booking & draft invoice"}
+                  {saving ? "Saving…" : included ? "Create plan booking" : form.isDemo && total === 0 ? "Create demo booking" : "Create booking & draft invoice"}
                 </Button>
               </div>
             </div>

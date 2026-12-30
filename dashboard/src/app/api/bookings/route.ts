@@ -3,6 +3,10 @@ import { ObjectId } from "mongodb";
 import { z } from "zod";
 import { getDb } from "@/lib/mongodb";
 import { requireRole } from "@/lib/require-auth";
+import { costsSchema, syncBookingExpenses, withIds } from "@/lib/booking-expenses";
+import { creator } from "@/lib/created-by";
+import { planRows } from "@/lib/plan-shoots";
+import { planRoomError, shootDays } from "@/lib/plan-usage";
 import { writeAuditLog } from "@/lib/audit";
 import {
   assertBookingResourcesAvailable,
@@ -86,8 +90,12 @@ const createBookingSchema = z.object({
   gstRate: z.coerce.number().finite().min(0).max(100).default(0),
   notes: z.string().trim().max(2000).default(""),
   isDemo: z.boolean().default(false),
+  costs: costsSchema.default([]),
   shootType: z.enum(["social", "event"]).default("social"),
   eventType: z.string().trim().max(80).default(""),
+  /** "included": uses up a shoot of this social plan, no invoice. "extra": on top of the plan, invoiced as usual. */
+  planId: z.string().regex(/^[a-f\d]{24}$/i).nullable().optional(),
+  planUse: z.enum(["included", "extra"]).default("included"),
 });
 
 const roundMoney = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
@@ -195,24 +203,36 @@ export async function POST(request: Request) {
     const inventoryById = new Map(
       inventoryItems.map((item) => [String(item._id), item]),
     );
+    const included = !!input.planId && input.planUse === "included";
+    // checked again under the lock below, so two people can't both take the last shoot
+    const checkPlan = async () => {
+      if (!input.planId) return;
+      const plan = (await planRows(db, input.clientId)).find((p) => p.planId === input.planId!.toLowerCase());
+      if (!plan?.monthly || input.shootType !== "social" || input.isDemo) throw new BookingValidationError("This booking cannot be put on that plan. Refresh the page and try again.");
+      const problem = included && planRoomError(plan.monthly, plan.months, shootDays(schedule));
+      if (problem) throw new BookingConflictError(problem);
+    };
+    await checkPlan();
     const bookingItems = input.items.map((item) => ({
       ...item,
-      amount: roundMoney(item.quantity * item.rate),
+      ...(included && { rate: 0 }),
+      amount: included ? 0 : roundMoney(item.quantity * item.rate),
     }));
     const subtotal = roundMoney(
       bookingItems.reduce((sum, item) => sum + item.amount, 0),
     );
-    if (input.discount > subtotal) {
+    if (!included && input.discount > subtotal) {
       return NextResponse.json(
         { error: "Discount cannot be greater than the service subtotal" },
         { status: 400 },
       );
     }
-    const taxable = roundMoney(subtotal - input.discount);
+    const discount = included ? 0 : input.discount;
+    const taxable = roundMoney(subtotal - discount);
     const tax = roundMoney(taxable * (input.gstRate / 100));
     const totalAmount = roundMoney(taxable + tax);
-    // a free demo has nothing to bill
-    const needsInvoice = !(input.isDemo && totalAmount === 0);
+    // a free demo has nothing to bill, and a plan shoot is paid by the monthly fee
+    const needsInvoice = !included && !(input.isDemo && totalAmount === 0);
     const bookingId = new ObjectId();
     const createdAt = new Date();
     const booking = {
@@ -257,7 +277,7 @@ export async function POST(request: Request) {
       })),
       items: bookingItems,
       subtotal,
-      discount: input.discount,
+      discount,
       gstRate: input.gstRate,
       tax,
       totalAmount,
@@ -269,7 +289,8 @@ export async function POST(request: Request) {
       shootType: input.shootType,
       eventType: input.shootType === "event" ? input.eventType : "",
       ...(input.isDemo && { demoOutcome: "waiting" }),
-      costs: [],
+      ...(input.planId && { planId: input.planId.toLowerCase(), planUse: input.planUse }),
+      costs: withIds(input.costs),
       notes: input.notes,
       createdBy: String((auth.decoded as any).id),
       createdAt,
@@ -278,13 +299,16 @@ export async function POST(request: Request) {
 
     await ensureBookingIndexes(db);
     await withBookingResourceLocks(db, schedule, async () => {
+      await checkPlan();
       await assertBookingResourcesAvailable(db, schedule);
       await db.collection("bookings").insertOne(booking);
-    });
+    }, included ? [`plan:${booking.planId}`] : []);
+    // the booking is saved: a failure here is reported, and saving its costs again repairs it
+    const expensesSaved = await creator(auth).then((by) => syncBookingExpenses(db, booking, by)).then(() => true, (e) => (console.error("Booking expenses not saved:", bookingId, e), false));
     if (!needsInvoice) {
       await writeAuditLog({ actorId: String((auth.decoded as any).id), action: "create", entityType: "booking", entityId: String(bookingId), after: booking })
         .catch((e) => console.error("Failed to audit booking creation:", e));
-      return NextResponse.json(booking, { status: 201 });
+      return NextResponse.json({ ...booking, expensesSaved }, { status: 201 });
     }
     try {
       const invoice = await createDraftInvoiceForBooking(db, booking);
@@ -312,7 +336,7 @@ export async function POST(request: Request) {
         console.error("Failed to audit booking creation:", auditError);
       }
       return NextResponse.json(
-        { ...booking, invoiceId: String(invoice._id), invoiceNo: invoice.invoiceNo, invoiceStatus: "created" },
+        { ...booking, invoiceId: String(invoice._id), invoiceNo: invoice.invoiceNo, invoiceStatus: "created", expensesSaved },
         { status: 201 },
       );
     } catch (error) {
@@ -360,6 +384,7 @@ export async function POST(request: Request) {
           error: "Booking was saved, but its draft invoice could not be generated.",
           bookingId: String(bookingId),
           invoiceRetryAvailable: true,
+          expensesSaved,
         },
         { status: 503 },
       );

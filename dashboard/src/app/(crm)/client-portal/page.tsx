@@ -38,6 +38,15 @@ export default function ClientPortalPage() {
   const [projects, setProjects] = useState<any[]>([]);
   const [invoices, setInvoices] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [nextShoot, setNextShoot] = useState<any>(null);
+  useEffect(() => {
+    if (user?.role !== "client") return;
+    const now = new Date().toLocaleDateString("en-CA");
+    apiFetch("/api/my/shoots")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => setNextShoot((d?.shoots || []).filter((s: any) => s.date >= now && !["completed", "cancelled"].includes(s.status)).sort((a: any, b: any) => `${a.date}${a.startTime}`.localeCompare(`${b.date}${b.startTime}`))[0] || null))
+      .catch(() => {});
+  }, [user]);
   useEffect(() => {
     if (!user || user.role !== "client") return;
     const token =
@@ -143,6 +152,20 @@ export default function ClientPortalPage() {
             Here's an overview of your projects and invoices.
           </p>
         </section>
+
+        {nextShoot && (
+          <Link href="/client/shoots" className="block border-2 border-black bg-white p-4 hover:bg-muted/40">
+            <p className="text-sm font-bold text-muted-foreground">Your next shoot</p>
+            <p className="text-xl font-black">
+              {new Date(`${nextShoot.date}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" })}
+              {nextShoot.startTime && `, ${nextShoot.startTime}`}
+            </p>
+            <p className="text-sm">
+              {[nextShoot.title, nextShoot.venue].filter(Boolean).join(" · ")}
+              {nextShoot.status === "pending" && " · Date not confirmed yet"}
+            </p>
+          </Link>
+        )}
 
         {/* Stats */}
         <div className="grid grid-cols-2 gap-4">

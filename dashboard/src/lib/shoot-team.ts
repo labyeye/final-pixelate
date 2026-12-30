@@ -52,7 +52,8 @@ export async function notifyShootTeam(db: Db, booking: any, now = new Date()): P
       const shoot = [booking.title, slot.functionName].filter(Boolean).join(", ");
       const when = niceDay(slot.date) + (slot.startTime ? `, ${slot.startTime} to ${slot.endTime}` : "");
       const where = [slot.venueName, slot.venueAddress].filter(Boolean).join(", ") || "To be confirmed";
-      const gear = (slot.inventoryItems || []).map((g: any) => `${g.itemName} x${g.quantity}`).join(", ") || "None listed";
+      const rented = (booking.costs || []).filter((c: any) => c.kind === "rent").map((c: any) => `${c.label} (rented)`);
+      const gear = [...(slot.inventoryItems || []).map((g: any) => `${g.itemName} x${g.quantity}`), ...rented].join(", ") || "None listed";
       const contact = String(client?.phone || client?.whatsapp || "") || "Ask the office";
       const person = { name, phone: String(u?.phone || u?.mobile || u?.whatsapp || "") };
       const ok = await (on

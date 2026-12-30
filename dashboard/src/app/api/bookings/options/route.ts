@@ -1,6 +1,7 @@
 import { getServiceList } from "@/lib/cached-data";
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
+import { planRows } from "@/lib/plan-shoots";
 import { requireRole } from "@/lib/require-auth";
 
 export async function GET(request: Request) {
@@ -9,7 +10,7 @@ export async function GET(request: Request) {
 
   try {
     const db = await getDb();
-    const [clients, projects, teamMembers, inventory, services, teamTemplates] =
+    const [clients, projects, teamMembers, inventory, services, teamTemplates, plans] =
       await Promise.all([
         db.collection("clients")
           .find({}, { projection: { name: 1, logo: 1 } })
@@ -44,9 +45,11 @@ export async function GET(request: Request) {
         db.collection("whatsapp_templates")
           .find({ name: { $in: ["shoot_assigned_team", "shoot_unassigned_team"] } }, { projection: { name: 1, status: 1 } })
           .toArray(),
+        planRows(db),
       ]);
 
     return NextResponse.json({
+      plans,
       teamTemplates: teamTemplates.map((t) => ({ name: String(t.name), status: String(t.status || "") })),
       clients: clients.map((client) => ({
         id: String(client._id),

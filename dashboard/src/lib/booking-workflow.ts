@@ -94,9 +94,11 @@ export function withBookingResourceLocks<T>(
   db: Db,
   schedule: ScheduleSlot[],
   action: () => Promise<T>,
+  extraKeys: string[] = [],
 ) {
   const resourceKeys = Array.from(
     new Set([
+      ...extraKeys,
       ...schedule.flatMap((slot) =>
         slot.teamMemberIds.map((id) => `member:${id}`),
       ),

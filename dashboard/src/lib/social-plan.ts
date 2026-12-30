@@ -1,3 +1,5 @@
+import { monthlyError, type PlanMonthly } from "@/lib/plan-usage";
+
 export type SocialPlanStatus = "DRAFT" | "SENT" | "APPROVED" | "REJECTED";
 
 export type SocialPlan = {
@@ -27,13 +29,15 @@ export type SocialPlan = {
   adBudget: string;
   nextSteps: string[];
   terms: string[];
+  /** What we count bookings against. Set on the Shoot Bookings page once the plan is approved. */
+  monthly?: PlanMonthly;
 };
 
 /** The only fields the API accepts from the form. */
 export const PLAN_FIELDS = [
   "status", "title", "subtitle", "date", "clientId", "summary", "targets", "problems", "audience", "pillars",
   "deliverables", "exclusions", "calendar", "roadmap", "festivals", "ourWork", "clientWork", "reporting",
-  "packages", "adBudget", "nextSteps", "terms",
+  "packages", "adBudget", "nextSteps", "terms", "monthly",
 ] as const;
 
 export const PLAN_STATUSES: SocialPlanStatus[] = ["DRAFT", "SENT", "APPROVED", "REJECTED"];
@@ -47,6 +51,7 @@ export function planError(plan: Partial<SocialPlan>, partial = false): string {
   if ((!partial || plan.title !== undefined) && !String(plan.title || "").trim()) return "Title is required";
   if ((!partial || plan.clientId !== undefined) && !String(plan.clientId || "").trim()) return "Client is required";
   if (plan.status !== undefined && !PLAN_STATUSES.includes(plan.status)) return "Unknown status";
+  if (plan.monthly !== undefined) return monthlyError(plan.monthly);
   return "";
 }
 

@@ -686,6 +686,7 @@ export const defaultClientAllowed = ["/invoicing", "/projects", "/support"];
 export const clientSpecificNavItems = [
   { href: "/client-portal", label: "Overview", icon: LayoutDashboard },
   { href: "/client/projects", label: "My Projects", icon: Briefcase },
+  { href: "/client/shoots", label: "My Shoots", icon: CalendarDays },
   { href: "/client/development", label: "Progress", icon: Rocket },
   { href: "/client/invoices", label: "Invoices & Payments", icon: Receipt },
   { href: "/client/quotations", label: "Quotations", icon: FileText },

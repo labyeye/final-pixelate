@@ -30,6 +30,10 @@ export async function POST(request: Request, { params }: RouteContext) {
       );
     }
 
+    if (booking.planUse === "included") {
+      return NextResponse.json({ error: "This shoot is part of the client's monthly plan, so it has no invoice" }, { status: 409 });
+    }
+
     const invoice = await createDraftInvoiceForBooking(db, booking);
     if (!invoice) {
       throw new Error("Invoice creation returned no invoice");

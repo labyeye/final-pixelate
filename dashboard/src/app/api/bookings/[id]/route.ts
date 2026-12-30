@@ -5,6 +5,8 @@ import { getDb } from "@/lib/mongodb";
 import { requireRole } from "@/lib/require-auth";
 import { writeAuditLog } from "@/lib/audit";
 import { tellClient } from "@/lib/wa-text";
+import { assertPaidCostsKept, costsSchema, syncBookingExpenses, withIds } from "@/lib/booking-expenses";
+import { creator } from "@/lib/created-by";
 import { notifyShootTeam } from "@/lib/shoot-team";
 import { askFeedback } from "@/lib/client-feedback";
 import {
@@ -16,14 +18,12 @@ import {
 
 const patchSchema = z.object({
   status: z.enum(["pending", "confirmed", "in_progress", "completed", "cancelled"]).optional(),
-  costs: z.array(z.object({
-    label: z.string().trim().min(1).max(120),
-    amount: z.coerce.number().finite().nonnegative().max(100000000),
-  })).max(30).optional(),
+  costs: costsSchema.optional(),
   demoOutcome: z.enum(["waiting", "converted", "lost"]).optional(),
+  reelsDone: z.number().int().min(0).max(500).optional(),
   /** The people on each slot, in slot order. Sending the same people again retries messages that did not go out. */
   team: z.array(z.array(z.string().regex(/^[a-f\d]{24}$/i)).max(30)).max(20).optional(),
-}).refine((b) => b.status || b.costs || b.demoOutcome || b.team);
+}).refine((b) => b.status || b.costs || b.demoOutcome || b.team || b.reelsDone !== undefined);
 
 /** Put other people on the slots, checking that they are free at that time. */
 async function changeTeam(db: Awaited<ReturnType<typeof getDb>>, booking: any, team: string[][]) {
@@ -100,7 +100,9 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     if (!before) {
       return NextResponse.json({ error: "Booking not found" }, { status: 404 });
     }
-    const { status, costs, demoOutcome, team } = parsed.data;
+    const { status, demoOutcome, team, reelsDone } = parsed.data;
+    const costs = parsed.data.costs && withIds(parsed.data.costs);
+    if (costs) await assertPaidCostsKept(db, before, costs);
     if (
       status &&
       before.status === "cancelled" &&
@@ -125,7 +127,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     const updatedAt = new Date();
     await bookings.updateOne(
       { _id: bookingId },
-      { $set: { ...(status && { status }), ...(costs && { costs }), ...(demoOutcome && { demoOutcome }), updatedAt } },
+      { $set: { ...(status && { status }), ...(costs && { costs }), ...(demoOutcome && { demoOutcome }), ...(reelsDone !== undefined && { reelsDone }), updatedAt } },
     );
 
     if (status === "cancelled") {
@@ -143,6 +145,7 @@ export async function PATCH(request: Request, { params }: RouteContext) {
     }
 
     const after = await bookings.findOne({ _id: bookingId });
+    if (costs || status === "cancelled") await syncBookingExpenses(db, after, await creator(auth));
     try {
       await writeAuditLog({
         actorId: String((auth.decoded as any).id),
