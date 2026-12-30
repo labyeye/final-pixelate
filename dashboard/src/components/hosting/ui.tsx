@@ -1,4 +1,11 @@
-// Small pieces shared by the Servers page and the Hosting page.
+// Small pieces shared by the Servers page and the Hosting pages.
+import { askConfirm } from "@/lib/action-flow";
+import { apiFetch } from "@/lib/api-fetch";
+import { formatCurrencyWeb } from "@/lib/currency";
+import { toast } from "@/hooks/use-toast";
+import type { Guest } from "@/lib/proxmox";
+import { hasServer, payState, planUsage, todayIST, type VpsPlan } from "@/lib/vps-plan";
+
 export const GOOD = "border-green-600 bg-green-50 text-green-700";
 export const WARN = "border-amber-500 bg-amber-50 text-amber-700";
 export const BAD = "border-red-600 bg-red-50 text-red-700";
@@ -25,4 +32,54 @@ export function Meter({ label, used, total, text }: { label: string; used: numbe
       </div>
     </div>
   );
+}
+
+export const BILL_TONE: Record<string, string> = { PAID: GOOD, PARTIAL: WARN, DUE: WARN };
+
+/** Everything the pages say about one plan. `guests` undefined = Proxmox could not be read. */
+export function planView(p: VpsPlan, guests?: Guest[]) {
+  const g = guests?.find((x) => x.vmid === p.vmid);
+  const linked = hasServer(p.vmid);
+  const stopped = p.renewsOn < todayIST() || (linked && !!guests && g?.name !== p.vmName);
+  return { p, g, linked, pay: payState(p), use: planUsage(p, g ?? { diskUsed: null, netMonth: null, cores: 0, maxmem: 0 }), invoicing: !p.autoInvoice ? "by hand" : stopped ? "paused" : "auto" };
+}
+export type PlanView = ReturnType<typeof planView>;
+
+export function PlanTags({ v: { p, g, linked, pay, use }, known }: { v: PlanView; known: boolean }) {
+  return (
+    <>
+      <Tag tone={PAY_TONE[pay.key]}>{pay.label}</Tag>
+      {!linked ? <Tag tone={GREY}>No server linked</Tag> : known && (g ? <><Tag tone={LIMIT_TONE[use.state.key]}>{use.state.label}</Tag><Tag tone={g.status === "running" ? GOOD : BAD}>{g.status === "running" ? "Server running" : `Server ${g.status}`}</Tag></> : <Tag tone={BAD}>VM not on the server</Tag>)}
+      {g && g.name !== p.vmName && <Tag tone={BAD}>VM is now called {g.name}, please check</Tag>}
+    </>
+  );
+}
+
+export function UsageMeters({ v: { g, use } }: { v: PlanView }) {
+  if (!g) return null;
+  return (
+    <>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {use.rows.map((r) => r.used === null ? <p key={r.label} className="text-xs"><b>{r.label}</b> unknown{r.label === "Disk" && g.diskNote && `: ${g.diskNote}`}{r.limit > 0 && ` (plan ${size(r.limit)})`}</p>
+          : r.limit ? <Meter key={r.label} label={r.label} used={r.used} total={r.limit} />
+          : <p key={r.label} className="text-xs"><b>{r.label}</b> {size(r.used)} used, no limit set</p>)}
+      </div>
+      {use.extra.length > 0 && <p className="text-xs font-bold text-amber-700">More than the plan: {use.extra.join("; ")}</p>}
+    </>
+  );
+}
+
+/** Ask, then invoice the next period. True when an invoice was made. */
+export async function makeInvoice(p: VpsPlan) {
+  if (!(await askConfirm({ title: `Make the invoice of ${p.clientName}?`, body: `${formatCurrencyWeb(p.price)} + 18% GST for the period from ${day(p.renewsOn)}.`, yes: "Make invoice" }))) return false;
+  try {
+    const res = await apiFetch("/api/infrastructure", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vmid: p.vmid, from: p.renewsOn }) });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(json.error || "Could not make the invoice");
+    toast({ title: `Invoice ${json.invoiceNo} made`, description: "It is in Invoicing." });
+    return true;
+  } catch (e: any) {
+    toast({ title: "Invoice not made", description: e.message, variant: "destructive" });
+    return false;
+  }
 }

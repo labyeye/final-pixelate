@@ -1,10 +1,11 @@
-// Admin-only. GET -> live Proxmox data + customer plans. POST -> invoice the next period of a plan. PUT -> save the plan of one VM. DELETE ?vmid= -> remove it.
+// Admin-only. GET -> live Proxmox data + customer plans. POST -> invoice the next period of a plan. PUT -> save a plan (see savePlan). DELETE ?vmid= -> remove it.
 import { NextResponse } from "next/server";
 import { requireRole } from "@/lib/require-auth";
 import { creator } from "@/lib/created-by";
 import { loadInfra } from "@/lib/proxmox";
+import { z } from "zod";
 import { planSchema } from "@/lib/vps-plan";
-import { HostingError, billPlan, invoicedAlready, listPlans, plans } from "@/lib/hosting";
+import { HostingError, billPlan, invoicedAlready, listPlans, plans, savePlan } from "@/lib/hosting";
 
 export async function GET(request: Request) {
   const auth = requireRole(request, ["admin"]);
@@ -33,17 +34,18 @@ export async function POST(request: Request) {
 export async function PUT(request: Request) {
   const auth = requireRole(request, ["admin"]);
   if (auth.error) return auth.error;
-  const parsed = planSchema.safeParse(await request.json().catch(() => null));
+  const parsed = planSchema.extend({ was: z.number().int().min(0).default(0) }).safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 400 });
-  const { vmid, ...plan } = parsed.data;
+  const { vmid, was, ...plan } = parsed.data;
   const who = auth.decoded as any;
   try {
     // A form left open while the period was invoiced would otherwise move the date back.
-    const done = await invoicedAlready(vmid, plan.renewsOn);
+    const done = await invoicedAlready(was || vmid, plan.renewsOn);
     if (done) return NextResponse.json({ error: `The period from ${done.from} is already on invoice ${done.invoiceNo}. Next bill date is ${done.to}.` }, { status: 409 });
-    await (await plans()).updateOne({ _id: vmid }, { $set: { ...plan, updatedAt: new Date(), updatedBy: String(who.email ?? who.id ?? "admin") } }, { upsert: true });
-    return NextResponse.json({ ok: true });
+    const id = await savePlan(vmid, was, { ...plan, updatedAt: new Date(), updatedBy: String(who.email ?? who.id ?? "admin") });
+    return NextResponse.json({ ok: true, vmid: id });
   } catch (e: any) {
+    if (e instanceof HostingError) return NextResponse.json({ error: e.message }, { status: e.status });
     return NextResponse.json({ error: e.message || "Could not save" }, { status: 500 });
   }
 }

@@ -5,22 +5,31 @@ export const CYCLES = { monthly: 1, quarterly: 3, "half-yearly": 6, yearly: 12 }
 
 const limit = z.number().finite().min(0).max(1_000_000).default(0);
 
+/** Plans that are not tied to a VM get an id above the highest one Proxmox can use (999999999). */
+export const NO_SERVER_ID = 1_000_000_000;
+export const hasServer = (vmid: number) => vmid < NO_SERVER_ID;
+
+const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose the date").refine((d) => !Number.isNaN(Date.parse(d)), "Invalid date");
+
 export const planSchema = z.object({
-  vmid: z.number().int().positive(),
+  /** 0 = a new plan without a server */
+  vmid: z.number().int().min(0),
   vmName: z.string().trim().min(1).max(100),
   clientId: z.string().max(50),
   clientName: z.string().trim().min(1, "Choose a customer").max(200),
   plan: z.string().trim().min(1, "Plan name is required").max(100),
   price: z.number().finite().min(0).max(10_000_000),
   cycle: z.enum(["monthly", "quarterly", "half-yearly", "yearly"]),
-  renewsOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Renewal date is required").refine((d) => !Number.isNaN(Date.parse(d)), "Invalid date"),
+  renewsOn: day,
+  startedOn: day.or(z.literal("")).default(""),
+  website: z.string().trim().max(200).default(""),
   notes: z.string().max(1000).default(""),
   // What was sold. 0 = no limit agreed.
   vcpu: limit, ramGB: limit, diskGB: limit, transferGB: limit,
   autoInvoice: z.boolean().default(false),
 });
 /** One billed period. `from` is the date the period started and the invoice fell due. */
-export type HostingBill = { from: string; to: string; due: string; price: number; invoiceId?: string; invoiceNo?: string; status?: string };
+export type HostingBill = { from: string; to: string; due: string; price: number; invoiceId?: string; invoiceNo?: string; status?: string; total?: number; paid?: number };
 export type VpsPlan = z.infer<typeof planSchema> & { bills?: HostingBill[] };
 
 export const todayIST = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });

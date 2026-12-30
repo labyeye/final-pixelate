@@ -2,9 +2,9 @@
 import { getDb } from "@/lib/mongodb";
 import * as svc from "@/lib/services";
 import { writeAuditLog } from "@/lib/audit";
-import { invoiceStatus } from "@/lib/invoice-payments";
+import { getInvoicePaymentSummary, invoiceStatus } from "@/lib/invoice-payments";
 import { loadInfra } from "@/lib/proxmox";
-import { CYCLES, addMonths, planState, todayIST, type HostingBill, type VpsPlan } from "@/lib/vps-plan";
+import { CYCLES, NO_SERVER_ID, addMonths, hasServer, planState, todayIST, type HostingBill, type VpsPlan } from "@/lib/vps-plan";
 
 const GST = 18;
 /** Same name and HSN as the service in the New Invoice dialog. */
@@ -24,7 +24,11 @@ export async function listPlans(): Promise<VpsPlan[]> {
   const invoices = await svc.findManyByIds("invoices", rows.flatMap((r) => (r.bills ?? []).map((b) => b.invoiceId || "")));
   return rows.map(({ _id, ...p }) => ({
     ...p, vmid: _id,
-    bills: (p.bills ?? []).map((b) => ({ ...b, status: invoiceStatus(invoices.get(b.invoiceId || "")) })).sort((a, b) => b.from.localeCompare(a.from)),
+    bills: (p.bills ?? []).map((b) => {
+      const invoice: any = invoices.get(b.invoiceId || "");
+      const { total, paid } = getInvoicePaymentSummary(invoice ?? {});
+      return { ...b, status: invoiceStatus(invoice), total, paid };
+    }).sort((a, b) => b.from.localeCompare(a.from)),
   }));
 }
 
@@ -33,6 +37,38 @@ export async function invoicedAlready(vmid: number, from: string): Promise<Hosti
   const bill = (await (await plans()).findOne({ _id: vmid }))?.bills?.find((b) => b.from === from);
   const invoice = bill?.invoiceId ? await svc.findById("invoices", bill.invoiceId) : null;
   return bill && !["CANCELLED", "DELETED"].includes(invoiceStatus(invoice)) ? bill : null;
+}
+
+const taken = (e: any) => e?.code === 11000;
+
+/** Save a plan and return its id. `vmid` 0 = new, without a server. `was` = the server-less plan that now moves to `vmid`, bills included. */
+export async function savePlan(vmid: number, was: number, plan: Omit<PlanDoc, "_id">): Promise<number> {
+  const col = await plans();
+  if (!vmid) {
+    for (let tries = 0; tries < 5; tries++) {
+      const last = await col.find({ _id: { $gte: NO_SERVER_ID } }).sort({ _id: -1 }).limit(1).next();
+      const id = (last?._id ?? NO_SERVER_ID - 1) + 1;
+      try { await col.insertOne({ _id: id, ...plan }); return id; } catch (e) { if (!taken(e)) throw e; }
+    }
+    throw new HostingError("Could not save, please try again", 409);
+  }
+  if (!was) {
+    // a server-less plan is made above, never by naming its id
+    const { matchedCount, upsertedCount } = await col.updateOne({ _id: vmid }, { $set: plan }, { upsert: hasServer(vmid) });
+    if (!matchedCount && !upsertedCount) throw new HostingError("This plan was removed. Refresh the page.", 404);
+    return vmid;
+  }
+  if (hasServer(was) || !hasServer(vmid)) throw new HostingError("Only a plan without a server can be moved to one", 400);
+  // Taken out before it is put back, so it can never be billed twice.
+  const old = await col.findOneAndDelete({ _id: was });
+  if (!old) throw new HostingError("This plan was removed. Refresh the page.", 404);
+  try {
+    await col.insertOne({ ...old, ...plan, _id: vmid });
+  } catch (e) {
+    await col.insertOne(old);
+    throw taken(e) ? new HostingError("That server already has a plan", 409) : e;
+  }
+  return vmid;
 }
 
 /** Invoice the period that starts on `from`, which must still be the plan's next bill date. */
@@ -93,9 +129,10 @@ export async function billPlan(vmid: number, from: string, by: { createdBy: stri
 
 const addDays = (date: string, n: number) => new Date(Date.parse(date) + n * 86_400_000).toISOString().slice(0, 10);
 
-/** Hourly. Nothing is billed while Proxmox cannot be read, or for a VM that is gone or was replaced. */
+/** Hourly. A plan on a VM is not billed while Proxmox cannot be read, or when that VM is gone or was replaced. */
 export async function runHosting() {
-  const { guests } = await loadInfra();
+  const made: string[] = [], failed: string[] = [];
+  const guests = process.env.PROXMOX_URL ? await loadInfra().then((d) => d.guests, (e) => { failed.push(`Proxmox: ${e.message}`); return []; }) : [];
   const date = todayIST();
   const readings = guests.filter((g) => g.diskUsed !== null);
   if (readings.length) {
@@ -104,10 +141,9 @@ export async function runHosting() {
     })));
   }
 
-  const made: string[] = [], failed: string[] = [];
   // Only the week before the date. An older date is left for a person: it may be a typing mistake or a customer who left.
   for (const p of await (await plans()).find({ autoInvoice: true, price: { $gt: 0 } }).toArray()) {
-    if (planState(p.renewsOn, date).key !== "due" || !guests.some((g) => g.vmid === p._id && g.name === p.vmName)) continue;
+    if (planState(p.renewsOn, date).key !== "due" || (hasServer(p._id) && !guests.some((g) => g.vmid === p._id && g.name === p.vmName))) continue;
     try {
       made.push((await billPlan(p._id, p.renewsOn, { createdBy: "", createdByName: "Auto (Hosting)" })).invoiceNo);
     } catch (e: any) {

@@ -37,6 +37,7 @@
   "/(crm)/emi/page": "app/(crm)/emi/page.js",
   "/(crm)/erp-console/page": "app/(crm)/erp-console/page.js",
   "/(crm)/expenses/page": "app/(crm)/expenses/page.js",
+  "/(crm)/hosting/[vmid]/page": "app/(crm)/hosting/[vmid]/page.js",
   "/(crm)/hosting/page": "app/(crm)/hosting/page.js",
   "/(crm)/hour-packs/page": "app/(crm)/hour-packs/page.js",
   "/(crm)/infrastructure/page": "app/(crm)/infrastructure/page.js",

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { AlertTriangle, IndianRupee, Pencil, RefreshCw, Server, ShieldAlert, Users } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
 import { formatCurrencyWeb } from "@/lib/currency";
@@ -11,7 +12,7 @@ import { PlanDialog } from "@/components/hosting/plan-dialog";
 import { BAD, GOOD, GREY, LIMIT_TONE, Meter, PAY_TONE, Tag, WARN, day, size } from "@/components/hosting/ui";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Guest, Infra } from "@/lib/proxmox";
-import { monthly, payState, planUsage, type VpsPlan } from "@/lib/vps-plan";
+import { hasServer, monthly, payState, planUsage, type VpsPlan } from "@/lib/vps-plan";
 
 type Data = Infra & { plans: VpsPlan[] };
 
@@ -69,7 +70,7 @@ export default function InfrastructurePage() {
 
   const guests = data?.guests ?? [];
   const planOf = new Map((data?.plans ?? []).map((p) => [p.vmid, p]));
-  const orphans = (data?.plans ?? []).filter((p) => !guests.some((g) => g.vmid === p.vmid));
+  const orphans = (data?.plans ?? []).filter((p) => hasServer(p.vmid) && !guests.some((g) => g.vmid === p.vmid));
   const backupsKnown = guests.every((g) => g.backups);
   const atRisk = guests.filter((g) => g.backups && (!g.backups[0] || Date.now() - g.backups[0].time > STALE_BACKUP)).length;
   const dueSoon = (data?.plans ?? []).filter((p) => payState(p).key !== "active").length;
@@ -162,7 +163,7 @@ export default function InfrastructurePage() {
                         <TableCell className="space-y-1 align-top text-xs">
                           {p && state && use ? (
                             <>
-                              <p className="text-sm font-bold">{p.clientName}</p>
+                              <Link href={`/hosting/${p.vmid}`} className="block text-sm font-bold underline">{p.clientName}</Link>
                               <p>{p.plan} · {formatCurrencyWeb(p.price, "summary")} {p.cycle}</p>
                               <div className="flex flex-wrap gap-1"><Tag tone={PAY_TONE[state.key]}>{state.label}</Tag><Tag tone={LIMIT_TONE[use.state.key]}>{use.state.label}</Tag></div>
                               <p className="text-muted-foreground">Next bill {day(p.renewsOn)}</p>

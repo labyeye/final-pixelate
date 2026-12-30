@@ -3,21 +3,17 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { AlertCircle, Gauge, IndianRupee, Plus, RefreshCw, Users } from "lucide-react";
-import { askConfirm } from "@/lib/action-flow";
 import { apiFetch } from "@/lib/api-fetch";
 import { formatCurrencyWeb } from "@/lib/currency";
 import { useAuth } from "@/hooks/use-auth";
-import { toast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/ui/stat-card";
 import { PlanDialog } from "@/components/hosting/plan-dialog";
-import { HistoryDialog } from "@/components/hosting/history-dialog";
-import { BAD, GOOD, GREY, LIMIT_TONE, Meter, PAY_TONE, Tag, WARN, day, size } from "@/components/hosting/ui";
+import { GOOD, GREY, PlanTags, Tag, UsageMeters, day, makeInvoice, planView, size } from "@/components/hosting/ui";
 import type { Infra } from "@/lib/proxmox";
-import { monthly, payState, planUsage, todayIST, type VpsPlan } from "@/lib/vps-plan";
+import { monthly, type VpsPlan } from "@/lib/vps-plan";
 
 type Data = Partial<Infra> & { plans: VpsPlan[] };
-const BILL_TONE: Record<string, string> = { PAID: GOOD, PARTIAL: WARN, DUE: WARN };
 
 export default function HostingPage() {
   const { user } = useAuth();
@@ -25,8 +21,7 @@ export default function HostingPage() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [edit, setEdit] = useState<VpsPlan | "new" | null>(null);
-  const [history, setHistory] = useState<VpsPlan | null>(null);
+  const [edit, setEdit] = useState<{ vm?: { vmid: number; name: string }; plan?: VpsPlan } | null>(null);
   const [billing, setBilling] = useState<number | null>(null);
 
   const load = useCallback(async () => {
@@ -46,28 +41,15 @@ export default function HostingPage() {
 
   if (!isAdmin) return <p className="p-6 font-bold">Only admins can see hosting customers.</p>;
 
-  const makeInvoice = async (p: VpsPlan) => {
-    if (!(await askConfirm({ title: `Make the invoice of ${p.clientName}?`, body: `${formatCurrencyWeb(p.price)} + 18% GST for the period from ${day(p.renewsOn)}.`, yes: "Make invoice" }))) return;
+  const invoice = async (p: VpsPlan) => {
     setBilling(p.vmid);
-    try {
-      const res = await apiFetch("/api/infrastructure", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vmid: p.vmid, from: p.renewsOn }) });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error || "Could not make the invoice");
-      toast({ title: `Invoice ${json.invoiceNo} made`, description: "It is in Invoicing." });
-      await load();
-    } catch (e: any) {
-      toast({ title: "Invoice not made", description: e.message, variant: "destructive" });
-    } finally {
-      setBilling(null);
-    }
+    if (await makeInvoice(p)) await load();
+    setBilling(null);
   };
 
   const plans = data?.plans ?? [];
   const guests = data?.guests;
-  const rows = plans.map((p) => {
-    const g = guests?.find((x) => x.vmid === p.vmid);
-    return { p, g, pay: payState(p), use: planUsage(p, g ?? { diskUsed: null, netMonth: null, cores: 0, maxmem: 0 }) };
-  });
+  const rows = plans.map((p) => planView(p, guests));
   const byClient = new Map<string, typeof rows>();
   for (const r of rows) {
     const key = r.p.clientId || r.p.clientName;
@@ -85,7 +67,7 @@ export default function HostingPage() {
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={load} disabled={loading}><RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} />Refresh</Button>
-          <Button onClick={() => setEdit("new")} disabled={!guests}><Plus className="mr-2 h-4 w-4" />Add customer</Button>
+          <Button onClick={() => setEdit({})} disabled={!data}><Plus className="mr-2 h-4 w-4" />Add customer</Button>
         </div>
       </header>
 
@@ -105,48 +87,43 @@ export default function HostingPage() {
           <h2 className="border-b-2 border-black p-4 text-lg font-black">
             {list[0].p.clientId ? <Link href={`/clients/${list[0].p.clientId}`} className="hover:underline">{list[0].p.clientName}</Link> : list[0].p.clientName}
           </h2>
-          {list.map(({ p, g, pay, use }) => (
-            <div key={p.vmid} className="space-y-3 border-b border-black/15 p-4 last:border-b-0">
+          {list.map((v) => (
+            <div key={v.p.vmid} className="space-y-3 border-b border-black/15 p-4 last:border-b-0">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="font-bold">{p.plan} <span className="font-normal text-muted-foreground">on {p.vmName} #{p.vmid}</span></p>
-                <Tag tone={PAY_TONE[pay.key]}>{pay.label}</Tag>
-                {guests && (g ? <><Tag tone={LIMIT_TONE[use.state.key]}>{use.state.label}</Tag><Tag tone={g.status === "running" ? GOOD : BAD}>{g.status === "running" ? "Server running" : `Server ${g.status}`}</Tag></> : <Tag tone={BAD}>VM not on the server</Tag>)}
-                {g && g.name !== p.vmName && <Tag tone={BAD}>VM is now called {g.name}, please check</Tag>}
+                <p className="font-bold">{v.p.plan} <span className="font-normal text-muted-foreground">for {v.p.vmName}{v.linked && ` #${v.p.vmid}`}</span></p>
+                <PlanTags v={v} known={!!guests} />
               </div>
-              {g && (
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {use.rows.map((r) => r.used === null ? <p key={r.label} className="text-xs"><b>{r.label}</b> unknown{r.label === "Disk" && g.diskNote && `: ${g.diskNote}`}{r.limit > 0 && ` (plan ${size(r.limit)})`}</p>
-                    : r.limit ? <Meter key={r.label} label={r.label} used={r.used} total={r.limit} />
-                    : <p key={r.label} className="text-xs"><b>{r.label}</b> {size(r.used)} used, no limit set</p>)}
-                </div>
-              )}
-              {use.extra.length > 0 && <p className="text-xs font-bold text-amber-700">More than the plan: {use.extra.join("; ")}</p>}
+              <UsageMeters v={v} />
               <p className="text-sm">
-                {formatCurrencyWeb(p.price, "summary")} + GST {p.cycle} · next bill {day(p.renewsOn)} · {!p.autoInvoice ? "invoice made by hand" : p.renewsOn < todayIST() || (guests && g?.name !== p.vmName) ? <b className="text-red-700">automatic invoice paused, check this plan</b> : "invoice made automatically"}
+                {formatCurrencyWeb(v.p.price, "summary")} + GST {v.p.cycle} · next bill {day(v.p.renewsOn)} · {v.invoicing === "paused" ? <b className="text-red-700">automatic invoice paused, check this plan</b> : v.invoicing === "auto" ? "invoice made automatically" : "invoice made by hand"}
               </p>
-              {!!p.bills?.length && (
-                <ul className="space-y-1 text-xs">
-                  {p.bills.slice(0, 3).map((b) => (
-                    <li key={b.from} className="flex flex-wrap items-center gap-2">
-                      <Tag tone={BILL_TONE[b.status ?? ""] ?? GREY}>{(b.status ?? "").toLowerCase()}</Tag>
-                      <b>{b.invoiceNo}</b> {day(b.from)} to {day(b.to)}, due {day(b.due)}
-                    </li>
-                  ))}
-                </ul>
-              )}
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" variant="outline" disabled={!g} onClick={() => setHistory(p)}>Usage history</Button>
-                <Button size="sm" variant="outline" onClick={() => setEdit(p)}>Edit plan</Button>
-                <Button size="sm" disabled={billing !== null || !p.price} onClick={() => makeInvoice(p)}>{billing === p.vmid ? "Making…" : "Make next invoice"}</Button>
+                <Button size="sm" asChild><Link href={`/hosting/${v.p.vmid}`}>View details</Link></Button>
+                <Button size="sm" variant="outline" onClick={() => setEdit({ vm: { vmid: v.p.vmid, name: v.g?.name ?? v.p.vmName }, plan: v.p })}>Edit plan</Button>
+                <Button size="sm" variant="outline" disabled={billing !== null || !v.p.price} onClick={() => invoice(v.p)}>{billing === v.p.vmid ? "Making…" : "Make next invoice"}</Button>
               </div>
             </div>
           ))}
         </section>
       ))}
+      {guests && (
+        <section className="border-2 border-black bg-white">
+          <h2 className="border-b-2 border-black p-4 text-lg font-black">Servers without a customer</h2>
+          {!free.length && <p className="p-4 text-sm text-muted-foreground">Every VM has a customer.</p>}
+          {free.map((g) => (
+            <div key={g.vmid} className="flex flex-wrap items-center justify-between gap-3 border-b border-black/15 p-4 last:border-b-0">
+              <div>
+                <p className="flex flex-wrap items-center gap-2 font-bold">{g.name} <span className="font-normal text-muted-foreground">#{g.vmid}</span><Tag tone={g.status === "running" ? GOOD : GREY}>{g.status}</Tag></p>
+                <p className="mt-1 text-xs text-muted-foreground">{[`${g.cores} vCPU`, `${size(g.maxmem)} RAM`, `${size(g.diskTotal)} disk`, ...g.ips].join(" · ")}</p>
+              </div>
+              <Button size="sm" variant="outline" onClick={() => setEdit({ vm: g })}>Assign customer</Button>
+            </div>
+          ))}
+        </section>
+      )}
       <p className="text-xs text-muted-foreground">Data this month is everything the VM sent and received, local network and backups included. It can be up to 12 hours behind.</p>
 
-      {edit && <PlanDialog vm={edit === "new" ? undefined : { vmid: edit.vmid, name: guests?.find((g) => g.vmid === edit.vmid)?.name ?? edit.vmName }} plan={edit === "new" ? undefined : edit} free={free} known={plans.map((p) => p.plan)} onClose={() => setEdit(null)} onSaved={load} />}
-      {history && <HistoryDialog vmid={history.vmid} name={history.vmName} onClose={() => setHistory(null)} />}
+      {edit && <PlanDialog vm={edit.vm} plan={edit.plan} free={free} known={plans.map((p) => p.plan)} onClose={() => setEdit(null)} onSaved={load} />}
     </div>
   );
 }

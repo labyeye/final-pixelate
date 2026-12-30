@@ -595,6 +595,14 @@
       "namedRegex": "^/clients/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/hosting/[vmid]",
+      "regex": "^/hosting/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPvmid": "nxtPvmid"
+      },
+      "namedRegex": "^/hosting/(?<nxtPvmid>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/projects/[id]",
       "regex": "^/projects/([^/]+?)(?:/)?$",
       "routeKeys": {

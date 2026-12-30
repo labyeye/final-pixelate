@@ -37,6 +37,7 @@
   "/(crm)/emi/page": "/emi",
   "/(crm)/erp-console/page": "/erp-console",
   "/(crm)/expenses/page": "/expenses",
+  "/(crm)/hosting/[vmid]/page": "/hosting/[vmid]",
   "/(crm)/hosting/page": "/hosting",
   "/(crm)/hour-packs/page": "/hour-packs",
   "/(crm)/infrastructure/page": "/infrastructure",

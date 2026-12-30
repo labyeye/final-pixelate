@@ -1,0 +1,3 @@
+{
+  "/(crm)/hosting/[vmid]/page": "app/(crm)/hosting/[vmid]/page.js"
+}
