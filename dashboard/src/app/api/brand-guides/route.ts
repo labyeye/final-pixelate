@@ -14,6 +14,8 @@ export async function OPTIONS() {
 }
 
 export async function GET(req: NextRequest) {
+  const auth = requireAuth(req);
+  if (auth.error) return auth.error;
   try {
     const db = await getDb();
     const { searchParams } = new URL(req.url);

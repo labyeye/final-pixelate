@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import clientPromise, { getDb } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { requireAuth } from "@/lib/require-auth";
+import { requireAuth, requireRole } from "@/lib/require-auth";
 
 export async function PATCH(
   request: NextRequest,
@@ -44,6 +44,8 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireRole(request, ["admin", "staff"]);
+  if (auth.error) return auth.error;
   try {
     const { id } = await params;
     const db = await getDb();

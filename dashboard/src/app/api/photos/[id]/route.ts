@@ -39,6 +39,8 @@ export async function PUT(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireRole(request, ["admin", "staff"]);
+  if (auth.error) return auth.error;
   try {
     const { id } = await params;
     const body = await request.json();
@@ -68,6 +70,8 @@ export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireRole(request, ["admin", "staff"]);
+  if (auth.error) return auth.error;
   try {
     const { id } = await params;
     const col = await svc.getCollection("photos");

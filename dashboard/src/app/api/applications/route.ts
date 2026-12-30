@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
+import { requireRole } from "@/lib/require-auth";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -13,6 +14,8 @@ export async function OPTIONS() {
 }
 
 export async function GET(request: NextRequest) {
+  const auth = requireRole(request, ["admin", "staff"]);
+  if (auth.error) return auth.error;
   try {
     const { searchParams } = new URL(request.url);
     const jobId = searchParams.get("jobId");

@@ -25,6 +25,8 @@ function resolveId(id: string) {
 }
 
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const auth = requireAuth(_req);
+  if (auth.error) return auth.error;
   try {
     const { id } = await params;
     const db = await getDb();

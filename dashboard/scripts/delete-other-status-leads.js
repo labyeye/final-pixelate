@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 const { MongoClient } = require("mongodb");
 
-const uri = "mongodb+srv://labhbother12:13801234@cluster0.dxbs57x.mongodb.net/";
+const uri = process.env.MONGODB_URI;
 if (!uri) {
   console.error("Error: MONGODB_URI environment variable is required.");
   console.error("Example (PowerShell):");

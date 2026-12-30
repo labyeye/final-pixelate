@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import * as svc from "@/lib/services";
+import { requireRole } from "@/lib/require-auth";
 import { verifyToken } from "@/lib/auth";
 
 const CORS = {
@@ -16,6 +17,8 @@ export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const auth = requireRole(request, ["admin", "staff"]);
+  if (auth.error) return auth.error;
   const { id } = await params;
   const col = await svc.getCollection("clients");
   const { ObjectId } = await import("mongodb");

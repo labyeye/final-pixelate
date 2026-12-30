@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 const { MongoClient } = require("mongodb");
 
-const uri = "mongodb+srv://labhbother12:13801234@cluster0.dxbs57x.mongodb.net/";
+const uri = process.env.MONGODB_URI;
+if (!uri) throw new Error("Set MONGODB_URI first");
 const dbName = "crm_pixelate";
 
 const SEARCH_TERMS = ["kalahanu", "automobile"];
