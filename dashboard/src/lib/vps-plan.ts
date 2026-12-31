@@ -7,13 +7,17 @@ export const PACKAGE_CYCLES = ["monthly", "yearly", "two-yearly"] as const;
 export type PackageCycle = (typeof PACKAGE_CYCLES)[number];
 
 const money = z.number().finite().min(0).max(10_000_000);
+/** What a package includes, filled into a new plan. 0 = not stated. 1 TB = 1024 GB, as usage is counted. */
+export const SPEC_KEYS = ["vcpu", "ramGB", "diskGB", "transferGB"] as const;
+const spec = z.number().finite().min(0).max(1_000_000).default(0);
+
 const prices = z.object({ monthly: money, yearly: money, "two-yearly": money });
 
 export const pricingSchema = z.object({
   /** Shown above the plans on the website; empty hides it. */
   banner: z.string().trim().max(200),
   /** `price` is for the first period, `renewal` for every one after it (0 = same as price). Before GST. */
-  plans: z.array(z.object({ name: z.string().trim().min(1).max(100), price: prices, renewal: prices })).max(20),
+  plans: z.array(z.object({ name: z.string().trim().min(1).max(100), price: prices, renewal: prices, vcpu: spec, ramGB: spec, diskGB: spec, transferGB: spec })).max(20),
   /** A coupon with a clientId is that customer's own discount. */
   coupons: z.array(z.object({
     code: z.string().trim().toUpperCase().regex(/^[A-Z0-9_-]{3,30}$/, "A code is 3 to 30 letters or numbers"),
@@ -35,8 +39,13 @@ const coupon = { plans: [], clientId: "", expires: "", maxUses: 0, stack: false,
 /** Used until an admin saves the pricing page. The website has the same numbers as its fallback. */
 export const DEFAULT_PRICING: Pricing = {
   banner: "Launch Sale: 2 months free on 1 year, 25% off on 2 years. Full root access, free initial setup, no setup fee.",
-  plans: ([["Nano VPS", 500, 5000, 9000], ["Starter VPS", 799, 7990, 14380], ["Growth VPS", 1499, 14990, 26980], ["Business VPS", 2499, 24990, 44980], ["Professional VPS", 3999, 39990, 71980]] as const)
-    .map(([name, monthly, yearly, two]) => ({ name, price: { monthly, yearly, "two-yearly": two }, renewal: { ...none } })),
+  plans: ([
+    ["Nano VPS", 500, 5000, 9000, 1, 2, 64, 1024],
+    ["Starter VPS", 799, 7990, 14380, 2, 4, 100, 2048],
+    ["Growth VPS", 1499, 14990, 26980, 4, 8, 128, 4096],
+    ["Business VPS", 2499, 24990, 44980, 6, 16, 200, 6144],
+    ["Professional VPS", 3999, 39990, 71980, 8, 32, 256, 8192],
+  ] as const).map(([name, monthly, yearly, two, vcpu, ramGB, diskGB, transferGB]) => ({ name, price: { monthly, yearly, "two-yearly": two }, renewal: { ...none }, vcpu, ramGB, diskGB, transferGB })),
   coupons: [
     { ...coupon, code: "NESTLAUNCH", percent: 10, cycles: [], newOnly: true },
     { ...coupon, code: "NESTYEAR", percent: 5, cycles: ["yearly"], newOnly: false, stack: true },

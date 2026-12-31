@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { askConfirm } from "@/lib/action-flow";
 import { apiFetch } from "@/lib/api-fetch";
-import { CYCLES, DEFAULT_PRICING, hasServer, type PackageCycle, type Pricing, type VpsPlan } from "@/lib/vps-plan";
+import { CYCLES, DEFAULT_PRICING, SPEC_KEYS, hasServer, type PackageCycle, type Pricing, type VpsPlan } from "@/lib/vps-plan";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -39,10 +39,12 @@ export function PlanDialog({ vm, plan, client, free = [], known = [], onClose, o
   /** A catalog plan and cycle fill in the prices; they can still be edited after. */
   const pick = (plan: string, cycle: VpsPlan["cycle"]) => setForm((f) => {
     const found = pricing.plans.find((p) => p.name === plan);
+    // only on a change of package, so limits typed by hand survive a change of cycle
+    const specs = found && plan !== f.plan ? Object.fromEntries(SPEC_KEYS.map((k) => [k, String(found[k] || "")])) : {};
     const first = found?.price[cycle as PackageCycle];
-    if (!found || !first) return { ...f, plan, cycle };
+    if (!found || !first) return { ...f, ...specs, plan, cycle };
     const renewal = found.renewal[cycle as PackageCycle] || first;
-    return { ...f, plan, cycle, price: String(renewal), introPrice: renewal === first ? "" : String(first) };
+    return { ...f, ...specs, plan, cycle, price: String(renewal), introPrice: renewal === first ? "" : String(first) };
   });
 
   useEffect(() => {
@@ -110,8 +112,8 @@ export function PlanDialog({ vm, plan, client, free = [], known = [], onClose, o
             </div>
           </fieldset>
           <label className="block font-bold">Plan name
-            <Input required maxLength={100} list="vps-plans" placeholder="VPS Basic" value={form.plan} onChange={(e) => setForm({ ...form, plan: e.target.value })} />
-            <datalist id="vps-plans">{[...new Set(known)].map((p) => <option key={p} value={p} />)}</datalist>
+            <Input required maxLength={100} list="vps-plans" placeholder="VPS Basic" value={form.plan} onChange={(e) => pick(e.target.value, form.cycle)} />
+            <datalist id="vps-plans">{[...new Set([...pricing.plans.map((p) => p.name), ...known])].map((p) => <option key={p} value={p} />)}</datalist>
           </label>
           <label className="block font-bold">Website or domain<Input maxLength={200} placeholder="example.com" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} /></label>
           <fieldset>

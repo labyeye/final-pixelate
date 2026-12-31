@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { apiFetch } from "@/lib/api-fetch";
-import { PACKAGE_CYCLES, type PackageCycle, type Pricing } from "@/lib/vps-plan";
+import { PACKAGE_CYCLES, SPEC_KEYS, type PackageCycle, type Pricing } from "@/lib/vps-plan";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CardListSkeleton } from "@/components/ui/skeletons";
@@ -69,6 +69,19 @@ export default function BillingDiscountsPage() {
 
       <section className={BOX}>
         <h2 className="text-lg font-bold">Package prices</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[560px] text-left">
+            <thead><tr><th>Includes</th><th>vCPU</th><th>RAM (GB)</th><th>Disk (GB)</th><th>Data / month (GB)</th></tr></thead>
+            <tbody>
+              {data.plans.map((p, i) => (
+                <tr key={i}>
+                  <td className="p-1 font-bold">{p.name}</td>
+                  {SPEC_KEYS.map((k) => <td key={k} className="p-1"><Input type="number" min={0} step="any" aria-label={`${p.name} ${k}`} value={p[k] || ""} onChange={(e) => plan(i, { [k]: Number(e.target.value) })} /></td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <div className="flex flex-wrap gap-4">
           {(["yearly", "two-yearly"] as const).map((c) => (
             <div key={c} className="flex items-end gap-2">
@@ -98,7 +111,7 @@ export default function BillingDiscountsPage() {
             </tbody>
           </table>
         </div>
-        <Button type="button" variant="outline" onClick={() => change({ plans: [...data.plans, { name: "", price: { monthly: 0, yearly: 0, "two-yearly": 0 }, renewal: { monthly: 0, yearly: 0, "two-yearly": 0 } }] })}>Add package</Button>
+        <Button type="button" variant="outline" onClick={() => change({ plans: [...data.plans, { name: "", price: { monthly: 0, yearly: 0, "two-yearly": 0 }, renewal: { monthly: 0, yearly: 0, "two-yearly": 0 }, vcpu: 0, ramGB: 0, diskGB: 0, transferGB: 0 }] })}>Add package</Button>
       </section>
 
       <section className={BOX}>

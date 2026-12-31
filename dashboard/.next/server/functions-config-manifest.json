@@ -1,8 +1,9 @@
 {
   "version": 1,
   "functions": {
-    "/api/agreements/[id]/pdf": {},
+    "/api/brand-guides/file/[id]": {},
     "/api/bills/analyze": {},
+    "/api/agreements/[id]/pdf": {},
     "/api/cron/task-alerts": {
       "maxDuration": 300
     },
@@ -21,7 +22,6 @@
     },
     "/uploads/expense-bills/[name]": {},
     "/uploads/tasks/[name]": {},
-    "/api/brand-guides/file/[id]": {},
     "/_middleware": {
       "runtime": "nodejs",
       "matchers": [

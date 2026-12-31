@@ -20,7 +20,8 @@ export async function getPricing(): Promise<Pricing> {
   const doc = await (await pricingDoc()).findOne({ _id: "current" });
   if (!doc) return DEFAULT_PRICING;
   const { _id, ...pricing } = doc;
-  return pricing;
+  // saved before packages had specs
+  return { ...pricing, plans: pricing.plans.map((p) => (p.vcpu === undefined ? { ...DEFAULT_PRICING.plans.find((d) => d.name === p.name), ...p } : p)) as Pricing["plans"] };
 }
 export const savePricing = async (p: Pricing) => (await pricingDoc()).replaceOne({ _id: "current" }, p, { upsert: true });
 

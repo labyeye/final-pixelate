@@ -1037,3 +1037,4 @@ video {
 #vps-m:checked ~ .vps-grid .vps-m, #vps-y:checked ~ .vps-grid .vps-y, #vps-t:checked ~ .vps-grid .vps-t { display: block; }
 .vps-cta { margin-top: auto; padding: 10px; border-radius: 999px; text-align: center; text-decoration: none; background: var(--primary-900); color: #fff; }
 .vps-note { margin-top: 14px; text-align: center; font-size: 13px; color: #555; }
+.vps-specs { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.8; }

@@ -21,6 +21,12 @@
         var badge = was && was.querySelector(".vps-badge");
         if (badge) card.appendChild(el("span", "vps-badge", badge.textContent));
         card.appendChild(el("h4", "", p.name));
+        var specs = el("ul", "vps-specs");
+        [[p.vcpu, " vCPU"], [p.ramGB, " GB DDR5 RAM"], [p.diskGB, " GB SSD"]].forEach(function (s) {
+          if (s[0]) specs.appendChild(el("li", "", s[0] + s[1]));
+        });
+        if (p.transferGB) specs.appendChild(el("li", "", (p.transferGB >= 1024 ? +(p.transferGB / 1024).toFixed(1) + " TB" : p.transferGB + " GB") + " bandwidth"));
+        card.appendChild(specs);
         [["monthly", "vps-m", "month", 1], ["yearly", "vps-y", "year", 12], ["two-yearly", "vps-t", "2 years", 24]].forEach(function (c) {
           var price = p.price[c[0]], renew = p.renewal[c[0]];
           var block = el("div", "vps-p " + c[1]);
