@@ -4065,6 +4065,11 @@ input:focus, select:focus, textarea:focus {
   color: rgb(18 140 74 / var(--tw-text-opacity, 1));
 }
 
+.text-\[\#128C4B\] {
+  --tw-text-opacity: 1;
+  color: rgb(18 140 75 / var(--tw-text-opacity, 1));
+}
+
 .text-\[\#128C7E\] {
   --tw-text-opacity: 1;
   color: rgb(18 140 126 / var(--tw-text-opacity, 1));
@@ -4533,11 +4538,6 @@ input:focus, select:focus, textarea:focus {
 .text-yellow-900 {
   --tw-text-opacity: 1;
   color: rgb(113 63 18 / var(--tw-text-opacity, 1));
-}
-
-.text-\[\#128C4B\] {
-  --tw-text-opacity: 1;
-  color: rgb(18 140 75 / var(--tw-text-opacity, 1));
 }
 
 .underline {

@@ -235,6 +235,7 @@ export default function BookingsPage() {
     plans: [],
   });
   const [loading, setLoading] = useState(true);
+  const [optionsReady, setOptionsReady] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [form, setForm] = useState<BookingDraft>(createBookingDraft);
@@ -250,18 +251,19 @@ export default function BookingsPage() {
   const loadData = async () => {
     setLoadError("");
     try {
-      const [bookingResponse, optionsResponse] = await Promise.all([
-        apiFetch("/api/bookings", { cache: "no-store" }),
-        apiFetch("/api/bookings/options", { cache: "no-store" }),
+      const get = async (url: string) => {
+        const res = await apiFetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error("Could not load bookings or booking options.");
+        return res.json();
+      };
+      // the table needs only the bookings, so it does not wait for the form's options
+      const [, optionsData] = await Promise.all([
+        get("/api/bookings").then((rows) => {
+          setBookings(Array.isArray(rows) ? rows : []);
+          setLoading(false);
+        }),
+        get("/api/bookings/options"),
       ]);
-      if (!bookingResponse.ok || !optionsResponse.ok) {
-        throw new Error("Could not load bookings or booking options.");
-      }
-      const [bookingData, optionsData] = await Promise.all([
-        bookingResponse.json(),
-        optionsResponse.json(),
-      ]);
-      setBookings(Array.isArray(bookingData) ? bookingData : []);
       setOptions({
         clients: Array.isArray(optionsData.clients) ? optionsData.clients : [],
         projects: Array.isArray(optionsData.projects) ? optionsData.projects : [],
@@ -275,6 +277,7 @@ export default function BookingsPage() {
         teamTemplates: Array.isArray(optionsData.teamTemplates) ? optionsData.teamTemplates : [],
         plans: Array.isArray(optionsData.plans) ? optionsData.plans : [],
       });
+      setOptionsReady(true);
     } catch (error) {
       const message =
         error instanceof Error ? error.message : "Could not load bookings.";
@@ -627,7 +630,7 @@ export default function BookingsPage() {
             setForm(createBookingDraft());
             setDialogOpen(true);
           }}
-          disabled={loading}
+          disabled={!optionsReady}
           className="font-bold"
         >
           <Plus className="mr-2 h-4 w-4" />
@@ -681,7 +684,7 @@ export default function BookingsPage() {
         </div>
       )}
 
-      {!loading && !loadError && (missingTemplates.length > 0 || unapprovedTemplates.length > 0) && (
+      {optionsReady && !loadError && (missingTemplates.length > 0 || unapprovedTemplates.length > 0) && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
           <span>
             Team WhatsApp messages need Meta&apos;s approval. Until then they only reach people who messaged your business number in the last 24 hours.

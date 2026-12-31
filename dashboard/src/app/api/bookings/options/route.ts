@@ -20,10 +20,11 @@ export async function GET(request: Request) {
           .find({}, { projection: { title: 1, clientId: 1, client: 1, status: 1 } })
           .sort({ createdAt: -1 })
           .toArray(),
+        // no avatars: they are base64 (MBs in all) and the team picker does not show them
         db.collection("users")
           .find(
             { jobRole: { $exists: true, $ne: "" } },
-            { projection: { name: 1, jobRole: 1, avatar: 1, avatarUrl: 1, phone: 1, mobile: 1, whatsapp: 1 } },
+            { projection: { name: 1, jobRole: 1, phone: 1, mobile: 1, whatsapp: 1 } },
           )
           .sort({ name: 1 })
           .toArray(),
@@ -67,7 +68,6 @@ export async function GET(request: Request) {
         name: String(member.name || "Team member"),
         jobRole: String(member.jobRole || ""),
         hasPhone: !!(member.phone || member.mobile || member.whatsapp),
-        avatar: member.avatar || member.avatarUrl || "",
       })),
       inventory: inventory.map((item) => ({
         id: String(item._id),

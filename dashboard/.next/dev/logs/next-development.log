@@ -1,55 +1,8 @@
-[00:00:01.836] Server  LOG     — Checking connected product backends —
-[00:00:01.838] Server  LOG     ⚠️  Nest Academy not configured — missing backend URL or secret
-[00:00:01.838] Server  LOG     ❌ Nest HR unreachable at http://127.0.0.1:9 — fetch failed
-[00:00:01.839] Server  LOG     ❌ Nest Leads unreachable at http://127.0.0.1:9 — fetch failed
-[00:00:01.861] Server  LOG      ✓ Ready in 1379ms
-[00:01:28.508] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:01:30.794] Server  LOG     [2026-12-31T10:23:02.247Z] [INFO] [db-indexes] ensure_complete (1831ms) {"total":124}
-[00:01:37.172] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:01:42.000] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:01:42.012] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:01:42.014] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: quotation_send)
-[00:01:42.016] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: quotation_send)
-[00:01:54.194] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:01:55.809] Server  WARN    [WhatsApp] Blocked send to client 6b362d0bca0a5be005e18d1e — no opt-in on record.
-[00:01:55.811] Server  WARN    [WhatsApp] Blocked send to client 6b362d0bca0a5be005e18d1e — no opt-in on record.
-[00:01:58.166] Server  INFO    [WhatsApp Opt-In] Client 6b362d0bca0a5be005e18d1e opted in via send_flow for invoice N/A
-[00:01:58.235] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:01:58.237] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: invoicing)
-[00:02:03.679] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:02:05.031] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:02:05.031] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:02:07.346] Server  LOG     [2026-12-31T10:23:38.799Z] [INFO] [audit] create {"entityType":"invoice","entityId":"6b362d2a8698fab7ffb6c9f2","ip":null}
-[00:02:07.510] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:02:07.511] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:02:07.513] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: invoicing)
-[00:02:07.514] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: invoicing)
-[00:02:14.289] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:02:16.507] Browser LOG     Receive Payment|Record Pay
-[00:02:17.613] Server  LOG     [2026-12-31T10:23:49.067Z] [INFO] [audit] payment {"entityType":"invoice","entityId":"6b362d0bca0a5be005e18d22","ip":null}
-[00:02:18.402] Server  WARN    [wa-stage] "feedback_request" "Invalid OAuth access token - Cannot parse access token"
-[00:02:19.153] Server  WARN    [wa-stage] "feedback_request" "Invalid OAuth access token - Cannot parse access token"
-[00:03:20.969] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:03:30.111] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:03:36.732] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:03:37.929] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:03:37.929] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:03:40.135] Server  LOG     [2026-12-31T10:25:11.589Z] [INFO] [audit] create {"entityType":"hour_pack","entityId":"5cc21fa4-4c28-4945-bede-a24fc6039188","ip":null}
-[00:03:42.017] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:03:42.018] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:03:42.020] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: invoicing)
-[00:03:42.023] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: invoicing)
-[00:04:09.688] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:04:10.113] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:04:11.756] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:04:11.763] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:04:11.771] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: quotation_send)
-[00:04:11.773] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: quotation_send)
-[00:04:39.353] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
-[00:04:40.609] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:04:40.609] Browser WARN    Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.
-[00:04:43.014] Server  LOG     [2026-12-31T10:26:14.468Z] [INFO] [audit] create {"entityType":"hour_pack","entityId":"5e094fd6-aa6a-444c-b332-864bb4f9d01e","ip":null}
-[00:04:43.212] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:04:43.214] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: invoicing)
-[00:04:43.217] Server  INFO    [WhatsApp] Sending to:  (sender phoneNumberId: 0)
-[00:04:43.221] Server  INFO    [WhatsApp] Resolved template language from DB: en (template: invoicing)
+[00:00:03.149] Server  LOG     — Checking connected product backends —
+[00:00:03.152] Server  LOG     ⚠️  Nest Academy not configured — missing backend URL or secret
+[00:00:03.153] Server  LOG     ❌ Nest HR unreachable at http://127.0.0.1:9 — fetch failed
+[00:00:03.153] Server  LOG     ❌ Nest Leads unreachable at http://127.0.0.1:9 — fetch failed
+[00:00:03.204] Server  LOG      ✓ Ready in 2.4s
+[00:01:00.140] Server  LOG      ○ Compiling /bookings ...
+[00:01:03.377] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:01:06.096] Server  LOG     [2026-12-31T10:43:16.689Z] [INFO] [db-indexes] ensure_complete (2103ms) {"total":124}
