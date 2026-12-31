@@ -4,7 +4,7 @@ import { apiFetch } from "@/lib/api-fetch";
 import { formatCurrencyWeb } from "@/lib/currency";
 import { toast } from "@/hooks/use-toast";
 import type { Guest } from "@/lib/proxmox";
-import { hasServer, payState, planUsage, todayIST, type VpsPlan } from "@/lib/vps-plan";
+import { CYCLES, addMonths, daysLeft, hasServer, payState, planUsage, todayIST, validity, type VpsPlan } from "@/lib/vps-plan";
 
 export const GOOD = "border-green-600 bg-green-50 text-green-700";
 export const WARN = "border-amber-500 bg-amber-50 text-amber-700";
@@ -32,6 +32,13 @@ export function Meter({ label, used, total, text }: { label: string; used: numbe
       </div>
     </div>
   );
+}
+
+/** How much of the current period is gone. */
+export function Validity({ renewsOn, cycle }: { renewsOn: string; cycle: VpsPlan["cycle"] }) {
+  const total = (Date.parse(renewsOn) - Date.parse(addMonths(renewsOn, -CYCLES[cycle]))) / 86_400_000;
+  const left = daysLeft(renewsOn);
+  return <Meter label={`Valid till ${day(renewsOn)}`} used={Math.max(0, total - left)} total={total} text={validity(renewsOn)} />;
 }
 
 export const BILL_TONE: Record<string, string> = { PAID: GOOD, PARTIAL: WARN, DUE: WARN };
@@ -73,8 +80,15 @@ export function UsageMeters({ v: { g, use } }: { v: PlanView }) {
 export async function makeInvoice(p: VpsPlan) {
   if (!(await askConfirm({ title: `Make the invoice of ${p.clientName}?`, body: `${formatCurrencyWeb(p.price)} + 18% GST for the period from ${day(p.renewsOn)}.`, yes: "Make invoice" }))) return false;
   try {
-    const res = await apiFetch("/api/infrastructure", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vmid: p.vmid, from: p.renewsOn }) });
-    const json = await res.json().catch(() => ({}));
+    const post = (force: boolean) => apiFetch("/api/infrastructure", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ vmid: p.vmid, from: p.renewsOn, force }) });
+    let res = await post(false);
+    let json = await res.json().catch(() => ({}));
+    // 412 = an existing invoice may already cover this; only a person can say it does not
+    if (res.status === 412) {
+      if (!(await askConfirm({ title: "Already invoiced?", body: json.error, yes: "Make a new invoice anyway", danger: true }))) return false;
+      res = await post(true);
+      json = await res.json().catch(() => ({}));
+    }
     if (!res.ok) throw new Error(json.error || "Could not make the invoice");
     toast({ title: `Invoice ${json.invoiceNo} made`, description: "It is in Invoicing." });
     return true;

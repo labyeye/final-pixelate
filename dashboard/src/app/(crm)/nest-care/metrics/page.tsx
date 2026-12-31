@@ -1,7 +1,7 @@
 "use client";
 
-import { ProductMetrics } from "@/components/product-metrics";
+import { ProductReports } from "@/components/product-reports";
 
 export default function Page() {
-  return <ProductMetrics product="care" title="Nest Doc" />;
+  return <ProductReports product="care" title="Nest Doc" />;
 }

@@ -104,13 +104,11 @@ export function ProductMetrics({ product, title }: { product: string; title: str
         {view === "live" && <Button variant="outline" size="sm" onClick={load} className="border-2 border-black font-bold w-fit"><RefreshCw className="w-4 h-4 mr-1" /> Refresh</Button>}
       </div>
 
-      {product === "hrms" && (
         <div className="flex border-2 border-black w-fit">
           {([["live", "Live"], ["insights", "Behaviour, retention & marketing"]] as const).map(([k, label]) => (
             <button key={k} onClick={() => setView(k)} aria-pressed={view === k} className={`px-4 py-2 text-sm font-black ${view === k ? "bg-black text-white" : "bg-white"}`}>{label}</button>
           ))}
         </div>
-      )}
       {view === "insights" && <UsageInsights product={product} />}
 
       {view === "live" && (<>

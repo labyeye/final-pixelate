@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Download, X } from "lucide-react";
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 
 // Behaviour, retention and marketing view of a product (backend: hrms/backend/utils/usageInsights.js).
 const n = (v: number | null | undefined) => (v == null ? "—" : new Intl.NumberFormat("en-IN").format(v));
@@ -163,9 +164,11 @@ export function UsageInsights({ product }: { product: string }) {
         </div>
         {company && <button onClick={() => setCompany(null)} className="border-2 border-black bg-yellow-200 px-3 py-2 text-xs font-black flex items-center gap-1">Company: {company.name} <X className="w-3 h-3" /></button>}
         {person && <button onClick={() => setPerson(null)} className="border-2 border-black bg-yellow-200 px-3 py-2 text-xs font-black flex items-center gap-1">Person: {person.name} <X className="w-3 h-3" /></button>}
-        {loading && <span className="text-sm font-bold">Loading…</span>}
+        {loading && data && <span className="text-sm font-bold">Loading…</span>}
       </div>
       {error && <div className="border-2 border-red-400 bg-red-50 p-4 text-sm font-bold text-red-700">{error}</div>}
+
+      {loading && !data && <DashboardSkeleton />}
 
       {data && (
         <>
@@ -212,18 +215,18 @@ export function UsageInsights({ product }: { product: string }) {
           </div>
 
           <h2 className="text-2xl font-black tracking-tighter">WHAT PEOPLE DO</h2>
-          <Section title="Screens: who opens them and how long they stay" csv={() => saveCsv("nesthr-screens", data.screens.map((x: any) => ({ ...x, actions: x.actions.map((a: any) => `${a.name} (${a.count})`), clicks: x.clicks.map((a: any) => `${a.name} (${a.count})`) })))}>
+          <Section title="Screens: who opens them and how long they stay" csv={() => saveCsv(`${product}-screens`, data.screens.map((x: any) => ({ ...x, actions: x.actions.map((a: any) => `${a.name} (${a.count})`), clicks: x.clicks.map((a: any) => `${a.name} (${a.count})`) })))}>
             <Grid heads={["Screen", "Opens", "People", "% of people", "Companies", "Total time", "Typical stay", "Ends visit here", "Errors", "What they do there"]}
               rows={data.screens.map((x: any) => [x.path, n(x.views), n(x.users), p(x.reachPct), n(x.companies), time(x.totalSec), time(x.medianSec), p(x.exitPct), n(x.errors),
                 [...x.actions.map((a: any) => `${actionName(a.name)} ×${a.count}`), ...x.clicks.map((a: any) => `“${a.name}” ×${a.count}`)].join(", ") || "—"])} />
           </Section>
           {data.detail && (
             <div className="grid xl:grid-cols-2 gap-6">
-              <Section title="Actions: what gets done and how long it takes" hint="Typical time = active time from opening the screen until the action is saved." csv={() => saveCsv("nesthr-actions", data.actions.map((a: any) => ({ action: actionName(a.label), ...a })))}>
+              <Section title="Actions: what gets done and how long it takes" hint="Typical time = active time from opening the screen until the action is saved." csv={() => saveCsv(`${product}-actions`, data.actions.map((a: any) => ({ action: actionName(a.label), ...a })))}>
                 <Grid heads={["Action", "Times", "People", "Companies", "Typical time", "Failed", "From screen"]}
                   rows={data.actions.map((a: any) => [<span key="a" title={a.label}>{actionName(a.label)}</span>, n(a.count), n(a.users), n(a.companies), time(a.medianSec), a.failed ? `${n(a.failed)} (${p(a.failedPct)})` : "0", a.screen ?? "—"])} />
               </Section>
-              <Section title="Buttons and links clicked (web)" csv={() => saveCsv("nesthr-clicks", data.clicks)}>
+              <Section title="Buttons and links clicked (web)" csv={() => saveCsv(`${product}-clicks`, data.clicks)}>
                 <Grid heads={["Button", "Screen", "Clicks", "People"]} rows={data.clicks.map((c: any) => [c.label, c.path, n(c.count), n(c.users)])} />
               </Section>
             </div>
@@ -242,7 +245,7 @@ export function UsageInsights({ product }: { product: string }) {
               </div>
             </Section>
           </div>
-          <Section title={`People (${n(data.people.length)})`} hint="Click a name to see only that person's screens, time and actions." csv={() => saveCsv("nesthr-people", data.people)}>
+          <Section title={`People (${n(data.people.length)})`} hint="Click a name to see only that person's screens, time and actions." csv={() => saveCsv(`${product}-people`, data.people)}>
             <Grid heads={["Person", "Company", "Role", "Web / app", "Visits", "Active days", "Time", "Opens", "Actions", "Most time on", "Last seen"]}
               rows={data.people.map((u: any) => [<button key="u" className="underline text-left" onClick={() => setPerson({ id: u.userId, name: u.name ?? u.userId })}>{u.name ?? u.email ?? u.userId}</button>,
                 u.company ?? "—", u.role ?? "—", u.platforms.join(" + "), n(u.sessions), n(u.activeDays), time(u.totalSec), n(u.views), data.detail ? n(u.actions) : "—", u.topScreen ?? "—", new Date(u.last).toLocaleString("en-IN")])} />
@@ -273,7 +276,7 @@ export function UsageInsights({ product }: { product: string }) {
             ))}
           </div>
           <Section title={`Companies (${n(companies.length)})`} hint={`${platform === "all" ? "" : `Counting ${platform} use only. `}Champion = seen this week and half or more of the staff used it in the last ${days}d. Cooling = nobody for 7+ days. Lost = 30+ days. CSV has the contact details and follows the chosen group.`}
-            csv={() => saveCsv(`nesthr-companies${segment ? `-${segment.replace(/ /g, "-")}` : ""}`, companies.map((c: any) => ({ ...c, nextStep: NEXT[c.segment] })))}>
+            csv={() => saveCsv(`${product}-companies${segment ? `-${segment.replace(/ /g, "-")}` : ""}`, companies.map((c: any) => ({ ...c, nextStep: NEXT[c.segment] })))}>
             <Grid heads={["Company", "Group", "Next step", "Contact", "City", "Plan", "Renewal", "Staff / seats", "Staff using it", "Time", "Screens used", "Mostly uses", "Source", "Last seen"]}
               rows={companies.map((c: any) => [<button key="c" className="underline text-left" onClick={() => setCompany({ id: c.id, name: c.company })}>{c.company}</button>,
                 <span key="s" className={`px-2 py-1 font-black whitespace-nowrap ${SEG_COLOR[c.segment]}`}>{c.segment}</span>, NEXT[c.segment],

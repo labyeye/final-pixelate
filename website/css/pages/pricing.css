@@ -1018,3 +1018,22 @@ video {
     transition: none;
   }
 }
+
+/* VPS billing picker: three radios, CSS only */
+#vps-plans { margin-bottom: 48px; }
+#vps-plans > input { position: absolute; opacity: 0; }
+.vps-pick { display: flex; width: fit-content; margin: 0 auto 24px; border: 2px solid var(--primary-900); border-radius: 999px; overflow: hidden; }
+.vps-pick label { padding: 10px 22px; margin: 0; cursor: pointer; font-weight: 600; color: var(--primary-900); }
+#vps-m:checked ~ .vps-pick label[for="vps-m"], #vps-y:checked ~ .vps-pick label[for="vps-y"], #vps-t:checked ~ .vps-pick label[for="vps-t"] { background: var(--primary-900); color: #fff; }
+#vps-m:focus-visible ~ .vps-pick label[for="vps-m"], #vps-y:focus-visible ~ .vps-pick label[for="vps-y"], #vps-t:focus-visible ~ .vps-pick label[for="vps-t"] { outline: 3px solid #f59e0b; outline-offset: -5px; }
+.vps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.vps-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid #d7deea; border-radius: 16px; background: #fff; color: #000; }
+.vps-top { border: 2px solid var(--primary-900); }
+.vps-badge { font-size: 12px; font-weight: 700; color: var(--primary-900); }
+.vps-card h4 { margin: 0; color: #000; }
+.vps-p { display: none; }
+.vps-amt { font-size: 30px; font-weight: 700; margin: 0; }
+.vps-amt small { font-size: 13px; font-weight: 500; }
+#vps-m:checked ~ .vps-grid .vps-m, #vps-y:checked ~ .vps-grid .vps-y, #vps-t:checked ~ .vps-grid .vps-t { display: block; }
+.vps-cta { margin-top: auto; padding: 10px; border-radius: 999px; text-align: center; text-decoration: none; background: var(--primary-900); color: #fff; }
+.vps-note { margin-top: 14px; text-align: center; font-size: 13px; color: #555; }

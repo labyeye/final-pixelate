@@ -12,9 +12,11 @@ import { StatCard } from "@/components/ui/stat-card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PlanDialog } from "@/components/hosting/plan-dialog";
 import { UsageHistory } from "@/components/hosting/usage-history";
-import { BILL_TONE, GREY, Meter, PlanTags, Tag, UsageMeters, day, makeInvoice, planView, size } from "@/components/hosting/ui";
+import { BILL_TONE, GREY, Meter, PlanTags, Tag, UsageMeters, Validity, day, makeInvoice, planView, size } from "@/components/hosting/ui";
 import type { Infra } from "@/lib/proxmox";
+import { ExistingInvoices } from "@/components/hosting/existing-invoices";
 import type { VpsPlan } from "@/lib/vps-plan";
+import { DashboardSkeleton } from "@/components/ui/skeletons";
 
 type Data = Partial<Infra> & { plans: VpsPlan[] };
 const BOX = "space-y-3 border-2 border-black bg-white p-4";
@@ -58,7 +60,8 @@ export default function HostingDetailsPage() {
 
   if (!isAdmin) return <p className="p-6 font-bold">Only admins can see hosting customers.</p>;
   const back = <Link href="/hosting" className="inline-flex items-center gap-1 text-sm font-bold hover:underline"><ArrowLeft className="h-4 w-4" />All hosting customers</Link>;
-  if (!plan) return <div className="space-y-4">{back}<p className="py-12 text-center text-muted-foreground">{data ? "This hosting plan was not found." : error || "Loading…"}</p></div>;
+  if (!plan && !data && !error) return <div className="space-y-4">{back}<DashboardSkeleton charts={false} /></div>;
+  if (!plan) return <div className="space-y-4">{back}<p className="py-12 text-center text-muted-foreground">{data ? "This hosting plan was not found." : error}</p></div>;
 
   const v = planView(plan, data?.guests);
   const { g } = v;
@@ -93,6 +96,13 @@ export default function HostingDetailsPage() {
         <StatCard icon={Receipt} iconVariant="secondary" label="Still to receive" value={formatCurrencyWeb(Math.max(0, billed - paid), "summary")} />
       </div>
 
+      <section className={BOX}>
+        <h2 className="text-lg font-bold">Validity</h2>
+        <Validity renewsOn={plan.renewsOn} cycle={plan.cycle} />
+      </section>
+
+      <ExistingInvoices plan={plan} onLinked={load} />
+
       <div className="grid gap-6 lg:grid-cols-2">
         <section className={BOX}>
           <h2 className="text-lg font-bold">Plan</h2>
@@ -125,7 +135,7 @@ export default function HostingDetailsPage() {
       </div>
 
       <section className={BOX}>
-        <h2 className="text-lg font-bold">Server and usage</h2>
+        <div className="flex items-center justify-between"><h2 className="text-lg font-bold">Server and usage</h2>{g && <Link href={`/infrastructure/vms/${vmid}`} className="text-sm font-bold underline">Full telemetry</Link>}</div>
         {!v.linked ? <p className="text-sm text-muted-foreground">This plan has no server linked, so usage cannot be shown. Choose the server in Edit plan.</p>
           : !g ? <p className="text-sm text-muted-foreground">{data?.guests ? "This VM is not on the server any more." : `Usage cannot be shown right now. ${error}`}</p> : (
           <>

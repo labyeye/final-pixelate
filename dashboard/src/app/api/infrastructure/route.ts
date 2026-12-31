@@ -5,7 +5,7 @@ import { creator } from "@/lib/created-by";
 import { loadInfra } from "@/lib/proxmox";
 import { z } from "zod";
 import { planSchema } from "@/lib/vps-plan";
-import { HostingError, billPlan, invoicedAlready, listPlans, plans, savePlan } from "@/lib/hosting";
+import { HostingError, billPlan, invoicedAlready, listPlans, plans, redeem, savePlan } from "@/lib/hosting";
 
 export async function GET(request: Request) {
   const auth = requireRole(request, ["admin"]);
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
   const body = await request.json().catch(() => null);
   if (!Number.isInteger(body?.vmid) || typeof body?.from !== "string") return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   try {
-    return NextResponse.json(await billPlan(body.vmid, body.from, await creator(auth)), { status: 201 });
+    return NextResponse.json(await billPlan(body.vmid, body.from, await creator(auth), body.force === true), { status: 201 });
   } catch (e: any) {
     if (e instanceof HostingError) return NextResponse.json({ error: e.message }, { status: e.status });
     console.error("Hosting invoice failed:", e);
@@ -42,7 +42,8 @@ export async function PUT(request: Request) {
     // A form left open while the period was invoiced would otherwise move the date back.
     const done = await invoicedAlready(was || vmid, plan.renewsOn);
     if (done) return NextResponse.json({ error: `The period from ${done.from} is already on invoice ${done.invoiceNo}. Next bill date is ${done.to}.` }, { status: 409 });
-    const id = await savePlan(vmid, was, { ...plan, updatedAt: new Date(), updatedBy: String(who.email ?? who.id ?? "admin") });
+    const couponPercent = await redeem(was || vmid, plan);
+    const id = await savePlan(vmid, was, { ...plan, couponPercent, updatedAt: new Date(), updatedBy: String(who.email ?? who.id ?? "admin") });
     return NextResponse.json({ ok: true, vmid: id });
   } catch (e: any) {
     if (e instanceof HostingError) return NextResponse.json({ error: e.message }, { status: e.status });

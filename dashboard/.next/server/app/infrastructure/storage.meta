@@ -1,0 +1,17 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/infrastructure/layout,_N_T_/(crm)/infrastructure/storage/layout,_N_T_/(crm)/infrastructure/storage/page,_N_T_/infrastructure/storage"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGNybSk/infrastructure/storage/__PAGE__",
+    "/!KGNybSk/infrastructure/storage",
+    "/!KGNybSk/infrastructure",
+    "/!KGNybSk",
+    "/_index",
+    "/_head"
+  ]
+}

@@ -1,0 +1,13 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/public/vps-pricing/route.js")
+R.c("server/chunks/[root-of-the-server]__764d3633._.js")
+R.c("server/chunks/node_modules_next_594ba3a6._.js")
+R.c("server/chunks/node_modules_zod_v3_external_d1e61c8a.js")
+R.c("server/chunks/src_lib_hosting_ts_a47a4859._.js")
+R.c("server/chunks/node_modules_0c1f81bb._.js")
+R.c("server/chunks/[root-of-the-server]__27b34f30._.js")
+R.c("server/chunks/_e2882052._.js")
+R.c("server/chunks/_776f9629._.js")
+R.c("server/chunks/[root-of-the-server]__01f06ac6._.js")
+R.c("server/chunks/_next-internal_server_app_api_public_vps-pricing_route_actions_2194c618.js")
+R.m(22264)
+module.exports=R.m(22264).exports

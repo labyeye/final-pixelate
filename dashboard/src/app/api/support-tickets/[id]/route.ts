@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { ObjectId } from "mongodb";
 import { requireAuth } from "@/lib/require-auth";
+import { backendRoot, productConfig } from "@/lib/product-config";
 
 // A ticket pushed in from HRMS or NestLeads carries hrmsTicketId / nestleadsTicketId — when we
 // change its status or add a reply here, push that back so the tenant sees it in their own app.
@@ -31,12 +32,18 @@ async function notifySource(ticket: any, updates: any) {
           body: JSON.stringify({ message: reply.message, authorName: reply.user || "Pixelate Nest Support" }),
         }).catch(() => {});
       }
-    } else if ((ticket.source === "nestleads" && ticket.nestleadsTicketId) || (ticket.source === "nestgym" && ticket.nestgymTicketId)) {
-      const gym = ticket.source === "nestgym";
-      const base = gym ? process.env.NESTGYM_BACKEND_URL : process.env.NESTLEADS_BACKEND_URL;
-      const key = gym ? process.env.NESTGYM_STATS_SECRET : process.env.NESTLEADS_STATS_SECRET;
-      if (!base || !key) return;
-      await fetch(`${base}/api/support/webhook/${gym ? ticket.nestgymTicketId : ticket.nestleadsTicketId}`, {
+    } else if (["nestleads", "nestgym", "nestdoc", "play", "transport"].includes(ticket.source)) {
+      const e = process.env;
+      const p = productConfig(ticket.source); // set for the sources named after the product id: play, transport
+      const [id, base, key] = p
+        ? [ticket.sourceTicketId, p.url && backendRoot(p.url), p.secret]
+        : ticket.source === "nestgym"
+          ? [ticket.nestgymTicketId, e.NESTGYM_BACKEND_URL, e.NESTGYM_STATS_SECRET]
+          : ticket.source === "nestdoc"
+            ? [ticket.nestdocTicketId, e.NESTCARE_BACKEND_URL?.replace(/\/$/, "").replace(/\/api$/, ""), e.NESTCARE_CRM_SECRET]
+            : [ticket.nestleadsTicketId, e.NESTLEADS_BACKEND_URL, e.NESTLEADS_STATS_SECRET];
+      if (!id || !base || !key) return;
+      await fetch(`${base}/api/support/webhook/${id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-api-key": key },
         body: JSON.stringify({

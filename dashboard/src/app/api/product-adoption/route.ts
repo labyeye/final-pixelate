@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAuth } from "@/lib/require-auth";
 import { productConfig, backendRoot } from "@/lib/product-config";
+import { WORDS } from "@/lib/product-words";
 
 // These reports read a whole year of records, so an answer is reused: up to 1 minute as it is, up to 10 minutes while
 // a fresh one is fetched in the background. Failures are never kept.
@@ -27,7 +28,7 @@ function read(url: string, secret: string, label: string) {
   return job;
 }
 
-// Every call takes product=hrms|leads (default hrms).
+// Every call takes product=hrms|leads|gym|play|care|transport (default hrms).
 // GET /api/product-adoption?report=overview   totals and who to contact
 // GET /api/product-adoption?report=features&plan=&location=&end=   12 months of accounts and feature use
 // GET /api/product-adoption?platform=all|web|app&plan=&location=&company=&end=YYYY-MM-DD
@@ -37,7 +38,7 @@ export async function GET(request: NextRequest) {
 
   const { searchParams } = new URL(request.url);
   const product = searchParams.get("product") ?? "hrms";
-  const p = ["hrms", "leads"].includes(product) ? productConfig(product) : null;
+  const p = product in WORDS ? productConfig(product) : null;
   if (!p) return NextResponse.json({ success: false, error: "This product has no usage reports" }, { status: 400 });
   if (!p.url || !p.secret)
     return NextResponse.json({ success: false, error: `Not configured: add ${p.envHint} to .env` }, { status: 503 });

@@ -17,6 +17,7 @@ import {
 } from 'react-native';
 import { Search, Edit2, Trash2, ChevronDown, Check } from 'lucide-react-native';
 import { Colors, Typography, Shadows, Spacing, Border, Box } from '../../theme';
+import Skeleton from '../Skeleton';
 
 // Fades + rises on mount, and springs down slightly on press. Shared by
 // Card/StatCard so every screen using them gets it for free.
@@ -375,9 +376,7 @@ export const LoadingSpinner = ({
 }: {
   size?: 'small' | 'large';
 }) => (
-  <View style={styles.loadingContainer}>
-    <ActivityIndicator size={size} color={Colors.primary} />
-  </View>
+  <Skeleton rows={size === 'small' ? 2 : 6} flat={size === 'small'} />
 );
 
 interface SectionHeaderProps {
@@ -730,12 +729,6 @@ const styles = StyleSheet.create({
     color: Colors.mutedForeground,
     textAlign: 'center',
     fontWeight: Typography.medium,
-  },
-  loadingContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: Spacing['2xl'],
   },
   sectionHeader: {
     flexDirection: 'row',

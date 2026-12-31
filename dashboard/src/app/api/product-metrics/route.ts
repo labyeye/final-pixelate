@@ -2,8 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAuth, requireRole } from "@/lib/require-auth";
 import { productConfig, backendRoot } from "@/lib/product-config";
 
-// GET /api/product-metrics?product=hrms|leads|play|gym|care&platform=web|app
-// &view=insights reads behaviour / retention / marketing instead (Nest HR only; platform may also be "all").
+// GET /api/product-metrics?product=hrms|leads|play|gym|care|transport&platform=web|app
+// &view=insights reads behaviour / retention / marketing instead (platform may also be "all").
 export async function GET(request: NextRequest) {
   // insights carries customer contact details
   const auth = new URL(request.url).searchParams.get("view") === "insights" ? requireRole(request, ["admin"]) : requireAuth(request);

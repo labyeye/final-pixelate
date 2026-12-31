@@ -3,7 +3,6 @@
   "functions": {
     "/api/agreements/[id]/pdf": {},
     "/api/bills/analyze": {},
-    "/api/brand-guides/file/[id]": {},
     "/api/cron/task-alerts": {
       "maxDuration": 300
     },
@@ -16,12 +15,13 @@
     },
     "/api/send-brand-guide-email": {},
     "/api/tasks/upload": {},
+    "/api/upload-brand-guide-pdf": {},
     "/api/upload-whatsapp-media": {
       "maxDuration": 120
     },
-    "/api/upload-brand-guide-pdf": {},
     "/uploads/expense-bills/[name]": {},
     "/uploads/tasks/[name]": {},
+    "/api/brand-guides/file/[id]": {},
     "/_middleware": {
       "runtime": "nodejs",
       "matchers": [

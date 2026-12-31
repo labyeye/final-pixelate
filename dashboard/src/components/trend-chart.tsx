@@ -26,7 +26,7 @@ export function TrendChart({ data, x, xLabel, series, unit = "", height = 200, t
             contentStyle={{ border: "2px solid #000", borderRadius: 8, fontSize: 12 }} itemStyle={{ color: "#0a0a0a" }} />
           {series.map((s) => (
             <Line key={s.key} dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={2} strokeLinecap="round" isAnimationActive={false}
-              dot={{ r: 4, fill: s.color, stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 6, fill: s.color, stroke: "#fff", strokeWidth: 2 }} />
+              dot={data.length <= 40 && { r: 4, fill: s.color, stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 6, fill: s.color, stroke: "#fff", strokeWidth: 2 }} />
           ))}
         </LineChart>
       </ResponsiveContainer>

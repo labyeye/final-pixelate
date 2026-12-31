@@ -1,0 +1,17 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/nest-transport/layout,_N_T_/(crm)/nest-transport/support/layout,_N_T_/(crm)/nest-transport/support/page,_N_T_/nest-transport/support"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGNybSk/nest-transport/support/__PAGE__",
+    "/!KGNybSk/nest-transport/support",
+    "/!KGNybSk/nest-transport",
+    "/!KGNybSk",
+    "/_index",
+    "/_head"
+  ]
+}

@@ -1,0 +1,3 @@
+{
+  "/(crm)/nest-play/whatsapp/[page]/page": "app/(crm)/nest-play/whatsapp/[page]/page.js"
+}

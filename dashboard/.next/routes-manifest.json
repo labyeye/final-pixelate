@@ -339,6 +339,23 @@
       "namedRegex": "^/api/product\\-accounts/(?<nxtPproduct>[^/]+?)(?:/(?<nxtPpath>.+?))?(?:/)?$"
     },
     {
+      "page": "/api/product-crm/[product]/[...path]",
+      "regex": "^/api/product\\-crm/([^/]+?)/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPproduct": "nxtPproduct",
+        "nxtPpath": "nxtPpath"
+      },
+      "namedRegex": "^/api/product\\-crm/(?<nxtPproduct>[^/]+?)/(?<nxtPpath>.+?)(?:/)?$"
+    },
+    {
+      "page": "/api/product-support/[product]",
+      "regex": "^/api/product\\-support/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPproduct": "nxtPproduct"
+      },
+      "namedRegex": "^/api/product\\-support/(?<nxtPproduct>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/api/projects/[id]",
       "regex": "^/api/projects/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -601,6 +618,54 @@
         "nxtPvmid": "nxtPvmid"
       },
       "namedRegex": "^/hosting/(?<nxtPvmid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/infrastructure/vms/[vmid]",
+      "regex": "^/infrastructure/vms/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPvmid": "nxtPvmid"
+      },
+      "namedRegex": "^/infrastructure/vms/(?<nxtPvmid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/nest-care/whatsapp/[page]",
+      "regex": "^/nest\\-care/whatsapp/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPpage": "nxtPpage"
+      },
+      "namedRegex": "^/nest\\-care/whatsapp/(?<nxtPpage>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/nest-gym/whatsapp/[page]",
+      "regex": "^/nest\\-gym/whatsapp/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPpage": "nxtPpage"
+      },
+      "namedRegex": "^/nest\\-gym/whatsapp/(?<nxtPpage>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/nest-leads/whatsapp/[page]",
+      "regex": "^/nest\\-leads/whatsapp/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPpage": "nxtPpage"
+      },
+      "namedRegex": "^/nest\\-leads/whatsapp/(?<nxtPpage>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/nest-play/whatsapp/[page]",
+      "regex": "^/nest\\-play/whatsapp/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPpage": "nxtPpage"
+      },
+      "namedRegex": "^/nest\\-play/whatsapp/(?<nxtPpage>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/nest-transport/whatsapp/[page]",
+      "regex": "^/nest\\-transport/whatsapp/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPpage": "nxtPpage"
+      },
+      "namedRegex": "^/nest\\-transport/whatsapp/(?<nxtPpage>[^/]+?)(?:/)?$"
     },
     {
       "page": "/projects/[id]",
@@ -1033,6 +1098,18 @@
       "namedRegex": "^/api/google/connect(?:/)?$"
     },
     {
+      "page": "/api/hosting/invoices",
+      "regex": "^/api/hosting/invoices(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/hosting/invoices(?:/)?$"
+    },
+    {
+      "page": "/api/hosting/pricing",
+      "regex": "^/api/hosting/pricing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/hosting/pricing(?:/)?$"
+    },
+    {
       "page": "/api/hour-packs",
       "regex": "^/api/hour\\-packs(?:/)?$",
       "routeKeys": {},
@@ -1129,6 +1206,12 @@
       "namedRegex": "^/api/my/dashboard(?:/)?$"
     },
     {
+      "page": "/api/my/hosting",
+      "regex": "^/api/my/hosting(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/my/hosting(?:/)?$"
+    },
+    {
       "page": "/api/my/shoots",
       "regex": "^/api/my/shoots(?:/)?$",
       "routeKeys": {},
@@ -1151,6 +1234,12 @@
       "regex": "^/api/nest\\-hr\\-wa(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/nest\\-hr\\-wa(?:/)?$"
+    },
+    {
+      "page": "/api/nestdoc/support-tickets",
+      "regex": "^/api/nestdoc/support\\-tickets(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/nestdoc/support\\-tickets(?:/)?$"
     },
     {
       "page": "/api/nestgym/support-tickets",
@@ -1331,6 +1420,12 @@
       "regex": "^/api/public/about\\-team(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/public/about\\-team(?:/)?$"
+    },
+    {
+      "page": "/api/public/vps-pricing",
+      "regex": "^/api/public/vps\\-pricing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/public/vps\\-pricing(?:/)?$"
     },
     {
       "page": "/api/quotations",
@@ -1681,6 +1776,12 @@
       "namedRegex": "^/client/development(?:/)?$"
     },
     {
+      "page": "/client/hosting",
+      "regex": "^/client/hosting(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/client/hosting(?:/)?$"
+    },
+    {
       "page": "/client/invoices",
       "regex": "^/client/invoices(?:/)?$",
       "routeKeys": {},
@@ -1813,6 +1914,12 @@
       "namedRegex": "^/hosting(?:/)?$"
     },
     {
+      "page": "/hosting/pricing",
+      "regex": "^/hosting/pricing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hosting/pricing(?:/)?$"
+    },
+    {
       "page": "/hour-packs",
       "regex": "^/hour\\-packs(?:/)?$",
       "routeKeys": {},
@@ -1823,6 +1930,18 @@
       "regex": "^/infrastructure(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/infrastructure(?:/)?$"
+    },
+    {
+      "page": "/infrastructure/storage",
+      "regex": "^/infrastructure/storage(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/infrastructure/storage(?:/)?$"
+    },
+    {
+      "page": "/infrastructure/vms",
+      "regex": "^/infrastructure/vms(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/infrastructure/vms(?:/)?$"
     },
     {
       "page": "/inventory",
@@ -1879,10 +1998,22 @@
       "namedRegex": "^/nest\\-care/accounts(?:/)?$"
     },
     {
+      "page": "/nest-care/credit-bills",
+      "regex": "^/nest\\-care/credit\\-bills(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-care/credit\\-bills(?:/)?$"
+    },
+    {
       "page": "/nest-care/insights",
       "regex": "^/nest\\-care/insights(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/nest\\-care/insights(?:/)?$"
+    },
+    {
+      "page": "/nest-care/invoices",
+      "regex": "^/nest\\-care/invoices(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-care/invoices(?:/)?$"
     },
     {
       "page": "/nest-care/metrics",
@@ -1891,10 +2022,22 @@
       "namedRegex": "^/nest\\-care/metrics(?:/)?$"
     },
     {
+      "page": "/nest-care/support",
+      "regex": "^/nest\\-care/support(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-care/support(?:/)?$"
+    },
+    {
       "page": "/nest-gym/accounts",
       "regex": "^/nest\\-gym/accounts(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/nest\\-gym/accounts(?:/)?$"
+    },
+    {
+      "page": "/nest-gym/credit-bills",
+      "regex": "^/nest\\-gym/credit\\-bills(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-gym/credit\\-bills(?:/)?$"
     },
     {
       "page": "/nest-gym/insights",
@@ -2065,6 +2208,12 @@
       "namedRegex": "^/nest\\-play/coupons(?:/)?$"
     },
     {
+      "page": "/nest-play/credit-bills",
+      "regex": "^/nest\\-play/credit\\-bills(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-play/credit\\-bills(?:/)?$"
+    },
+    {
       "page": "/nest-play/insights",
       "regex": "^/nest\\-play/insights(?:/)?$",
       "routeKeys": {},
@@ -2081,6 +2230,54 @@
       "regex": "^/nest\\-play/metrics(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/nest\\-play/metrics(?:/)?$"
+    },
+    {
+      "page": "/nest-play/support",
+      "regex": "^/nest\\-play/support(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-play/support(?:/)?$"
+    },
+    {
+      "page": "/nest-transport/accounts",
+      "regex": "^/nest\\-transport/accounts(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-transport/accounts(?:/)?$"
+    },
+    {
+      "page": "/nest-transport/credit-bills",
+      "regex": "^/nest\\-transport/credit\\-bills(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-transport/credit\\-bills(?:/)?$"
+    },
+    {
+      "page": "/nest-transport/insights",
+      "regex": "^/nest\\-transport/insights(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-transport/insights(?:/)?$"
+    },
+    {
+      "page": "/nest-transport/invoices",
+      "regex": "^/nest\\-transport/invoices(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-transport/invoices(?:/)?$"
+    },
+    {
+      "page": "/nest-transport/metrics",
+      "regex": "^/nest\\-transport/metrics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-transport/metrics(?:/)?$"
+    },
+    {
+      "page": "/nest-transport/offers",
+      "regex": "^/nest\\-transport/offers(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-transport/offers(?:/)?$"
+    },
+    {
+      "page": "/nest-transport/support",
+      "regex": "^/nest\\-transport/support(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/nest\\-transport/support(?:/)?$"
     },
     {
       "page": "/newsletter",

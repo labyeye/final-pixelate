@@ -1,0 +1,11 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/nestdoc/support-tickets/route.js")
+R.c("server/chunks/node_modules_next_dist_esm_build_templates_app-route_647d8bee.js")
+R.c("server/chunks/_776f9629._.js")
+R.c("server/chunks/node_modules_next_594ba3a6._.js")
+R.c("server/chunks/node_modules_0c1f81bb._.js")
+R.c("server/chunks/[root-of-the-server]__27b34f30._.js")
+R.c("server/chunks/_e2882052._.js")
+R.c("server/chunks/[root-of-the-server]__01f06ac6._.js")
+R.c("server/chunks/_next-internal_server_app_api_nestdoc_support-tickets_route_actions_6bbf3990.js")
+R.m(264593)
+module.exports=R.m(264593).exports

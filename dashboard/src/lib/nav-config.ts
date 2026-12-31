@@ -56,6 +56,19 @@ export const defaultStaffAllowed = [
   "/social-plans",
 ];
 
+const item = (href: string, label: string, icon: typeof Users) => ({ href, label, adminOnly: true, icon });
+// The WhatsApp campaign pages every product has (components/nest-hr-wa/pages.tsx).
+const whatsappPages = (dir: string) =>
+  [
+    ["lifecycle", "Lifecycle & Renewals"],
+    ["engagement", "Engagement & Retention"],
+    ["announcements", "Announcements & Offers"],
+    ["custom", "Custom Audience"],
+    ["single", "Single Message"],
+    ["inbox", "Inbox"],
+    ["campaigns", "Campaign History"],
+  ].map(([page, label]) => ({ ...item(`/${dir}/whatsapp/${page}`, label, WhatsAppIcon as typeof Users), sub: "WhatsApp Campaign" }));
+
 export const navGroups = [
   {
     title: "Overview",
@@ -436,55 +449,7 @@ export const navGroups = [
         adminOnly: true,
         icon: Receipt,
       },
-      {
-        href: "/nest-hr/whatsapp/lifecycle",
-        label: "Lifecycle & Renewals",
-        adminOnly: true,
-        icon: WhatsAppIcon,
-        sub: "WhatsApp Campaign",
-      },
-      {
-        href: "/nest-hr/whatsapp/engagement",
-        label: "Engagement & Retention",
-        adminOnly: true,
-        icon: WhatsAppIcon,
-        sub: "WhatsApp Campaign",
-      },
-      {
-        href: "/nest-hr/whatsapp/announcements",
-        label: "Announcements & Offers",
-        adminOnly: true,
-        icon: WhatsAppIcon,
-        sub: "WhatsApp Campaign",
-      },
-      {
-        href: "/nest-hr/whatsapp/custom",
-        label: "Custom Audience",
-        adminOnly: true,
-        icon: WhatsAppIcon,
-        sub: "WhatsApp Campaign",
-      },
-      {
-        href: "/nest-hr/whatsapp/single",
-        label: "Single Message",
-        adminOnly: true,
-        icon: WhatsAppIcon,
-        sub: "WhatsApp Campaign",
-      },
-      {
-        href: "/nest-hr/whatsapp/inbox",
-        label: "Inbox",
-        adminOnly: true,
-        icon: WhatsAppIcon,
-        sub: "WhatsApp Campaign",
-      },
-      {
-        href: "/nest-hr/whatsapp/campaigns",
-        label: "Campaign History",
-        adminOnly: true,
-        icon: WhatsAppIcon,
-        sub: "WhatsApp Campaign",
-      },
+      ...whatsappPages("nest-hr"),
       {
         href: "/nest-hr/offers",
         label: "Offer Codes",
@@ -526,6 +491,7 @@ export const navGroups = [
         adminOnly: true,
         icon: Receipt,
       },
+      ...whatsappPages("nest-leads"),
       {
         href: "/nest-leads/offers",
         label: "Offer Codes",
@@ -562,6 +528,8 @@ export const navGroups = [
         adminOnly: true,
         icon: Receipt,
       },
+      item("/nest-gym/credit-bills", "WhatsApp Credit Bills", Receipt),
+      ...whatsappPages("nest-gym"),
       {
         href: "/nest-gym/support",
         label: "Support",
@@ -598,6 +566,9 @@ export const navGroups = [
         adminOnly: true,
         icon: Activity,
       },
+      item("/nest-play/credit-bills", "WhatsApp Credit Bills", Receipt),
+      ...whatsappPages("nest-play"),
+      item("/nest-play/support", "Support", Headphones),
     ],
   },
   {
@@ -616,6 +587,28 @@ export const navGroups = [
         adminOnly: true,
         icon: Activity,
       },
+      item("/nest-care/invoices", "NestDoc Invoices", Receipt),
+      item("/nest-care/credit-bills", "WhatsApp Credit Bills", Receipt),
+      ...whatsappPages("nest-care"),
+      {
+        href: "/nest-care/support",
+        label: "Support",
+        adminOnly: true,
+        icon: Headphones,
+      },
+    ],
+  },
+  {
+    title: "Nest Transport",
+    items: [
+      item("/nest-transport/insights", "Insights", BarChartIcon),
+      item("/nest-transport/accounts", "Accounts & Control", Settings2),
+      item("/nest-transport/metrics", "Live Metrics", Activity),
+      item("/nest-transport/invoices", "NestTransport Invoices", Receipt),
+      item("/nest-transport/credit-bills", "WhatsApp Credit Bills", Receipt),
+      ...whatsappPages("nest-transport"),
+      item("/nest-transport/offers", "Offer Codes", Tag),
+      item("/nest-transport/support", "Support", Headphones),
     ],
   },
 ];
@@ -693,6 +686,7 @@ export const clientSpecificNavItems = [
   { href: "/client-portal", label: "Overview", icon: LayoutDashboard },
   { href: "/client/projects", label: "My Projects", icon: Briefcase },
   { href: "/client/shoots", label: "My Shoots", icon: CalendarDays },
+  { href: "/client/hosting", label: "My Hosting", icon: BoxIcon },
   { href: "/client/development", label: "Progress", icon: Rocket },
   { href: "/client/invoices", label: "Invoices & Payments", icon: Receipt },
   { href: "/client/quotations", label: "Quotations", icon: FileText },

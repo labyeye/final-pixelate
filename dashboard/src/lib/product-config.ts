@@ -1,6 +1,6 @@
 // Server-side map of every Pixelate Nest product backend the dashboard controls (used by the /api/product-* proxies).
 // Each backend serves /api/crm/metrics and /api/crm/accounts, guarded by the x-api-key shared secret.
-export type ProductId = "hrms" | "leads" | "play" | "gym" | "care";
+export type ProductId = "hrms" | "leads" | "play" | "gym" | "care" | "transport";
 
 type Cfg = { label: string; url?: string; secret?: string; envHint: string };
 
@@ -17,6 +17,8 @@ export function productConfig(id: string): Cfg | null {
       return { label: "Nest Gym", url: e.NESTGYM_BACKEND_URL, secret: e.NESTGYM_CRM_SECRET, envHint: "NESTGYM_BACKEND_URL and NESTGYM_CRM_SECRET" };
     case "care":
       return { label: "Nest Doc", url: e.NESTCARE_BACKEND_URL, secret: e.NESTCARE_CRM_SECRET, envHint: "NESTCARE_BACKEND_URL and NESTCARE_CRM_SECRET" };
+    case "transport":
+      return { label: "Nest Transport", url: e.NESTTRANSPORT_BACKEND_URL, secret: e.NESTTRANSPORT_CRM_SECRET, envHint: "NESTTRANSPORT_BACKEND_URL and NESTTRANSPORT_CRM_SECRET" };
     default:
       return null;
   }

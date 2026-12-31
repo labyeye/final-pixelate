@@ -313,11 +313,13 @@ function ManageDialog({ id, product, call, onClose, onChanged }: { id: string; p
               {(m.flagFields ?? []).map((fl: any) => <label key={fl.key} className="flex items-end gap-2 text-sm font-bold pb-2"><input type="checkbox" checked={!!sub.flags?.[fl.key]} onChange={(e) => setSub({ ...sub, flags: { ...sub.flags, [fl.key]: e.target.checked } })} /> {fl.label}</label>)}
               {m.subscriptionStatusOptions && <label className="flex items-end gap-2 text-sm font-bold pb-2"><input type="checkbox" checked={!!sub.isTrial} onChange={(e) => setSub({ ...sub, isTrial: e.target.checked })} /> Trial</label>}
             </div>
+            {!m.noCustomPlan && <>
             <Field label="Custom plan name shown to customer (blank = default)" value={sub.customPlanName} onChange={(v) => setSub({ ...sub, customPlanName: v })} />
             <div className="space-y-1">
               <Label className="font-bold text-xs">Custom features on the customer's billing page (one per line; blank = default list)</Label>
               <Textarea placeholder="Enter custom features on the customer's billing page" className="border-2 border-black" rows={5} value={sub.customFeatures ?? ""} onChange={(e) => setSub({ ...sub, customFeatures: e.target.value })} />
             </div>
+            </>}
             <Button size="sm" disabled={busy} className="border-2 border-black font-bold"
               onClick={() => run("Subscription saved", () => call(`/${id}/subscription`, "PUT", { ...sub, limits: Object.fromEntries(Object.entries(sub.limits ?? {}).map(([k, v]) => [k, Number(v)])) }))}>Save subscription</Button>
 

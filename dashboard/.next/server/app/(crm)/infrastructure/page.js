@@ -1,7 +1,7 @@
 var R=require("../../../chunks/ssr/[turbopack]_runtime.js")("server/app/(crm)/infrastructure/page.js")
-R.c("server/chunks/ssr/[root-of-the-server]__d34f92f1._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__48a5cc6a._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_cc88faaa._.js")
-R.c("server/chunks/ssr/_694bcd9c._.js")
+R.c("server/chunks/ssr/_c0d6d01c._.js")
 R.c("server/chunks/ssr/[root-of-the-server]__a8fd812c._.js")
 R.c("server/chunks/ssr/node_modules_next_dist_174ae28d._.js")
 R.c("server/chunks/ssr/node_modules_5363a9de._.js")
@@ -12,6 +12,7 @@ R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_forbidde
 R.c("server/chunks/ssr/node_modules_next_dist_client_components_builtin_unauthorized_15817684.js")
 R.c("server/chunks/ssr/src_f37db3bc._.js")
 R.c("server/chunks/ssr/src_app_(crm)_loading_tsx_30a03267._.js")
+R.c("server/chunks/ssr/src_app_(crm)_infrastructure_layout_tsx_beb47178._.js")
 R.c("server/chunks/ssr/_next-internal_server_app_(crm)_infrastructure_page_actions_2493b0f1.js")
-R.m(691041)
-module.exports=R.m(691041).exports
+R.m(947316)
+module.exports=R.m(947316).exports

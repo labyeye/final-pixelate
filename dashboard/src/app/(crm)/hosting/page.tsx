@@ -2,16 +2,18 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { AlertCircle, Gauge, IndianRupee, Plus, RefreshCw, Users } from "lucide-react";
+import { AlertCircle, Gauge, IndianRupee, Plus, RefreshCw, Users, Eye } from "lucide-react";
 import { apiFetch } from "@/lib/api-fetch";
 import { formatCurrencyWeb } from "@/lib/currency";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { StatCard } from "@/components/ui/stat-card";
 import { PlanDialog } from "@/components/hosting/plan-dialog";
-import { GOOD, GREY, PlanTags, Tag, UsageMeters, day, makeInvoice, planView, size } from "@/components/hosting/ui";
+import { InvoicedWithoutPlan } from "@/components/hosting/existing-invoices";
+import { GOOD, GREY, PlanTags, Tag, UsageMeters, Validity, day, makeInvoice, planView, size } from "@/components/hosting/ui";
 import type { Infra } from "@/lib/proxmox";
 import { monthly, type VpsPlan } from "@/lib/vps-plan";
+import { TableSkeleton } from "@/components/ui/skeletons";
 
 type Data = Partial<Infra> & { plans: VpsPlan[] };
 
@@ -21,7 +23,7 @@ export default function HostingPage() {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [edit, setEdit] = useState<{ vm?: { vmid: number; name: string }; plan?: VpsPlan } | null>(null);
+  const [edit, setEdit] = useState<{ vm?: { vmid: number; name: string }; plan?: VpsPlan; client?: { id: string; name: string } } | null>(null);
   const [billing, setBilling] = useState<number | null>(null);
 
   const load = useCallback(async () => {
@@ -67,6 +69,7 @@ export default function HostingPage() {
         </div>
         <div className="flex gap-2">
           <Button variant="outline" onClick={load} disabled={loading}><RefreshCw className={`mr-2 h-4 w-4 ${loading ? "animate-spin" : ""}`} />Refresh</Button>
+          <Button variant="outline" asChild><Link href="/hosting/pricing">Billing &amp; Discounts</Link></Button>
           <Button onClick={() => setEdit({})} disabled={!data}><Plus className="mr-2 h-4 w-4" />Add customer</Button>
         </div>
       </header>
@@ -80,7 +83,7 @@ export default function HostingPage() {
         <StatCard icon={Gauge} iconVariant="secondary" label="Near or over limit" value={guests ? rows.filter((r) => r.use.state.key === "near" || r.use.state.key === "over").length : "?"} loading={!ready} />
       </div>
 
-      {!ready ? <p className="py-12 text-center text-muted-foreground">Loading…</p> : data && !rows.length ? (
+      {!ready ? <TableSkeleton /> : data && !rows.length ? (
         <div className="border-2 border-black bg-white p-8 text-center text-muted-foreground">No hosting customers yet. Add the first one.</div>
       ) : [...byClient.entries()].map(([key, list]) => (
         <section key={key} className="border-2 border-black bg-white">
@@ -93,12 +96,13 @@ export default function HostingPage() {
                 <p className="font-bold">{v.p.plan} <span className="font-normal text-muted-foreground">for {v.p.vmName}{v.linked && ` #${v.p.vmid}`}</span></p>
                 <PlanTags v={v} known={!!guests} />
               </div>
+              <div className="max-w-md"><Validity renewsOn={v.p.renewsOn} cycle={v.p.cycle} /></div>
               <UsageMeters v={v} />
               <p className="text-sm">
                 {formatCurrencyWeb(v.p.price, "summary")} + GST {v.p.cycle} · next bill {day(v.p.renewsOn)} · {v.invoicing === "paused" ? <b className="text-red-700">automatic invoice paused, check this plan</b> : v.invoicing === "auto" ? "invoice made automatically" : "invoice made by hand"}
               </p>
               <div className="flex flex-wrap gap-2">
-                <Button size="sm" asChild><Link href={`/hosting/${v.p.vmid}`}>View details</Link></Button>
+                <Button size="sm" asChild><Link href={`/hosting/${v.p.vmid}`}><Eye className="mr-1 h-4 w-4" />View details</Link></Button>
                 <Button size="sm" variant="outline" onClick={() => setEdit({ vm: { vmid: v.p.vmid, name: v.g?.name ?? v.p.vmName }, plan: v.p })}>Edit plan</Button>
                 <Button size="sm" variant="outline" disabled={billing !== null || !v.p.price} onClick={() => invoice(v.p)}>{billing === v.p.vmid ? "Making…" : "Make next invoice"}</Button>
               </div>
@@ -106,6 +110,7 @@ export default function HostingPage() {
           ))}
         </section>
       ))}
+      <InvoicedWithoutPlan key={plans.length} onAdd={(client) => setEdit({ client })} />
       {guests && (
         <section className="border-2 border-black bg-white">
           <h2 className="border-b-2 border-black p-4 text-lg font-black">Servers without a customer</h2>
@@ -123,7 +128,7 @@ export default function HostingPage() {
       )}
       <p className="text-xs text-muted-foreground">Data this month is everything the VM sent and received, local network and backups included. It can be up to 12 hours behind.</p>
 
-      {edit && <PlanDialog vm={edit.vm} plan={edit.plan} free={free} known={plans.map((p) => p.plan)} onClose={() => setEdit(null)} onSaved={load} />}
+      {edit && <PlanDialog vm={edit.vm} plan={edit.plan} client={edit.client} free={free} known={plans.map((p) => p.plan)} onClose={() => setEdit(null)} onSaved={load} />}
     </div>
   );
 }

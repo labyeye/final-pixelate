@@ -10,13 +10,13 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Mail, RefreshCw, Send } from "lucide-react";
 import { WhatsAppIcon } from "./wa-icon";
-import type { Filters, Playbook } from "./playbooks";
+import { WA_PRODUCTS, type Filters, type Playbook, type WaProduct } from "./playbooks";
 import { askConfirm } from "@/lib/action-flow";
 
 const sel = "border-2 border-black h-9 px-2 text-sm bg-white";
 const day = 86400000;
 const fmt = (d?: string) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) : "");
-const jpost = (body: unknown, quiet = false) => apiFetch("/api/nest-hr-wa", { quiet, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+const jpost = (body: object, quiet = false) => apiFetch("/api/nest-hr-wa", { quiet, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
 export function PageShell({ title, sub, children }: { title: string; sub: string; children: React.ReactNode }) {
   return (
@@ -50,7 +50,7 @@ function matches(a: any, f: Filters) {
 }
 
 // One composer for every page: `playbooks` = preset buttons, `single` = pick exactly one customer.
-export function Compose({ playbooks = [], single = false, onSent }: { playbooks?: Playbook[]; single?: boolean; onSent?: () => void }) {
+export function Compose({ product, playbooks = [], single = false, onSent }: { product: WaProduct; playbooks?: Playbook[]; single?: boolean; onSent?: () => void }) {
   const [accounts, setAccounts] = useState<any[]>([]);
   const [loaded, setLoaded] = useState(false); // first load finished
   const [templates, setTemplates] = useState<any[]>([]);
@@ -71,9 +71,9 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
   const [mailBody, setMailBody] = useState("");
 
   useEffect(() => {
-    apiFetch("/api/product-accounts/hrms").then((r) => r.json()).then((j) => { setAccounts(j.accounts ?? []); if (j.error) setLoadErr(j.error); }).finally(() => setLoaded(true));
+    apiFetch(`/api/product-accounts/${product}`).then((r) => r.json()).then((j) => { setAccounts(j.accounts ?? []); if (j.error) setLoadErr(j.error); }).finally(() => setLoaded(true));
     apiFetch("/api/whatsapp-templates?status=APPROVED").then((r) => r.json()).then((j) => setTemplates(Array.isArray(j) ? j : []));
-  }, []);
+  }, [product]);
 
   const found = useSearch(accounts, (a) => `${a.name} ${a.email} ${a.phone}`, search);
   const filtered = useMemo(() => found.filter((a) => matches(a, f)), [found, f]);
@@ -106,12 +106,12 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
     const rec = (list: any[]) => list.map((a) => ({ name: a.name, phone: a.phone, email: a.email, plan: a.plan, status: a.status, validTill: fmt(a.validTill) }));
     const out: string[] = [];
     if (wa) {
-      const res = await jpost({ action: "campaign", name: cname, kind, templateName: tpl?.name, templateBody: tpl?.body, language: tpl?.language || "en", params, text, recipients: rec(recipients) });
+      const res = await jpost({ product, action: "campaign", name: cname, kind, templateName: tpl?.name, templateBody: tpl?.body, language: tpl?.language || "en", params, text, recipients: rec(recipients) });
       const j = await res.json().catch(() => ({}));
       out.push(res.ok ? `WhatsApp: started for ${j.queued} customers. Sending continues in the background, watch Campaign History for sent / failed counts.` : `WhatsApp: ${j.error ?? "failed"}`);
     }
     if (em) {
-      const res = await jpost({ action: "email", name: cname, subject, body: mailBody, recipients: rec(mailTo) });
+      const res = await jpost({ product, action: "email", name: cname, subject, body: mailBody, recipients: rec(mailTo) });
       const j = await res.json().catch(() => ({}));
       out.push(res.ok ? `Email: sent ${j.sent}, failed ${j.failed}, skipped ${j.skipped}. ${(j.errors ?? []).join(" | ")}` : `Email: ${j.error ?? "failed"}`);
     }
@@ -154,7 +154,7 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
                 {num("inactive", "No login ≥ N days")}
                 {num("joinedWithin", "Joined within N days")}
                 {num("joinedBefore", "Joined > N days ago")}
-                <select className={sel} value={f.usage ?? ""} onChange={(e) => set("usage", e.target.value)}><option value="">Any usage</option><option value="empty">0 employees</option><option value="high">≥ 80% of limit</option></select>
+                <select className={sel} value={f.usage ?? ""} onChange={(e) => set("usage", e.target.value)}><option value="">Any usage</option><option value="empty">0 {WA_PRODUCTS[product].items}</option><option value="high">≥ 80% of limit</option></select>
                 <label className="flex items-center gap-2 text-sm font-bold"><input type="checkbox" checked={!!f.neverLogin} onChange={(e) => set("neverLogin", e.target.checked)} /> Never logged in</label>
               </>
             )}
@@ -246,10 +246,10 @@ export function Compose({ playbooks = [], single = false, onSent }: { playbooks?
   );
 }
 
-export function Campaigns() {
+export function Campaigns({ product }: { product: WaProduct }) {
   const [rows, setRows] = useState<any[]>([]);
   const [ready, setReady] = useState(false); // first load finished
-  const load = useCallback(() => apiFetch("/api/nest-hr-wa?view=campaigns").then((r) => r.json()).then((j) => setRows(j.campaigns ?? [])).finally(() => setReady(true)), []);
+  const load = useCallback(() => apiFetch(`/api/nest-hr-wa?product=${product}&view=campaigns`).then((r) => r.json()).then((j) => setRows(j.campaigns ?? [])).finally(() => setReady(true)), [product]);
   useEffect(() => { load(); }, [load]);
   return (
     <div className="space-y-3">
@@ -274,7 +274,7 @@ export function Campaigns() {
   );
 }
 
-export function Inbox() {
+export function Inbox({ product }: { product: WaProduct }) {
   const [convos, setConvos] = useState<any[]>([]);
   const [ready, setReady] = useState(false); // first load finished
   const [active, setActive] = useState<any>(null);
@@ -283,20 +283,20 @@ export function Inbox() {
   const [err, setErr] = useState("");
   const end = useRef<HTMLDivElement>(null);
 
-  const loadConvos = useCallback(() => apiFetch("/api/nest-hr-wa?view=inbox").then((r) => r.json()).then((j) => setConvos(j.conversations ?? [])).finally(() => setReady(true)), []);
+  const loadConvos = useCallback(() => apiFetch(`/api/nest-hr-wa?product=${product}&view=inbox`).then((r) => r.json()).then((j) => setConvos(j.conversations ?? [])).finally(() => setReady(true)), [product]);
   const loadThread = useCallback(async (phone: string) => {
-    const j = await apiFetch(`/api/nest-hr-wa?view=thread&phone=${phone}`).then((r) => r.json());
+    const j = await apiFetch(`/api/nest-hr-wa?product=${product}&view=thread&phone=${phone}`).then((r) => r.json());
     setThread({ messages: j.messages ?? [], windowOpen: !!j.windowOpen });
-  }, []);
+  }, [product]);
   useEffect(() => { loadConvos(); const t = setInterval(() => { loadConvos(); if (active) loadThread(active.phone); }, 15000); return () => clearInterval(t); }, [loadConvos, loadThread, active]);
   useEffect(() => { end.current?.scrollIntoView(); }, [thread]);
 
   async function open(c: any) {
     setActive(c); setErr(""); await loadThread(c.phone);
-    if (c.unread) { await jpost({ action: "seen", phone: c.phone }, true); loadConvos(); }
+    if (c.unread) { await jpost({ product, action: "seen", phone: c.phone }, true); loadConvos(); }
   }
   async function send() {
-    const res = await jpost({ action: "reply", phone: active.phone, name: active.name, text: reply }, true);
+    const res = await jpost({ product, action: "reply", phone: active.phone, name: active.name, text: reply }, true);
     const j = await res.json().catch(() => ({}));
     if (!res.ok) return setErr(j.error ?? "Failed");
     setReply(""); setErr(""); loadThread(active.phone);

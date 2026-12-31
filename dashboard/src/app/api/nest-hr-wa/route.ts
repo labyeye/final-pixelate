@@ -5,8 +5,9 @@ import { requireAuth } from "@/lib/require-auth";
 import { productConfig, backendRoot } from "@/lib/product-config";
 import { optedOutPhones } from "@/lib/wa-text";
 
-// Nest HR WhatsApp CRM: campaigns + inbox, scoped to Nest HR accounts only.
-// Reuses the shared `whatsapp_messages` collection (webhook already fills it); our sends are tagged product:"hrms".
+// WhatsApp CRM of each product: campaigns + inbox, scoped to the accounts of the product named in `product` (default Nest HR).
+// Reuses the shared `whatsapp_messages` collection (webhook already fills it); our sends are tagged with the product id.
+// Campaigns of every product share one collection; rows without `product` are Nest HR's from before the others joined.
 // ponytail: inbox groups the last 2000 messages in memory; move to an aggregation if volume grows.
 
 const MSGS = "whatsapp_messages";
@@ -43,8 +44,8 @@ async function graph(payload: object) {
   return j.messages?.[0]?.id as string;
 }
 
-async function hrAccounts(): Promise<any[]> {
-  const p = productConfig("hrms");
+async function accountsOf(product: string): Promise<any[]> {
+  const p = productConfig(product);
   if (!p?.url || !p.secret) return [];
   const res = await fetch(`${backendRoot(p.url)}/api/crm/accounts`, {
     headers: { "x-api-key": p.secret },
@@ -62,12 +63,14 @@ export async function GET(req: NextRequest) {
   if (auth.error) return auth.error;
   const q = new URL(req.url).searchParams;
   const view = q.get("view");
+  const product = q.get("product") ?? "hrms";
+  if (!productConfig(product)) return NextResponse.json({ error: "Unknown product" }, { status: 400 });
   const db = await getDb();
 
   if (view === "campaigns") {
     const list = await db
       .collection(CAMPAIGNS)
-      .find()
+      .find({ product: product === "hrms" ? { $in: ["hrms", null] } : product })
       .sort({ createdAt: -1 })
       .limit(50)
       .toArray();
@@ -125,7 +128,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ campaigns: out });
   }
 
-  const accounts = await hrAccounts();
+  const accounts = await accountsOf(product);
   const known = new Map(
     accounts.filter((a) => a.phone).map((a) => [l10(a.phone), a]),
   );
@@ -140,7 +143,7 @@ export async function GET(req: NextRequest) {
     const convo = new Map<string, any>();
     for (const m of msgs) {
       const k = l10(m.phone);
-      if (!known.has(k) && m.product !== "hrms") continue;
+      if (!known.has(k) && m.product !== product) continue;
       let c = convo.get(k);
       if (!c) {
         const a = known.get(k);
@@ -189,6 +192,9 @@ export async function POST(req: NextRequest) {
   const auth = requireAuth(req);
   if (auth.error) return auth.error;
   const b = await req.json().catch(() => ({}));
+  const product = String(b.product ?? "hrms");
+  const label = productConfig(product)?.label;
+  if (!label) return NextResponse.json({ error: "Unknown product" }, { status: 400 });
   const db = await getDb();
 
   if (b.action === "seen") {
@@ -228,7 +234,7 @@ export async function POST(req: NextRequest) {
           message: text,
           status: "sent",
           messageId,
-          product: "hrms",
+          product,
           timestamp: now,
           createdAt: now,
           updatedAt: now,
@@ -275,6 +281,7 @@ export async function POST(req: NextRequest) {
     const ins = await db
       .collection(CAMPAIGNS)
       .insertOne({
+        product,
         name,
         kind,
         templateName: templateName ?? null,
@@ -351,7 +358,7 @@ export async function POST(req: NextRequest) {
             status: "sent",
             messageId,
             campaignId,
-            product: "hrms",
+            product,
             timestamp: new Date(),
             createdAt: new Date(),
             updatedAt: new Date(),
@@ -382,7 +389,7 @@ export async function POST(req: NextRequest) {
     for (const r of recipients) {
       if (!/^\S+@\S+\.\S+$/.test(String(r.email ?? ""))) { skipped++; continue; }
       const vars: Record<string, string> = { name: r.name ?? "", company: r.name ?? "", plan: r.plan ?? "", validTill: r.validTill ?? "", status: r.status ?? "", email: r.email };
-      const html = `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto"><div style="background:#024BAB;color:#fff;padding:16px 20px;font-weight:bold">Nest HR</div><div style="padding:20px;font-size:15px;line-height:1.6;color:#222">${esc(fill(body, vars)).replace(/\n/g, "<br>")}</div><div style="padding:12px 20px;font-size:12px;color:#888">Pixelate Nest · Reply to this email if you no longer wish to receive updates.</div></div>`;
+      const html = `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto"><div style="background:#024BAB;color:#fff;padding:16px 20px;font-weight:bold">${label}</div><div style="padding:20px;font-size:15px;line-height:1.6;color:#222">${esc(fill(body, vars)).replace(/\n/g, "<br>")}</div><div style="padding:12px 20px;font-size:12px;color:#888">Pixelate Nest · Reply to this email if you no longer wish to receive updates.</div></div>`;
       try {
         await mail.sendMail({ from: `Pixelate Nest <${EMAIL}>`, to: r.email, subject: fill(subject, vars), html });
         sent++;
@@ -392,7 +399,7 @@ export async function POST(req: NextRequest) {
       await new Promise((ok) => setTimeout(ok, 300));
     }
     // ponytail: Gmail caps ~500 mails/day; switch to a transactional provider (SES/Resend) for bigger volume.
-    await db.collection(CAMPAIGNS).insertOne({ name, kind: "email", channel: "email", templateName: null, text: subject, createdAt: new Date(), createdBy: (auth.decoded as any)?.email ?? null, total: sent, skipped, failed, phones: [] } as any);
+    await db.collection(CAMPAIGNS).insertOne({ product, name, kind: "email", channel: "email", templateName: null, text: subject, createdAt: new Date(), createdBy: (auth.decoded as any)?.email ?? null, total: sent, skipped, failed, phones: [] } as any);
     return NextResponse.json({ success: true, sent, failed, skipped, errors });
   }
 

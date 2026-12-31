@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
 import { BLUE, ORANGE, TrendChart } from "@/components/trend-chart";
+import { CardGridSkeleton } from "@/components/ui/skeletons";
 
 type History = { points: { t: number; cpu: number; ram: number | null; netGBday: number }[]; disk: { date: string; usedGB: number }[] };
 const short = (v: string | number) => new Date(v).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short" });
@@ -18,7 +19,7 @@ export function UsageHistory({ vmid }: { vmid: number }) {
   }, [vmid]);
 
   if (error) return <p role="alert" className="font-bold text-red-700">{error}</p>;
-  if (!data) return <p className="py-12 text-center text-muted-foreground">Loading…</p>;
+  if (!data) return <CardGridSkeleton count={3} />;
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div>

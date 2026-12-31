@@ -1,0 +1,17 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/nest-transport/layout,_N_T_/(crm)/nest-transport/offers/layout,_N_T_/(crm)/nest-transport/offers/page,_N_T_/nest-transport/offers"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGNybSk/nest-transport/offers/__PAGE__",
+    "/!KGNybSk/nest-transport/offers",
+    "/!KGNybSk/nest-transport",
+    "/!KGNybSk",
+    "/_index",
+    "/_head"
+  ]
+}

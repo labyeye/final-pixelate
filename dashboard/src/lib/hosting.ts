@@ -4,7 +4,7 @@ import * as svc from "@/lib/services";
 import { writeAuditLog } from "@/lib/audit";
 import { getInvoicePaymentSummary, invoiceStatus } from "@/lib/invoice-payments";
 import { loadInfra } from "@/lib/proxmox";
-import { CYCLES, NO_SERVER_ID, addMonths, hasServer, planState, todayIST, type HostingBill, type VpsPlan } from "@/lib/vps-plan";
+import { CYCLES, DEFAULT_PRICING, NO_SERVER_ID, addMonths, couponError, hasServer, isHostingInvoice, periodPrice, planState, todayIST, type HostingBill, type Pricing, type VpsPlan } from "@/lib/vps-plan";
 
 const GST = 18;
 /** Same name and HSN as the service in the New Invoice dialog. */
@@ -14,6 +14,33 @@ type PlanDoc = Omit<VpsPlan, "vmid"> & { _id: number; updatedAt: Date; updatedBy
 // The VM id is the _id, so a VM can never hold two plans.
 export const plans = async () => (await getDb()).collection<PlanDoc>("vps_subscriptions");
 export const diskDays = async () => (await getDb()).collection<{ _id: string; vmid: number; date: string; used: number; total: number }>("vps_disk_daily");
+
+const pricingDoc = async () => (await getDb()).collection<Pricing & { _id: string }>("vps_pricing");
+export async function getPricing(): Promise<Pricing> {
+  const doc = await (await pricingDoc()).findOne({ _id: "current" });
+  if (!doc) return DEFAULT_PRICING;
+  const { _id, ...pricing } = doc;
+  return pricing;
+}
+export const savePricing = async (p: Pricing) => (await pricingDoc()).replaceOne({ _id: "current" }, p, { upsert: true });
+
+/** The discount to store with a plan. It is fixed when the coupon is first used, so later edits of the coupon do not change it. */
+export async function redeem(id: number, plan: { coupon: string; plan: string; cycle: string; clientId: string }): Promise<number> {
+  if (!plan.coupon) return 0;
+  const col = await plans();
+  const old = id ? await col.findOne({ _id: id }) : null;
+  if (old?.coupon === plan.coupon && old.clientId === plan.clientId && old.plan === plan.plan && old.cycle === plan.cycle) return old.couponPercent ?? 0;
+  if (old?.bills?.length) throw new HostingError("A coupon only discounts the first invoice, which is already made", 400);
+  const coupon = (await getPricing()).coupons.find((c) => c.code === plan.coupon);
+  // ponytail: counted from the plans, so a removed plan frees its use; keep a redemption log if that matters
+  const [uses, others] = await Promise.all([
+    col.countDocuments({ coupon: plan.coupon, _id: { $ne: id } }),
+    col.countDocuments({ clientId: plan.clientId, _id: { $ne: id } }),
+  ]);
+  const error = couponError(coupon, { ...plan, uses, isNew: !others, today: todayIST() });
+  if (error) throw new HostingError(error, 400);
+  return coupon!.percent;
+}
 
 export class HostingError extends Error {
   constructor(message: string, public status: number) { super(message); }
@@ -71,8 +98,56 @@ export async function savePlan(vmid: number, was: number, plan: Omit<PlanDoc, "_
   return vmid;
 }
 
+const day = (d: any) => (d ? new Date(d).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }) : "");
+export type ClientInvoice = { id: string; invoiceNo: string; date: string; title: string; price: number; total: number; status: string; vmid: number | null };
+
+/** Every live hosting invoice of a customer, with the plan it is already counted on (null = none). */
+export async function hostingInvoices(clientId: string): Promise<ClientInvoice[]> {
+  if (!clientId) return [];
+  const [rows, used] = await Promise.all([
+    (await getDb()).collection("invoices").find({ clientId }).sort({ issueDate: -1 }).limit(200).toArray(),
+    (await plans()).find({ clientId }).toArray(),
+  ]);
+  const planOf = new Map(used.flatMap((p) => (p.bills ?? []).map((b) => [b.invoiceId, p._id] as const)));
+  return rows.filter((i: any) => isHostingInvoice(i) && !["CANCELLED", "DELETED"].includes(invoiceStatus(i))).map((i: any) => ({
+    id: String(i._id), invoiceNo: String(i.invoiceNo ?? ""), date: day(i.issueDate ?? i.createdAt),
+    title: String(i.title || i.lineItems?.[0]?.description || "Invoice"), price: Number(i.amount) || 0,
+    total: getInvoicePaymentSummary(i).total, status: invoiceStatus(i),
+    vmid: planOf.get(String(i._id)) ?? (typeof i.hostingVmid === "number" ? i.hostingVmid : null),
+  }));
+}
+
+/** Customers who were invoiced for hosting by hand and have no plan yet, newest invoice first. */
+export async function invoicedWithoutPlan() {
+  const withPlan = new Set((await (await plans()).find().toArray()).map((p) => p.clientId));
+  const rows = await (await getDb()).collection("invoices").find({ clientId: { $nin: ["", null, ...withPlan] } }).sort({ issueDate: -1 }).limit(5000).toArray();
+  const found = new Map<string, { clientId: string; clientName: string; invoiceNo: string; date: string; title: string; total: number; status: string; count: number }>();
+  for (const i of rows as any[]) {
+    if (!isHostingInvoice(i) || ["CANCELLED", "DELETED"].includes(invoiceStatus(i))) continue;
+    const seen = found.get(i.clientId);
+    if (seen) seen.count++;
+    else found.set(i.clientId, { clientId: i.clientId, clientName: i.clientName || "", invoiceNo: String(i.invoiceNo ?? ""), date: day(i.issueDate ?? i.createdAt), title: String(i.title || i.lineItems?.[0]?.description || ""), total: getInvoicePaymentSummary(i).total, status: invoiceStatus(i), count: 1 });
+  }
+  return [...found.values()];
+}
+
+/** Count an existing invoice as the period starting on `from`. No new invoice is made and validity moves forward. */
+export async function linkInvoice(vmid: number, invoiceId: string, from: string) {
+  const col = await plans();
+  const plan = await col.findOne({ _id: vmid });
+  if (!plan) throw new HostingError("This plan was not found", 404);
+  const invoice = (await hostingInvoices(plan.clientId)).find((i) => i.id === invoiceId);
+  if (!invoice) throw new HostingError("That invoice is not a hosting invoice of this customer", 400);
+  if (plan.bills?.some((b) => b.invoiceId === invoiceId) || (invoice.vmid !== null && invoice.vmid !== vmid)) throw new HostingError("This invoice is already counted", 409);
+  if (plan.bills?.some((b) => b.from === from)) throw new HostingError("A period starting on that date already has an invoice", 409);
+  const to = addMonths(from, CYCLES[plan.cycle]);
+  const bill: HostingBill = { from, to, due: invoice.date || from, price: invoice.price, invoiceId, invoiceNo: invoice.invoiceNo };
+  await col.updateOne({ _id: vmid }, { $push: { bills: bill }, $set: { renewsOn: to > plan.renewsOn ? to : plan.renewsOn } });
+  return bill;
+}
+
 /** Invoice the period that starts on `from`, which must still be the plan's next bill date. */
-export async function billPlan(vmid: number, from: string, by: { createdBy: string; createdByName: string }) {
+export async function billPlan(vmid: number, from: string, by: { createdBy: string; createdByName: string }, force = false) {
   const col = await plans();
   const plan = await col.findOne({ _id: vmid });
   if (!plan) throw new HostingError("This VM has no plan", 404);
@@ -84,8 +159,13 @@ export async function billPlan(vmid: number, from: string, by: { createdBy: stri
   if (done) throw new HostingError(`Already on invoice ${done.invoiceNo}`, 409);
 
   const today = todayIST();
+  // A hand-made invoice from the current period onwards that no plan counts yet may be for this very period.
+  const since = addMonths(from, -CYCLES[plan.cycle]);
+  const loose = force ? undefined : (await hostingInvoices(plan.clientId)).find((i) => i.vmid === null && i.date >= since);
+  if (loose) throw new HostingError(`Invoice ${loose.invoiceNo} of ${loose.date} already bills this customer for hosting. Link it on the plan's page instead.`, 412);
   const to = addMonths(from, CYCLES[plan.cycle]);
-  const bill: HostingBill = { from, to, due: from > today ? from : today, price: plan.price };
+  const price = periodPrice(plan, !plan.bills?.some((b) => b.from !== from));
+  const bill: HostingBill = { from, to, due: from > today ? from : today, price };
   await col.updateOne({ _id: vmid, renewsOn: from }, { $pull: { bills: { from } } }); // left by a cancelled invoice
   // Move the date first: this write is what stops a second run from making a second invoice.
   const claim = await col.updateOne({ _id: vmid, renewsOn: from, "bills.from": { $ne: from } }, { $set: { renewsOn: to }, $push: { bills: bill } });
@@ -104,13 +184,13 @@ export async function billPlan(vmid: number, from: string, by: { createdBy: stri
       clientPin: client.pin || "",
       clientGst: client.gst || client.gstin || client.gstNumber || "",
       title,
-      lineItems: [{ description, hsnCode: SERVICE.hsnCode, quantity: 1, price: plan.price, unit: "Plan", discount: 0, amount: plan.price }],
-      amount: plan.price,
+      lineItems: [{ description, hsnCode: SERVICE.hsnCode, quantity: 1, price, unit: "Plan", discount: 0, amount: price }],
+      amount: price,
       discount: 0,
       hsnCode: SERVICE.hsnCode,
       applyGst: true,
       gstPercent: GST,
-      tax: Math.round(plan.price * GST) / 100,
+      tax: Math.round(price * GST) / 100,
       status: "DUE",
       issueDate: new Date(),
       dueDate: bill.due,

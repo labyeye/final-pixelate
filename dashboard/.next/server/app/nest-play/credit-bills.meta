@@ -1,0 +1,17 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/(crm)/layout,_N_T_/(crm)/nest-play/layout,_N_T_/(crm)/nest-play/credit-bills/layout,_N_T_/(crm)/nest-play/credit-bills/page,_N_T_/nest-play/credit-bills"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/!KGNybSk/nest-play/credit-bills/__PAGE__",
+    "/!KGNybSk/nest-play/credit-bills",
+    "/!KGNybSk/nest-play",
+    "/!KGNybSk",
+    "/_index",
+    "/_head"
+  ]
+}

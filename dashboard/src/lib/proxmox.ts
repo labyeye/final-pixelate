@@ -68,7 +68,14 @@ export function sumFilesystems(list: any[]) {
   return total ? { used, total } : null;
 }
 
-type RrdPoint = { time: number; cpu?: number; mem?: number; maxmem?: number; netin?: number; netout?: number };
+type RrdPoint = {
+  time: number; cpu?: number; mem?: number; maxmem?: number; netin?: number; netout?: number; diskread?: number; diskwrite?: number;
+  // hosts only
+  iowait?: number; loadavg?: number; memused?: number; memtotal?: number; swapused?: number; swaptotal?: number; rootused?: number; roottotal?: number;
+};
+
+export const TIMEFRAMES = ["hour", "day", "week", "month", "year"] as const;
+export type Timeframe = (typeof TIMEFRAMES)[number];
 
 /** Proxmox stores network as bytes per second; turn the points after `since` (seconds) back into bytes. */
 export function sumTransfer(points: RrdPoint[], since: number) {
@@ -81,19 +88,34 @@ const monthStart = () => Date.parse(`${new Date().toLocaleDateString("en-CA", { 
 
 // ponytail: on Proxmox 8 the monthly graph has one point per 12 hours, so today's traffic shows up late.
 // Count netin/netout ourselves every hour if a customer is ever billed for extra data.
-const rrdMonth = (base: string): Promise<RrdPoint[]> =>
-  get(`${base}/rrddata?timeframe=month&cf=AVERAGE`).then((l: RrdPoint[]) => (l ?? []).sort((a, b) => a.time - b.time));
+const rrd = (base: string, timeframe: Timeframe = "month"): Promise<RrdPoint[]> =>
+  get(`${base}/rrddata?timeframe=${timeframe}&cf=AVERAGE`).then((l: RrdPoint[]) => (l ?? []).sort((a, b) => a.time - b.time));
 
-/** Last month of CPU, RAM and network of one VM, kept by Proxmox itself. */
-export async function loadHistory(vmid: number) {
+const round = (v: number) => Math.round(v * 100) / 100;
+const percent = (used?: number, total?: number) => (total ? round(((used ?? 0) / total) * 100) : null);
+
+/** Graph points kept by Proxmox itself. Percentages, KB/s for traffic and disk, netGBday for the month view. */
+export const toPoints = (points: RrdPoint[]) => points.filter((p) => p.cpu !== undefined).map((p) => ({
+  t: p.time * 1000, cpu: round((p.cpu ?? 0) * 100),
+  ram: percent(p.mem ?? p.memused, p.maxmem ?? p.memtotal),
+  netIn: round((p.netin ?? 0) / 1024), netOut: round((p.netout ?? 0) / 1024),
+  netGBday: round((((p.netin ?? 0) + (p.netout ?? 0)) * 86400) / 1024 ** 3),
+  diskRead: round((p.diskread ?? 0) / 1024), diskWrite: round((p.diskwrite ?? 0) / 1024),
+  iowait: p.iowait === undefined ? null : round(p.iowait * 100),
+  load: p.loadavg === undefined ? null : round(p.loadavg),
+  swap: percent(p.swapused, p.swaptotal), root: percent(p.rootused, p.roottotal),
+}));
+export type Point = ReturnType<typeof toPoints>[number];
+
+export async function loadHistory(vmid: number, timeframe: Timeframe = "month") {
   const g = (await loadInfra()).guests.find((x) => x.vmid === vmid);
-  if (!g) return null;
-  const points = await rrdMonth(`/nodes/${encodeURIComponent(g.node)}/${g.type}/${vmid}`);
-  return points.filter((p) => p.cpu !== undefined).map((p) => ({
-    t: p.time * 1000, cpu: Math.round((p.cpu ?? 0) * 1000) / 10,
-    ram: p.maxmem ? Math.round(((p.mem ?? 0) / p.maxmem) * 1000) / 10 : null,
-    netGBday: Math.round((((p.netin ?? 0) + (p.netout ?? 0)) * 86400) / 1024 ** 3 * 100) / 100,
-  }));
+  return g ? toPoints(await rrd(`/nodes/${encodeURIComponent(g.node)}/${g.type}/${vmid}`, timeframe)) : null;
+}
+
+export async function loadNodeHistory(name: string, timeframe: Timeframe) {
+  // only a node the cluster lists, so the name can never be another path
+  if (!(await loadInfra()).nodes.some((n) => n.name === name)) return null;
+  return toPoints(await rrd(`/nodes/${encodeURIComponent(name)}`, timeframe));
 }
 
 async function fetchInfra() {
@@ -162,9 +184,9 @@ async function fetchInfra() {
   const guests: Guest[] = await Promise.all(
     resources.filter((r) => (r.type === "qemu" || r.type === "lxc") && !r.template).map(async (r) => {
       const base = `/nodes/${encodeURIComponent(r.node)}/${r.type}/${r.vmid}`;
-      const [cfg, rrd] = await Promise.all([
+      const [cfg, month] = await Promise.all([
         soft(`${r.name ?? r.vmid} config`, get(`${base}/config`)),
-        soft(`${r.name ?? r.vmid} monthly data`, rrdMonth(base)),
+        soft(`${r.name ?? r.vmid} monthly data`, rrd(base)),
       ]);
       const config = cfg ?? {};
       const disks = parseDisks(config);
@@ -190,7 +212,7 @@ async function fetchInfra() {
         cpu: r.cpu ?? 0, cores: r.maxcpu ?? 0, mem: r.mem ?? 0, maxmem: r.maxmem ?? 0, netin: r.netin ?? 0, netout: r.netout ?? 0,
         disks, diskTotal: disks.reduce((t, d) => t + d.size, 0),
         diskUsed: fs?.used ?? null, diskFsTotal: fs?.total ?? null, diskNote: note,
-        netMonth: rrd && sumTransfer(rrd, monthStart()),
+        netMonth: month && sumTransfer(month, monthStart()),
         ips, onboot: !!Number(config.onboot ?? 0),
         inBackupJob: notCovered ? !notCovered.has(r.vmid) : null,
         backups: backups && backups.filter((b) => b.vmid === r.vmid),

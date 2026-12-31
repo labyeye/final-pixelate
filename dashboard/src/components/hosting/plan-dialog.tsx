@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { askConfirm } from "@/lib/action-flow";
 import { apiFetch } from "@/lib/api-fetch";
-import { CYCLES, hasServer, type VpsPlan } from "@/lib/vps-plan";
+import { CYCLES, DEFAULT_PRICING, hasServer, type PackageCycle, type Pricing, type VpsPlan } from "@/lib/vps-plan";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -11,13 +11,13 @@ import { Textarea } from "@/components/ui/textarea";
 
 type Client = { _id?: string; id?: string; name?: string; businessName?: string };
 type Vm = { vmid: number; name: string };
-const NUMBERS = ["price", "vcpu", "ramGB", "diskGB", "transferGB"] as const;
+const NUMBERS = ["price", "introPrice", "vcpu", "ramGB", "diskGB", "transferGB"] as const;
 const LIMITS = [["vcpu", "vCPU", "1"], ["ramGB", "RAM (GB)", "0.5"], ["diskGB", "Disk (GB)", "1"], ["transferGB", "Data / month (GB)", "1"]] as const;
 const SELECT = "mt-1 h-10 w-full border-2 border-black bg-white px-2 font-normal";
 
 /** `vm` = the VM to edit; leave it out to choose one of `free` (VMs without a plan), or none yet. */
-export function PlanDialog({ vm, plan, free = [], known = [], onClose, onSaved }: {
-  vm?: Vm; plan?: VpsPlan; free?: Vm[]; known?: string[]; onClose: () => void; onSaved: (vmid?: number) => void;
+export function PlanDialog({ vm, plan, client, free = [], known = [], onClose, onSaved }: {
+  vm?: Vm; plan?: VpsPlan; client?: { id: string; name: string }; free?: Vm[]; known?: string[]; onClose: () => void; onSaved: (vmid?: number) => void;
 }) {
   const [clients, setClients] = useState<Client[]>([]);
   // The server can be chosen for a new plan and for one that has none yet.
@@ -25,12 +25,25 @@ export function PlanDialog({ vm, plan, free = [], known = [], onClose, onSaved }
   const [target, setTarget] = useState(choose ? undefined : vm);
   const [name, setName] = useState(plan?.vmName ?? "");
   const [form, setForm] = useState({
-    clientId: plan?.clientId ?? "", clientName: plan?.clientName ?? "", plan: plan?.plan ?? "", price: plan ? String(plan.price) : "",
-    cycle: plan?.cycle ?? ("monthly" as VpsPlan["cycle"]), renewsOn: plan?.renewsOn ?? "", startedOn: plan?.startedOn ?? "", website: plan?.website ?? "", notes: plan?.notes ?? "", autoInvoice: plan?.autoInvoice ?? false,
+    clientId: plan?.clientId ?? client?.id ?? "", clientName: plan?.clientName ?? client?.name ?? "", plan: plan?.plan ?? "", price: plan ? String(plan.price) : "",
+    cycle: plan?.cycle ?? ("monthly" as VpsPlan["cycle"]), renewsOn: plan?.renewsOn ?? "", startedOn: plan?.startedOn ?? "", website: plan?.website ?? "", notes: plan?.notes ?? "", introPrice: String(plan?.introPrice || ""), coupon: plan?.coupon ?? "", autoInvoice: plan?.autoInvoice ?? false,
     vcpu: String(plan?.vcpu || ""), ramGB: String(plan?.ramGB || ""), diskGB: String(plan?.diskGB || ""), transferGB: String(plan?.transferGB || ""),
   });
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+
+  const [pricing, setPricing] = useState<Pricing>(DEFAULT_PRICING);
+  useEffect(() => {
+    apiFetch("/api/hosting/pricing").then((r) => (r.ok ? r.json() : Promise.reject())).then(setPricing).catch(() => setError("Could not load the package prices"));
+  }, []);
+  /** A catalog plan and cycle fill in the prices; they can still be edited after. */
+  const pick = (plan: string, cycle: VpsPlan["cycle"]) => setForm((f) => {
+    const found = pricing.plans.find((p) => p.name === plan);
+    const first = found?.price[cycle as PackageCycle];
+    if (!found || !first) return { ...f, plan, cycle };
+    const renewal = found.renewal[cycle as PackageCycle] || first;
+    return { ...f, plan, cycle, price: String(renewal), introPrice: renewal === first ? "" : String(first) };
+  });
 
   useEffect(() => {
     apiFetch("/api/clients?slim=1").then((r) => (r.ok ? r.json() : Promise.reject())).then(setClients).catch(() => setError("Could not load the customers"));
@@ -82,6 +95,20 @@ export function PlanDialog({ vm, plan, free = [], known = [], onClose, onSaved }
               {clients.map((c) => <option key={String(c._id ?? c.id)} value={String(c._id ?? c.id)}>{c.businessName || c.name}</option>)}
             </select>
           </label>
+          <fieldset>
+            <legend className="font-bold">VPS package <span className="font-normal text-muted-foreground">(or type your own below)</span></legend>
+            <div className="mt-1 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {pricing.plans.map((p) => {
+                const cycle = p.price[form.cycle as PackageCycle] ? form.cycle : "monthly";
+                return (
+                  <button key={p.name} type="button" aria-pressed={form.plan === p.name} onClick={() => pick(p.name, cycle)}
+                    className={`border-2 border-black p-2 text-left ${form.plan === p.name ? "bg-black text-white" : "bg-white"}`}>
+                    <b className="block">{p.name}</b>₹{p.price[cycle as PackageCycle].toLocaleString("en-IN")}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
           <label className="block font-bold">Plan name
             <Input required maxLength={100} list="vps-plans" placeholder="VPS Basic" value={form.plan} onChange={(e) => setForm({ ...form, plan: e.target.value })} />
             <datalist id="vps-plans">{[...new Set(known)].map((p) => <option key={p} value={p} />)}</datalist>
@@ -100,7 +127,12 @@ export function PlanDialog({ vm, plan, free = [], known = [], onClose, onSaved }
           <div className="grid items-end gap-3 sm:grid-cols-2">
             <label className="block font-bold">Price before GST (₹)<Input required type="number" min={0} step="0.01" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} /></label>
             <label className="block font-bold">Billed
-              <select value={form.cycle} onChange={(e) => setForm({ ...form, cycle: e.target.value as VpsPlan["cycle"] })} className={SELECT.replace("mt-1 ", "")}>{Object.keys(CYCLES).map((c) => <option key={c}>{c}</option>)}</select>
+              <select value={form.cycle} onChange={(e) => pick(form.plan, e.target.value as VpsPlan["cycle"])} className={SELECT.replace("mt-1 ", "")}>{Object.keys(CYCLES).map((c) => <option key={c}>{c}</option>)}</select>
+            </label>
+            <label className="block font-bold">First invoice price (₹)<Input type="number" min={0} step="0.01" placeholder="Same as price" value={form.introPrice} onChange={(e) => setForm({ ...form, introPrice: e.target.value })} /></label>
+            <label className="block font-bold">Coupon (first invoice)
+              <Input list="vps-coupons" maxLength={30} value={form.coupon} onChange={(e) => setForm({ ...form, coupon: e.target.value.toUpperCase() })} />
+              <datalist id="vps-coupons">{pricing.coupons.filter((c) => c.active).map((c) => <option key={c.code} value={c.code}>{c.percent}% off</option>)}</datalist>
             </label>
             <label className="block font-bold">Customer since<Input type="date" value={form.startedOn} onChange={(e) => setForm({ ...form, startedOn: e.target.value })} /></label>
             <label className="block font-bold">Next bill date<Input required type="date" value={form.renewsOn} onChange={(e) => setForm({ ...form, renewsOn: e.target.value })} /></label>

@@ -20,6 +20,7 @@ export const HEALTH: Record<string, HealthSpec> = {
   gym: { label: "Nest Gym", tenants: "tenants", owner: "tenantId", records: { col: "members", label: "Members" }, marks: { col: "memberattendances", person: "memberId" } },
   play: { label: "Nest Academy", tenants: "companies", owner: "company", records: { col: "students", label: "Students" }, marks: { col: "studentattendances", person: "student" } },
   care: { label: "Nest Doc", tenants: "tenants", owner: "tenantId", records: { col: "patients", label: "Patients" } },
+  transport: { label: "Nest Transport", tenants: "organizations", owner: "organization", records: { col: "vehicles", label: "Vehicles" } },
 };
 
 const DAY = 86_400_000;
@@ -104,7 +105,7 @@ export function summarize(
 export type AccountHealth = ReturnType<typeof summarize>[number];
 
 export async function loadHealth(db: Db, spec: HealthSpec) {
-  const only = { projection: { [spec.owner]: 1, status: 1, phone: 1, lastLogin: 1, createdAt: 1, updatedAt: 1 } };
+  const only = { projection: { [spec.owner]: 1, status: 1, phone: 1, lastLogin: 1, lastLoginAt: 1, createdAt: 1, updatedAt: 1 } };
   const [tenants, users, records, marks, seen] = await Promise.all([
     db.collection(spec.tenants).find({}, { projection: { name: 1, email: 1, phone: 1, "contact.phone": 1, ownerUser: 1, createdBy: 1, status: 1, lastLogin: 1, createdAt: 1 } }).toArray(),
     db.collection("users").find({}, only).toArray(),
@@ -128,5 +129,6 @@ export async function loadHealth(db: Db, spec: HealthSpec) {
       .aggregate<{ _id: any; last: Date }>([{ $match: { platform: { $in: ["web", "app"] }, type: "page", tenantId: { $type: "string" } } }, { $group: { _id: "$tenantId", last: { $max: "$ts" } } }], { allowDiskUse: true })
       .toArray(),
   ]);
+  for (const u of users) u.lastLogin ??= u.lastLoginAt; // Nest Transport's name for it
   return summarize(spec, { tenants, users, records, marks: marks.map((m) => ({ person: m._id, last: m.last })), seen: seen.map((s) => ({ tenant: s._id, last: s.last })) });
 }
