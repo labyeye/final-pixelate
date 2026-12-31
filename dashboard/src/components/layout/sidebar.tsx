@@ -51,6 +51,8 @@ export function Sidebar() {
   const userAllowedPages =
     user.allowedPages !== undefined ? user.allowedPages : defaultStaffAllowed;
 
+  let section: string | undefined;
+
   return (
     <aside className="hidden md:flex md:w-60 lg:w-[15.5rem] flex-col fixed inset-y-0 z-10 border-r-2 border-black bg-white font-headline">
       <div className="h-16 flex items-center px-4 gap-3 border-b-2 border-black shrink-0">
@@ -118,8 +120,11 @@ export function Sidebar() {
               const active = filteredItems.some((i) => pathname === i.href || pathname.startsWith(i.href + "/"));
               // first group and the group holding the current page start open; everything else folded
               const isOpen = term ? true : open[group.title] ?? (gi === 0 || active);
+              const heading = group.section !== section ? group.section : undefined;
+              section = group.section;
               return (
                 <div key={group.title} className="animate-nav-in" style={{ animationDelay: `${gi * 30}ms` }}>
+                  {heading && <p className="mt-3 mb-1 border-t-2 border-black px-2 pt-3 text-xs font-black">{heading}</p>}
                   <button
                     onClick={() => toggle(group.title, isOpen)}
                     className="flex w-full items-center justify-between px-2 h-8 text-xs font-bold text-gray-500 tracking-wide hover:text-black transition-colors"

@@ -109,6 +109,8 @@ interface FlatPayment {
   invoiceTotal: number;
   balanceDue: number;
   invoiceStatus: string;
+  invoice: any;
+  client?: any;
 }
 
 export default function PaymentsPage() {
@@ -233,6 +235,8 @@ export default function PaymentsPage() {
           invoiceTotal: total,
           balanceDue: balance,
           invoiceStatus: (inv.status || "PENDING").toUpperCase(),
+          invoice: inv,
+          client: paymentClient,
         });
       });
     });
@@ -490,6 +494,8 @@ export default function PaymentsPage() {
             invoiceTotal: payment.invoiceTotal,
             balanceDue: payment.balanceDue,
             invoiceStatus: payment.invoiceStatus,
+            invoice: payment.invoice,
+            client: payment.client,
           }}
         />,
       ).toBlob();
@@ -547,6 +553,8 @@ export default function PaymentsPage() {
             invoiceTotal: payment.invoiceTotal,
             balanceDue: payment.balanceDue,
             invoiceStatus: payment.invoiceStatus,
+            invoice: payment.invoice,
+            client: payment.client,
           }}
         />,
       ).toBlob();

@@ -9,6 +9,7 @@ import {
 } from "@react-pdf/renderer";
 import logo from "../../assets/images/Logo_Color_Name_Large.png";
 import sign from "../../assets/images/sign.png";
+import { getInvoicePaymentSummary } from "@/lib/invoice-payments";
 const signsrc = typeof sign === "string" ? sign : sign.src;
 const S = StyleSheet.create({
   page: {
@@ -352,26 +353,40 @@ function numToWords(n: number): string {
   return res + " Only";
 }
 
+export interface ReceiptInfo {
+  receiptNo: string;
+  amount: number;
+  paymentDate: string;
+  paymentMode: string;
+  transactionRef?: string;
+}
+
+/** The tax invoice. With `receipt` the same sheet prints as the payment receipt for one payment on that invoice. */
 export function InvoicePDFDocument({
   invoice,
   client,
+  receipt,
 }: {
   invoice: any;
   client?: any;
+  receipt?: ReceiptInfo;
 }) {
   const items = getItems(invoice);
   const selectedHsnCode = String(invoice?.hsnCode || "998314");
 
-  const subtotal = items.reduce((s: number, it: any) => {
+  // a receipt states what is on the books (saved amount, tax and payments), not a fresh 18% calculation
+  const books = receipt ? getInvoicePaymentSummary(invoice) : null;
+  const itemsTotal = items.reduce((s: number, it: any) => {
     const qty = Number(it?.quantity ?? it?.qty ?? 1);
     const rate = Number(it?.price ?? it?.unitPrice ?? it?.amount ?? 0);
     return s + qty * rate;
   }, 0);
 
+  const subtotal = books ? Number(invoice?.amount || 0) : itemsTotal;
   const discount = Number(invoice?.discount ?? 0) || 0;
   const taxable = Math.max(0, subtotal - discount);
-  const gstPct = 18;
-  const taxAmt = (taxable * gstPct) / 100;
+  const gstPct = (receipt && Number(invoice?.gstPercent)) || 18;
+  const taxAmt = books ? books.total - taxable : (taxable * gstPct) / 100;
 
   const normalizedClientState = String(
     client?.state ?? invoice?.clientState ?? "",
@@ -385,8 +400,10 @@ export function InvoicePDFDocument({
   const igst = isInterState ? taxAmt : 0;
 
   const total = taxable + taxAmt;
-  const paidAmount = Number(invoice?.paidAmount ?? invoice?.paid ?? 0) || 0;
-  const balance = total - paidAmount;
+  const paidAmount = books
+    ? books.paid
+    : Number(invoice?.paidAmount ?? invoice?.paid ?? 0) || 0;
+  const balance = books ? books.due : total - paidAmount;
 
   const clientName =
     client?.name || invoice?.clientName || invoice?.client || "—";
@@ -420,7 +437,9 @@ export function InvoicePDFDocument({
         <View style={S.outerBorder}>
           {}
           <View style={S.titleBar}>
-            <Text style={S.titleText}>TAX INVOICE</Text>
+            <Text style={S.titleText}>
+              {receipt ? "PAYMENT RECEIPT" : "TAX INVOICE"}
+            </Text>
             <Text style={S.originalCopy}>Original for Recipient</Text>
           </View>
 
@@ -453,18 +472,36 @@ export function InvoicePDFDocument({
             </View>
 
             <View style={S.metaBlock}>
+              {receipt ? (
+                <>
+                  <View style={S.metaRow}>
+                    <Text style={S.metaLabel}>Receipt No.</Text>
+                    <Text style={S.metaValue}>: {receipt.receiptNo}</Text>
+                  </View>
+                  <View style={S.metaRow}>
+                    <Text style={S.metaLabel}>Receipt Date</Text>
+                    <Text style={S.metaValue}>
+                      : {fmtDate(receipt.paymentDate)}
+                    </Text>
+                  </View>
+                </>
+              ) : null}
               <View style={S.metaRow}>
                 <Text style={S.metaLabel}>Invoice No.</Text>
                 <Text style={S.metaValue}>: {invNo}</Text>
               </View>
-              <View style={S.metaRow}>
-                <Text style={S.metaLabel}>Invoice Date</Text>
-                <Text style={S.metaValue}>: {invDate}</Text>
-              </View>
-              <View style={S.metaRow}>
-                <Text style={S.metaLabel}>Due Date</Text>
-                <Text style={S.metaValue}>: {dueDate}</Text>
-              </View>
+              {receipt && !invoice?.createdAt ? null : (
+                <View style={S.metaRow}>
+                  <Text style={S.metaLabel}>Invoice Date</Text>
+                  <Text style={S.metaValue}>: {invDate}</Text>
+                </View>
+              )}
+              {receipt ? null : (
+                <View style={S.metaRow}>
+                  <Text style={S.metaLabel}>Due Date</Text>
+                  <Text style={S.metaValue}>: {dueDate}</Text>
+                </View>
+              )}
               {invoice?.poNumber ? (
                 <View style={S.metaRow}>
                   <Text style={S.metaLabel}>PO / Ref No.</Text>
@@ -479,7 +516,7 @@ export function InvoicePDFDocument({
           </View>
           <View style={S.partyRow}>
             <View style={S.partyBlock}>
-              <Text style={S.partyLabel}>Bill To</Text>
+              <Text style={S.partyLabel}>{receipt ? "Received From" : "Bill To"}</Text>
               <Text style={S.partyName}>{clientName}</Text>
               {fullAddress ? (
                 <Text style={S.partyLine}>{fullAddress}</Text>
@@ -496,6 +533,22 @@ export function InvoicePDFDocument({
                 </Text>
               ) : null}
             </View>
+            {receipt ? (
+              <View style={S.partyBlockRight}>
+                <Text style={S.partyLabel}>Payment Details</Text>
+                <Text style={S.partyName}>{fmt(receipt.amount)}</Text>
+                <Text style={S.partyLine}>Mode: {receipt.paymentMode}</Text>
+                <Text style={S.partyLine}>
+                  Payment Date: {fmtDate(receipt.paymentDate)}
+                </Text>
+                <Text style={S.partyLine}>
+                  Reference / Remarks: {receipt.transactionRef || "—"}
+                </Text>
+                {invoice?.projectTitle ? (
+                  <Text style={S.partyLine}>Project: {invoice.projectTitle}</Text>
+                ) : null}
+              </View>
+            ) : null}
           </View>
 
           {}
@@ -566,9 +619,11 @@ export function InvoicePDFDocument({
 
           {}
           <View style={S.amountWords}>
-            <Text style={S.amountWordsLabel}>Amount in Words:</Text>
+            <Text style={S.amountWordsLabel}>
+              {receipt ? "Amount Received in Words:" : "Amount in Words:"}
+            </Text>
             <Text style={S.amountWordsValue}>
-              {numToWords(Math.round(total))}
+              {numToWords(receipt ? receipt.amount : Math.round(total))}
             </Text>
           </View>
 
@@ -591,7 +646,11 @@ export function InvoicePDFDocument({
 
               <Text style={S.sectionLabel}>Terms &amp; Notes</Text>
               <Text style={S.notesText}>
-                {invoice?.notes ||
+                {receipt
+                  ? "1. This receipt is valid subject to realisation of the payment.\n" +
+                    "2. Quote the receipt number in all correspondence.\n" +
+                    "3. Total received and balance are as on the date this receipt was generated."
+                  : invoice?.notes ||
                   "1. Payment is due within 30 days of invoice date.\n" +
                     "2. Quote invoice number in all payment references.\n" +
                     "3. Goods/services remain property of Pixelate Nest until paid in full.\n" +
@@ -610,14 +669,16 @@ export function InvoicePDFDocument({
                   <Text style={S.totalValue}>{fmt(discount)}</Text>
                 </View>
               )}
-              <View style={S.totalRow}>
-                <Text style={S.totalLabel}>Taxable Amount</Text>
-                <Text style={S.totalValue}>{fmt(taxable)}</Text>
-              </View>
+              {receipt && taxAmt <= 0 ? null : (
+                <View style={S.totalRow}>
+                  <Text style={S.totalLabel}>Taxable Amount</Text>
+                  <Text style={S.totalValue}>{fmt(taxable)}</Text>
+                </View>
+              )}
               {isInterState ? (
                 igst > 0 ? (
                   <View style={S.totalRow}>
-                    <Text style={S.totalLabel}>IGST (18%)</Text>
+                    <Text style={S.totalLabel}>IGST ({gstPct}%)</Text>
                     <Text style={S.totalValue}>{fmt(igst)}</Text>
                   </View>
                 ) : null
@@ -625,13 +686,13 @@ export function InvoicePDFDocument({
                 <>
                   {cgst > 0 && (
                     <View style={S.totalRow}>
-                      <Text style={S.totalLabel}>CGST (9%)</Text>
+                      <Text style={S.totalLabel}>CGST ({gstPct / 2}%)</Text>
                       <Text style={S.totalValue}>{fmt(cgst)}</Text>
                     </View>
                   )}
                   {sgst > 0 && (
                     <View style={S.totalRow}>
-                      <Text style={S.totalLabel}>SGST (9%)</Text>
+                      <Text style={S.totalLabel}>SGST ({gstPct / 2}%)</Text>
                       <Text style={S.totalValue}>{fmt(sgst)}</Text>
                     </View>
                   )}
@@ -644,13 +705,23 @@ export function InvoicePDFDocument({
                 </>
               )}
               <View style={S.grandTotalRow}>
-                <Text style={S.grandTotalLabel}>Grand Total</Text>
+                <Text style={S.grandTotalLabel}>{receipt ? "Invoice Total" : "Grand Total"}</Text>
                 <Text style={S.grandTotalValue}>{fmt(total)}</Text>
               </View>
+              {receipt ? (
+                <View style={[S.totalRow, { backgroundColor: "#f0fdf4" }]}>
+                  <Text style={S.totalLabelBold}>Received (this receipt)</Text>
+                  <Text style={[S.totalValueBold, { color: "#16a34a" }]}>
+                    {fmt(receipt.amount)}
+                  </Text>
+                </View>
+              ) : null}
               {paidAmount > 0 && (
                 <>
                   <View style={S.totalRow}>
-                    <Text style={S.totalLabel}>(-) Amount Paid</Text>
+                    <Text style={S.totalLabel}>
+                      {receipt ? "Total Received to Date" : "(-) Amount Paid"}
+                    </Text>
                     <Text style={S.totalValue}>{fmt(paidAmount)}</Text>
                   </View>
                   <View
@@ -704,14 +775,14 @@ export function InvoicePDFDocument({
                 <Text style={S.taxColN}>{fmt(taxable)}</Text>
                 {isInterState ? (
                   <>
-                    <Text style={S.taxColN}>18%</Text>
+                    <Text style={S.taxColN}>{gstPct}%</Text>
                     <Text style={S.taxColN}>{fmt(igst)}</Text>
                   </>
                 ) : (
                   <>
-                    <Text style={S.taxColN}>9%</Text>
+                    <Text style={S.taxColN}>{gstPct / 2}%</Text>
                     <Text style={S.taxColN}>{fmt(cgst)}</Text>
-                    <Text style={S.taxColN}>9%</Text>
+                    <Text style={S.taxColN}>{gstPct / 2}%</Text>
                     <Text style={S.taxColN}>{fmt(sgst)}</Text>
                   </>
                 )}
@@ -750,9 +821,10 @@ export function InvoicePDFDocument({
             <View style={S.declarationBlock}>
               <Text style={S.sectionLabel}>Declaration</Text>
               <Text style={S.declarationText}>
-                We declare that this invoice shows the actual price of the
-                goods/services described and that all particulars are true and
-                correct.{"\n"}
+                {receipt
+                  ? "We acknowledge receipt of the payment stated above against the invoice mentioned and that all particulars are true and correct."
+                  : "We declare that this invoice shows the actual price of the goods/services described and that all particulars are true and correct."}
+                {"\n"}
                 All disputes are subject to Muzaffarpur jurisdiction only.
               </Text>
             </View>
@@ -772,8 +844,8 @@ export function InvoicePDFDocument({
           {}
           <View style={S.footerNote}>
             <Text style={S.footerNoteText}>
-              This is a computer-generated invoice and does not require a
-              physical signature.
+              This is a computer-generated {receipt ? "receipt" : "invoice"} and
+              does not require a physical signature.
             </Text>
           </View>
         </View>
