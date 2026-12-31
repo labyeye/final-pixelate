@@ -416,6 +416,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../../src/app/(crm)/hosting/pricing/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/hosting/pricing">> = Specific
+  const handler = {} as typeof import("../../../src/app/(crm)/hosting/pricing/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../../src/app/(crm)/hour-packs/page.tsx
 {
   type __IsExpected<Specific extends AppPageConfig<"/hour-packs">> = Specific
@@ -429,6 +438,33 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 {
   type __IsExpected<Specific extends AppPageConfig<"/infrastructure">> = Specific
   const handler = {} as typeof import("../../../src/app/(crm)/infrastructure/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../src/app/(crm)/infrastructure/storage/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/infrastructure/storage">> = Specific
+  const handler = {} as typeof import("../../../src/app/(crm)/infrastructure/storage/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../src/app/(crm)/infrastructure/vms/[vmid]/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/infrastructure/vms/[vmid]">> = Specific
+  const handler = {} as typeof import("../../../src/app/(crm)/infrastructure/vms/[vmid]/page.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../src/app/(crm)/infrastructure/vms/page.tsx
+{
+  type __IsExpected<Specific extends AppPageConfig<"/infrastructure/vms">> = Specific
+  const handler = {} as typeof import("../../../src/app/(crm)/infrastructure/vms/page.js")
   type __Check = __IsExpected<typeof handler>
   // @ts-ignore
   type __Unused = __Check
@@ -1892,6 +1928,24 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../../src/app/api/hosting/invoices/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/hosting/invoices">> = Specific
+  const handler = {} as typeof import("../../../src/app/api/hosting/invoices/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
+// Validate ../../../src/app/api/hosting/pricing/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/hosting/pricing">> = Specific
+  const handler = {} as typeof import("../../../src/app/api/hosting/pricing/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../../src/app/api/hour-packs/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/hour-packs">> = Specific
@@ -2612,6 +2666,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
   type __Unused = __Check
 }
 
+// Validate ../../../src/app/api/public/vps-pricing/route.ts
+{
+  type __IsExpected<Specific extends RouteHandlerConfig<"/api/public/vps-pricing">> = Specific
+  const handler = {} as typeof import("../../../src/app/api/public/vps-pricing/route.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
+
 // Validate ../../../src/app/api/quotations/[id]/convert/route.ts
 {
   type __IsExpected<Specific extends RouteHandlerConfig<"/api/quotations/[id]/convert">> = Specific
@@ -3272,6 +3335,15 @@ type RouteHandlerConfig<Route extends AppRouteHandlerRoutes = AppRouteHandlerRou
 
 
 
+
+// Validate ../../../src/app/(crm)/infrastructure/layout.tsx
+{
+  type __IsExpected<Specific extends LayoutConfig<"/infrastructure">> = Specific
+  const handler = {} as typeof import("../../../src/app/(crm)/infrastructure/layout.js")
+  type __Check = __IsExpected<typeof handler>
+  // @ts-ignore
+  type __Unused = __Check
+}
 
 // Validate ../../../src/app/(crm)/layout.tsx
 {

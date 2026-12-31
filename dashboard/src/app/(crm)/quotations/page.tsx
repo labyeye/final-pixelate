@@ -18,7 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { MoreVertical, Download, FileText, CheckCircle2, Clock, IndianRupee, Loader2, Check, X, Eye, Mail, Trash2 } from "lucide-react";
+import { MoreVertical, Download, FileText, CheckCircle2, Clock, IndianRupee, Eye, Mail, Trash2 } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import { useToast } from "@/hooks/use-toast";
@@ -44,6 +44,8 @@ import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
 import { trendOf } from "@/lib/trend";
 import { askConfirm } from "@/lib/action-flow";
+import { openSendFlow } from "@/lib/send-flow";
+import { sendQuotation } from "@/lib/send-docs";
 
 
 /** First name plus a "+N" count on one line; hover shows them all. */
@@ -182,15 +184,32 @@ export default function QuotationsPage() {
     }
   };
 
-  const sendLetter = async (quote: any, channel: "email" | "whatsapp") => {
+  const whatsappLetter = (quote: any) => {
+    const client = clientsMap[String(quote.clientId)];
+    const api = `/api/quotations/${quote._id || quote.id}/welcome-letter`;
+    openSendFlow({
+      what: "Welcome letter",
+      client: { name: client?.name || quote.clientName || "Client", phone: client?.whatsapp || client?.phone },
+      makePdf: async () => {
+        const res = await apiFetch(api);
+        if (!res.ok) throw new Error((await res.json().catch(() => null))?.error || "Could not make the letter");
+        return { blob: await res.blob(), filename: "Pixelate-Nest-Welcome-Letter.pdf" };
+      },
+      api,
+      body: { channels: ["whatsapp"] },
+      serverSide: true,
+    });
+  };
+
+  const emailLetter = async (quote: any) => {
     const res = await apiFetch(`/api/quotations/${quote._id || quote.id}/welcome-letter`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ channels: [channel] }),
+      body: JSON.stringify({ channels: ["email"] }),
     });
     const j = await res.json().catch(() => ({}));
     toast(res.ok
-      ? { title: "Welcome letter", description: `${channel}: ${j.result?.[channel]}` }
+      ? { title: "Welcome letter", description: `email: ${j.result?.email}` }
       : { title: "Letter not sent", description: j.error, variant: "destructive" });
   };
 
@@ -223,10 +242,6 @@ export default function QuotationsPage() {
 
   const [sendingEmail, setSendingEmail] = useState<string | null>(null);
 
-  // Progress modal state
-  type WaStep = "generating" | "uploading" | "sending" | "done" | "error";
-  const [waModal, setWaModal] = useState<{ open: boolean; step: WaStep; failedStep?: WaStep; error?: string }>({ open: false, step: "generating" });
-
   const generateQuotationPdf = async (quote: Quotation, _clientData: any): Promise<{ blob: Blob; base64: string; filename: string }> => {
     const quotationId = (quote as any)._id || (quote as any).id || quote.id;
     const res = await apiFetch("/api/generate-quotation-pdf", {
@@ -248,73 +263,7 @@ export default function QuotationsPage() {
     return { blob, base64, filename };
   };
 
-  const sendWhatsApp = async (quote: Quotation) => {
-    const client = clientsMap[String(quote.clientId)];
-    const phone = client?.phone || client?.whatsapp;
-    if (!phone) {
-      toast({ title: "No phone number", description: "This client has no phone number saved." });
-      return;
-    }
-
-    let activeStep: WaStep = "generating";
-    setWaModal({ open: true, step: "generating" });
-    try {
-      const clientName = client?.businessName || client?.name || (quote as any).clientName || "Client";
-      const grandTotal = quotationTotal(quote);
-
-      // Step 1 — generate PDF on server via pdf-lib
-      const { blob, filename } = await generateQuotationPdf(quote, client);
-
-      // Step 2 — upload to WhatsApp media
-      activeStep = "uploading";
-      setWaModal({ open: true, step: "uploading" });
-      const form = new FormData();
-      form.append("file", new Blob([blob], { type: "application/pdf" }), filename);
-      const uploadRes = await apiFetch("/api/upload-whatsapp-media", { more: true, method: "POST", body: form });
-      if (!uploadRes.ok) {
-        const err = await uploadRes.json().catch(() => ({}));
-        throw new Error((err as any)?.error || "Failed to upload PDF to WhatsApp");
-      }
-      const { mediaId } = await uploadRes.json();
-      if (!mediaId) throw new Error("No media_id returned from upload");
-
-      // Step 3 — send via template
-      activeStep = "sending";
-      setWaModal({ open: true, step: "sending" });
-      const rawDigits = phone.replace(/\D/g, "");
-      const normalizedPhone = phone.trim().startsWith("+")
-        ? rawDigits
-        : rawDigits.length === 10
-          ? "91" + rawDigits
-          : rawDigits;
-      const res = await apiFetch("/api/send-invoice-whatsapp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          phone: normalizedPhone,
-          clientName,
-          quotationId: String((quote as any)._id || quote.id),
-          invNo: (quote as any).quoteId || quote.id || "QUOTE",
-          amount: `Rs.${grandTotal.toLocaleString("en-IN")}`,
-          filename,
-          mediaId,
-          templateName: process.env.NEXT_PUBLIC_QUOTATION_WA_TEMPLATE || "quotation_send",
-          extraBodyParams: [
-            { type: "text", parameter_name: "project_title", text: (quote as any).title || "Project Quotation" },
-          ],
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || "WhatsApp send failed");
-
-      setWaModal({ open: true, step: "done" });
-    } catch (e: any) {
-      const msg = e?.message === "Failed to fetch"
-        ? "Could not reach the server (network error or timeout). Please try again."
-        : (e?.message || "Could not send WhatsApp message.");
-      setWaModal({ open: true, step: "error", failedStep: activeStep, error: msg });
-    }
-  };
+  const sendWhatsApp = (quote: Quotation) => sendQuotation(quote, clientsMap[String(quote.clientId)]);
 
   const sendEmail = async (quote: Quotation) => {
     const quoteId = String((quote as any)._id || (quote as any).id || "");
@@ -371,90 +320,8 @@ export default function QuotationsPage() {
     return "Unknown";
   };
 
-  const WA_STEPS: { key: WaStep; label: string }[] = [
-    { key: "generating", label: "Generating PDF" },
-    { key: "uploading",  label: "Uploading to WhatsApp" },
-    { key: "sending",    label: "Sending message" },
-    { key: "done",       label: "Sent successfully!" },
-  ];
-  const activeKey = waModal.step === "error" ? (waModal.failedStep ?? "generating") : waModal.step;
-  const waStepIndex = WA_STEPS.findIndex(s => s.key === activeKey);
-
   return (
     <div className="space-y-8 font-headline">
-
-      {/* ── WhatsApp Progress Modal ── */}
-      {waModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-          <div className="bg-white border-[3px] border-black shadow-[6px_6px_0px_#111] w-full max-w-sm mx-4 p-7">
-            <div className="flex items-center justify-between mb-6">
-              <div className="flex items-center gap-2">
-                <svg width="22" height="22" viewBox="0 0 48 48" fill="none">
-                  <circle cx="24" cy="24" r="24" fill="#25D366"/>
-                  <path d="M34.5 13.4C32 10.9 28.7 9.5 25.2 9.5c-7.3 0-13.2 5.9-13.2 13.2 0 2.3.6 4.6 1.8 6.6L12 38.5l9.4-2.5c1.9 1 4 1.6 6.2 1.6h.1c7.3 0 13.2-5.9 13.2-13.2-.1-3.5-1.5-6.8-4.4-9z" fill="white"/>
-                </svg>
-                <span className="font-bold text-[15px] tracking-wide">Sending via WhatsApp</span>
-              </div>
-              {(waModal.step === "done" || waModal.step === "error") && (
-                <button onClick={() => setWaModal({ open: false, step: "generating" })} className="text-gray-400 hover:text-black transition-colors">
-                  <X size={18} />
-                </button>
-              )}
-            </div>
-
-            <div className="space-y-3">
-              {WA_STEPS.slice(0, 3).map((s, i) => {
-                const isDone = waStepIndex > i || waModal.step === "done";
-                const isError = waModal.step === "error" && waStepIndex === i;
-                const isActive = waModal.step === s.key;
-                return (
-                  <div key={s.key} className="flex items-center gap-3">
-                    <div className={`w-7 h-7 border-[2px] flex items-center justify-center flex-shrink-0 ${
-                      isDone ? "border-black bg-black" :
-                      isError ? "border-red-600 bg-red-600" :
-                      isActive ? "border-black" : "border-gray-300"
-                    }`}>
-                      {isDone && <Check size={14} className="text-white" strokeWidth={3} />}
-                      {isError && <X size={14} className="text-white" strokeWidth={3} />}
-                      {isActive && !isError && <Loader2 size={14} className="text-black animate-spin" />}
-                    </div>
-                    <span className={`text-sm font-semibold tracking-wide ${
-                      isDone ? "text-black" :
-                      isError ? "text-red-600" :
-                      isActive ? "text-black" : "text-gray-400"
-                    }`}>{s.label}</span>
-                  </div>
-                );
-              })}
-            </div>
-
-            {waModal.step === "done" && (
-              <div className="mt-5 border-t-[2px] border-black pt-4 flex items-center gap-2">
-                <div className="w-7 h-7 border-[2px] border-black bg-black flex items-center justify-center">
-                  <Check size={14} className="text-white" strokeWidth={3} />
-                </div>
-                <span className="text-sm font-bold tracking-wide text-black">Sent successfully!</span>
-              </div>
-            )}
-
-            {waModal.step === "error" && (
-              <div className="mt-5 border-t-[2px] border-red-600 pt-4">
-                <p className="text-xs font-bold text-red-600 tracking-wide mb-1">Error</p>
-                <p className="text-sm text-red-700">{waModal.error}</p>
-              </div>
-            )}
-
-            {(waModal.step === "done" || waModal.step === "error") && (
-              <button
-                onClick={() => setWaModal({ open: false, step: "generating" })}
-                className="mt-5 w-full bg-black text-white text-xs font-bold tracking-wide py-2.5 hover:bg-gray-800 transition-colors"
-              >
-                Close
-              </button>
-            )}
-          </div>
-        </div>
-      )}
 
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -657,7 +524,6 @@ export default function QuotationsPage() {
                               icon={WhatsAppIcon}
                               label="Send on WhatsApp"
                               tone="whatsapp"
-                              disabled={waModal.open && waModal.step !== "done" && waModal.step !== "error"}
                               onClick={() => sendWhatsApp(quote)}
                             />
                           )}
@@ -673,7 +539,7 @@ export default function QuotationsPage() {
 
                           {!isClient && (
                             <>
-                                {quote.status === "APPROVED" && <QuoteMenu items={[["Create project", () => createProjectFromQuote(quote)], ["View welcome letter", () => viewLetter(quote)], ["Email welcome letter", () => sendLetter(quote, "email")], ["WhatsApp welcome letter", () => sendLetter(quote, "whatsapp")], ["Send login", () => sendLogin(quote)]]} />}
+                                {quote.status === "APPROVED" && <QuoteMenu items={[["Create project", () => createProjectFromQuote(quote)], ["View welcome letter", () => viewLetter(quote)], ["Email welcome letter", () => emailLetter(quote)], ["WhatsApp welcome letter", () => whatsappLetter(quote)], ["Send login", () => sendLogin(quote)]]} />}
                                 <RowAction icon={Trash2} label="Delete" tone="danger" onClick={async () => {
                                     const id =
                                       (quote as any)._id || (quote as any).id;
@@ -752,7 +618,8 @@ export default function QuotationsPage() {
               </div>
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2 flex-wrap">
                 <RowAction icon={Eye} label="View" onClick={() => router.push(`/quotations/${qid}/view`)} />
-                {!isClient && quote.status === "APPROVED" && <QuoteMenu items={[["Create project", () => createProjectFromQuote(quote)], ["View welcome letter", () => viewLetter(quote)], ["Email welcome letter", () => sendLetter(quote, "email")], ["WhatsApp welcome letter", () => sendLetter(quote, "whatsapp")], ["Send login", () => sendLogin(quote)]]} />}
+                {!isClient && <RowAction icon={WhatsAppIcon} label="Send on WhatsApp" tone="whatsapp" onClick={() => sendWhatsApp(quote)} />}
+                {!isClient && quote.status === "APPROVED" && <QuoteMenu items={[["Create project", () => createProjectFromQuote(quote)], ["View welcome letter", () => viewLetter(quote)], ["Email welcome letter", () => emailLetter(quote)], ["WhatsApp welcome letter", () => whatsappLetter(quote)], ["Send login", () => sendLogin(quote)]]} />}
                   {!isClient && <RowAction
                     icon={Trash2}
                     label="Delete"

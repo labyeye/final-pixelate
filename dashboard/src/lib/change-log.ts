@@ -41,6 +41,7 @@ export async function recordChange(request: Request) {
 
     let body: any = null;
     if ((request.headers.get("content-type") || "").includes("application/json")) body = await request.clone().json().catch(() => null);
+    if (body?.preview === true && /^\/api\/(send-|quotations\/[^/]+\/welcome-letter$)/.test(url.pathname)) return; // only reads the message text
 
     const before: any = isId ? await db.collection(entity.replace(/-/g, "_")).findOne({ _id: new ObjectId(recordId) }) : null;
 

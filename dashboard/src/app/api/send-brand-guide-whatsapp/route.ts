@@ -20,12 +20,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const { phone, clientName, brandName, mediaId, pdfUrl, templateName, templateLang } = body;
+  const { phone, clientName, brandName, mediaId, pdfUrl, preview } = body;
 
   const missingFields: string[] = [];
-  if (!phone) missingFields.push("phone");
+  if (!phone && !preview) missingFields.push("phone");
   if (!clientName) missingFields.push("clientName");
-  if (!mediaId && !pdfUrl) missingFields.push("mediaId or pdfUrl (one is required)");
+  if (!mediaId && !pdfUrl && !preview) missingFields.push("mediaId or pdfUrl (one is required)");
 
   if (missingFields.length) {
     return NextResponse.json(
@@ -34,8 +34,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const digits = sanitisePhone(phone);
-  if (!isValidPhone(digits)) {
+  const digits = sanitisePhone(phone || "");
+  if (!preview && !isValidPhone(digits)) {
     return NextResponse.json(
       { error: "Invalid phone number. Provide digits in E.164 format without + (e.g. 919876543210)." },
       { status: 400 },
@@ -91,6 +91,8 @@ export async function POST(req: NextRequest) {
       ],
     },
   };
+
+  if (preview) return NextResponse.json({ message: await renderTemplate(tmplName, payload.template.components[1].parameters) });
 
   const endpoint = `https://graph.facebook.com/${apiVersion}/${phoneNumberId}/messages`;
 

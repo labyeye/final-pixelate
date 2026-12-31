@@ -3,6 +3,7 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Combobox } from "@/components/ui/combobox";
 import { apiFetch } from "@/lib/api-fetch";
+import { sendQuotation } from "@/lib/send-docs";
 import { formatCurrency } from "@/lib/currency";
 import { saveProspect } from "@/lib/save-prospect";
 import { lineTotal, quotationTotal } from "@/lib/quotation-total";
@@ -330,6 +331,8 @@ export default function CreateQuotationPage() {
         status: "DRAFT",
       };
 
+      const quoteClient = client ?? clients.find((c: any) => String(c._id || c.id) === String(data.clientId));
+
       if (isEditMode && editId) {
         const res = await apiFetch(`/api/quotations/${editId}`, {
           method: "PUT",
@@ -340,11 +343,8 @@ export default function CreateQuotationPage() {
         if (!res.ok) throw new Error("Failed to update quotation");
 
         const updated = await res.json();
-        toast({
-          title: "Success",
-          description: "Quotation updated successfully",
-        });
         router.push(`/quotations/${updated._id || updated.id || editId}/view`);
+        sendQuotation({ ...payload, _id: editId, ...updated }, quoteClient, "Quotation updated");
       } else {
         const res = await apiFetch("/api/quotations", {
           method: "POST",
@@ -355,11 +355,8 @@ export default function CreateQuotationPage() {
         if (!res.ok) throw new Error("Failed to create quotation");
 
         const created = await res.json();
-        toast({
-          title: "Success",
-          description: "Quotation created successfully",
-        });
         router.push(`/quotations/${created._id || created.id}/view`);
+        sendQuotation({ ...payload, ...created }, quoteClient, "Quotation created");
       }
     } catch (error: any) {
       console.error("Error saving quotation:", error);

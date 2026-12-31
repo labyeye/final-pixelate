@@ -1454,3 +1454,19 @@ main
 :is(.app-table, .one-line) td:is([colspan], [class*="max-w-"]:not(.truncate)),
 :is(.app-table, .one-line) td :is([class*="line-clamp-"], [class*="max-w-"]:not(.truncate)) { white-space: normal; }
 
+/* sending on WhatsApp (send-flow-modal): the plane flies from the PDF to WhatsApp while the bar fills */
+@keyframes send-fly {
+  0% { transform: translate(-130px, 6px) rotate(20deg) scale(0.7); opacity: 0; }
+  20% { opacity: 1; }
+  50% { transform: translate(-16px, -26px) rotate(38deg) scale(1.1); }
+  80% { opacity: 1; }
+  100% { transform: translate(100px, 6px) rotate(56deg) scale(0.7); opacity: 0; }
+}
+@keyframes send-stripes { to { background-position: 28px 0; } }
+.send-plane { animation: send-fly 1.6s ease-in-out infinite; }
+.send-bar {
+  background-image: linear-gradient(45deg, rgb(255 255 255 / 0.35) 25%, transparent 25% 50%, rgb(255 255 255 / 0.35) 50% 75%, transparent 75%);
+  background-size: 28px 28px;
+  animation: send-stripes 0.7s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .send-plane, .send-bar { animation: none; } }

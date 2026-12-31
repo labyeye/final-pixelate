@@ -869,7 +869,7 @@ export default function InvoicingPage() {
                         />
 
                         {}
-                        <WhatsAppInvoiceSendButton
+                        <WhatsAppInvoiceSendButton onSent={refresh}
                           invoice={invoice}
                           client={clients.find(
                             (c) =>
@@ -957,7 +957,7 @@ export default function InvoicingPage() {
                   <>
                     <RowAction icon={Mail} label="Send by email" busy={!!gmailSending[iid]} onClick={() => sendGmailInvoice(invoice)} />
                     <WhatsAppOptInToggle client={clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))} onClientUpdate={refreshClients} />
-                    <WhatsAppInvoiceSendButton invoice={invoice} client={clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))} onClientUpdate={refreshClients} />
+                    <WhatsAppInvoiceSendButton onSent={refresh} invoice={invoice} client={clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))} onClientUpdate={refreshClients} />
                   </>
                 )}
                 {!isClient && <RowAction

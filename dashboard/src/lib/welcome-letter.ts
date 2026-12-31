@@ -65,6 +65,13 @@ async function mail(to: string, name: string, project: string, pdf: Buffer, file
   });
 }
 
+const letterTemplate = () => process.env.WHATSAPP_LETTER_TEMPLATE || "welcome_letter";
+const letterParams = (name: string, project: string) => [name, project].map((text) => ({ type: "text", text: text.replace(/\s+/g, " ") }));
+
+/** The WhatsApp text that goes with the letter, for the review step. */
+export const letterMessage = (quote: any, client: any) =>
+  renderTemplate(letterTemplate(), letterParams(client?.contactPerson || client?.name || "there", quote.title || "your project"));
+
 /** Template (WHATSAPP_LETTER_TEMPLATE, document header, {{1}} name, {{2}} project); else a plain document, which Meta delivers only within 24h of their last message. */
 async function whatsapp(phone: string, name: string, project: string, pdf: Buffer, file: string) {
   const { META_ACCESS_TOKEN: token, WHATSAPP_PHONE_NUMBER_ID: id } = process.env;
@@ -88,10 +95,10 @@ async function whatsapp(phone: string, name: string, project: string, pdf: Buffe
   };
 
   const caption = `Dear ${name}, welcome to Pixelate Nest! Here is your welcome letter for ${project}.`;
-  const template = process.env.WHATSAPP_LETTER_TEMPLATE || "welcome_letter";
+  const template = letterTemplate();
   // use whatever language Meta approved it in (synced from the Templates page)
   const synced: any = await (await getDb()).collection("whatsapp_templates").findOne({ name: template });
-  const params = [name, project].map((text) => ({ type: "text", text: text.replace(/\s+/g, " ") }));
+  const params = letterParams(name, project);
   let res = await send({
     type: "template",
     template: {

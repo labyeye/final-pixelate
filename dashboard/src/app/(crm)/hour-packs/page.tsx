@@ -6,6 +6,7 @@ import { AlertCircle, Clock, Plus, Trash2, Users } from "lucide-react";
 import { useList } from "@/hooks/use-list";
 import { toast } from "@/hooks/use-toast";
 import { apiFetch } from "@/lib/api-fetch";
+import { sendInvoice } from "@/lib/send-docs";
 import { formatCurrencyWeb } from "@/lib/currency";
 import { HOUR_PACKS, HOUR_PACK_GST, HOUR_PACK_SERVICE, chargedHours, hoursText, type HourAccount, type HourEntry } from "@/lib/hour-packs";
 import { HourLedger } from "@/components/clients/hour-ledger";
@@ -158,7 +159,11 @@ function AllotDialog({ initialClient, onClose, onSaved }: { initialClient: strin
         method: "POST",
         body: JSON.stringify({ type: "pack", requestId, clientId, hours: packHours, price: amount, dueDate }),
       });
-      toast({ title: `${hoursText(entry.hours)} added`, description: `Invoice ${entry.invoiceNo} is in Invoicing.` });
+      // the client list here holds only names; the PDF needs the address and GST, the message the number
+      const get = (url: string) => apiFetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const [invoice, client] = await Promise.all([entry.invoiceId ? get(`/api/invoices/${entry.invoiceId}`) : null, get(`/api/clients/${clientId}`)]);
+      if (invoice && client) sendInvoice(invoice, client, { saved: `${hoursText(entry.hours)} added and invoice created` });
+      else toast({ title: `${hoursText(entry.hours)} added`, description: `Invoice ${entry.invoiceNo} is in Invoicing.` });
       onSaved();
       onClose();
     } catch (err: any) {

@@ -8,7 +8,9 @@ import { CardListSkeleton, TableRowsSkeleton } from "@/components/ui/skeletons";
 import { FilterMenu } from "@/components/ui/toolbar-menus";
 import { ClientAvatar } from "@/components/ui/client-avatar";
 import { apiFetch } from "@/lib/api-fetch";
-import { useState, useEffect, useMemo } from "react";
+import { handOff } from "@/lib/action-flow";
+import { openSendFlow } from "@/lib/send-flow";
+import { useState, useEffect, useMemo, useRef } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { format } from "date-fns";
 import {
@@ -155,7 +157,7 @@ export default function PaymentsPage() {
     null,
   );
   const [search, setSearch] = useState("");
-  const [sendingWhatsApp, setSendingWhatsApp] = useState<string | null>(null);
+  const justPaid = useRef<{ invoiceId: string; index: number; at: number } | null>(null);
 
   const toggleInvoiceExpand = (id: string) => {
     setExpandedInvoices((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -368,6 +370,14 @@ export default function PaymentsPage() {
         const errorData = await res.json().catch(() => ({}));
         throw new Error(errorData.error || "Payment failed");
       }
+      // the receipt opens for sending once the new payment is in the list (effect below)
+      justPaid.current = {
+        invoiceId: String(activeInvoice._id || activeInvoice.id),
+        index: activeInvoice.paymentHistory?.length ?? 0,
+        at: Date.now(),
+      };
+      if (selectedClient !== "all" && selectedClient !== String(activeInvoice.clientId || "")) setSelectedClient("all");
+      handOff();
       toast({
         title: "Payment Recorded",
         description: `Successfully recorded payment of ${formatCurrency(amount)} for invoice ${activeInvoice.invoiceNo}`,
@@ -474,35 +484,40 @@ export default function PaymentsPage() {
     }
   };
 
+  const receiptPdf = async (payment: FlatPayment) => {
+    const blob = await pdf(
+      <PaymentReceiptPDFDocument
+        data={{
+          receiptNo: payment.receiptNo,
+          clientName: payment.clientName,
+          clientAddress: payment.clientAddress,
+          clientPhone: payment.clientPhone,
+          invoiceNo: payment.invoiceNo,
+          projectTitle: payment.projectTitle,
+          amount: payment.amount,
+          paymentDate: payment.date,
+          paymentMode: payment.mode,
+          transactionRef: payment.remarks,
+          invoiceTotal: payment.invoiceTotal,
+          balanceDue: payment.balanceDue,
+          invoiceStatus: payment.invoiceStatus,
+          invoice: payment.invoice,
+          client: payment.client,
+        }}
+      />,
+    ).toBlob();
+    return { blob, filename: `Receipt-${payment.invoiceNo.replace(/[/\\]/g, "-")}-${payment.clientName.replace(/[^a-zA-Z0-9]/g, "-")}.pdf` };
+  };
+
   const handleDownloadReceipt = async (payment: FlatPayment) => {
     const key = `${payment.invoiceId}-${payment.paymentIndex}`;
     setDownloadingReceipt(key);
     try {
-      const blob = await pdf(
-        <PaymentReceiptPDFDocument
-          data={{
-            receiptNo: payment.receiptNo,
-            clientName: payment.clientName,
-            clientAddress: payment.clientAddress,
-            clientPhone: payment.clientPhone,
-            invoiceNo: payment.invoiceNo,
-            projectTitle: payment.projectTitle,
-            amount: payment.amount,
-            paymentDate: payment.date,
-            paymentMode: payment.mode,
-            transactionRef: payment.remarks,
-            invoiceTotal: payment.invoiceTotal,
-            balanceDue: payment.balanceDue,
-            invoiceStatus: payment.invoiceStatus,
-            invoice: payment.invoice,
-            client: payment.client,
-          }}
-        />,
-      ).toBlob();
+      const { blob, filename } = await receiptPdf(payment);
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `Receipt-${payment.invoiceNo}-${payment.clientName}.pdf`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -522,107 +537,31 @@ export default function PaymentsPage() {
     }
   };
 
-  const handleWhatsAppReceipt = async (payment: FlatPayment) => {
-    const phone = payment.clientPhone?.replace(/\D/g, "") || "";
-    if (!phone) {
-      toast({
-        title: "No Phone Number",
-        description: "This client has no phone number saved.",
-        variant: "destructive",
-      });
-      return;
-    }
+  const handleWhatsAppReceipt = (payment: FlatPayment, saved?: string) =>
+    openSendFlow({
+      what: "Payment receipt",
+      no: payment.receiptNo,
+      saved,
+      client: { name: payment.clientName, phone: payment.clientPhone },
+      makePdf: () => receiptPdf(payment),
+      api: "/api/send-payment-receipt-whatsapp",
+      body: {
+        receiptNo: payment.receiptNo,
+        amount: formatCurrency(payment.amount),
+        paymentDate: new Date(payment.date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        paymentMode: payment.mode,
+        transactionRef: payment.remarks || "—",
+      },
+    });
 
-    const key = `${payment.invoiceId}-${payment.paymentIndex}`;
-    setSendingWhatsApp(key);
-
-    try {
-      const pdfBlob = await pdf(
-        <PaymentReceiptPDFDocument
-          data={{
-            receiptNo: payment.receiptNo,
-            clientName: payment.clientName,
-            clientAddress: payment.clientAddress,
-            clientPhone: payment.clientPhone,
-            invoiceNo: payment.invoiceNo,
-            projectTitle: payment.projectTitle,
-            amount: payment.amount,
-            paymentDate: payment.date,
-            paymentMode: payment.mode,
-            transactionRef: payment.remarks,
-            invoiceTotal: payment.invoiceTotal,
-            balanceDue: payment.balanceDue,
-            invoiceStatus: payment.invoiceStatus,
-            invoice: payment.invoice,
-            client: payment.client,
-          }}
-        />,
-      ).toBlob();
-      const safeFilename = `Receipt-${payment.invoiceNo.replace(/[/\\]/g, "-")}-${payment.clientName.replace(/[^a-zA-Z0-9]/g, "-")}.pdf`;
-
-      const formData = new FormData();
-      formData.append(
-        "file",
-        new File([pdfBlob], safeFilename, { type: "application/pdf" }),
-      );
-
-      const uploadRes = await apiFetch("/api/upload-whatsapp-media", {
-        more: true, method: "POST",
-        body: formData,
-      });
-
-      if (!uploadRes.ok) {
-        throw new Error("Failed to upload receipt to WhatsApp");
-      }
-
-      const { mediaId } = await uploadRes.json();
-
-      const digits = phone.length === 10 ? "91" + phone : phone;
-      const amountFormatted = new Intl.NumberFormat("en-IN", {
-        style: "currency",
-        currency: "INR",
-      }).format(payment.amount);
-
-      const sendRes = await apiFetch("/api/send-payment-receipt-whatsapp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          phone: digits,
-          clientName: payment.clientName,
-          receiptNo: payment.receiptNo,
-          amount: amountFormatted,
-          filename: safeFilename,
-          mediaId,
-          paymentDate: new Date(payment.date).toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-          }),
-          paymentMode: payment.mode,
-          transactionRef: payment.remarks || "—",
-        }),
-      });
-
-      const sendData = await sendRes.json().catch(() => ({}));
-
-      if (!sendRes.ok && sendRes.status !== 207) {
-        throw new Error(sendData.error || "WhatsApp delivery failed");
-      }
-
-      toast({
-        title: "Receipt Sent via WhatsApp",
-        description: `Payment receipt sent to ${payment.clientName} (${digits})`,
-      });
-    } catch (error: any) {
-      toast({
-        title: "WhatsApp Error",
-        description: error.message || "Could not send receipt via WhatsApp",
-        variant: "destructive",
-      });
-    } finally {
-      setSendingWhatsApp(null);
-    }
-  };
+  useEffect(() => {
+    const paid = justPaid.current;
+    if (!paid) return;
+    const payment = allPayments.find((p) => p.invoiceId === paid.invoiceId && p.paymentIndex === paid.index);
+    if (!payment) return;
+    justPaid.current = null;
+    if (Date.now() - paid.at < 30_000) handleWhatsAppReceipt(payment, "Payment recorded");
+  }, [allPayments]);
 
   const shownPayments = useSearch(
     allPayments,
@@ -826,7 +765,6 @@ export default function PaymentsPage() {
                         {shownPayments.map((payment) => {
                           const key = `${payment.invoiceId}-${payment.paymentIndex}`;
                           const isDownloading = downloadingReceipt === key;
-                          const isSendingWA = sendingWhatsApp === key;
 
                           return (
                             <tr
@@ -889,12 +827,8 @@ export default function PaymentsPage() {
 
                                   <RowAction
                                     icon={WhatsAppIcon}
-                                    label={payment.clientPhone ? `Send receipt to ${payment.clientName} on WhatsApp` : `No phone number for ${payment.clientName}`}
+                                    label={`Send receipt to ${payment.clientName} on WhatsApp`}
                                     tone="whatsapp"
-                                    busy={isSendingWA}
-                                    disabled={
-                                      isSendingWA || !payment.clientPhone
-                                    }
                                     onClick={() =>
                                       handleWhatsAppReceipt(payment)
                                     }

@@ -1892,6 +1892,7 @@ async function recordChange(request) {
         }) : null;
         let body = null;
         if ((request.headers.get("content-type") || "").includes("application/json")) body = await request.clone().json().catch(()=>null);
+        if (body?.preview === true && /^\/api\/(send-|quotations\/[^/]+\/welcome-letter$)/.test(url.pathname)) return; // only reads the message text
         const before = isId ? await db.collection(entity.replace(/-/g, "_")).findOne({
             _id: new __TURBOPACK__imported__module__$5b$externals$5d2f$mongodb__$5b$external$5d$__$28$mongodb$2c$__cjs$29$__["ObjectId"](recordId)
         }) : null;

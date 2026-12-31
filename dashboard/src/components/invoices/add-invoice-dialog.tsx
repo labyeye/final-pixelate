@@ -21,9 +21,7 @@ import {
 } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 import type { Client, Service } from "@/lib/data";
-import { InvoicePDF } from "./invoice-pdf";
-import jsPDF from "jspdf";
-import { renderToString } from "react-dom/server";
+import { sendInvoice } from "@/lib/send-docs";
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox";
 
 const WA_GREEN = "#25D366";
@@ -287,98 +285,10 @@ export function AddInvoiceDialog({
         }
       }
 
-      const doc = new jsPDF({
-        unit: "mm",
-        format: "a4",
-        orientation: "portrait",
-      });
-      try {
-        const { loadNotoSansForJsPDF } = await import("@/lib/pdf-fonts");
-        const family = await loadNotoSansForJsPDF(doc, "NotoSans");
-        if (family) {
-          try {
-            doc.setFont(family);
-          } catch (e) {}
-        }
-
-        const pdfBody = renderToString(
-          <InvoicePDF
-            invoice={{ ...created, ...invoice }}
-            client={selectedClient}
-          />,
-        );
-        const notoHref =
-          "https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap";
-
-        let styledHtml: string;
-        try {
-          const fres = await fetch("/fonts/NotoSans-Regular.ttf");
-          if (fres && fres.ok) {
-            const arrayBuffer = await fres.arrayBuffer();
-            const bytes = new Uint8Array(arrayBuffer);
-            let binary = "";
-            const chunkSize = 0x8000;
-            for (let i = 0; i < bytes.length; i += chunkSize) {
-              binary += String.fromCharCode.apply(
-                null,
-                Array.from(bytes.slice(i, i + chunkSize)) as any,
-              );
-            }
-            const base64 =
-              typeof btoa !== "undefined"
-                ? btoa(binary)
-                : Buffer.from(binary, "binary").toString("base64");
-            const fontDataFace = `\n<style>\n@font-face { font-family: 'Noto Sans Local'; src: url('data:font/truetype;base64,${base64}') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }\n</style>\n`;
-            styledHtml =
-              `${fontDataFace}<link href="${notoHref}" rel="stylesheet">` +
-              `<div style="width:100%;height:100%;margin:0;padding:0;box-sizing:border-box;">${pdfBody}</div>`;
-          } else {
-            styledHtml = `<link href="${notoHref}" rel="stylesheet"><div style="width:100%;height:100%;margin:0;padding:0;box-sizing:border-box;">${pdfBody}</div>`;
-          }
-        } catch (e) {
-          styledHtml = `<link href="${notoHref}" rel="stylesheet"><div style="width:100%;height:100%;margin:0;padding:0;box-sizing:border-box;">${pdfBody}</div>`;
-        }
-
-        const finalHtml = styledHtml.replace(/₹/g, "Rs.");
-        const pageWidth = doc.internal.pageSize.getWidth();
-        doc.html(finalHtml, {
-          callback: (doc) => {
-            const invoiceId = created.id ?? created.invoiceNo ?? created._id;
-            const sanitize = (s: string) =>
-              s.replace(/[\\/:*?"<>|\s]+/g, "_").replace(/^_+|_+$/g, "");
-            const clientSafe = sanitize(
-              String(created.clientName || selectedClient?.name || "Client"),
-            );
-            doc.save(`${invoiceId}_${clientSafe}.pdf`);
-          },
-          x: 0,
-          y: 0,
-          width: pageWidth,
-          windowWidth: 1200,
-        });
-      } catch (e) {
-        const pdfContent = renderToString(
-          <InvoicePDF
-            invoice={{ ...created, ...invoice }}
-            client={selectedClient}
-          />,
-        );
-        const pageWidth = doc.internal.pageSize.getWidth();
-        doc.html(pdfContent.replace(/₹/g, "Rs."), {
-          callback: (doc) => {
-            const invoiceId = created.id ?? created.invoiceNo ?? created._id;
-            doc.save(`${invoiceId}_Invoice.pdf`);
-          },
-          x: 0,
-          y: 0,
-          width: pageWidth,
-          windowWidth: 1200,
-        });
-      }
-
       setOpen(false);
       form.reset();
       if (onCreated) onCreated();
+      sendInvoice({ ...created, ...invoice }, selectedClient, { saved: "Invoice created", onSent: onCreated });
     } catch (e) {
       console.error(e);
     }

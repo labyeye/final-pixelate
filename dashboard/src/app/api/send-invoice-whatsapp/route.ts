@@ -26,6 +26,8 @@ interface SendInvoiceBody {
   clientId?: string;
   invoiceId?: string;
   quotationId?: string;
+  /** Answer with the text the client would get, and send nothing. */
+  preview?: boolean;
   templateName?: string;
   templateLang?: string;
   extraBodyParams?: Array<{ type: string; parameter_name: string; text: string }>;
@@ -151,6 +153,7 @@ export async function POST(req: NextRequest) {
     templateName: bodyTemplateName,
     templateLang: bodyTemplateLang,
     extraBodyParams,
+    preview,
   } = body;
   if (clientId) {
     try {
@@ -209,11 +212,11 @@ export async function POST(req: NextRequest) {
     }
   }
   const missingFields: string[] = [];
-  if (!phone) missingFields.push("phone");
+  if (!phone && !preview) missingFields.push("phone");
   if (!clientName) missingFields.push("clientName");
   if (!invNo) missingFields.push("invNo");
   if (!amount) missingFields.push("amount");
-  if (!mediaId && !pdfUrl)
+  if (!mediaId && !pdfUrl && !preview)
     missingFields.push("mediaId or pdfUrl (one is required)");
 
   if (missingFields.length) {
@@ -223,8 +226,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const digits = sanitisePhone(phone);
-  if (!isValidPhone(digits)) {
+  const digits = sanitisePhone(phone || "");
+  if (!preview && !isValidPhone(digits)) {
     return NextResponse.json(
       {
         error:
@@ -346,6 +349,8 @@ export async function POST(req: NextRequest) {
       ],
     },
   };
+
+  if (preview) return NextResponse.json({ message: await renderTemplate(templateName, payload.template.components[1].parameters) });
 
   const endpoint = `https://graph.facebook.com/${apiVersion}/${phoneNumberId}/messages`;
 

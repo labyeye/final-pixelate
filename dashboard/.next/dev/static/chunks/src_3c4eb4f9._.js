@@ -22,6 +22,8 @@ __turbopack_context__.s([
     ()=>cancelledResponse,
     "closeResult",
     ()=>closeResult,
+    "handOff",
+    ()=>handOff,
     "mountActionModal",
     ()=>mountActionModal,
     "noteClick",
@@ -124,6 +126,12 @@ function closeResult() {
     show(IDLE);
     seen.forEach((f)=>f());
     seen = [];
+}
+function handOff() {
+    clearTimeout(timer);
+    message = null;
+    endedAt = 0;
+    if (view.phase !== "idle") closeResult();
 }
 const resultSeen = ()=>mounted && (view.phase !== "idle" || pending) ? new Promise((resolve)=>{
         seen.push(resolve);

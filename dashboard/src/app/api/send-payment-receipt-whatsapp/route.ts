@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const digits = sanitisePhone(phone);
+  const digits = sanitisePhone(phone || "");
 
   const payload = {
     messaging_product: "whatsapp",
@@ -85,6 +85,8 @@ export async function POST(req: NextRequest) {
       ],
     },
   };
+
+  if (body.preview) return NextResponse.json({ message: await renderTemplate(payload.template.name, payload.template.components[1].parameters) });
 
   try {
     const res = await fetch(

@@ -6,6 +6,7 @@ import { ClientAvatar } from "@/components/ui/client-avatar";
 import { PhotoField } from "@/components/ui/photo-field";
 import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "@/lib/api-fetch";
+import { openSendFlow } from "@/lib/send-flow";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -210,9 +211,7 @@ export default function BrandGuidePage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [sendingEmail, setSendingEmail] = useState<string | null>(null);
-  const [sendingWa, setSendingWa] = useState<string | null>(null);
   // 0=idle 1=uploading 2=sending 3=sent
-  const [waStep, setWaStep] = useState(0);
 
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -518,76 +517,23 @@ export default function BrandGuidePage() {
     }
   }
 
-  async function handleSendWhatsApp(guide: BrandGuide) {
-    const id = String(guide._id ?? guide.id ?? "");
+  function handleSendWhatsApp(guide: BrandGuide) {
+    const { pdfUrl } = guide;
+    if (!pdfUrl) return;
     const client = clients.find((c) => String(c._id ?? c.id) === guide.clientId);
-    const phone = client?.phone;
-    if (!phone) {
-      toast({ title: "No phone", description: "This client has no phone number saved.", variant: "destructive" });
-      return;
-    }
-    if (!guide.pdfUrl) {
-      toast({ title: "No PDF", description: "Please upload a PDF first.", variant: "destructive" });
-      return;
-    }
-
-    setSendingWa(id);
-    setWaStep(1);
-    try {
-      // Step 1: Upload PDF directly from server storage (avoids Cloud Run 32 MB upload limit)
-      const isInternalFile =
-        guide.pdfUrl.startsWith("/api/brand-guides/file/") ||
-        guide.pdfUrl.startsWith("/uploads/brand-guides/");
-      const fileName = `Brand-Guide-${guide.brandName || guide.clientName}.pdf`;
-
-      let uploadRes: Response;
-      if (isInternalFile) {
-        uploadRes = await apiFetch("/api/upload-whatsapp-media", {
-          more: true, method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ pdfUrl: guide.pdfUrl, filename: fileName }),
-        });
-      } else {
-        const pdfRes = await fetch(guide.pdfUrl);
-        if (!pdfRes.ok) throw new Error("Could not read the stored PDF file");
-        const pdfBlob = await pdfRes.blob();
-        const waForm = new FormData();
-        waForm.append("file", new File([pdfBlob], fileName, { type: "application/pdf" }));
-        uploadRes = await apiFetch("/api/upload-whatsapp-media", {
-          more: true, method: "POST",
-          body: waForm,
-        });
-      }
-      const uploadData = await safeJson(uploadRes);
-      if (!uploadRes.ok) throw new Error(uploadData.error || "Media upload failed");
-      const mediaId = uploadData.mediaId || uploadData.id;
-
-      // Step 2: Send WhatsApp message
-      setWaStep(2);
-      const rawDigits = String(phone).replace(/\D/g, "");
-      const normalizedPhone = String(phone).trim().startsWith("+")
-        ? rawDigits
-        : rawDigits.length === 10
-          ? "91" + rawDigits
-          : rawDigits;
-      const res = await apiFetch("/api/send-brand-guide-whatsapp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: normalizedPhone, clientName: guide.clientName, brandName: guide.brandName, mediaId }),
-      });
-      const data = await safeJson(res);
-      if (!res.ok) throw new Error(data.error || "Failed to send");
-
-      // Step 3: Done
-      setWaStep(3);
-      toast({ title: "WhatsApp sent!", description: `Brand guide sent to ${guide.clientName}` });
-      await new Promise((r) => setTimeout(r, 1500));
-    } catch (err: any) {
-      toast({ title: "WhatsApp failed", description: err.message, variant: "destructive" });
-    } finally {
-      setSendingWa(null);
-      setWaStep(0);
-    }
+    const stored = pdfUrl.startsWith("/api/brand-guides/file/") || pdfUrl.startsWith("/uploads/brand-guides/");
+    openSendFlow({
+      what: "Brand guide",
+      client: { name: guide.clientName, phone: client?.phone },
+      makePdf: async () => {
+        const res = await fetch(pdfUrl);
+        if (!res.ok) throw new Error("Could not read the stored PDF file");
+        return { blob: await res.blob(), filename: `Brand-Guide-${guide.brandName || guide.clientName}.pdf`.replace(/[/\\:*?"<>|]/g, "-") };
+      },
+      ...(stored && { storedPdf: pdfUrl }),
+      api: "/api/send-brand-guide-whatsapp",
+      body: { brandName: guide.brandName },
+    });
   }
 
   const filtered = filterClient === "all"
@@ -759,10 +705,9 @@ export default function BrandGuidePage() {
                     />
                     <RowAction
                       icon={WhatsAppIcon}
-                      label={client?.phone ? "Send on WhatsApp" : "Client has no phone"}
+                      label="Send on WhatsApp"
                       tone="whatsapp"
-                      busy={sendingWa === id}
-                      disabled={!hasPdf || sendingWa === id}
+                      disabled={!hasPdf}
                       onClick={() => handleSendWhatsApp(guide)}
                     />
                     {guide.pdfUrl && (
@@ -812,52 +757,6 @@ export default function BrandGuidePage() {
                   </div>
                   <div>
                     <p className={`text-sm font-black ${isDone ? "text-green-700" : isActive ? "text-foreground" : "text-muted-foreground/50"}`}>
-                      {label}
-                    </p>
-                    <p className={`text-xs ${isDone || isActive ? "text-muted-foreground" : "text-muted-foreground/30"}`}>
-                      {desc}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* WhatsApp Send Progress Modal */}
-      <Dialog open={waStep > 0} onOpenChange={() => {}}>
-        <DialogContent
-          className="max-w-sm border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-          onInteractOutside={(e) => e.preventDefault()}
-        >
-          <DialogHeader>
-            <DialogTitle className="font-black text-lg flex items-center gap-2">
-              <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
-              Sending via WhatsApp
-            </DialogTitle>
-          </DialogHeader>
-          <div className="py-4 space-y-4">
-            {[
-              { step: 1, label: "Uploading PDF", desc: "Uploading brand guide to WhatsApp" },
-              { step: 2, label: "Sending Message", desc: "Delivering to client's WhatsApp" },
-              { step: 3, label: "Message Sent!", desc: "Brand guide delivered successfully" },
-            ].map(({ step, label, desc }) => {
-              const isDone = waStep > step;
-              const isActive = waStep === step;
-              return (
-                <div key={step} className="flex items-center gap-4">
-                  <div className="shrink-0 w-8 h-8 flex items-center justify-center">
-                    {isDone || (waStep === 3 && step === 3) ? (
-                      <CheckCircle2 className="w-6 h-6 text-green-600" />
-                    ) : isActive ? (
-                      <Loader2 className="w-6 h-6 text-green-600 animate-spin" />
-                    ) : (
-                      <Circle className="w-6 h-6 text-muted-foreground/30" />
-                    )}
-                  </div>
-                  <div>
-                    <p className={`text-sm font-black ${isDone || (waStep === 3 && step === 3) ? "text-green-700" : isActive ? "text-foreground" : "text-muted-foreground/50"}`}>
                       {label}
                     </p>
                     <p className={`text-xs ${isDone || isActive ? "text-muted-foreground" : "text-muted-foreground/30"}`}>

@@ -77,6 +77,13 @@ export function closeResult() {
   seen.forEach((f) => f());
   seen = [];
 }
+/** The next step of this action has its own modal, so do not show a result here. A toast after this is a normal toast. */
+export function handOff() {
+  clearTimeout(timer);
+  message = null;
+  endedAt = 0;
+  if (view.phase !== "idle") closeResult();
+}
 /** Waits until the person has closed the result of this action. For pages that reload afterwards. */
 export const resultSeen = () => (mounted && (view.phase !== "idle" || pending) ? new Promise<void>((resolve) => { seen.push(resolve); }) : Promise.resolve());
 
