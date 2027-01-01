@@ -1,6 +1,6 @@
 var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/ai/suggestions/route.js")
-R.c("server/chunks/[root-of-the-server]__094fa737._.js")
-R.c("server/chunks/[root-of-the-server]__0eed711c._.js")
+R.c("server/chunks/[root-of-the-server]__58b35d30._.js")
+R.c("server/chunks/[root-of-the-server]__ea42793f._.js")
 R.c("server/chunks/db7fc_zod_v3_external_4c8055b6.js")
 R.c("server/chunks/db7fc_next_040cb335._.js")
 R.c("server/chunks/db7fc_nodemailer_lib_b71b01bf._.js")

@@ -1,7 +1,7 @@
 var R=require("../../../../../chunks/[turbopack]_runtime.js")("server/app/api/work-gallery/[id]/thumb/route.js")
 R.c("server/chunks/db7fc_next_dist_esm_build_templates_app-route_19780dbb.js")
 R.c("server/chunks/Desktop_Projects_Pixelate Nest_final-pixelate_dashboard_2b3fb1f0._.js")
-R.c("server/chunks/[root-of-the-server]__a11b0526._.js")
+R.c("server/chunks/[root-of-the-server]__e5eed337._.js")
 R.c("server/chunks/[root-of-the-server]__c669784b._.js")
 R.c("server/chunks/Desktop_Projects_Pixelate Nest_final-pixelate_dashboard_2c8e0e59._.js")
 R.c("server/chunks/db7fc_00da2e09._.js")

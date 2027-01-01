@@ -64,6 +64,30 @@
       "namedRegex": "^/api/applications/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/applications/[id]/onboarding",
+      "regex": "^/api/applications/([^/]+?)/onboarding(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/applications/(?<nxtPid>[^/]+?)/onboarding(?:/)?$"
+    },
+    {
+      "page": "/api/applications/[id]/onboarding/file",
+      "regex": "^/api/applications/([^/]+?)/onboarding/file(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/applications/(?<nxtPid>[^/]+?)/onboarding/file(?:/)?$"
+    },
+    {
+      "page": "/api/applications/[id]/resume",
+      "regex": "^/api/applications/([^/]+?)/resume(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/applications/(?<nxtPid>[^/]+?)/resume(?:/)?$"
+    },
+    {
       "page": "/api/blogs/[id]",
       "regex": "^/api/blogs/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -86,6 +110,46 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/bookings/(?<nxtPid>[^/]+?)/invoice(?:/)?$"
+    },
+    {
+      "page": "/api/brand-guide-gen/[id]",
+      "regex": "^/api/brand\\-guide\\-gen/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/brand\\-guide\\-gen/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/brand-guide-gen/[id]/html",
+      "regex": "^/api/brand\\-guide\\-gen/([^/]+?)/html(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/brand\\-guide\\-gen/(?<nxtPid>[^/]+?)/html(?:/)?$"
+    },
+    {
+      "page": "/api/brand-guide-gen/[id]/logo",
+      "regex": "^/api/brand\\-guide\\-gen/([^/]+?)/logo(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/brand\\-guide\\-gen/(?<nxtPid>[^/]+?)/logo(?:/)?$"
+    },
+    {
+      "page": "/api/brand-guide-gen/[id]/pdf",
+      "regex": "^/api/brand\\-guide\\-gen/([^/]+?)/pdf(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/brand\\-guide\\-gen/(?<nxtPid>[^/]+?)/pdf(?:/)?$"
+    },
+    {
+      "page": "/api/brand-guide-gen/[id]/regenerate",
+      "regex": "^/api/brand\\-guide\\-gen/([^/]+?)/regenerate(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/brand\\-guide\\-gen/(?<nxtPid>[^/]+?)/regenerate(?:/)?$"
     },
     {
       "page": "/api/brand-guides/file/[id]",
@@ -214,6 +278,30 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/invoices/(?<nxtPid>[^/]+?)/payment\\-link(?:/)?$"
+    },
+    {
+      "page": "/api/join/[token]",
+      "regex": "^/api/join/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/api/join/(?<nxtPtoken>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/join/[token]/document",
+      "regex": "^/api/join/([^/]+?)/document(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/api/join/(?<nxtPtoken>[^/]+?)/document(?:/)?$"
+    },
+    {
+      "page": "/api/join/[token]/pdf",
+      "regex": "^/api/join/([^/]+?)/pdf(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/api/join/(?<nxtPtoken>[^/]+?)/pdf(?:/)?$"
     },
     {
       "page": "/api/leads/[id]",
@@ -652,6 +740,14 @@
       "namedRegex": "^/infrastructure/vms/(?<nxtPvmid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/join/[token]",
+      "regex": "^/join/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/join/(?<nxtPtoken>[^/]+?)(?:/)?$"
+    },
+    {
       "page": "/nest-care/whatsapp/[page]",
       "regex": "^/nest\\-care/whatsapp/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -936,6 +1032,12 @@
       "regex": "^/api/bookings/options(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/bookings/options(?:/)?$"
+    },
+    {
+      "page": "/api/brand-guide-gen",
+      "regex": "^/api/brand\\-guide\\-gen(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/brand\\-guide\\-gen(?:/)?$"
     },
     {
       "page": "/api/brand-guides",
@@ -1776,6 +1878,12 @@
       "regex": "^/brand\\-guide(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/brand\\-guide(?:/)?$"
+    },
+    {
+      "page": "/brand-guide/generator",
+      "regex": "^/brand\\-guide/generator(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/brand\\-guide/generator(?:/)?$"
     },
     {
       "page": "/brand-logos",

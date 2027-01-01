@@ -26,6 +26,8 @@ export interface AgreementContent {
   signatory: { name: string; designation: string; company: string };
   /** Omit for letters that need no counter-signature. */
   recipient?: { name: string; designation: string };
+  /** The recipient's online signature, drawn above their name. */
+  signature?: { name: string; image: Uint8Array; signedAt: Date; ip: string };
   docTitle?: string;
   includeCompanySign?: boolean;
 }
@@ -83,6 +85,7 @@ export async function generateAgreementPdf(c: AgreementContent): Promise<Uint8Ar
   const font = await doc.embedFont(regBytes, { subset: true });
   const bold = await doc.embedFont(boldBytes, { subset: true });
   const sign = signBytes ? await doc.embedPng(signBytes) : null;
+  const theirSign = c.signature ? await doc.embedPng(c.signature.image) : null;
 
   const [letterhead] = await doc.embedPdf(letterheadBytes, [0]);
   const { width: PAGE_W, height } = letterhead;
@@ -199,6 +202,15 @@ export async function generateAgreementPdf(c: AgreementContent): Promise<Uint8Ar
   right.forEach((l, i) => {
     page.drawText(l, { x: rightX, y: rowY - i * LINE_H, size: BODY_SIZE, font: i === 0 ? bold : font, color: INK });
   });
+  if (c.signature && theirSign) {
+    const scale = Math.min(150 / theirSign.width, 42 / theirSign.height);
+    page.drawImage(theirSign, { x: rightX, y: rowY + 17, width: theirSign.width * scale, height: theirSign.height * scale });
+    const when = c.signature.signedAt.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+    const note = [`Signed online by ${c.signature.name}`, `${when} IST${c.signature.ip ? ` | IP ${c.signature.ip.slice(0, 45)}` : ""}`];
+    note.flatMap((l) => wrap(l, font, 7, 170)).forEach((l, i) => {
+      page.drawText(l, { x: rightX, y: rowY - right.length * LINE_H - i * 9, size: 7, font, color: rgb(0.4, 0.4, 0.45) });
+    });
+  }
 
   }
 

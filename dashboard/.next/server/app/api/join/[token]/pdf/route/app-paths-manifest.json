@@ -1,0 +1,3 @@
+{
+  "/api/join/[token]/pdf/route": "app/api/join/[token]/pdf/route.js"
+}

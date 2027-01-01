@@ -74,7 +74,7 @@ function workBlocks(f: AgreementFields): AgreementBlock[] {
   return b;
 }
 
-function ndaBlocks(): AgreementBlock[] {
+export function ndaBlocks(): AgreementBlock[] {
   return [
     { type: "p", text: `This letter serves as a formal Non-Disclosure Agreement (NDA) between you and ${COMPANY}.` },
     {

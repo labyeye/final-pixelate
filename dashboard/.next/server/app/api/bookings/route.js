@@ -9,7 +9,7 @@ R.c("server/chunks/Desktop_Projects_Pixelate Nest_final-pixelate_dashboard_2b3fb
 R.c("server/chunks/[root-of-the-server]__c669784b._.js")
 R.c("server/chunks/Desktop_Projects_Pixelate Nest_final-pixelate_dashboard_2c8e0e59._.js")
 R.c("server/chunks/db7fc_4ca9b2b4._.js")
-R.c("server/chunks/[root-of-the-server]__7b37b175._.js")
+R.c("server/chunks/[root-of-the-server]__9de44675._.js")
 R.c("server/chunks/fead8_dashboard__next-internal_server_app_api_bookings_route_actions_83a07c5f.js")
 R.m(837444)
 module.exports=R.m(837444).exports

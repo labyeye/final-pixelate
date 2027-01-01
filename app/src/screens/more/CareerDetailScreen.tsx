@@ -7,12 +7,28 @@ import { Card, FilterChips, LoadingSpinner, SectionHeader, StatusBadge } from '.
 import { ErrorState, InfoRow } from '../../components/ui';
 import { AppStackParams } from '../../navigation/types';
 import { Colors } from '../../theme';
-import { asList, fmtDate, idOf, openUrl, showError, titleCase } from '../../utils';
+import { asList, fmtDate, idOf, openApiFile, openUrl, showError, titleCase } from '../../utils';
 
-const APPLICATION_STATUSES = ['pending', 'reviewing', 'shortlisted', 'rejected', 'hired'].map(value => ({
+const APPLICATION_STATUSES = [
+  'pending',
+  'reviewing',
+  'shortlisted',
+  'interview',
+  'offered',
+  'hired',
+  'joined',
+  'rejected',
+].map(value => ({
   value,
   label: titleCase(value),
 }));
+
+const resumeMime = (name = '') =>
+  /\.docx$/i.test(name)
+    ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+    : /\.doc$/i.test(name)
+      ? 'application/msword'
+      : 'application/pdf';
 
 const lines = (v: any): string[] => (Array.isArray(v) ? v : v ? String(v).split('\n') : []).filter(Boolean);
 
@@ -72,7 +88,18 @@ const CareerDetailScreen = () => {
           <InfoRow label="Phone" value={a.phone} />
           <InfoRow label="Applied" value={(a.appliedAt || a.createdAt) && fmtDate(a.appliedAt || a.createdAt)} />
           {!!(a.message || a.coverLetter) && <Text style={s.line}>{a.message || a.coverLetter}</Text>}
-          {!!(a.resumeUrl || a.resume) && (
+          {!!a.hasResume && (
+            <Text
+              style={s.link}
+              onPress={() =>
+                openApiFile(`/applications/${idOf(a)}/resume`, a.resumeName || 'resume.pdf', {
+                  mime: resumeMime(a.resumeName),
+                }).catch(e => showError(e))
+              }>
+              Open resume
+            </Text>
+          )}
+          {!a.hasResume && !!(a.resumeUrl || a.resume) && (
             <Text style={s.link} onPress={() => openUrl(a.resumeUrl || a.resume)}>
               Open resume
             </Text>

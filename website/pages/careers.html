@@ -1186,7 +1186,7 @@
               />
             </div>
             <div class="form-group">
-              <label for="applicant-resume">Resume</label>
+              <label for="applicant-resume">Resume (PDF, DOC or DOCX, up to 5 MB)</label>
               <input
                 id="applicant-resume"
                 name="resume"
@@ -1204,6 +1204,17 @@
                 rows="5"
                 required
               ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="applicant-whatsapp-consent">
+                <input
+                  id="applicant-whatsapp-consent"
+                  name="whatsappConsent"
+                  type="checkbox"
+                  style="width: auto; margin-right: 8px"
+                />
+                Send me updates about this application on WhatsApp
+              </label>
             </div>
             <button type="submit" class="apply-btn">Submit application</button>
           </form>
@@ -1810,7 +1821,7 @@
           const form = document.getElementById("application-form");
           if (!form) return;
 
-          // Build JSON payload (resume file isn't sent; filename included)
+          // Sent as multipart so the resume file goes along
           const jobIdField = document.getElementById("application-job-id");
           const payload = {
             jobId: jobIdField ? jobIdField.value : null,
@@ -1823,40 +1834,43 @@
               document.getElementById("applicant-linkedin")?.value || "",
             coverLetter:
               document.getElementById("applicant-cover-letter")?.value || "",
-            resumeName:
-              document.getElementById("applicant-resume")?.files?.[0]?.name ||
-              null,
+            whatsappConsent: !!document.getElementById(
+              "applicant-whatsapp-consent",
+            )?.checked,
           };
+          const resume = document.getElementById("applicant-resume")?.files?.[0];
+          if (resume && resume.size > 5 * 1024 * 1024) {
+            alert("Your resume is larger than 5 MB. Please choose a smaller file.");
+            return;
+          }
+          const body = new FormData();
+          Object.entries(payload).forEach(([key, value]) =>
+            body.append(key, value ?? ""),
+          );
+          if (resume) body.append("resume", resume);
+          const submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
 
           try {
             const url = `${API_BASE}/api/applications`;
             const res = await fetch(url, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(payload),
+              body,
             });
             if (res.ok) {
               alert("Application submitted successfully.");
               closeApplicationModal();
               return;
             }
-          } catch (e) {}
-
-          // fallback: save to localStorage
-          try {
-            const apps = JSON.parse(
-              localStorage.getItem("pn_applications") || "[]",
-            );
-            apps.push({
-              jobId: payload.jobId || null,
-              payload,
-              createdAt: new Date().toISOString(),
-            });
-            localStorage.setItem("pn_applications", JSON.stringify(apps));
-            alert("Application saved locally (offline).");
-            closeApplicationModal();
+            const err = await res.json().catch(() => null);
+            alert(err?.error || "Could not submit application. Please try again.");
+            return;
           } catch (e) {
-            alert("Could not submit application.");
+            alert(
+              "Could not submit application. Please check your internet and try again.",
+            );
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
           }
         };
 

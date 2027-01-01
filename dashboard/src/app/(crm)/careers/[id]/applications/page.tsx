@@ -25,11 +25,14 @@ import {
   Clock,
   Eye,
   CheckCircle2,
+  ClipboardCheck,
 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { StatCard } from "@/components/ui/stat-card";
 import { trendOf } from "@/lib/trend";
+import { OnboardingDialog } from "@/components/careers/onboarding-dialog";
+import { APPLICATION_STATUSES, APPLICATION_STATUS_LABEL, type ApplicationStatus } from "@/lib/application-status";
 
 interface Application {
   _id: string;
@@ -38,11 +41,14 @@ interface Application {
   email: string;
   phone: string;
   coverLetter: string;
-  resumeUrl: string;
+  resumeUrl?: string;
+  hasResume?: boolean;
+  resumeName?: string;
   portfolioUrl?: string;
   linkedinUrl?: string;
-  status: "pending" | "reviewing" | "shortlisted" | "rejected" | "hired";
+  status: ApplicationStatus;
   appliedAt: string;
+  notifications?: { email: string; whatsapp: string; hr: string };
 }
 
 interface JobPosting {
@@ -62,6 +68,7 @@ export default function ApplicationsPage() {
   const [applications, setApplications] = useState<Application[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<string>("all");
+  const [onboarding, setOnboarding] = useState<Application | null>(null);
 
   useEffect(() => {
     fetchJobAndApplications();
@@ -109,17 +116,25 @@ export default function ApplicationsPage() {
     }
   };
 
+  const downloadResume = async (app: Application) => {
+    try {
+      const res = await apiFetch(`/api/applications/${app._id}/resume`);
+      if (!res.ok) throw new Error((await res.json().catch(() => null))?.error || "Please try again");
+      const url = URL.createObjectURL(await res.blob());
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = app.resumeName || "resume";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    } catch (error) {
+      toast({ title: "Could not open resume", description: error instanceof Error ? error.message : undefined, variant: "destructive" });
+    }
+  };
+
   const filteredApplications = applications.filter((app) => {
     if (filter === "all") return true;
     return app.status === filter;
   });
-
-  const stats = {
-    total: applications.length,
-    pending: applications.filter((a) => a.status === "pending").length,
-    reviewing: applications.filter((a) => a.status === "reviewing").length,
-    shortlisted: applications.filter((a) => a.status === "shortlisted").length,
-  };
 
   const getStatusColor = (status: string) => {
     const colors = {
@@ -127,7 +142,10 @@ export default function ApplicationsPage() {
       reviewing: "bg-blue-100 text-blue-800",
       shortlisted: "bg-green-100 text-green-800",
       rejected: "bg-red-100 text-red-800",
+      interview: "bg-indigo-100 text-indigo-800",
+      offered: "bg-orange-100 text-orange-800",
       hired: "bg-purple-100 text-purple-800",
+      joined: "bg-teal-100 text-teal-800",
     };
     return colors[status as keyof typeof colors] || "bg-gray-100 text-gray-800";
   };
@@ -174,24 +192,15 @@ export default function ApplicationsPage() {
         >
           All ({applications.length})
         </Button>
-        <Button
-          variant={filter === "pending" ? "default" : "outline"}
-          onClick={() => setFilter("pending")}
-        >
-          Pending ({stats.pending})
-        </Button>
-        <Button
-          variant={filter === "reviewing" ? "default" : "outline"}
-          onClick={() => setFilter("reviewing")}
-        >
-          Reviewing ({stats.reviewing})
-        </Button>
-        <Button
-          variant={filter === "shortlisted" ? "default" : "outline"}
-          onClick={() => setFilter("shortlisted")}
-        >
-          Shortlisted ({stats.shortlisted})
-        </Button>
+        {APPLICATION_STATUSES.map((status) => (
+          <Button
+            key={status}
+            variant={filter === status ? "default" : "outline"}
+            onClick={() => setFilter(status)}
+          >
+            {APPLICATION_STATUS_LABEL[status]} ({applications.filter((a) => a.status === status).length})
+          </Button>
+        ))}
       </div>
 
       {}
@@ -216,7 +225,7 @@ export default function ApplicationsPage() {
                       <span
                         className={`px-2 py-1 text-xs rounded-full ${getStatusColor(app.status)}`}
                       >
-                        {app.status}
+                        {APPLICATION_STATUS_LABEL[app.status] ?? app.status}
                       </span>
                     </div>
                     <CardDescription className="flex flex-wrap gap-4">
@@ -233,6 +242,11 @@ export default function ApplicationsPage() {
                         {new Date(app.appliedAt).toLocaleDateString()}
                       </span>
                     </CardDescription>
+                    {app.notifications && (
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        Confirmation: email {app.notifications.email}, WhatsApp {app.notifications.whatsapp}
+                      </p>
+                    )}
                   </div>
                 </div>
               </CardHeader>
@@ -247,16 +261,25 @@ export default function ApplicationsPage() {
 
                 {}
                 <div className="flex flex-wrap gap-2">
-                  <a
-                    href={app.resumeUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Button variant="outline" size="sm">
-                      <FileText className="mr-2 h-4 w-4" />
-                      View Resume
+                  {app.hasResume ? (
+                    <Button variant="outline" size="sm" onClick={() => downloadResume(app)}>
+                      <Download className="mr-2 h-4 w-4" />
+                      Download Resume
                     </Button>
-                  </a>
+                  ) : app.resumeUrl ? (
+                    <a
+                      href={app.resumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button variant="outline" size="sm">
+                        <FileText className="mr-2 h-4 w-4" />
+                        View Resume
+                      </Button>
+                    </a>
+                  ) : (
+                    <span className="self-center text-sm text-muted-foreground">No resume file</span>
+                  )}
                   {app.portfolioUrl && (
                     <a
                       href={app.portfolioUrl}
@@ -292,12 +315,16 @@ export default function ApplicationsPage() {
                     }
                     className="border rounded px-3 py-2 text-sm"
                   >
-                    <option value="pending">Pending</option>
-                    <option value="reviewing">Reviewing</option>
-                    <option value="shortlisted">Shortlisted</option>
-                    <option value="rejected">Rejected</option>
-                    <option value="hired">Hired</option>
+                    {APPLICATION_STATUSES.map((status) => (
+                      <option key={status} value={status}>{APPLICATION_STATUS_LABEL[status]}</option>
+                    ))}
                   </select>
+                  {app.status !== "rejected" && (
+                    <Button size="sm" onClick={() => setOnboarding(app)}>
+                      <ClipboardCheck className="mr-2 h-4 w-4" />
+                      {["hired", "joined", "offered"].includes(app.status) ? "Onboarding" : "Send offer"}
+                    </Button>
+                  )}
                   <a href={`mailto:${app.email}`}>
                     <Button variant="outline" size="sm">
                       <Mail className="mr-2 h-4 w-4" />
@@ -309,6 +336,16 @@ export default function ApplicationsPage() {
             </Card>
           ))}
         </div>
+      )}
+      {onboarding && (
+        <OnboardingDialog
+          application={onboarding}
+          job={job}
+          onClose={() => {
+            setOnboarding(null);
+            fetchJobAndApplications();
+          }}
+        />
       )}
     </div>
   );

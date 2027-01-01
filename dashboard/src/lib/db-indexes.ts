@@ -68,6 +68,8 @@ export function ensureDbIndexes(db: Db): void {
     { collection: "nda_approvals", index: { clientId: 1, createdAt: -1 } },
     { collection: "nda_approvals", index: { client: 1 } },
     { collection: "brand_guides", index: { clientId: 1, createdAt: -1 } },
+    { collection: "ai_brand_guides", index: { userId: 1, createdAt: -1 } },
+    { collection: "ai_brand_guides", index: { createdAt: -1 } },
     // Sales and support
     { collection: "leads", index: { stage: 1, createdAt: -1 } },
     { collection: "leads", index: { createdAt: -1 } },
@@ -111,6 +113,7 @@ export function ensureDbIndexes(db: Db): void {
     { collection: "data_changes", index: { entity: 1, at: -1 } },
     // Careers and media
     { collection: "applications", index: { jobId: 1, appliedAt: -1 } },
+    { collection: "application_onboarding", index: { token: 1 } },
     { collection: "photos", index: { createdAt: -1 } },
     { collection: "meetings", index: { startAt: -1 } },
     { collection: "content_items", index: { clientId: 1, scheduledAt: 1 } },

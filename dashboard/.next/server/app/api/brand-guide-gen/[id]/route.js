@@ -1,0 +1,13 @@
+var R=require("../../../../chunks/[turbopack]_runtime.js")("server/app/api/brand-guide-gen/[id]/route.js")
+R.c("server/chunks/[root-of-the-server]__9de44675._.js")
+R.c("server/chunks/[root-of-the-server]__2012c2b6._.js")
+R.c("server/chunks/[root-of-the-server]__c669784b._.js")
+R.c("server/chunks/db7fc_next_040cb335._.js")
+R.c("server/chunks/Desktop_Projects_Pixelate Nest_final-pixelate_dashboard_2c8e0e59._.js")
+R.c("server/chunks/db7fc_nodemailer_lib_b71b01bf._.js")
+R.c("server/chunks/[root-of-the-server]__71da97ba._.js")
+R.c("server/chunks/db7fc_4ca9b2b4._.js")
+R.c("server/chunks/db7fc_@anthropic-ai_sdk_2da5e9e3._.js")
+R.c("server/chunks/a4026__next-internal_server_app_api_brand-guide-gen_[id]_route_actions_afb91429.js")
+R.m(71685)
+module.exports=R.m(71685).exports

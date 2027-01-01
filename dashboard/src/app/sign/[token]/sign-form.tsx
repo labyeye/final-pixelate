@@ -20,7 +20,18 @@ function cropped(canvas: HTMLCanvasElement, [x1, y1, x2, y2]: number[]) {
   return out.toDataURL("image/png");
 }
 
-export function SignForm({ token, version }: { token: string; version: string }) {
+type SignFormProps = {
+  token: string;
+  version: string;
+  heading?: string;
+  terms?: string;
+  /** Replaces the quotation request. The caller shows its own "signed" state. Throws with a message on failure. */
+  send?: (signed: { name: string; agree: boolean; version: string; signature: string }) => Promise<void>;
+};
+
+const QUOTATION_TERMS = "I have read this quotation and accept its price and terms.";
+
+export function SignForm({ token, version, heading = "Accept and sign", terms = QUOTATION_TERMS, send }: SignFormProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const last = useRef<[number, number] | null>(null);
   const bounds = useRef([W, H, 0, 0]);
@@ -64,10 +75,12 @@ export function SignForm({ token, version }: { token: string; version: string })
     setState("busy");
     setError("");
     try {
+      const signed = { name, agree, version, signature: cropped(canvas.current!, bounds.current) };
+      if (send) return await send(signed);
       const res = await fetch(`/api/sign/${token}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, agree, version, signature: cropped(canvas.current!, bounds.current) }),
+        body: JSON.stringify(signed),
       });
       const j = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(j.error || "Something went wrong. Please try again.");
@@ -89,7 +102,7 @@ export function SignForm({ token, version }: { token: string; version: string })
 
   return (
     <form onSubmit={submit} className="space-y-4 border-2 border-black bg-white p-4 shadow-[4px_4px_0_0_#000] sm:p-6">
-      <h2 className="flex items-center gap-2 text-xl font-black"><PenLine className="h-5 w-5" /> Accept and sign</h2>
+      <h2 className="flex items-center gap-2 text-xl font-black"><PenLine className="h-5 w-5" /> {heading}</h2>
       <label className="block space-y-1 text-sm font-bold">
         Your full name
         <Input required minLength={2} maxLength={80} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
@@ -110,7 +123,7 @@ export function SignForm({ token, version }: { token: string; version: string })
       </div>
       <label className="flex items-start gap-3 text-sm">
         <input type="checkbox" required checked={agree} onChange={(e) => setAgree(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-[#024BAB]" />
-        <span>I have read this quotation and accept its price and terms. I agree that this online signature is my signature. My name, signature, the time and my IP address will be saved with it.</span>
+        <span>{terms} I agree that this online signature is my signature. My name, signature, the time and my IP address will be saved with it.</span>
       </label>
       {error && <p className="border-2 border-red-600 bg-red-50 p-3 text-sm font-semibold text-red-700" role="alert">{error}</p>}
       <Button type="submit" className="w-full" disabled={state === "busy"}>{state === "busy" ? <><Loader2 className="h-4 w-4 animate-spin" /> Signing…</> : "Sign and submit"}</Button>

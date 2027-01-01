@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { optimisticRemove } from "@/lib/optimistic";
 import { CardGridSkeleton } from "@/components/ui/skeletons";
 import { ClientAvatar } from "@/components/ui/client-avatar";
@@ -502,13 +503,21 @@ export default function BrandGuidePage() {
             </p>
           </div>
         </div>
-        <Button
-          onClick={openNew}
-          className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
-        >
-          <Plus className="w-4 h-4 mr-2" />
-          New Brand Guide
-        </Button>
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button asChild variant="outline" className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold">
+            <Link href="/brand-guide/generator">
+              <Sparkles className="w-4 h-4 mr-2" />
+              Generate guide
+            </Link>
+          </Button>
+          <Button
+            onClick={openNew}
+            className="border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold"
+          >
+            <Plus className="w-4 h-4 mr-2" />
+            New Brand Guide
+          </Button>
+        </div>
       </div>
 
       {/* Stats */}

@@ -1483,3 +1483,10 @@ main
 .action-fly { animation: action-fly 1.6s ease-in-out infinite; }
 .action-fill { animation: action-fill 6s cubic-bezier(0.1, 0.7, 0.3, 1) both; }
 @media (prefers-reduced-motion: reduce) { .action-fly { animation: none; } }
+
+/* Joining page: the circle pops in, then the tick draws itself */
+@keyframes join-pop { from { transform: scale(0); } 70% { transform: scale(1.15); } to { transform: scale(1); } }
+@keyframes join-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.join-tick { animation: join-pop 0.4s ease-out var(--d, 0ms) backwards; }
+.join-tick path { stroke-dasharray: 1; animation: join-draw 0.35s ease-out calc(var(--d, 0ms) + 0.3s) backwards; }
+@media (prefers-reduced-motion: reduce) { .join-tick, .join-tick path { animation: none; } }
