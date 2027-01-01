@@ -90,6 +90,8 @@ export function ensureDbIndexes(db: Db): void {
     // Payments
     { collection: "payments", index: { receivedAt: -1 } },
     { collection: "payment_links", index: { token: 1 } },
+    { collection: "quotation_sign_links", index: { token: 1 } },
+    { collection: "quotation_sign_links", index: { quotationId: 1 } },
     { collection: "payment_proofs", index: { invoiceId: 1, status: 1 } },
     { collection: "retainers", index: { status: 1, billingDay: 1 } },
     { collection: "portal_passes", index: { codeHash: 1 } },

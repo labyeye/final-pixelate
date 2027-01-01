@@ -6,7 +6,9 @@ import { apiFetch } from "@/lib/api-fetch";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Printer, Edit, Target, Eye, Rocket, CheckSquare } from "lucide-react";
+import { trackDownload } from "@/lib/action-flow";
+import { downloadQuotation } from "@/lib/send-docs";
+import { Download, Printer, Edit, Target, Eye, Rocket, CheckSquare } from "lucide-react";
 import type { Quotation, AgencySettings, Client } from "@/lib/quotation-models";
 
 // ─── Page Header (appears on every inner page) ────────────────────────────────
@@ -160,6 +162,7 @@ export default function QuotationViewPage() {
     year: "numeric",
   });
   const grandTotal = quotationTotal(quotation);
+  const signature = (quotation as any).clientSignature as { name: string; signedAt: string; image?: string } | undefined;
 
   // Build TOC entries and total page count
   // P1=Cover, P2=TOC, P3=About, P4=Client Info
@@ -195,7 +198,7 @@ export default function QuotationViewPage() {
     <>
       {/* ── Toolbar ── */}
       <div className="print:hidden fixed top-4 right-4 z-50 flex gap-2">
-        <Button
+        {!signature && <Button
           onClick={() => {
             const editId =
               (quotation as any)._id || (quotation as any).id || id;
@@ -206,13 +209,20 @@ export default function QuotationViewPage() {
           className="shadow-lg border-2 border-black font-black"
         >
           <Edit className="mr-2 h-4 w-4" /> Edit
+        </Button>}
+        <Button
+          onClick={() => trackDownload(() => downloadQuotation(quotation))}
+          size="lg"
+          className="shadow-lg border-2 border-black font-black"
+        >
+          <Download className="mr-2 h-4 w-4" /> {signature ? "Download signed PDF" : "Download PDF"}
         </Button>
         <Button
           onClick={() => window.print()}
           size="lg"
           className="shadow-lg bg-[#111] text-white hover:bg-[#333] border-2 border-black font-black"
         >
-          <Printer className="mr-2 h-4 w-4" /> Print / Download PDF
+          <Printer className="mr-2 h-4 w-4" /> Print
         </Button>
       </div>
 
@@ -1315,7 +1325,9 @@ export default function QuotationViewPage() {
                     </div>
                   </div>
                   <div>
-                    <div style={{ height: "60px", marginBottom: "8px" }} />
+                    {signature?.image
+                      ? <img src={signature.image} alt={`Signature of ${signature.name}`} style={{ height: "60px", maxWidth: "100%", objectFit: "contain", objectPosition: "left bottom", marginBottom: "8px", display: "block" }} />
+                      : <div style={{ height: "60px", marginBottom: "8px" }} />}
                     <div
                       style={{
                         borderTop: "1.5px solid #111",
@@ -1340,7 +1352,7 @@ export default function QuotationViewPage() {
                           marginTop: "2px",
                         }}
                       >
-                        {clientName}
+                        {signature && signature.name !== clientName ? `${signature.name}, ${clientName}` : clientName}
                       </div>
                       <div
                         style={{
@@ -1349,7 +1361,7 @@ export default function QuotationViewPage() {
                           marginTop: "4px",
                         }}
                       >
-                        Date: __________________
+                        {signature ? `Signed online: ${new Date(signature.signedAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}` : "Date: __________________"}
                       </div>
                     </div>
                   </div>

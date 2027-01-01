@@ -60,7 +60,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { RowAction } from "@/components/ui/row-action";
 import { trendOf } from "@/lib/trend";
-import { showResult } from "@/lib/action-flow";
+import { showResult, trackDownload } from "@/lib/action-flow";
 
 const STATUS_CONFIG: Record<
   string,
@@ -105,26 +105,21 @@ function billHref(url: string) {
 }
 
 async function downloadVoucher(e: any) {
-  try {
-    const bytes = await expenseVoucherPdf(e, {
-      category: getCategoryLabel(e.category),
-      payment: getPaymentLabel(e.paymentMethod) || "",
-    });
-    const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `Expense-${String(e.date || "").slice(0, 10)}-${String(e.title || "").replace(/[^a-z0-9]+/gi, "-").slice(0, 40)}.pdf`;
-    a.click();
-    URL.revokeObjectURL(url);
-  } catch (err) {
-    console.error(err);
-    showResult(false, "Could not create the PDF");
-  }
+  const bytes = await expenseVoucherPdf(e, {
+    category: getCategoryLabel(e.category),
+    payment: getPaymentLabel(e.paymentMethod) || "",
+  });
+  const url = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Expense-${String(e.date || "").slice(0, 10)}-${String(e.title || "").replace(/[^a-z0-9]+/gi, "-").slice(0, 40)}.pdf`;
+  a.click();
+  URL.revokeObjectURL(url);
 }
 
 function PdfButton({ expense }: { expense: any }) {
   return (
-    <RowAction icon={FileDown} label="Download PDF" onClick={() => downloadVoucher(expense)} />
+    <RowAction icon={FileDown} label="Download PDF" onClick={() => trackDownload(() => downloadVoucher(expense))} />
   );
 }
 
@@ -386,8 +381,8 @@ export default function ExpensesPage() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem onSelect={() => exportPdf(filtered, categoryName)}>PDF report</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => exportExcel(filtered, categoryName)}>Excel</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => trackDownload(() => exportPdf(filtered, categoryName))}>PDF report</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => trackDownload(() => exportExcel(filtered, categoryName))}>Excel</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 

@@ -38,17 +38,12 @@ export async function POST(request: Request) {
       status,
     } = body;
 
-    if (!to || !pdfBase64) {
+    if (!body.preview && (!to || !pdfBase64)) {
       return NextResponse.json(
         { error: "Missing required fields: to, pdfBase64" },
         { status: 400, headers: CORS },
       );
     }
-
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: { user: EMAIL, pass: APP_PASSWORD },
-    });
 
     const WEBSITE_URL = process.env.WEBSITE_URL || "";
 
@@ -111,10 +106,19 @@ export async function POST(request: Request) {
 </html>
 `;
 
+    const subject = `Invoice ${invoiceNo ? `#${invoiceNo}` : ""} from Pixelate Nest`;
+    // the review step shows exactly what will be sent
+    if (body.preview) return NextResponse.json({ subject, html: htmlBody }, { headers: CORS });
+
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: EMAIL, pass: APP_PASSWORD },
+    });
+
     await transporter.sendMail({
       from: `"Pixelate Nest" <${EMAIL}>`,
       to,
-      subject: `Invoice ${invoiceNo ? `#${invoiceNo}` : ""} from Pixelate Nest`,
+      subject,
       html: htmlBody,
       attachments: [
         {

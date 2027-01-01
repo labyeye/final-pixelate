@@ -1,9 +1,8 @@
-import { getAgencySettings } from "@/lib/cached-data";
 import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { requireAuth } from "@/lib/require-auth";
 import { getDb } from "@/lib/mongodb";
-import { generateQuotationPdfBytes } from "@/lib/quotation-pdf";
+import { quotationPdf } from "@/lib/quotation-sign";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -30,23 +29,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Quotation not found" }, { status: 404 });
     }
 
-    let client: any = null;
-    if (quotation.clientId) {
-      try {
-        client = await db.collection("clients").findOne({ _id: new ObjectId(quotation.clientId) });
-      } catch {
-        client = await db.collection("clients").findOne({ _id: quotation.clientId as any });
-      }
-    }
-
-    const settings =
-      (await getAgencySettings()) ||
-      (await db.collection("settings").findOne({}));
-
-    const pdfBytes = await generateQuotationPdfBytes(quotation, client, settings);
-
-    const safeTitle = ((quotation.title || "Quotation") as string).replace(/[^a-zA-Z0-9-_]/g, "-");
-    const filename = `${quotation.quoteId || quotationId}-${safeTitle}.pdf`;
+    const { bytes: pdfBytes, filename } = await quotationPdf(quotation);
 
     return new NextResponse(Buffer.from(pdfBytes), {
       status: 200,

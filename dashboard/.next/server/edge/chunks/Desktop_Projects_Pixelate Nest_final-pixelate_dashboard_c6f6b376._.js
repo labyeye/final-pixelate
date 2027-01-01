@@ -1,0 +1,3 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["chunks/Desktop_Projects_Pixelate Nest_final-pixelate_dashboard_c6f6b376._.js",755706,(e,t,s)=>{self._ENTRIES||={};let n=Promise.resolve().then(()=>e.i(463851));n.catch(()=>{}),self._ENTRIES.middleware_instrumentation=new Proxy(n,{get(e,t){if("then"===t)return(t,s)=>e.then(t,s);let s=(...s)=>e.then(e=>(0,e[t])(...s));return s.then=(s,n)=>e.then(e=>e[t]).then(s,n),s}})},463851,e=>{"use strict";async function t(){}e.s(["register",()=>t])}]);
+
+//# sourceMappingURL=Desktop_Projects_Pixelate%20Nest_final-pixelate_dashboard_c6f6b376._.js.map

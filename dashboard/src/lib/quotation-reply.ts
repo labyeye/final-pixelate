@@ -3,6 +3,7 @@ import getDb from "@/lib/mongodb";
 import { logWaSent } from "@/lib/wa-log";
 import { sendClientWelcome } from "@/lib/client-welcome";
 import { convertQuotation } from "@/lib/quote-accept";
+import { signUrl } from "@/lib/quotation-sign";
 
 /** Client tapped Accept / Reject on the quotation template: update status and answer. */
 export async function handleQuotationReply(from: string, buttonText: string, repliedTo: string) {
@@ -25,9 +26,12 @@ export async function handleQuotationReply(from: string, buttonText: string, rep
   const name = sent.contactName || "there";
   const ref = quote?.quoteId || "your quotation";
 
+  // they have just written to us, so a plain message with the link is allowed
+  const link = status === "APPROVED" && !quote?.clientSignature ? await signUrl(id).catch(() => "") : "";
+
   const text =
     status === "APPROVED"
-      ? `Congratulations ${name}! 🎉\n\nThank you for accepting quotation ${ref}. Our team will contact you shortly with the next steps.\n\n— Pixelate Nest`
+      ? `Congratulations ${name}! 🎉\n\nThank you for accepting quotation ${ref}. Our team will contact you shortly with the next steps.${link ? `\n\nPlease also sign it here:\n${link}` : ""}\n\n— Pixelate Nest`
       : `Hi ${name},\n\nWe are sorry quotation ${ref} did not work for you. Please reply here with what you would like changed, and we will get back to you.\n\n— Pixelate Nest`;
 
   const r = await fetch(

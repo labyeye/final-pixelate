@@ -56,7 +56,8 @@ import { StatCard } from "@/components/ui/stat-card";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import { RowAction } from "@/components/ui/row-action";
 import { paidOn, trendOf, type Trend } from "@/lib/trend";
-import { askConfirm } from "@/lib/action-flow";
+import { askConfirm, trackDownload } from "@/lib/action-flow";
+import { emailInvoice } from "@/lib/send-docs";
 
 type Invoice = any;
 
@@ -114,7 +115,6 @@ export default function InvoicingPage() {
   const [downloading, setDownloading] = useState<Record<string, boolean>>({});
   const [previewInvoice, setPreviewInvoice] = useState<any | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
-  const [gmailSending, setGmailSending] = useState<Record<string, boolean>>({});
   const [deletingInvoices, setDeletingInvoices] = useState<Set<string>>(
     new Set(),
   );
@@ -206,6 +206,7 @@ export default function InvoicingPage() {
       "Client";
     const namePart = sanitizeFileName(clientName);
     const fileName = `Invoice-${namePart}-${id}.pdf`;
+    let problem = "";
 
     try {
       setPreviewLoading(true);
@@ -477,6 +478,7 @@ export default function InvoicingPage() {
 
           printWindow.document.write(htmlContent);
           printWindow.document.close();
+          problem = "A print window was opened instead. Choose “Save as PDF” there.";
 
           printWindow.onload = function () {
             printWindow.print();
@@ -485,12 +487,7 @@ export default function InvoicingPage() {
             }, 1000);
           };
         } else {
-          toast({
-            title: "Popups Blocked",
-            description:
-              "Please allow popups to download the invoice, or try again.",
-            variant: "destructive",
-          });
+          problem = "Please allow popups to download the invoice, or try again.";
         }
       } catch (fallbackError) {
         console.error("Fallback also failed:", fallbackError);
@@ -503,11 +500,7 @@ export default function InvoicingPage() {
           `Paid: ₹${paidAmount.toLocaleString()}\n\n` +
           `Please contact support for a proper invoice.`;
 
-        toast({
-          title: "PDF Generation Failed",
-          description: "PDF could not be generated. Please contact support.",
-          variant: "destructive",
-        });
+        problem = "PDF could not be generated. Please contact support.";
       }
     } finally {
       setPreviewLoading(false);
@@ -518,182 +511,91 @@ export default function InvoicingPage() {
       });
       setPreviewInvoice(null);
     }
+    if (problem) throw new Error(problem);
   };
 
-  const sendGmailInvoice = async (invoice: any) => {
-    const id = String(invoice._id ?? invoice.id ?? Date.now());
-    const clientObj = clients.find(
-      (c) => String(c.id ?? c._id) === String(invoice.clientId),
-    );
-    const clientEmail =
-      clientObj?.email || invoice?.clientEmail || invoice?.email || "";
-    const clientName =
-      invoice.clientName || invoice.client || clientObj?.name || "Client";
-
-    if (!clientEmail) {
-      toast({
-        title: "No Email Found",
-        description:
-          "No email address found for this client. Please update the client record first.",
-        variant: "destructive",
-      });
-      return;
-    }
-
-    try {
-      setGmailSending((prev) => ({ ...prev, [id]: true }));
-
-      const blob = await pdf(
-        <InvoicePDFDocument invoice={invoice} client={clientObj} />,
-      ).toBlob();
-
-      const arrayBuffer = await blob.arrayBuffer();
-      const uint8Array = new Uint8Array(arrayBuffer);
-      let binary = "";
-      uint8Array.forEach((byte) => {
-        binary += String.fromCharCode(byte);
-      });
-      const base64 = btoa(binary);
-
-      const sanitized = String(clientName || "invoice")
-        .replace(/[^a-z0-9\-\_ ]/gi, "")
-        .trim()
-        .replace(/\s+/g, "-")
-        .slice(0, 80);
-      const fileName = `Invoice-${sanitized}-${id}.pdf`;
-
-      const res = await apiFetch("/api/send-invoice-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          to: clientEmail,
-          invoiceNo: invoice.invoiceNo ?? invoice.id,
-          clientName,
-          pdfBase64: base64,
-          fileName,
-          amount: invoice.amount ?? 0,
-          dueDate: invoice.dueDate ?? null,
-          status: invoice.status ?? null,
-        }),
-      });
-
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        throw new Error(err.error || "Failed to send email");
-      }
-
-      toast({
-        title: "Email Sent ✅",
-        description: `Invoice sent to ${clientEmail} successfully!`,
-      });
-    } catch (e: any) {
-      console.error("Gmail invoice send failed:", e);
-      toast({
-        title: "Email Failed",
-        description: e.message || String(e),
-        variant: "destructive",
-      });
-    } finally {
-      setGmailSending((prev) => {
-        const next = { ...prev };
-        delete next[id];
-        return next;
-      });
-    }
-  };
+  const sendGmailInvoice = (invoice: any) => emailInvoice(invoice, clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId)));
 
   const exportCsv = async () => {
-    if (!complete) {
-      toast({ title: "Invoices are still loading", description: "Try the export again in a moment." });
-      return;
-    }
-    try {
-      const escape = (v: any) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const headers = [
-        "Invoice No",
-        "Client",
-        "Title",
-        "Amount",
-        "Paid Amount",
-        "Due Date",
-        "Status",
-        "Inventory Items",
-        "Inventory Items Total",
-        "GST Total",
-        "Final Total",
-        "Created At",
-        "Updated At",
-      ];
-      const rows: string[] = [];
-      rows.push(headers.map((h) => escape(h)).join(","));
-      for (const inv of invoices) {
-        const invItems = Array.isArray(inv.inventoryItems)
-          ? inv.inventoryItems
-          : [];
-        const invItemsStr = invItems
-          .map(
-            (it: any) =>
-              `${it.inventoryId || ""}:${it.quantity || 0}@${it.sellingPrice || 0}`,
-          )
-          .join("; ");
-        const itemsTotal = invItems.reduce(
-          (s: number, r: any) =>
-            s + Number(r.sellingPrice || 0) * Number(r.quantity || 0),
-          0,
-        );
-        const gstTotal = invItems.reduce(
-          (s: number, r: any) =>
-            s +
-            Number(r.sellingPrice || 0) *
-              Number(r.quantity || 0) *
-              (Number(r.gstPercentage || 0) / 100),
-          0,
-        );
-        const finalTotal = Number(inv.amount || 0);
-        const clientName =
-          inv.clientName ||
-          inv.client ||
-          clients.find((c) => String(c.id ?? c._id) === String(inv.clientId))
-            ?.name ||
-          "";
-        const row = [
-          inv.invoiceNo ?? inv.id ?? "",
-          clientName,
-          inv.title ?? inv.projectTitle ?? "",
-          Number(inv.amount ?? 0).toFixed(2),
-          Number(inv.paidAmount ?? 0).toFixed(2),
-          inv.dueDate ? new Date(inv.dueDate).toISOString() : "",
-          inv.status || "",
-          invItemsStr,
-          itemsTotal.toFixed(2),
-          gstTotal.toFixed(2),
-          finalTotal.toFixed(2),
-          inv.createdAt ? new Date(inv.createdAt).toISOString() : "",
-          inv.updatedAt ? new Date(inv.updatedAt).toISOString() : "",
-        ];
-        rows.push(row.map((c) => escape(c)).join(","));
-      }
-      const csv = rows.join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.setAttribute(
-        "download",
-        `invoices-${new Date().toISOString().slice(0, 10)}.csv`,
+    if (!complete) throw new Error("Invoices are still loading. Try the export again in a moment.");
+    const escape = (v: any) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const headers = [
+      "Invoice No",
+      "Client",
+      "Title",
+      "Amount",
+      "Paid Amount",
+      "Due Date",
+      "Status",
+      "Inventory Items",
+      "Inventory Items Total",
+      "GST Total",
+      "Final Total",
+      "Created At",
+      "Updated At",
+    ];
+    const rows: string[] = [];
+    rows.push(headers.map((h) => escape(h)).join(","));
+    for (const inv of invoices) {
+      const invItems = Array.isArray(inv.inventoryItems)
+        ? inv.inventoryItems
+        : [];
+      const invItemsStr = invItems
+        .map(
+          (it: any) =>
+            `${it.inventoryId || ""}:${it.quantity || 0}@${it.sellingPrice || 0}`,
+        )
+        .join("; ");
+      const itemsTotal = invItems.reduce(
+        (s: number, r: any) =>
+          s + Number(r.sellingPrice || 0) * Number(r.quantity || 0),
+        0,
       );
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    } catch (e) {
-      console.error("Export CSV failed", e);
-      toast({
-        title: "Export Failed",
-        description: "Failed to export invoices. Please try again.",
-        variant: "destructive",
-      });
+      const gstTotal = invItems.reduce(
+        (s: number, r: any) =>
+          s +
+          Number(r.sellingPrice || 0) *
+            Number(r.quantity || 0) *
+            (Number(r.gstPercentage || 0) / 100),
+        0,
+      );
+      const finalTotal = Number(inv.amount || 0);
+      const clientName =
+        inv.clientName ||
+        inv.client ||
+        clients.find((c) => String(c.id ?? c._id) === String(inv.clientId))
+          ?.name ||
+        "";
+      const row = [
+        inv.invoiceNo ?? inv.id ?? "",
+        clientName,
+        inv.title ?? inv.projectTitle ?? "",
+        Number(inv.amount ?? 0).toFixed(2),
+        Number(inv.paidAmount ?? 0).toFixed(2),
+        inv.dueDate ? new Date(inv.dueDate).toISOString() : "",
+        inv.status || "",
+        invItemsStr,
+        itemsTotal.toFixed(2),
+        gstTotal.toFixed(2),
+        finalTotal.toFixed(2),
+        inv.createdAt ? new Date(inv.createdAt).toISOString() : "",
+        inv.updatedAt ? new Date(inv.updatedAt).toISOString() : "",
+      ];
+      rows.push(row.map((c) => escape(c)).join(","));
     }
+    const csv = rows.join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.setAttribute(
+      "download",
+      `invoices-${new Date().toISOString().slice(0, 10)}.csv`,
+    );
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
   };
 
   const clientCell = (invoice: any) => {
@@ -854,7 +756,7 @@ export default function InvoicingPage() {
                       icon={Download}
                       label="Download PDF"
                       busy={!!downloading[String(invoice.invoiceNo ?? invoice._id ?? invoice.id ?? "")]}
-                      onClick={() => generatePdfAndSave(invoice)}
+                      onClick={() => trackDownload(() => generatePdfAndSave(invoice))}
                     />
                     {!isClient && (
                       <>
@@ -883,7 +785,6 @@ export default function InvoicingPage() {
                         <RowAction
                           icon={Mail}
                           label="Send by email"
-                          busy={!!gmailSending[String(invoice._id ?? invoice.id ?? "")]}
                           onClick={() => sendGmailInvoice(invoice)}
                         />
                       </>
@@ -952,10 +853,10 @@ export default function InvoicingPage() {
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2.5">
                 {!isClient && <EditInvoiceDialog invoice={invoice} clients={clients} services={services} projects={projects} onUpdated={refresh} iconOnly />}
                 <RowAction icon={Eye} label="Preview" onClick={() => setPreviewInvoice(invoice)} />
-                <RowAction icon={Download} label="Download PDF" busy={!!downloading[iid]} onClick={() => generatePdfAndSave(invoice)} />
+                <RowAction icon={Download} label="Download PDF" busy={!!downloading[iid]} onClick={() => trackDownload(() => generatePdfAndSave(invoice))} />
                 {!isClient && (
                   <>
-                    <RowAction icon={Mail} label="Send by email" busy={!!gmailSending[iid]} onClick={() => sendGmailInvoice(invoice)} />
+                    <RowAction icon={Mail} label="Send by email" onClick={() => sendGmailInvoice(invoice)} />
                     <WhatsAppOptInToggle client={clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))} onClientUpdate={refreshClients} />
                     <WhatsAppInvoiceSendButton onSent={refresh} invoice={invoice} client={clients.find((c) => String(c.id ?? c._id) === String(invoice.clientId))} onClientUpdate={refreshClients} />
                   </>
@@ -1015,7 +916,7 @@ export default function InvoicingPage() {
               <Button
                 size="sm"
                 onClick={() =>
-                  previewInvoice && generatePdfAndSave(previewInvoice)
+                  previewInvoice && trackDownload(() => generatePdfAndSave(previewInvoice))
                 }
                 disabled={previewLoading}
               >

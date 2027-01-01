@@ -4,6 +4,8 @@ import nodemailer from "nodemailer";
 import { requireAuth } from "@/lib/require-auth";
 import { ObjectId } from "mongodb";
 import { getDb } from "@/lib/mongodb";
+import * as svc from "@/lib/services";
+import { cannotSign, signUrl } from "@/lib/quotation-sign";
 
 export async function POST(request: NextRequest) {
   const auth = requireAuth(request);
@@ -41,11 +43,15 @@ export async function POST(request: NextRequest) {
       };
     };
 
-    if (!to) {
+    if (!to && !body.preview) {
       return NextResponse.json({ error: "Recipient email is required" }, { status: 400 });
     }
 
     const grandTotal = quotationTotal(quotation);
+
+    // a link that lets its holder sign goes only into mails our own team sends
+    const saved: any = (auth.decoded as any).role !== "client" && ObjectId.isValid(String(body.quotationId || "")) ? await svc.findById("quotations", String(body.quotationId)) : null;
+    const signLink = saved && !saved.clientSignature && !cannotSign(saved) ? await signUrl(String(saved._id)).catch(() => "") : "";
 
     const quoteDate = quotation.date
       ? new Date(quotation.date).toLocaleDateString("en-IN", { day: "2-digit", month: "long", year: "numeric" })
@@ -155,6 +161,8 @@ export async function POST(request: NextRequest) {
 
     <!-- CTA -->
     <div style="text-align:center;margin-bottom:32px;">
+      ${signLink ? `<p style="font-size:14px;color:#555;margin-bottom:16px;">Happy with the quotation? You can accept and sign it online.</p>
+      <p style="margin:0 0 28px;"><a href="${signLink}" style="display:inline-block;background:#044bab;color:#fff;padding:14px 32px;font-weight:900;font-size:14px;text-decoration:none;">Review and sign</a></p>` : ""}
       <p style="font-size:14px;color:#555;margin-bottom:16px;">Have questions? We are here to help.</p>
       <a href="mailto:${agencyEmail || EMAIL}" style="display:inline-block;background:#111;color:#fff;padding:14px 32px;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:0.1em;text-decoration:none;">Contact Us</a>
     </div>
@@ -170,6 +178,10 @@ export async function POST(request: NextRequest) {
 </body>
 </html>`;
 
+    const subject = `Quotation ${quotation.quoteId || ""} — ${quotation.title || "Project Proposal"} | ${agencyName || "Pixelate Nest"}`;
+    // the review step shows exactly what will be sent
+    if (body.preview) return NextResponse.json({ subject, html });
+
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: { user: EMAIL, pass: APP_PASSWORD },
@@ -178,13 +190,13 @@ export async function POST(request: NextRequest) {
     const mailOptions: any = {
       from: `${agencyName || "Pixelate Nest"} <${EMAIL}>`,
       to,
-      subject: `Quotation ${quotation.quoteId || ""} — ${quotation.title || "Project Proposal"} | ${agencyName || "Pixelate Nest"}`,
+      subject,
       html,
     };
 
     if (body.pdfBase64) {
       const safeTitle = (quotation.title || "Quotation").replace(/[^a-zA-Z0-9-_]/g, "-");
-      const attachFilename = body.pdfFilename || `${quotation.quoteId || "Quotation"}-${safeTitle}.pdf`;
+      const attachFilename = body.pdfFilename || body.fileName || `${quotation.quoteId || "Quotation"}-${safeTitle}.pdf`;
       mailOptions.attachments = [
         {
           filename: attachFilename,

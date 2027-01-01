@@ -36,7 +36,7 @@ import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { RowAction } from "@/components/ui/row-action";
-import { showResult } from "@/lib/action-flow";
+import { showResult, trackDownload } from "@/lib/action-flow";
 
 export default function NdaApprovalPage() {
   const { toast } = useToast();
@@ -167,9 +167,6 @@ export default function NdaApprovalPage() {
           `nda-approval-${(dataToPrint.clientName || "client").replace(/\s+/g, "-")}.pdf`,
         );
       }
-    } catch (e) {
-      console.error(e);
-      showResult(false, "Failed to generate PDF");
     } finally {
       setLoading(false);
     }
@@ -191,7 +188,7 @@ export default function NdaApprovalPage() {
 
       toast({ title: "Success", description: "NDA record saved." });
 
-      await generatePdf(form);
+      await trackDownload(() => generatePdf(form));
 
       await fetchNdaApprovals();
       setIsModalOpen(false);
@@ -251,7 +248,7 @@ export default function NdaApprovalPage() {
                   <TableCell>{nda.signatureName || "-"}</TableCell>
                   <TableCell>{nda.date ? format(new Date(nda.date), "PP") : "-"}</TableCell>
                   <TableCell className="text-right">
-                    <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(nda)} />
+                    <RowAction icon={Download} label="Download PDF" onClick={() => trackDownload(() => generatePdf(nda))} />
                   </TableCell>
                 </TableRow>
               ))
@@ -280,7 +277,7 @@ export default function NdaApprovalPage() {
               </div>
             </div>
             <div className="border-t-2 border-black bg-gray-50 px-3 py-2">
-              <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(nda)} />
+              <RowAction icon={Download} label="Download PDF" onClick={() => trackDownload(() => generatePdf(nda))} />
             </div>
           </div>
         ))}

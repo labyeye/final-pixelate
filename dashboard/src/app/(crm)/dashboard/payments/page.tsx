@@ -77,7 +77,7 @@ import {
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
 import { dueChanges, paidChanges, trendOf, trendOfChanges } from "@/lib/trend";
-import { askConfirm } from "@/lib/action-flow";
+import { askConfirm, trackDownload } from "@/lib/action-flow";
 
 function getFinancialYear(): string {
   const now = new Date();
@@ -522,16 +522,6 @@ export default function PaymentsPage() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      toast({
-        title: "Receipt Downloaded",
-        description: `Receipt for ${payment.invoiceNo} downloaded.`,
-      });
-    } catch (error: any) {
-      toast({
-        title: "Error",
-        description: error.message || "Could not generate receipt",
-        variant: "destructive",
-      });
     } finally {
       setDownloadingReceipt(null);
     }
@@ -821,7 +811,7 @@ export default function PaymentsPage() {
                                     label={`Download receipt for ${payment.invoiceNo}`}
                                     busy={isDownloading}
                                     onClick={() =>
-                                      handleDownloadReceipt(payment)
+                                      trackDownload(() => handleDownloadReceipt(payment))
                                     }
                                   />
 

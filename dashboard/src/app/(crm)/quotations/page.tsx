@@ -18,7 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { MoreVertical, Download, FileText, CheckCircle2, Clock, IndianRupee, Eye, Mail, Trash2 } from "lucide-react";
+import { MoreVertical, Download, PenLine, FileText, CheckCircle2, Clock, IndianRupee, Eye, Mail, Trash2 } from "lucide-react";
 import { StatCard } from "@/components/ui/stat-card";
 import { getStatusPresentation } from "@/lib/status-presentation";
 import { useToast } from "@/hooks/use-toast";
@@ -43,9 +43,10 @@ import {
 import { WhatsAppIcon } from "@/components/nest-hr-wa/wa-icon";
 import { RowAction } from "@/components/ui/row-action";
 import { trendOf } from "@/lib/trend";
-import { askConfirm } from "@/lib/action-flow";
+import { askConfirm, trackDownload } from "@/lib/action-flow";
+import { SignLinkDialog } from "@/components/quotations/sign-link-dialog";
 import { openSendFlow } from "@/lib/send-flow";
-import { sendQuotation } from "@/lib/send-docs";
+import { downloadQuotation, emailQuotation, sendQuotation } from "@/lib/send-docs";
 
 
 /** First name plus a "+N" count on one line; hover shows them all. */
@@ -73,6 +74,9 @@ function Chips({ names, variant }: { names: string[]; variant: "secondary" | "ou
   );
 }
 
+const SignedBy = ({ quote }: { quote: any }) =>
+  quote.clientSignature ? <p className="mt-1 flex items-center gap-1 text-xs font-bold text-green-700" title={new Date(quote.clientSignature.signedAt).toLocaleString("en-IN")}><PenLine className="h-3 w-3 shrink-0" /> Signed by {quote.clientSignature.name}</p> : null;
+
 const STATUS_STYLE: Record<string, string> = {
   DRAFT: "bg-gray-100 text-gray-800",
   PENDING: "bg-yellow-100 text-yellow-800",
@@ -83,6 +87,7 @@ const STATUS_STYLE: Record<string, string> = {
 export default function QuotationsPage() {
   const router = useRouter();
   const [clientsMap, setClientsMap] = useState<Record<string, any>>({});
+  const [signing, setSigning] = useState<any>(null);
 
   const { toast } = useToast();
   const { user } = useAuth();
@@ -136,7 +141,7 @@ export default function QuotationsPage() {
             "Content-Type": "application/json",
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
           },
-          body: JSON.stringify({ ...quote, status: newStatus }),
+          body: JSON.stringify({ status: newStatus }),
         }),
       );
       const updated = await res.json();
@@ -184,33 +189,37 @@ export default function QuotationsPage() {
     }
   };
 
+  const letterPdf = async (api: string) => {
+    const res = await apiFetch(api);
+    if (!res.ok) throw new Error((await res.json().catch(() => null))?.error || "Could not make the letter");
+    return { blob: await res.blob(), filename: "Pixelate-Nest-Welcome-Letter.pdf" };
+  };
+
   const whatsappLetter = (quote: any) => {
     const client = clientsMap[String(quote.clientId)];
     const api = `/api/quotations/${quote._id || quote.id}/welcome-letter`;
     openSendFlow({
       what: "Welcome letter",
       client: { name: client?.name || quote.clientName || "Client", phone: client?.whatsapp || client?.phone },
-      makePdf: async () => {
-        const res = await apiFetch(api);
-        if (!res.ok) throw new Error((await res.json().catch(() => null))?.error || "Could not make the letter");
-        return { blob: await res.blob(), filename: "Pixelate-Nest-Welcome-Letter.pdf" };
-      },
+      makePdf: () => letterPdf(api),
       api,
       body: { channels: ["whatsapp"] },
       serverSide: true,
     });
   };
 
-  const emailLetter = async (quote: any) => {
-    const res = await apiFetch(`/api/quotations/${quote._id || quote.id}/welcome-letter`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ channels: ["email"] }),
+  const emailLetter = (quote: any) => {
+    const client = clientsMap[String(quote.clientId)];
+    const api = `/api/quotations/${quote._id || quote.id}/welcome-letter`;
+    openSendFlow({
+      via: "email",
+      what: "Welcome letter",
+      client: { name: client?.name || quote.clientName || "Client", email: client?.email },
+      makePdf: () => letterPdf(api),
+      api,
+      body: { channels: ["email"] },
+      serverSide: true,
     });
-    const j = await res.json().catch(() => ({}));
-    toast(res.ok
-      ? { title: "Welcome letter", description: `email: ${j.result?.email}` }
-      : { title: "Letter not sent", description: j.error, variant: "destructive" });
   };
 
   const viewLetter = async (quote: any) => {
@@ -240,81 +249,9 @@ export default function QuotationsPage() {
     router.push(`/quotations/${id}/view`);
   };
 
-  const [sendingEmail, setSendingEmail] = useState<string | null>(null);
-
-  const generateQuotationPdf = async (quote: Quotation, _clientData: any): Promise<{ blob: Blob; base64: string; filename: string }> => {
-    const quotationId = (quote as any)._id || (quote as any).id || quote.id;
-    const res = await apiFetch("/api/generate-quotation-pdf", {
-      quiet: true, method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ quotationId }),
-    });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error((err as any)?.error || "PDF generation failed");
-    }
-    const blob = await res.blob();
-    const filename = res.headers.get("X-Filename") || `${(quote as any).quoteId || quotationId}.pdf`;
-    const base64 = await new Promise<string>((resolve) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve((reader.result as string).split(",")[1]);
-      reader.readAsDataURL(blob);
-    });
-    return { blob, base64, filename };
-  };
-
   const sendWhatsApp = (quote: Quotation) => sendQuotation(quote, clientsMap[String(quote.clientId)]);
 
-  const sendEmail = async (quote: Quotation) => {
-    const quoteId = String((quote as any)._id || (quote as any).id || "");
-    const client = clientsMap[String(quote.clientId)];
-    const to = client?.email || (quote as any).clientEmail;
-    if (!to) {
-      toast({ title: "No email", description: "This client has no email address saved." });
-      return;
-    }
-    setSendingEmail(quoteId);
-    try {
-      // Generate PDF first
-      const { base64, filename } = await generateQuotationPdf(quote, client);
-
-      const settingsRes = await apiFetch("/api/settings");
-      const settings = settingsRes.ok ? await settingsRes.json() : {};
-
-      const res = await apiFetch("/api/send-quotation-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          to,
-          quotationId: quoteId,
-          pdfBase64: base64,
-          pdfFilename: filename,
-          clientName: client?.businessName || client?.name || (quote as any).clientName || "Client",
-          agencyName: settings?.name,
-          agencyPhone: settings?.phone,
-          agencyEmail: settings?.email,
-          agencyWebsite: settings?.website,
-          quotation: {
-            quoteId: (quote as any).quoteId || quote.id,
-            title: (quote as any).title,
-            date: (quote as any).date,
-            services: quote.services,
-            lineItems: (quote as any).lineItems,
-            timeline: (quote as any).timeline,
-            paymentTerms: (quote as any).paymentTerms,
-            notes: (quote as any).notes,
-          },
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || "Failed");
-      toast({ title: "Email Sent", description: `Quotation PDF emailed to ${to}.` });
-    } catch (e: any) {
-      toast({ title: "Email Failed", description: e.message || "Could not send email." });
-    } finally {
-      setSendingEmail(null);
-    }
-  };
+  const sendEmail = (quote: Quotation) => emailQuotation(quote, clientsMap[String(quote.clientId)]);
 
   const getAuthorName = (authorId: number | undefined) => {
     return "Unknown";
@@ -503,6 +440,7 @@ export default function QuotationsPage() {
                             </SelectContent>
                           </Select>
                         )}
+                        <SignedBy quote={quote} />
                       </TableCell>
 
                       <TableCell className="text-right py-4">
@@ -519,6 +457,9 @@ export default function QuotationsPage() {
                             }
                           />
 
+                          {!isClient && <RowAction icon={Download} label={(quote as any).clientSignature ? "Download signed PDF" : "Download PDF"} onClick={() => trackDownload(() => downloadQuotation(quote))} />}
+                          {!isClient && !(quote as any).clientSignature && <RowAction icon={PenLine} label="Get client signature" onClick={() => setSigning(quote)} />}
+
                           {!isClient && (
                             <RowAction
                               icon={WhatsAppIcon}
@@ -532,7 +473,6 @@ export default function QuotationsPage() {
                             <RowAction
                               icon={Mail}
                               label="Send by email"
-                              busy={sendingEmail === String((quote as any)._id || (quote as any).id)}
                               onClick={() => sendEmail(quote)}
                             />
                           )}
@@ -615,9 +555,12 @@ export default function QuotationsPage() {
                     </Select>
                   )}
                 </div>
+                {(quote as any).clientSignature && <div className="px-3 pb-2"><SignedBy quote={quote} /></div>}
               </div>
               <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex items-center gap-2 flex-wrap">
                 <RowAction icon={Eye} label="View" onClick={() => router.push(`/quotations/${qid}/view`)} />
+                {!isClient && <RowAction icon={Download} label={(quote as any).clientSignature ? "Download signed PDF" : "Download PDF"} onClick={() => trackDownload(() => downloadQuotation(quote))} />}
+                {!isClient && !(quote as any).clientSignature && <RowAction icon={PenLine} label="Get client signature" onClick={() => setSigning(quote)} />}
                 {!isClient && <RowAction icon={WhatsAppIcon} label="Send on WhatsApp" tone="whatsapp" onClick={() => sendWhatsApp(quote)} />}
                 {!isClient && quote.status === "APPROVED" && <QuoteMenu items={[["Create project", () => createProjectFromQuote(quote)], ["View welcome letter", () => viewLetter(quote)], ["Email welcome letter", () => emailLetter(quote)], ["WhatsApp welcome letter", () => whatsappLetter(quote)], ["Send login", () => sendLogin(quote)]]} />}
                   {!isClient && <RowAction
@@ -632,6 +575,7 @@ export default function QuotationsPage() {
           );
         })}
       </div>
+      {signing && <SignLinkDialog quote={signing} client={clientsMap[String(signing.clientId)]} onClose={() => setSigning(null)} />}
     </div>
   );
 }

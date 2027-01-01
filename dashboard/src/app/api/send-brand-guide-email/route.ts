@@ -45,17 +45,12 @@ export async function POST(request: Request) {
       attachmentContent = stored.buffer;
     }
 
-    if (!to || !attachmentContent) {
+    if (!body.preview && (!to || !attachmentContent)) {
       return NextResponse.json(
         { error: "Missing required fields: to, pdfBase64 or pdfUrl" },
         { status: 400, headers: CORS },
       );
     }
-
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: { user: EMAIL, pass: APP_PASSWORD },
-    });
 
     const WEBSITE_URL = process.env.WEBSITE_URL || "";
 
@@ -103,15 +98,24 @@ export async function POST(request: Request) {
 </html>
 `;
 
+    const subject = `Your Brand Guide from Pixelate Nest${brandName ? ` — ${brandName}` : ""}`;
+    // the review step shows exactly what will be sent
+    if (body.preview) return NextResponse.json({ subject, html: htmlBody }, { headers: CORS });
+
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: EMAIL, pass: APP_PASSWORD },
+    });
+
     await transporter.sendMail({
       from: `"Pixelate Nest" <${EMAIL}>`,
       to,
-      subject: `Your Brand Guide from Pixelate Nest${brandName ? ` — ${brandName}` : ""}`,
+      subject,
       html: htmlBody,
       attachments: [
         {
           filename: fileName || `Brand-Guide-${brandName || clientName || "document"}.pdf`,
-          content: attachmentContent,
+          content: attachmentContent!,
           ...(typeof attachmentContent === "string" ? { encoding: "base64" } : {}),
           contentType: "application/pdf",
         },

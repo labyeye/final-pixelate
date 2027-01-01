@@ -6,6 +6,7 @@ import { createQuotationJourneyEvent } from "@/lib/journey-helpers";
 import { sendClientWelcome } from "@/lib/client-welcome";
 import { requireAuth } from "@/lib/require-auth";
 import { convertQuotation } from "@/lib/quote-accept";
+import { signatureOf } from "@/lib/quotation-sign";
 
 export async function GET(
   request: NextRequest,
@@ -18,6 +19,8 @@ export async function GET(
     const quote = await svc.findById("quotations", id);
     if (!quote)
       return NextResponse.json({ error: "Not found" }, { status: 404 });
+    const signed = (quote as any).clientSignature && (await signatureOf(id));
+    if (signed) return NextResponse.json({ ...quote, clientSignature: { name: signed.name, signedAt: signed.signedAt, image: `data:image/png;base64,${signed.image}` } });
     return NextResponse.json(quote);
   } catch (error: any) {
     console.error("Error fetching quotation:", error);
@@ -38,7 +41,11 @@ export async function PUT(
     const { id } = await params;
     const body = await request.json();
 
+    delete body.clientSignature; // only the sign page sets it
+
     const existing = await svc.findById("quotations", id);
+    if ((existing as any)?.clientSignature && Object.keys(body).some((k) => k !== "status"))
+      return NextResponse.json({ error: "The client has signed this quotation, so it cannot be edited. Please make a new one." }, { status: 409 });
     const prevStatus = (existing as any)?.status ?? "DRAFT";
     const newStatus = body.status ?? prevStatus;
 

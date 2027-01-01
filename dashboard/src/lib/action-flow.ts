@@ -2,10 +2,31 @@
 // apiFetch and the optimistic helpers call this, so a new page gets it without doing anything.
 // The modal itself is components/ui/action-modal.tsx; where it is not on the page (login), nothing is asked.
 
+/** What the action is doing: picks the words and the flying icon in the modal. */
+export type ActionKind = "create" | "update" | "save" | "send" | "delete" | "download" | "other";
+const WORDS: Record<ActionKind, { working: string; done: string; failed: string }> = {
+  create: { working: "Creating…", done: "Created successfully", failed: "Could not create" },
+  update: { working: "Updating…", done: "Updated successfully", failed: "Could not update" },
+  save: { working: "Saving…", done: "Saved successfully", failed: "Could not save" },
+  send: { working: "Sending…", done: "Sent successfully", failed: "Could not send" },
+  delete: { working: "Deleting…", done: "Deleted successfully", failed: "Could not delete" },
+  download: { working: "Preparing your download…", done: "Download started", failed: "Could not download" },
+  other: { working: "Working…", done: "Done successfully", failed: "Could not complete" },
+};
+/** The button's own word decides first; a button that says neither goes by the request method. */
+function kindOf(method: string, label: string): ActionKind {
+  if (method === "DELETE") return "delete";
+  if (/\b(re)?send\b/i.test(label)) return "send";
+  if (/^(create|add|new)\b/i.test(label)) return "create";
+  if (method === "PUT" || method === "PATCH" || /^(update|edit|change)\b/i.test(label)) return "update";
+  if (/^(save|submit|record)\b/i.test(label)) return "save";
+  return "other";
+}
+
 export type ActionView =
   | { phase: "idle" }
   | { phase: "confirm"; title: string; body?: string; yes: string; danger?: boolean; input?: { label: string; mustEqual?: string; required?: boolean } }
-  | { phase: "working"; title: string }
+  | { phase: "working"; kind: ActionKind; title: string; full?: boolean }
   | { phase: "result"; ok: boolean; title: React.ReactNode; body?: React.ReactNode };
 
 export type Question = { title: string; body?: string; yes?: string; danger?: boolean; input?: { label: string; mustEqual?: string; required?: boolean } };
@@ -36,7 +57,7 @@ let pending = 0;
 let done = 0;
 let failed = 0;
 let error = "";
-let lastMethod = "";
+let lastKind: ActionKind = "other";
 let endedAt = 0;
 let message: { ok: boolean; title: React.ReactNode; body?: React.ReactNode } | null = null;
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -127,9 +148,9 @@ export const wasCancelled = (res: Response) => res.status === 499;
 export async function trackWrite(method: string, more: boolean, send: () => Promise<Response>): Promise<Response> {
   if (!mounted || click.id === 0) return send();
   pending++;
-  lastMethod = method;
+  lastKind = kindOf(method, click.label);
   clearTimeout(timer);
-  if (view.phase !== "working") show({ phase: "working", title: method === "DELETE" ? "Deleting…" : "Working…" });
+  if (view.phase !== "working" || view.full) show({ phase: "working", kind: lastKind, title: WORDS[lastKind].working });
   let ok = false;
   try {
     const res = await send();
@@ -149,6 +170,47 @@ export async function trackWrite(method: string, more: boolean, send: () => Prom
   }
 }
 
+/** A success first lets the progress bar reach the end, like the WhatsApp send modal. */
+function showOutcome(result: Extract<ActionView, { phase: "result" }>) {
+  if (view.phase !== "working" || !result.ok) return show(result);
+  const full: ActionView = { ...view, full: true };
+  show(full);
+  setTimeout(() => { if (view === full && !pending) show(result); }, 500);
+}
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** Shows the same progress and result around making a file. `make` builds and saves it, and throws when it cannot. */
+export async function trackDownload(make: () => unknown): Promise<void> {
+  // "Save & download": the save already has its own result, shown once the file is ready too
+  const afterSave = approved === click.id && !!endedAt && Date.now() - endedAt < 15_000;
+  pending++;
+  clearTimeout(timer);
+  let problem: string | null = null;
+  try {
+    await wait(30); // lets the export menu finish closing before the modal takes the focus
+    if (mounted) show({ phase: "working", kind: "download", title: WORDS.download.working });
+    // building a PDF blocks the page, so let the modal appear first; a quick CSV stays long enough to be seen
+    const [made] = await Promise.allSettled([wait(50).then(make), wait(900)]);
+    if (made.status === "rejected") {
+      console.error("Download failed", made.reason);
+      problem = (made.reason as Error)?.message || "Please try again.";
+    }
+  } finally {
+    pending--;
+  }
+  if (problem !== null) {
+    message = null;
+    return showResult(false, afterSave ? "Saved, but the file could not be downloaded" : WORDS.download.failed, problem);
+  }
+  if (!mounted) return;
+  if (afterSave) return finishIn(50);
+  const result = { phase: "result" as const, ok: true, title: WORDS.download.done, body: "Check your downloads folder." };
+  showOutcome(result);
+  // nothing to decide here, so it closes by itself
+  setTimeout(() => { if (view === result) closeResult(); }, 3000);
+}
+
 function finishIn(ms: number) {
   clearTimeout(timer);
   timer = setTimeout(() => {
@@ -157,11 +219,11 @@ function finishIn(ms: number) {
     // add the server's own reason when the page only says that it failed
     if (message && !message.ok && error && (message.body === undefined || typeof message.body === "string") && !`${message.title} ${message.body ?? ""}`.includes(error))
       message.body = [message.body, error].filter(Boolean).join("\n");
-    show({
+    showOutcome({
       phase: "result",
       ...(message ?? {
         ok,
-        title: ok ? (lastMethod === "DELETE" ? "Deleted successfully" : "Done successfully") : done ? "Only part of it worked" : lastMethod === "DELETE" ? "Could not delete" : "Could not complete",
+        title: ok ? WORDS[lastKind].done : done ? "Only part of it worked" : WORDS[lastKind].failed,
         body: ok ? undefined : error,
       }),
     });
@@ -186,5 +248,5 @@ export function showResult(ok: boolean, title: React.ReactNode, body?: React.Rea
   if (!ok && approved === click.id && failed) body ??= error; // the server's own reason
   if (pending) { message = { ok, title, body }; return; }
   clearTimeout(timer);
-  show({ phase: "result", ok, title, body });
+  showOutcome({ phase: "result", ok, title, body });
 }

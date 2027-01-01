@@ -210,7 +210,6 @@ export default function BrandGuidePage() {
   const [clients, setClients] = useState<Client[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [sendingEmail, setSendingEmail] = useState<string | null>(null);
   // 0=idle 1=uploading 2=sending 3=sent
 
   const [showForm, setShowForm] = useState(false);
@@ -459,79 +458,22 @@ export default function BrandGuidePage() {
     }
   }
 
-  async function handleSendEmail(guide: BrandGuide) {
-    const id = String(guide._id ?? guide.id ?? "");
-    const client = clients.find((c) => String(c._id ?? c.id) === guide.clientId);
-    const email = client?.email;
-    if (!email) {
-      toast({ title: "No email", description: "This client has no email address saved.", variant: "destructive" });
-      return;
-    }
-    if (!guide.pdfUrl) {
-      toast({ title: "No PDF", description: "Please upload a PDF first.", variant: "destructive" });
-      return;
-    }
-    setSendingEmail(id);
-    try {
-      const isInternalFile =
-        guide.pdfUrl.startsWith("/api/brand-guides/file/") ||
-        guide.pdfUrl.startsWith("/uploads/brand-guides/");
-      let payload: Record<string, any>;
-      if (isInternalFile) {
-        payload = {
-          to: email,
-          clientName: guide.clientName,
-          brandName: guide.brandName,
-          pdfUrl: guide.pdfUrl,
-          fileName: `Brand-Guide-${guide.brandName}.pdf`,
-        };
-      } else {
-        const pdfRes = await fetch(guide.pdfUrl);
-        if (!pdfRes.ok) throw new Error("Could not read the stored PDF file");
-        const pdfBlob = await pdfRes.blob();
-        const pdfBase64 = await new Promise<string>((resolve) => {
-          const reader = new FileReader();
-          reader.onloadend = () => resolve((reader.result as string).split(",")[1]);
-          reader.readAsDataURL(pdfBlob);
-        });
-        payload = {
-          to: email,
-          clientName: guide.clientName,
-          brandName: guide.brandName,
-          pdfBase64,
-          fileName: `Brand-Guide-${guide.brandName}.pdf`,
-        };
-      }
-      const res = await apiFetch("/api/send-brand-guide-email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await safeJson(res);
-      if (!res.ok) throw new Error(data.error || "Failed to send");
-      toast({ title: "Email sent!", description: `Brand guide sent to ${email}` });
-    } catch (err: any) {
-      toast({ title: "Email failed", description: err.message, variant: "destructive" });
-    } finally {
-      setSendingEmail(null);
-    }
-  }
-
-  function handleSendWhatsApp(guide: BrandGuide) {
+  function sendGuide(guide: BrandGuide, via?: "email") {
     const { pdfUrl } = guide;
     if (!pdfUrl) return;
     const client = clients.find((c) => String(c._id ?? c.id) === guide.clientId);
     const stored = pdfUrl.startsWith("/api/brand-guides/file/") || pdfUrl.startsWith("/uploads/brand-guides/");
     openSendFlow({
+      via,
       what: "Brand guide",
-      client: { name: guide.clientName, phone: client?.phone },
+      client: { name: guide.clientName, phone: client?.phone, email: client?.email },
       makePdf: async () => {
         const res = await fetch(pdfUrl);
         if (!res.ok) throw new Error("Could not read the stored PDF file");
         return { blob: await res.blob(), filename: `Brand-Guide-${guide.brandName || guide.clientName}.pdf`.replace(/[/\\:*?"<>|]/g, "-") };
       },
       ...(stored && { storedPdf: pdfUrl }),
-      api: "/api/send-brand-guide-whatsapp",
+      api: via ? "/api/send-brand-guide-email" : "/api/send-brand-guide-whatsapp",
       body: { brandName: guide.brandName },
     });
   }
@@ -698,17 +640,16 @@ export default function BrandGuidePage() {
                     <RowAction icon={Edit2} label="Edit" onClick={() => openEdit(guide)} />
                     <RowAction
                       icon={Mail}
-                      label={client?.email ? "Send by email" : "Client has no email"}
-                      busy={sendingEmail === id}
-                      disabled={!hasPdf || sendingEmail === id}
-                      onClick={() => handleSendEmail(guide)}
+                      label="Send by email"
+                      disabled={!hasPdf}
+                      onClick={() => sendGuide(guide, "email")}
                     />
                     <RowAction
                       icon={WhatsAppIcon}
                       label="Send on WhatsApp"
                       tone="whatsapp"
                       disabled={!hasPdf}
-                      onClick={() => handleSendWhatsApp(guide)}
+                      onClick={() => sendGuide(guide)}
                     />
                     {guide.pdfUrl && (
                       <RowAction icon={FileText} label="Download PDF" href={guide.pdfUrl} newTab />

@@ -86,6 +86,7 @@ export async function generateQuotationPdfBytes(
   quotation: any,
   client: any,
   settings: any,
+  signature?: { name: string; image: Uint8Array; signedAt: Date; ip: string },
 ): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
@@ -813,8 +814,18 @@ export async function generateQuotationPdfBytes(
     color: INK,
   });
   page.drawText("CLIENT SIGNATURE", { x: rightX, y: lineY - 14, size: 8.5, font: bold, color: INK });
-  page.drawText(clientName, { x: rightX, y: lineY - 28, size: 9, font, color: MUTED });
-  page.drawText("Date: __________________", { x: rightX, y: lineY - 41, size: 8, font, color: FAINT });
+  if (signature) {
+    const img = await doc.embedPng(signature.image);
+    const scale = Math.min(44 / img.height, colW / img.width);
+    page.drawImage(img, { x: rightX, y: lineY + 3, width: img.width * scale, height: img.height * scale });
+    const who = sanitizeText(signature.name);
+    const when = signature.signedAt.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+    page.drawText(wrapText(who === clientName ? who : `${who}, ${clientName}`, font, 9, colW)[0], { x: rightX, y: lineY - 28, size: 9, font, color: MUTED });
+    page.drawText(`Signed online: ${when} IST${signature.ip ? `  |  IP ${signature.ip.slice(0, 45)}` : ""}`, { x: rightX, y: lineY - 41, size: 7, font, color: MUTED });
+  } else {
+    page.drawText(clientName, { x: rightX, y: lineY - 28, size: 9, font, color: MUTED });
+    page.drawText("Date: __________________", { x: rightX, y: lineY - 41, size: 8, font, color: FAINT });
+  }
 
   // Footer strip
   page.drawLine({

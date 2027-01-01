@@ -31,7 +31,7 @@ import { getStatusPresentation } from "@/lib/status-presentation";
 import html2canvas from "html2canvas";
 import { PDFDocument } from "pdf-lib";
 import logo from "@/assets/images/logo-transparent.png";
-import { showResult } from "@/lib/action-flow";
+import { trackDownload } from "@/lib/action-flow";
 
 type ReportType =
   | "income"
@@ -308,9 +308,6 @@ export default function ReportsPage() {
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
-    } catch (err) {
-      console.error("Failed to generate PDF:", err);
-      showResult(false, "Failed to generate PDF. Please try again.");
     } finally {
       setDownloadingPdf(false);
     }
@@ -383,7 +380,7 @@ export default function ReportsPage() {
                 Print
               </Button>
               <Button
-                onClick={handleDownloadPDF}
+                onClick={() => trackDownload(handleDownloadPDF)}
                 disabled={!reportData || downloadingPdf}
               >
                 {downloadingPdf ? (

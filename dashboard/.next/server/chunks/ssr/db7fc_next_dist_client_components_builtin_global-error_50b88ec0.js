@@ -1,0 +1,3 @@
+module.exports=[976874,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(886943);a.n(d("[project]/Desktop/Projects/Pixelate Nest/final-pixelate/dashboard/node_modules/next/dist/client/components/builtin/global-error.js <module evaluation>"))},632697,(a,b,c)=>{let{createClientModuleProxy:d}=a.r(886943);a.n(d("[project]/Desktop/Projects/Pixelate Nest/final-pixelate/dashboard/node_modules/next/dist/client/components/builtin/global-error.js"))},961473,a=>{"use strict";a.i(976874);var b=a.i(632697);a.n(b)}];
+
+//# sourceMappingURL=db7fc_next_dist_client_components_builtin_global-error_50b88ec0.js.map

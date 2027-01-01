@@ -1,8 +1,8 @@
 var R=require("../../../chunks/[turbopack]_runtime.js")("server/app/api/upload-whatsapp-media/route.js")
-R.c("server/chunks/node_modules_next_594ba3a6._.js")
-R.c("server/chunks/[root-of-the-server]__d11f6588._.js")
-R.c("server/chunks/[root-of-the-server]__27b34f30._.js")
-R.c("server/chunks/node_modules_0c1f81bb._.js")
-R.c("server/chunks/_next-internal_server_app_api_upload-whatsapp-media_route_actions_a10b976f.js")
-R.m(91973)
-module.exports=R.m(91973).exports
+R.c("server/chunks/db7fc_next_040cb335._.js")
+R.c("server/chunks/[root-of-the-server]__67029bde._.js")
+R.c("server/chunks/[root-of-the-server]__c669784b._.js")
+R.c("server/chunks/db7fc_4ca9b2b4._.js")
+R.c("server/chunks/a4026__next-internal_server_app_api_upload-whatsapp-media_route_actions_7fbb24d1.js")
+R.m(843855)
+module.exports=R.m(843855).exports

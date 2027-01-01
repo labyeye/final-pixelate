@@ -340,7 +340,7 @@ export default function CreateQuotationPage() {
           body: JSON.stringify(payload),
         });
 
-        if (!res.ok) throw new Error("Failed to update quotation");
+        if (!res.ok) throw new Error((await res.json().catch(() => null))?.error || "Failed to update quotation");
 
         const updated = await res.json();
         router.push(`/quotations/${updated._id || updated.id || editId}/view`);

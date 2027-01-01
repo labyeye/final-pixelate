@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import * as svc from "@/lib/services";
 import { requireRole } from "@/lib/require-auth";
-import { letterMessage, sendWelcomeLetter, welcomeLetterPdf } from "@/lib/welcome-letter";
+import { letterEmail, letterMessage, sendWelcomeLetter, welcomeLetterPdf } from "@/lib/welcome-letter";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -31,9 +31,8 @@ export async function POST(request: NextRequest, ctx: Ctx) {
   const body = await request.json().catch(() => ({}));
   if (body.preview) {
     const client = quote.clientId ? await svc.findById("clients", String(quote.clientId)) : null;
-    return client
-      ? NextResponse.json({ message: await letterMessage(quote, client) })
-      : NextResponse.json({ error: "Quotation has no client" }, { status: 400 });
+    if (!client) return NextResponse.json({ error: "Quotation has no client" }, { status: 400 });
+    return NextResponse.json(body.channels?.includes("email") ? letterEmail(quote, client) : { message: await letterMessage(quote, client) });
   }
   const channels = (["email", "whatsapp"] as const).filter((c) => body.channels?.includes(c));
   if (!channels.length) return NextResponse.json({ error: "Choose email or whatsapp" }, { status: 400 });

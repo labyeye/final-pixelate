@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, Download, Filter } from "lucide-react";
+import { trackDownload } from "@/lib/action-flow";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -27,7 +28,7 @@ export function FilterMenu({ count, onClear, children }: { count: number; onClea
   );
 }
 
-export function ExportMenu({ items }: { items: { label: string; onClick: () => void }[] }) {
+export function ExportMenu({ items }: { items: { label: string; onClick: () => unknown }[] }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -38,7 +39,7 @@ export function ExportMenu({ items }: { items: { label: string; onClick: () => v
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         {items.map((item) => (
-          <DropdownMenuItem key={item.label} onSelect={item.onClick}>
+          <DropdownMenuItem key={item.label} onSelect={() => trackDownload(item.onClick)}>
             {item.label}
           </DropdownMenuItem>
         ))}

@@ -3,8 +3,8 @@
   "middleware": {},
   "instrumentation": {
     "files": [
-      "server/edge/chunks/_5a3de6a5._.js",
-      "server/edge/chunks/turbopack-edge-wrapper_f21723c4.js"
+      "server/edge/chunks/Desktop_Projects_Pixelate Nest_final-pixelate_dashboard_c6f6b376._.js",
+      "server/edge/chunks/88e7d_Projects_Pixelate Nest_final-pixelate_dashboard_edge-wrapper_66d81bde.js"
     ],
     "name": "instrumentation"
   },

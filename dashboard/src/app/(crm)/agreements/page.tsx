@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/table";
 import { apiFetch } from "@/lib/api-fetch";
 import { useToast } from "@/hooks/use-toast";
+import { trackDownload } from "@/lib/action-flow";
 import { ROLES, fmtDMY } from "@/lib/agreement-templates";
 import { RowAction } from "@/components/ui/row-action";
 
@@ -69,10 +70,7 @@ export default function AgreementsPage() {
 
   const download = async (a: any) => {
     const res = await apiFetch(`/api/agreements/${a._id}/pdf`);
-    if (!res.ok) {
-      toast({ title: "PDF generation failed", variant: "destructive" });
-      return;
-    }
+    if (!res.ok) throw new Error("PDF generation failed");
     const url = URL.createObjectURL(await res.blob());
     const el = document.createElement("a");
     el.href = url;
@@ -116,7 +114,7 @@ export default function AgreementsPage() {
       if (!res.ok) throw new Error(data.error || "Failed");
       toast({ title: `${editing ? "Updated" : "Created"} ${data.agreementNo}` });
       setOpen(false);
-      await download(data);
+      await trackDownload(() => download(data));
       setEditing(null);
       setForm(emptyForm());
       setCustomRole(false);
@@ -158,7 +156,7 @@ export default function AgreementsPage() {
                 <TableCell>{fmtDMY(a.date)}</TableCell>
                 <TableCell className="space-x-2 text-right">
                   <RowAction icon={Pencil} label="Edit" onClick={() => startEdit(a)} />
-                  <RowAction icon={Download} label="Download PDF" onClick={() => download(a)} />
+                  <RowAction icon={Download} label="Download PDF" onClick={() => trackDownload(() => download(a))} />
                 </TableCell>
               </TableRow>
             ))}

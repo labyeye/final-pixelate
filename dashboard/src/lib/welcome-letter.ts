@@ -53,14 +53,21 @@ export async function welcomeLetterPdf(quote: any, client: any) {
   });
 }
 
+const letterAddress = (client: any) => String(client?.loginEmail || client?.email || "").trim();
+const letterMail = (name: string, project: string) => ({
+  subject: `Welcome aboard - ${project}`,
+  text: `Dear ${name},\n\nWelcome to the Pixelate Nest family. Your welcome letter for ${project} is attached; it has the scope, timeline, payment terms and next steps.\n\nRegards,\nPixelate Nest`,
+});
+/** The email that goes with the letter, for the review step. */
+export const letterEmail = (quote: any, client: any) => ({ to: letterAddress(client), ...letterMail(client?.contactPerson || client?.name || "there", quote.title || "your project") });
+
 async function mail(to: string, name: string, project: string, pdf: Buffer, file: string) {
   const { EMAIL, APP_PASSWORD } = process.env;
   if (!EMAIL || !APP_PASSWORD) throw new Error("EMAIL/APP_PASSWORD not set");
   await nodemailer.createTransport({ service: "gmail", auth: { user: EMAIL, pass: APP_PASSWORD } }).sendMail({
     from: `Pixelate Nest <${EMAIL}>`,
     to,
-    subject: `Welcome aboard - ${project}`,
-    text: `Dear ${name},\n\nWelcome to the Pixelate Nest family. Your welcome letter for ${project} is attached; it has the scope, timeline, payment terms and next steps.\n\nRegards,\nPixelate Nest`,
+    ...letterMail(name, project),
     attachments: [{ filename: file, content: pdf, contentType: "application/pdf" }],
   });
 }
@@ -128,7 +135,7 @@ export async function sendWelcomeLetter(quote: any, channels: LetterChannel[]) {
   const fail = (e: Error) => `failed: ${e.message}`;
 
   if (channels.includes("email")) {
-    const to = String(client.loginEmail || client.email || "").trim();
+    const to = letterAddress(client);
     result.email = to ? await mail(to, name, project, pdf, file).then(() => "sent", fail) : "skipped: no email";
   }
   if (channels.includes("whatsapp")) {

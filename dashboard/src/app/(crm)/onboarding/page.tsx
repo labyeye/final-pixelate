@@ -36,7 +36,7 @@ import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { useAuth } from "@/hooks/use-auth";
 import { RowAction } from "@/components/ui/row-action";
-import { askConfirm } from "@/lib/action-flow";
+import { askConfirm, trackDownload } from "@/lib/action-flow";
 
 export default function OnboardingPage() {
   const { toast } = useToast();
@@ -247,13 +247,6 @@ export default function OnboardingPage() {
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 0);
-    } catch (e) {
-      console.error("Failed to generate PDF", e);
-      toast({
-        title: "PDF Failed",
-        description: "Failed to generate onboarding PDF.",
-        variant: "destructive",
-      });
     } finally {
       setLoading(false);
     }
@@ -284,7 +277,7 @@ export default function OnboardingPage() {
             : "Onboarding record saved.",
         });
         if (!isEditing) {
-          await generatePdf(saved);
+          await trackDownload(() => generatePdf(saved));
         }
         await fetchOnboardings();
         setIsModalOpen(false);
@@ -404,7 +397,7 @@ export default function OnboardingPage() {
                   <TableCell>{onb.contactName || onb.email}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-2">
-                      <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(onb)} />
+                      <RowAction icon={Download} label="Download PDF" onClick={() => trackDownload(() => generatePdf(onb))} />
                       {!isClient && <>
                         <RowAction icon={Pencil} label="Edit" onClick={() => handleEditOnboarding(onb)} />
                         <RowAction icon={Trash2} label="Delete" tone="danger" onClick={() => handleDeleteOnboarding(onb)} />
@@ -443,7 +436,7 @@ export default function OnboardingPage() {
               </div>}
             </div>
             <div className="border-t-2 border-black bg-gray-50 px-3 py-2 flex gap-2 flex-wrap">
-              <RowAction icon={Download} label="Download PDF" onClick={() => generatePdf(onb)} />
+              <RowAction icon={Download} label="Download PDF" onClick={() => trackDownload(() => generatePdf(onb))} />
               {!isClient && <>
                 <RowAction icon={Pencil} label="Edit" onClick={() => handleEditOnboarding(onb)} />
                 <RowAction icon={Trash2} label="Delete" tone="danger" className="ml-auto" onClick={() => handleDeleteOnboarding(onb)} />

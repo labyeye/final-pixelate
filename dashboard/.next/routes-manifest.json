@@ -428,6 +428,14 @@
       "namedRegex": "^/api/quotations/(?<nxtPid>[^/]+?)/convert(?:/)?$"
     },
     {
+      "page": "/api/quotations/[id]/sign-link",
+      "regex": "^/api/quotations/([^/]+?)/sign\\-link(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/quotations/(?<nxtPid>[^/]+?)/sign\\-link(?:/)?$"
+    },
+    {
       "page": "/api/quotations/[id]/welcome",
       "regex": "^/api/quotations/([^/]+?)/welcome(?:/)?$",
       "routeKeys": {
@@ -466,6 +474,22 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/services/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/sign/[token]",
+      "regex": "^/api/sign/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/api/sign/(?<nxtPtoken>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/sign/[token]/pdf",
+      "regex": "^/api/sign/([^/]+?)/pdf(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/api/sign/(?<nxtPtoken>[^/]+?)/pdf(?:/)?$"
     },
     {
       "page": "/api/social-plans/[id]",
@@ -682,6 +706,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/quotations/(?<nxtPid>[^/]+?)/view(?:/)?$"
+    },
+    {
+      "page": "/sign/[token]",
+      "regex": "^/sign/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/sign/(?<nxtPtoken>[^/]+?)(?:/)?$"
     },
     {
       "page": "/social-plans/[id]/view",

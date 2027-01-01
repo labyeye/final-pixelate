@@ -50,6 +50,7 @@ export async function POST(request: NextRequest) {
   if (auth.error) return auth.error;
   try {
     const quotationData = await request.json();
+    delete quotationData.clientSignature; // only the sign page sets it
     const col = await svc.getCollection("quotations");
 
     if (!quotationData.quoteId) {

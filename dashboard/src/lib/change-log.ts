@@ -3,8 +3,8 @@ import { getDb } from "@/lib/mongodb";
 import { verifyToken } from "@/lib/auth";
 import { clientInfo } from "@/lib/security";
 
-// Sign-ins have their own audit; the rest is machine traffic, not a person editing data.
-const SKIP = /^\/api\/(auth|telemetry|whatsapp-webhook|cron|ai|db-manager|card-history)(\/|$)/;
+// Sign-ins and client signatures have their own records; the rest is machine traffic, not a person editing data.
+const SKIP = /^\/api\/(auth|telemetry|whatsapp-webhook|cron|ai|db-manager|card-history|sign)(\/|$)/;
 const SECRET = /pass|token|secret|otp|api_?key|credential|^(code|pin)$/i;
 
 /** Drops secrets and shortens blobs (photos are base64) so the log stays small and safe. */

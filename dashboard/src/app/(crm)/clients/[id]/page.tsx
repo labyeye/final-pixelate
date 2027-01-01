@@ -18,6 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { trackDownload } from "@/lib/action-flow";
 import {
   ArrowLeft,
   Phone,
@@ -91,12 +92,6 @@ export default function ClientDetailPage() {
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
-    } catch (e: any) {
-      toast({
-        title: "Download Failed",
-        description: e?.message || "Could not generate PDF.",
-        variant: "destructive",
-      });
     } finally {
       setDownloadingInv((prev) => {
         const n = { ...prev };
@@ -776,7 +771,7 @@ export default function ClientDetailPage() {
                           {statusPresentation.label}
                         </span>
                       </div>
-                      <RowAction icon={Download} label="Download PDF" busy={!!downloadingInv[invId]} onClick={() => downloadInvoicePdf(inv)} />
+                      <RowAction icon={Download} label="Download PDF" busy={!!downloadingInv[invId]} onClick={() => trackDownload(() => downloadInvoicePdf(inv))} />
                     </div>
                   </div>
                 );

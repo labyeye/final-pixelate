@@ -1,14 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { AlertTriangle, Check, HelpCircle, Loader2, X } from "lucide-react";
-import { ActionCancelled, actionView, answer, closeResult, mountActionModal, noteClick } from "@/lib/action-flow";
+import { AlertTriangle, Check, Database, FileText, FolderDown, HelpCircle, Pencil, Plus, Save, Send, Trash2, UserRound, X, type LucideIcon } from "lucide-react";
+import { ActionCancelled, type ActionKind, actionView, answer, closeResult, mountActionModal, noteClick } from "@/lib/action-flow";
 import { AlertDialog, AlertDialogContent, AlertDialogDescription, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 const CLICKABLE = "button, a, [role=menuitem], [role=option], [role=switch], [role=checkbox], [role=tab], input[type=submit]";
+/** From, what flies, to: the same picture as the WhatsApp send modal. */
+const SCENES: Record<ActionKind, [LucideIcon, LucideIcon, LucideIcon]> = {
+  create: [FileText, Plus, Database],
+  update: [FileText, Pencil, Database],
+  save: [FileText, Save, Database],
+  send: [FileText, Send, UserRound],
+  delete: [Database, FileText, Trash2],
+  download: [Database, FileText, FolderDown],
+  other: [FileText, FileText, Database],
+};
 const clean = (s?: string | null) => (s ?? "").replace(/\s+/g, " ").trim();
 
 /** Remembers what was clicked, so the question can use the button's own words and say which row it is about. */
@@ -35,6 +45,25 @@ function onGesture(e: Event) {
 }
 
 const swallowCancel = (e: PromiseRejectionEvent) => { if (e.reason instanceof ActionCancelled) e.preventDefault(); };
+
+function Progress({ kind, full }: { kind: ActionKind; full?: boolean }) {
+  const [From, Flying, To] = SCENES[kind];
+  const danger = kind === "delete";
+  return (
+    <div className="w-full space-y-5" aria-hidden>
+      <div className="relative mx-auto h-28 w-full max-w-sm overflow-hidden">
+        <From className="absolute left-3 top-9 h-10 w-10 text-[#024BAB]" />
+        <To className={cn("absolute right-3 top-9 h-10 w-10", danger ? "text-red-600" : "text-green-600")} />
+        <Flying className={cn("absolute left-1/2 top-10 h-8 w-8 text-[#FA731C]", kind === "send" ? "send-plane" : "action-fly")} />
+      </div>
+      <div className="h-5 w-full overflow-hidden border-2 border-black bg-white">
+        <div className={cn("h-full", full ? "w-full" : "action-fill")}>
+          <div className={cn("send-bar h-full", danger ? "bg-red-600" : "bg-[#25D366]")} />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /** Confirm, progress and result for every action. Placed once, in the dashboard layout. */
 export function ActionModal() {
@@ -64,7 +93,6 @@ export function ActionModal() {
 
   const [Icon, tone] =
     view.phase === "result" ? (view.ok ? [Check, "bg-green-600"] : [X, "bg-red-600"])
-    : view.phase === "working" ? [Loader2, "bg-[#024BAB]"]
     : view.phase === "confirm" && view.danger ? [AlertTriangle, "bg-red-600"]
     : [HelpCircle, "bg-[#FA731C]"];
 
@@ -72,9 +100,11 @@ export function ActionModal() {
     <AlertDialog open={view.phase !== "idle"} onOpenChange={(open) => !open && dismiss()}>
       {view.phase !== "idle" && (
         <AlertDialogContent data-action-modal={view.phase} className="z-[70] max-w-[calc(100vw-2rem)] justify-items-center border-black text-center shadow-[6px_6px_0_0_#000] sm:max-w-sm">
-          <div className={cn("flex h-14 w-14 items-center justify-center rounded-full border-2 border-black text-white", tone)}>
-            <Icon className={cn("h-7 w-7", view.phase === "working" && "animate-spin")} />
-          </div>
+          {view.phase === "working" ? <Progress kind={view.kind} full={view.full} /> : (
+            <div key={view.phase} className={cn("flex items-center justify-center rounded-full border-2 border-black text-white", view.phase === "result" ? "nb-badge h-20 w-20" : "h-14 w-14", tone)}>
+              <Icon className={view.phase === "result" ? "h-11 w-11" : "h-7 w-7"} strokeWidth={view.phase === "result" ? 3 : 2} />
+            </div>
+          )}
           <div className="min-w-0 max-w-full space-y-1">
             <AlertDialogTitle className="whitespace-pre-line break-words">{view.title}</AlertDialogTitle>
             <AlertDialogDescription asChild>
