@@ -78,7 +78,7 @@ function DocRow({ doc, order, upload }: { doc: DocState; order: number; upload: 
         <Tick small done={ok} order={order} label="" />
         <div className="min-w-0 flex-1">
           <p className="font-bold leading-tight">{doc.label}</p>
-          <p className="truncate text-xs text-muted-foreground">{doc.status === "approved" ? "Approved" : ok ? `Received: ${doc.filename}` : doc.hint}</p>
+          <p className={`text-xs text-muted-foreground ${ok ? "truncate" : ""}`}>{doc.status === "approved" ? "Approved" : ok ? `Received: ${doc.filename}` : doc.hint}</p>
         </div>
         {doc.status !== "approved" && (
           <label className={`inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 border-2 border-black px-3 text-sm font-bold focus-within:ring-2 focus-within:ring-[#024BAB] focus-within:ring-offset-2 ${ok ? "bg-white" : "bg-[#024BAB] text-white"} ${busy ? "pointer-events-none opacity-70" : ""}`}>

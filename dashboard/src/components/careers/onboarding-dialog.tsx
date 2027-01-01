@@ -164,7 +164,7 @@ function Progress({ data, app, busy, download, onEdit, onResend, onReview }: {
   return (
     <div className="min-w-0 space-y-4">
       {data.declined && !data.offerSignedAt && <p className="border-2 border-black bg-amber-100 p-3 text-sm font-bold">The candidate declined the offer. {data.declineReason && `Reason: ${data.declineReason}`}</p>}
-      {data.complete && <p className="border-2 border-black bg-green-100 p-3 text-sm font-bold">All steps are complete.</p>}
+      {data.complete && <p className="border-2 border-black bg-green-100 p-3 text-sm font-bold">{data.docs.some((d) => d.status === "uploaded") ? "The candidate has finished. Please check the documents." : "All steps are complete."}</p>}
       <ul className="divide-y-2 divide-black/10 border-2 border-black">
         {letters.map(([key, label, at]) => (
           <li key={key} className="flex items-center gap-3 p-3 text-sm">
