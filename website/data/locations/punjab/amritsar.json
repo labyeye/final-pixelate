@@ -1,0 +1,110 @@
+{
+  "name": "Amritsar",
+  "profile": [
+    "Amritsar is home to Sri Harmandir Sahib, the Golden Temple, which receives a very large number of visitors every single day and serves them all through its langar. Jallianwala Bagh, the Partition Museum and the Attari–Wagah border ceremony make it one of north India's strongest visitor cities.",
+    "Trade came with its position on the old road to Lahore and Kabul. Katra Jaimal Singh and Hall Bazaar are known for cloth, phulkari and juttis, Majith Mandi for spices and dry fruit, and textile and shawl units work on the edge of town. Its international airport is the usual arrival point for Punjabi families settled in Britain, Canada and the Gulf."
+  ],
+  "sectors": [
+    "Pilgrimage & border tourism",
+    "Hotels & dhabas",
+    "Textiles & shawls",
+    "Dry fruit & spice trade",
+    "Basmati rice",
+    "Overseas education services"
+  ],
+  "areas": [
+    "Ranjit Avenue",
+    "Lawrence Road",
+    "Hall Bazaar",
+    "Golden Temple area",
+    "Mall Road",
+    "Putligarh",
+    "Majitha Road",
+    "Chheharta"
+  ],
+  "nearby": [
+    "jalandhar",
+    "gurdaspur",
+    "pathankot",
+    "ludhiana",
+    "hoshiarpur",
+    "firozpur"
+  ],
+  "visit_faq": [
+    "Can you visit Amritsar for a hotel or shop shoot?",
+    "Yes, if we plan the dates together. Design, development and marketing are all handled online from Muzaffarpur, Bihar. You see each step on a link and can send changes by WhatsApp voice note."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Most visitors stay in Amritsar for a night or two and decide everything on a phone. A hotel must show walking time to the Golden Temple, parking and check-in hours. A Katra Jaimal Singh shop must show shawls and suits with shipping to Canada. We build for those quick decisions, with Punjabi, Hindi and English where each is useful.",
+      "faq": [
+        "Can our shop take orders from Canada and the UK?",
+        "Yes. We can set up international payment, shipping rates and size guidance. Duties and delivery time should be stated clearly to avoid disputes."
+      ]
+    },
+    "app-development": {
+      "angle": "Few visitors will keep a single hotel's app, but tour companies, taxi unions and visa consultants have stronger reasons. A tour operator can use one to manage the Wagah run, with seats, pickups and last-minute changes. An overseas education firm can show every student their documents, deadlines and application status, which removes the daily call asking what happened.",
+      "faq": [
+        "Can students track their visa file in an app?",
+        "Yes, they can see the stages and documents handled by your office. Decisions remain with the university or embassy, and the app should say so clearly."
+      ]
+    },
+    "software-development": {
+      "angle": "Rice exporters, shawl makers and dry-fruit merchants in Amritsar all handle goods whose value changes with grade. We build stock software that treats grade, origin, weight and batch as basic facts. It can connect purchase, processing, packing and dispatch. Hotels near the temple need a lighter system that deals with fast turnover, groups and rooms let twice within a day.",
+      "faq": [
+        "Can dry-fruit stock be tracked by grade and weight?",
+        "Yes. You can buy in bags, repack into smaller weights and see stock by grade, with loss during cleaning or packing recorded."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Pilgrims include grandparents from a Punjab village and grandchildren who read only English. A good interface here offers Gurmukhi and English, large text and very few steps. Religious images and words are used with respect and only where suitable. For overseas shoppers, we make size, currency and delivery date clear before the customer starts to fill in an address.",
+      "faq": [
+        "Can the site switch between Punjabi and English?",
+        "Yes. We build proper Gurmukhi pages with a visible language switch, and keep the visitor on the same page when they change it."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Amritsar hotels spend heavily to reach people who already have a booking. We aim earlier, at families in Delhi, Mumbai and abroad as they plan dates, and use the map listing to catch same-day visitors. Retail campaigns for the diaspora begin before the wedding season. Immigration and study-abroad ads need special honesty, as promises of a visa are both wrong and risky.",
+      "faq": [
+        "Can a visa consultant advertise guaranteed results?",
+        "No. Guarantees are misleading and can break advertising policy and the law. We promote licensed status, process, experience and honest counselling instead."
+      ]
+    },
+    "content-creation": {
+      "angle": "The reflection of Harmandir Sahib is sacred, not a backdrop, and we follow the rules on filming there. Around it the city offers plenty: kulchas from a tandoor, phulkari threads, brass work at Jandiala Guru, the crowd at Attari. We make food reels, product photographs and short Punjabi stories led by the people who run the business.",
+      "faq": [
+        "Is filming allowed inside the Golden Temple complex?",
+        "Rules are strict, and commercial filming needs permission from the authorities. We do not film there without it, and usually suggest other suitable locations."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Visitors look up Amritsar businesses from Canada at midnight and from a taxi near Hall Gate at noon. We keep sites fast for both, with global caching and light images. Maintenance covers changing tariffs, festival timings, currency settings and payment checks, along with backups and renewal reminders, so an expired certificate does not frighten away an overseas customer.",
+      "faq": [
+        "Why does our browser show the site as not secure?",
+        "Usually the SSL certificate has expired, or some files load over an old link. We renew it, correct the links and set automatic renewal."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Restaurants and hotels near the Golden Temple never really close, and staff change shifts through the night. The software plans rosters, records late arrival and replacement, and totals extra duty. Textile units can add piece or daily wages. An owner living abroad can check the day's attendance and approvals without calling the manager at an awkward hour.",
+      "faq": [
+        "Can an owner abroad approve leave?",
+        "Yes. Requests appear in the owner's login with staff and dates, and the approval is recorded. Report times can follow India time to avoid confusion."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Dental and cosmetic clinics in Ranjit Avenue and on Lawrence Road see many NRI patients who want treatment finished within a holiday. Local families and border-village patients need affordable, steady follow-up. The software plans a treatment around travel dates, sends estimates, stores images and records instalments, and gives ordinary patients a simple token and reminder.",
+      "faq": [
+        "Can we send a treatment estimate before the patient flies in?",
+        "Yes. The clinic can prepare an itemised estimate from uploaded reports or photos, marked as subject to examination after arrival."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Strength has a proud place in Punjabi culture, and Amritsar has everything from wrestling akharas to air-conditioned clubs in Ranjit Avenue. Serious lifters stay; casual members need encouragement. The software notes personal records and attendance, manages coaching plans and supplements, and offers short passes for visiting NRIs, who often train during their winter stay.",
+      "faq": [
+        "Can we manage supplement sales with memberships?",
+        "Yes. Products have stock, price and GST, and can be billed with a membership or separately, with low-stock alerts."
+      ]
+    }
+  },
+  "seasons": "Gurpurabs, Baisakhi and Diwali at the Golden Temple bring the largest crowds. NRI families visit mainly from December to February, when weddings and jewellery sales also peak."
+}

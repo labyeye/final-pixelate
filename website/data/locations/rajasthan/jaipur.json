@@ -1,0 +1,110 @@
+{
+  "name": "Jaipur",
+  "profile": [
+    "Jaipur, the Pink City, was laid out in the eighteenth century by Sawai Jai Singh II, and its walled city is a UNESCO World Heritage Site. Amber Fort, Hawa Mahal and City Palace put it on almost every traveller's Golden Triangle route with Delhi and Agra.",
+    "Craft is a serious industry here. Johari Bazaar and Sitapura are linked to one of the world's main centres for cutting and trading coloured gemstones, and block printing at Sanganer and Bagru, blue pottery, carpets and furniture supply exporters. IT offices, universities and hospitals have spread along Tonk Road, Malviya Nagar and Mansarovar."
+  ],
+  "sectors": [
+    "Gems & jewellery",
+    "Block print & garments",
+    "Tourism & heritage hotels",
+    "Handicraft & furniture exports",
+    "Education & coaching",
+    "IT services"
+  ],
+  "areas": [
+    "Johari Bazaar",
+    "C-Scheme",
+    "Malviya Nagar",
+    "Mansarovar",
+    "Vaishali Nagar",
+    "Sitapura",
+    "Sanganer",
+    "Raja Park"
+  ],
+  "nearby": [
+    "ajmer",
+    "tonk",
+    "sikar",
+    "alwar",
+    "bharatpur",
+    "jhunjhunu"
+  ],
+  "visit_faq": [
+    "Can our Jaipur team stay involved in each stage?",
+    "Yes. You approve the structure, design and final build at separate points, on video calls and a preview link. We work from Muzaffarpur, Bihar, and can travel to Jaipur for product or property shoots."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Jaipur sells beautiful things, and poor websites make them look ordinary. For gem and jewellery firms we show stone, cut, carat and certificate details with accurate images, and keep wholesale stock behind a login. Block-print exporters need fabric, colourway and minimum order. Heritage hotels need direct booking, wedding capacity and floor plans, not just another slideshow of arches.",
+      "faq": [
+        "Can a jewellery site show certified stones individually?",
+        "Yes. Every stone or piece can have its own page with photos, weight, dimensions and certificate number, and be marked reserved or sold."
+      ]
+    },
+    "app-development": {
+      "angle": "Jewellers and garment exporters often send hundreds of photographs to buyers by WhatsApp, then lose track of which buyer liked what. A private catalogue app fixes that with shortlists, quotes and order notes. Wedding and tour companies can use an app for guest lists, rooms, transport and timings, useful when four hundred guests are spread over six hotels.",
+      "faq": [
+        "Can one app coordinate guests across several hotels?",
+        "Yes. It can hold room lists, transport, schedules and contacts, with separate views for guests, family coordinators and vendors."
+      ]
+    },
+    "software-development": {
+      "angle": "Stones and jewellery leave a Jaipur office on approval, go to setters and polishers, and come back weeks later in a different form. We build memo and job-work software that records weight, piece and person at each movement. Printing units can track cloth, blocks, colour recipes and rejected metres. Access to cost and stock is limited carefully.",
+      "faq": [
+        "Can goods sent on approval be tracked?",
+        "Yes. Each memo lists pieces, value, party and due date, and shows what was returned, sold or is overdue, with reminders for follow-up."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "With so much ornament in the product, the interface around it should be quiet. We give Jaipur brands space, exact colour and sensible filters, so the jewellery or textile does the talking. International buyers need units and currencies they understand. Hindi matters more on the workshop side, where a karigar's job card must be clear at a glance.",
+      "faq": [
+        "Should our website use traditional Rajasthani patterns?",
+        "A little goes a long way. One motif used consistently can identify the brand, but heavy borders compete with products and slow the page."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Hotels, jewellers and boutiques in Jaipur all bid for travellers during the same four months. We start earlier, target the source city or country, and give each offer its own page. Destination-wedding enquiries need patient follow-up, with decisions spread over months. Residents of Vaishali Nagar and Mansarovar form a separate audience who respond to reviews, distance and convenience.",
+      "faq": [
+        "How long do destination wedding leads take to convert?",
+        "Often several weeks or months, since families compare venues and dates. We plan follow-up content and calls, and judge campaigns over that longer period."
+      ]
+    },
+    "content-creation": {
+      "angle": "We have all seen the Hawa Mahal window shot. A block printer's stained hands in Sanganer or a stone being matched under daylight says more about your business. For Jaipur brands we combine product photography with process films and short buyer guides, such as how to recognise hand-block printing. Model and location permissions are arranged before the shoot.",
+      "faq": [
+        "Can gemstone colours be shown accurately online?",
+        "We can get close through controlled light, calibration and comparison with the stone. Screens vary, so the page should add a written colour description and a viewing option."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "High-resolution product images and overseas buyers make speed a constant concern for Jaipur exporters. We use modern image formats, a global content network and careful caching, and keep private stock pages away from search engines. Hotel sites get uptime checks through the winter season, and payment or enquiry forms are tested after every update.",
+      "faq": [
+        "Can private stock pages be kept out of Google?",
+        "Yes. They should sit behind a login, with indexing blocked as an extra measure. Hiding a link alone does not protect confidential stock or prices."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Jaipur's karigars may work in your unit, in their own, or move between the two. Hotels add extra hands for weddings. The software separates employees, job workers and temporary staff, and records presence, pieces or duty as needed. Exporters preparing for a buyer's social audit can keep hours, weekly offs and overtime records in order as they happen.",
+      "faq": [
+        "Will the records help with a buyer's social audit?",
+        "Accurate daily records help you show hours, overtime and offs. The audit itself covers more than attendance, and records must reflect what actually happened."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Jaipur's hospitals attract patients from Shekhawati, Tonk and Alwar, and its dental, eye and skin clinics also see foreign visitors. The software copes with a busy OPD and a planned treatment equally well. Receptionists can manage tokens in Hindi, attach reports, take advance payments and give the patient a clear list of what to do next.",
+      "faq": [
+        "Can token announcements be shown on a screen?",
+        "Yes. A TV or monitor in the waiting room can show the current token and doctor's room, with a voice call in Hindi if needed."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Wedding season and festive photographs send many Jaipur members in search of quick results, and by February they vanish. Gyms in Vaishali Nagar and Malviya Nagar can keep more of them through planned follow-up. The software offers event-based packages, progress tracking and renewal offers, and lets you see which members came for a wedding and stayed for themselves.",
+      "faq": [
+        "Can we create a 90-day pre-wedding package?",
+        "Yes. Set the duration, sessions, assessments and price, and the system tracks each part and prompts a renewal conversation near the end."
+      ]
+    }
+  },
+  "seasons": "The tourist and wedding season runs from October to March, with the Literature Festival around January and jewellery trade shows in December. Teej and Gangaur bring local shopping peaks."
+}

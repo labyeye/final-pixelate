@@ -136,8 +136,11 @@ export async function revokeSessions(userId: any, opts: { exceptSid?: string; si
   return rows.length;
 }
 
+export const ACCESS_CLOSED = "Your access to this dashboard has ended. Please contact HR.";
+
 // Creates the session row, signs the JWT and returns the login response body (password and passkey logins share this).
 export async function issueLogin(u: any, req: Request, method: "password" | "2fa" | "passkey" | "trusted-device" | "otp") {
+  if (u.accessClosedAt) throw new Error(ACCESS_CLOSED); // the last stop; each login route also answers this nicely
   const sid = crypto.randomUUID();
   const { ip, ua } = clientInfo(req);
   const db = await getDb();

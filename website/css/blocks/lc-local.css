@@ -136,3 +136,27 @@
   color: #3a4566;
   line-height: 1.7;
 }
+
+/* Industry pages (scripts/seo_onpage_fixes.py) */
+#industry-context .lc-points {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  list-style: disc;
+}
+#industry-context .lc-points li {
+  display: list-item;
+  margin: 0 0 8px;
+  padding: 0;
+  color: #3a4566;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+#industry-context .lc-links li {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* nearby-city links: chip style sits on the link only */
+.lc .lc-links li{padding:0;border:0;background:none}

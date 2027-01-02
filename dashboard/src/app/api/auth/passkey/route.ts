@@ -71,7 +71,7 @@ export async function POST(request: NextRequest) {
       const expected = await takeChallenge("login:" + b.cid);
       if (!expected) return bad("Sign-in expired. Try again.");
       const col = await usersCol();
-      const u: any = await col.findOne({ "passkeys.id": b.response?.id });
+      const u: any = await col.findOne({ "passkeys.id": b.response?.id, accessClosedAt: null });
       const pk = u?.passkeys?.find((p: any) => p.id === b.response.id);
       if (!pk) return bad("This passkey is not registered", 401);
       if (u.loginLockUntil && new Date(u.loginLockUntil) > new Date()) {

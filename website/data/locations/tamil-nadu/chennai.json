@@ -1,0 +1,110 @@
+{
+  "name": "Chennai",
+  "profile": [
+    "Chennai is the capital of Tamil Nadu and the industrial and cultural centre of the south-east coast. The belt from Sriperumbudur to Oragadam and Maraimalai Nagar makes cars, trucks, tyres and electronics on a scale that earned the city the name Detroit of India, and two major ports handle the traffic.",
+    "Software and business services fill the Old Mahabalipuram Road, and hospitals in the city treat patients from across India and overseas. T Nagar is one of the country's highest-earning shopping districts, known for silk and gold, while Mylapore keeps the temple, music and filter coffee traditions alive. Kodambakkam gave the Tamil film industry its nickname."
+  ],
+  "sectors": [
+    "Automobiles & components",
+    "IT & business services",
+    "Hospitals & medical travel",
+    "Ports & logistics",
+    "Silk, gold & retail",
+    "Film & media"
+  ],
+  "areas": [
+    "T Nagar",
+    "Anna Nagar",
+    "Velachery",
+    "OMR",
+    "Guindy",
+    "Mylapore",
+    "Ambattur",
+    "Adyar"
+  ],
+  "nearby": [
+    "kanchipuram",
+    "vellore",
+    "coimbatore",
+    "madurai",
+    "tiruchirappalli",
+    "salem"
+  ],
+  "visit_faq": [
+    "Do you support Chennai businesses in English?",
+    "Yes, our calls and documents can be in English, and a Tamil reviewer is arranged for Tamil content. We work remotely from Bihar, and a visit to Chennai can be planned where the project needs one."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Chennai customers tend to read before they ring. A hospital, an auto supplier and a silk store all benefit from complete, orderly information over clever slogans. We structure pages by treatment, component or product, and add Tamil where buyers want it. Ambattur and Guindy manufacturers get capability pages suited to vendor registration, and retailers get stock, store timings and parking.",
+      "faq": [
+        "Do we need a Tamil version of our website?",
+        "If you serve local families or smaller towns, it is worth having for the main pages. B2B suppliers can often begin in English and add Tamil later."
+      ]
+    },
+    "app-development": {
+      "angle": "Long commutes on OMR and a large hospital network have made Chennai comfortable with booking by phone. We build apps for diagnostics, tuition, services and dealer ordering, and internal tools for factories at Oragadam and Sriperumbudur. Tamil input, unreliable basement signal and older Android phones are treated as ordinary conditions during testing, not rare exceptions.",
+      "faq": [
+        "Can users type and search in Tamil?",
+        "Yes. We support Tamil keyboards and search, and can match common English spellings too, since many people type Tamil words in Roman letters."
+      ]
+    },
+    "software-development": {
+      "angle": "Component suppliers around Chennai deliver to assembly lines several times a day, where a wrong label can stop a truck at the gate. We build software for schedules, barcode labels, batch traceability and dispatch checks. Clearing agents and freight firms near the port get job files with document status, charges and detention days, shared with customers when needed.",
+      "faq": [
+        "Can it print labels in our customer's format?",
+        "Yes, once you share the specification. We create the label with its barcode, test scanning with samples, and check dispatch against the customer's schedule."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "We take Tamil typography seriously. Long words need room, and a cramped button will be misread. In Chennai we also design for two strong habits: comparing details and keeping records. Product tables, downloadable summaries and clear receipts are therefore given proper attention. Factory and hospital interfaces are tested standing up, in the conditions in which staff will really use them.",
+      "faq": [
+        "Can an English design simply be translated into Tamil?",
+        "Rarely without changes. Tamil text is often longer, so we test real Tamil copy early and adjust buttons, tables and line height."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Advertising across all Chennai wastes money because the city is long and traffic is slow. Anna Nagar, Velachery and OMR behave as separate towns. We set local areas, write Tamil and English ads, and prepare early for Aadi, Deepavali and Pongal. For hospitals and exporters the audience is national or international, and campaigns are built around a treatment or a part.",
+      "faq": [
+        "When should a Chennai retailer prepare for Aadi sales?",
+        "Begin planning by early June, so stock pages, creatives and store details are ready. Ads can start gently in the week or two before the sale."
+      ]
+    },
+    "content-creation": {
+      "angle": "In the home of Kollywood, viewers notice poor sound and lazy dialogue. We keep business films simple, well lit and properly voiced in Tamil or English. Subjects might be a silk counter in T Nagar, a robotic line in Oragadam or a doctor explaining a procedure. Outdoor work avoids midday glare and the worst monsoon weeks.",
+      "faq": [
+        "Do you provide Tamil voice-overs?",
+        "Yes, through a native voice artist agreed with you. We send the script for approval first, then record, mix and subtitle the finished video."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "The December 2015 floods showed Chennai how quickly an office server can be lost. We keep websites and backups in separate cloud locations and write a short recovery plan. Retailers receive load checks before festive sales, and manufacturers get secure document access and email protection, as fake supplier emails are a common route for payment fraud.",
+      "faq": [
+        "How can we reduce fake emails sent in our name?",
+        "We set up SPF, DKIM and DMARC, secure accounts with two-step login, and advise a phone check before any bank detail is changed."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Chennai's factories run three shifts with company buses, IT teams work to foreign hours, and shops in T Nagar stay open late for festivals. The software covers these with shift groups, grace rules and location check-in. Apprentices and contract workers can have separate categories, and payroll receives one approved file in place of several corrected registers.",
+      "faq": [
+        "Can apprentices be reported separately?",
+        "Yes. Assign a category with its own hours, leave and stipend rules, and filter or export the report for that group."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Chennai is often called India's health capital, and smaller clinics must match the standards patients see in large hospitals. The software gives them online slots, organised histories, digital prescriptions and clear billing. Patients from Bengal, the North East or abroad can send reports in advance, receive an estimate and obtain follow-up by video after returning home.",
+      "faq": [
+        "Can follow-up consultations be held by video?",
+        "Yes. The appointment, link, notes and prescription stay on the same record. The doctor decides when video is suitable and when an examination is necessary."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Humidity and traffic make a nearby, well-cooled gym attractive, and members in Adyar or Anna Nagar will rarely travel far. Keeping the catchment loyal matters more than chasing the city. The software tracks attendance by batch, handles family plans, schedules yoga, strength or dance classes, and extends memberships if heavy rain closes the centre.",
+      "faq": [
+        "Can a family share one membership account?",
+        "Yes. One payer can cover several members, each with separate attendance, trainer notes and access, and a single renewal date if you prefer."
+      ]
+    }
+  },
+  "seasons": "Aadi sales in July and August, Deepavali and Pongal set the retail calendar. The Margazhi music season fills December, and the north-east monsoon from October to December can bring flooding."
+}

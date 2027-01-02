@@ -1,0 +1,3 @@
+{
+  "/exit/[token]/page": "app/exit/[token]/page.js"
+}

@@ -1,0 +1,110 @@
+{
+  "name": "Indore",
+  "profile": [
+    "Indore is the commercial capital of Madhya Pradesh and was ranked India's cleanest city for eight years running, up to the 2024-25 survey. Trade is the city's temperament: Siyaganj for groceries and hardware, Cloth Market for fabric, Sarafa for jewellery by day and street food by night.",
+    "The Pithampur industrial area, a short drive away, makes vehicles, components and medicines, and Indore's soyabean trade influences prices nationally. IIT and IIM both have campuses here, a rare combination, and Bhawarkua and Geeta Bhawan are packed with coaching institutes. Super Corridor and Vijay Nagar hold the newer IT and corporate offices."
+  ],
+  "sectors": [
+    "Wholesale trade",
+    "Auto & pharma at Pithampur",
+    "Soyabean & agri commodities",
+    "Coaching & education",
+    "Food & namkeen",
+    "IT services"
+  ],
+  "areas": [
+    "Vijay Nagar",
+    "Palasia",
+    "Bhawarkua",
+    "Siyaganj",
+    "Rajwada",
+    "Sapna Sangeeta",
+    "Super Corridor",
+    "Rau"
+  ],
+  "nearby": [
+    "dewas",
+    "ujjain",
+    "bhopal",
+    "khandwa",
+    "ratlam",
+    "burhanpur"
+  ],
+  "visit_faq": [
+    "Do you take projects from Indore?",
+    "Yes. Traders and institutes in Indore can work with us by video call and WhatsApp, with every stage shown on a live link. We are based in Muzaffarpur, and can schedule travel for training or a factory shoot."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Indore traders are quick to decide and equally quick to compare. We build sites that get to the point: what you sell, minimum quantity, rate enquiry, delivery area. Namkeen and sweet brands need online ordering with shelf life and courier details, and coaching institutes at Bhawarkua need pages for each exam, not one long list. Every page carries a direct route to WhatsApp.",
+      "faq": [
+        "Can we sell namkeen across India from our website?",
+        "Yes. We set up weight-based shipping, shelf-life notes, payment and order tracking. You will need the required food licence details and packing that survives transit."
+      ]
+    },
+    "app-development": {
+      "angle": "The density of wholesale trade in Indore makes ordering apps worthwhile. A retailer in Dewas or Khargone can check rates in the morning and have goods on the afternoon vehicle. We build these with party-wise rates, repeat orders and offers. For institutes, a student app with tests, doubts and attendance helps them stand out in a crowded street.",
+      "faq": [
+        "Can retailers repeat last week's order?",
+        "Yes. One tap loads the previous order with today's rates and stock, and the retailer can edit quantities before confirming."
+      ]
+    },
+    "software-development": {
+      "angle": "Commodity traders and processors here make decisions on small margins, where freight, moisture, bag weight and brokerage all matter. We build software that calculates the landed cost of each deal and tracks delivery against the contract. Pharma and auto suppliers in Pithampur need batch and schedule control, which we design separately instead of squeezing into a trading package.",
+      "faq": [
+        "Can it calculate brokerage and landed cost?",
+        "Yes. Enter rate, freight, brokerage and deductions for a deal, and the software shows cost per unit and compares it with your sale contract."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Counter staff in Siyaganj can raise a bill faster than most software can open a page. Our first design rule for them is to stay out of the way: keyboard entry, instant search, few pop-ups. Student products need energy and clarity instead, with test results explained plainly so a learner knows what to revise tonight.",
+      "faq": [
+        "Can billing screens work without a mouse?",
+        "Yes. We design complete keyboard flow for item search, quantity, discount and print, and check it with your fastest billing person."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Coaching, clinics and real estate make Indore's ad auctions busy from April onwards. We look for specific intent, such as an exam plus a medium or a locality plus a budget, and filter casual enquiries before they reach your team. Food brands do better with short video and creators, as the city loves talking about what it eats.",
+      "faq": [
+        "How can an Indore coaching institute lower its lead cost?",
+        "Use separate campaigns for each exam, show fee range and batch dates, and stop ads that bring calls from the wrong class or city. Better filtering usually matters more than a new creative."
+      ]
+    },
+    "content-creation": {
+      "angle": "Sarafa after ten at night is a ready-made film set, and Chappan Dukan is close behind. Food is the easy part of Indore content; the harder job is making a hardware wholesaler or pharma supplier interesting. We do that with process, scale and people. Each month starts with a list of subjects tied to what you want to sell.",
+      "faq": [
+        "Do you provide a monthly content plan?",
+        "Yes. You receive topics, formats and dates for approval, then we shoot or design in batches. Urgent offers can be fitted in between."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "When an Indore institute publishes a scholarship result or a food brand goes viral, visitors come in one burst. We set up caching and capacity before such moments and keep a simple fallback page ready. For traders, we maintain rate pages, user logins and backups, and check that ordering still works after each update.",
+      "faq": [
+        "Can you keep our daily rate page secure?",
+        "Yes. Rates can sit behind a login with separate access for each party, and we review inactive accounts so former customers do not keep seeing prices."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Cloth Market shops, Pithampur plants and coaching centres run on different clocks. The software lets one owner with several businesses keep them apart yet view them together. Loading staff can be marked by half-day, teachers by lecture and plant workers by shift. Festival bonuses and advances can be noted beside attendance, so the salary discussion is shorter.",
+      "faq": [
+        "Can one owner manage staff of several firms?",
+        "Yes. Each firm has its own staff, rules and reports, and the owner can switch between them or see a combined daily summary."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Indore receives patients from Malwa and Nimar, and clinics around Palasia and Geeta Bhawan can have packed evenings. The software lets reception handle phone bookings, walk-ins and medical representatives without mixing the queues. Doctors can use templates for common conditions, while the pharmacy sees the prescription at once and records GST bills and expiry dates.",
+      "faq": [
+        "Can prescription templates be customised?",
+        "Yes. Each doctor can save medicines, dosage and advice for common cases, then adjust them for the patient before printing or sending."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "After-dinner culture in Indore is strong, and gyms in Vijay Nagar stay open late to match it. Students form another large group around Bhawarkua. The software compares use by time and plan, manages diet and supplement sales, and sends renewal messages with a payment link. Owners with two branches can see which one truly earns.",
+      "faq": [
+        "Can we compare the profit of two branches?",
+        "Yes. Income, dues, trainer payments and recorded expenses are kept by branch, so the report shows the result for each and the total."
+      ]
+    }
+  },
+  "seasons": "Ganesh festival jhankis, Navratri and Diwali lift retail, soyabean arrivals begin around October, and coaching admissions start in April and peak by July."
+}

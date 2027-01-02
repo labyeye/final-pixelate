@@ -1,0 +1,110 @@
+{
+  "name": "Madurai",
+  "profile": [
+    "Madurai is one of India's oldest continuously inhabited cities, built in rings around the Meenakshi Amman Temple beside the Vaigai. It is called Thoonga Nagaram, the city that never sleeps, for the food stalls and markets that stay open deep into the night.",
+    "Jasmine from the surrounding villages, sold as Madurai Malli, has a geographical indication and is flown to other cities and abroad. Sungudi cotton, rubber products, printing and granite are other local trades. Aravind Eye Hospital began here and is known worldwide, and the city is the medical, legal and shopping centre for the southern districts."
+  ],
+  "sectors": [
+    "Temple tourism & hotels",
+    "Hospitals & eye care",
+    "Jasmine & agri trade",
+    "Sungudi & textiles",
+    "Rubber & engineering",
+    "Restaurants & food"
+  ],
+  "areas": [
+    "Simmakkal",
+    "KK Nagar",
+    "Anna Nagar",
+    "Mattuthavani",
+    "Goripalayam",
+    "Kalavasal",
+    "Town Hall Road",
+    "Thiruparankundram"
+  ],
+  "nearby": [
+    "dindigul",
+    "thoothukudi",
+    "tirunelveli",
+    "tiruchirappalli",
+    "thanjavur",
+    "nagercoil"
+  ],
+  "visit_faq": [
+    "Can you manage a Madurai project in Tamil and English?",
+    "Yes. Planning takes place in English, and a native reviewer checks Tamil content before it goes live. We are in Muzaffarpur, Bihar, so meetings are online unless a visit has been agreed."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Travellers reach Madurai by overnight train, visit the temple at dawn and may leave for Rameswaram the same day. A hotel site should show early check-in, distance to each temple tower, luggage storage and parking. Hospitals and shops have visitors from several districts, and need Tamil pages with timings, directions from Mattuthavani and a working phone button.",
+      "faq": [
+        "Can a hotel offer half-day temple visits online?",
+        "Yes. You can sell a short-stay slot with clear hours and price, kept separate from overnight rooms to prevent double booking."
+      ]
+    },
+    "app-development": {
+      "angle": "Flower, vegetable and fish trades in Madurai change price by the hour, often well before sunrise. We can build a lightweight app to record arrivals, rates and buyers, with Tamil numbers and voice notes. Restaurants that serve until two in the morning can use order and delivery tools suited to those hours, not a daytime pattern copied from elsewhere.",
+      "faq": [
+        "Can market rates be updated through the day?",
+        "Yes. An authorised person enters the new rate, customers see its time, and earlier rates remain in the history for settlement."
+      ]
+    },
+    "software-development": {
+      "angle": "Jasmine cannot wait for paperwork. Commission agents need weight, rate, farmer and buyer entered in moments, with advances and dues settled correctly. Our software does this in Tamil. Rubber and engineering units can track compounds, moulds, batches and rejection, and multi-outlet restaurants can control recipes and raw material without depending on the owner's presence each night.",
+      "faq": [
+        "Can farmers receive a settlement slip by phone?",
+        "Yes. The slip can show weight, rate, commission, advance and balance, and be sent by WhatsApp or SMS after approval."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "In Madurai we design Tamil first and English second where the audience is local. Font size, contrast and familiar words come before visual effects. A flower trader, hospital attender or temple visitor should understand the main action without asking a younger relative. For restaurants and hotels, late-night use suggests darker, calmer screens with large order buttons.",
+      "faq": [
+        "Can older people use the app without help?",
+        "That is the aim. We use large Tamil text, few choices and a direct call option, and test with older users before release."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Madurai serves a wide southern belt, from Theni to Ramanathapuram, but each service has its own reach. People will travel for an eye surgeon and not for a salon. We set the radius from real customer addresses. Campaigns in Tamil are planned around Chithirai, Pongal, weddings and school admissions, and late-evening ads suit the city's eating habits.",
+      "faq": [
+        "Should restaurant ads run late at night?",
+        "If your kitchen is open and ready, yes. We schedule ads to end before the last order, and check whether late calls become actual sales."
+      ]
+    },
+    "content-creation": {
+      "angle": "Before dawn at the flower market is the best hour to understand Madurai: sacks of jasmine, quick hands, prices called out. Later come temple colours, sungudi knots and parotta on a hot griddle. We connect these scenes to a real product or person, record in Tamil, and respect temple and hospital limits on filming.",
+      "faq": [
+        "Can we film inside Meenakshi Temple?",
+        "Phones and cameras are heavily restricted there. We plan outside views or other places with permission, and do not rely on access that has not been granted."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "A Madurai hotel or restaurant may get its busiest online hour close to midnight, when many support desks are closed. Our monitoring runs all day and sends an alert if the site stops. We keep menus, rates and festival timings current, compress images for visitors on trains, and maintain backups that do not depend on an office computer.",
+      "faq": [
+        "Do you monitor the site at night?",
+        "Automated checks run day and night. We agree response hours for each type of problem, so you know what is handled at once and what waits until morning."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Restaurants open until two, hospitals never close and market work begins at three. Madurai businesses need shifts that cross midnight without breaking the day's total. The software does that, and adds weekly offs, advances and replacement staff. Tamil check-in screens with a photo help teams where several people share names or do not use email.",
+      "faq": [
+        "What if a shift ends at two in the morning?",
+        "It counts as part of the day on which the shift began. The hours, overtime and next rest period are then calculated correctly."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Eye, dental and general clinics around KK Nagar and Goripalayam treat people who set off from their village before sunrise. Predictable tokens make the day bearable. The software handles camp registrations as well as regular patients, keeps Tamil instructions clear and marks who needs a second visit, so a screening camp leads to actual treatment.",
+      "faq": [
+        "Can we register patients at a health camp offline?",
+        "Yes. Staff can enter basic details on a tablet or phone, and the records sync to the clinic once an internet connection is available."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Madurai's gyms open early, close late and keep a traditional respect for strength, with silambam and wrestling still practised nearby. Members may work in shops until ten. The software supports late batches, short fees and Tamil messages, and gives the owner a list of dues and irregular members without requiring a full-time receptionist.",
+      "faq": [
+        "Can a small gym use it without a receptionist?",
+        "Yes. Members can scan to enter, pay by link and receive reminders, while the trainer handles new joiners from a phone."
+      ]
+    }
+  },
+  "seasons": "The Chithirai festival in April and May is the city's largest gathering. Pongal brings jallikattu at nearby Alanganallur, and jasmine prices jump in the wedding months and when winter cuts the harvest."
+}

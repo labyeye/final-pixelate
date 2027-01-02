@@ -1,0 +1,110 @@
+{
+  "name": "Guwahati",
+  "profile": [
+    "Guwahati is the gateway to the North East. Goods, patients, students and travellers bound for Assam, Meghalaya, Arunachal and beyond pass through its railway station, airport and the highway at Khanapara, and the Brahmaputra runs along its northern edge.",
+    "The Guwahati Tea Auction Centre handles a large share of Assam's tea, Fancy Bazar is the region's best-known wholesale market, and GS Road holds the malls, offices and showrooms. Kamakhya Temple on Nilachal Hill draws pilgrims all year, with the Ambubachi Mela in June bringing the largest crowd. IIT Guwahati stands on the north bank."
+  ],
+  "sectors": [
+    "Tea trade & auctions",
+    "Wholesale & distribution",
+    "Hospitals",
+    "Education",
+    "Tourism & travel",
+    "Petroleum refining"
+  ],
+  "areas": [
+    "GS Road",
+    "Fancy Bazar",
+    "Paltan Bazar",
+    "Zoo Road",
+    "Beltola",
+    "Maligaon",
+    "Ganeshguri",
+    "Six Mile"
+  ],
+  "nearby": [
+    "nagaon",
+    "tezpur",
+    "barpeta",
+    "goalpara",
+    "bongaigaon",
+    "jorhat"
+  ],
+  "visit_faq": [
+    "Can you support a business in Guwahati from Bihar?",
+    "Yes. Muzaffarpur and Guwahati are linked by direct rail routes, but most of the work needs no travel at all. We use video calls, WhatsApp and preview links, and agree any visit in advance."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "A Fancy Bazar distributor sells to shops in Shillong, Itanagar and Dimapur, and those buyers cannot walk in to check stock. A website that lists products, pack sizes and transport options to each state answers them overnight. Tour operators need the same clarity about permits, road times and season. We plan these pages in English first, with Assamese or Hindi where customers expect it.",
+      "faq": [
+        "Should a Guwahati travel site explain inner line permits?",
+        "Yes, a clear permit page for states such as Arunachal Pradesh and Nagaland builds trust and answers a common search. We link to the official source because rules can change."
+      ]
+    },
+    "app-development": {
+      "angle": "Field teams from Guwahati often cover several states in a single week, across hills where the signal drops for hours. We build distributor and service apps that keep working offline and sync later. For tour operators, an app can hold vouchers, driver contacts and the day's route, so a family on the road to Tawang or Kaziranga is not searching through old messages.",
+      "faq": [
+        "Can the app work on hill routes without network?",
+        "Yes. Vouchers, maps saved in advance, contacts and order forms stay on the phone, and anything entered is uploaded when coverage comes back."
+      ]
+    },
+    "software-development": {
+      "angle": "Tea is traded by grade, garden, invoice and sale number, and the people who buy and blend it in Guwahati keep enormous detail in spreadsheets. We write software that follows a lot from purchase through blending to dispatch. Distributors serving the hill states get a different tool, covering transport stages, breakage and credit by party, because a delivery there may take many days.",
+      "faq": [
+        "Can software track tea lots by garden and grade?",
+        "Yes. Each lot keeps its garden, grade, weight and purchase price, and blends record which lots were used, so cost and stock stay accurate."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Assamese, Bengali, Hindi, Bodo and English all turn up in one Guwahati market lane. Instead of crowding a screen with languages, we design simple flows that rely on pictures, numbers and short labels, then offer a proper language switch. We also keep pages light, since many users of Guwahati products live in districts where mobile data is slow.",
+      "faq": [
+        "Can one app support Assamese and English properly?",
+        "Yes. We set up both languages from the start, including fonts and search, so users can switch at any time without losing their place."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Guwahati advertisers often pay for clicks from people they cannot serve, because the North East is treated as one region. We separate campaigns by what you can actually deliver: city customers, patients and students from upper Assam, or dealers in the hill states. Bihu and Puja offers get their own calendar, and tourism ads run in Kolkata, Delhi and Bengaluru well before winter.",
+      "faq": [
+        "Can we advertise across all North East states from Guwahati?",
+        "Yes, but each state should have its own budget and delivery terms. That shows you where orders really come from instead of hiding it in one total."
+      ]
+    },
+    "content-creation": {
+      "angle": "River ferries at sunset, tea tasting at the auction centre, mekhela chador weavers from nearby Sualkuchi and the evening rush on GS Road all tell a story about doing business here. We build a shot list around your own product first and use the city as setting. Monsoon months are planned with indoor options, because rain can wash out a whole week.",
+      "faq": [
+        "When is the best time to shoot outdoors in Guwahati?",
+        "November to March gives the clearest light and least rain. In the monsoon we schedule indoor product and interview work and keep spare days for outdoor scenes."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "When floods or landslides interrupt travel across Assam, people turn to websites and phones for information. Hotels, hospitals and transport companies here need pages that load quickly and can be updated in minutes. We provide hosting with backups, uptime checks and a simple notice banner your own staff can change, along with domain and certificate renewals so nothing expires unnoticed.",
+      "faq": [
+        "Can staff post an urgent travel notice themselves?",
+        "Yes. We set up a banner that an authorised person can edit from a phone, with an expiry time so old notices do not stay on the site."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Companies based in Guwahati commonly have depots or reps in Jorhat, Silchar, Shillong and Siliguri, and head office has no reliable way to know who reported for work. Phone-based attendance with location settles it. The software handles different holiday lists for each state, field visits and leave requests, and produces a single monthly sheet for payroll.",
+      "faq": [
+        "Can each state branch have its own holiday list?",
+        "Yes. Holidays are assigned by location, so the Shillong and Guwahati teams follow their own calendars while payroll still gets one combined report."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "For many families in the North East, seeing a specialist means a journey to Guwahati and two nights in a lodge. Clinics on GS Road and Zoo Road can spare them wasted days by confirming slots in advance and collecting reports before the visit. The software covers online appointments, tokens, prescriptions, billing and reminders, with past records available when the patient returns months later.",
+      "faq": [
+        "Can patients send old reports before travelling to Guwahati?",
+        "Yes. Reports can be uploaded with the appointment, so the doctor can see them early and tell the patient which tests are still needed."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Guwahati's gyms have spread from GS Road into Beltola, Six Mile and the college areas, and rain affects how often members turn up. Owners need to see attendance trends and not guess. The software tracks check-ins, renewals, personal training sessions and dues, and can extend plans for everyone in one step if waterlogging shuts the gym for a few days.",
+      "faq": [
+        "Can we extend all memberships after a flood closure?",
+        "Yes. Select the affected branch and number of days, and every active plan is extended together, with a message sent to members."
+      ]
+    }
+  },
+  "seasons": "Ambubachi Mela in June fills hotels near Kamakhya, Bihu in April and Durga Puja drive retail, and the October to April dry season is best for tours to Kaziranga and Meghalaya."
+}

@@ -1,0 +1,110 @@
+{
+  "name": "Gurugram",
+  "profile": [
+    "Gurugram, formerly Gurgaon, changed within a few decades from a small town beside Delhi into one of India's main corporate addresses. Cyber City, Golf Course Road and Udyog Vihar hold global offices, consulting firms, start-ups and call centres, while Maruti Suzuki's early factory and the Manesar belt give it a large auto industry.",
+    "Residents are a mix of young professionals, expatriates and long-settled families in Old Gurugram around Sadar Bazar. Traffic, waterlogging and long commutes shape daily habits, so home delivery, online booking and precise timing are expected, not seen as extras."
+  ],
+  "sectors": [
+    "Corporate services & IT",
+    "Auto manufacturing",
+    "Real estate",
+    "Start-ups & e-commerce",
+    "Hospitals",
+    "Restaurants & retail"
+  ],
+  "areas": [
+    "Cyber City",
+    "Golf Course Road",
+    "Sohna Road",
+    "Udyog Vihar",
+    "Sector 14",
+    "MG Road",
+    "Manesar",
+    "Old Gurugram"
+  ],
+  "nearby": [
+    "faridabad",
+    "rewari",
+    "bahadurgarh",
+    "rohtak",
+    "sonipat",
+    "panipat"
+  ],
+  "visit_faq": [
+    "How do you work with teams in Gurugram?",
+    "The way most of them already work: short video calls, shared boards, staging links and written decisions. We are a remote team in Muzaffarpur, Bihar, and can travel for a workshop when it is agreed in advance."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Gurugram buyers see polished websites all day, so looking professional is only the starting point. What moves them is evidence: a clear offer, named services, pricing signals, sample work and a page that loads at once. We plan a site by the questions a busy manager asks, then connect forms to your CRM and measure which pages produce meetings.",
+      "faq": [
+        "Can the website feed leads into our CRM?",
+        "Yes. Form entries, campaign source and page details can be sent to common CRMs or to our own lead system, with an alert to the right salesperson."
+      ]
+    },
+    "app-development": {
+      "angle": "Start-ups here usually have a deck, an investor call and a deadline. We advise building the one flow that proves the idea, releasing it to a small group and learning from use. For established companies we build internal apps such as visitor entry, field sales or asset audits, with single sign-on and role-based access agreed with your IT team.",
+      "faq": [
+        "Can you build a first version for an investor demo?",
+        "Yes. We can prepare a clickable prototype or a limited working version, and we will be clear about which parts are real and which are simulated."
+      ]
+    },
+    "software-development": {
+      "angle": "Many Gurugram companies already have software; the trouble lies in the gaps between tools. Sales uses one system, finance another, and someone spends Friday copying rows. We build the connecting layer: approvals, dashboards and integrations with accounting, HR or payment systems. Manesar suppliers need a different product, focused on schedules, barcodes and line-side stock.",
+      "faq": [
+        "Can you connect the software we already use?",
+        "Usually. We review each tool's API and data first, tell you what can be linked, and begin with the transfer that costs your team the most time."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "We treat design here as product work. That means interviewing users, mapping the flow, writing the actual words and testing a prototype with people who do not work for you. Dashboards for corporate teams receive careful hierarchy and accessible contrast. Consumer apps get fast onboarding, because someone in a cab between Sohna Road and Cyber City will not fill in a long form.",
+      "faq": [
+        "Do you provide a design system for developers?",
+        "Yes. We can deliver components, states, spacing and colour tokens in Figma with usage notes, so several developers can build consistent screens."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Clicks in Gurugram are expensive, in property, healthcare and B2B services above all. Volume is the wrong goal. We tie every campaign to a qualified outcome, pass offline results back into the ad account, and cut keywords that only bring students or job seekers. Restaurants and clinics get a tight catchment, as few people will cross the city in evening traffic.",
+      "faq": [
+        "How do you judge lead quality, not just quantity?",
+        "Your team marks each lead as qualified, meeting or sale. We connect that result to the keyword and ad, then shift spending to what produces real customers."
+      ]
+    },
+    "content-creation": {
+      "angle": "Office interviews, product demos and founder videos are the daily bread of Gurugram marketing, and too many look alike. We work on the script first, so a speaker says something worth hearing in the first ten seconds. Shoots are planned around meeting calendars, and one morning can supply a case study film, several short clips and a set of team portraits.",
+      "faq": [
+        "Can you help a founder who is uncomfortable on camera?",
+        "Yes. We use an interview style with prepared questions, not a memorised script, and allow time for retakes. Short, natural answers usually edit well."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Corporate clients ask suppliers about security before they sign. We help smaller firms give good answers with managed hosting, access logs, tested backups, patching and a written incident contact. Marketing teams also get a staging site, so changes can be approved before going live and a Friday evening campaign does not break the page it points to.",
+      "faq": [
+        "Do we get a staging site for approvals?",
+        "Yes. Changes are made and reviewed on a private copy first, then released at an agreed time, with the previous version kept for quick rollback."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Hybrid work made the old office punch machine half useful. A Gurugram company might have people at Cyber City, at a client site and at home on the same day. The software records the work mode with time and location where policy allows, routes leave to the right manager and gives HR a clean export. Support teams on night shifts are handled correctly across midnight.",
+      "faq": [
+        "Can it handle work from home and night shifts?",
+        "Yes. Employees select the work mode, and shifts crossing midnight count as one working day. Your policy decides when location is recorded."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Patients here book on a phone during a meeting and expect to be seen on time. Dental, skin, physiotherapy and mental health practices around Sector 14 and Golf Course Road need reliable calendars with buffers, online payment and reminders that reduce no-shows. The software gives each practitioner a schedule, keeps private notes restricted and shares bills ready for reimbursement.",
+      "faq": [
+        "Can therapy notes be hidden from reception staff?",
+        "Yes. Access is set by role, so reception sees appointments and bills, while clinical notes open only for the practitioner and people you approve."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gurugram has every format, from corporate gyms in Udyog Vihar to boutique studios on Golf Course Road, and class-based businesses depend on full slots. The software manages bookings with waitlists, late-cancellation rules, packs of sessions and trainer pay. Members can book by phone, and owners can see which 7 am class deserves a second batch.",
+      "faq": [
+        "Can members book classes and join a waitlist?",
+        "Yes. When someone cancels, the next person on the waitlist is offered the place, and your cancellation rule is applied automatically."
+      ]
+    }
+  },
+  "seasons": "Corporate budgets are often decided between January and March. The festive quarter drives retail, gifting and property launches, and monsoon weeks disrupt travel and deliveries."
+}

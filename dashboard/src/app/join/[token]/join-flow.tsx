@@ -19,7 +19,7 @@ async function call(url: string, init: RequestInit): Promise<JoinState> {
 }
 
 /** Circle that fills and a tick that draws itself. `order` staggers the ticks when the page opens. */
-function Tick({ done, label, order = 0, small }: { done: boolean; label: React.ReactNode; order?: number; small?: boolean }) {
+export function Tick({ done, label, order = 0, small }: { done: boolean; label: React.ReactNode; order?: number; small?: boolean }) {
   const size = small ? "h-7 w-7 text-xs" : "h-10 w-10 text-base";
   return (
     <span aria-hidden className={`relative flex shrink-0 items-center justify-center rounded-full border-2 border-black bg-white font-black ${size}`}>
@@ -34,7 +34,7 @@ function Tick({ done, label, order = 0, small }: { done: boolean; label: React.R
   );
 }
 
-function Step({ n, title, note, done, locked, last, children }: {
+export function Step({ n, title, note, done, locked, last, children }: {
   n: number; title: string; note: string; done: boolean; locked?: boolean; last?: boolean; children?: React.ReactNode;
 }) {
   return (

@@ -1,0 +1,110 @@
+{
+  "name": "Kota",
+  "profile": [
+    "Kota is known throughout India for entrance-exam coaching. Students come from every state to prepare for JEE and NEET, and whole neighbourhoods, including Talwandi, Rajeev Gandhi Nagar, Landmark City and Kunhari, have grown around classrooms, hostels, messes and bookshops.",
+    "The Chambal river gave the city power and water for industry, with thermal, fertiliser and chemical plants. Kota stone, a hard limestone used for flooring, and Kota Doria, a light checked weave made at nearby Kaithoon, both carry its name. A new riverfront has given the city a visitor attraction, and its mandi trades coriander, soyabean and garlic."
+  ],
+  "sectors": [
+    "Entrance coaching",
+    "Hostels & student services",
+    "Kota stone",
+    "Power & chemicals",
+    "Kota Doria textiles",
+    "Agri trade"
+  ],
+  "areas": [
+    "Talwandi",
+    "Vigyan Nagar",
+    "Rajeev Gandhi Nagar",
+    "Landmark City",
+    "Kunhari",
+    "Gumanpura",
+    "Dadabari",
+    "Mahaveer Nagar"
+  ],
+  "nearby": [
+    "chittorgarh",
+    "tonk",
+    "bhilwara",
+    "ajmer",
+    "jaipur",
+    "udaipur"
+  ],
+  "visit_faq": [
+    "Is it possible to start before the admission season?",
+    "Yes, if we begin early. For Kota institutes and hostels, work should ideally start by January. We run it remotely from Muzaffarpur, Bihar, with a dated plan and a weekly call."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "A parent in Patna or Guwahati is choosing where a sixteen-year-old will live alone for a year. That is the real reader of a Kota website. Hostels must show rooms, food, warden, safety, distance from class and refund terms. Institutes must explain batches, teachers and support honestly. We also build sites for Kota stone suppliers, with sizes, finishes and freight.",
+      "faq": [
+        "What do parents check on a hostel website?",
+        "Safety, food, room photos, total cost, distance, medical help and refund rules. A page with the warden's role and a virtual walk-through answers many calls."
+      ]
+    },
+    "app-development": {
+      "angle": "Students here already have a coaching app, a payment app and a dozen groups. A new one has to solve something specific: mess menu and leave at a hostel, doubt booking at a small institute, or laundry and tiffin. We keep it quiet, without endless notifications, because attention is the scarcest thing a Kota student has.",
+      "faq": [
+        "Can parents receive hostel entry and leave updates?",
+        "Yes. The app can record gate pass, approval and return, and notify the registered parent. Students should be told clearly what is shared."
+      ]
+    },
+    "software-development": {
+      "angle": "Hostel owners in Kota may run several buildings with deposits, mid-term departures, electricity readings and mess charges. We build software that treats each bed as a unit and shows occupancy, dues and expected vacancies. Stone suppliers have another puzzle, tracking slabs by size, finish and breakage from Ramganj Mandi quarries to a customer's site.",
+      "faq": [
+        "Can electricity be billed by room?",
+        "Yes. Enter or import meter readings, apply your rate, divide the amount between occupants by days stayed, and add it to the monthly bill."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Exam students study late, tired and under pressure. Design for them should calm, not excite. We use restrained colour, readable maths, a comfortable dark mode and results that point to the next topic without shaming the learner. Parents get a simpler view with attendance, fees and contact, and not a minute-by-minute record that raises anxiety at home.",
+      "faq": [
+        "How do you display results without discouraging students?",
+        "We show progress against the student's own earlier scores, strong and weak topics and a next step. Ranks can be available without dominating the page."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Everyone in Kota advertises between April and July, and costs follow. Smaller institutes should not try to outbid national names. We focus on a subject, a medium, batch size or a source district, and use demo classes and honest results. Claims about selections must be verifiable, since misleading coaching ads are regulated. Hostels gain most from maps, video tours and reviews.",
+      "faq": [
+        "Can we advertise our selection numbers?",
+        "Only if they are true, documented and stated with the course taken and the student's consent. Official guidelines on coaching advertisements should be checked before publishing."
+      ]
+    },
+    "content-creation": {
+      "angle": "A teacher explaining one difficult idea well in ninety seconds is the best advertisement a Kota institute can have. We help record such lessons with clean audio and readable boards. Hostel tours show an ordinary day, and not a staged one. Kota Doria weavers and stone units get product photography that reveals texture, transparency and finish.",
+      "faq": [
+        "Can you record lectures for our YouTube channel?",
+        "Yes. We set up camera, sound and board view, edit by topic and add titles. Teachers review each video for errors before it is published."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "On result day or when a scholarship test opens, a Kota institute's website can go from quiet to overloaded within minutes. We separate registration from the main site, use caching and queues, and rehearse beforehand. Hostels need accurate vacancy and fee pages more than raw power. All sites get backups, updates and privacy checks on student data.",
+      "faq": [
+        "How do you protect student data on our website?",
+        "We collect only what is needed, encrypt the connection, restrict access and remove old exports. Student lists should never sit in a public folder or shared sheet."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Coaching centres need to know that a student reached class, and hostels that the student returned. Staff attendance is a separate matter, with teachers counted by lecture and wardens by shift. Our product handles staff and can be set up with class-wise student records too. Repeated absence is flagged to a counsellor, so somebody checks in kindly and early.",
+      "faq": [
+        "Can we be alerted if a student misses several classes?",
+        "Yes. Set a limit, such as three absences, and a named counsellor or parent receives an alert. We suggest a personal call, not only a message."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "A Kota clinic sees many teenagers living away from home, with fevers, skin problems, eye strain and stress. The parent who pays may be a thousand kilometres away. The software records guardian contact and consent, keeps visits confidential, and can share bills and advice where suitable. Counselling practices can restrict notes to the professional concerned.",
+      "faq": [
+        "Can a parent in another state pay the bill?",
+        "Yes. A payment link and invoice can go to the registered guardian, while sensitive clinical notes stay restricted under your consent policy."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "For Kota students, forty minutes of exercise can be the healthiest part of the day, though they will not commit to a year. Gyms in Talwandi and Vigyan Nagar need monthly plans, short slots and exam pauses. The software provides these, along with guardian-paid fees, hostel group offers and entry that does not waste study time.",
+      "faq": [
+        "Can a hostel buy memberships for its students?",
+        "Yes. Create a group plan with a student list and one invoice, and the hostel can see the number of active users without personal fitness details."
+      ]
+    }
+  },
+  "seasons": "Admissions and hostel bookings peak from April to July. Dussehra brings the famous Kota Mela, and spending falls as students leave after the exams in spring."
+}

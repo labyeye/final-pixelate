@@ -1,0 +1,110 @@
+{
+  "name": "Mysuru",
+  "profile": [
+    "Mysuru was the capital of the Wodeyar kingdom and still feels like a royal city, with Mysore Palace at its centre and Chamundi Hill above it. Dasara here is Karnataka's state festival, and its procession and palace illumination fill every hotel in town.",
+    "Silk, sandalwood soap and oil, rosewood inlay, incense and Mysore Pak carry the city's name across India. Large training and technology campuses at Hebbal employ thousands, Nanjangud to the south has food, pharma and manufacturing plants, and students of ashtanga yoga come from abroad to Gokulam. The expressway has shortened the road journey to Bengaluru."
+  ],
+  "sectors": [
+    "Tourism & heritage hotels",
+    "Silk & handicrafts",
+    "IT & training",
+    "Yoga & wellness",
+    "Food & pharma manufacturing",
+    "Education"
+  ],
+  "areas": [
+    "Gokulam",
+    "Saraswathipuram",
+    "Devaraja Mohalla",
+    "Vijayanagar",
+    "Kuvempunagar",
+    "Hebbal",
+    "Jayalakshmipuram",
+    "Nazarbad"
+  ],
+  "nearby": [
+    "bengaluru",
+    "hassan",
+    "mangaluru",
+    "tumakuru",
+    "shivamogga",
+    "udupi"
+  ],
+  "visit_faq": [
+    "How do meetings work for a Mysuru client?",
+    "By video call at a time that suits you, with a written summary afterwards. Our base is Muzaffarpur, Bihar. If a heritage property shoot or staff training needs us in Mysuru, we plan the dates together."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Someone planning a Mysuru trip searches for a palace-side hotel, a silk shop they can trust, or a yoga course with visa-friendly dates. Generic city text answers none of them. We build pages with walking distance, authentic product details, course calendars and direct enquiry. Nanjangud and Hebbal manufacturers get a quieter site focused on capacity and compliance.",
+      "faq": [
+        "How can a silk shop prove its products are genuine?",
+        "Show certification marks, explain the zari and weight, and photograph labels clearly. Honest care and return information also does more than repeated claims of purity."
+      ]
+    },
+    "app-development": {
+      "angle": "A yoga shala with students from twenty countries has real app needs: registrations, batch timing, payments in foreign currency and announcements when practice is cancelled for a moon day. Heritage walks and tour guides can use simple booking tools with limited group sizes. We also build loyalty and order apps for sweet and incense brands selling well beyond Karnataka.",
+      "faq": [
+        "Can a yoga school collect fees from foreign students?",
+        "Yes, through a payment gateway approved for international cards. Your bank and gateway set the documents and charges, and we handle the integration."
+      ]
+    },
+    "software-development": {
+      "angle": "Mysuru's craft businesses buy from many small artisans, and each inlay panel or silk piece differs. Standard billing software hides that detail. We build stock with individual piece codes, artisan payments and consignment records for shops. Food and incense makers can manage recipes, batches, packing and distributors, with a check on raw material before a large festival order is accepted.",
+      "faq": [
+        "Can every handmade piece have its own code?",
+        "Yes. Each item gets a printed code with its maker, cost, photo and location, so you can trace it from artisan to sale."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Mysuru brands carry heritage, and the temptation is to cover every page with palace arches. We use tradition with restraint: one pattern, good typography, generous space and a clear route to purchase. For tourists on a phone in the sun, maps, hours and ticket details take priority. Kannada and English are given equal care, not one as an afterthought.",
+      "faq": [
+        "Can the design look traditional but still feel modern?",
+        "Yes. We usually take a colour or motif from your own products, use it sparingly, and keep navigation and checkout simple and familiar."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Dasara demand arrives in a narrow window, yet most visitors decide weeks earlier. We advertise stays and packages in Bengaluru, Chennai, Kerala and Hyderabad from August, then shift to same-week searches near the event. Yoga schools depend more on search, reviews and useful articles than on ads, since students abroad research a teacher for months before they travel.",
+      "faq": [
+        "When should hotels promote Dasara packages?",
+        "From about eight weeks before, with early-booking terms. During the festival itself, keep only ads for remaining rooms and dining."
+      ]
+    },
+    "content-creation": {
+      "angle": "The palace lit by thousands of bulbs is the picture everyone takes. We would rather show your part of Mysuru: wood inlay being fitted, jasmine at Devaraja Market, soap drying, a class at dawn in Gokulam. Written guides matter here too, as travellers read before they come, and a good page on choosing silk can bring buyers for years.",
+      "faq": [
+        "Can you photograph our product inside Mysore Palace?",
+        "Only with permission, and photography rules there are strict. We normally use heritage-style locations that allow commercial shoots, or your own workshop."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Tourism sites in Mysuru see a surge at Dasara and a trickle in the monsoon, while yoga schools have visitors at every hour of the day from other time zones. We arrange hosting with global caching, watch booking forms and payment pages, and keep a maintenance calendar that avoids September and October. Old event pages are updated and not left to mislead.",
+      "faq": [
+        "Can you update event dates on our site every year?",
+        "Yes. We keep a checklist of dated pages and ask you to confirm new information ahead of the season, so last year's Dasara details do not stay live."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Training campuses, resorts and craft workshops in Mysuru all keep different hours. A hotel needs split shifts and extra Dasara hands; a workshop may count days and pieces. The software allows temporary staff with an end date, duty rosters and overtime, and keeps guides or drivers checked in from wherever their day starts.",
+      "faq": [
+        "Can we add temporary staff only for Dasara?",
+        "Yes. Create them with a joining and end date, assign shifts, and their access and roster close automatically after the festival."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Ayurveda, physiotherapy and wellness practices sit beside general clinics in Mysuru, and a course of treatment may run for three weeks. Single-visit software does not suit that. Ours plans a series of sessions with therapist and room, tracks what is complete and bills in stages. International patients can receive their schedule and documents by email before arrival.",
+      "faq": [
+        "Can we schedule a 21-day Ayurveda treatment?",
+        "Yes. Enter the plan once and the system creates daily sessions, checks therapist and room availability, and shows progress and balance due."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Mysuru people walk at Kukkarahalli Lake, practise yoga and, increasingly, lift weights. Studios and gyms in Kuvempunagar and Vijayanagar often offer all of these under one roof. The software sells combined or separate memberships, limits mat space in each class, manages visiting teachers and reminds members of renewal without a daily round of calls.",
+      "faq": [
+        "Can gym and yoga be sold as one membership?",
+        "Yes. A combined plan can include unlimited gym entry and a set number of yoga classes, with each visit deducted correctly."
+      ]
+    }
+  },
+  "seasons": "Dasara in September or October is the year's peak. Yoga students arrive mostly between October and March, and summer and December holidays bring families on the way to Coorg and Ooty."
+}

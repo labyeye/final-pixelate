@@ -1,0 +1,110 @@
+{
+  "name": "Hyderabad",
+  "profile": [
+    "Hyderabad, the capital of Telangana, joins two cities in one. Around Charminar are Laad Bazaar's bangles, pearl shops, perfumers and biryani houses dating from the Nizams' time, and in the west, HITEC City, Gachibowli and the Financial District hold the Indian campuses of many of the world's largest technology companies.",
+    "Pharmaceuticals and vaccines are the other pillar. Genome Valley and the industrial areas at Jeedimetla and Patancheru make a large share of India's bulk drugs, and defence laboratories and aerospace firms work nearby. Ramoji Film City, the Telugu film industry and a large hospital network draw people from both Telugu states."
+  ],
+  "sectors": [
+    "IT & global capability centres",
+    "Pharma & biotech",
+    "Hospitals",
+    "Film & media",
+    "Pearls, jewellery & retail",
+    "Real estate"
+  ],
+  "areas": [
+    "HITEC City",
+    "Gachibowli",
+    "Banjara Hills",
+    "Ameerpet",
+    "Kukatpally",
+    "Secunderabad",
+    "Charminar",
+    "Madhapur"
+  ],
+  "nearby": [
+    "warangal",
+    "nalgonda",
+    "mahbubnagar",
+    "siddipet",
+    "karimnagar",
+    "nizamabad"
+  ],
+  "visit_faq": [
+    "How would you coordinate with a Hyderabad team?",
+    "Through a shared task board, short video calls and a staging link that updates as work proceeds. We operate from Muzaffarpur, Bihar, and can agree a visit for workshops, training or filming."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Hyderabad's buyers range from a procurement lead in the Financial District to a family choosing bridal pearls. We make the site speak to one of them at a time. Pharma suppliers need product lists with CAS numbers, documents and regulatory contacts. Clinics and schools need locality pages with real details, as Kukatpally and Secunderabad residents seldom cross the city.",
+      "faq": [
+        "Can a pharma site list products by CAS number?",
+        "Yes. We can provide search by name, CAS number and category, with document requests handled by your team. Restricted claims and files stay controlled."
+      ]
+    },
+    "app-development": {
+      "angle": "In a city full of engineers, local firms often struggle to hire one for a small project. We take on that contained work: a service booking app, a dealer tool, an MVP for a founder who still has a job in Gachibowli. We support Telugu, Urdu, Hindi and English as the audience needs, and plan Urdu's right-to-left layout from the beginning.",
+      "faq": [
+        "Can an app support both Telugu and Urdu?",
+        "Yes. Telugu and right-to-left Urdu need different layout care, so we include them in design and testing and do not add them at the end."
+      ]
+    },
+    "software-development": {
+      "angle": "Bulk drug makers and their suppliers work with batches, analysis reports, retest dates and strict records. We can build supporting systems for samples, documents, dispatch and customer queries, and will say plainly where validated, regulated software is needed instead. Service companies and builders use us for approvals, site expenses and customer payment schedules.",
+      "faq": [
+        "Is your software suitable for regulated pharma production?",
+        "It can support non-regulated work such as enquiries, samples and dispatch tracking. GMP-critical use requires formal validation, which must be scoped with your quality team first."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Product companies in Madhapur often live with flows that grew by adding one feature after another. We return to the user's goal, remove dead ends and test a simpler version. For old-city retail and public services, we think about shared phones, several languages and low confidence with forms. The same care for plain words serves both groups.",
+      "faq": [
+        "Can you review our app before we redesign it?",
+        "Yes. We examine key tasks, analytics and support issues, then give a ranked list. You may find that a few focused fixes are enough."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Ameerpet training centres, Kukatpally clinics and Gachibowli apartments all advertise hard, so vague targeting becomes expensive. We choose localities and intent closely, then track visits, calls and sales. Ramzan, wedding and festive campaigns get different timings and languages. Pharma exporters are better served by technical search pages, trade events and direct outreach than by mass social ads.",
+      "faq": [
+        "Should ads in Hyderabad be in Telugu, Urdu or English?",
+        "It depends on locality and product. We test a small set of languages with equal offers, compare actual leads, and then move the budget."
+      ]
+    },
+    "content-creation": {
+      "angle": "Biryani and Charminar are where most Hyderabad videos begin and end. Your business deserves a closer look: pearl grading, a lab team, a training class in Ameerpet, a new apartment shown honestly at noon. We write in natural Dakhini-flavoured Hindi, Telugu or English as suits the audience, and have native speakers check the lines.",
+      "faq": [
+        "Can you script in Hyderabadi Hindi?",
+        "We can write with that flavour and ask a local speaker to check it. It works best when it is natural to the brand and not used merely for jokes."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Companies near HITEC City expect uptime, access control and a proper change record even from a small vendor. We provide managed hosting with staging, backups and documented updates. Coaching and ticketed-event sites get extra preparation for sudden visits. If you already use a cloud account, we can maintain the site within it and leave ownership with you.",
+      "faq": [
+        "Can you manage a website inside our cloud account?",
+        "Yes. You keep ownership and billing, grant limited access, and we handle deployment and maintenance under the permissions your team approves."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Teams in Hyderabad work on US time, in plants round the clock, and on building sites that move every few months. The software supports night shifts, project locations and hybrid days. Ramzan timings can be set for the people who need them, and managers see leave clashes before a release or concrete pour is at risk.",
+      "faq": [
+        "Can working hours be adjusted during Ramzan?",
+        "Yes. Create a temporary shift for selected employees and dates, and attendance and overtime will follow it until the normal schedule resumes."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Patients come to Hyderabad from Telangana, Andhra, northern Karnataka and overseas, and may speak any of five languages. Speciality clinics in Banjara Hills and Secunderabad need more than a diary. The software manages several doctors, reports, packages, insurance documents and follow-up, while small neighbourhood practices can begin with tokens and billing alone.",
+      "faq": [
+        "Can we start with basic features and add more later?",
+        "Yes. Begin with registration, appointments and billing, then add pharmacy, lab or packages when staff are comfortable. Existing records stay in place."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Night-shift IT workers in Madhapur may train at two in the afternoon, and Kukatpally families after eight in the evening. Hyderabad gyms with flexible access do well if they control cost. The software shows hourly use, manages corporate plans and trainer shifts, and offers Ramzan timing changes, class bookings and freezes for members sent on work abroad.",
+      "faq": [
+        "Can a member pause while travelling for work?",
+        "Yes. Allow a set number of freeze days, take the request from the member's phone, and the expiry date moves after approval."
+      ]
+    }
+  },
+  "seasons": "Ramzan transforms the old city's evenings with haleem and shopping. Bonalu and Bathukamma mark the local calendar, and weddings, Sankranti travel and IT hiring cycles influence sales."
+}

@@ -40,7 +40,7 @@ const records = async () => (await getDb()).collection<Onboarding>("application_
 const signatures = async () => (await getDb()).collection<Signature>("application_signatures"); // "<application>:offer" | "<application>:nda"
 const documents = async () => (await getDb()).collection<Doc>("application_documents"); // "<application>:<document key>"
 const applications = async () => (await getDb()).collection("applications");
-const bytesOf = (b: any): Buffer => (Buffer.isBuffer(b) ? b : Buffer.from(b.buffer.subarray(0, b.position ?? b.buffer.length)));
+export const bytesOf = (b: any): Buffer => (Buffer.isBuffer(b) ? b : Buffer.from(b.buffer.subarray(0, b.position ?? b.buffer.length)));
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine((v) => !isNaN(Date.parse(v)));
 const line = (max: number) => z.string().trim().max(max).transform((v) => v.replace(/\s+/g, " "));

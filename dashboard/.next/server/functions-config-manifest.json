@@ -1,6 +1,8 @@
 {
   "version": 1,
   "functions": {
+    "/api/agreements/[id]/pdf": {},
+    "/api/bills/analyze": {},
     "/api/brand-guide-gen/[id]/pdf": {
       "maxDuration": 120
     },
@@ -18,19 +20,17 @@
       "maxDuration": 300
     },
     "/api/generate-quotation-pdf": {},
-    "/api/bills/analyze": {},
     "/api/parse-brand-guide-pdf": {
       "maxDuration": 120
     },
     "/api/send-brand-guide-email": {},
     "/api/tasks/upload": {},
-    "/api/agreements/[id]/pdf": {},
+    "/api/upload-brand-guide-pdf": {},
     "/api/upload-whatsapp-media": {
       "maxDuration": 120
     },
-    "/api/upload-brand-guide-pdf": {},
-    "/uploads/tasks/[name]": {},
     "/uploads/expense-bills/[name]": {},
+    "/uploads/tasks/[name]": {},
     "/_middleware": {
       "runtime": "nodejs",
       "matchers": [

@@ -1,0 +1,159 @@
+{
+  "name": "New Delhi",
+  "profile": [
+    "New Delhi is the seat of the Government of India, and much of its economy follows from that: ministries, embassies, courts, industry associations, media houses and the consultants who serve them. Connaught Place remains the central business district, with Barakhamba Road and Nehru Place close behind for offices and technology trade.",
+    "Around it lies one of the world's largest urban markets. Wholesale lanes at Chandni Chowk, Sadar Bazar and Karol Bagh supply shops across north India, AIIMS and private hospitals treat patients from many states, and coaching areas such as Mukherjee Nagar and Old Rajinder Nagar train thousands of aspirants each year."
+  ],
+  "sectors": [
+    "Government & public affairs",
+    "Wholesale & retail trade",
+    "Hospitals",
+    "Coaching & education",
+    "Legal & professional services",
+    "Hotels & travel"
+  ],
+  "areas": [
+    "Connaught Place",
+    "Karol Bagh",
+    "Lajpat Nagar",
+    "Nehru Place",
+    "Saket",
+    "South Extension",
+    "Chanakyapuri",
+    "Okhla"
+  ],
+  "nearby": [
+    "karol-bagh",
+    "nehru-place",
+    "saket",
+    "dwarka",
+    "rohini",
+    "laxmi-nagar"
+  ],
+  "visit_faq": [
+    "Is your team available in New Delhi?",
+    "We are based in Muzaffarpur, Bihar, with direct trains to Delhi, and can travel for agreed meetings, training or shoots. Regular work runs on video calls, WhatsApp and shared previews, so progress does not wait for a visit."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "In Delhi your next competitor is one scroll away, whatever the trade. General claims like quality and trust do nothing there. We give the site a specific position: a lawyer's practice area and court, a Karol Bagh wholesaler's minimum order, a clinic's metro station and timings. Each main service gets its own page, so a visitor arriving from search lands on the answer.",
+      "faq": [
+        "Should we make separate pages for each Delhi locality?",
+        "Only if you have something real to say about each one, such as a branch, different timings or local work. Copying one page with new names tends to help nobody."
+      ]
+    },
+    "app-development": {
+      "angle": "Delhi users already have apps for food, cabs and payments, so a new one must earn its place. Good candidates are membership bodies, coaching institutes, diagnostics and wholesale ordering, where people return every week. We design for the metro commute: one-handed use, quick resume after losing signal and small downloads. Notifications are kept for things the user truly wants to know.",
+      "faq": [
+        "Will people in Delhi download another app?",
+        "Only if they use the service often. For occasional customers, a fast website with WhatsApp is usually enough, and we will say so before you spend on an app."
+      ]
+    },
+    "software-development": {
+      "angle": "Associations, NGOs, consultants and trading firms in Delhi all struggle with documents and approvals. Files move by email, versions multiply and nobody is sure which note was final. We build systems for case files, memberships, grants or tenders with dates, responsibilities and a record of each decision. Wholesalers get billing, credit control and godown stock across Sadar Bazar and Bawana.",
+      "faq": [
+        "Can software remind us about tender and filing dates?",
+        "Yes. Each file has its deadlines and a responsible person, with reminders beforehand and an alert to a senior if the task remains open."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "A public-facing service in the capital may be used by a civil servant, a tourist and a shopkeeper from Bihar on the same afternoon. We write in plain language, support Hindi and English properly, and follow accessibility basics such as contrast, keyboard use and labelled forms. Complex applications are broken into short steps, with progress saved for people who are interrupted.",
+      "faq": [
+        "Do you design to accessibility guidelines?",
+        "We work towards WCAG AA for contrast, labels, focus and structure, and can document the checks. Formal certification, if you need it, comes from an independent auditor."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Delhi is too large and too expensive to advertise to as a whole. A clinic in Saket and a showroom in Karol Bagh have separate catchments, and metro lines matter more than distance. We start with two or three areas, track calls and WhatsApp messages, and widen only when the numbers hold. Wedding, festival and admission periods get their own budgets.",
+      "faq": [
+        "What budget should a small Delhi business start with?",
+        "Enough to test one service in a limited area for a few weeks. We estimate it from actual click costs in your category, and do not spread a small sum across the whole city."
+      ]
+    },
+    "content-creation": {
+      "angle": "Delhi offers Lutyens' avenues, crowded bazaars, Mughal stone and modern offices, but also permits and security restrictions. We check the location early and keep alternatives. For institutions we make explainers, event films and interviews; for retail, product shoots and Hindi reels. Bilingual scripts are written separately in each language, since a literal translation rarely sounds natural.",
+      "faq": [
+        "Do we need permission to film at Delhi monuments?",
+        "For professional filming at protected monuments, yes, through the relevant authority. We build that time into the plan or suggest a location that does not need it."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Organisations in Delhi attract attention, including the unwanted kind: spam forms, login attempts and copied sites. We harden the setup with limited admin access, updates, backups kept away from the main server and monitoring for changes. Event registrations and announcements can bring sudden traffic, so we ask for your calendar in advance and prepare capacity for those days.",
+      "faq": [
+        "What happens if our website is hacked?",
+        "We take it offline if necessary, restore a clean backup, close the weak point, change access details and check the files before reopening. You get a plain written account of what happened."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "A Delhi firm may have staff at Nehru Place, guards at three sites, and field people on the metro all day. Location check-in, duty rosters and simple leave approval bring them onto one record. NGOs can add project codes, so time spent is reported against the right grant, and accounts receives one sheet at the end of the month.",
+      "faq": [
+        "Can NGO staff record time by project?",
+        "Yes. Staff choose a project at check-in or split their day, and the report totals time by person and project for donor reporting."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Delhi patients compare doctors online, arrive by metro and expect digital reports. Practices in Lajpat Nagar, South Extension and Karol Bagh also see people from other states who are in town for only a few days. The software keeps online slots, tokens, prescriptions and billing together, and marks outstation patients so the desk can fit tests and review into one stay.",
+      "faq": [
+        "Can outstation patients get priority for follow-up slots?",
+        "Yes. You can reserve a few slots each day for them and release unused ones to local patients that morning."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Pollution in November pushes outdoor exercisers indoors, January brings resolutions, and wedding season fills short-term fat-loss packages. Delhi gyms that prepare for those waves do well. The software handles limited-time plans, batch capacity, trainer commissions and dues, and tracks enquiries so the front desk calls back the same day, before the person joins a gym closer to the metro.",
+      "faq": [
+        "Can we track walk-in and phone enquiries?",
+        "Yes. Each enquiry gets a source, a next call date and a status, so owners can see how many trials became members and who forgot to follow up."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Institutes in Mukherjee Nagar and Old Rajinder Nagar run many batches for one exam, with live classes, recorded lectures and weekend tests. Students switch batches, pay in instalments and ask for refunds. The software keeps admission, batch, attendance, test score and fee on one record, and gives branch heads the same figures as the head office.",
+      "faq": [
+        "Can students move from one batch to another?",
+        "Yes. The transfer keeps fee history, attendance and test marks, and adjusts any difference in course fee from the date of change."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Distribution in Delhi means dense beats, narrow lanes and retailers who buy little and often. A salesman may visit sixty counters from Sadar Bazar outwards in a single day. The software gives him a beat plan, last order, schemes and outstanding amount, while the godown sees picking lists by route. Expiry and damaged stock are recorded before they turn into a dispute.",
+      "faq": [
+        "Can salesmen see a shop's outstanding before taking an order?",
+        "Yes. The balance, oldest unpaid bill and credit limit appear before order entry, and you can require approval when the limit is crossed."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Paharganj, Karol Bagh and Aerocity serve very different guests, yet all face late check-ins, early departures and group bookings. The software shows room status live, prepares GST invoices, records ID details and links the restaurant and laundry to the room bill. Night staff can complete a check-in in minutes when a delayed flight brings six families together.",
+      "faq": [
+        "Can restaurant bills be added to the room?",
+        "Yes. Orders are posted to the room folio and appear on the final invoice, with tax shown for each part as required."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "Delhi businesses collect enquiries from portals, ads, walk-ins and exhibitions, and the same person may appear in all four. The software merges duplicates, assigns the lead by area or product and prompts the next call. Managers see response time and lost reasons, which usually reveal more than the total number of leads bought that month.",
+      "faq": [
+        "Can leads from different sources be merged?",
+        "Yes. The system matches phone numbers and email addresses, keeps one record and retains every source, so you know how often that person has contacted you."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Self-study libraries have multiplied near Mukherjee Nagar, Laxmi Nagar and Karol Bagh, where aspirants rent a desk by shift. The product there is the seat, not the book. Our software shows a seat map by morning, evening and full day, manages lockers and renewals, and avoids two people being sold the same desk. Institutional libraries can use catalogue and issue functions instead.",
+      "faq": [
+        "Can one seat be sold in two different shifts?",
+        "Yes. Morning and evening users can share a desk number with separate memberships, and the system blocks any overlapping booking."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Parents in Delhi deal with online admission forms, transport changes, pollution holidays and frequent circulars. A school that sends all of it on one WhatsApp group soon loses control. The software holds student records, fees, attendance, timetable and results, and sends each notice only to the classes concerned. Sudden closures can be announced within minutes, with a record of delivery.",
+      "faq": [
+        "Can we notify only certain classes about a closure?",
+        "Yes. Choose classes, sections or bus routes, write the message once, and see which parents received it."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Delhi fleets work around truck entry restrictions, emission rules, tolls and unpredictable traffic. The software keeps permits, insurance, fitness and pollution certificates with expiry alerts, and records trips, diesel, driver advances and customer bills. Owners at Sanjay Gandhi Transport Nagar can see profit by vehicle rather than learning at year-end that two trucks were losing money.",
+      "faq": [
+        "Will it alert us before a permit expires?",
+        "Yes. You set the number of days for each document, and reminders go to the office and owner until the renewed copy is uploaded."
+      ]
+    }
+  },
+  "seasons": "Weddings and festivals from October to February carry retail, hotels and events. Winter fog affects travel, trade fairs at Bharat Mandapam peak in November, and coaching admissions rise after results in May and June."
+}

@@ -224,6 +224,22 @@
       "namedRegex": "^/api/emi/(?<nxtPid>[^/]+?)(?:/)?$"
     },
     {
+      "page": "/api/exit/[token]",
+      "regex": "^/api/exit/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/api/exit/(?<nxtPtoken>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/exit/[token]/pdf",
+      "regex": "^/api/exit/([^/]+?)/pdf(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/api/exit/(?<nxtPtoken>[^/]+?)/pdf(?:/)?$"
+    },
+    {
       "page": "/api/expenses/[id]",
       "regex": "^/api/expenses/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -368,6 +384,22 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/api/nestplay\\-offer\\-codes/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/offboarding/[id]",
+      "regex": "^/api/offboarding/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/offboarding/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/offboarding/[id]/file",
+      "regex": "^/api/offboarding/([^/]+?)/file(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/offboarding/(?<nxtPid>[^/]+?)/file(?:/)?$"
     },
     {
       "page": "/api/onboarding/[id]",
@@ -722,6 +754,14 @@
         "nxtPid": "nxtPid"
       },
       "namedRegex": "^/clients/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/exit/[token]",
+      "regex": "^/exit/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/exit/(?<nxtPtoken>[^/]+?)(?:/)?$"
     },
     {
       "page": "/hosting/[vmid]",
@@ -1464,6 +1504,12 @@
       "regex": "^/api/notifications(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/api/notifications(?:/)?$"
+    },
+    {
+      "page": "/api/offboarding",
+      "regex": "^/api/offboarding(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/offboarding(?:/)?$"
     },
     {
       "page": "/api/onboarding",
@@ -2424,6 +2470,12 @@
       "regex": "^/newsletter(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/newsletter(?:/)?$"
+    },
+    {
+      "page": "/offboarding",
+      "regex": "^/offboarding(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/offboarding(?:/)?$"
     },
     {
       "page": "/onboarding",

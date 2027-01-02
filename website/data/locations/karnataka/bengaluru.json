@@ -1,0 +1,159 @@
+{
+  "name": "Bengaluru",
+  "profile": [
+    "Bengaluru is India's best-known technology city. Electronic City, Whitefield and the Outer Ring Road hold software companies, global capability centres and product start-ups, and Koramangala and HSR Layout are where many young companies begin. Aerospace, biotechnology and machine tools are long-established here as well, with HAL, ISRO and the Indian Institute of Science in the city.",
+    "Older Bengaluru carries on beside all this. Chickpet sells silk, Peenya is among the largest small-industry estates in Asia, and KR Market handles flowers and vegetables before dawn. Residents come from every state, so Kannada, English, Hindi, Tamil and Telugu are all heard at a single counter."
+  ],
+  "sectors": [
+    "IT & software",
+    "Start-ups & SaaS",
+    "Aerospace & electronics",
+    "Machine tools & manufacturing",
+    "Hospitals & biotech",
+    "Cafes, retail & silk"
+  ],
+  "areas": [
+    "Koramangala",
+    "HSR Layout",
+    "Whitefield",
+    "Indiranagar",
+    "Jayanagar",
+    "Electronic City",
+    "Peenya",
+    "Malleshwaram"
+  ],
+  "nearby": [
+    "tumakuru",
+    "mysuru",
+    "mangaluru",
+    "hassan",
+    "davangere",
+    "hubli"
+  ],
+  "visit_faq": [
+    "Why would a Bengaluru company work with a team in Bihar?",
+    "Usually for direct communication and sensible cost. You speak with the people doing the work, see progress on a staging link and keep the code. We work remotely, and visits are arranged only when they add something."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Visitors in Bengaluru will check your page speed as readily as your price. For SaaS and start-ups we build sites around a sharp product explanation, documentation links, pricing and a demo flow, with clean code your own engineers can maintain. Peenya manufacturers and Jayanagar clinics need fewer screens, yet the same discipline: say what you do, for whom, and how to start.",
+      "faq": [
+        "Can our developers maintain the site after handover?",
+        "Yes. We agree the stack beforehand, use version control and provide notes on setup and deployment, so your team can take over without depending on us."
+      ]
+    },
+    "app-development": {
+      "angle": "Founders in HSR Layout rarely need convincing about apps; they need help choosing what to leave out. We work in short releases, put analytics in from the first build and review real usage before adding features. Where your team already has designers or a backend, we can take one part, such as the Android client, and fit into your review process.",
+      "faq": [
+        "Can you join our existing product team for one module?",
+        "Yes. We can work in your repository, follow your branching and review rules, and agree the scope and ownership of the module in writing."
+      ]
+    },
+    "software-development": {
+      "angle": "This city has a tool for everything, so we begin by asking whether you should buy instead of build. Custom work makes sense when your process is unusual: a Peenya workshop with multi-stage job cards, a lab with sample tracking, or an operations team stitching five SaaS tools together. We then build a small core with documented APIs and room to grow.",
+      "faq": [
+        "Would you ever tell us to buy a ready product?",
+        "Yes. If an existing product covers most of your need at a fair price, custom development wastes money. We can help you configure or connect it instead."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Bengaluru product teams move quickly and gather design debt just as fast: six button styles, three date pickers, a settings page nobody understands. We audit what exists, run a few user sessions, and repair the flows that affect activation or support tickets. The output is a tidy component set and annotated prototypes, not a slide deck of opinions.",
+      "faq": [
+        "Can you improve one flow without redesigning the product?",
+        "Yes. We often start with sign-up, onboarding or checkout, measure the current drop-off, and change only that part before looking at anything larger."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "B2B companies here compete for the same expensive keywords as well-funded rivals. We look for narrower questions: integrations, comparisons, industry use cases and problems buyers describe in their own words. Local businesses have a simpler game in which traffic is the boundary, as someone in Whitefield seldom visits Malleshwaram for a haircut. We set areas and hours accordingly.",
+      "faq": [
+        "How can a small SaaS compete on Google Ads?",
+        "Avoid the broad category term at first. Target specific integrations and use cases, send each to a matching page, and judge the result by qualified demos."
+      ]
+    },
+    "content-creation": {
+      "angle": "Product walkthroughs, customer interviews, hiring films and explainers are in constant demand in Bengaluru. Our approach is to record once and use it widely: a forty-minute conversation can give an article, a demo clip and several short posts. For silk shops, cafes and breweries we shoot on location, in early light, before the streets around Chickpet or Indiranagar fill up.",
+      "faq": [
+        "Can you turn a product demo into short videos?",
+        "Yes. We pick the moments that show one result each, tighten the script, zoom into the interface and add captions for silent viewing."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Engineering teams here can run servers; they would simply prefer to spend the time on their product. We take care of the marketing site, landing pages and blog: deployments, updates, image weight, uptime, backups and Core Web Vitals. Access is set up with separate accounts and least privilege, so a marketing change never touches production systems.",
+      "faq": [
+        "Can the marketing site be kept apart from our product servers?",
+        "Yes, and we recommend it. Separate hosting and credentials mean a traffic spike or plugin problem on the site cannot affect the application."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Traffic makes fixed office hours unrealistic for much of Bengaluru. Companies work with flexible windows, home days and client visits, while Peenya factories still run strict shifts. The software supports both kinds of policy, records hours without constant tracking, and gives managers exceptions only. Kannada labels are available for shop-floor and housekeeping staff.",
+      "faq": [
+        "Does it support flexible working hours?",
+        "Yes. You can require a total number of hours with a core window in place of a fixed start time, and the report shows shortfall over the week or month."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Bengaluru's patients include techies who want everything online and older residents of Malleshwaram and Jayanagar who prefer to call. A clinic has to serve both from one calendar. The software combines phone, walk-in and online bookings, shares digital prescriptions, supports video follow-ups and lets a doctor who sits at two clinics see one schedule.",
+      "faq": [
+        "Can a doctor manage two clinics from one login?",
+        "Yes. Each location has its own timings, staff and billing, while the doctor sees a combined calendar and the full patient history."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "From large chains to small strength studios and yoga rooms, Bengaluru members have choice and will leave without saying why. The software tracks attendance and class bookings, asks for feedback when visits drop, and supports pauses for people travelling on work. It also handles corporate tie-ups with offices on the Outer Ring Road and payment splits for freelance trainers.",
+      "faq": [
+        "Can freelance trainers be paid by session?",
+        "Yes. Completed sessions are counted by trainer, your rate or percentage is applied, and a statement is ready at the end of the month."
+      ]
+    },
+    "academy-management-software": {
+      "angle": "Coding schools, dance studios, music teachers and entrance coaching share the same Bengaluru problem: parents who pay from different apps and students spread across centres. The software manages batches, trial classes, online fees and attendance, and keeps video links with the right group. Weekend batches, popular with working professionals, can have their own teachers, capacity and renewal cycle.",
+      "faq": [
+        "Can we manage trial classes before admission?",
+        "Yes. Record the trial, teacher and feedback, then convert the student to a paid batch without entering the details again."
+      ]
+    },
+    "fmcg-retail-software": {
+      "angle": "Supplying Bengaluru's shops means planning around traffic as much as demand. A van that leaves Yeshwanthpur late may miss half its stops. The software builds delivery lists by area, tracks batches and expiry, records orders from kirana stores and modern outlets, and reconciles cash and UPI at day end, so the accountant is not ringing drivers at night.",
+      "faq": [
+        "Can UPI and cash collections be reconciled each day?",
+        "Yes. Every collection is recorded against a bill and payment mode, and the day-end report shows differences by driver before the van is closed."
+      ]
+    },
+    "hotel-management-software": {
+      "angle": "Business travel fills Bengaluru hotels from Monday to Thursday and leaves weekends to weddings, concerts and families. Serviced apartments around Whitefield add month-long stays. The software supports corporate rates, long-stay billing, housekeeping schedules and weekend packages, and shows occupancy by segment, so an owner can change prices with evidence at hand.",
+      "faq": [
+        "Can we bill long-stay guests every month?",
+        "Yes. You can raise periodic invoices during the stay, carry the balance forward and include laundry, food or other services on each one."
+      ]
+    },
+    "lead-management-software": {
+      "angle": "A Bengaluru sales team can lose a good enquiry simply by answering the next morning. The software captures leads from forms, ads, chat and events, assigns them by territory or product, and shows how long each has waited. Founders get a pipeline they can trust: source, stage, next step and value, without asking people to fill in twenty fields.",
+      "faq": [
+        "Can it alert us when a lead is not contacted?",
+        "Yes. Set a response limit, and unattended leads are flagged to the owner and then passed to a manager or another salesperson."
+      ]
+    },
+    "library-management-software": {
+      "angle": "Study rooms in Vijayanagar, Jayanagar and RT Nagar fill with students preparing for KPSC, UPSC, banking and medical exams. The software handles seats by shift, renewals, lockers and entry by QR. College libraries can use the other side of the product, with catalogue, issue, return and fine records, and search that works for both Kannada and English titles.",
+      "faq": [
+        "Can it catalogue Kannada books?",
+        "Yes. Titles and authors can be stored in Kannada script with an English spelling too, so staff and students can search either way."
+      ]
+    },
+    "school-management-software": {
+      "angle": "Bengaluru schools take children of families who move here from every part of India, often mid-year, with different boards and languages. The software organises admissions, transfer documents, fees, timetables and report cards, and keeps parents informed about bus delays on rainy evenings. Second and third language groups can be managed without separate spreadsheets for each section.",
+      "faq": [
+        "Can students in one section take different languages?",
+        "Yes. Language groups are set per student, and attendance, timetable and marks follow the group, not only the section."
+      ]
+    },
+    "transport-management-software": {
+      "angle": "Operators here run employee shuttles, school vans, airport cabs and goods vehicles on some of the country's slowest roads. Planning by distance fails; planning by time works. The software records routes, rosters, trip sheets, fuel and driver duty hours, and produces client-wise bills. Document reminders cover permits, insurance and fitness for each vehicle in the fleet.",
+      "faq": [
+        "Can we bill companies for employee transport by trip?",
+        "Yes. Set rates by trip, kilometre or monthly vehicle, and approved trip sheets become the supporting statement for the client's invoice."
+      ]
+    }
+  },
+  "seasons": "Silk and jewellery sell ahead of Varamahalakshmi, Ugadi and the wedding months. Many firms plan hiring and budgets from January to April, and heavy rain from August to October regularly affects travel."
+}

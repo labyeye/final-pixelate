@@ -1,0 +1,110 @@
+{
+  "name": "Rajkot",
+  "profile": [
+    "Rajkot is the main city of Saurashtra and one of India's busiest small-engineering centres. Shapar-Veraval, Metoda GIDC and Aji industrial areas make castings, forgings, bearings, pumps, diesel engines, CNC machines and kitchenware, most of it in family-owned units.",
+    "The city is also known for silver and imitation jewellery, Patola weaving and a large market yard for groundnut and cotton. Mahatma Gandhi spent his school years here. Morbi's ceramic industry is about an hour away, and many Rajkot firms supply machines, spares and services to it."
+  ],
+  "sectors": [
+    "Engineering & castings",
+    "Machine tools",
+    "Imitation & silver jewellery",
+    "Groundnut & cotton trade",
+    "Kitchenware & hardware",
+    "Hospitals & education"
+  ],
+  "areas": [
+    "Kalawad Road",
+    "Yagnik Road",
+    "150 Feet Ring Road",
+    "Gondal Road",
+    "Aji GIDC",
+    "Metoda GIDC",
+    "Shapar-Veraval",
+    "Raiya Road"
+  ],
+  "nearby": [
+    "morbi",
+    "jamnagar",
+    "junagadh",
+    "surendranagar",
+    "bhavnagar",
+    "botad"
+  ],
+  "visit_faq": [
+    "Is distance a problem for a Rajkot project?",
+    "Not for software, design or marketing, which we handle by video call, screen sharing and WhatsApp. For machine photography or shop-floor training, a visit to Rajkot can be scheduled and costed separately."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Engineering buyers arrive at a Rajkot website with a drawing, not a brand name. They want to know tolerance, material, batch size and lead time. We build part and machine pages with those facts, an enquiry form that accepts drawing files, and a page for each process such as investment casting or forging. Jewellery makers get fast catalogues with codes for bulk reorder.",
+      "faq": [
+        "Can customers upload drawings with an enquiry?",
+        "Yes. The form accepts PDF, DXF, STEP and image files with quantity and material, and sends the complete enquiry to your sales team in one message."
+      ]
+    },
+    "app-development": {
+      "angle": "After a machine leaves Metoda, its maker still gets calls for spares and service from several states. A service app gives every machine a QR code, shows its manual and parts list, and logs each complaint with photographs. Imitation jewellery wholesalers can use a catalogue app in which retailers scroll designs, add quantities and reorder by code without waiting for a salesman.",
+      "faq": [
+        "Can a machine buyer raise a service request by QR?",
+        "Yes. Scanning the plate opens that exact machine with its warranty date, so the customer adds the problem and photos without explaining the model."
+      ]
+    },
+    "software-development": {
+      "angle": "A casting may be poured in one unit, machined in a second and plated in a third, and the owner keeps the position in his head. That works until he travels. We build production tracking by heat or batch number, with rejection reasons and job-work balance. The quotation module uses current metal rates, so an old price does not go out by mistake.",
+      "faq": [
+        "Can quotations follow changing metal prices?",
+        "Yes. You update the day's rate for each grade, and the quotation recalculates from weight, scrap allowance and machining time, with your margin kept private."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Shop-floor screens in Rajkot are used by operators with oily hands and a target to meet. We limit each screen to one decision, use Gujarati labels, and prefer scanning to typing. Owners want the reverse: many numbers at once, on a phone, at night. We design both views from one set of data and test them with the people who will use them.",
+      "faq": [
+        "Can the system be entirely in Gujarati?",
+        "The labels, buttons and messages can be. Part names and grades are usually better left in English, because drawings, buyers and invoices use them."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Industrial marketing from Rajkot is mostly about being found by the right two hundred buyers. We target searches by process, part and machine, build pages that answer technical questions, and use LinkedIn and trade-show follow-up instead of chasing likes. Local retail on Yagnik Road and Kalawad Road gets a different plan, with maps, offers and short videos before Janmashtami and Diwali.",
+      "faq": [
+        "Is Instagram useful for a CNC machine maker?",
+        "For recruiting and credibility, somewhat. For orders, search, YouTube demonstrations and direct follow-up usually matter more, so we would put the budget there first."
+      ]
+    },
+    "content-creation": {
+      "angle": "A clean video of a machine doing its job will sell it better than a page of adjectives. We film cutting, pouring, testing and packing, record the real sound and add dimensions as captions. Jewellery needs macro photographs with consistent colour and a code in every frame. Both are delivered in sizes ready for the website, YouTube, WhatsApp and printed catalogues.",
+      "faq": [
+        "How do you keep jewellery colours accurate in photos?",
+        "We shoot with fixed lighting, a grey card and the same background, then check samples against the real piece before processing the full batch."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Many Rajkot firms have a catalogue site built years ago that nobody has opened from the admin side since. We take stock of what is there, remove insecure plugins, move it to dependable hosting and restore the missing forms. After that, a monthly routine covers updates, backups and adding new machines or parts, which keeps the site useful to buyers.",
+      "faq": [
+        "Can you maintain a website built by someone else?",
+        "Yes. We review the code, hosting and access first, tell you honestly whether repair or rebuilding is cheaper, and proceed after you decide."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Small factories at Shapar and Aji often share one supervisor across two sheds, and overtime is settled from memory on Saturday. The software records in and out times by phone, face or device, applies your grace period and shift rules, and prints a weekly sheet. Long closures such as Janmashtami can be marked once for the whole unit.",
+      "faq": [
+        "Can wages be calculated weekly?",
+        "Yes. You can run reports for any period, so weekly-paid workers and monthly-paid office staff can be handled from the same data."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Rajkot treats patients from all over Saurashtra, many from farming villages who come on market days. Clinics on Yagnik Road and around Raiya Road see sudden crowds on those mornings. The software gives tokens by phone, keeps Gujarati prescriptions readable, and tracks unpaid balances politely for families who settle after the crop is sold.",
+      "faq": [
+        "Can prescriptions be printed in Gujarati?",
+        "Yes. Dosage instructions can print in Gujarati while medicine names stay in English, which helps elderly patients take them correctly."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Business owners in Rajkot tend to train early and factory staff late, leaving gyms empty in the afternoon. The software shows use by hour, so you can offer a cheaper afternoon plan to students and women's batches. It also manages renewals, trainer incentives, supplements stock and a simple daily cash report for an owner who is at the factory all day.",
+      "faq": [
+        "Can we offer lower prices for off-peak hours?",
+        "Yes. A plan can be restricted to certain hours, and check-in outside that window alerts the desk so the member can pay the difference or upgrade."
+      ]
+    }
+  },
+  "seasons": "The Janmashtami fair in August shuts many factories for several days. Groundnut and cotton arrivals lift rural spending from October, and Diwali closes the trading year."
+}

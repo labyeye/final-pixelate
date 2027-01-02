@@ -1,0 +1,110 @@
+{
+  "name": "Panaji",
+  "profile": [
+    "Panaji, also called Panjim, is Goa's capital, set on the Mandovi estuary. It is a small city with an outsized visitor economy: river cruises and casinos on the Mandovi, the Latin quarter of Fontainhas, and the churches of Old Goa a short drive east, which are a UNESCO World Heritage Site.",
+    "Government offices, banks and professional firms are based here, while the hotels and beach businesses of Calangute, Candolim and the south use the city for licensing, accounts and supplies. The International Film Festival of India comes to Panaji each November, and the Patto area has become the modern office district."
+  ],
+  "sectors": [
+    "Tourism & hospitality",
+    "Restaurants & nightlife",
+    "Government & professional services",
+    "Real estate & villas",
+    "Events & weddings",
+    "Mining & shipping offices"
+  ],
+  "areas": [
+    "Fontainhas",
+    "Patto",
+    "Miramar",
+    "Campal",
+    "Altinho",
+    "Dona Paula",
+    "Caranzalem",
+    "Ribandar"
+  ],
+  "nearby": [
+    "mapusa",
+    "calangute",
+    "margao",
+    "ponda",
+    "vasco-da-gama",
+    "bicholim"
+  ],
+  "visit_faq": [
+    "Will you come to Panaji for a shoot or a kick-off?",
+    "It can be arranged, and for hotel and restaurant shoots it is often worthwhile. Everything else is handled remotely from our Muzaffarpur base by video call and WhatsApp, with work shared as live previews."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "A guest choosing between two Goa stays will open both sites on a phone and decide in a couple of minutes. Slow galleries and hidden prices lose that booking to a travel portal that charges commission. We build light, photo-led sites for hotels, villas and restaurants with direct booking or WhatsApp enquiry, and for professional firms in Patto, clear pages on services and compliance.",
+      "faq": [
+        "Can our website reduce portal commission?",
+        "It can help. When your own site shows live availability, a fair direct price and quick confirmation, some repeat and referred guests will book there. Portals still remain useful for discovery."
+      ]
+    },
+    "app-development": {
+      "angle": "Visitors do not install an app for one dinner, so we are careful about recommending one. Where it does make sense in Goa is repeated use: scooter and car rental fleets, villa managers handling many properties, clubs with members, or staff who need housekeeping and maintenance lists. For guests, a fast web app opened by QR code usually works better.",
+      "faq": [
+        "Do guests need to download an app to order?",
+        "No. A QR code can open a web menu or service page in the browser. We suggest a full app only for people who will use it again and again."
+      ]
+    },
+    "software-development": {
+      "angle": "Villa managers and small hotels in Goa deal with owners, guests, caretakers, GST and seasonal rates, usually across three spreadsheets and a diary. We build one system that shows bookings by property, records expenses and prepares the owner's statement. Event and wedding planners can track vendors, advances and timelines the same way, so nothing is missed between the mehendi and the beach reception.",
+      "faq": [
+        "Can it prepare monthly statements for villa owners?",
+        "Yes. Bookings, commission, cleaning and repair costs are recorded against each property, and the owner statement is generated from those entries."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Design for Goa has to welcome a British pensioner, a Delhi wedding party and a Konkani-speaking supplier without confusing any of them. We keep language plain, show prices with taxes, and make maps and parking easy to find. Restaurant menus are designed as real text that can be read, translated and searched, not as a photograph of a printed card.",
+      "faq": [
+        "Why avoid a PDF menu on a restaurant site?",
+        "PDF menus are hard to read on a phone, load slowly and are difficult to update. A proper menu page is easier for guests and lets search engines understand your dishes."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "In Goa, timing decides whether marketing pays. Advertising a villa in late December reaches people who have already booked. We start winter campaigns by September, promote monsoon and long-weekend stays separately, and aim at Mumbai, Pune, Bengaluru and Delhi, where most domestic trips start. Google reviews get steady attention too, since visitors read them before choosing dinner.",
+      "faq": [
+        "When should winter season ads for Goa begin?",
+        "August or September for Christmas and New Year stays, and about three to four weeks ahead for ordinary weekends. Early campaigns also cost less."
+      ]
+    },
+    "content-creation": {
+      "angle": "Everyone has seen the same Goa sunset. We look for what belongs to your place: the cook making xacuti at ten in the morning, azulejo tiles in a Fontainhas guesthouse, the walk from room to beach. Photography, reels and short written guides are planned together so a single visit supplies the website, Google profile and social pages for the season.",
+      "faq": [
+        "Can we shoot content before the season starts?",
+        "Yes, late September and October are good, once the rain eases and the greenery is still fresh. It also leaves time to edit before bookings pick up."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "A Goa hotel website that fails on 20 December costs real money, so we freeze risky changes before the peak, check booking and payment forms, and watch uptime through New Year. In the monsoon lull we do the heavy maintenance: upgrades, clean-up of old galleries and restoring a backup to prove that it works. Domain and certificate renewals are tracked all year.",
+      "faq": [
+        "Do you update the site during peak season?",
+        "Prices, photos and notices, yes. Larger changes wait until after the rush, because a small error in late December can interrupt bookings."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Seasonal staff are the rule in Goa: cooks, servers and lifeguards join in October and leave by April, and many work split shifts. The software adds and closes staff quickly, handles split duty and weekly offs, and shows hours by outlet. Owners with a restaurant in Panaji and a shack near Calangute can see both from one phone.",
+      "faq": [
+        "Does it handle split shifts for restaurants?",
+        "Yes. A lunch and a dinner shift on the same day are recorded separately, and the total hours and overtime are worked out automatically."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Panaji treat residents, government staff and travellers who will never return, and each needs a different process. The software registers a visitor in under a minute, prints an invoice suitable for a travel insurance claim, and keeps full histories for regular patients. Dental and physiotherapy practices can plan several sittings within a visitor's stay.",
+      "faq": [
+        "Can we issue bills for travel insurance claims?",
+        "Yes. The invoice can show diagnosis text, itemised charges and doctor registration details. The insurer decides what it will accept, so patients should check their policy."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Panaji and Miramar gyms serve locals all year and visitors for a week or two, which makes standard annual plans a poor fit. The software sells day, week and month passes beside regular memberships, tracks yoga and functional classes, and collects online payment in advance. Reports separate residents from short-stay users, so owners can see what each group is worth.",
+      "faq": [
+        "Can tourists buy a one-week gym pass online?",
+        "Yes. You can offer short passes with online payment and a QR entry code, and the pass closes by itself on the last day."
+      ]
+    }
+  },
+  "seasons": "The main season runs from November to March, with a sharp peak from Christmas to New Year. June to September is quieter, and the best time to rebuild a website or train staff before visitors return."
+}

@@ -8,6 +8,7 @@ import {
   Megaphone,
   LifeBuoy,
   UserPlus,
+  LogOut,
   Lock,
   Star,
   FileText,
@@ -155,6 +156,7 @@ export const navGroups = [
     title: "Team & Hiring",
     items: [
       { href: "/careers", label: "Careers", adminOnly: true, icon: UserPlus },
+      { href: "/offboarding", label: "Offboarding", adminOnly: true, icon: LogOut },
       { href: "/developers-and-editors", label: "Developers", adminOnly: true, icon: Code },
     ],
   },

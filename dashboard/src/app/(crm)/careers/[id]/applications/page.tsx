@@ -26,12 +26,14 @@ import {
   Eye,
   CheckCircle2,
   ClipboardCheck,
+  LogOut,
 } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { StatCard } from "@/components/ui/stat-card";
 import { trendOf } from "@/lib/trend";
 import { OnboardingDialog } from "@/components/careers/onboarding-dialog";
+import { OffboardingDialog } from "@/components/offboarding/offboarding-dialog";
 import { APPLICATION_STATUSES, APPLICATION_STATUS_LABEL, type ApplicationStatus } from "@/lib/application-status";
 
 interface Application {
@@ -69,6 +71,7 @@ export default function ApplicationsPage() {
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<string>("all");
   const [onboarding, setOnboarding] = useState<Application | null>(null);
+  const [leaving, setLeaving] = useState<string | null>(null);
 
   useEffect(() => {
     fetchJobAndApplications();
@@ -307,7 +310,7 @@ export default function ApplicationsPage() {
                 </div>
 
                 {}
-                <div className="flex gap-2 pt-2 border-t">
+                <div className="flex flex-wrap gap-2 pt-2 border-t">
                   <select
                     value={app.status}
                     onChange={(e) =>
@@ -325,6 +328,12 @@ export default function ApplicationsPage() {
                       {["hired", "joined", "offered"].includes(app.status) ? "Onboarding" : "Send offer"}
                     </Button>
                   )}
+                  {app.status === "joined" && (
+                    <Button size="sm" variant="outline" onClick={() => setLeaving(`application:${app._id}`)}>
+                      <LogOut className="mr-2 h-4 w-4" />
+                      Offboard
+                    </Button>
+                  )}
                   <a href={`mailto:${app.email}`}>
                     <Button variant="outline" size="sm">
                       <Mail className="mr-2 h-4 w-4" />
@@ -337,6 +346,7 @@ export default function ApplicationsPage() {
           ))}
         </div>
       )}
+      {leaving && <OffboardingDialog person={leaving} onClose={() => setLeaving(null)} />}
       {onboarding && (
         <OnboardingDialog
           application={onboarding}

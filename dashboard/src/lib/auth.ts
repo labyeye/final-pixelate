@@ -27,7 +27,9 @@ export function signToken(payload: any, opts: any = {}) {
 
 export function verifyToken(token: string) {
   try {
-    return jwt.verify(token, getJwtSecret());
+    const decoded: any = jwt.verify(token, getJwtSecret());
+    // filled by lib/security.ts; checked here too, because some routes read the token without requireAuth
+    return global._revokedSids?.has(decoded?.sid) ? null : decoded;
   } catch (e) {
     return null;
   }

@@ -1,0 +1,110 @@
+{
+  "name": "Thiruvananthapuram",
+  "profile": [
+    "Thiruvananthapuram, or Trivandrum, is Kerala's capital and the southernmost large city on India's west coast. The Secretariat and public offices give it a steady salaried population, and the Sree Padmanabhaswamy Temple stands at the heart of the old fort area.",
+    "Technopark, opened in 1990, was India's first technology park and remains one of its largest. The Vikram Sarabhai Space Centre at Thumba makes the city central to the country's rocket programme, and research and medical institutions such as Sree Chitra are here too. Kovalam beach is close by, and the deep-water port at Vizhinjam has brought new logistics interest."
+  ],
+  "sectors": [
+    "Government & public services",
+    "IT & Technopark",
+    "Space & research",
+    "Hospitals",
+    "Beach tourism & Ayurveda",
+    "Port & logistics"
+  ],
+  "areas": [
+    "Kazhakkoottam",
+    "Pattom",
+    "Kowdiar",
+    "Thampanoor",
+    "Vellayambalam",
+    "Sreekaryam",
+    "Kovalam",
+    "Peroorkada"
+  ],
+  "nearby": [
+    "kollam",
+    "alappuzha",
+    "kottayam",
+    "idukki",
+    "kochi",
+    "thrissur"
+  ],
+  "visit_faq": [
+    "Will we need to meet in Thiruvananthapuram?",
+    "Not for most projects. We explain the work on video calls, confirm decisions in writing and share progress links. Our office is in Bihar, and a visit is possible if the work calls for one."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Trust counts for more than flash in Thiruvananthapuram, where customers are often teachers, officers and retired professionals who read carefully. We write complete pages: who runs the practice, qualifications, fees or ranges, timings and how complaints are handled. Kovalam resorts and Ayurveda centres need English pages for overseas guests, with treatment descriptions that stay factual and comply with advertising rules.",
+      "faq": [
+        "Should our clinic or institute publish fees online?",
+        "If possible, give at least a range and what it includes. Visitors here compare carefully, and clear information prevents many unproductive calls."
+      ]
+    },
+    "app-development": {
+      "angle": "Technopark has no shortage of developers, so local firms usually approach an outside team for a contained piece of work at a predictable price. We suit that well. Typical projects are an app for a cooperative society, a resort's guest service tool, or a learning app for PSC aspirants, who study in short sessions throughout the day.",
+      "faq": [
+        "Can you build a practice app for Kerala PSC exams?",
+        "Yes. It can include topic tests, timed papers, Malayalam questions and progress reports. You or your teachers supply and approve the question bank."
+      ]
+    },
+    "software-development": {
+      "angle": "Cooperatives, trusts, educational societies and government suppliers in the capital have careful record-keeping duties. We build software with approvals, audit trails and reports in the format your auditor wants. Companies preparing for work connected to Vizhinjam can begin with job files, vehicle movement and document tracking, and add more once actual volumes are known.",
+      "faq": [
+        "Does the software keep a record of who changed what?",
+        "Yes. Important entries record the user, time and earlier value. You decide who can edit, who can approve and who may only view."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Many digital services here are used by older citizens as well as by engineers. We design for both without talking down to either: larger text, strong contrast, plain Malayalam, and shortcuts for experienced users. Forms show required documents at the start, so nobody reaches the last page and discovers they need a certificate lying in another house.",
+      "faq": [
+        "Can you simplify a long application form?",
+        "Yes. We remove duplicate questions, group related ones, save progress and show the document list first. Any legally required fields stay in place."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "The city is spread out, with IT staff at Kazhakkoottam, families in Pattom and Kowdiar, and visitors at Kovalam. We run each as its own audience. Local services gain most from Google profiles, reviews and Malayalam search, and resorts from early campaigns abroad and in metro cities. Pongala week needs special care, as roads close and normal shop traffic changes.",
+      "faq": [
+        "Should ads stop during Attukal Pongala?",
+        "For many shops, reduce them on the main day because access is limited. Hotels, transport, food and essential supplies may benefit from earlier, practical messages."
+      ]
+    },
+    "content-creation": {
+      "angle": "The capital has a calmer look than Kochi: red-tiled public buildings, Kovalam's lighthouse, temple streets, and modern blocks at Technopark. We can produce explainers and training videos for institutions, resort films and doctor interviews. Since audiences value accuracy, a subject expert reviews each script, and Malayalam narration is recorded by a native speaker.",
+      "faq": [
+        "Can you make training videos for an institution?",
+        "Yes. We divide the subject into short lessons, script and record them in Malayalam or English, and provide subtitles and source files."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Institutions in Thiruvananthapuram frequently run important sites on ageing software that nobody dares to update. We make a copy, test the upgrade there and move only when it works. Ongoing care includes security patches, accessibility fixes, document uploads and backups, with a log of each change that can be shown to a committee or auditor.",
+      "faq": [
+        "Can you upgrade our old site without downtime?",
+        "Usually with very little. We prepare the new version alongside the old one, test it, then switch during quiet hours with a rollback ready."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Societies, colleges and research contractors here need leave rules that match their service conditions, including half-days, compensatory off and restricted holidays. The software lets you define these and keeps balances visible to staff. Technopark firms can use hybrid check-in, and resorts at Kovalam can manage rotating housekeeping and kitchen duty from a phone.",
+      "faq": [
+        "Can employees see their leave balance?",
+        "Yes. Each person sees leave earned, used and pending, and can apply from the phone. Approval updates the balance immediately."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "The city's medical college, regional cancer centre and speciality institutes draw patients from south Kerala and neighbouring Tamil Nadu. Independent clinics in Pattom and Ulloor often handle the follow-up care. The software stores hospital summaries with the patient's record, schedules reviews and prints instructions in Malayalam, Tamil or English, so that care at home is clear.",
+      "faq": [
+        "Can hospital discharge summaries be stored with our notes?",
+        "Yes. Scan or upload the file to the patient's record, tag it by date, and open it beside the current visit."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Early walkers at Museum grounds and Shanghumugham share the city with shift workers at Technopark who can only train at night. Gyms in Kazhakkoottam therefore need long hours with few staff. QR entry, online payments and automatic dues alerts make that possible. The software also tracks personal training, class limits and members returning after a medical break.",
+      "faq": [
+        "Can members enter with a QR code during low-staff hours?",
+        "Yes. Active members scan to check in, and expired or unpaid ones are flagged. A door lock can be linked if the hardware supports it."
+      ]
+    }
+  },
+  "seasons": "Attukal Pongala, in February or March, brings a vast gathering of women to the city. Onam week has official celebrations across town, and Kovalam is busiest from November to March."
+}

@@ -1,0 +1,110 @@
+{
+  "name": "Jalandhar",
+  "profile": [
+    "Jalandhar is India's best-known centre for sports goods. Cricket bats, footballs, hockey sticks, protective gear and gym equipment are made in Basti Nau and the surrounding Basti areas by craftsmen whose families moved from Sialkot at Partition, and much of the output is exported.",
+    "Hand tools, valves and pipe fittings, leather and rubber goods add to its industry. The city also has a strong Punjabi media presence, with newspapers and broadcasters based here, and large private universities on the highway to Phagwara. The Doaba region around it has some of Punjab's deepest links with Britain and Canada."
+  ],
+  "sectors": [
+    "Sports goods",
+    "Hand tools & valves",
+    "Leather & rubber products",
+    "Media & printing",
+    "Universities & coaching",
+    "NRI services & travel"
+  ],
+  "areas": [
+    "Model Town",
+    "Basti Nau",
+    "Focal Point",
+    "Nakodar Road",
+    "GT Road",
+    "Rama Mandi",
+    "BMC Chowk",
+    "Urban Estate"
+  ],
+  "nearby": [
+    "ludhiana",
+    "hoshiarpur",
+    "amritsar",
+    "moga",
+    "ropar",
+    "gurdaspur"
+  ],
+  "visit_faq": [
+    "How do you understand our product if you are not in Jalandhar?",
+    "We ask for a video walk-through of the workshop, samples or drawings where useful, and a call with the person who knows the product best. If that is not enough, a visit can be arranged."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "A club player in Yorkshire choosing a bat wants to know willow grade, weight, grains and who pressed it. A distributor wants private-label terms. Jalandhar makers often show neither. We build sites with two clear entrances, retail and trade, complete specifications, and team kit enquiry with logo upload. Valve and tool makers get size charts and standards instead.",
+      "faq": [
+        "Can buyers design team kits on our site?",
+        "Yes. We can begin with a simple form for colours, logo, sizes and quantity, or build a visual customiser if order volume justifies the cost."
+      ]
+    },
+    "app-development": {
+      "angle": "For sports goods firms, an app makes most sense on the trade side. Dealers can reorder, check custom kit progress and download pictures. Inside the factory, workers can move a job card from cutting to stitching to printing by scanning. Travel and immigration offices in Model Town can use a client app for documents and appointment updates.",
+      "faq": [
+        "Can dealers follow a custom kit order?",
+        "Yes. They can see approved artwork, production stage, expected dispatch and tracking, so your sales staff do not have to relay each question."
+      ]
+    },
+    "software-development": {
+      "angle": "A single team order may include forty shirts with different names, sizes and numbers, and one mistake spoils the lot. Our software holds the roster, artwork approval and production slip together. Bat makers can record cleft grade, weight and press details by piece. Exporters can add packing lists and container planning without entering the order all over again.",
+      "faq": [
+        "Can player names and sizes be imported from Excel?",
+        "Yes. The file is checked for missing sizes and duplicate numbers, the customer approves the list, and production receives the same version."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Sports customers enjoy choice, until there are ninety options on one screen. We design product finders that ask two or three useful questions, such as age, playing level and surface. Dealer screens are compact and fast. Workshop screens are in Punjabi or Hindi with photographs, since the person stitching a glove should never have to interpret a code.",
+      "faq": [
+        "Can you design a size guide that reduces returns?",
+        "We can make one clearer, with measured diagrams, age and height ranges and fitting advice. Actual returns also depend on how consistent the product sizing is."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Jalandhar makers often depend on two or three importers. Digital marketing can slowly build a direct audience alongside, through search pages, product videos and club partnerships abroad. We plan this by season, as English cricket buyers shop in late winter and Indian schools order before term. Local retailers in Model Town get a shorter plan based on reviews and offers.",
+      "faq": [
+        "Will selling direct upset our existing importers?",
+        "It can, so decide on territories, pricing and private labels first. We can focus direct sales on countries or ranges where you have no distributor."
+      ]
+    },
+    "content-creation": {
+      "angle": "The sound of a bat being knocked in is better advertising than any slogan. We film craft in Jalandhar workshops: shaping willow, stitching footballs, testing a valve under pressure. Players can demonstrate the product in real use. Photographs follow a consistent angle, so a catalogue of three hundred items looks as though it comes from one company.",
+      "faq": [
+        "Can you photograph a large sports catalogue?",
+        "Yes. We group items by size and material, fix the set-up for each group, and agree file names with your product codes before starting."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Export buyers in other time zones should never find a Jalandhar supplier's site down at three in the morning India time. We monitor around the clock with automatic alerts, and keep catalogue images, order forms and email working. Private dealer areas are given stronger passwords and regular access reviews, as price lists are what competitors would most like to see.",
+      "faq": [
+        "Can our dealer price area be protected?",
+        "Yes. We use individual accounts, encrypted connections and limited permissions, and can log downloads, so a shared password is no longer needed."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Much of the sports trade still works through small workshops and home-based stitchers. Regular staff need attendance, while outside workers need issue and return records. The software keeps these separate and ties each to payment. In universities and printing presses, it handles shifts, teaching hours and contract staff, with a monthly file for the accounts team.",
+      "faq": [
+        "Can we pay stitchers by completed pieces?",
+        "Yes. Record pieces received and accepted for each person, and the payment sheet applies your rate, with rejected pieces listed separately."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "NRIs returning to Doaba often save dental work, eye checks and health packages for their trip home, and elderly parents need regular care while children live abroad. Clinics around Model Town can serve both from one system. It manages appointments, packages and records, and can share updates with a named relative when the patient agrees.",
+      "faq": [
+        "Can health check-up packages be sold online?",
+        "Yes. List what each package includes, accept the booking and payment, and schedule tests for the chosen date, with preparation advice sent beforehand."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Jalandhar makes gym equipment for the whole country, so local members recognise a good machine from a poor one. Gyms here attract serious lifters, students from the highway universities and winter visitors from abroad. The software handles all three, with coaching plans, semester fees and short passes, and it records equipment servicing dates as well.",
+      "faq": [
+        "Can we track machine maintenance?",
+        "Yes. Add each machine with its service interval, and the system reminds you when work is due and stores the repair history."
+      ]
+    }
+  },
+  "seasons": "Bat and cricket gear demand builds before the English and Indian seasons. The Harballabh music festival falls in December, when NRI visits and weddings also fill the city's hotels and halls."
+}

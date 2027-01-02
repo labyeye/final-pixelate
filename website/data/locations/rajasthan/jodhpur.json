@@ -1,0 +1,110 @@
+{
+  "name": "Jodhpur",
+  "profile": [
+    "Jodhpur, the Blue City, lies below Mehrangarh Fort at the edge of the Thar Desert. Umaid Bhawan Palace, old stepwells and desert safaris at Osian make it a firm favourite with travellers and with families looking for a royal wedding.",
+    "Its handicraft export industry is large and modern in scale: workshops at Boranada and Basni ship wooden, iron and reclaimed furniture to Europe and America. Steel utensils and re-rolling, guar gum, sandstone and spices are other strengths. The Rajasthan High Court's principal seat, AIIMS, IIT and an important air base add professionals and students to the mix."
+  ],
+  "sectors": [
+    "Furniture & handicraft exports",
+    "Stainless steel & utensils",
+    "Guar gum & spices",
+    "Sandstone",
+    "Tourism & weddings",
+    "Legal & education services"
+  ],
+  "areas": [
+    "Sardarpura",
+    "Ratanada",
+    "Basni",
+    "Boranada",
+    "Paota",
+    "Shastri Nagar",
+    "Sojati Gate",
+    "Chopasni Housing Board"
+  ],
+  "nearby": [
+    "pali",
+    "nagaur",
+    "ajmer",
+    "bikaner",
+    "udaipur",
+    "jaipur"
+  ],
+  "visit_faq": [
+    "How do you work with exporters in Jodhpur?",
+    "We start with a call and a video tour of your showroom, then share drafts online at each stage. The team is in Bihar. A visit to Boranada or Basni can be planned if photography or training needs it."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Furniture importers want to see whether a Jodhpur factory can repeat a design two hundred times, not just make one pretty sample. We show collections, timber, finishes, dimensions, packing and factory photographs, with a trade login for prices. Hotels and havelis in the old city need direct booking and clear access notes, as cars cannot reach many of their doors.",
+      "faq": [
+        "Can importers build an enquiry list of products?",
+        "Yes. They add items with quantity and finish notes, and your team receives a single enquiry with codes and pictures, ready for quotation."
+      ]
+    },
+    "app-development": {
+      "angle": "At Boranada, a container is filled from many workshops, and missing ten chairs can delay the whole shipment. We build production and loading apps in which a merchandiser photographs each stage and checks pieces into the container. Desert camps and tour companies can manage jeeps, tents and guest arrivals on the same principle, including places with no mobile signal.",
+      "faq": [
+        "Can we check container loading from a phone?",
+        "Yes. Staff scan or tick items against the packing list, add photographs and record the seal number. Shortages appear before the container is closed."
+      ]
+    },
+    "software-development": {
+      "angle": "Every furniture order in Jodhpur mixes wood, iron, cane, hardware and outside carving. We write software that breaks the order into parts, gives work to vendors and shows what is late. Packing size and volume are calculated early, so the container estimate is realistic. Utensil and gum traders can track weight, grade and processing loss in the same careful manner.",
+      "faq": [
+        "Will it calculate CBM for container planning?",
+        "Yes. Enter carton dimensions and quantities, and the system totals volume and weight for the order. Actual loading still needs a practical allowance."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Exporters' product data is often rich but chaotic, with names such as Table New 2 Final. We help organise categories, codes and finishes before drawing any screens. Buyers then find products by room, material or size. Workshop staff get Hindi screens with pictures and large status buttons, usable in sunlight and dust without constant help from the office.",
+      "faq": [
+        "Can you organise our messy product list first?",
+        "Yes. We agree on naming, categories and required fields, clean a sample with your team, and then apply it to the rest."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "There are two Jodhpurs to market. Exporters need designers, importers and retailers abroad, reached by search, LinkedIn, Pinterest and trade-fair follow-up. Hotels and wedding venues need families in Delhi, Gujarat, Mumbai and overseas. We run them separately, plan content months ahead, and make sure a furniture ad never collects enquiries for a single cheap chair.",
+      "faq": [
+        "Is Pinterest useful for a furniture exporter?",
+        "It can be, since designers use it for ideas. We link each pin to a useful product page and measure trade enquiries, not saves alone."
+      ]
+    },
+    "content-creation": {
+      "angle": "Blue walls and Mehrangarh attract every photographer, though your own workshop may have the better story: reclaimed doors becoming a sideboard, iron being shaped, a carver at work. We shoot furniture cut-outs, room settings and factory films. Early morning is used for the old city, before heat and crowds, and desert shoots carry wind protection for equipment.",
+      "faq": [
+        "Can you produce room settings for furniture?",
+        "Yes, in a real interior, a built set or carefully made digital rooms. We label digital scenes honestly and keep dimensions and finishes accurate."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Export catalogues in Jodhpur grow for years until the site crawls. We reduce image weight, archive discontinued pieces and keep trade logins secure. Backups include the product database, not merely the pages. For hotels and camps, we maintain seasonal rates, closure dates and map links, and check that enquiry emails actually reach the person who answers them.",
+      "faq": [
+        "Can we download our full product database?",
+        "Yes. We can provide an export in a standard format with product details and image links, so your catalogue is never locked to one supplier."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Factories in Boranada combine carpenters, polishers, packers and contractors, and pressure peaks as a container date approaches. The software records shifts, overtime and contractor-wise labour, and can link hours to an order. Hotels and camps manage seasonal teams with accommodation and weekly offs. Summer timing changes can be applied for the whole unit at once.",
+      "faq": [
+        "Can labour hours be linked to an export order?",
+        "Yes. A supervisor assigns people or teams to an order for the day, and the report shows the hours used against your estimate."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "People travel to Jodhpur for treatment from Barmer, Jaisalmer, Pali and Nagaur, sometimes five hours each way. A clinic in Shastri Nagar or Sardarpura that plans carefully can save them a second trip. The software groups tests and review, stores records for long gaps between visits, and sends Hindi reminders with any fasting instructions.",
+      "faq": [
+        "Can test instructions be sent before the visit?",
+        "Yes. Choose the test and the patient receives timing, fasting and document instructions in Hindi or English along with the appointment."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Heat decides the timetable in Jodhpur. From April, members want to be finished by eight in the morning or start after sunset. The software controls capacity in those crowded hours, lets you change batch times in bulk, and manages memberships for students, air force families and professionals in Ratanada and Shastri Nagar with their own terms.",
+      "faq": [
+        "Can we change all batch timings for summer?",
+        "Yes. Edit the batch schedule from a chosen date and notify its members together. Their plans and payments remain unchanged."
+      ]
+    }
+  },
+  "seasons": "Travel and weddings run from October to March, with desert nights at their best from November to February. Export dispatches to Western buyers often build through summer and autumn for their holiday season."
+}

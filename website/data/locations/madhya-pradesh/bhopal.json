@@ -1,0 +1,110 @@
+{
+  "name": "Bhopal",
+  "profile": [
+    "Bhopal, the City of Lakes, is the capital of Madhya Pradesh. Government departments, public institutions and the large BHEL plant have given it a stable salaried base, and the Upper and Lower Lakes divide the old city of the Begums from the planned neighbourhoods of the new one.",
+    "Mandideep, just to the south, is a major industrial area with pharma, food, textile and consumer goods plants. The UNESCO sites of Sanchi and Bhimbetka are both within an hour or so, and institutions such as AIIMS, IISER, MANIT and the National Law Institute University bring students and professionals from across India."
+  ],
+  "sectors": [
+    "Government & institutions",
+    "Heavy electrical equipment",
+    "Pharma & FMCG manufacturing",
+    "Education",
+    "Hospitals",
+    "Heritage tourism"
+  ],
+  "areas": [
+    "MP Nagar",
+    "Arera Colony",
+    "New Market",
+    "Kolar Road",
+    "BHEL",
+    "Bairagarh",
+    "Hoshangabad Road",
+    "Indrapuri"
+  ],
+  "nearby": [
+    "indore",
+    "dewas",
+    "ujjain",
+    "sagar",
+    "khandwa",
+    "jabalpur"
+  ],
+  "visit_faq": [
+    "Can a Bhopal organisation work with you from a distance?",
+    "Yes. We keep a fixed review call, written minutes and a preview link, which suits committees and offices as well as shops. The team sits in Muzaffarpur, Bihar, and travel to Bhopal can be planned if necessary."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Bhopal customers include departments, institutions and families who check details before they call. We build sites with proper service pages, downloadable forms, Hindi content and clear contact roles, so a visitor knows whom to approach. Coaching centres in MP Nagar need fee, faculty and batch pages that are current; an old result banner on the home page quietly tells parents that nobody is watching.",
+      "faq": [
+        "Can we publish notices and forms ourselves?",
+        "Yes. We set up a simple editor in which your staff can upload a PDF, add a date and place the notice in the right section without touching the design."
+      ]
+    },
+    "app-development": {
+      "angle": "Student life around MP Nagar and Indrapuri runs on phones, making timetables, tests and hostel services natural app subjects. For Mandideep factories, we build plain internal apps instead: gate entry, safety checks, breakdown reports. Both are written in Hindi and English and kept small, because most users have mid-range phones with little free storage.",
+      "faq": [
+        "How large will the app be on a phone?",
+        "We aim to keep it light by compressing images and avoiding unnecessary libraries. The actual size depends on features, and we report it at each release."
+      ]
+    },
+    "software-development": {
+      "angle": "Suppliers to BHEL and the Mandideep plants deal with long orders, inspection calls and delayed payments. We build order-tracking software that shows drawing approval, production stage, inspection, dispatch and bill status in one line. Institutions have a parallel need for inward letters, files and approvals. In both cases the goal is the same: nobody should need to phone three people for a status.",
+      "faq": [
+        "Can we see which bills are delayed and why?",
+        "Yes. Every bill shows its stage, date and remarks, and an ageing report groups pending amounts by customer and number of days."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Government-facing and citizen services in Bhopal must work for people who meet such forms once a year. We use familiar Hindi words instead of official jargon, explain each document with an example and keep the next step obvious. Internal dashboards are designed for meetings: a few reliable numbers, printable, with the source and date beside each.",
+      "faq": [
+        "Will the design use simple Hindi?",
+        "Yes. We write everyday Hindi, keep common English terms that people actually use, and test the wording with a few users before finalising it."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Lakes, distances and habits divide Bhopal into several markets. Arera Colony and Kolar Road seldom shop in the old city, and Bairagarh is a wholesale destination of its own. We choose the area before the keyword. Coaching and hospital campaigns also reach Sehore, Raisen, Vidisha and Narmadapuram, from where families come to the capital for a day.",
+      "faq": [
+        "Can coaching ads reach students in nearby districts?",
+        "Yes. We set each district separately, use Hindi creatives about hostel and demo classes, and compare admissions by district and not only clicks."
+      ]
+    },
+    "content-creation": {
+      "angle": "Morning mist over the Upper Lake, the minarets of Taj-ul-Masajid, painted rock shelters at Bhimbetka and a busy MP Nagar classroom give Bhopal several moods. We choose one that fits your work. For institutions we record lectures, events and annual report films. For shops in New Market, short Hindi reels with the owner speaking usually feel more honest than stock footage.",
+      "faq": [
+        "Can you cover an event in Bhopal and edit highlights?",
+        "Yes, with dates agreed early. We deliver a short highlights film, photographs and, if you wish, full recordings of the main sessions."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "A public notice that fails to open on the last date causes real difficulty. For institutions and coaching centres in Bhopal, we monitor uptime, keep document libraries tidy and prepare for traffic on deadline days. Maintenance also covers Hindi font issues, mobile fixes, security updates and a backup that is tested instead of simply assumed to exist.",
+      "faq": [
+        "Can old Hindi documents be converted for the web?",
+        "Often, yes. Text in old fonts can be converted to Unicode and checked by a reader, which makes it searchable and readable on every phone."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Offices that keep central-government timings, factories with three shifts and coaching teachers paid by lecture all exist within a few kilometres in Bhopal. The software handles fixed hours, rotating shifts and lecture-based attendance. A society or trust can see all its institutions together, while each principal or manager approves only their own staff.",
+      "faq": [
+        "Can teachers be marked by lecture?",
+        "Yes. Attendance can follow the timetable, so a visiting teacher is counted for lectures taken, and the payment report uses that number."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Clinics in Arera Colony and Kolar Road treat families for years and also receive referred patients from smaller districts. Long-term conditions are common, and follow-up is the weak link. The software lists patients whose review is overdue, sends Hindi reminders and keeps test values in order, so the doctor sees a trend and not one report at a time.",
+      "faq": [
+        "Can we see a patient's sugar readings over time?",
+        "Yes. Values entered at each visit are shown by date, which helps the doctor compare them. It supports, and does not replace, clinical judgement."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "People in Bhopal have good walking routes around the lakes, so gyms need to offer guidance, strength training and company. Those near MP Nagar depend on students, with three-month plans and exam breaks. The software manages short plans, group batches for women, fee dues and trainer schedules, and shows monthly renewals by batch.",
+      "faq": [
+        "Can we run separate women's batches?",
+        "Yes. Create a batch with its own hours, trainer and capacity. Only members on that plan can check in during the reserved time."
+      ]
+    }
+  },
+  "seasons": "Coaching admissions in MP Nagar rise from April to July. Diwali and the winter weddings carry the trade of New Market and Bairagarh, and Sanchi and Bhimbetka are most comfortable from October to March."
+}

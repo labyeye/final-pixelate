@@ -1,0 +1,110 @@
+{
+  "name": "Mangaluru",
+  "profile": [
+    "Mangaluru is the main port city of coastal Karnataka, lying between the Western Ghats and the Arabian Sea. New Mangalore Port handles petroleum, coal, timber, coffee and containers, and the refinery north of the city is one of its largest employers.",
+    "The city is equally known for education and banking. Several major banks, including Canara, Corporation and Karnataka Bank, were founded in or around it, and the medical and engineering colleges of Dakshina Kannada bring in students from Kerala and abroad. Cashew processing, clay tiles, ice cream, fish and coastal cooking are all part of local business, and many families have relatives in the Gulf."
+  ],
+  "sectors": [
+    "Port & logistics",
+    "Petrochemicals",
+    "Medical & engineering education",
+    "Cashew & coffee exports",
+    "Fisheries",
+    "Banking & finance"
+  ],
+  "areas": [
+    "Hampankatta",
+    "Kadri",
+    "Bejai",
+    "Kankanady",
+    "Surathkal",
+    "Deralakatte",
+    "Balmatta",
+    "Panambur"
+  ],
+  "nearby": [
+    "udupi",
+    "hassan",
+    "shivamogga",
+    "mysuru",
+    "dharwad",
+    "bengaluru"
+  ],
+  "visit_faq": [
+    "Can you handle a Mangaluru project remotely?",
+    "Yes. Scope, design reviews and testing all happen on video calls and shared links. We work from Muzaffarpur in Bihar, so a visit to the coast is planned only for shoots or staff training that truly require it."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Families in Dubai or Muscat often choose the school, hospital or flat in Mangaluru that their parents will use. The website must work for someone who cannot drop in: fees, floor plans, doctors, travel directions and a call option that suits Gulf time. Cashew and coffee exporters need grade tables, packing and certificate pages that an overseas buyer can check quickly.",
+      "faq": [
+        "Can a cashew exporter show grades such as W240 and W320?",
+        "Yes. We set up grade-wise pages with counts, packing and photographs, plus a sample request form that asks for destination and quantity."
+      ]
+    },
+    "app-development": {
+      "angle": "Fish landing, port clearance and hospital rounds all start early, and the people involved are seldom near a computer. We build simple mobile tools for them: landing and auction entry for fish merchants, container and trip status for transporters, or student duty and hostel apps for the large health campuses at Deralakatte. Forms work offline inside sheds and basements.",
+      "faq": [
+        "Could fish merchants record auctions on a phone?",
+        "Yes. Boat, variety, weight, rate and buyer can be entered in a few taps, and the settlement slip goes to both sides at once."
+      ]
+    },
+    "software-development": {
+      "angle": "A cashew unit buys raw nuts once and lives with the result for months, as yield and broken percentage decide the year's profit. We write software that tracks lots through roasting, shelling, peeling and grading, with worker output at every stage. Clearing agents and transporters get job files with container numbers, documents, expenses and detention dates in one place.",
+      "faq": [
+        "Can we compare yield between raw cashew lots?",
+        "Yes. Each lot carries its origin and purchase cost, and the report compares kernel outturn, wholes, broken and processing cost side by side."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Tulu, Kannada, Konkani, Beary and Malayalam are all spoken in Mangaluru, with English common across education and banking. We avoid slang and dense text, and let layout carry meaning. Student and patient products are designed for quick checks between classes or shifts, and Gulf-based relatives get dates, currency and time zones shown without doubt.",
+      "faq": [
+        "How do you handle users in different time zones?",
+        "Times are stored once and shown in each user's zone, with the zone written beside it. Appointments also repeat the Mangaluru time to avoid confusion."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Marketing for Mangaluru should often start outside Mangaluru. Kerala students, Gulf families and Bengaluru weekend travellers all spend here. We create separate campaigns for each, timed to admissions, December homecoming and long weekends, while restaurants and clinics in Kadri or Bejai concentrate on maps and reviews. Messages in Malayalam can outperform English for college admissions from north Kerala.",
+      "faq": [
+        "Can we target Mangaloreans living in the Gulf?",
+        "Yes. We can reach people by location, language and interests in Gulf cities, and schedule the ads for evenings and weekends there."
+      ]
+    },
+    "content-creation": {
+      "angle": "Monsoon on the coast is beautiful and ruinous for schedules, so we shoot outdoors between October and May and keep interiors for the rains. Cashew lines, port cranes, temple chariots and a plate of ghee roast all photograph well. For colleges, we prefer real students and teachers speaking naturally over staged classroom scenes that every prospectus already has.",
+      "faq": [
+        "Can you shoot a campus film for admissions?",
+        "Yes. We plan it during term, with consent from students who appear, and deliver a main film plus short clips for each department."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Salt air and monsoon power cuts are hard on office equipment, which is one reason not to keep a website or its only backup on a computer in Hampankatta. We use cloud hosting with off-site copies, and check performance from the Gulf as well as India. Colleges receive extra capacity around admission dates and results.",
+      "faq": [
+        "Will our site open quickly in the UAE?",
+        "It should, with caching and a content network that has locations nearby. We test from that region and reduce heavy scripts that slow distant visitors."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Processing units employ large numbers of women on piece work, hospitals run round-the-clock duty, and fishing businesses stop for the trawling ban. One fixed rule cannot cover them. The software allows shifts, piece-rate entries and seasonal inactivity, and sends the supervisor a list of absent staff early enough to rearrange the line or the ward.",
+      "faq": [
+        "Can nurses' rotating duties be planned in advance?",
+        "Yes. You can prepare weekly or monthly rosters, allow swaps with approval, and compare the plan with actual attendance."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Mangaluru has an unusual number of hospitals and medical colleges for its size, so private clinics win on personal attention. Patients arrive from Kasaragod, Udupi and the Malnad hills. The software keeps appointments, prescriptions and bills in order, sends reminders in Kannada, Malayalam or English, and allows relatives abroad to receive a report once the patient has agreed.",
+      "faq": [
+        "Can a relative in Dubai receive the patient's reports?",
+        "Yes, with the patient's consent recorded. The clinic can add that contact, and choose whether reports, bills or only appointment updates are shared."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Hostel students at Deralakatte and Surathkal, families in Kadri and Gulf returnees on a month's leave each want a different membership. The software supports student terms, family plans and short passes, with automatic expiry and online payment. Monsoon attendance usually dips, and owners can see it early and run indoor challenges or reminders to hold on to members.",
+      "faq": [
+        "Can Gulf returnees join for only a month?",
+        "Yes. Sell a fixed short pass with the exact dates, and keep the record so the member can rejoin next year without new paperwork."
+      ]
+    }
+  },
+  "seasons": "The south-west monsoon from June to September is heavy and includes the trawling ban. December brings Christmas and Gulf families home, while Kambala races and yakshagana run through the cooler months."
+}

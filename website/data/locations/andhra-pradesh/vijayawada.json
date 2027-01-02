@@ -1,0 +1,110 @@
+{
+  "name": "Vijayawada",
+  "profile": [
+    "Vijayawada sits on the Krishna river at the point where the Chennai–Kolkata and Hyderabad–Machilipatnam highways cross, and its railway junction is among the busiest in the south. That position made it a wholesale town: cloth, pulses, mangoes and auto parts pass through on their way to the coastal districts.",
+    "The Kanaka Durga temple on Indrakeeladri hill brings very large crowds during Dasara, and the state capital region at Amaravati lies just across the river. Jawahar Autonagar is one of Asia's well-known truck body and automobile repair clusters, while Benz Circle and MG Road hold the showrooms, hospitals and corporate coaching campuses."
+  ],
+  "sectors": [
+    "Wholesale & distribution",
+    "Automobile & truck body building",
+    "Coaching & intermediate colleges",
+    "Hospitals",
+    "Transport & logistics",
+    "Pilgrimage & hotels"
+  ],
+  "areas": [
+    "Benz Circle",
+    "MG Road",
+    "Governorpet",
+    "One Town",
+    "Patamata",
+    "Autonagar",
+    "Gollapudi",
+    "Labbipet"
+  ],
+  "nearby": [
+    "guntur",
+    "eluru",
+    "machilipatnam",
+    "visakhapatnam",
+    "rajahmundry",
+    "ongole"
+  ],
+  "visit_faq": [
+    "Do you work with Vijayawada businesses without a local office?",
+    "Yes. Our team is based in Muzaffarpur, Bihar, and we run projects over video calls, WhatsApp and shared previews. A visit to Vijayawada can be arranged for training or a shoot when the project needs it."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "A Vijayawada wholesaler usually sells to shopkeepers in Guntur, Eluru and Machilipatnam who already know the firm by phone. The website's job is to show current stock, minimum quantities and dispatch days so those buyers stop calling for the same answers. For Autonagar workshops we put finished truck bodies, load ratings and build time up front, with Telugu and English versions of the main pages.",
+      "faq": [
+        "Should our Vijayawada site be in Telugu or English?",
+        "Both, for the pages that matter. Retail buyers and drivers often prefer Telugu, while fleet owners and dealers from other states search in English. We build the two versions as separate pages so each can rank."
+      ]
+    },
+    "app-development": {
+      "angle": "Order-taking is the clearest use for an app here. Salesmen from One Town and Gollapudi markets cover several districts by bus and bike, and orders still come back on paper. An app that holds the price list, records the order offline and syncs when signal returns removes a day from every cycle. Colleges can use the same approach for hostel, fee and result updates to parents in the districts.",
+      "faq": [
+        "Will an order app work in villages with weak signal?",
+        "Yes. We store the catalogue and orders on the phone and send them when the connection returns, so a salesman can finish a full route without waiting for network."
+      ]
+    },
+    "software-development": {
+      "angle": "Autonagar builders juggle steel, timber, paint and labour against a fixed quote for each vehicle body, and margins disappear when nobody tracks the material used. We write job-costing software that ties every purchase and workday to a vehicle number. For commission agents and wholesalers in Gollapudi, the same discipline applies to lots, weighment, commission and outstanding payments by party.",
+      "faq": [
+        "Can the software show profit on each truck body?",
+        "Yes. Material issued, labour days and outside work are booked against the job, so you see cost against quote while the vehicle is still in the yard, not after delivery."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "People using a product in Vijayawada switch between Telugu and English many times a day, often in one sentence. Our designs allow for that: Telugu labels get the extra line height they need, amounts and dates stay in familiar formats, and key actions carry icons. We check screens on low-cost Android phones in bright outdoor light, since much of the use happens in markets and workshops.",
+      "faq": [
+        "Does Telugu text break app layouts?",
+        "It can, because Telugu words run wider and taller than English. We design with real Telugu copy from the first draft rather than translating at the end, so buttons and tables hold together."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Searches in Vijayawada often carry the name of a nearby town, because families travel in for hospitals, colleges and wedding shopping. Campaigns should therefore reach Guntur, Eluru and Machilipatnam as well as the city. We set up Google Business Profiles, Telugu ad copy and landing pages by service, then shift budget around admissions season and Dasara when demand changes quickly.",
+      "faq": [
+        "How early should we advertise for Dasara in Vijayawada?",
+        "Start three to four weeks ahead for retail and hotels. Costs rise in the last ten days, so it helps to have tested ads and reviews already in place before the crowd arrives."
+      ]
+    },
+    "content-creation": {
+      "angle": "The city gives a camera plenty to work with: Prakasam Barrage at dusk, the climb to Kanaka Durga, half-built truck bodies in Autonagar, wedding silks on Besant Road. We plan shoots around working days so your real staff and stock appear, and write Telugu and English captions. One planned shoot normally gives a business several weeks of reels, photos and product posts.",
+      "faq": [
+        "Can you make Telugu reels for our showroom?",
+        "Yes. We script in Telugu with your sales staff, keep clips short, and add subtitles so they also work with the sound off. You approve the wording before anything is posted."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For colleges and coaching centres around Benz Circle, the worst moment for a website to fail is results week, when thousands of parents open it together. We size hosting for that peak, cache the heavy pages and test before the date. Wholesalers have a quieter need: daily backups, a renewed domain and someone who updates the price page when asked.",
+      "faq": [
+        "Can our college site handle results-day traffic?",
+        "Yes, if it is prepared beforehand. We cache the result pages, move heavy files to a content network and run a load test, then keep watch during the release hours."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Autonagar workshops hire helpers by the day, and colleges run lecturers across several campuses. Both end up with registers that do not agree with payroll. The attendance system records arrivals by phone location, face or QR, supports daily-wage and monthly staff together, and produces a sheet the accountant can use for wages and PF without retyping.",
+      "faq": [
+        "Can we track daily-wage helpers as well as monthly staff?",
+        "Yes. Each person has a pay type, so helpers are totalled by days or half-days and staff by month, from the same attendance record."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Patients come to Vijayawada from across the Krishna and Guntur districts, often for one day, carrying old files. Clinics in Governorpet and Suryaraopet do better when the visit, tests and review are planned for the same trip. The software holds past prescriptions, queues patients by token, and sends Telugu reminders so follow-ups are not missed after the family returns home.",
+      "faq": [
+        "Can out-of-town patients be booked for tests and review on one day?",
+        "Yes. The front desk can book the consultation, lab slot and review together, and the patient receives the timings in a single message."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Students in the coaching belt and working professionals around Patamata and Labbipet keep very different hours, so gyms here see one rush at dawn and another late in the evening. Memberships also pause during exams and summer holidays. The software handles freezes, batch limits, renewals and trainer commissions, and shows which members have stopped coming before they drop out.",
+      "faq": [
+        "Can a member freeze a plan during exams?",
+        "Yes. You set how many days a plan can be paused, and the expiry date moves automatically so there is no argument at renewal."
+      ]
+    }
+  },
+  "seasons": "Dasara at Kanaka Durga temple is the peak for hotels, transport and retail. Mango trade runs from April to June, and college admissions follow straight after the intermediate results."
+}

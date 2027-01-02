@@ -1,0 +1,109 @@
+{
+  "name": "Surat",
+  "profile": [
+    "Surat runs on two trades that few cities can match. Its workshops in Varachha and Katargam cut and polish the great majority of the world's diamonds by number, and its looms and processing houses make a large share of India's synthetic fabric and sarees, sold through the vast markets on Ring Road.",
+    "The city has grown quickly with workers from Saurashtra, Odisha, Uttar Pradesh and Bihar. Hazira, at the mouth of the Tapi, has steel, petrochemical and heavy engineering plants, and the Surat Diamond Bourse was built at Khajod as a trading complex. Surat is also regularly ranked among India's cleanest cities."
+  ],
+  "sectors": [
+    "Diamond cutting & polishing",
+    "Synthetic textiles & sarees",
+    "Zari & embroidery",
+    "Petrochemicals & heavy industry",
+    "Construction",
+    "Logistics"
+  ],
+  "areas": [
+    "Ring Road",
+    "Varachha",
+    "Katargam",
+    "Adajan",
+    "Vesu",
+    "Sachin GIDC",
+    "Udhna",
+    "Pandesara"
+  ],
+  "nearby": [
+    "navsari",
+    "bharuch",
+    "vadodara",
+    "anand",
+    "ahmedabad"
+  ],
+  "visit_faq": [
+    "Can a Surat trader work with you without visiting?",
+    "Yes, and most prefer it. We discuss designs by video call, send live links on WhatsApp and fix a clear schedule. We are in Bihar, and travel to Surat is planned only when a shoot or training needs it."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "A Ring Road trader may have four thousand designs and add fifty this week, so a website that takes an hour per product is useless. We build catalogues with bulk upload, set-wise pricing and WhatsApp ordering, with prices visible only to approved buyers. Diamond firms need the opposite: a small, discreet site with verified details, a stock login and no exaggeration.",
+      "faq": [
+        "Can wholesale prices be hidden from the public?",
+        "Yes. Visitors see designs and fabric details, while approved buyers log in for rates, set size and available stock."
+      ]
+    },
+    "app-development": {
+      "angle": "Resellers across India build small businesses on Surat sarees, and what they want is fresh photographs they can forward. A catalogue app lets them download images without your rates, place orders by set and see dispatch numbers. Embroidery and job-work units can use a separate app for machine-wise production, so the owner knows by evening how many pieces were finished.",
+      "faq": [
+        "Can resellers share photos without showing our price?",
+        "Yes. The app exports clean images with the design code only, and resellers can add their own price before they forward them."
+      ]
+    },
+    "software-development": {
+      "angle": "Cloth in Surat changes hands several times before it becomes a saree: grey, dyeing, printing, embroidery, lace, packing. We write software that follows the lot through each job worker, with shortage and rate. In diamond offices, a packet system records issue, return, weight loss and labour by process, so managers can see where a packet is and who last held it.",
+      "faq": [
+        "Can it track diamond packets between workers?",
+        "Yes. Each packet has a code, and every issue and return records weight, process and person, which gives a full history when a difference appears."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Speed counts in the textile market. A salesperson has a buyer standing in front of him and needs the next ten designs now. We design large image grids, swipe navigation and one-tap add-to-order, and test them on the phones your staff already carry. Back-office screens get keyboard shortcuts and short forms, in Gujarati or Hindi, since teams in Surat speak both.",
+      "faq": [
+        "Can the same screens run in Gujarati and Hindi?",
+        "Yes. Each user chooses a language after login, and the design codes, quantities and reports stay the same for everybody."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Competition among Surat saree sellers is fierce, and the cheapest click is often someone wanting one piece at wholesale price. We write ads that state minimum quantity, separate retailers from resellers, and send each to the right page. Local businesses in Adajan, Vesu and Piplod get maps, reviews and offers, as the city's newer suburbs choose by what they see nearby.",
+      "faq": [
+        "How do we avoid single-piece enquiries?",
+        "State the minimum order in the ad and form, ask for the shop name and city, and use separate campaigns for resellers. Enquiries fall, but more become orders."
+      ]
+    },
+    "content-creation": {
+      "angle": "Draping decides whether a saree sells online. We plan catalogue shoots with a fixed set of poses, close-ups of border and pallu, and true colour, then cut reels from the same session. For the diamond trade we stay with craft: the wheel, the loupe, the planner at a screen. We avoid showing stock, faces or premises without clear permission.",
+      "faq": [
+        "How many sarees can be shot in a day?",
+        "It depends on draping and poses. We fix a sample of five first, time it, and then agree a realistic daily number before booking the model."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Image-heavy catalogues are the usual reason a Surat website feels slow. We compress photographs on upload, serve them from a content network and archive old designs rather than deleting their pages. Maintenance includes backups of the whole catalogue, security updates and checking that the WhatsApp and payment buttons still work after every change.",
+      "faq": [
+        "Our catalogue has thousands of photos. Will hosting cope?",
+        "Yes, when images are resized and stored properly. We keep originals in separate storage, so the website remains quick and the full-size files are still safe."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Powerloom, embroidery and processing units in Pandesara and Udhna run through the night with workers who go home for long periods. Names repeat, numbers change and registers go missing. The software holds a photo and ID for each worker, supports twelve-hour shifts and long leave, and gives a clear total for the fortnightly or monthly payment.",
+      "faq": [
+        "Can workers on long leave be kept in the system?",
+        "Yes. Mark the leave period and the worker stays on record without affecting daily totals. On return, the same profile is used again."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "With so many migrant families in Surat, a clinic may hear Gujarati, Hindi, Odia and Marathi in one morning. Simple registration by phone number, printed tokens and clear billing help everybody. The software also supports long evening hours, when workers finish their shift, and keeps vaccination and pregnancy reminders running for young families in Udhna, Limbayat and Varachha.",
+      "faq": [
+        "Can reminders be sent in Hindi as well as Gujarati?",
+        "Yes. Choose the language at registration, and appointment and follow-up messages will go to that patient in it."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Vesu and Adajan have large modern gyms, while Varachha and Katargam have compact ones serving diamond workers after long hours of sitting. Each needs its own plans. The software manages monthly passes, family offers and trainer sessions, and holds memberships during the Diwali break when half the members leave the city.",
+      "faq": [
+        "Can memberships pause during the Diwali vacation?",
+        "Yes. You can apply one holiday extension to all members or approve it individually, and the new expiry date is sent to them."
+      ]
+    }
+  },
+  "seasons": "Saree and dress orders build up ahead of Diwali and the winter wedding season. Diamond units close for a long Diwali break, when many workers go home to Saurashtra."
+}

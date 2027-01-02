@@ -1,0 +1,110 @@
+{
+  "name": "Udaipur",
+  "profile": [
+    "Udaipur, the City of Lakes, was the capital of Mewar. City Palace rises beside Lake Pichola, with the Lake Palace on its island, and the setting has made the city one of India's most sought-after places for destination weddings and luxury stays.",
+    "Beyond tourism, the region is rich in minerals. Zinc mining at Zawar has a very long history, and Hindustan Zinc is headquartered here. Marble and stone are processed at Sukher and in nearby Rajsamand, soapstone and phosphate are mined around the city, and miniature painting, silver and wooden toys support small workshops. Hospitals and universities serve the tribal districts of southern Rajasthan."
+  ],
+  "sectors": [
+    "Hotels & destination weddings",
+    "Marble & minerals",
+    "Zinc & mining services",
+    "Handicrafts & miniature art",
+    "Hospitals",
+    "Education"
+  ],
+  "areas": [
+    "Fatehpura",
+    "Hiran Magri",
+    "Sukher",
+    "Lake Pichola",
+    "Chetak Circle",
+    "Ashok Nagar",
+    "Bhuwana",
+    "Madri Industrial Area"
+  ],
+  "nearby": [
+    "chittorgarh",
+    "bhilwara",
+    "pali",
+    "kota",
+    "ajmer",
+    "jodhpur"
+  ],
+  "visit_faq": [
+    "Can you shoot our property in Udaipur?",
+    "Yes, with dates agreed in advance, preferably outside your fully booked days. Web, software and marketing work is done remotely from our base in Muzaffarpur, and reviewed with you on video calls."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "A couple in London or Mumbai will shortlist Udaipur venues from a sofa. They need guest capacity, room count, rain plan, music hours and a way to talk to a real person. We build venue and hotel sites around those questions. Marble suppliers in Sukher get slab galleries, lot-wise images and export packing details for architects and importers.",
+      "faq": [
+        "Should a wedding venue show prices online?",
+        "A starting range or sample package helps couples judge fit and saves your team's time. Final quotes can depend on dates, rooms, food and production."
+      ]
+    },
+    "app-development": {
+      "angle": "A three-day wedding in Udaipur can involve boats, two hundred rooms, several venues and forty vendors. We build coordination apps with live schedules, guest groups and driver lists, so that one change reaches everybody. Mining service companies can use field apps for equipment checks and shift reports. A single hotel guest usually needs only a good mobile web page.",
+      "faq": [
+        "Can guests get schedule changes instantly?",
+        "Yes. The planner updates an event once, and guests in that group receive the new time, place and transport details by app or WhatsApp."
+      ]
+    },
+    "software-development": {
+      "angle": "Udaipur's event companies quote quickly and discover the real cost later. Our software links the quotation to vendors, advances, purchases and final bills, so profit on each wedding is visible. Marble processors can track blocks, slabs, thickness, polish and wastage. Mine contractors can record machine hours, diesel and production by shift and site.",
+      "faq": [
+        "Can we see the profit from each event?",
+        "Yes. Client payments, vendor bills, staff and extra costs are recorded against the event, giving you estimated and actual margin side by side."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Luxury online means calm, accuracy and no surprises. For Udaipur hotels we use large images sparingly, keep the booking path visible and make taxes clear. Older travellers and overseas visitors need legible type, not pale grey script. Operations screens, used by housekeeping or boat staff, are kept equally simple, with Hindi and icons in place of decoration.",
+      "faq": [
+        "Can a luxury hotel site still load quickly?",
+        "Yes. Good image sizing, limited effects and careful fonts make a great difference. A single strong photograph often works better than an automatic video."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Searches for Udaipur weddings are dominated by planners and portals, so an individual venue needs a clear niche: intimate events, lake views, a certain room count. We build pages and campaigns around that, and follow enquiries for months. Hospitals and schools target residents and southern Rajasthan instead. Monsoon stays deserve their own message, when the city is green and rates are lower.",
+      "faq": [
+        "How can a small hotel compete with wedding portals?",
+        "Specialise. Show real events by guest size, respond quickly and build reviews for that niche. Keep useful portals, but bring repeat and referred guests to your own site."
+      ]
+    },
+    "content-creation": {
+      "angle": "Lake light changes by the minute, so we plan Udaipur shoots around dawn and the hour before sunset. Venues need wide frames showing scale along with details of food, flowers and rooms. Artists and silver workers get slower films in which the hand is the star. Drone use near palaces, water and crowds requires permission, and we check before offering it.",
+      "faq": [
+        "Can you use a drone over Lake Pichola?",
+        "Not without checking current airspace rules and local permissions. If approval is not available, we plan high viewpoints or boat shots instead."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "For a venue, one lost enquiry can mean a whole wedding. We send each form to more than one inbox, keep a stored copy and test it regularly. Hosting is tuned for large photographs and visitors from abroad. Summer is when we do major upgrades, leaving October to March for small, safe changes only.",
+      "faq": [
+        "How do we make sure no wedding enquiry is lost?",
+        "Every form is saved in the system as well as emailed, and alerts go to two people. We also run test submissions on a schedule."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "A wedding weekend can double a hotel's workforce for three days. The software registers temporary staff, assigns areas and shifts, and closes their records afterwards. Stone factories at Sukher and Madri need something steadier, with daily attendance, overtime and contractor totals. Both can see who is present before the work starts, not after it has gone wrong.",
+      "faq": [
+        "Can event staff be registered in bulk?",
+        "Yes. Import names and contacts from a sheet, assign them to an event and issue QR codes for check-in on each working day."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Patients come to Udaipur from Dungarpur, Banswara, Rajsamand and across the Gujarat border, many with limited travel money. Clinics at Chetak Circle and Hiran Magri can help by doing more in a single visit. The software combines appointments, tests and billing, offers simple printed guidance in Hindi, and keeps records ready for a hospital referral.",
+      "faq": [
+        "Can we print a referral letter with patient history?",
+        "Yes. Select the relevant visits, medicines and reports, and the doctor can edit and sign a referral before it is printed or shared."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Cycling and walking around Fateh Sagar are part of Udaipur mornings, and hotel gyms compete with local ones for the same fit, busy people. The software helps independent gyms in Fatehpura and Hiran Magri offer classes, personal training and day passes for travellers. Seasonal hotel staff can take monthly plans without being locked into a year.",
+      "faq": [
+        "Can we sell day passes to hotel guests?",
+        "Yes. Guests can pay through a QR page and receive entry for that date. You can also set a partner rate for selected hotels."
+      ]
+    }
+  },
+  "seasons": "Weddings and tourism run from October to March, with a second interest in the monsoon when the lakes fill. Mewar Festival falls in spring, and summer is the quiet period for renovation and planning."
+}

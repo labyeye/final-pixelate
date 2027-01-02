@@ -1,0 +1,3 @@
+{
+  "/api/exit/[token]/route": "app/api/exit/[token]/route.js"
+}

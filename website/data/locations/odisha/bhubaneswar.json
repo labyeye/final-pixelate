@@ -1,0 +1,110 @@
+{
+  "name": "Bhubaneswar",
+  "profile": [
+    "Bhubaneswar, the capital of Odisha, is both an ancient temple city and a planned modern one. Lingaraj and dozens of other temples fill the old town, while the newer units, laid out from the late 1940s, hold government offices, schools and markets.",
+    "In the last two decades it has become eastern India's alternative to Kolkata for technology and education. Infocity at Patia has major IT firms, and KIIT, SOA, IIT, NISER and AIIMS bring students and patients from several states. Mineral and metal companies keep corporate offices here. Puri and Konark complete the tourist triangle, and Kalinga Stadium has made the city a hockey venue of world standing."
+  ],
+  "sectors": [
+    "IT services",
+    "Education",
+    "Hospitals",
+    "Government & mining offices",
+    "Temple tourism & hotels",
+    "Handloom & handicrafts"
+  ],
+  "areas": [
+    "Patia",
+    "Saheed Nagar",
+    "Jaydev Vihar",
+    "Khandagiri",
+    "Unit 1",
+    "Chandrasekharpur",
+    "Old Town",
+    "Rasulgarh"
+  ],
+  "nearby": [
+    "cuttack",
+    "puri",
+    "paradip",
+    "angul",
+    "balasore",
+    "berhampur"
+  ],
+  "visit_faq": [
+    "Can you work with a company in Bhubaneswar?",
+    "Yes. We work remotely from Muzaffarpur with calls, WhatsApp and a shared task list, and each release is checked with you online. For training or filming in Bhubaneswar, dates and travel are settled beforehand."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "A Bhubaneswar institute competes for students from Jharkhand, Bengal and the North East, and a hotel for pilgrims on their way to Puri. Neither audience knows the city's layout. Our pages explain distance from the station and airport, show real rooms or labs, and give fees or tariffs clearly. Handloom sellers get catalogues that name the weave, such as Sambalpuri or Bomkai, and the maker.",
+      "faq": [
+        "Can handloom products show the weaver's story?",
+        "Yes. Each product can link to the weaver or cluster, technique and care instructions, as long as the details and photographs are used with permission."
+      ]
+    },
+    "app-development": {
+      "angle": "Student hostels, campus transport and shared flats around Patia generate daily problems that suit an app. So does pilgrimage travel, with its cabs, guides and timings for Puri and Konark. We also build field apps for companies with sites in Angul, Keonjhar or Jharsuguda, where inspections must be recorded with photographs even if there is no signal.",
+      "faq": [
+        "Can an app manage cab bookings for Puri and Konark?",
+        "Yes. It can show fixed packages, pickup points, driver details and payment, while your office assigns vehicles and handles changes."
+      ]
+    },
+    "software-development": {
+      "angle": "Head offices in Bhubaneswar often wait for figures from mines, plants and depots hundreds of kilometres away. By the time the email arrives, it is history. We build reporting software where each site enters its own numbers, with checks and approval, and the office sees the same screen. Educational groups use a similar arrangement for several campuses.",
+      "faq": [
+        "Can remote sites enter data directly?",
+        "Yes. Each site has limited access to its own forms. Entries can be checked, approved and locked, so later changes are visible."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Odia has a rounded script that becomes unreadable if a designer squeezes it into a layout meant for English. We choose fonts with care, allow taller lines and test on cheap phones. Citizen and patient services also carry English, because many residents come from elsewhere. Icons are tested, never assumed to be understood.",
+      "faq": [
+        "Can our website have a full Odia version?",
+        "Yes. We design and build Odia pages with Unicode text, and a native reader approves them, so they can be searched, read aloud and shared."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Cuttack is only half an hour away, and the two cities behave as one market for hospitals, cars and education, though less so for daily services. We plan for that difference. Admission campaigns go to Ranchi, Jamshedpur, Kolkata and Guwahati. Hotels get a Rath Yatra plan started early, and local shops a strong Dhanteras push with maps and Odia creatives.",
+      "faq": [
+        "Should we target Cuttack along with Bhubaneswar?",
+        "For high-value services, usually. For food delivery, tuition or salons, no. We test both and keep the area only if it brings actual customers."
+      ]
+    },
+    "content-creation": {
+      "angle": "Few cities can place an eleventh-century temple and an international stadium in the same minute of film. For brands here, we balance that heritage with the people who now work and study in the city. Odissi, pattachitra and handloom deserve correct names and credit, so we check those details with the artists before publishing anything.",
+      "faq": [
+        "Can you document artisans for a handicraft brand?",
+        "Yes. We film the process and interview the artisan with consent, agree how the material will be used, and credit the craft and place accurately."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Cyclones such as Fani in 2019 knocked out power and networks in Bhubaneswar for days. A hosted website outside the affected region keeps giving customers information when phones do not work. We arrange that, along with independent backups, quick notice banners and remote access for two authorised people, so that an emergency does not depend on a single laptop.",
+      "faq": [
+        "How can we post updates after a cyclone?",
+        "An authorised person anywhere with internet can log in and publish a banner. We can also post it for you if your whole team is offline."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "IT teams at Infocity want flexible check-in, and site contractors want proof of presence at a location two hundred kilometres away. The software serves each through location rules, work modes and shift plans. Educational campuses can combine teaching and support staff, and regional holidays such as Raja are added to the calendar once for everyone.",
+      "faq": [
+        "Can the calendar include Raja and other Odisha holidays?",
+        "Yes. You can enter state, optional and company holidays, assign them to particular offices, and have attendance calculated accordingly."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "AIIMS and large private hospitals bring patients to Bhubaneswar from all over Odisha and neighbouring states. Local clinics, diagnostic centres and dental practices in Saheed Nagar and Patia serve them as well. The software manages appointments, sample collection, prescriptions and bills, and sends reminders in Odia, Hindi or English, which reduces confusion for families staying with relatives.",
+      "faq": [
+        "Can sample collection at home be scheduled?",
+        "Yes. Bookings show address, test and time, the collector receives a route list, and the patient is told when the report is ready."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "The city's hockey success and athletics facilities have made fitness more visible, and students around Patia form a ready market for affordable gyms. Their plans are short and their budgets tight. The software supports monthly and semester fees, referral discounts, batch limits and freezes during vacations, with daily collections visible to an owner who is not on site.",
+      "faq": [
+        "Can we give a discount when students bring friends?",
+        "Yes. Referrals are recorded at joining, and the reward can be extra days or a fee discount, applied under the rule you set."
+      ]
+    }
+  },
+  "seasons": "Rath Yatra at Puri in June or July fills hotels and transport. Durga Puja and Dhanteras drive shopping, and the cooler months from November to February suit tourism and sports events."
+}

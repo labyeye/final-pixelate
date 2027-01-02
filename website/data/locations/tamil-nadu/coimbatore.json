@@ -1,0 +1,110 @@
+{
+  "name": "Coimbatore",
+  "profile": [
+    "Coimbatore, near the Palghat Gap in the Western Ghats, is Tamil Nadu's second city and a centre of practical engineering. It makes a major share of India's motors and pump sets, along with wet grinders, castings, textile machinery and precision components. The Coimbatore Wet Grinder has a geographical indication.",
+    "Cotton spinning built the city's early wealth and the knitwear exporters of Tiruppur are just down the road. Good hospitals, engineering colleges and the agricultural university draw people from western Tamil Nadu and Kerala. The mild climate and the nearby hills, with Ooty above and the Isha centre at Velliangiri, also bring visitors."
+  ],
+  "sectors": [
+    "Pumps & motors",
+    "Textile machinery & spinning",
+    "Castings & precision engineering",
+    "Wet grinders & appliances",
+    "Hospitals",
+    "Education & IT"
+  ],
+  "areas": [
+    "RS Puram",
+    "Gandhipuram",
+    "Peelamedu",
+    "Ganapathy",
+    "SIDCO Kurichi",
+    "Saravanampatti",
+    "Singanallur",
+    "Race Course"
+  ],
+  "nearby": [
+    "tiruppur",
+    "erode",
+    "salem",
+    "dindigul",
+    "madurai",
+    "tiruchirappalli"
+  ],
+  "visit_faq": [
+    "Will you understand a Coimbatore engineering product?",
+    "We begin by listening: a long call with your engineer, drawings, manuals and customer questions. You approve technical text before release. The team works remotely from Bihar, with a factory visit possible by arrangement."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Choosing a pump means matching head, flow, pipe size and power supply, and most buyers need help. We build Coimbatore manufacturers a selection tool and clear model pages with curves, manuals and dealers. Wet grinder brands need capacity by family size, warranty and spares. Engineering firms in Kurichi get process and tolerance pages that attract serious drawings.",
+      "faq": [
+        "Can the site suggest a suitable pump?",
+        "Yes. Visitors enter depth, flow and supply type, and your own selection data suggests models. Your engineer's approval of the rules is essential."
+      ]
+    },
+    "app-development": {
+      "angle": "After-sales service is where Coimbatore appliance and pump brands win loyalty. Our service apps connect dealer, technician and customer through the serial number. Technicians see history, part codes and warranty, then close the job with a photograph. Farmers can register a complaint by phone number or QR, in Tamil, without searching for an old invoice.",
+      "faq": [
+        "Can dealers register warranties from their phones?",
+        "Yes. They scan the serial number and add sale details, and the customer receives confirmation. Duplicate serials are flagged for checking."
+      ]
+    },
+    "software-development": {
+      "angle": "A foundry feeding a machine shop feeding an assembly line is a typical Coimbatore business, often within one family. Each unit has its own books, and nobody sees the whole order. We build software that links pattern, casting, machining, motor winding, assembly and testing. Rejection is recorded where it happens, making the true cost of a model clear.",
+      "faq": [
+        "Can we connect our foundry and assembly unit?",
+        "Yes. Internal transfers, work in progress and rejections can flow between units while each keeps its own accounts and permissions."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Engineers like complete information; customers like a simple answer. Our designs for Coimbatore products give the answer first and the full data one tap away. Tamil screens serve technicians and farmers, English ones serve exporters. We draw on actual manuals and service calls, which show exactly where people become confused with a model number or part.",
+      "faq": [
+        "Can one product page suit farmers and engineers?",
+        "Yes. The top gives use, size and price or dealer contact, while expandable sections hold curves, materials and technical drawings."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "A pump is usually bought when the old one fails, so the brand that appears first with a nearby dealer has an advantage. We combine Tamil search ads, dealer pages and service content before summer. Machine and casting exporters need patient B2B search instead. City hospitals and colleges also reach Palakkad, Erode and the Nilgiris.",
+      "faq": [
+        "Can ads send buyers to the nearest dealer?",
+        "Yes. The page can use a pin code to show dealers, and we track calls and requests by location to see which areas need support."
+      ]
+    },
+    "content-creation": {
+      "angle": "Clear explanation suits this city. We make pump installation videos, grinder demonstrations, factory films and technical drawings that ordinary customers can follow. One service engineer with a good example often beats a polished actor. Tamil and English versions are planned together, and Malayalam can be added for dealers across the Kerala border.",
+      "faq": [
+        "Can you make product installation videos?",
+        "Yes. Your technician demonstrates, we film each step closely, add Tamil captions and safety notes, and have the engineer approve the final edit."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Product manuals, drawings and dealer lists make a Coimbatore manufacturer's site useful long after the sale. We keep those files organised, replace outdated versions and make sure old links still lead somewhere. Regular care covers security, backups and form testing. Before summer, pump brands get a speed and capacity check, as that is when customers need help urgently.",
+      "faq": [
+        "Can old manual links remain active?",
+        "Yes. We can keep the previous document, mark its model and version, and redirect old addresses to the correct product or support page."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Machine shops here run on skilled operators who may be shared between sheds, and mills often have hostel-based staff and night shifts. The software records shift, department and overtime, and lets a manager move a person for the day without disturbing payroll. Engineering colleges and IT offices at Saravanampatti can use mobile check-in with their own leave rules.",
+      "faq": [
+        "Can an operator move between departments?",
+        "Yes. Record the transfer by day or hours, and labour reports show the department where the person worked while pay stays under one record."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Patients cross from Kerala and come down from the Nilgiris to see doctors in Coimbatore. Specialist hospitals are large, and clinics in RS Puram and Ganapathy provide continuing care. The software supports Tamil, Malayalam and English reminders, keeps old reports within reach and allows the front desk to give early slots to people with a long return journey.",
+      "faq": [
+        "Can reminders be sent in Malayalam too?",
+        "Yes. The language is stored with the patient, so Tamil, Malayalam and English messages can be used within the same clinic."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Coimbatore has a lively bodybuilding and sports scene, plus runners who make good use of Race Course. Gyms can serve them with structure: assessment, programme and review. The software manages those records, class slots and dues, with student plans around Peelamedu and corporate groups at Saravanampatti. Renewals are followed up before interest has cooled.",
+      "faq": [
+        "Can we set monthly assessments for members?",
+        "Yes. The system schedules the next assessment, records measurements and notes, and reminds both the trainer and the member."
+      ]
+    }
+  },
+  "seasons": "Pump demand climbs before and during summer. Pongal and Deepavali lead retail, and the April to June holiday months bring traffic for Ooty and nearby hill stations."
+}

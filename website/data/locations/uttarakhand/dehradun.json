@@ -1,0 +1,110 @@
+{
+  "name": "Dehradun",
+  "profile": [
+    "Dehradun is the capital of Uttarakhand, set in the Doon Valley between the Shivaliks and the first Himalayan range. Well-known boarding schools, the Indian Military Academy, the Forest Research Institute, the Survey of India and ONGC offices have shaped its disciplined, educated character.",
+    "It is also the gateway to Mussoorie, with Rishikesh and Haridwar close by, and the expressway from Delhi has brought weekend visitors nearer. Selaqui has pharma and electronics plants, basmati and litchi are grown in the valley, and Rajpur Road and Paltan Bazaar hold the main shops. Many retired officers and professionals have settled here."
+  ],
+  "sectors": [
+    "Schools & universities",
+    "Tourism & homestays",
+    "Pharma at Selaqui",
+    "Government & defence institutions",
+    "Real estate",
+    "Cafes & bakeries"
+  ],
+  "areas": [
+    "Rajpur Road",
+    "Paltan Bazaar",
+    "Clement Town",
+    "Prem Nagar",
+    "Ballupur",
+    "Sahastradhara Road",
+    "Selaqui",
+    "Race Course"
+  ],
+  "nearby": [
+    "mussoorie",
+    "rishikesh",
+    "haridwar",
+    "roorkee",
+    "kotdwar",
+    "haldwani"
+  ],
+  "visit_faq": [
+    "Can a Dehradun school or hotel work with you online?",
+    "Yes. We hold reviews by video call with the principal, owner or committee, and share notes after each one. Our team is based in Bihar. Campus or property shoots are scheduled as separate visits."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "A parent in Lucknow or Kathmandu may study a Dehradun boarding school's site for weeks before visiting. They look for house staff, food, medical care, fees and safeguarding, not only trophies. We build pages that answer such questions. Homestays and cafes on the Mussoorie road need the reverse: a fast page with photographs, directions, parking and instant contact.",
+      "faq": [
+        "What should a boarding school explain to parents?",
+        "Daily routine, pastoral care, health support, fees, leave rules and how to raise a concern. Clear answers help parents before an interview or campus visit."
+      ]
+    },
+    "app-development": {
+      "angle": "Boarding schools, colleges and tour operators are the natural app users in Dehradun. Schools can manage leave, visits and daily notices, with access for guardians. Operators running Char Dham or Mussoorie trips need vehicle, hotel and weather updates that still open without signal. We design these for the hills, where the network may vanish at the next bend.",
+      "faq": [
+        "Can trip details open without internet in the hills?",
+        "Yes. Itinerary, contacts, vouchers and saved instructions remain on the phone. Live road or weather updates need a connection and show the time last received."
+      ]
+    },
+    "software-development": {
+      "angle": "Schools here often have admissions in one file, hostel rooms in another and fees in a third. We connect them, with permissions that protect children's data. Selaqui manufacturers can track batches, packing and dispatch, and property managers can handle rent, maintenance and owner accounts. In every case we begin with the record that causes the most repeated work.",
+      "faq": [
+        "Can hostel and school records be connected?",
+        "Yes. A student can have one profile with class, room, guardian, fee and leave details, while each staff member sees only the sections they need."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Dehradun's users include anxious parents, teenage students, retired officers and trekkers. Each wants clarity of a different kind. We use good-sized text, calm layouts and direct language, and put urgent contacts where they can be found under stress. Travel tools are tested outdoors and offline, and school products are checked for what each role may see.",
+      "faq": [
+        "How do you separate parent, student and staff views?",
+        "We list every role and its tasks, then design only the information and actions each needs. Access is enforced on the server, not simply hidden on screen."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "School admissions, weekend breaks and property interest come to Dehradun from different cities at different times. We plan for Delhi NCR weekends on a weekly cycle, and for boarding school families across north India, Nepal and the Gulf over several months. Local clinics and cafes concentrate on Rajpur Road or Clement Town, with Google reviews and accurate hours first.",
+      "faq": [
+        "Can we attract weekend visitors from Delhi?",
+        "Yes. Show travel time, weather and booking options, and run more ads from Tuesday to Friday. Pause or change the message during road warnings."
+      ]
+    },
+    "content-creation": {
+      "angle": "Sal forests, school cricket grounds, bakeries and the lights of Mussoorie above the valley give Dehradun a gentle look on camera. We plan around rain and haze, and film schools on ordinary working days with guardian consent in place. Hotels and homestays get honest views from the actual rooms, as guests quickly report any that are borrowed.",
+      "faq": [
+        "Do we need consent to show students in videos?",
+        "Yes. The school should hold written permission from parents or guardians, and we follow its list. Names and personal details are left out unless specifically approved."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Road closures, school notices and weather changes mean Dehradun sites must be easy to update from a phone. We provide hosting with a tested notice system, backups and access for more than one responsible person. Admission forms are protected and old personal data is cleared on an agreed schedule, which matters when the records belong to children.",
+      "faq": [
+        "How long should admission forms be stored?",
+        "Only as long as your policy and legal duties require. We help set automatic deletion or archiving, after the school confirms the period with its adviser."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Residential schools have teachers, matrons, guards and kitchen staff on different duties, and hotels add weekend workers. The software creates rosters, records night duty and compensatory off, and lets heads approve changes. Selaqui factories can use shift and contractor reports. Field staff on a hill route can check in offline, with time and location stored for later sync.",
+      "faq": [
+        "Can night duty earn compensatory leave?",
+        "Yes. Set the rule for each category, and the system adds leave when that duty is completed and approved, with a visible balance."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Dehradun has many older residents, a large student population and patients who come down from Tehri, Uttarkashi and Pauri. Clinics need patient communication that suits them all. The software keeps long medical histories, lets a school or caretaker book with permission, and helps rearrange appointments quickly when a landslide or heavy rain blocks the road.",
+      "faq": [
+        "Can we reschedule many patients when roads close?",
+        "Yes. Select the affected appointments, offer new times and send one message. Staff can then call those marked urgent or unable to reply."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "With hills, trails and cadets in training, Dehradun takes fitness seriously. Gyms get defence aspirants preparing for physical tests, students on short budgets and retired people who need gentle strength work. The software gives each group its own programme, batch and fee, records progress, and allows a pause for school holidays or a trekking season.",
+      "faq": [
+        "Can we run a batch for defence exam aspirants?",
+        "Yes. Create a fixed-term batch with running and strength targets, attendance and fees. Members can see their recorded progress towards the standard you set."
+      ]
+    }
+  },
+  "seasons": "Summer from April to June and the long weekends bring visitors. The Char Dham season opens around late April or May, monsoon landslides affect travel in July and August, and school admissions peak in winter and spring."
+}

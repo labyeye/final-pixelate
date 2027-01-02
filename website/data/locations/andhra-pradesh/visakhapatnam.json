@@ -1,0 +1,110 @@
+{
+  "name": "Visakhapatnam",
+  "profile": [
+    "Visakhapatnam, or Vizag, is Andhra Pradesh's largest city and a natural deep-water port on the Bay of Bengal. The Eastern Naval Command, the Visakhapatnam Steel Plant, Hindustan Shipyard and an oil refinery are all here, and together they support a long chain of fabricators, suppliers and contractors.",
+    "The city also has a softer side. RK Beach and Rushikonda bring weekend visitors, Araku Valley is a popular hill trip by train or road, and the IT offices at Rushikonda employ a growing young workforce. Pharma units operate at Parawada and Atchutapuram to the south-west, so engineers and chemists move here from across the state."
+  ],
+  "sectors": [
+    "Port & shipping",
+    "Steel & heavy engineering",
+    "Pharmaceuticals",
+    "IT & services",
+    "Tourism & hotels",
+    "Seafood exports"
+  ],
+  "areas": [
+    "Dwaraka Nagar",
+    "MVP Colony",
+    "Gajuwaka",
+    "Siripuram",
+    "Madhurawada",
+    "Rushikonda",
+    "Jagadamba Junction",
+    "Seethammadhara"
+  ],
+  "nearby": [
+    "vijayawada",
+    "srikakulam",
+    "rajahmundry",
+    "kakinada",
+    "eluru",
+    "guntur"
+  ],
+  "visit_faq": [
+    "How would a project with a Vizag company run?",
+    "We work remotely from Muzaffarpur, with a fixed weekly video call, a shared preview link and WhatsApp for quick questions. If plant access or staff training calls for it, we plan a trip to Visakhapatnam and agree it in advance."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Two very different buyers look for Vizag companies online. A procurement officer at a plant wants certifications, capacity and past scope of work in a clean PDF and page. A family planning Araku wants photos, prices and a way to book. We decide which one you serve, then build for that visitor, with vendor-ready pages for industry or quick booking for tourism.",
+      "faq": [
+        "What should a Gajuwaka fabrication firm show on its website?",
+        "Shop-floor capacity, machine list, material grades handled, certificates and clear photographs of completed work. Buyers use these to shortlist vendors, so they should be reachable within one click."
+      ]
+    },
+    "app-development": {
+      "angle": "Work in Vizag often happens away from a desk: on a berth, inside a plant shutdown, or on a tour bus to Araku. Apps for these settings need photo capture, offline forms and location stamps more than they need decoration. We build inspection and job-card apps for contractors, and trip or boat booking apps for tourism operators on the coast.",
+      "faq": [
+        "Can supervisors file site reports from inside the plant?",
+        "Yes, where phones are permitted. Reports save on the device with photos and time, then upload once the supervisor is back in coverage."
+      ]
+    },
+    "software-development": {
+      "angle": "Contractors serving the port, the shipyard and the steel plant live by tenders, gate passes, manpower lists and bills that are certified in stages. A spreadsheet per site soon becomes unmanageable. We build systems that connect the work order to manpower, material and running bills. Seafood exporters have a parallel need in tracking lots from landing to cold store to container.",
+      "faq": [
+        "Can it track running bills for plant contracts?",
+        "Yes. Each work order holds its measured quantities, certified amount, deductions and retention, so you can see what is billed, what is pending and how old it is."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Interfaces used on an industrial site have to work with gloves, glare and hurry. For Vizag's engineering and logistics teams we design large targets, high contrast and very short forms, with codes that can be scanned rather than typed. Consumer products for the beach and hill tourism trade get the opposite treatment: bigger images, slower browsing and a clear final price.",
+      "faq": [
+        "Can you redesign software our plant staff already use?",
+        "Yes. We watch how operators complete the common tasks, remove the unnecessary fields, and prototype the new screens with them before development begins."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Tourism demand for Vizag and Araku comes heavily from Hyderabad, Odisha, Chhattisgarh and Kolkata, while industrial enquiries come from a small group of procurement teams. They should not share a campaign. We run seasonal search and Meta ads by source city for hotels and tours, and use focused search terms, LinkedIn and detailed service pages for engineering and pharma suppliers.",
+      "faq": [
+        "Can ads reach tourists before they arrive in Vizag?",
+        "Yes. We target people in the main source cities who are searching for Araku or Vizag stays, and reduce local spending where it only reaches residents."
+      ]
+    },
+    "content-creation": {
+      "angle": "A dry-dock, a fishing harbour before sunrise, coffee slopes at Araku and the curve of the beach road: few Indian cities offer such range within a short drive. We use it to give industrial firms honest shop-floor films and tourism businesses a steady stream of reels. Safety rules and permissions for restricted areas are checked before the shoot is scheduled.",
+      "faq": [
+        "Can you film inside port or plant areas?",
+        "Only with written permission from the authority concerned. We help prepare the shot list and crew details, and keep an alternative location ready in case access is refused."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Vizag businesses know what a cyclone does to power and connectivity, as Hudhud showed in 2014. Keeping the website on a server in the office is a risk that is easy to avoid. We host in cloud data centres outside the coastal belt, keep off-site backups and write down who does what if an office loses power for several days.",
+      "faq": [
+        "Will our website stay online if the office loses power?",
+        "Yes. The site runs from a remote data centre, so local power or internet failure does not affect visitors. Your staff can update notices from any phone."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Shutdown jobs at the steel plant or refinery can double a contractor's headcount for three weeks, in three shifts. Registers at the gate cannot keep up. Our system handles shift rosters, overtime and staff spread across several sites, and lets a supervisor mark a gang together. The month-end report separates regular hours from overtime for each work order.",
+      "faq": [
+        "Does it support three shifts and overtime?",
+        "Yes. You define shift timings and overtime rules, including shifts that cross midnight, and the report totals each category for every worker."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Vizag is the referral city for north coastal Andhra and for parts of southern Odisha, so a clinic in Dwaraka Nagar or near KGH may see patients who have travelled overnight. Clear appointment times matter to them. The software manages tokens, keeps reports and prescriptions together, and lets the doctor review a returning patient's history in seconds instead of searching a shelf of files.",
+      "faq": [
+        "Can reports be shared with patients from Srikakulam or Odisha?",
+        "Yes. Prescriptions and reports can go by WhatsApp or a secure link, so patients do not have to travel back just to collect paper."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Morning walkers on Beach Road and naval families give Vizag an active fitness culture, and gyms in MVP Colony and Madhurawada compete with free outdoor exercise. Retention is what separates the profitable ones. The software records visits, flags members absent for ten days, handles family and corporate plans, and sends renewal reminders before a membership lapses.",
+      "faq": [
+        "Can we offer corporate plans to IT companies in Rushikonda?",
+        "Yes. You can create a company plan with its own rate and employee list, then bill the employer monthly while tracking each person's visits."
+      ]
+    }
+  },
+  "seasons": "Tourism peaks from October to February, when Araku is cool and the beaches are comfortable. The cyclone-prone weeks of October and November call for flexible bookings and reliable customer updates."
+}

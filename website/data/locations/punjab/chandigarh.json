@@ -1,0 +1,110 @@
+{
+  "name": "Chandigarh",
+  "profile": [
+    "Chandigarh was planned by Le Corbusier after Partition and serves as capital to both Punjab and Haryana, while being a union territory itself. Its numbered sectors, green belts and the Capitol Complex, a UNESCO World Heritage Site, give it a character unlike any other Indian city.",
+    "With Mohali and Panchkula it forms the Tricity, where people routinely live in one and work in another. Government, education, PGIMER and private hospitals, and the IT Park support a prosperous and demanding customer base. Sector 17 is the historic plaza, Sector 35 is known for restaurants, and Sector 34 for coaching and study-abroad offices."
+  ],
+  "sectors": [
+    "Government services",
+    "IT & start-ups",
+    "Hospitals & medical education",
+    "Coaching & overseas study",
+    "Restaurants & retail",
+    "Real estate"
+  ],
+  "areas": [
+    "Sector 17",
+    "Sector 22",
+    "Sector 34",
+    "Sector 35",
+    "Manimajra",
+    "IT Park",
+    "Industrial Area Phase 1",
+    "Sector 8"
+  ],
+  "nearby": [
+    "mohali",
+    "ropar",
+    "patiala",
+    "ludhiana",
+    "sangrur",
+    "jalandhar"
+  ],
+  "visit_faq": [
+    "Do you work with Tricity businesses?",
+    "Yes, for Chandigarh, Mohali and Panchkula alike. We are a remote team from Bihar, so discussions take place on video calls, with previews and notes shared in writing. Travel can be agreed for shoots or training."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "People in Chandigarh give addresses by sector, and they judge a business by how well organised it seems. We bring both habits into the website: sector and parking details at the top, clear service pages, and careful typography. A Sector 34 institute needs batch dates and real faculty profiles, and an Industrial Area workshop needs vehicle brands, services and slot booking.",
+      "faq": [
+        "Should we list Chandigarh, Mohali and Panchkula separately?",
+        "If you have branches or different service terms in each, yes. Otherwise, one strong page stating the full service area is clearer than three near-copies."
+      ]
+    },
+    "app-development": {
+      "angle": "The Tricity's residents use apps readily and complain quickly. That makes it a fair testing ground for home services, clinics, food and learning products. We release to a handful of sectors first, watch what users do and correct the weak points. Firms in the IT Park can also bring us in for a defined module, with code kept in their own repository.",
+      "faq": [
+        "Can we test an app in a few sectors first?",
+        "Yes. Service area can be limited by sector or pin code, and opened gradually as your staff and delivery capacity grow."
+      ]
+    },
+    "software-development": {
+      "angle": "Three administrations in one urban area mean different taxes, permits and office procedures for businesses that operate across the Tricity. We build software that records branch, state and GST registration correctly and still gives the owner a single view. Clinics, distributors and education consultancies can add their own process, from stock transfer to student applications.",
+      "faq": [
+        "Can it handle branches under different GST registrations?",
+        "Yes. Each branch can have its own GSTIN and invoice series, and stock transfers and reports follow the registration. Your accountant should confirm the setup."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "In a city designed on a grid, we feel at home with order: consistent spacing, few typefaces, and components that behave the same everywhere. That is not coldness. Good labels, helpful errors and thoughtful defaults make an interface pleasant. We prepare prototypes in English, Punjabi or Hindi and observe people using them before the build starts.",
+      "faq": [
+        "What do we receive at the end of a design project?",
+        "Organised design files, a clickable prototype, components with their states, and notes for developers. Ownership passes to you as agreed in the contract."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Study abroad, immigration, real estate and healthcare advertisers all crowd into the same Chandigarh auctions, pushing costs up. We narrow the topic, qualify the enquiry and measure the appointment, not the click. Cafes and salons do better with maps, reviews and creators from their own sector. Weekend campaigns can catch Delhi and Ludhiana travellers heading for the hills.",
+      "faq": [
+        "How do we get better leads for study abroad?",
+        "Ask for course level, country, score and intake in the form, and show honest eligibility information. Fewer people will apply, but counsellors will talk to the right ones."
+      ]
+    },
+    "content-creation": {
+      "angle": "Concrete curves at the Capitol, Sukhna Lake at sunrise, Rock Garden mosaics and tree-lined avenues give Chandigarh a clean, modern frame. Interiors here are often good as well. We shoot restaurants, clinics, homes and offices in natural light, and keep Punjabi or Hindi interviews relaxed. Permission for public landmarks is checked before they enter a shot list.",
+      "faq": [
+        "Can you shoot interiors for an architect or cafe?",
+        "Yes. We visit or review photos first, plan the light by time of day, and deliver corrected images for web, print and social media."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Chandigarh firms often have two or three websites left over from different agencies, plus one old domain still receiving email. We sort that out: list every domain, keep what matters, redirect the rest and close unused accounts. After the clean-up we maintain one reliable site with backups, updates and an access list that the owner holds.",
+      "faq": [
+        "Can several old domains point to one website?",
+        "Yes. We redirect each old address to the most relevant new page, which protects visitors and existing links better than sending everybody to the home page."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "An employee may live in Panchkula, report to an office in Sector 8 and visit a client in Mohali before lunch. Attendance software has to accept this as normal. Ours records branch or client check-ins, allows different state holidays, and applies one leave policy. Restaurants in Sector 35 can use split shifts and late closing hours too.",
+      "faq": [
+        "Can staff check in at more than one branch?",
+        "Yes. Approve several locations for an employee, and each check-in shows the place and time without creating duplicate attendance."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "With PGIMER nearby, Chandigarh patients are well informed and often arrive with a second opinion already. Private practices in Sectors 8, 22 and 34 need orderly records and punctual slots to keep their confidence. The software provides online booking, image and report storage, staged treatment plans, and bills that satisfy insurers and employers.",
+      "faq": [
+        "Can we attach X-rays and scans to a patient record?",
+        "Yes. Images and PDFs can be uploaded and viewed by date. Very large scan files may be stored through a link to your imaging system."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Sukhna Lake offers free jogging with a view, so a paid gym must be worth the fee. Chandigarh's better studios sell coaching, community and punctual classes. The software manages class booking, body assessments and trainer calendars, supports members who use both the Sector 8 and Mohali branches, and shows renewals due by week.",
+      "faq": [
+        "Can a member use branches in Chandigarh and Mohali?",
+        "Yes. Access can be allowed at all branches or chosen ones, and visits are counted by location so you can divide costs fairly."
+      ]
+    }
+  },
+  "seasons": "Weddings and retail peak from October to February. Coaching intake rises from April to June, and weekend traffic towards Shimla and Kasauli matters to hotels, cafes and car services all year."
+}

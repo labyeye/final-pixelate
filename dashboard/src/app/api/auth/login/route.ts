@@ -5,7 +5,7 @@ import {
   checkLoginRateLimit,
   clearLoginRateLimit,
 } from "@/lib/login-rate-limiter";
-import { MAX_FAILS, LOCK_MS, usersCol, verifyTotp, unseal, hashBackup, issueLogin, audit, clientInfo } from "@/lib/security";
+import { MAX_FAILS, LOCK_MS, usersCol, verifyTotp, unseal, hashBackup, issueLogin, ACCESS_CLOSED, audit, clientInfo } from "@/lib/security";
 import { createTrustedDevice, isTrustedDevice, TRUSTED_DEVICE_COOKIE, TRUSTED_DEVICE_TTL_MS } from "@/lib/trusted-device";
 
 const fail = (error: string, status: number, extra: any = {}) =>
@@ -51,6 +51,7 @@ export async function POST(request: Request) {
 
     if (!u.password || !(await verifyPasswordAsync(password, u.password)))
       return strike("invalid credentials");
+    if (u.accessClosedAt) return fail(ACCESS_CLOSED, 403);
 
     let method: "password" | "2fa" | "trusted-device" = "password";
     let trustedDeviceCookie: string | undefined;

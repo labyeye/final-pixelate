@@ -1,0 +1,110 @@
+{
+  "name": "Ludhiana",
+  "profile": [
+    "Ludhiana is Punjab's largest city and its industrial engine. It produces most of India's woollen knitwear and hosiery, and it is equally important for bicycles and cycle parts, sewing machines, fasteners, hand tools and auto components, usually from thousands of small and medium units.",
+    "Focal Point, Industrial Area and the Gill Road belt hold the factories, while Chaura Bazaar is the old market and Ferozepur Road the newer stretch of malls and hospitals. Punjab Agricultural University, which played a leading part in the Green Revolution, still holds its Kisan Mela here. The workforce includes many families from Bihar and Uttar Pradesh."
+  ],
+  "sectors": [
+    "Hosiery & knitwear",
+    "Bicycles & parts",
+    "Fasteners & hand tools",
+    "Auto components",
+    "Agricultural research & dairy",
+    "Hospitals"
+  ],
+  "areas": [
+    "Focal Point",
+    "Chaura Bazaar",
+    "Model Town",
+    "Sarabha Nagar",
+    "Ferozepur Road",
+    "Gill Road",
+    "Civil Lines",
+    "Dugri"
+  ],
+  "nearby": [
+    "jalandhar",
+    "moga",
+    "patiala",
+    "sangrur",
+    "chandigarh",
+    "ropar"
+  ],
+  "visit_faq": [
+    "You are in Bihar. Does that work for a Ludhiana factory?",
+    "Yes, and speaking Hindi with both owners and floor staff helps. We collect process details by video call and phone, show work on a live link, and can plan a factory visit for training or filming."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "A Ludhiana knitwear brand has a short selling window, so its website has to be ready when dealers start booking, not when winter arrives. We build season catalogues with size sets, yarn blend, colours and booking dates. Fastener and cycle-part makers need an entirely different structure, arranged by standard, thread, finish and model, with a quick enquiry basket.",
+      "faq": [
+        "Can fastener buyers request many sizes at once?",
+        "Yes. An enquiry basket or an Excel upload lets the buyer send a full list with quantities, and your team replies with one quotation."
+      ]
+    },
+    "app-development": {
+      "angle": "Dealers visit Ludhiana before the season, choose samples and then depend on telephone calls until delivery. An app continues that relationship: new designs, booked quantity, part dispatch and balance. In factories, our apps let a checker record defects with a photograph and a line number, so the supervisor corrects the fault in an hour, not after a full lot.",
+      "faq": [
+        "Can dealers book the winter range through an app?",
+        "Yes. They select styles and size sets, and your team confirms availability. Booking dates, advance terms and dispatch status are shown against the order."
+      ]
+    },
+    "software-development": {
+      "angle": "Hosiery production mixes yarn lots, outside knitting, dyeing, stitching and finishing, and a missing colour can hold up a complete size set. Our software shows what is ready and what blocks each order. Cycle-part makers can track plating and job work by weight and by pieces. In both, the owner sees pending work by stage before making a delivery promise.",
+      "faq": [
+        "Can it show which size or colour is delaying an order?",
+        "Yes. The order view compares required and completed pieces by size and colour, with the stage where the balance is currently held."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "A large part of Ludhiana's shop floor reads Hindi more easily than Punjabi or English, while owners may want all three. We offer language by user and depend on photographs of styles and parts. Forms follow the physical slip. The dashboard gives the owner four answers each evening: produced, dispatched, pending and money due.",
+      "faq": [
+        "Can each worker choose a different language?",
+        "Yes. Language is a user setting. Codes, numbers and reports stay common, so the office reads the same data whichever language was used for entry."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Selling sweaters in December is too late for a manufacturer, though exactly right for a retailer. We match campaigns to your position in the chain: dealer booking in summer, retail offers from October, clearance in January. Industrial exporters get product-level search and distributor outreach. Hospitals and schools along Ferozepur Road get local campaigns covering Khanna, Jagraon and Moga too.",
+      "faq": [
+        "When should a hosiery brand look for new dealers?",
+        "Begin around March or April, before summer booking. Show the range, margins policy and minimum order, and follow up by phone while samples are fresh."
+      ]
+    },
+    "content-creation": {
+      "angle": "Rows of knitting machines, wheels being laced by hand, sparks in a forging shop: Ludhiana's factories have movement and rhythm. We film without hiding the real place, then edit for buyers who have little time. Winterwear shoots are done in summer with light and styling that do not look like June. Product codes are included for dealer use.",
+      "faq": [
+        "Can we shoot winter catalogues in summer?",
+        "Yes, that is normal. We use an indoor set with controlled light and cooling breaks for models, and plan styles in groups to keep the day efficient."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Factory owners in Ludhiana should not have to think about servers in the middle of a dispatch week. We watch the site, apply updates, renew the domain and keep the catalogue backed up. Before dealer booking opens, we test forms and download links. Last season's styles are archived, not erased, because repeat orders and search visitors still come for them.",
+      "faq": [
+        "Should we delete last year's designs?",
+        "Usually not. Mark them as past season, link to the new range and retain useful pages. Delete only items that are wrong or can no longer be supported."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Ludhiana units expand fast before winter and shrink again afterwards, and workers may leave for Chhath or the harvest at short notice. The software registers people quickly, records day, night and overtime, and supports piece work beside fixed wages. Reports by department help you see a labour shortage early enough to shift people or refuse an order.",
+      "faq": [
+        "Can we plan for workers going home at Chhath?",
+        "Yes. Record leave requests and expected return dates, and the calendar shows how many people each department will have on any given day."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "CMC and DMC hospitals give Ludhiana a national medical name, and hundreds of clinics serve the industrial population around them. Workers lose a day's wage to see a doctor, so short waits have real value. The software provides tokens, evening slots, Hindi or Punjabi instructions and company billing for factories that pay for employees' treatment.",
+      "faq": [
+        "Can we send one monthly bill to a factory?",
+        "Yes. Link patients to their employer, apply the agreed rates, and produce a single statement listing visits and charges. Clinical details are not included."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Gyms in Sarabha Nagar and Model Town serve business families, while those near Dugri and Focal Point work with tighter budgets and later hours. The software lets you run either model: premium coaching with assessments, or simple monthly passes with quick UPI payment. It warns of dues at entry and lists members absent for a week.",
+      "faq": [
+        "Can fees be collected by UPI with automatic receipts?",
+        "Yes. Members pay by a link or QR, the receipt is issued, and the plan is activated once the gateway confirms the payment."
+      ]
+    }
+  },
+  "seasons": "Knitwear factories produce from about April for winter dispatch, with dealers booking in summer and retail sales peaking between October and January. The PAU Kisan Mela takes place in March and September."
+}

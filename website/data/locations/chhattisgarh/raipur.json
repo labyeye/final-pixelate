@@ -1,0 +1,110 @@
+{
+  "name": "Raipur",
+  "profile": [
+    "Raipur is the capital and commercial centre of Chhattisgarh, a state rich in iron ore, coal and rice. Sponge iron, steel re-rolling and ferro-alloy plants run in the Urla and Siltara industrial areas, and rice mills around the city process much of the paddy harvest.",
+    "Government offices have been moving to the planned city of Nava Raipur, which also has an IIIT, an IIM campus and the international cricket stadium. In the old city, Gol Bazar and Pandri remain the trading centres, Pandri especially for cloth, while AIIMS Raipur and private hospitals serve patients from across the state and western Odisha."
+  ],
+  "sectors": [
+    "Steel & sponge iron",
+    "Rice milling",
+    "Textile wholesale",
+    "Hospitals",
+    "Government & public services",
+    "Cement & construction"
+  ],
+  "areas": [
+    "Pandri",
+    "Gol Bazar",
+    "Shankar Nagar",
+    "Telibandha",
+    "Urla",
+    "Siltara",
+    "Devendra Nagar",
+    "Nava Raipur"
+  ],
+  "nearby": [
+    "bhilai",
+    "durg",
+    "bilaspur",
+    "dhamtari",
+    "rajnandgaon",
+    "korba"
+  ],
+  "visit_faq": [
+    "Do you meet clients in Raipur?",
+    "We can travel to Raipur for plant visits, staff training or shoots when it is planned ahead. Day-to-day work runs from Muzaffarpur through video calls, shared previews and WhatsApp, which suits most projects."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Steel buyers compare Raipur mills on size range, grade and delivery, yet many Urla and Siltara units still have a one-page site with a phone number. We build proper product tables, test certificate downloads and an enquiry form that asks for section, tonnage and location. Cloth wholesalers in Pandri get a catalogue instead, arranged by fabric and price band for shopkeepers from smaller towns.",
+      "faq": [
+        "Can buyers download mill test certificates from our site?",
+        "Yes. You can offer sample certificates publicly or give each buyer a login to fetch the certificate for their own heat number and dispatch."
+      ]
+    },
+    "app-development": {
+      "angle": "Trucks queue at mills and plants around Raipur for hours, and drivers, dispatch clerks and buyers all call each other for updates. A small app with gate entry, loading status and delivery proof cuts most of those calls. For rice millers, we can build a supplier app that shows a slip for every weighment, so farmers and agents have the same figures as the office.",
+      "faq": [
+        "Can truck drivers use the app without training?",
+        "Yes. Driver screens are kept to two or three large buttons in Hindi, such as reached, loaded and delivered, with a photo of the slip as proof."
+      ]
+    },
+    "software-development": {
+      "angle": "A rice mill has to explain every quintal: paddy received, moisture cut, rice, bran, husk and broken. When custom milling for government runs beside private trade, the two must never be mixed. We build software that keeps the stock separate and shows yield by lot. Rolling mills get similar tracking for billets, burning loss, finished sections and power used per tonne.",
+      "faq": [
+        "Can custom milling and own stock be kept separate?",
+        "Yes. Each lot is tagged at entry, and its paddy, output and by-products are tracked under that tag through to dispatch, with separate reports."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "Many of the people who run Raipur's plants and mills are comfortable with Hindi or Chhattisgarhi and have little patience for dense English screens. We design around the slip they already know: weight, vehicle, party, rate. Anything else moves to a second step. Owners receive a phone summary of the day, designed to be read in under a minute while travelling.",
+      "faq": [
+        "Can the design follow our existing weighment slip?",
+        "Yes, and it usually should. Keeping the same order of fields means clerks adapt quickly and entry mistakes fall during the first weeks."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Raipur pulls customers from Bhilai, Durg, Dhamtari and well beyond, for hospitals, wedding cloth and vehicles. We run Hindi search and social campaigns by distance and purpose, with call tracking so you know which town produced the sale. Steel and cement suppliers need fewer, better enquiries, so their campaigns focus on specific sections, grades and project locations.",
+      "faq": [
+        "How can a Pandri cloth shop attract buyers from other towns?",
+        "Show new stock in short Hindi videos, publish wholesale terms clearly, and target ads to nearby districts before the wedding months with a WhatsApp button for orders."
+      ]
+    },
+    "content-creation": {
+      "angle": "Molten metal at Siltara, bales of cloth stacked to the ceiling in Pandri, paddy arriving by the tractor-load: Raipur's trades are visual once someone points a camera at them. We produce plant films, product photographs and Hindi reels, and prepare catalogues that a sales team can send by WhatsApp. Safety gear and plant timings are agreed before we arrive.",
+      "faq": [
+        "Can you make a plant video for steel buyers?",
+        "Yes. We cover the process, testing, loading yard and team, and edit both a full version for meetings and short clips for WhatsApp and LinkedIn."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Companies in Raipur often discover that the domain is registered in a former employee's name only when it expires. We begin with a check of domain ownership, hosting, email and certificates, and move everything under the company's control. After that come daily backups, security updates and a monthly note listing what changed, so the owner is never dependent on one person.",
+      "faq": [
+        "Can you recover a domain registered by an old vendor?",
+        "Often, yes, if you have invoices and can prove ownership. We guide you through the registrar's process, though the final decision rests with the registrar."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "In Urla and Siltara, contract labour arrives through several contractors and works rotating shifts, so the company register and contractor's bill rarely match. Our software marks each worker under a contractor and shift, totals overtime and prints a list both sides can sign. Office staff in Shankar Nagar can use the same system with mobile check-in and leave approval.",
+      "faq": [
+        "Can we verify labour contractor bills with it?",
+        "Yes. The report lists days and overtime by contractor, so you can compare it with the bill line by line before approving payment."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Patients reach Raipur from Bastar, Mahasamund and western Odisha, and may visit only twice a year. A clinic that can find the earlier prescription at once gives better care and saves repeat tests. The software stores visits under a phone number, prints prescriptions in Hindi or English, manages tokens and reminds patients when a review is due.",
+      "faq": [
+        "Can one phone number hold records for a whole family?",
+        "Yes. Several patients can share a number, each with a separate record, which is common when one family member owns the phone."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Fitness centres in Shankar Nagar, Telibandha and along VIP Road are competing on equipment, but members usually leave because nobody noticed they had stopped coming. The software lists irregular members each morning, tracks dues and partial payments, and manages personal training packages. Summer batches can be moved earlier in the day without rebuilding every membership.",
+      "faq": [
+        "Can we accept fees in instalments?",
+        "Yes. You set the instalment dates when selling the plan, and the system reminds the member and shows the front desk any overdue balance at check-in."
+      ]
+    }
+  },
+  "seasons": "Paddy procurement from November to January sets the pace for mills, transport and rural spending. Wedding months and Diwali bring Pandri its heaviest cloth trade."
+}

@@ -114,6 +114,7 @@ export function ensureDbIndexes(db: Db): void {
     // Careers and media
     { collection: "applications", index: { jobId: 1, appliedAt: -1 } },
     { collection: "application_onboarding", index: { token: 1 } },
+    { collection: "offboarding", index: { token: 1 } },
     { collection: "photos", index: { createdAt: -1 } },
     { collection: "meetings", index: { startAt: -1 } },
     { collection: "content_items", index: { clientId: 1, scheduledAt: 1 } },

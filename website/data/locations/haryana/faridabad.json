@@ -1,0 +1,110 @@
+{
+  "name": "Faridabad",
+  "profile": [
+    "Faridabad is one of the oldest industrial cities in the Delhi region and the most populous in Haryana. Its sectors along Mathura Road make tractors, auto components, refrigeration parts, tyres, tools and footwear, with JCB's India headquarters at Ballabhgarh and Escorts as a long-standing local name.",
+    "The Violet Line metro and the Delhi–Mumbai rail corridor connect the city to Delhi, and new housing has spread across the Yamuna side into Greater Faridabad, often called Neharpar. Every February, the Surajkund International Crafts Mela brings artisans and visitors from across India and abroad."
+  ],
+  "sectors": [
+    "Auto components",
+    "Tractors & construction equipment",
+    "Sheet metal & tooling",
+    "Hospitals",
+    "Real estate",
+    "Education"
+  ],
+  "areas": [
+    "NIT Faridabad",
+    "Ballabhgarh",
+    "Old Faridabad",
+    "Sector 15",
+    "Sector 31",
+    "Greater Faridabad",
+    "Badkhal",
+    "Surajkund"
+  ],
+  "nearby": [
+    "gurugram",
+    "rewari",
+    "sonipat",
+    "panipat",
+    "bahadurgarh",
+    "rohtak"
+  ],
+  "visit_faq": [
+    "Do you have an office in Faridabad?",
+    "No. Our team works from Muzaffarpur, Bihar, and we would rather say so clearly. Projects run over video calls and WhatsApp, and we can travel to Faridabad for planned meetings, training or shoots."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Purchase teams at vehicle makers check a supplier's website before they send an auditor. They look for presses by tonnage, in-house tooling, quality certification and current customers by category. We help Faridabad component makers present that information plainly. Schools, hospitals and builders in Greater Faridabad need something else, a local site that answers distance, fees and facilities for new residents.",
+      "faq": [
+        "What do OEM buyers look for on a supplier site?",
+        "Machine list, process capability, quality certificates, capacity and contact details for sales and quality. Publish only what you can prove in an audit."
+      ]
+    },
+    "app-development": {
+      "angle": "Residents of Neharpar's high-rise societies manage much of their life by phone, which creates room for local service apps: diagnostics at home, tuition, repairs, groceries. We help founders begin with a narrow area and a working booking flow instead of a large launch. Factories can use internal apps for tool maintenance, line rejection and daily production entry by supervisors.",
+      "faq": [
+        "Should we launch our service app across NCR?",
+        "We advise beginning with a few sectors where you can keep service quality high. Expanding later is simpler than repairing a poor reputation across the whole region."
+      ]
+    },
+    "software-development": {
+      "angle": "Component suppliers live with delivery schedules that change weekly and debit notes for every late or rejected part. We build software that imports the customer's schedule, compares it with stock and work in progress, and warns what will fall short. Tool rooms can record strokes against each die, so maintenance happens before the burr appears and not after a complaint.",
+      "faq": [
+        "Can it warn us before we miss a delivery schedule?",
+        "Yes. It compares scheduled quantities with finished stock and current production, and lists the parts at risk with the number of days left."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "On a Faridabad press line, the operator has seconds to enter a count. We design around that limit, with large numeric pads, colour for good and rejected parts, and Hindi labels. Managers see trends and exceptions instead of raw entries. For consumer services in the new sectors we design short booking flows with address formats that suit towers, blocks and flat numbers.",
+      "faq": [
+        "Can operators enter rejection reasons quickly?",
+        "Yes. We show the five or six most common reasons as large buttons with pictures, and keep a longer list behind them."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Advertising set to Delhi NCR will spend a Faridabad budget in Gurugram and Noida within hours. We draw the area by travel time, separating NIT, Ballabhgarh and Greater Faridabad, because residents seldom cross the city for a clinic or tuition. Component makers need national search and LinkedIn instead, aimed at sourcing teams and built around the process they actually offer.",
+      "faq": [
+        "How do we stop ads showing in Delhi?",
+        "We target chosen pin codes or a radius, exclude other areas, and check the location report weekly, since default settings also show ads to people merely interested in the place."
+      ]
+    },
+    "content-creation": {
+      "angle": "We like filming factories at shift change, when a place shows its real scale. In Faridabad that may mean a press shop, a tractor parts line or a tool room that exports dies. We also cover schools, hospitals and housing projects. Before Surajkund, craft and food brands can prepare product photographs and short reels that visitors will recognise at the stall.",
+      "faq": [
+        "Can you prepare material for a Surajkund stall?",
+        "Yes. We can design the catalogue, QR page, price cards and short videos, provided work starts at least a month before the mela opens."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Supplier portals, audit files and RFQ mailboxes make a manufacturer's domain more valuable than its website. We secure the email accounts first, with strong authentication and a clear list of who has access, then take care of hosting, backups and updates. For local clinics and schools, we also keep the Google Business Profile and website timings consistent.",
+      "faq": [
+        "Can you secure email for a small factory team?",
+        "Yes. We set up business email with two-step login, correct sender records, and a routine to remove access when a person leaves."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Factories in Sectors 24 and 25 mix permanent staff, apprentices and contract workers, and each category has its own leave and overtime rules. The software keeps them separate without needing three registers. It works with phone check-in, face or an existing biometric device, and prepares the monthly file for payroll along with late and absent lists by department.",
+      "faq": [
+        "Can it use our existing biometric machine?",
+        "Often, yes. Most common devices can export or send logs. Share the model number and we will confirm whether a live connection or a file import is possible."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Large hospitals in Faridabad draw the headline cases, so neighbourhood clinics in NIT and Sector 15 compete by being quick and familiar. The software helps with short waiting times, family records and follow-ups for blood pressure, sugar and child vaccination. A small polyclinic can run several doctors with different timings and fee shares from one reception desk.",
+      "faq": [
+        "Can visiting doctors have different fee shares?",
+        "Yes. Set a percentage or fixed amount by doctor and service, and the system prepares each doctor's statement for the period you select."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "Societies in Greater Faridabad often have their own gym, so a commercial one must offer coaching and accountability. The software records body measurements, workout plans and trainer sessions, giving members a visible reason to stay. Owners can track enquiries from walk-in to trial to sale and see which trainer or offer actually brings renewals.",
+      "faq": [
+        "Can members see their progress on a phone?",
+        "Yes. Weight, measurements, attendance and the current workout plan can be shown in the member's login and updated by the trainer."
+      ]
+    }
+  },
+  "seasons": "The Surajkund mela in February lifts hotels, food and craft sales. Auto component orders follow vehicle makers' schedules, with higher demand before the festive buying months."
+}

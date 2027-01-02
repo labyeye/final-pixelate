@@ -15,5 +15,5 @@ export async function usersByPhone(phone: string): Promise<any[]> {
   const db = await getDb();
   const clients = await db.collection("clients").find({ $or: [{ phone: re }, { whatsapp: re }] }, { projection: { _id: 1 } }).toArray();
   const ids = clients.flatMap((c: any) => [String(c._id), ...(ObjectId.isValid(String(c._id)) ? [new ObjectId(String(c._id))] : [])]);
-  return db.collection("users").find({ $or: [{ phone: re }, { role: "client", clientId: { $in: ids } }] }).toArray();
+  return db.collection("users").find({ accessClosedAt: null, $or: [{ phone: re }, { role: "client", clientId: { $in: ids } }] }).toArray();
 }

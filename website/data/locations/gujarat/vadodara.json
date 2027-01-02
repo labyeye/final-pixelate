@@ -1,0 +1,110 @@
+{
+  "name": "Vadodara",
+  "profile": [
+    "Vadodara, still called Baroda by many, grew around the Gaekwad court, whose Laxmi Vilas Palace remains its best-known landmark. Maharaja Sayajirao University, with its respected Faculty of Fine Arts, gives the city a strong student and artistic character.",
+    "Industry came early too. The oil refinery and petrochemical complex on the city's north-west side support engineering contractors and chemical suppliers, while Makarpura and Waghodia have transformer, switchgear and machinery makers. The Navratri garba at Vadodara is among the largest in the state, and the Statue of Unity is about ninety kilometres away."
+  ],
+  "sectors": [
+    "Electrical equipment & transformers",
+    "Petrochemicals & refining",
+    "Engineering services",
+    "Pharmaceuticals",
+    "Education & arts",
+    "Tourism"
+  ],
+  "areas": [
+    "Alkapuri",
+    "Sayajigunj",
+    "Fatehgunj",
+    "Gotri",
+    "Manjalpur",
+    "Makarpura GIDC",
+    "Waghodia Road",
+    "Akota"
+  ],
+  "nearby": [
+    "anand",
+    "bharuch",
+    "ahmedabad",
+    "surat",
+    "gandhinagar",
+    "navsari"
+  ],
+  "visit_faq": [
+    "Will we have one point of contact for our Vadodara project?",
+    "Yes. One person coordinates design, development and updates by phone, WhatsApp and video call. The team works from Muzaffarpur, Bihar, and visits to Vadodara are arranged when the scope calls for them."
+  ],
+  "pages": {
+    "website-development": {
+      "angle": "Electrical equipment makers in Makarpura are judged on ratings, standards and test reports. We put those into structured product pages with datasheets, so a consultant can copy a specification directly. Educational and cultural businesses around Sayajigunj need warmer sites with events, faculty and admissions. In either case, we ask who decides the purchase and write for that person first.",
+      "faq": [
+        "Can a transformer maker publish datasheets by rating?",
+        "Yes. Products can be filtered by kVA, voltage and type, with a datasheet and drawing for each, and an enquiry that carries the chosen rating."
+      ]
+    },
+    "app-development": {
+      "angle": "Engineering service companies in Vadodara send technicians to refineries and plants across the state. We build job apps in which the technician receives the task, follows a checklist, takes readings and gets the customer's signature. Garba organisers have a seasonal need: digital passes with QR entry that stop duplicate tickets and show gate counts through the evening.",
+      "faq": [
+        "Can QR passes prevent duplicate entry at garba events?",
+        "Yes. Each code is accepted once per night, or as your rules require, and works even if the gate phone briefly loses its connection."
+      ]
+    },
+    "software-development": {
+      "angle": "Made-to-order equipment is difficult to cost, since every transformer or panel differs slightly. Our software starts with the bill of material, reserves stock, records stage inspection and keeps the test certificate with the serial number. Years later, when a utility asks about one unit, the answer takes a minute. Contractors can track work permits, measurements and bills in the same way.",
+      "faq": [
+        "Can we look up a unit by serial number years later?",
+        "Yes. The serial number opens its order, components, test results, dispatch and service history, subject to the retention period you choose."
+      ]
+    },
+    "ui-ux-design": {
+      "angle": "MSU's art tradition means Vadodara businesses often have strong visual ideas of their own. Our part is to make the design usable: readable type, sensible contrast, clear steps and components developers can build. For technical products we design configurators that lead a buyer from rating to enclosure without letting them choose an impossible combination.",
+      "faq": [
+        "Can you turn our brand artwork into a usable website design?",
+        "Yes. We extract the colours, patterns and type that work on screens, adjust contrast for readability, and document how each element should be used."
+      ]
+    },
+    "digital-marketing": {
+      "angle": "Vadodara sits between Ahmedabad and Surat, and broad campaigns tend to lose money to both. We set tight areas around Alkapuri, Gotri and Waghodia Road for local services, and use product-specific search for manufacturers selling nationally. Hotels and tour operators can also reach travellers planning a Statue of Unity trip who need a city base with good rail and air links.",
+      "faq": [
+        "Can a Vadodara hotel target Statue of Unity visitors?",
+        "Yes. We build a page with distance, travel options and a sensible itinerary, then run search ads around those queries in the main source cities."
+      ]
+    },
+    "content-creation": {
+      "angle": "Sayaji Baug, palace arches, student murals and a spotless test bay can all belong to one city's visual story. For industrial clients we document testing and assembly in clear daylight-style lighting. For cultural and retail clients we lean on colour and movement, especially before Navratri. Scripts are written with your engineers or teachers so that the details are correct.",
+      "faq": [
+        "Who checks technical facts in the video script?",
+        "Your nominated engineer approves the script before filming and the edit before release. We do not publish ratings or claims that have not been confirmed."
+      ]
+    },
+    "website-hosting-maintenance": {
+      "angle": "Event sites in Vadodara sleep for eleven months and then face a rush when garba passes go on sale. We move them to hosting that can scale for those days and return to a small plan afterwards. Manufacturers get steady care in place of this: uptime checks, secure file downloads, backups and corrections whenever a datasheet is revised.",
+      "faq": [
+        "Can hosting be increased only for Navratri?",
+        "Yes. We raise capacity before sales open, watch the traffic during release, and scale down afterwards so you do not pay for it all year."
+      ]
+    },
+    "attendance-management-software": {
+      "angle": "Service engineers from Vadodara may report directly to a client's plant for weeks without entering the office. Site check-in with location gives managers a fair record and supports billing for man-days. The same software handles the Makarpura shop floor with fixed shifts, and keeps leave, holidays and late arrivals consistent for everybody.",
+      "faq": [
+        "Can attendance be used for man-day billing?",
+        "Yes. Check-ins are linked to a client site, and the report totals man-days by site and person for your invoice or for client approval."
+      ]
+    },
+    "clinic-management-software": {
+      "angle": "Vadodara's clinics serve students, long-settled families and patients from Panchmahal and Chhota Udepur. Students change address often, families expect the doctor to remember everything. The software helps with both: quick search by phone or name, a clear timeline of visits, digital prescriptions, and billing that separates consultation, procedure and medicine for accounts.",
+      "faq": [
+        "Can students book without calling the clinic?",
+        "Yes. They can choose a slot from a link on your website or Google profile, and the desk sees the booking instantly."
+      ]
+    },
+    "gym-management-software": {
+      "angle": "University areas like Fatehgunj empty out in May, and a gym that depends on students feels it at once. The software shows membership by type and month, so owners can build a base of working professionals in Gotri and Alkapuri too. It handles semester plans, garba-season batches, payments, and messages to members who have not visited lately.",
+      "faq": [
+        "Can we create a plan that matches a semester?",
+        "Yes. Set the start and end dates and price once, and every student who joins gets the same expiry, with an optional pro-rata fee for late joiners."
+      ]
+    }
+  },
+  "seasons": "Navratri is the city's biggest event for garments, food and venues. Plant maintenance shutdowns create short bursts of contract work, and university admissions bring new students in June and July."
+}
