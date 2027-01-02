@@ -74,10 +74,22 @@ function reelPlatform(link) {
   return "";
 }
 
-function renderReels(reels) {
+// true when the photo opens; a slow one counts as fine
+function reelPhotoOpens(src) {
+  return new Promise((done) => {
+    const i = new Image();
+    i.onload = () => done(true);
+    i.onerror = () => done(false);
+    setTimeout(() => done(true), 4000);
+    i.src = src;
+  });
+}
+
+// A deleted reel's photo no longer opens: skip it, or its card would be plain black.
+async function renderReels(reels) {
   const box = document.getElementById("reels-slider-container");
   if (!box) return;
-  const list = reels
+  const all = reels
     .flatMap((r) =>
       (r.entries || []).map((e) => ({
         img: e.thumbnailBase64 || e.thumbnail,
@@ -86,6 +98,10 @@ function renderReels(reels) {
       })),
     )
     .filter((e) => e.img);
+  const opens = await Promise.all(all.map((e) => reelPhotoOpens(e.img)));
+  const list = all.filter((e, i) => opens[i]);
+  // the saved list is out of date: ask again on the next page
+  if (list.length < all.length) window.PNReelsFetch.forget();
   box.innerHTML = "";
   if (!list.length) return;
 
@@ -279,13 +295,13 @@ function renderReels(reels) {
 window.PNReelsFetch = (function () {
   var LIVE = "https://backend.pixelatenest.com/api/public/media/reels";
   var SAVED = "/assets/reels/reels.json";
-  var KEY = "pn_reels_v2";
-  var TTL = 10 * 60 * 1000;
-  var WAIT = 2500;
+  var KEY = "pn_reels_v3";
+  var TTL = 60 * 1000;
+  var WAIT = 5000;
   var inflight = null;
 
   function getList(url) {
-    return fetch(url).then(function (r) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("Reels fetch failed: " + r.status);
       return r.json().then(function (d) {
         if (!Array.isArray(d) || !d.length) throw new Error("No reels");
@@ -294,7 +310,7 @@ window.PNReelsFetch = (function () {
     });
   }
 
-  return function fetchReelsCached() {
+  function fetchReelsCached() {
     try {
       var cached = JSON.parse(sessionStorage.getItem(KEY) || "null");
       if (cached && Date.now() - cached.t < TTL && Array.isArray(cached.d)) {
@@ -324,7 +340,13 @@ window.PNReelsFetch = (function () {
         inflight = null;
       });
     return inflight;
+  }
+  fetchReelsCached.forget = function () {
+    try {
+      sessionStorage.removeItem(KEY);
+    } catch (e) {}
   };
+  return fetchReelsCached;
 })();
 
 // pages without their own loader: <div id="reels-slider-container" data-auto>

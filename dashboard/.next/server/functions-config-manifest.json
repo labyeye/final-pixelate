@@ -6,31 +6,31 @@
     "/api/brand-guide-gen/[id]/pdf": {
       "maxDuration": 120
     },
-    "/api/brand-guide-gen/[id]/regenerate": {
+    "/api/brand-guide-gen": {
       "maxDuration": 300
     },
     "/api/brand-guides/file/[id]": {},
-    "/api/cron/task-alerts": {
+    "/api/brand-guide-gen/[id]/regenerate": {
       "maxDuration": 300
     },
-    "/api/brand-guide-gen": {
+    "/api/cron/task-alerts": {
       "maxDuration": 300
     },
     "/api/cron/deactivate-expired-subscriptions": {
       "maxDuration": 300
     },
     "/api/generate-quotation-pdf": {},
+    "/api/send-brand-guide-email": {},
     "/api/parse-brand-guide-pdf": {
       "maxDuration": 120
     },
-    "/api/send-brand-guide-email": {},
     "/api/tasks/upload": {},
     "/api/upload-brand-guide-pdf": {},
     "/api/upload-whatsapp-media": {
       "maxDuration": 120
     },
-    "/uploads/expense-bills/[name]": {},
     "/uploads/tasks/[name]": {},
+    "/uploads/expense-bills/[name]": {},
     "/_middleware": {
       "runtime": "nodejs",
       "matchers": [

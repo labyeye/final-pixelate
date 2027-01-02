@@ -15,6 +15,7 @@ export const isMediaName = (n: string): n is MediaName => (NAMES as readonly str
 
 const CHECK_EVERY_MS = 10 * 60 * 1000;
 const STAFF_WAIT_MS = 8000;
+const VISITOR_WAIT_MS = 2000;
 const DIR = path.join(process.cwd(), ".cache", "media");
 
 type Entry = { sig: string; doc: any };
@@ -102,6 +103,12 @@ function startRefresh(name: MediaName, s: Store) {
     }));
 }
 
+/** After an edit or delete: read the database again. Twice at most, as a check may have started before the write. */
+async function catchUp(name: MediaName, s: Store) {
+  await readDisk(name, s);
+  for (let i = 0; i < 2 && s.checkedAt === 0; i++) await startRefresh(name, s);
+}
+
 const timeOf = (d: any) => new Date(d?.createdAt || 0).getTime() || 0;
 
 /** Newest first. `fresh` checks the database first (for staff); otherwise a saved copy is served at once. */
@@ -114,18 +121,25 @@ async function getMediaDocs(name: MediaName, fresh = false): Promise<any[]> {
       startRefresh(name, s).catch(() => {}),
       new Promise((r) => setTimeout(r, STAFF_WAIT_MS)),
     ]);
+  } else if (s.dirtyAt && s.checkedAt === 0) {
+    // Just edited: the old list points to photos that may be gone, so wait a little for the new one.
+    await Promise.race([
+      catchUp(name, s).catch(() => {}),
+      new Promise((r) => setTimeout(r, VISITOR_WAIT_MS)),
+    ]);
   } else if (Date.now() - s.checkedAt > CHECK_EVERY_MS) startRefresh(name, s).catch(() => {});
   return Object.values(s.entries)
     .map((e) => e.doc)
     .sort((a, b) => timeOf(b) - timeOf(a));
 }
 
-/** Call after a write, so visitors see the change on the next check. */
+/** Call after a write: the saved copy is renewed at once. */
 export function mediaChanged(name: string) {
   if (!isMediaName(name)) return;
   const s = storeOf(name);
   s.dirtyAt = Date.now();
   s.checkedAt = 0;
+  catchUp(name, s).catch(() => {});
 }
 
 const BASE = "__MEDIA_BASE__";
