@@ -2471,15 +2471,28 @@
           modal.setAttribute("aria-hidden", "true");
           document.body.classList.remove("modal-open");
         }
+        // Opens by itself after 35 seconds or halfway down the page, at most once an hour.
         var MODAL_KEY = "pn_discuss_last_shown";
-        var ONE_HOUR = 60 * 60 * 1000;
-        var lastShown = parseInt(localStorage.getItem(MODAL_KEY) || "0", 10);
-        if (Date.now() - lastShown >= ONE_HOUR) {
-          setTimeout(function () {
-            openModal();
-            localStorage.setItem(MODAL_KEY, String(Date.now()));
-          }, 700);
+        var popTimer = setTimeout(autoOpen, 35000);
+        function halfway() {
+          var room = document.documentElement.scrollHeight - window.innerHeight;
+          if (room > 600 && window.scrollY > room / 2) autoOpen();
         }
+        function autoOpen() {
+          clearTimeout(popTimer);
+          var active = document.activeElement;
+          if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) {
+            popTimer = setTimeout(autoOpen, 15000); // someone is typing: wait
+            return;
+          }
+          window.removeEventListener("scroll", halfway);
+          if (document.body.classList.contains("modal-open")) return;
+          var last = parseInt(localStorage.getItem(MODAL_KEY) || "0", 10);
+          if (Date.now() - last < 60 * 60 * 1000) return;
+          openModal();
+          localStorage.setItem(MODAL_KEY, String(Date.now()));
+        }
+        window.addEventListener("scroll", halfway, { passive: true });
         closeBtn.addEventListener("click", closeModal);
         modal.addEventListener("click", function (e) {
           if (e.target && e.target.getAttribute("data-close-modal") === "true")
