@@ -92,7 +92,7 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "The city's medical college, regional cancer centre and speciality institutes draw patients from south Kerala and neighbouring Tamil Nadu. Independent clinics in Pattom and Ulloor often handle the follow-up care. The software stores hospital summaries with the patient's record, schedules reviews and prints instructions in Malayalam, Tamil or English, so that care at home is clear.",
+      "angle": "The city's medical college, regional cancer centre and speciality institutes draw patients from south Kerala and neighbouring Tamil Nadu. Independent clinics in Pattom and Ulloor often handle the follow-up care. The software stores hospital summaries with the patient's record, schedules reviews and prints instructions, so that care at home is clear.",
       "faq": [
         "Can hospital discharge summaries be stored with our notes?",
         "Yes. Scan or upload the file to the patient's record, tag it by date, and open it beside the current visit."

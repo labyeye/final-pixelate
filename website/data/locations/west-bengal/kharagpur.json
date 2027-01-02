@@ -25,7 +25,12 @@
     "Gate Bazar",
     "Chowringhee"
   ],
-  "nearby": ["medinipur", "haldia", "kolkata", "bankura"],
+  "nearby": [
+    "medinipur",
+    "haldia",
+    "kolkata",
+    "bankura"
+  ],
   "visit_faq": [
     "Do you work with Kharagpur businesses remotely?",
     "Yes. Kharagpur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,10 +86,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Kharagpur's schools serve children of railway employees, IIT faculty, defence personnel and local families, with Bengali, Hindi, Telugu and English-medium options reflecting the town's mixed population. Our school software manages admissions, transfers, fees, attendance, exams and buses, and sends messages in several languages.",
+      "angle": "Kharagpur's schools serve children of railway employees, IIT faculty, defence personnel and local families, with Bengali, Hindi, Telugu and English-medium options reflecting the town's mixed population. Our school software manages admissions, transfers, fees, attendance, exams and buses, and sends messages by app and SMS.",
       "faq": [
-        "Can Kharagpur schools message parents in different languages?",
-        "Yes. Messages can be sent in Bengali, Hindi, English and other languages."
+        "Can Kharagpur schools handle mid-year transfers?",
+        "Yes. Admissions and transfers can be recorded at any time of year, with fees and attendance starting from the joining date."
       ]
     },
     "academy-management-software": {

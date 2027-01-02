@@ -25,7 +25,12 @@
     "Mainaguri",
     "Banarhat"
   ],
-  "nearby": ["siliguri", "malda", "kolkata", "krishnanagar"],
+  "nearby": [
+    "siliguri",
+    "malda",
+    "kolkata",
+    "krishnanagar"
+  ],
   "visit_faq": [
     "Do you work with Jalpaiguri businesses remotely?",
     "Yes. Jalpaiguri projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,7 +86,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Jalpaiguri's schools serve the town, tea garden communities and villages across the Dooars, with many hostel students from remote estates. Our school software manages admissions, hostels, fees, attendance, exams and transport, and keeps parents informed by SMS in Bengali and Hindi.",
+      "angle": "Jalpaiguri's schools serve the town, tea garden communities and villages across the Dooars, with many hostel students from remote estates. Our school software manages admissions, hostels, fees, attendance, exams and transport, and keeps parents informed by SMS.",
       "faq": [
         "Can Jalpaiguri schools manage hostel students from tea gardens?",
         "Yes. Hostels, attendance and parent updates are managed together."

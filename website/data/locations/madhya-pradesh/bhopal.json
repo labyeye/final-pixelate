@@ -92,7 +92,7 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "Clinics in Arera Colony and Kolar Road treat families for years and also receive referred patients from smaller districts. Long-term conditions are common, and follow-up is the weak link. The software lists patients whose review is overdue, sends Hindi reminders and keeps test values in order, so the doctor sees a trend and not one report at a time.",
+      "angle": "Clinics in Arera Colony and Kolar Road treat families for years and also receive referred patients from smaller districts. Long-term conditions are common, and follow-up is the weak link. The software lists patients whose review is overdue, sends reminders and keeps test values in order, so the doctor sees a trend and not one report at a time.",
       "faq": [
         "Can we see a patient's sugar readings over time?",
         "Yes. Values entered at each visit are shown by date, which helps the doctor compare them. It supports, and does not replace, clinical judgement."

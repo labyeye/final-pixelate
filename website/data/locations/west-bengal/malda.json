@@ -25,7 +25,12 @@
     "Chanchal",
     "Kaliachak"
   ],
-  "nearby": ["jalpaiguri", "siliguri", "krishnanagar", "bardhaman"],
+  "nearby": [
+    "jalpaiguri",
+    "siliguri",
+    "krishnanagar",
+    "bardhaman"
+  ],
   "visit_faq": [
     "Do you work with Malda businesses remotely?",
     "Yes. Malda projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,10 +86,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Malda's schools serve English Bazar and villages across a large district, from Gazole to Kaliachak. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by Bengali SMS.",
+      "angle": "Malda's schools serve English Bazar and villages across a large district, from Gazole to Kaliachak. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by SMS.",
       "faq": [
         "Can Malda schools reach rural parents?",
-        "Yes. Bengali SMS reaches every parent."
+        "Yes. SMS works on any phone, so parents without internet still get updates."
       ]
     },
     "academy-management-software": {

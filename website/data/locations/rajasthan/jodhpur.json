@@ -92,10 +92,10 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "People travel to Jodhpur for treatment from Barmer, Jaisalmer, Pali and Nagaur, sometimes five hours each way. A clinic in Shastri Nagar or Sardarpura that plans carefully can save them a second trip. The software groups tests and review, stores records for long gaps between visits, and sends Hindi reminders with any fasting instructions.",
+      "angle": "People travel to Jodhpur for treatment from Barmer, Jaisalmer, Pali and Nagaur, sometimes five hours each way. A clinic in Shastri Nagar or Sardarpura that plans carefully can save them a second trip. The software groups tests and review, stores records for long gaps between visits, and sends reminders with any fasting instructions.",
       "faq": [
         "Can test instructions be sent before the visit?",
-        "Yes. Choose the test and the patient receives timing, fasting and document instructions in Hindi or English along with the appointment."
+        "Yes. Choose the test, and the patient receives timing, fasting and document instructions along with the appointment."
       ]
     },
     "gym-management-software": {

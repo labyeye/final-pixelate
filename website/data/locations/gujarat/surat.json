@@ -93,8 +93,8 @@
     "clinic-management-software": {
       "angle": "With so many migrant families in Surat, a clinic may hear Gujarati, Hindi, Odia and Marathi in one morning. Simple registration by phone number, printed tokens and clear billing help everybody. The software also supports long evening hours, when workers finish their shift, and keeps vaccination and pregnancy reminders running for young families in Udhna, Limbayat and Varachha.",
       "faq": [
-        "Can reminders be sent in Hindi as well as Gujarati?",
-        "Yes. Choose the language at registration, and appointment and follow-up messages will go to that patient in it."
+        "Can appointments be reminded automatically?",
+        "Yes. The patient gets a reminder before the appointment or follow-up date, so the desk makes fewer calls."
       ]
     },
     "gym-management-software": {

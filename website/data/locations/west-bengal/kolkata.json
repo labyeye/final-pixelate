@@ -25,7 +25,12 @@
     "Ballygunge",
     "Garia"
   ],
-  "nearby": ["howrah", "barasat", "hooghly", "kharagpur"],
+  "nearby": [
+    "howrah",
+    "barasat",
+    "hooghly",
+    "kharagpur"
+  ],
   "visit_faq": [
     "Do you work with Kolkata businesses remotely?",
     "Yes. Kolkata projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,7 +86,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Kolkata has some of India's oldest and most sought-after schools, along with hundreds of CBSE, ICSE and state board schools across Salt Lake, Behala, Garia and Dum Dum, and admissions are highly competitive. Our school software manages admission forms and lotteries, fees, attendance, exams, report cards and bus routes, and keeps parents informed in Bengali and English.",
+      "angle": "Kolkata has some of India's oldest and most sought-after schools, along with hundreds of CBSE, ICSE and state board schools across Salt Lake, Behala, Garia and Dum Dum, and admissions are highly competitive. Our school software manages admission forms and lotteries, fees, attendance, exams, report cards and bus routes, and keeps parents informed.",
       "faq": [
         "Can Kolkata schools handle online admission forms and lotteries?",
         "Yes. Parents apply online, and the school can shortlist, run draws, publish results and collect fees in one system."

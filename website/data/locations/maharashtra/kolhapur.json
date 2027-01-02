@@ -22,7 +22,13 @@
     "Mahadwar Road",
     "Kasba Bawda"
   ],
-  "nearby": ["sangli", "satara", "ratnagiri", "pune", "solapur"],
+  "nearby": [
+    "sangli",
+    "satara",
+    "ratnagiri",
+    "pune",
+    "solapur"
+  ],
   "visit_faq": [
     "Do you work with Kolhapur businesses remotely?",
     "Yes. Kolhapur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or factory visits at key stages."
@@ -78,10 +84,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Kolhapur's schools serve families in Rajarampuri, Shahupuri and Tarabai Park and children from sugar and dairy villages across the district, many arriving by van. Our school software manages admissions, fees, attendance, exams and transport routes, and keeps parents informed in Marathi through an app and SMS.",
+      "angle": "Kolhapur's schools serve families in Rajarampuri, Shahupuri and Tarabai Park and children from sugar and dairy villages across the district, many arriving by van. Our school software manages admissions, fees, attendance, exams and transport routes, and keeps parents informed through an app and SMS.",
       "faq": [
-        "Can notices go in Marathi?",
-        "Yes. Marathi notices are supported."
+        "Can parents get notices on their phones?",
+        "Yes. Notices go through the parent app and by SMS."
       ]
     },
     "academy-management-software": {
@@ -92,7 +98,7 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "Clinics in Kolhapur see patients from the district and from Belagavi and Nipani across the Karnataka border. Our clinic software manages appointments, token queues, patient histories, prescriptions and billing, with SMS reminders in Marathi or Kannada.",
+      "angle": "Clinics in Kolhapur see patients from the district and from Belagavi and Nipani across the Karnataka border. Our clinic software manages appointments, token queues, patient histories, prescriptions and billing, with SMS reminders.",
       "faq": [
         "Can we register patients from Karnataka?",
         "Yes. Any address is supported."
@@ -135,7 +141,10 @@
     },
     "fmcg-retail-software": {
       "angle": "Kolhapur distributors supply kirana shops in the city, Ichalkaranji, Gadhinglaj and villages up to the Karnataka border. Our FMCG software manages stock, salesman orders, schemes and retailer credit, and handles interstate GST for Karnataka retailers.",
-      "faq": ["Can we manage rural routes?", "Yes. Rural beats are supported."]
+      "faq": [
+        "Can we manage rural routes?",
+        "Yes. Rural beats are supported."
+      ]
     },
     "lead-management-software": {
       "angle": "Kolhapur businesses get enquiries from castings buyers, chappal and jaggery retailers, online customers and pilgrims. Our lead management software tags each enquiry by product and source, assigns follow-ups and tracks orders.",

@@ -24,7 +24,12 @@
     "Behat",
     "Nakur"
   ],
-  "nearby": ["meerut", "moradabad", "ghaziabad", "bareilly"],
+  "nearby": [
+    "meerut",
+    "moradabad",
+    "ghaziabad",
+    "bareilly"
+  ],
   "visit_faq": [
     "Do you work with Saharanpur businesses remotely?",
     "Yes. Saharanpur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or workshop visits at key stages."
@@ -80,7 +85,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Saharanpur's schools serve families in the city and in towns like Deoband, Gangoh and Behat, often with long van routes. Our school software manages admissions, fees, attendance, exams and transport routes, and keeps parents informed in Hindi and Urdu through an app and SMS.",
+      "angle": "Saharanpur's schools serve families in the city and in towns like Deoband, Gangoh and Behat, often with long van routes. Our school software manages admissions, fees, attendance, exams and transport routes, and keeps parents informed through an app and SMS.",
       "faq": [
         "Can we manage branches in nearby towns?",
         "Yes. Multiple branches are supported."

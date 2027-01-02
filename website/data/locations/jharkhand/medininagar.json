@@ -25,7 +25,12 @@
     "Patan",
     "Betla"
   ],
-  "nearby": ["ranchi", "hazaribagh", "ramgarh", "bokaro"],
+  "nearby": [
+    "ranchi",
+    "hazaribagh",
+    "ramgarh",
+    "bokaro"
+  ],
   "visit_faq": [
     "Do you work with Medininagar businesses remotely?",
     "Yes. Medininagar projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,10 +86,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Medininagar's schools serve families across Palamu, many of whom send children in from Chainpur, Patan, Hussainabad and Leslieganj, and from Garhwa. Our school software manages admissions, fees, attendance, exams, hostels and van routes, and keeps parents informed by SMS in Hindi, which reaches families without smartphones.",
+      "angle": "Medininagar's schools serve families across Palamu, many of whom send children in from Chainpur, Patan, Hussainabad and Leslieganj, and from Garhwa. Our school software manages admissions, fees, attendance, exams, hostels and van routes, and keeps parents informed by SMS, which reaches families without smartphones.",
       "faq": [
         "Can Medininagar schools reach parents without smartphones?",
-        "Yes. SMS in Hindi reaches every parent, and the app serves those with smartphones."
+        "Yes. SMS works on basic phones, and the app serves parents with smartphones."
       ]
     },
     "academy-management-software": {

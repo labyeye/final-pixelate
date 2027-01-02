@@ -92,7 +92,7 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "Jayarogya Hospital and the medical college make Gwalior the health centre of its region, and many private clinics stand nearby. Mornings bring a rush of outstation patients, afternoons fall quiet. The software spreads appointments, shows the token queue and records advance payments. Hindi instructions and a digital copy help families who lose the paper before the next visit.",
+      "angle": "Jayarogya Hospital and the medical college make Gwalior the health centre of its region, and many private clinics stand nearby. Mornings bring a rush of outstation patients, afternoons fall quiet. The software spreads appointments, shows the token queue and records advance payments. Printed instructions and a digital copy help families who lose the paper before the next visit.",
       "faq": [
         "Can we limit the number of patients per hour?",
         "Yes. Set slots and a limit for each doctor, and keep a few places open for emergencies or people who have travelled far."

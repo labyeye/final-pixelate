@@ -23,7 +23,13 @@
     "Refinery Nagar",
     "Raman Reti"
   ],
-  "nearby": ["agra", "aligarh", "noida", "firozabad", "ghaziabad"],
+  "nearby": [
+    "agra",
+    "aligarh",
+    "noida",
+    "firozabad",
+    "ghaziabad"
+  ],
   "visit_faq": [
     "Do you work with Mathura and Vrindavan businesses remotely?",
     "Yes. Mathura projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects or festival shoots, we plan in-person visits at key stages."
@@ -116,8 +122,8 @@
     "library-management-software": {
       "angle": "Self-study libraries in Mathura serve students preparing for exams, and temple and ashram libraries hold religious texts. Our library software manages seats, shifts, fees and book catalogues.",
       "faq": [
-        "Can we catalogue Sanskrit and Hindi religious texts?",
-        "Yes. Books can be catalogued in any language."
+        "Can we catalogue religious texts by subject?",
+        "Yes. Books can be grouped by subject and author, so a reader's request is quicker to trace."
       ]
     },
     "transport-management-software": {

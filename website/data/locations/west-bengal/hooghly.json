@@ -25,7 +25,12 @@
     "Tarakeswar",
     "Sheoraphuli"
   ],
-  "nearby": ["kolkata", "howrah", "bardhaman", "barasat"],
+  "nearby": [
+    "kolkata",
+    "howrah",
+    "bardhaman",
+    "barasat"
+  ],
   "visit_faq": [
     "Do you work with Hooghly businesses remotely?",
     "Yes. Hooghly projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,10 +86,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Hooghly's schools include some of Bengal's oldest institutions in Chinsurah, Serampore and Chandannagar, and many newer English-medium schools serve commuting families. Our school software manages admissions, fees, attendance, exams, report cards and bus routes, and keeps parents informed in Bengali and English.",
+      "angle": "Hooghly's schools include some of Bengal's oldest institutions in Chinsurah, Serampore and Chandannagar, and many newer English-medium schools serve commuting families. Our school software manages admissions, fees, attendance, exams, report cards and bus routes, and keeps parents informed.",
       "faq": [
-        "Can Hooghly schools share notices in Bengali?",
-        "Yes. Notices and messages can be sent in Bengali."
+        "Can Hooghly schools share notices online?",
+        "Yes. Notices and messages go to parents through the app and SMS."
       ]
     },
     "academy-management-software": {

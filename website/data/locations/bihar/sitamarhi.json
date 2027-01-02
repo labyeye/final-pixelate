@@ -23,7 +23,13 @@
     "Sursand",
     "Sonbarsa"
   ],
-  "nearby": ["sheohar", "muzaffarpur", "madhubani", "darbhanga", "motihari"],
+  "nearby": [
+    "sheohar",
+    "muzaffarpur",
+    "madhubani",
+    "darbhanga",
+    "motihari"
+  ],
   "visit_faq": [
     "Can your team visit Sitamarhi?",
     "Yes. Sitamarhi is close to our Muzaffarpur office, so we can visit for meetings, shoots and training. Most work continues over WhatsApp and video calls."
@@ -95,8 +101,8 @@
     "clinic-management-software": {
       "angle": "Clinics in Sitamarhi treat patients from the district and nearby Nepal. Our clinic software manages appointments, tokens, records, prescriptions and billing, helping clinics reduce waiting time and keep patient histories.",
       "faq": [
-        "Can we print prescriptions in Hindi?",
-        "Yes. Prescriptions can be printed in Hindi or English as you prefer."
+        "Can we print prescriptions from the software?",
+        "Yes. Prescriptions can be printed after the visit, and a copy stays in the patient's record."
       ]
     },
     "gym-management-software": {

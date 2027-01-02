@@ -23,7 +23,13 @@
     "Akkalkot",
     "Barshi"
   ],
-  "nearby": ["pune", "latur", "sangli", "satara", "kolhapur"],
+  "nearby": [
+    "pune",
+    "latur",
+    "sangli",
+    "satara",
+    "kolhapur"
+  ],
   "visit_faq": [
     "Do you work with Solapur businesses remotely?",
     "Yes. Solapur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or factory visits at key stages."
@@ -79,10 +85,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Solapur's schools teach in Marathi, English, Telugu and Kannada media and serve families across the city and district. Our school software manages admissions, fees, attendance, exams, transport and multilingual parent communication.",
+      "angle": "Solapur's schools teach in Marathi, English, Telugu and Kannada media and serve families across the city and district. Our school software manages admissions, fees, attendance, exams, transport and parent communication.",
       "faq": [
-        "Can we send notices in Telugu and Marathi?",
-        "Yes. Multilingual notices are supported."
+        "Can sections of different mediums be managed together?",
+        "Yes. Each section has its own timetable, attendance and exams, while the office works from one student record."
       ]
     },
     "academy-management-software": {
@@ -93,7 +99,7 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "Solapur clinics serve patients from the district and nearby Karnataka, including textile workers. Our clinic software manages appointments, records, prescriptions and billing, and sends SMS reminders in local languages.",
+      "angle": "Solapur clinics serve patients from the district and nearby Karnataka, including textile workers. Our clinic software manages appointments, records, prescriptions and billing, and sends SMS reminders.",
       "faq": [
         "Can we register patients from Karnataka?",
         "Yes. Any address is supported."

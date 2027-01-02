@@ -24,7 +24,12 @@
     "Sirsia",
     "Tower Chowk"
   ],
-  "nearby": ["dhanbad", "deoghar", "hazaribagh", "bokaro"],
+  "nearby": [
+    "dhanbad",
+    "deoghar",
+    "hazaribagh",
+    "bokaro"
+  ],
   "visit_faq": [
     "Do you work with Giridih businesses remotely?",
     "Yes. Giridih projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
@@ -80,10 +85,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Giridih's schools serve families in the town and children from Bengabad, Jamua, Dumri and Pirtand, and many families of steel and coal workers. Parents increasingly expect online fee payment and quick updates. Our school software manages admissions, fees, attendance, exams and van routes over rural roads, and keeps parents informed through an app and SMS in Hindi.",
+      "angle": "Giridih's schools serve families in the town and children from Bengabad, Jamua, Dumri and Pirtand, and many families of steel and coal workers. Parents increasingly expect online fee payment and quick updates. Our school software manages admissions, fees, attendance, exams and van routes over rural roads, and keeps parents informed through an app and SMS.",
       "faq": [
         "Can Giridih schools send updates to parents in villages?",
-        "Yes. SMS in Hindi reaches parents without smartphones, and the app serves those who have them."
+        "Yes. SMS reaches parents without smartphones, and the app serves those who have them."
       ]
     },
     "academy-management-software": {

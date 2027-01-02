@@ -25,7 +25,12 @@
     "Ranaghat",
     "Fulia"
   ],
-  "nearby": ["barasat", "bardhaman", "kolkata", "hooghly"],
+  "nearby": [
+    "barasat",
+    "bardhaman",
+    "kolkata",
+    "hooghly"
+  ],
   "visit_faq": [
     "Do you work with Krishnanagar businesses remotely?",
     "Yes. Krishnanagar projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,10 +86,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Krishnanagar's schools include historic institutions such as Krishnagar Collegiate School and many newer schools serving Nadia's towns and villages. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed in Bengali by app and SMS.",
+      "angle": "Krishnanagar's schools include historic institutions such as Krishnagar Collegiate School and many newer schools serving Nadia's towns and villages. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by app and SMS.",
       "faq": [
-        "Can Krishnanagar schools use Bengali SMS?",
-        "Yes. Messages go in Bengali."
+        "Can Krishnanagar schools send SMS alerts?",
+        "Yes. Attendance, fee and exam alerts can go by SMS as well as through the app."
       ]
     },
     "academy-management-software": {

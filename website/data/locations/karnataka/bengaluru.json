@@ -85,7 +85,7 @@
       ]
     },
     "attendance-management-software": {
-      "angle": "Traffic makes fixed office hours unrealistic for much of Bengaluru. Companies work with flexible windows, home days and client visits, while Peenya factories still run strict shifts. The software supports both kinds of policy, records hours without constant tracking, and gives managers exceptions only. Kannada labels are available for shop-floor and housekeeping staff.",
+      "angle": "Traffic makes fixed office hours unrealistic for much of Bengaluru. Companies work with flexible windows, home days and client visits, while Peenya factories still run strict shifts. The software supports both kinds of policy, records hours without constant tracking, and gives managers exceptions only. A supervisor can mark attendance for shop-floor and housekeeping staff who do not use the app.",
       "faq": [
         "Does it support flexible working hours?",
         "Yes. You can require a total number of hours with a core window in place of a fixed start time, and the report shows shortfall over the week or month."
@@ -134,10 +134,10 @@
       ]
     },
     "library-management-software": {
-      "angle": "Study rooms in Vijayanagar, Jayanagar and RT Nagar fill with students preparing for KPSC, UPSC, banking and medical exams. The software handles seats by shift, renewals, lockers and entry by QR. College libraries can use the other side of the product, with catalogue, issue, return and fine records, and search that works for both Kannada and English titles.",
+      "angle": "Study rooms in Vijayanagar, Jayanagar and RT Nagar fill with students preparing for KPSC, UPSC, banking and medical exams. The software handles seats by shift, renewals, lockers and entry by QR. College libraries can use the other side of the product, with catalogue, issue, return and fine records, and search by title or author.",
       "faq": [
-        "Can it catalogue Kannada books?",
-        "Yes. Titles and authors can be stored in Kannada script with an English spelling too, so staff and students can search either way."
+        "Can students check whether a book is available?",
+        "Staff can search by title or author and see at once whether a copy is on the shelf or issued, and when it is due back."
       ]
     },
     "school-management-software": {

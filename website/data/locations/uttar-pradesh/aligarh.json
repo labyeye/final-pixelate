@@ -23,7 +23,13 @@
     "Centre Point",
     "Achal Taal"
   ],
-  "nearby": ["agra", "mathura", "bareilly", "noida", "moradabad"],
+  "nearby": [
+    "agra",
+    "mathura",
+    "bareilly",
+    "noida",
+    "moradabad"
+  ],
   "visit_faq": [
     "Do you work with Aligarh businesses remotely?",
     "Yes. Aligarh projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or factory visits at key stages."
@@ -81,8 +87,8 @@
     "school-management-software": {
       "angle": "Aligarh's schools serve families in the city, AMU staff and surrounding villages. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
       "faq": [
-        "Can parents receive notices in Hindi and Urdu?",
-        "Yes. Notices can be sent in Hindi, Urdu or English."
+        "Can parents receive notices on their phones?",
+        "Yes. Notices can be sent through the parent app or by SMS."
       ]
     },
     "academy-management-software": {
@@ -114,10 +120,10 @@
       ]
     },
     "library-management-software": {
-      "angle": "Reading halls around AMU and in Civil Lines serve students preparing for AMU entrances, UPSC, UPSSSC and banking exams. Our library software manages seats by shift, fees, entry and book issue, and catalogues Hindi, Urdu and English books.",
+      "angle": "Reading halls around AMU and in Civil Lines serve students preparing for AMU entrances, UPSC, UPSSSC and banking exams. Our library software manages seats by shift, fees, entry, book issue and the catalogue.",
       "faq": [
-        "Can we catalogue Urdu books?",
-        "Yes. Books can be catalogued in any language."
+        "Can we issue books as well as manage seats?",
+        "Yes. Book issue, return and due dates run alongside seats and fees."
       ]
     },
     "transport-management-software": {

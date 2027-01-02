@@ -25,7 +25,12 @@
     "Katwa",
     "Kalna"
   ],
-  "nearby": ["durgapur", "asansol", "hooghly", "bankura"],
+  "nearby": [
+    "durgapur",
+    "asansol",
+    "hooghly",
+    "bankura"
+  ],
   "visit_faq": [
     "Do you work with Bardhaman businesses remotely?",
     "Yes. Bardhaman projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,10 +86,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Bardhaman's schools serve the town and villages across a large agricultural district, from Memari to Guskara, and many students travel daily by bus or van. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by SMS in Bengali, which reaches families without smartphones.",
+      "angle": "Bardhaman's schools serve the town and villages across a large agricultural district, from Memari to Guskara, and many students travel daily by bus or van. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by SMS, which reaches families without smartphones.",
       "faq": [
         "Can Bardhaman schools reach parents in villages?",
-        "Yes. Bengali SMS reaches every parent."
+        "Yes. SMS reaches parents who do not have a smartphone."
       ]
     },
     "academy-management-software": {

@@ -25,7 +25,12 @@
     "Durgapur Barrage",
     "Angadpur"
   ],
-  "nearby": ["asansol", "bardhaman", "bankura", "kolkata"],
+  "nearby": [
+    "asansol",
+    "bardhaman",
+    "bankura",
+    "kolkata"
+  ],
   "visit_faq": [
     "Do you work with Durgapur businesses remotely?",
     "Yes. Durgapur projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,7 +86,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Durgapur's schools serve families of steel plant and power employees, engineers, doctors and traders across the townships and City Centre. Parents expect efficient admissions and updates. Our school software manages admissions, fees, attendance, exams, report cards and buses, and keeps parents informed in Bengali and English.",
+      "angle": "Durgapur's schools serve families of steel plant and power employees, engineers, doctors and traders across the townships and City Centre. Parents expect efficient admissions and updates. Our school software manages admissions, fees, attendance, exams, report cards and buses, and keeps parents informed.",
       "faq": [
         "Can Durgapur schools share report cards online?",
         "Yes. Report cards and attendance go to parents through the app."

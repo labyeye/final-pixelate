@@ -28,6 +28,17 @@ def page_path(state, city, kind, slug):
     return os.path.join(ROOT, "locations", state, city, kind, f"{slug}-in-{city}.html")
 
 
+_noindex = {}
+
+
+def is_noindex(path):
+    if path not in _noindex:
+        with open(path, encoding="utf-8") as fh:
+            head = fh.read().split("</head>", 1)[0]
+        _noindex[path] = any("noindex" in m for m in re.findall(r"<meta[^>]*>", head) if "robots" in m)
+    return _noindex[path]
+
+
 def build(state, city, data, kind, slug, old_block, names):
     p = data["pages"][slug]
     cname = data["name"]
@@ -40,7 +51,13 @@ def build(state, city, data, kind, slug, old_block, names):
 
     nearby = []
     for n in data["nearby"]:
-        if os.path.exists(page_path(state, n, kind, slug)):
+        target = page_path(state, n, kind, slug)
+        if not os.path.exists(target):
+            continue
+        # indexable pages name, but do not link to, sibling pages kept out of search
+        if is_noindex(target) and not is_noindex(page_path(state, city, kind, slug)):
+            nearby.append(f"<li>{esc(names[n])}</li>")
+        else:
             nearby.append(
                 f'<li><a href="{SITE}/locations/{state}/{n}/{kind}/{slug}-in-{n}.html">{esc(names[n])}</a></li>')
 

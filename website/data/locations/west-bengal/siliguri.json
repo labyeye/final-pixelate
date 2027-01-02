@@ -26,7 +26,12 @@
     "Salugara",
     "Dagapur"
   ],
-  "nearby": ["jalpaiguri", "malda", "kolkata", "krishnanagar"],
+  "nearby": [
+    "jalpaiguri",
+    "malda",
+    "kolkata",
+    "krishnanagar"
+  ],
   "visit_faq": [
     "Do you work with Siliguri businesses remotely?",
     "Yes. Siliguri projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -82,7 +87,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Siliguri's schools serve local families, traders' children and students from the hills, Dooars and Sikkim, many in hostels. Our school software manages admissions, hostels, fees, attendance, exams and buses, and keeps parents informed in Bengali, Hindi and English.",
+      "angle": "Siliguri's schools serve local families, traders' children and students from the hills, Dooars and Sikkim, many in hostels. Our school software manages admissions, hostels, fees, attendance, exams and buses, and keeps parents informed.",
       "faq": [
         "Can Siliguri schools manage hostel students from the hills?",
         "Yes. Hostels, attendance, fees and parent updates are managed together."

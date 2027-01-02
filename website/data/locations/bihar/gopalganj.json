@@ -23,7 +23,13 @@
     "Station Road",
     "Mauni Baba Chowk"
   ],
-  "nearby": ["siwan", "bettiah", "chhapra", "motihari", "muzaffarpur"],
+  "nearby": [
+    "siwan",
+    "bettiah",
+    "chhapra",
+    "motihari",
+    "muzaffarpur"
+  ],
   "visit_faq": [
     "Can your team visit Gopalganj?",
     "Yes. We can visit Gopalganj for meetings, shoots and training when needed. Most updates and reviews happen over WhatsApp and video calls."
@@ -81,8 +87,8 @@
     "school-management-software": {
       "angle": "Private schools in Gopalganj serve students from the town and surrounding villages, many with parents working away from home. Our school software manages admissions, fees, attendance, exams and transport, and lets parents check updates and pay fees from anywhere.",
       "faq": [
-        "Can the school share notices in Hindi with parents?",
-        "Yes. Notices, homework and results can be sent in Hindi through the parent app or SMS."
+        "Can the school share notices with parents by phone?",
+        "Yes. Notices, homework and results can be sent through the parent app or SMS."
       ]
     },
     "academy-management-software": {

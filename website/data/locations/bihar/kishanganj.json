@@ -23,7 +23,11 @@
     "Terhagachh",
     "Line Mohalla"
   ],
-  "nearby": ["purnia", "araria", "katihar"],
+  "nearby": [
+    "purnia",
+    "araria",
+    "katihar"
+  ],
   "visit_faq": [
     "Can your team visit Kishanganj?",
     "Yes. We can visit Kishanganj for meetings, shoots and training when needed, including tea garden visits. Ongoing work runs over WhatsApp and video calls."
@@ -79,7 +83,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Kishanganj has many schools and madrasas, often teaching in more than one language and medium. Our school software manages admissions, fees, attendance, exams and transport, and can send notices to parents in Hindi, Urdu or Bangla.",
+      "angle": "Kishanganj has many schools and madrasas, often teaching in more than one language and medium. Our school software manages admissions, fees, attendance, exams and transport, and can send notices to parents by app and SMS.",
       "faq": [
         "Can a madrasa use the school software?",
         "Yes. Classes, subjects and exam patterns can be configured for madrasas as well as regular schools."
@@ -114,10 +118,10 @@
       ]
     },
     "library-management-software": {
-      "angle": "Reading halls in Kishanganj serve students preparing for competitive and university exams, often studying in several languages. Our library software manages seats, shifts, fees, attendance and multilingual book catalogues.",
+      "angle": "Reading halls in Kishanganj serve students preparing for competitive and university exams, often studying in several languages. Our library software manages seats, shifts, fees, attendance and book catalogues.",
       "faq": [
-        "Can we catalogue books in Urdu and Bangla?",
-        "Yes. Books can be catalogued and searched in multiple languages."
+        "Can we manage seats and books together?",
+        "Yes. Seats, shifts, fees and book issue are kept in one system, so each member has a single record."
       ]
     },
     "transport-management-software": {

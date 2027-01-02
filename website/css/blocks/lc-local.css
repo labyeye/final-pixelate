@@ -159,4 +159,4 @@
 }
 
 /* nearby-city links: chip style sits on the link only */
-.lc .lc-links li{padding:0;border:0;background:none}
+.lc .lc-links li:has(> a){padding:0;border:0;background:none}

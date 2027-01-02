@@ -21,7 +21,13 @@
     "Ghatkusumbha",
     "Shekhopur Sarai"
   ],
-  "nearby": ["lakhisarai", "bihar-sharif", "nawada", "jamui", "munger"],
+  "nearby": [
+    "lakhisarai",
+    "bihar-sharif",
+    "nawada",
+    "jamui",
+    "munger"
+  ],
   "visit_faq": [
     "Can your team visit Sheikhpura?",
     "Yes. We can visit Sheikhpura for meetings, shoots and training when needed. Most work continues over WhatsApp and video calls."
@@ -77,7 +83,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Private schools in Sheikhpura and Barbigha draw children from villages around the quarry belt and the farming plains, and many parents work on crushers or in other states. Our school software handles admissions, fee instalments, attendance, exams and van routes, and sends SMS updates in Hindi that reach even basic phones, so a parent working a crusher shift still knows about a test or a holiday.",
+      "angle": "Private schools in Sheikhpura and Barbigha draw children from villages around the quarry belt and the farming plains, and many parents work on crushers or in other states. Our school software handles admissions, fee instalments, attendance, exams and van routes, and sends SMS updates that reach even basic phones, so a parent working a crusher shift still knows about a test or a holiday.",
       "faq": [
         "Is the software suitable for small schools?",
         "Yes. Pricing scales with student numbers."

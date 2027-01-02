@@ -23,7 +23,13 @@
     "Vita",
     "Sangli-Miraj Road"
   ],
-  "nearby": ["kolhapur", "satara", "solapur", "ratnagiri", "pune"],
+  "nearby": [
+    "kolhapur",
+    "satara",
+    "solapur",
+    "ratnagiri",
+    "pune"
+  ],
   "visit_faq": [
     "Do you work with Sangli businesses remotely?",
     "Yes. Sangli projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or visits at key stages."
@@ -93,7 +99,7 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "Miraj has been a medical centre for more than a century, and clinics in Sangli and Miraj see patients from southern Maharashtra and northern Karnataka. Our clinic software manages appointments, token queues, patient histories, prescriptions and billing, with SMS reminders in Marathi and Kannada.",
+      "angle": "Miraj has been a medical centre for more than a century, and clinics in Sangli and Miraj see patients from southern Maharashtra and northern Karnataka. Our clinic software manages appointments, token queues, patient histories, prescriptions and billing, with SMS reminders.",
       "faq": [
         "Can patients from Karnataka book in advance?",
         "Yes. Online and phone bookings are supported."
@@ -115,7 +121,10 @@
     },
     "library-management-software": {
       "angle": "Reading halls in Sangli and Miraj serve students preparing for MPSC, banking and medical entrance exams. Our library software manages seats by shift, monthly fees by UPI, entry records and book issue, and sends automatic fee reminders.",
-      "faq": ["Can we accept online payments?", "Yes. UPI is supported."]
+      "faq": [
+        "Can we accept online payments?",
+        "Yes. UPI is supported."
+      ]
     },
     "transport-management-software": {
       "angle": "Sangli transporters carry turmeric to markets across India, raisins from Tasgaon cold storages, and sugar from cooperative factories. Our transport software records consignments, trips, fuel, tolls and freight dues, and tracks raisin and turmeric shipments by buyer.",
@@ -133,7 +142,10 @@
     },
     "fmcg-retail-software": {
       "angle": "Sangli distributors supply kirana shops in Sangli, Miraj, Islampur, Tasgaon and border villages towards Karnataka. Our FMCG software manages stock, salesman orders, schemes and retailer credit, and applies interstate GST for Karnataka retailers.",
-      "faq": ["Can we manage rural beats?", "Yes. Rural routes are supported."]
+      "faq": [
+        "Can we manage rural beats?",
+        "Yes. Rural routes are supported."
+      ]
     },
     "lead-management-software": {
       "angle": "Sangli businesses get enquiries from turmeric and raisin buyers across India, patients seeking Miraj hospitals, and musicians worldwide looking for Miraj sitars and tanpuras. Our lead management software tags each enquiry by type and country, assigns it and tracks follow-ups to orders or appointments.",

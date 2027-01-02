@@ -25,7 +25,12 @@
     "Mukutmanipur",
     "Panchmura"
   ],
-  "nearby": ["durgapur", "bardhaman", "medinipur", "asansol"],
+  "nearby": [
+    "durgapur",
+    "bardhaman",
+    "medinipur",
+    "asansol"
+  ],
   "visit_faq": [
     "Do you work with Bankura businesses remotely?",
     "Yes. Bankura projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,10 +86,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Bankura's schools serve the town and villages across a large district, from Bishnupur to Khatra, many teaching in Bengali medium. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by Bengali SMS, which reaches families without smartphones.",
+      "angle": "Bankura's schools serve the town and villages across a large district, from Bishnupur to Khatra, many teaching in Bengali medium. Our school software manages admissions, fees, attendance, exams and transport, and keeps parents informed by SMS, which reaches families without smartphones.",
       "faq": [
-        "Can Bankura schools send Bengali SMS?",
-        "Yes. Messages go in Bengali."
+        "Can Bankura schools send SMS to parents?",
+        "Yes. SMS works on basic phones, which helps families without smartphones."
       ]
     },
     "academy-management-software": {

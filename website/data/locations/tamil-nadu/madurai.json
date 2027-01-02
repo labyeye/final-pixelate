@@ -85,21 +85,21 @@
       ]
     },
     "attendance-management-software": {
-      "angle": "Restaurants open until two, hospitals never close and market work begins at three. Madurai businesses need shifts that cross midnight without breaking the day's total. The software does that, and adds weekly offs, advances and replacement staff. Tamil check-in screens with a photo help teams where several people share names or do not use email.",
+      "angle": "Restaurants open until two, hospitals never close and market work begins at three. Madurai businesses need shifts that cross midnight without breaking the day's total. The software does that, and adds weekly offs, advances and replacement staff. Check-in with a photo helps teams where several people share names or do not use email.",
       "faq": [
         "What if a shift ends at two in the morning?",
         "It counts as part of the day on which the shift began. The hours, overtime and next rest period are then calculated correctly."
       ]
     },
     "clinic-management-software": {
-      "angle": "Eye, dental and general clinics around KK Nagar and Goripalayam treat people who set off from their village before sunrise. Predictable tokens make the day bearable. The software handles camp registrations as well as regular patients, keeps Tamil instructions clear and marks who needs a second visit, so a screening camp leads to actual treatment.",
+      "angle": "Eye, dental and general clinics around KK Nagar and Goripalayam treat people who set off from their village before sunrise. Predictable tokens make the day bearable. The software handles camp registrations as well as regular patients, keeps instructions clear and marks who needs a second visit, so a screening camp leads to actual treatment.",
       "faq": [
         "Can we register patients at a health camp offline?",
         "Yes. Staff can enter basic details on a tablet or phone, and the records sync to the clinic once an internet connection is available."
       ]
     },
     "gym-management-software": {
-      "angle": "Madurai's gyms open early, close late and keep a traditional respect for strength, with silambam and wrestling still practised nearby. Members may work in shops until ten. The software supports late batches, short fees and Tamil messages, and gives the owner a list of dues and irregular members without requiring a full-time receptionist.",
+      "angle": "Madurai's gyms open early, close late and keep a traditional respect for strength, with silambam and wrestling still practised nearby. Members may work in shops until ten. The software supports late batches, short-term fees and reminder messages, and gives the owner a list of dues and irregular members without requiring a full-time receptionist.",
       "faq": [
         "Can a small gym use it without a receptionist?",
         "Yes. Members can scan to enter, pay by link and receive reminders, while the trainer handles new joiners from a phone."

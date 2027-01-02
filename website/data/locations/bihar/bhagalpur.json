@@ -23,7 +23,14 @@
     "Mirjanhat",
     "Sabour"
   ],
-  "nearby": ["banka", "munger", "khagaria", "katihar", "purnia", "lakhisarai"],
+  "nearby": [
+    "banka",
+    "munger",
+    "khagaria",
+    "katihar",
+    "purnia",
+    "lakhisarai"
+  ],
   "visit_faq": [
     "Can your team visit our unit or shop in Bhagalpur?",
     "Yes. We travel to Bhagalpur for project kick-offs, product shoots and training when needed. Most design reviews and updates are handled over video calls and WhatsApp, so work keeps moving between visits."
@@ -79,7 +86,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Bhagalpur has many established schools and new private schools serving families from the city and surrounding blocks such as Sabour, Nathnagar and Kahalgaon. Our school software manages admissions, fees, attendance, timetables, exams, transport and parent updates in Hindi and English, so school offices can serve more parents with less paperwork.",
+      "angle": "Bhagalpur has many established schools and new private schools serving families from the city and surrounding blocks such as Sabour, Nathnagar and Kahalgaon. Our school software manages admissions, fees, attendance, timetables, exams, transport and parent updates, so school offices can serve more parents with less paperwork.",
       "faq": [
         "Can the software send exam results to parents in Bhagalpur?",
         "Yes. Report cards can be shared through the parent app or a link on WhatsApp as soon as marks are approved."

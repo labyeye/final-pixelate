@@ -24,7 +24,12 @@
     "Prem Nagar",
     "Cantt"
   ],
-  "nearby": ["moradabad", "lucknow", "aligarh", "saharanpur"],
+  "nearby": [
+    "moradabad",
+    "lucknow",
+    "aligarh",
+    "saharanpur"
+  ],
   "visit_faq": [
     "Do you work with Bareilly businesses remotely?",
     "Yes. Bareilly projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -82,8 +87,8 @@
     "school-management-software": {
       "angle": "Bareilly's schools serve families in the city, the cantonment and surrounding districts. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
       "faq": [
-        "Can we send notices in Hindi and Urdu?",
-        "Yes. Multilingual notices are supported."
+        "Can we send notices to one class only?",
+        "Yes. Select the class or section, and the notice goes to those parents."
       ]
     },
     "academy-management-software": {

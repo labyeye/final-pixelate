@@ -25,7 +25,12 @@
     "Manoharpur",
     "Kiriburu"
   ],
-  "nearby": ["jamshedpur", "ranchi", "bokaro", "ramgarh"],
+  "nearby": [
+    "jamshedpur",
+    "ranchi",
+    "bokaro",
+    "ramgarh"
+  ],
   "visit_faq": [
     "Do you work with Chaibasa businesses remotely?",
     "Yes. Chaibasa projects mostly run over video calls, WhatsApp and shared dashboards from our Muzaffarpur office, which is a short trip from Jharkhand. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,7 +86,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Chaibasa's schools serve families of government staff, railway employees in Chakradharpur, mine workers in Noamundi and Kiriburu, and tribal communities across West Singhbhum, with many residential students. Our school software manages admissions, hostels, fees, attendance, exams and transport, and informs parents by SMS in Hindi.",
+      "angle": "Chaibasa's schools serve families of government staff, railway employees in Chakradharpur, mine workers in Noamundi and Kiriburu, and tribal communities across West Singhbhum, with many residential students. Our school software manages admissions, hostels, fees, attendance, exams and transport, and informs parents by SMS.",
       "faq": [
         "Can Chaibasa residential schools manage hostels?",
         "Yes. Hostels, attendance, fees and parent updates are managed together."

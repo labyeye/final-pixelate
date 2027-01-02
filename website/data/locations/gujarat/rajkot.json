@@ -92,10 +92,10 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "Rajkot treats patients from all over Saurashtra, many from farming villages who come on market days. Clinics on Yagnik Road and around Raiya Road see sudden crowds on those mornings. The software gives tokens by phone, keeps Gujarati prescriptions readable, and tracks unpaid balances politely for families who settle after the crop is sold.",
+      "angle": "Rajkot treats patients from all over Saurashtra, many from farming villages who come on market days. Clinics on Yagnik Road and around Raiya Road see sudden crowds on those mornings. The software gives tokens by phone, prints readable prescriptions, and tracks unpaid balances politely for families who settle after the crop is sold.",
       "faq": [
-        "Can prescriptions be printed in Gujarati?",
-        "Yes. Dosage instructions can print in Gujarati while medicine names stay in English, which helps elderly patients take them correctly."
+        "Can a patient get a copy of an old prescription?",
+        "Yes. Earlier prescriptions stay in the patient's record and can be printed again when the family returns."
       ]
     },
     "gym-management-software": {

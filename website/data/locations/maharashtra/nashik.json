@@ -23,7 +23,12 @@
     "Dindori",
     "Lasalgaon"
   ],
-  "nearby": ["mumbai", "pune", "aurangabad", "jalgaon"],
+  "nearby": [
+    "mumbai",
+    "pune",
+    "aurangabad",
+    "jalgaon"
+  ],
   "visit_faq": [
     "Do you work with Nashik businesses remotely?",
     "Yes. Nashik projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings, vineyard or factory visits at key stages."
@@ -79,10 +84,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Nashik's schools serve families across the city and nearby towns. Our school software manages admissions, fees, attendance, exams, transport and parent apps in Marathi and English.",
+      "angle": "Nashik's schools serve families across the city and nearby towns. Our school software manages admissions, fees, attendance, exams, transport and parent apps.",
       "faq": [
-        "Can notices be sent in Marathi?",
-        "Yes. Notices and messages can be sent in Marathi."
+        "Can parents see attendance and fees in the app?",
+        "Yes. Attendance, fees, homework and notices are available in the parent app."
       ]
     },
     "academy-management-software": {
@@ -95,8 +100,8 @@
     "clinic-management-software": {
       "angle": "Nashik clinics serve patients from the city and surrounding rural districts. Our clinic software manages appointments, records, prescriptions, lab orders and billing.",
       "faq": [
-        "Can patients receive reminders in Marathi?",
-        "Yes. SMS reminders can be sent in Marathi."
+        "Can patients receive appointment reminders?",
+        "Yes. SMS reminders can be sent before the visit."
       ]
     },
     "gym-management-software": {

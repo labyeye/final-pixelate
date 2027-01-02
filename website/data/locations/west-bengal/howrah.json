@@ -25,7 +25,12 @@
     "Dhulagarh",
     "Mangalahat"
   ],
-  "nearby": ["kolkata", "hooghly", "barasat", "kharagpur"],
+  "nearby": [
+    "kolkata",
+    "hooghly",
+    "barasat",
+    "kharagpur"
+  ],
   "visit_faq": [
     "Do you work with Howrah businesses remotely?",
     "Yes. Howrah projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,7 +86,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Howrah's schools serve families in Shibpur, Bally, Liluah, Santragachi and Domjur, and many parents commute to Kolkata for work and want updates on their phones. Our school software manages admissions, fees, attendance, exams, report cards and bus routes, and keeps parents informed in Bengali and English.",
+      "angle": "Howrah's schools serve families in Shibpur, Bally, Liluah, Santragachi and Domjur, and many parents commute to Kolkata for work and want updates on their phones. Our school software manages admissions, fees, attendance, exams, report cards and bus routes, and keeps parents informed.",
       "faq": [
         "Can Howrah schools share updates with working parents?",
         "Yes. Attendance, homework, fees and notices go to parents through the app."

@@ -23,7 +23,13 @@
     "Degloor",
     "Bhokar"
   ],
-  "nearby": ["latur", "aurangabad", "akola", "amravati", "nagpur"],
+  "nearby": [
+    "latur",
+    "aurangabad",
+    "akola",
+    "amravati",
+    "nagpur"
+  ],
   "visit_faq": [
     "Do you work with Nanded businesses remotely?",
     "Yes. Nanded projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -79,10 +85,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Nanded's schools teach in Marathi, English, Urdu and Punjabi media and serve families across the city, the gurudwara area and the district towards the Telangana border. Our school software manages admissions, fees, attendance, exams, transport and multilingual parent communication.",
+      "angle": "Nanded's schools teach in Marathi, English, Urdu and Punjabi media and serve families across the city, the gurudwara area and the district towards the Telangana border. Our school software manages admissions, fees, attendance, exams, transport and parent communication.",
       "faq": [
-        "Can notices go in multiple languages?",
-        "Yes. Multilingual notices are supported."
+        "Can we send a notice to only some classes?",
+        "Yes. Choose the class or section, and only those parents receive the notice."
       ]
     },
     "academy-management-software": {

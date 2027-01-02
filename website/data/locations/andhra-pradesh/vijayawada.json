@@ -92,7 +92,7 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "Patients come to Vijayawada from across the Krishna and Guntur districts, often for one day, carrying old files. Clinics in Governorpet and Suryaraopet do better when the visit, tests and review are planned for the same trip. The software holds past prescriptions, queues patients by token, and sends Telugu reminders so follow-ups are not missed after the family returns home.",
+      "angle": "Patients come to Vijayawada from across the Krishna and Guntur districts, often for one day, carrying old files. Clinics in Governorpet and Suryaraopet do better when the visit, tests and review are planned for the same trip. The software holds past prescriptions, queues patients by token, and sends reminders so follow-ups are not missed after the family returns home.",
       "faq": [
         "Can out-of-town patients be booked for tests and review on one day?",
         "Yes. The front desk can book the consultation, lab slot and review together, and the patient receives the timings in a single message."

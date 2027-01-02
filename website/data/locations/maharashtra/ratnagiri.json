@@ -22,7 +22,13 @@
     "Guhagar",
     "Ratnagiri MIDC"
   ],
-  "nearby": ["kolhapur", "satara", "mumbai", "sangli", "pune"],
+  "nearby": [
+    "kolhapur",
+    "satara",
+    "mumbai",
+    "sangli",
+    "pune"
+  ],
   "visit_faq": [
     "Do you work with Ratnagiri businesses remotely?",
     "Yes. Ratnagiri projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects or mango season shoots, we plan in-person visits at key stages."
@@ -92,7 +98,7 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "Clinics in Ratnagiri treat patients from a long coastal district where travel to larger hospitals in Kolhapur or Mumbai is difficult. Our clinic software keeps patient histories, prescriptions and bills, sends SMS follow-up reminders in Marathi and helps doctors manage busy OPDs during tourist season.",
+      "angle": "Clinics in Ratnagiri treat patients from a long coastal district where travel to larger hospitals in Kolhapur or Mumbai is difficult. Our clinic software keeps patient histories, prescriptions and bills, sends SMS follow-up reminders and helps doctors manage busy OPDs during tourist season.",
       "faq": [
         "Can patients book appointments by phone?",
         "Yes. Phone bookings with SMS confirmations are supported."
@@ -107,7 +113,10 @@
     },
     "hotel-management-software": {
       "angle": "Ratnagiri's resorts, beach cottages and homestays in Ganpatipule, Guhagar and Dapoli fill up on weekends, Ganeshotsav and summer holidays, and many guests arrive on the Konkan Railway from Mumbai. Our hotel software syncs rooms with OTAs, handles direct bookings, packages with Konkani meals, billing and housekeeping, so owners stop managing bookings in a notebook.",
-      "faq": ["Can we sync with OTAs?", "Yes. Channel management is supported."]
+      "faq": [
+        "Can we sync with OTAs?",
+        "Yes. Channel management is supported."
+      ]
     },
     "library-management-software": {
       "angle": "Reading halls in Ratnagiri, Chiplun and Khed let Konkan students prepare for MPSC, police, banking and Konkan Railway exams without moving to Pune. Our library software manages seats by shift, monthly fees by UPI, entry and exit records and book issue, and sends fee reminders automatically, so a hall owner can run several branches from one phone.",

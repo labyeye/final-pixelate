@@ -25,7 +25,12 @@
     "Habra",
     "Bamangachi"
   ],
-  "nearby": ["kolkata", "krishnanagar", "howrah", "hooghly"],
+  "nearby": [
+    "kolkata",
+    "krishnanagar",
+    "howrah",
+    "hooghly"
+  ],
   "visit_faq": [
     "Do you work with Barasat businesses remotely?",
     "Yes. Barasat projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,7 +86,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Barasat's schools serve families across Madhyamgram, Duttapukur and Habra, where many parents commute to Kolkata and want updates without visiting the school. Our school software manages admissions, fees, attendance, exams, report cards and bus routes along Jessore Road, and keeps parents informed through an app and SMS in Bengali.",
+      "angle": "Barasat's schools serve families across Madhyamgram, Duttapukur and Habra, where many parents commute to Kolkata and want updates without visiting the school. Our school software manages admissions, fees, attendance, exams, report cards and bus routes along Jessore Road, and keeps parents informed through an app and SMS.",
       "faq": [
         "Can Barasat schools send updates to commuting parents?",
         "Yes. Parents get attendance, homework, fees and notices on their phones."

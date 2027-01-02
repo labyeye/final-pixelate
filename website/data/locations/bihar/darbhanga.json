@@ -123,8 +123,8 @@
     "library-management-software": {
       "angle": "Darbhanga's university-town character means many students rely on self-study libraries to prepare for exams. Our library software manages seats, shifts, membership fees, attendance and book lending, so library owners can run multiple halls and avoid disputes over seats and payments.",
       "faq": [
-        "Can the software handle Sanskrit and regional language book catalogues?",
-        "Yes. Books can be catalogued with titles in Hindi, Sanskrit or other languages, and searched by title, author or subject."
+        "How can readers find a book in the catalogue?",
+        "Books are listed by title, author and subject, so staff can search for a copy and see whether it is issued."
       ]
     },
     "transport-management-software": {

@@ -25,7 +25,12 @@
     "Bhabanipur",
     "Haldia Port"
   ],
-  "nearby": ["medinipur", "kharagpur", "kolkata", "howrah"],
+  "nearby": [
+    "medinipur",
+    "kharagpur",
+    "kolkata",
+    "howrah"
+  ],
   "visit_faq": [
     "Do you work with Haldia businesses remotely?",
     "Yes. Haldia projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,7 +86,7 @@
       ]
     },
     "school-management-software": {
-      "angle": "Haldia's schools serve families of port, refinery and petrochemical employees, contractors and local residents, many of whom transfer in from other states. Our school software manages admissions, transfers, fees, attendance, exams and buses across the township, and keeps parents informed in Bengali and English.",
+      "angle": "Haldia's schools serve families of port, refinery and petrochemical employees, contractors and local residents, many of whom transfer in from other states. Our school software manages admissions, transfers, fees, attendance, exams and buses across the township, and keeps parents informed.",
       "faq": [
         "Can Haldia schools manage transfer admissions?",
         "Yes. Mid-year admissions and transfer certificates are handled easily."

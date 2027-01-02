@@ -25,7 +25,12 @@
     "Barakar",
     "Chelidanga"
   ],
-  "nearby": ["durgapur", "bardhaman", "bankura", "kolkata"],
+  "nearby": [
+    "durgapur",
+    "bardhaman",
+    "bankura",
+    "kolkata"
+  ],
   "visit_faq": [
     "Do you work with Asansol businesses remotely?",
     "Yes. Asansol projects mostly run over video calls, WhatsApp and shared dashboards. For larger projects we plan in-person meetings or shoots at key stages."
@@ -81,10 +86,10 @@
       ]
     },
     "school-management-software": {
-      "angle": "Asansol's schools serve families of ECL, IISCO and railway employees, traders and families across Raniganj, Kulti and Jamuria, teaching in Bengali, Hindi and English media. Our school software manages admissions, fees, attendance, exams and buses, and keeps parents informed in their language.",
+      "angle": "Asansol's schools serve families of ECL, IISCO and railway employees, traders and families across Raniganj, Kulti and Jamuria, teaching in Bengali, Hindi and English media. Our school software manages admissions, fees, attendance, exams and buses, and keeps parents informed through an app and SMS.",
       "faq": [
-        "Can Asansol schools send messages in Hindi and Bengali?",
-        "Yes. Messages can be sent in either language."
+        "Can Asansol schools message parents working in shifts?",
+        "Yes. Messages stay in the parent app and can also go by SMS, so parents can read them after duty."
       ]
     },
     "academy-management-software": {

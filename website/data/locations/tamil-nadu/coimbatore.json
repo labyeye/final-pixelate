@@ -92,10 +92,10 @@
       ]
     },
     "clinic-management-software": {
-      "angle": "Patients cross from Kerala and come down from the Nilgiris to see doctors in Coimbatore. Specialist hospitals are large, and clinics in RS Puram and Ganapathy provide continuing care. The software supports Tamil, Malayalam and English reminders, keeps old reports within reach and allows the front desk to give early slots to people with a long return journey.",
+      "angle": "Patients cross from Kerala and come down from the Nilgiris to see doctors in Coimbatore. Specialist hospitals are large, and clinics in RS Puram and Ganapathy provide continuing care. The software sends appointment reminders, keeps old reports within reach and allows the front desk to give early slots to people with a long return journey.",
       "faq": [
-        "Can reminders be sent in Malayalam too?",
-        "Yes. The language is stored with the patient, so Tamil, Malayalam and English messages can be used within the same clinic."
+        "Can we reserve early slots for patients from far away?",
+        "Yes. Keep a few morning slots aside, and release them to local patients if nobody from outside needs them."
       ]
     },
     "gym-management-software": {

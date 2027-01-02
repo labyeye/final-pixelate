@@ -85,10 +85,10 @@
       ]
     },
     "attendance-management-software": {
-      "angle": "Seafood plants in Aroor, shops on MG Road and IT teams at Kakkanad all need attendance, though on entirely different terms. The software supports processing shifts, late retail hours and hybrid office days. Plants with migrant staff can keep ID documents, room allocation and attendance on one profile, with Hindi, Bengali or Malayalam instructions at check-in.",
+      "angle": "Seafood plants in Aroor, shops on MG Road and IT teams at Kakkanad all need attendance, though on entirely different terms. The software supports processing shifts, late retail hours and hybrid office days. Plants with migrant staff can keep ID documents, room allocation and attendance on one profile.",
       "faq": [
-        "Can migrant workers use it in their own language?",
-        "Yes. The check-in screen can show Hindi, Bengali, Malayalam or English, with very little text, and a supervisor can assist through group marking."
+        "What about workers who cannot use the app themselves?",
+        "A supervisor can mark attendance for the group, so nobody has to read or type anything to be counted."
       ]
     },
     "clinic-management-software": {
