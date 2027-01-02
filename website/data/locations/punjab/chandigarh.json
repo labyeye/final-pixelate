@@ -57,7 +57,7 @@
       ]
     },
     "ui-ux-design": {
-      "angle": "In a city designed on a grid, we feel at home with order: consistent spacing, few typefaces, and components that behave the same everywhere. That is not coldness. Good labels, helpful errors and thoughtful defaults make an interface pleasant. We prepare prototypes in English, Punjabi or Hindi and observe people using them before the build starts.",
+      "angle": "In a city designed on a grid, we feel at home with order: consistent spacing, few typefaces, and components that behave the same everywhere. That is not coldness. Good labels, helpful errors and thoughtful defaults make an interface pleasant. We prepare prototypes in English or Hindi and observe people using them before the build starts.",
       "faq": [
         "What do we receive at the end of a design project?",
         "Organised design files, a clickable prototype, components with their states, and notes for developers. Ownership passes to you as agreed in the contract."
@@ -71,7 +71,7 @@
       ]
     },
     "content-creation": {
-      "angle": "Concrete curves at the Capitol, Sukhna Lake at sunrise, Rock Garden mosaics and tree-lined avenues give Chandigarh a clean, modern frame. Interiors here are often good as well. We shoot restaurants, clinics, homes and offices in natural light, and keep Punjabi or Hindi interviews relaxed. Permission for public landmarks is checked before they enter a shot list.",
+      "angle": "Concrete curves at the Capitol, Sukhna Lake at sunrise, Rock Garden mosaics and tree-lined avenues give Chandigarh a clean, modern frame. Interiors here are often good as well. We shoot restaurants, clinics, homes and offices in natural light, and keep interviews relaxed. Permission for public landmarks is checked before they enter a shot list.",
       "faq": [
         "Can you shoot interiors for an architect or cafe?",
         "Yes. We visit or review photos first, plan the light by time of day, and deliver corrected images for web, print and social media."
